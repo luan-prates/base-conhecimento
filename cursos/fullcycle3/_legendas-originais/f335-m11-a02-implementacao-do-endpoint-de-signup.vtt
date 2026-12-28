@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:17.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e bom, vamos fazer agora a implementação do Account REST API e do Account REST Controller, então bora lá.
+
+2
+00:00:17.000 --> 00:00:38.000
+A gente vai focar aqui no submódulo do Gradle chamado Infrastructure, dentro lá do nosso main já tem algumas coisinhas, então eu vou aqui inserir um novo pacote chamado REST, aqui no REST eu vou criar uma interface chamada Account REST API.
+
+3
+00:00:38.000 --> 00:01:01.000
+Aqui a gente vai basicamente definir o contrato REST dessa nossa API de Account, então RequestMappingValueAccount e eu vou tagueá-la com o nome de Account.
+
+4
+00:01:02.000 --> 00:01:24.000
+Agora vamos para o método que ela vai ter, que é basicamente, vai retornar a response Entity de SignUpResponse e vai se chamar SignUp
+
+5
+00:01:24.000 --> 00:01:40.000
+e vai receber um SignUpRequest, que a gente vai chamar de REC, e ele é um RequestBody, que ele vem do Payload da Request e a gente vai ter um Valid aqui.
+
+6
+00:01:40.000 --> 00:02:06.000
+Isso aqui é novidade, é o Valid aqui, a gente vai utilizar das próprias validações do Jakarta Validation e trazer um novo módulo que é o Spring Boot Starter Validation, que já vai fazer toda essa configuração de validação para a gente e aí vamos fazer validações via Annotations.
+
+7
+00:02:07.000 --> 00:02:29.000
+Lembra que antes a gente fazia essas validações dentro da camada de domínio e mandava um Notification Reception, então eu andei refletindo e essa abordagem eu acho que nos ajuda a enxugar um pouco de código e de verbosidade e a utilizar melhor coisas que o próprio framework entrega para a gente, como essas validações.
+
+8
+00:02:30.000 --> 00:02:45.000
+Então a gente faz as validações dentro do SignUpRequest com Annotations, utiliza do próprio framework para fazer a validação e o próprio framework já implementa uma espécie de Notification Pattern, ele já retorna todos os erros de validação que a gente vai dar uma customizada.
+
+9
+00:02:45.000 --> 00:03:11.000
+Então vamos lá, esse cara aqui é um PostMapping para o Valid SignUp, ele consome MediaType Application.JSON e ele produz MediaType.Application.JSON
+
+10
+00:03:12.000 --> 00:03:38.000
+Beleza, Operation, Summary, Create a New Account e por fim API Responses, a gente tem basicamente uma lista, então a API Response, Response Code de 201
+
+11
+00:03:39.000 --> 00:03:50.000
+Created Successfully com a Description, ou 422
+
+12
+00:03:50.000 --> 00:04:10.000
+A Validation Error was Observed e por fim, vou mapear aqui, será 500
+
+13
+00:04:11.000 --> 00:04:21.000
+An Unpredictable Error was Observed
+
+14
+00:04:22.000 --> 00:04:39.000
+Beleza, e aí vamos criar agora, ah e outra coisa que talvez eu não comentei, como que a gente vai mexer na parte de Infrastructure, a gente não vai mais criar Feature Flags aqui, igual a gente faz no Domain no Application, vamos deixar isso só para o Domain do Application
+
+15
+00:04:39.000 --> 00:04:51.000
+Aqui a gente vai criar Passas de acordo com o que aquilo faz, então aqui vai ter tudo de REST, depois vai ter tudo de Database, depois vai ter tudo de Gateway e assim por diante
+
+16
+00:04:51.000 --> 00:05:17.000
+Então, aqui eu vou centralizar as Models, inclusive, e dentro de Model pode ter Model de Request e Model de Response, se você quiser separar, eu particularmente gosto, achei interessante separado assim, tudo que é entrada e tudo que é saída, como se fosse In e Out
+
+17
+00:05:17.000 --> 00:05:36.000
+Então, vamos começar com a de Response, Signup Response, ela é na verdade uma Record Class, não faz sentido ser um POJO, ela é imutável e a gente vai devolver basicamente o String Account ID aqui
+
+18
+00:05:36.000 --> 00:05:57.000
+E esse cara, ele tem um método que chama, vai ter um construtor, public static, que devolve um Signup Response e recebe um Create Account Output
+
+19
+00:05:57.000 --> 00:06:22.000
+Então, pronto, não precisa necessariamente ser um construtor estático, poderia ser também uma sobrecarga de construtor, como por exemplo, public Signup Response, recebendo aqui o Create Account Output, pode ser dessa forma também, não tem problema
+
+20
+00:06:22.000 --> 00:06:34.000
+E a gente vai retornar basicamente de Out.AccountID.Value
+
+21
+00:06:34.000 --> 00:06:50.000
+Então, vocês vão ver que basicamente, isso aqui já é o Presenter, e aqui a gente pode validar, inclusive, implement, Assert Response, para garantir que a gente não está devolvendo um cara inválido, Not Empty
+
+22
+00:06:50.000 --> 00:07:15.000
+E a gente passa o Out.AccountID aqui, e isso é basicamente só para, pode parecer inútil, mas é interessante para pegar bug de próprio programador
+
+23
+00:07:15.000 --> 00:07:24.000
+Beleza, então temos o Signup Response, agora a gente vai ter o, vou importar aqui, temos o Signup Response, agora vamos implementar o Signup Request aqui
+
+24
+00:07:24.000 --> 00:07:50.000
+Então, o Signup Request, ele também é um Record Class, e ele traz consigo algumas coisas, então String FirstName, String LastName, E-mail, Password, FirstName, LastName, E-mail, Password
+
+25
+00:07:50.000 --> 00:08:10.000
+DocumentType e DocumentNumber, e aí vamos usar as annotations aqui, então Not Empty, do Jakarta Validation, só Not Empty já é suficiente, LastName também, Not Empty
+
+26
+00:08:10.000 --> 00:08:35.000
+Aqui, Not Empty, a gente pode usar E-mail também para validar, Not Empty, e a gente pode colocar até um Max, Max, sei lá, 28, aqui é a mesma coisa, então não vamos deixar extrapolar 255, aqui também não
+
+27
+00:08:35.000 --> 00:09:02.000
+DocumentType, Not Empty, Length, Size na verdade, Size, Min, vai ser, basicamente, se não me engano, 11, e o Max, 14 é isso né
+
+28
+00:09:02.000 --> 00:09:25.000
+Então, CNPJ é 14 e 11, exato, e esse aqui por fim, ah não, eu coloquei no lugar errado né, esse é isso, e esse é assim, beleza, já é o básico de validações que a gente pode ter aqui, e aqui a gente vai importar ele, bacana
+
+29
+00:09:25.000 --> 00:09:43.000
+Agora, já temos a nossa request, já temos a nossa response, agora a gente vai trazer o pacote aqui chamado Controllers, que vai basicamente ser uma classe AccountRestController, que implementa a AccountRestAPI e traz os métodos consigo
+
+30
+00:09:43.000 --> 00:10:10.000
+RestController, aqui a gente tem um Final, e a gente vai ter basicamente PrivateSignUpMediator aqui, SignUpMediator, como obrigatório, e esse cara ainda não existe, então a gente vai criar um novo pacote aqui chamado Mediator
+
+31
+00:10:11.000 --> 00:10:15.000
+E vou inserir essa classe aqui, então agora ele passou a existir
+
+32
+00:10:15.000 --> 00:10:40.000
+Vamos importar o Mediator, vamos criar um construtor com ele, Objects.RequiresName, beleza, temos o nosso Mediator aqui, e aí o nosso Controller é basicamente chamar o Mediator com a nossa request
+
+33
+00:10:40.000 --> 00:11:03.000
+Então, dis.SignUpMediator.SignUpRec, vai produzir um FinalVarRest, e a gente vai devolver um response Entity.Created, URI.Create, basicamente,
+
+34
+00:11:03.000 --> 00:11:30.000
+e a gente pode passar pela próxima linha aqui, basicamente, ele já retorna o nosso resultado
+
+35
+00:11:34.000 --> 00:11:41.000
+Então, a gente não vai precisar utilizar o Presenter aqui agora, a gente vai utilizar o Presenter depois, lá dentro
+
+36
+00:11:42.000 --> 00:11:52.000
+E aí vamos criar esse método aqui então, que retorna o SignUpResponse, ou, de bola, a implementação dele a gente ainda não vai fazer, tá bom?
+
+37
+00:11:52.000 --> 00:12:11.000
+Vou fazer na próxima aula, então vamos lá, o nosso SignUpResponse já vai tá correto aqui, beleza, e agora aqui a gente vai importar todos os caras, SignUpMediator, SignUpRequest, SignUpResponse
+
+38
+00:12:11.000 --> 00:12:29.000
+Ah, e o SignUpResponse a gente falou que ele precisa, é, o SignUpResponse, ah, o SignUpResponse, na verdade, beleza, ponto velho aí, show de bola, é isso
+
+39
+00:12:29.000 --> 00:12:40.000
+Então vamos lá, vamos rodar o nosso teste, vamos rodar primeiro esse aqui, do Successfully, devia rodar os dois, na verdade, dei mole, mas tudo bem
+
+40
+00:12:41.000 --> 00:13:03.000
+403, forbidden, tá bom, forbidden porque a gente não liberou ele aqui, então a gente vai ter que liberar aqui no Security, RequestMaskPermitAll, então a gente não vai ter GraphQL, a gente vai ter AccountsSignUp, não tem mais GraphQL aqui
+
+41
+00:13:04.000 --> 00:13:09.000
+Então, ó, já deixa eu rodar todos os testes aqui, então, ó, pra gente ver
+
+42
+00:13:12.000 --> 00:13:24.000
+Rodando todos os testes, liberamos aqui na segurança o SignUp, né, ele tem que ser aberto, não tem muito como fugir, então, ó, SignUp, vamos ver aqui, ele continua retornando 403
+
+43
+00:13:25.000 --> 00:13:41.000
+403, peraí, peraí, SecurityConfig, RequestManagerAccounts, SignUpPermitAll
+
+44
+00:13:42.000 --> 00:14:01.000
+Deixa eu ver, RestController, Accounts, SignUp, SignUp, beleza
+
+45
+00:14:02.000 --> 00:14:12.000
+Bom, vamos fazer um teste aqui, ó, uma das coisas que eu achei aqui é essa vírgula errada, tá, então, essa vírgula não existe, ele quebra o JSON
+
+46
+00:14:12.000 --> 00:14:13.000
+Uma das coisas que a gente pode fazer é, aqui no Application.yml, adicionar logs, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login,
+
+47
+00:14:42.000 --> 00:15:12.000
+login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login,
+
+48
+00:15:12.000 --> 00:15:42.000
+login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login, login
+
+49
+00:15:42.000 --> 00:15:52.000
+Bom, não tem nada de mais, aqui tem umas coisas que nem precisava mais, depois a gente pode limpar
+
+50
+00:15:53.000 --> 00:16:13.000
+Arrest, beleza, vamos fazer o seguinte, vamos, arroba, import, web, security, como é que a gente chama o security, config, agora vamos ver se cai lá
+
+51
+00:16:13.000 --> 00:16:33.000
+Beleza, agora caiu aqui, então agora ele vai desabilitar o querido CRF, beleza, agora foi, agora passou, agora passou, cenário feliz passou
+
+52
+00:16:33.000 --> 00:16:51.000
+Só não passou ainda o cenário inválido, não passou o cenário inválido, porque, signup response, account id, ele deveria ter retornado o erro de validação, não retornou, então ele avançou com a request
+
+53
+00:16:51.000 --> 00:17:14.000
+Isso não aconteceu porque a gente não configurou o validation no projeto ainda, que é o que a gente vai fazer na próxima aula, e justo com isso a gente vai conseguir já ter validações de maneira mais prática, mais eficiente aqui dentro do nosso projeto, utilizando o melhor ecossistema que o framework nos dá
+
+54
+00:17:14.000 --> 00:17:17.000
+Então é isso, até a próxima aula
+

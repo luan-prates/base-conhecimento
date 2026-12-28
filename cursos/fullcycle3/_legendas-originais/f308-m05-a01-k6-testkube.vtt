@@ -1,0 +1,794 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Bom, pessoal, a gente fez o deploy do API Gateway, a gente já fez algumas automações.
+
+2
+00:00:07.000 --> 00:00:14.000
+Agora, o nosso objetivo aqui, nesse capítulo, é iniciar com o load test,
+
+3
+00:00:14.000 --> 00:00:19.000
+com foco na ferramenta do API Gateway, do cloning.
+
+4
+00:00:19.000 --> 00:00:25.000
+É importante salientar que um API Gateway depende de alguns componentes,
+
+5
+00:00:25.000 --> 00:00:31.000
+algumas aplicações, no nosso caso, que é o nosso ecossistema de backline.
+
+6
+00:00:31.000 --> 00:00:36.000
+Então, a gente precisa entender qual é a relação de performance
+
+7
+00:00:36.000 --> 00:00:39.000
+entre o API Gateway e essas chamadas.
+
+8
+00:00:39.000 --> 00:00:44.000
+A gente precisa entender se, por exemplo, é a aplicação que está tendo problema
+
+9
+00:00:44.000 --> 00:00:46.000
+ou se é o API Gateway.
+
+10
+00:00:46.000 --> 00:00:52.000
+Então, a gente vai aplicar uma carga e vai ver como vai ser o comportamento
+
+11
+00:00:52.000 --> 00:00:57.000
+da aplicação e o API Gateway e tudo mais.
+
+12
+00:00:57.000 --> 00:01:01.000
+É importante salientar também que a gente vai aplicar load test.
+
+13
+00:01:01.000 --> 00:01:06.000
+A gente não vai aplicar cargas, não vai fazer stress test,
+
+14
+00:01:06.000 --> 00:01:08.000
+com o objetivo de derrubar a aplicação.
+
+15
+00:01:08.000 --> 00:01:16.000
+O nosso objetivo é ver como o nosso ecossistema consegue ficar estável ou não,
+
+16
+00:01:16.000 --> 00:01:19.000
+variando a nossa carga.
+
+17
+00:01:19.000 --> 00:01:21.000
+Então, a gente não quer derrubar a nossa aplicação,
+
+18
+00:01:21.000 --> 00:01:25.000
+a gente quer ver como a nossa aplicação se comporta com uma carga
+
+19
+00:01:25.000 --> 00:01:27.000
+um pouco mais alta do que a convencional.
+
+20
+00:01:27.000 --> 00:01:33.000
+Para isso, a gente vai usar duas ferramentas que vão nos auxiliar
+
+21
+00:01:33.000 --> 00:01:37.000
+no processo de escrita de teste, que é o caso do Keyfix,
+
+22
+00:01:37.000 --> 00:01:40.000
+e depois na execução do teste.
+
+23
+00:01:40.000 --> 00:01:47.000
+Então, para criar o teste, a gente vai usar uma ferramenta chamada Keyfix.
+
+24
+00:01:47.000 --> 00:01:50.000
+Ela é uma ferramenta open source, você pode usar ela.
+
+25
+00:01:50.000 --> 00:01:52.000
+Hoje ela faz parte do ecossistema do Grafana.
+
+26
+00:01:52.000 --> 00:01:57.000
+Então, ela permite que você escreva testes em JavaScript
+
+27
+00:01:57.000 --> 00:02:01.000
+e rode usando a linha de comando,
+
+28
+00:02:01.000 --> 00:02:05.000
+o que é bem interessante quando você pensa que pode colocar isso
+
+29
+00:02:05.000 --> 00:02:07.000
+dentro de um pipeline e tudo mais.
+
+30
+00:02:07.000 --> 00:02:10.000
+Então, ela é escrita em Go,
+
+31
+00:02:10.000 --> 00:02:14.000
+isso faz com que ela consiga gerar uma carga bastante razoável
+
+32
+00:02:14.000 --> 00:02:20.000
+com pouca utilização de recurso computacional.
+
+33
+00:02:20.000 --> 00:02:24.000
+Em geral, você consegue utilizar pouco recurso computacional
+
+34
+00:02:24.000 --> 00:02:29.000
+e o paralelismo de Go ajuda a gente a conseguir rodar bastante carga
+
+35
+00:02:29.000 --> 00:02:30.000
+na nossa aplicação.
+
+36
+00:02:30.000 --> 00:02:34.000
+Então, ela é escrita em Go, mas a gente vai escrever o nosso teste em JavaScript
+
+37
+00:02:34.000 --> 00:02:38.000
+que a DSL de JavaScript, eu acredito que é mais fluida
+
+38
+00:02:38.000 --> 00:02:40.000
+para a gente escrever os nossos testes.
+
+39
+00:02:40.000 --> 00:02:43.000
+Então, basicamente, ela é bem simples de utilizar,
+
+40
+00:02:43.000 --> 00:02:46.000
+você pode colocar dentro do seu pipeline, ela é open source,
+
+41
+00:02:46.000 --> 00:02:50.000
+você vai escrever em JavaScript e você pode armazenar em qualquer lugar,
+
+42
+00:02:50.000 --> 00:02:54.000
+usando até dados, por exemplo, em CSV e tudo mais,
+
+43
+00:02:54.000 --> 00:02:57.000
+caso você precisa repetir, fazer interações.
+
+44
+00:02:57.000 --> 00:03:00.000
+Você pode interar um CSV enviando carga.
+
+45
+00:03:00.000 --> 00:03:03.000
+No nosso caso, vai ser mais simples que isso.
+
+46
+00:03:03.000 --> 00:03:09.000
+Então, a gente tem o Keyfix, que é a engine que vai rodar os nossos testes.
+
+47
+00:03:10.000 --> 00:03:13.000
+E vamos falar rapidamente um pouco sobre Keyfix.
+
+48
+00:03:13.000 --> 00:03:21.000
+Então, um teste, como a gente pode ver aqui, é escrito em JavaScript,
+
+49
+00:03:21.000 --> 00:03:24.000
+então eu tenho algumas partes importantes aqui.
+
+50
+00:03:24.000 --> 00:03:26.000
+Primeiro aqui, o Options.
+
+51
+00:03:26.000 --> 00:03:31.000
+Eu posso definir os estágios que eu quero a carga.
+
+52
+00:03:31.000 --> 00:03:35.000
+Eu quero, por exemplo, 0 virtual users por 10 segundos.
+
+53
+00:03:36.000 --> 00:03:41.000
+Depois eu quero que suba para 50 virtual users e dure 60 segundos a carga.
+
+54
+00:03:41.000 --> 00:03:45.000
+Depois eu quero que suba para 100 e dure 60 segundos.
+
+55
+00:03:45.000 --> 00:03:50.000
+E depois eu quero que suba para 200 e dure 180 segundos.
+
+56
+00:03:50.000 --> 00:03:56.000
+Então, perceba que aqui eu defini o meu target como teste de carga.
+
+57
+00:03:56.000 --> 00:04:03.000
+Eu quero 50, 100 e 200 usuários em espaços e tempos específicos.
+
+58
+00:04:03.000 --> 00:04:08.000
+E isso vai rodar. É isso que o Keyfix vai aplicar.
+
+59
+00:04:08.000 --> 00:04:13.000
+Então, você consegue configurar os estágios dentro da constante Options
+
+60
+00:04:13.000 --> 00:04:16.000
+e definir aqui um array de estágios.
+
+61
+00:04:16.000 --> 00:04:19.000
+Fique à vontade para você alterar esse número.
+
+62
+00:04:19.000 --> 00:04:23.000
+E também lembre que a gente vai rodar o teste local,
+
+63
+00:04:23.000 --> 00:04:28.000
+então cuidado com o exagero que pode derrubar a sua máquina.
+
+64
+00:04:28.000 --> 00:04:33.000
+E realmente é importante que você pudesse rodar isso em uma infraestrutura cloud
+
+65
+00:04:33.000 --> 00:04:37.000
+para que garante que a carga chegue no seu serviço.
+
+66
+00:04:37.000 --> 00:04:41.000
+A gente vai rodar local para sentir o comportamento das ferramentas.
+
+67
+00:04:41.000 --> 00:04:47.000
+Uma parte importante é que a nossa aplicação precisa de autenticação.
+
+68
+00:04:47.000 --> 00:04:51.000
+Ela precisa porque a gente usa OpenID.
+
+69
+00:04:51.000 --> 00:04:56.000
+A gente quer testar a API usando o fluxo de OpenID e tudo mais.
+
+70
+00:04:56.000 --> 00:05:02.000
+Então, não faria sentido eu desligar a OpenID para fazer o teste de carga
+
+71
+00:05:02.000 --> 00:05:05.000
+porque não é esse comportamento em ambiente produtivo.
+
+72
+00:05:05.000 --> 00:05:10.000
+Então, para isso, eu criei uma função aqui para fazer a autenticação.
+
+73
+00:05:10.000 --> 00:05:14.000
+No meu caso, eu estou fazendo a autenticação somente da Maria.
+
+74
+00:05:14.000 --> 00:05:19.000
+Se você achar que faz sentido, você poderia fazer a autenticação para vários usuários
+
+75
+00:05:19.000 --> 00:05:23.000
+e ficar, na hora de rodar o teste, alternando os tokens.
+
+76
+00:05:23.000 --> 00:05:26.000
+É bem tranquilo de você fazer isso.
+
+77
+00:05:26.000 --> 00:05:31.000
+Como o objetivo não é explorar demasiadamente o K6 e entender como a ferramenta funciona,
+
+78
+00:05:31.000 --> 00:05:34.000
+eu simplifiquei utilizando o usuário só.
+
+79
+00:05:34.000 --> 00:05:41.000
+Então, na real, a gente vai pedir um token para o QCloak.
+
+80
+00:05:41.000 --> 00:05:44.000
+Lembra do nosso QCloak? IAM, Helms, Batch Protocol.
+
+81
+00:05:44.000 --> 00:05:46.000
+Eu estou pedindo um token, na real.
+
+82
+00:05:46.000 --> 00:05:52.000
+Eu tenho aqui o ClientID, o Secret, o User e o Pass.
+
+83
+00:05:52.000 --> 00:05:58.000
+Essa função JavaScript retorna o token para mim.
+
+84
+00:05:58.000 --> 00:06:03.000
+O K6 tem um Lifecycle de testes.
+
+85
+00:06:03.000 --> 00:06:08.000
+Assim como a gente fazia na nossa linguagem de programação,
+
+86
+00:06:08.000 --> 00:06:13.000
+por exemplo, se você usa Java Before Classes,
+
+87
+00:06:13.000 --> 00:06:18.000
+que prepara o ambiente para o teste, o K6 também tem isso.
+
+88
+00:06:18.000 --> 00:06:21.000
+Então, se você olhar aqui, ele tem a função Setup.
+
+89
+00:06:21.000 --> 00:06:24.000
+Essa função roda uma vez antes do teste.
+
+90
+00:06:24.000 --> 00:06:31.000
+Por isso, a gente vai usar ela e, nesse momento, ele vai buscar o token.
+
+91
+00:06:31.000 --> 00:06:37.000
+Então, no Setup, no Lifecycle da nossa aplicação, ele vai buscar o token.
+
+92
+00:06:37.000 --> 00:06:39.000
+Ok, tudo certo.
+
+93
+00:06:39.000 --> 00:06:43.000
+E depois tem a função Default Function, que é o nosso teste de carga.
+
+94
+00:06:43.000 --> 00:06:49.000
+Então, perceba que ela recebe um data que é proveniente da função Setup.
+
+95
+00:06:49.000 --> 00:06:51.000
+Então, o que isso significa?
+
+96
+00:06:51.000 --> 00:06:54.000
+Significa que, para a gente, o que vem aqui do data,
+
+97
+00:06:54.000 --> 00:06:58.000
+como eu fiz o return aqui do JSON do Setup, que é o token,
+
+98
+00:06:58.000 --> 00:07:01.000
+eu posso buscar aqui data.accessToken.
+
+99
+00:07:01.000 --> 00:07:07.000
+Eu consigo buscar o token daquela autenticação
+
+100
+00:07:07.000 --> 00:07:10.000
+e eu mando como header da minha requisição.
+
+101
+00:07:10.000 --> 00:07:16.000
+E depois daqui, a gente vai fazer o envio para o Kong,
+
+102
+00:07:16.000 --> 00:07:20.000
+colocando o endereço do Kong aqui.
+
+103
+00:07:20.000 --> 00:07:26.000
+Lembra que a gente vai rodar esse teste dentro do nosso Kubernetes.
+
+104
+00:07:26.000 --> 00:07:29.000
+Então, por isso, eu usei a notação Kubernetes aqui,
+
+105
+00:07:29.000 --> 00:07:33.000
+mas depois, na hora da gente aplicar a carga, a gente volta para entender melhor.
+
+106
+00:07:33.000 --> 00:07:37.000
+Na prática, eu escrevi aqui uma função
+
+107
+00:07:38.000 --> 00:07:42.000
+que vai fazer o request para o Batch
+
+108
+00:07:42.000 --> 00:07:45.000
+e eu quero checar se o status for 201,
+
+109
+00:07:45.000 --> 00:07:47.000
+porque se for 201, deu certo para mim,
+
+110
+00:07:47.000 --> 00:07:52.000
+então K6 vai mostrar uma planilha para aquele teste.
+
+111
+00:07:52.000 --> 00:07:56.000
+A outra ferramenta, como eu falei, o objetivo nosso aqui
+
+112
+00:07:56.000 --> 00:07:59.000
+é rodar esse teste em um ambiente escalável.
+
+113
+00:07:59.000 --> 00:08:01.000
+Então, a gente vai usar o Kubernetes.
+
+114
+00:08:01.000 --> 00:08:05.000
+Só que para isso, eu vou instalar uma outra ferramenta,
+
+115
+00:08:05.000 --> 00:08:07.000
+a gente vai instalar uma outra ferramenta
+
+116
+00:08:07.000 --> 00:08:12.000
+que automatiza o processo de execução desse teste.
+
+117
+00:08:12.000 --> 00:08:15.000
+Na prática, o que vai acontecer aqui
+
+118
+00:08:15.000 --> 00:08:20.000
+é uma vez que eu criei um script do K6
+
+119
+00:08:20.000 --> 00:08:23.000
+e que eu tenho essa ferramenta instalada,
+
+120
+00:08:23.000 --> 00:08:25.000
+a gente vai poder aplicar a carga.
+
+121
+00:08:25.000 --> 00:08:28.000
+Então, na prática, o TestKube vai ajudar,
+
+122
+00:08:28.000 --> 00:08:31.000
+eu usando artefatos do Kubernetes,
+
+123
+00:08:31.000 --> 00:08:34.000
+rodar a carga dentro do meu cluster.
+
+124
+00:08:34.000 --> 00:08:36.000
+Então, a gente vai fazer a instalação dessa ferramenta
+
+125
+00:08:36.000 --> 00:08:39.000
+e ele vai automatizar o nosso processo de execução do teste na real.
+
+126
+00:08:39.000 --> 00:08:43.000
+Então, para isso, a gente vai instalar o TestKube,
+
+127
+00:08:43.000 --> 00:08:49.000
+que entendam como o orquestrador do nosso script K6 que vai rodar.
+
+128
+00:08:49.000 --> 00:08:51.000
+É simplesmente isso.
+
+129
+00:08:51.000 --> 00:08:56.000
+Então, agora, a gente vai rodar a instalação.
+
+130
+00:08:56.000 --> 00:08:59.000
+Vamos ver aqui, o meu client está certinho,
+
+131
+00:08:59.000 --> 00:09:01.000
+o meu client está em pé, se vocês olharem aqui,
+
+132
+00:09:01.000 --> 00:09:04.000
+está tudo certinho, tudo ok.
+
+133
+00:09:04.000 --> 00:09:13.000
+Se eu vim aqui buscar um kubectl getboards-a,
+
+134
+00:09:13.000 --> 00:09:15.000
+estão todos os meus names feitos aqui,
+
+135
+00:09:15.000 --> 00:09:17.000
+meus boards aqui,
+
+136
+00:09:17.000 --> 00:09:20.000
+a gente vai instalar o TestKube.
+
+137
+00:09:20.000 --> 00:09:23.000
+Para isso, se vocês olharem aqui,
+
+138
+00:09:23.000 --> 00:09:27.000
+dentro da pastinha load, infra,
+
+139
+00:09:27.000 --> 00:09:29.000
+a gente tem um install aqui.
+
+140
+00:09:29.000 --> 00:09:30.000
+O que esse install vai fazer?
+
+141
+00:09:30.000 --> 00:09:35.000
+Ele vai instalar o TestKube dentro do nosso cluster.
+
+142
+00:09:35.000 --> 00:09:36.000
+Beleza?
+
+143
+00:09:36.000 --> 00:09:39.000
+Basicamente, é isso que ele vai fazer.
+
+144
+00:09:39.000 --> 00:09:43.000
+Lembrando que, antes disso, você tem que instalar o TestKube.
+
+145
+00:09:43.000 --> 00:09:47.000
+É bem simples você fazer a instalação do TestKube.
+
+146
+00:09:47.000 --> 00:09:50.000
+Tem aqui como fazer a instalação,
+
+147
+00:09:50.000 --> 00:09:53.000
+se você tem ambiente Mac ou Linux.
+
+148
+00:09:53.000 --> 00:09:56.000
+Então, é simples o processo de fazer a instalação.
+
+149
+00:09:56.000 --> 00:09:58.000
+Você vem aqui, instala o TestKube,
+
+150
+00:09:58.000 --> 00:10:00.000
+vai ficar tudo certinho dentro da sua máquina, ok.
+
+151
+00:10:00.000 --> 00:10:02.000
+Uma vez que você fez a instalação do TestKube,
+
+152
+00:10:02.000 --> 00:10:06.000
+o seu kubectl lá, ele vai instalar um plugin do kubectl,
+
+153
+00:10:06.000 --> 00:10:09.000
+e você vai poder rodar, fazer uma instalação do TestKube,
+
+154
+00:10:09.000 --> 00:10:13.000
+que basicamente é a infraestrutura para rodar os nossos testes.
+
+155
+00:10:13.000 --> 00:10:16.000
+Então, a gente vem aqui, o script está prontinho aqui.
+
+156
+00:10:16.000 --> 00:10:20.000
+Se a gente olhar, a gente vai ver que ele está instalando
+
+157
+00:10:21.000 --> 00:10:31.000
+todo o ambiente para o kubetest, o TestKube.
+
+158
+00:10:31.000 --> 00:10:33.000
+Então, veja que agora ele está instalando o site manager,
+
+159
+00:10:33.000 --> 00:10:37.000
+provavelmente é como ele se comunica com as aplicações.
+
+160
+00:10:37.000 --> 00:10:42.000
+Se a gente olhar aqui, a gente vê os namespaces,
+
+161
+00:10:42.000 --> 00:10:46.000
+muito provavelmente, nesse momento, tem um novo namespace.
+
+162
+00:10:47.000 --> 00:10:51.000
+Se a gente olhar aqui, o TestKube tem um novo namespace,
+
+163
+00:10:51.000 --> 00:10:54.000
+que é o que está acontecendo no processo de instalação.
+
+164
+00:10:54.000 --> 00:10:57.000
+Ele instalou o site manager no cluster,
+
+165
+00:10:57.000 --> 00:11:00.000
+ele deve usar para algum mecanismo interno,
+
+166
+00:11:00.000 --> 00:11:04.000
+e agora ele está começando a instalar o TestKube.
+
+167
+00:11:04.000 --> 00:11:08.000
+Realmente está instalando o TestKube, instalou o TestKube.
+
+168
+00:11:08.000 --> 00:11:17.000
+Então, se a gente olhar aqui, o ctr getpods-n testkube,
+
+169
+00:11:17.000 --> 00:11:20.000
+se a gente olhar aqui, ele já tem,
+
+170
+00:11:20.000 --> 00:11:23.000
+se a gente dar um watch aqui, esperar um pouquinho,
+
+171
+00:11:23.000 --> 00:11:27.000
+só para ver a instalação acontecendo,
+
+172
+00:11:27.000 --> 00:11:32.000
+ele está fazendo a instalação dos dashboards,
+
+173
+00:11:32.000 --> 00:11:35.000
+do que ele precisa para rodar.
+
+174
+00:11:35.000 --> 00:11:37.000
+Ele tem uma interface gráfica,
+
+175
+00:11:37.000 --> 00:11:39.000
+depois, se vocês quiserem explorar,
+
+176
+00:11:39.000 --> 00:11:43.000
+o objetivo aqui não é entrar em profundidade no TestKube,
+
+177
+00:11:43.000 --> 00:11:46.000
+então, basicamente, ele está criando o dashboard,
+
+178
+00:11:46.000 --> 00:11:48.000
+ele está criando a page server,
+
+179
+00:11:48.000 --> 00:11:50.000
+ele está criando o operator também,
+
+180
+00:11:50.000 --> 00:11:52.000
+para rodar os nossos testes,
+
+181
+00:11:52.000 --> 00:11:56.000
+ele usa o padrão operator para fazer a instalação dos nossos testes,
+
+182
+00:11:56.000 --> 00:11:58.000
+e provisionar a infraestrutura para os nossos testes.
+
+183
+00:11:58.000 --> 00:12:03.000
+Então, vamos esperar aqui a instalação,
+
+184
+00:12:03.000 --> 00:12:08.000
+está faltando só o mínimo aqui dele para ficar ready,
+
+185
+00:12:08.000 --> 00:12:10.000
+eu acho que daqui a pouco deve ficar pronto.
+
+186
+00:12:10.000 --> 00:12:14.000
+Então, para a nossa instalação, o que a gente precisa é isso.
+
+187
+00:12:14.000 --> 00:12:15.000
+Beleza?
+
+188
+00:12:15.000 --> 00:12:17.000
+A gente tem o nosso script lá,
+
+189
+00:12:17.000 --> 00:12:19.000
+que a gente vai explorar mais para frente,
+
+190
+00:12:19.000 --> 00:12:22.000
+mas o importante aqui é que a nossa ferramenta,
+
+191
+00:12:22.000 --> 00:12:26.000
+ela já está provisionada para receber alguma carga.
+
+192
+00:12:26.000 --> 00:12:29.000
+Na próxima aula, a gente vai ver um pouquinho
+
+193
+00:12:29.000 --> 00:12:33.000
+de como a gente vai ter que fazer algumas alterações no nosso cluster,
+
+194
+00:12:33.000 --> 00:12:38.000
+por exemplo, instalar HPA para aumentar o provisionamento do nosso expósito,
+
+195
+00:12:38.000 --> 00:12:41.000
+a gente vai fazer algumas modificações no nosso cluster,
+
+196
+00:12:41.000 --> 00:12:44.000
+para que a gente consiga rodar esse teste de carga
+
+197
+00:12:44.000 --> 00:12:48.000
+e a gente tenha uma curva de carga bem legal para rodar.
+
+198
+00:12:48.000 --> 00:12:50.000
+Então, até lá, pessoal.
+

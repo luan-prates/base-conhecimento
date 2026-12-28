@@ -1,0 +1,206 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.920
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai
+
+2
+00:00:05.920 --> 00:00:10.760
+configurar os bins do nosso querido Storage Service que a gente andou criando na
+
+3
+00:00:10.760 --> 00:00:15.000
+aula anterior e o qual nas próximas aulas a gente vai fazer os testes.
+
+4
+00:00:15.000 --> 00:00:20.240
+Então, bora lá. Se a gente voltar lá do nosso
+
+5
+00:00:20.240 --> 00:00:28.880
+infrastructure.source.main.java.video.services.incl.local
+
+6
+00:00:28.880 --> 00:00:36.200
+a gente não colocou em nenhum deles o arroba component. A gente não colocou
+
+7
+00:00:36.200 --> 00:00:43.680
+nada disso. Então, o que a gente vai fazer? Nesse gcStorageService e no
+
+8
+00:00:43.680 --> 00:00:49.000
+inMemoryStorageService a gente não vai colocar arroba component neles. A gente vai
+
+9
+00:00:49.000 --> 00:00:55.880
+fazer uma configuração declarativa dos bins através de uma nova classe de
+
+10
+00:00:55.880 --> 00:01:01.720
+configuração que a gente vai criar agora chamada StorageConfig.
+
+11
+00:01:01.720 --> 00:01:08.480
+Como essa classe refere-se a parte de storage dentro da aplicação e não a
+
+12
+00:01:08.480 --> 00:01:13.240
+parte de conexão com o storage externo do Google, por isso que ela tem uma classe
+
+13
+00:01:13.400 --> 00:01:20.640
+nova à parte e específica para ela. Beleza, então arroba configuration para dizer
+
+14
+00:01:20.640 --> 00:01:25.200
+para o Spring que essa é uma classe de configuração, que ele precisa fazer a
+
+15
+00:01:25.200 --> 00:01:31.040
+inspeção desses bins e aí a gente vai declarar então, começar declarando a
+
+16
+00:01:31.040 --> 00:01:36.720
+primeira versão do StorageService que é a versão do próprio Google,
+
+17
+00:01:36.720 --> 00:01:47.880
+gcStorageService e aí vamos retornar um new gcStorageService.
+
+18
+00:01:47.880 --> 00:01:53.160
+Esse cara tem dois parâmetros, que é o parâmetro do bucket e o parâmetro do
+
+19
+00:01:53.160 --> 00:02:01.200
+storage. Então, a gente vai precisar injetar aqui o nosso GoogleStorageProperties
+
+20
+00:02:01.920 --> 00:02:10.480
+e vamos precisar também injetar o finalStorage do Google.
+
+21
+00:02:10.480 --> 00:02:17.440
+A gente vai passar props.getBucket e storage. Esse cara, para ele ser um
+
+22
+00:02:17.440 --> 00:02:22.120
+bin do Spring, a gente precisa anotar ele com o arroba bin e a gente precisa anotar ele
+
+23
+00:02:22.120 --> 00:02:28.880
+com o arroba profile também, porque eu quero que esse cara só suba em
+
+24
+00:02:28.880 --> 00:02:35.360
+development e em production.
+
+25
+00:02:37.040 --> 00:02:42.120
+Tirando esses profiles aqui, ele não vai subir. Então, como por exemplo para test,
+
+26
+00:02:42.120 --> 00:02:48.160
+para test, ele não vai subir. Para test, quem que vai subir então?
+
+27
+00:02:48.160 --> 00:02:53.720
+Vamos criar a segunda declaração de StorageService, que é o
+
+28
+00:02:53.720 --> 00:03:06.320
+gcStorageService, que retorna new gcStorageService e esse cara também é um
+
+29
+00:03:06.320 --> 00:03:11.840
+bin, só que esse cara, ele vai ter uma
+
+30
+00:03:11.840 --> 00:03:20.200
+anotation chamada condition on missing bin, ou seja, se o Spring, na hora de subir
+
+31
+00:03:20.200 --> 00:03:24.720
+todo o seu contexto, identificar que nenhum bin do tipo StorageService foi
+
+32
+00:03:24.720 --> 00:03:30.520
+criado, ele vai usar esse cara para criar o bin, porque tem essa anotação,
+
+33
+00:03:30.520 --> 00:03:35.520
+dado que nenhum bin foi criado, então cria a partir dessa minha declaração daqui.
+
+34
+00:03:35.520 --> 00:03:42.720
+Perfeito? E aí a gente pode até deixar aqui, name StorageService mesmo e o
+
+35
+00:03:42.720 --> 00:03:50.080
+nome entre os dois a ser compartilhado. Normalmente o Spring pega o nome do
+
+36
+00:03:50.080 --> 00:03:53.560
+bin a partir do nome do método, mas não tem como a gente colocar o mesmo nome de
+
+37
+00:03:53.560 --> 00:03:59.440
+método aqui para os dois caras. O Java não deixa...
+
+38
+00:03:59.440 --> 00:04:09.840
+Opa, ele deixou, mas acho que ele só não passou o computador ainda, porque não pode.
+
+39
+00:04:09.840 --> 00:04:14.280
+Beleza, vamos fazer um teste aqui então? Vamos tentar subir nossa aplicação aqui
+
+40
+00:04:14.280 --> 00:04:20.240
+como Profile de Development, é o Profile padrão, eu vou pôr o Breakpoint aqui,
+
+41
+00:04:20.240 --> 00:04:26.160
+vou pôr o Breakpoint aqui, e eu vou mostrar para vocês a diferença de subir
+
+42
+00:04:26.160 --> 00:04:32.160
+para Development e depois subir rodando um teste. Então o Development vai
+
+43
+00:04:32.160 --> 00:04:40.720
+cair no Breakpoint aqui do g6-storage, passou aqui, beleza, vai instanciar, olha lá,
+
+44
+00:04:40.840 --> 00:04:45.480
+caiu no Breakpoint do g6-storage, vou dar F9 aqui, ele não vai cair aqui embaixo,
+
+45
+00:04:45.480 --> 00:04:53.160
+então já estartou, beleza. Agora se a gente for rodar algum teste aqui, por exemplo,
+
+46
+00:04:53.160 --> 00:04:58.720
+um teste integrado, eu vou fazer um teste do Default Video Gateway Test, que roda com
+
+47
+00:04:58.720 --> 00:05:04.680
+o arroba integration test, ele vai cair aqui embaixo e não mais aqui em cima,
+
+48
+00:05:04.680 --> 00:05:10.920
+porque o Profile é test integration, ou só teste, aí tá vendo, caiu lá embaixo,
+
+49
+00:05:10.920 --> 00:05:18.320
+e aí não vai cair mais lá em cima, e é assim que a gente consegue fazer
+
+50
+00:05:18.320 --> 00:05:27.160
+configurações de BIM de uma maneira bem eficiente. Legal?
+
+51
+00:05:27.160 --> 00:05:31.760
+Bom, é isso, espero que vocês tenham gostado, e deixo vocês na próxima aula.
+

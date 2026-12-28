@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.640
+Bom pessoal, agora eu quero mostrar pra você como que funciona esse conceito que o
+
+2
+00:00:06.640 --> 00:00:11.040
+Issue consegue fazer, para que nós possamos mandar o cara sempre para o
+
+3
+00:00:11.040 --> 00:00:17.160
+mesmo deploy, sempre para o mesmo tipo de pod, para que não tenhamos esse tipo de
+
+4
+00:00:17.160 --> 00:00:22.600
+problema. Esse tipo de recurso o Issue chama de Consistent Hash e você vai
+
+5
+00:00:22.600 --> 00:00:25.840
+entender o porquê. Então vamos aqui na tela do meu computador.
+
+6
+00:00:26.320 --> 00:00:32.000
+Seguinte, olha só que interessante aqui. Eu tenho o meu serviço que quando o
+
+7
+00:00:32.000 --> 00:00:36.040
+tráfego chega nesse meu serviço, uma hora ele vai mandar eu para a versão A,
+
+8
+00:00:36.040 --> 00:00:40.080
+outra hora ele vai me mandar para a versão B.
+
+9
+00:00:40.080 --> 00:00:47.880
+Então, como que eu consigo fazer para o Issue se ligar para qual versão ele vai
+
+10
+00:00:47.880 --> 00:00:54.120
+mandar e uma vez que ele manda o usuário X para a versão A, ele sempre vai mandar o
+
+11
+00:00:54.120 --> 00:00:59.440
+usuário para a versão A. Então, a grande sacada aqui é um conceito que o Issue
+
+12
+00:00:59.440 --> 00:01:02.920
+chama de Consistent Hash. Olha só que interessante.
+
+13
+00:01:02.920 --> 00:01:09.280
+Vamos imaginar que no usuário, na minha sessão, na hora que eu fiz a minha
+
+14
+00:01:09.280 --> 00:01:16.120
+requisição, eu coloquei um cookie e nesse cookie eu falei que o cookie user é igual
+
+15
+00:01:16.120 --> 00:01:19.960
+o Wesley. Pode ser qualquer cookie, com qualquer significado.
+
+16
+00:01:20.480 --> 00:01:26.760
+Quando eu colocar esse cookie e eu informar ao Issue que o meu Consistent Hash vai ser
+
+17
+00:01:26.760 --> 00:01:31.800
+baseado em cookie chamado de user, o que vai acontecer? Toda vez que o Issue
+
+18
+00:01:31.800 --> 00:01:38.160
+encontrar um user como cookie, o que ele vai fazer? Ele vai gerar um Hash.
+
+19
+00:01:38.160 --> 00:01:43.320
+Não me pergunte necessariamente como ele gera, mas ele vai baseado naquele nome,
+
+20
+00:01:43.320 --> 00:01:48.280
+ele vai gerar um Hash. E aí, baseado nesse Hash, o que ele vai fazer? Ele vai mandar
+
+21
+00:01:48.440 --> 00:01:56.800
+a requisição para cá e vai mandar para a versão 2. Da próxima vez que acontecer
+
+22
+00:01:56.800 --> 00:02:04.840
+de o mesmo user, acessando o user igual o Wesley, ele vai gerar o mesmo Hash e
+
+23
+00:02:04.840 --> 00:02:10.680
+como ele sabe que aquele Hash foi para a versão A, todas as vezes ele vai mandar o
+
+24
+00:02:10.680 --> 00:02:16.520
+cara para a versão A. Então, é basicamente isso que o Consistent Hash
+
+25
+00:02:16.520 --> 00:02:23.560
+acaba fazendo para a gente. Porém, o Issue não trabalha, por exemplo, apenas com cookie.
+
+26
+00:02:23.560 --> 00:02:28.040
+Então, olha só que interessante. Imagina que eu estou fazendo isso baseado no IP do usuário.
+
+27
+00:02:28.040 --> 00:02:33.960
+Então, baseado no IP que o usuário acessa, o que vai acontecer? Ele vai gerar um Hash.
+
+28
+00:02:33.960 --> 00:02:39.720
+E baseado nesse Hash, ele vai mandar o cara sempre para a mesma versão.
+
+29
+00:02:39.720 --> 00:02:43.720
+Então, olha só que interessante. Já dá para perceber que, por exemplo, se você está dentro de uma
+
+30
+00:02:43.720 --> 00:02:48.520
+empresa e todo mundo dentro dessa empresa sai para a internet com o mesmo IP,
+
+31
+00:02:48.520 --> 00:02:52.200
+já dá para perceber que todo mundo que estiver acessando determinado sistema da
+
+32
+00:02:52.200 --> 00:02:57.360
+empresa sempre vai bater na mesma versão, porque o Hash vai ser o mesmo.
+
+33
+00:02:57.360 --> 00:03:02.280
+Então, essa que é a ideia principal de como a gente faz para trabalhar com
+
+34
+00:03:02.280 --> 00:03:09.280
+Consistent Hash. Então, esse é um recurso bem legal que o Issue tem, porém eu
+
+35
+00:03:09.280 --> 00:03:13.600
+tenho um disclaimer extremamente importante. Inclusive, eu fiz uns testes
+
+36
+00:03:13.600 --> 00:03:20.160
+agora há pouco. Existe, inclusive, um Issue do GitHub aberto, que é o seguinte.
+
+37
+00:03:20.160 --> 00:03:29.520
+Esse esquema de Consistent Hash, ele funciona apenas se você não trabalhar
+
+38
+00:03:29.520 --> 00:03:37.600
+necessariamente com peso. Então, a versão vai para 80% e aí é 20%.
+
+39
+00:03:37.600 --> 00:03:41.600
+Se você trabalhar com aquele peso na hora que você vai utilizar o Virtual
+
+40
+00:03:41.600 --> 00:03:46.760
+Service, isso aí não funciona. É uma feature que o Issue tem que
+
+41
+00:03:46.760 --> 00:03:52.360
+implementar ainda, pelo menos no momento que a gente está trabalhando agora, isso
+
+42
+00:03:52.360 --> 00:03:56.160
+não funciona. Então, nesse momento, quando você for trabalhar com o seu Virtual
+
+43
+00:03:56.160 --> 00:04:00.800
+Service, o Virtual Service vai poder ter apenas um subset que vai
+
+44
+00:04:00.800 --> 00:04:06.360
+mandar para sua Destination Rule e na Destination Rule vai ter apenas um
+
+45
+00:04:06.360 --> 00:04:11.560
+subset também. Então, esse é uma alimentação que realmente é uma
+
+46
+00:04:11.560 --> 00:04:15.240
+limitação bem forte, na minha opinião, mas é o que é.
+
+47
+00:04:15.240 --> 00:04:21.000
+Temos que aproveitar o que temos e utilizar se fizer sentido para você.
+
+48
+00:04:21.000 --> 00:04:27.200
+Um ponto importante para você se ligar é que existem alguns tipos de Hash,
+
+49
+00:04:27.200 --> 00:04:33.000
+de formas de você trabalhar com Consistent Hash. Uma forma é utilizando o
+
+50
+00:04:33.000 --> 00:04:40.400
+HTTP Header Name, ou seja, eu passo um header na requisição, que eu vou
+
+51
+00:04:40.400 --> 00:04:44.920
+fazer, e baseado nesse header ele vai gerar o meu Hash e daí vai sempre
+
+52
+00:04:44.920 --> 00:04:50.360
+mandar eu para o mesmo cara. Tem o HTTP Cookie, que é o que eu mostrei para
+
+53
+00:04:50.360 --> 00:04:55.440
+vocês, que eu dei um exemplo. A gente tem com o UseSource IP, que ele vai pegar o IP
+
+54
+00:04:55.440 --> 00:05:01.440
+do cara e a gente tem também com o HTTP Query Parameter Name, basicamente você
+
+55
+00:05:01.440 --> 00:05:05.760
+passa um parâmetro ali na Query do cara, ele vai verificar se existe esse
+
+56
+00:05:05.760 --> 00:05:11.520
+parâmetro, se existe, gera um Hash, baseado no Hash, manda sempre para o mesmo cara.
+
+57
+00:05:11.520 --> 00:05:18.680
+Maravilha? Obviamente, eu não vou deixar apenas isso falando, só falando esse
+
+58
+00:05:18.680 --> 00:05:23.280
+conceito, eu quero implementar junto com você, então no próximo vídeo a gente vai
+
+59
+00:05:23.280 --> 00:05:26.240
+fazer isso e vamos ver se essa parada realmente funciona.
+
+60
+00:05:26.240 --> 00:05:28.720
+Vamos lá!
+

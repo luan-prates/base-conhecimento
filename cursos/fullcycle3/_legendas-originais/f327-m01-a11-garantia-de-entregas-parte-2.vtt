@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.080
+Olá pessoal, tudo bem? Agora eu quero continuar falando um pouquinho de
+
+2
+00:00:05.080 --> 00:00:09.920
+garantia de entregas de mensagens, porém, são alguns outros detalhes que a
+
+3
+00:00:09.920 --> 00:00:14.680
+gente acaba tendo, inclusive, para o Kafka conseguir se comportar da melhor forma que
+
+4
+00:00:14.680 --> 00:00:20.280
+você quer e tendo também aquele custo-benefício em relação à performance
+
+5
+00:00:20.280 --> 00:00:26.440
+versus garantias que o Kafka pode dar pra gente. Então vamos lá, vamos falar um
+
+6
+00:00:26.440 --> 00:00:30.440
+pouco mais sobre algumas garantias que a gente pode ter aqui. Seguinte, um tipo de
+
+7
+00:00:30.440 --> 00:00:35.800
+garantia que a gente pode trabalhar com o Kafka é chamada de At Most Once. O que
+
+8
+00:00:35.800 --> 00:00:43.520
+significa isso? É uma melhor performance que ele vai ter, porém, ele pode perder no
+
+9
+00:00:43.520 --> 00:00:50.040
+meio da história algumas mensagens. Então, o que acontece?
+
+10
+00:00:50.040 --> 00:00:56.080
+Ele pode receber essa mensagem, mas pode ser que alguma ali pode se perder no
+
+11
+00:00:56.080 --> 00:01:02.520
+meio, olha só que negócio estranho. Eu tenho o Kafka, eu tenho mensagem 1, 2, 3, 4, 5,
+
+12
+00:01:02.520 --> 00:01:10.200
+as mensagens vão ser enviadas, aí eu recebo lá do outro lado a mensagem 1, 3, 4 e 5.
+
+13
+00:01:10.200 --> 00:01:16.000
+Se você percebe, eu perdi uma mensagem no meio. Por quê? Porque eu
+
+14
+00:01:16.000 --> 00:01:23.280
+escolhi essa forma de configuração, At Most Once. A gente quer melhor performance, mas
+
+15
+00:01:23.280 --> 00:01:28.240
+ele pode perder algumas mensagens no meio dessa história. Por outro lado,
+
+16
+00:01:28.240 --> 00:01:33.760
+novamente, o Kafka tem outros formatos para você trabalhar. Um outro formato
+
+17
+00:01:33.760 --> 00:01:39.840
+para ele trabalhar é chamado de At Least Once. O At Least Once tem uma
+
+18
+00:01:39.840 --> 00:01:45.840
+performance moderada e ele pode chegar a duplicar mensagens. Como assim?
+
+19
+00:01:45.840 --> 00:01:51.200
+O At Least é pelo menos, né? Então, o Once é uma vez. Então, pelo menos uma vez eu
+
+20
+00:01:51.200 --> 00:01:56.400
+garanto que eu vou entregar mensagem, mas é pelo menos. Isso significa, pode ser que vá
+
+21
+00:01:56.400 --> 00:02:02.520
+mais que uma vez. Então, o que acontece? Eu tenho a mensagem aqui no Kafka e a
+
+22
+00:02:02.520 --> 00:02:09.400
+mensagem vai lá. A mensagem 1, a mensagem 2, a 3, a 4, a 4 e a 5.
+
+23
+00:02:09.400 --> 00:02:17.360
+Ou seja, a mensagem 4 duplicou aqui. Nesse caso, o que você tem que
+
+24
+00:02:17.360 --> 00:02:23.040
+tomar cuidado, na realidade, é no seu sistema, principalmente ali no seu
+
+25
+00:02:23.040 --> 00:02:30.080
+consumidor, você ter mecanismos de saber que a mensagem com aquele ID, com
+
+26
+00:02:30.080 --> 00:02:34.800
+aquela situação, ela já foi processada. Se você lê ela novamente, você sabe, opa, já
+
+27
+00:02:34.800 --> 00:02:39.160
+foi, deixa eu ignorar. Então, você consegue ganhar uma boa
+
+28
+00:02:39.160 --> 00:02:43.120
+performance e você garante que você não vai perder mensagem. Por outro lado, se
+
+29
+00:02:43.120 --> 00:02:48.440
+der mensagem a mais, você tem que garantir que você não vai processar duas vezes.
+
+30
+00:02:48.440 --> 00:02:53.320
+Então, você vai receber e vai saber que o seu programa vai ter que excluir essa
+
+31
+00:02:53.320 --> 00:03:01.520
+duplicação aí pra gente. E a gente tem uma outra situação que a gente chama de
+
+32
+00:03:01.520 --> 00:03:09.640
+Exactly Once, que tem a pior performance e que significa exatamente uma vez.
+
+33
+00:03:09.640 --> 00:03:13.480
+E quando a gente fala exatamente uma vez, é basicamente, eu mandei a mensagem de um lado,
+
+34
+00:03:13.480 --> 00:03:19.280
+1, 2, 3, 4, 5. Opa, era pra ser 5 ali, pessoal, tá?
+
+35
+00:03:19.280 --> 00:03:24.040
+Eu juro pra vocês, tá? Então, era pra ser 1, 2, 3, 4 e 5.
+
+36
+00:03:24.040 --> 00:03:30.920
+Mas, o grande ponto é que, com uma vez apenas enviado, o Kafka, ele fica meio que, não
+
+37
+00:03:30.920 --> 00:03:37.520
+digo malucão, mas ele fica ali pensando, opa, será que não teve duplicação?
+
+38
+00:03:37.520 --> 00:03:41.840
+Deixa eu garantir, a mensagem chegou, é igual a essa, tá na ordem certa?
+
+39
+00:03:41.840 --> 00:03:48.400
+Então, ele tem que trabalhar com diversas formas pra garantir que eu, consumidor,
+
+40
+00:03:48.400 --> 00:03:55.760
+nunca vou receber uma mensagem duplicada ou eu, consumidor, nunca vou receber,
+
+41
+00:03:55.760 --> 00:03:59.360
+vou perder uma mensagem na hora que ela for trabalhar.
+
+42
+00:03:59.360 --> 00:04:03.760
+Então, esse aí é o melhor dos mundos, mas já deve dar pra saber que é a nossa
+
+43
+00:04:04.080 --> 00:04:07.040
+pior performance em relação a isso.
+
+44
+00:04:07.040 --> 00:04:11.200
+Então, a gente tem essas situações ainda em relação à parte de entrega.
+
+45
+00:04:11.200 --> 00:04:15.600
+Então, olha só quanta coisa que a gente não consegue customizar, parametrizar,
+
+46
+00:04:15.600 --> 00:04:20.480
+e que a gente tem que ter conhecimento pra você conseguir tomar as melhores decisões
+
+47
+00:04:20.480 --> 00:04:22.960
+na hora que você está trabalhando com um projeto.
+
+48
+00:04:22.960 --> 00:04:29.360
+Afinal de contas, cada projeto é um projeto e eu espero que você tome a melhor decisão,
+
+49
+00:04:29.360 --> 00:04:33.360
+mas, pra isso, você tem que entender esses principais fundamentos.
+
+50
+00:04:33.440 --> 00:04:34.480
+Maravilha?
+
+51
+00:04:34.480 --> 00:04:39.760
+Ainda no próximo vídeo a gente vai continuar falando sobre produtores, sobre producers.
+
+52
+00:04:39.760 --> 00:04:40.720
+Vamos nessa!
+

@@ -1,0 +1,446 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.760
+Olá pessoal, tudo bem? Agora que a gente já conseguiu mandar uma mensagem
+
+2
+00:00:05.760 --> 00:00:10.520
+utilizando Kafka e tudo mais, utilizando o nosso Programa em Go,
+
+3
+00:00:10.520 --> 00:00:13.800
+o que a gente vai fazer? A gente tem que entender um ponto extremamente
+
+4
+00:00:13.800 --> 00:00:19.680
+importante, porque não adianta apenas a gente publicar a mensagem.
+
+5
+00:00:19.680 --> 00:00:26.040
+Muitas vezes a gente quer receber o retorno do que aconteceu com a
+
+6
+00:00:26.040 --> 00:00:31.040
+publicação daquela mensagem em si. Como que eu consigo saber isso?
+
+7
+00:00:31.040 --> 00:00:37.080
+Então, por conta disso, a gente tem uma opção que a gente pode utilizar, que
+
+8
+00:00:37.080 --> 00:00:42.480
+normalmente a gente chama de delivery channel. O que é um delivery channel no
+
+9
+00:00:42.480 --> 00:00:49.880
+final das contas? É um canal de comunicação entre a publicação da
+
+10
+00:00:49.880 --> 00:00:58.400
+nossa mensagem e uma função, ou uma rotina que a gente executa.
+
+11
+00:00:58.400 --> 00:01:05.240
+Então, o que acontece? Quando ele tem o retorno, ele vai mandar o retorno desse
+
+12
+00:01:05.240 --> 00:01:11.320
+envio para um canal de comunicação e a gente vai ficar ali na nossa aplicação
+
+13
+00:01:11.320 --> 00:01:17.320
+lendo o conteúdo desse canal. Quando chegar uma mensagem nesse canal,
+
+14
+00:01:17.320 --> 00:01:25.120
+essa mensagem vai ser a mensagem de retorno do que aconteceu com aquele
+
+15
+00:01:25.120 --> 00:01:32.240
+envio. Vamos imaginar que isso aí é como se fosse uma callback,
+
+16
+00:01:32.240 --> 00:01:36.640
+resultado de uma promise, ou qualquer coisa desse tipo, se você está acostumado
+
+17
+00:01:36.640 --> 00:01:41.400
+com JavaScript. Ou seja, eu tenho uma função que fica aguardando, esse cara envia,
+
+18
+00:01:41.400 --> 00:01:46.400
+quando ele tem o resultado, ele vai mandar pra gente de forma assíncrona.
+
+19
+00:01:46.480 --> 00:01:51.160
+Agora, a primeira vez que nós vamos fazer isso agora, eu vou fazer de forma
+
+20
+00:01:51.160 --> 00:01:57.960
+síncrona e não assíncrona, somente pra gente ter ideia do que acontece com esse
+
+21
+00:01:57.960 --> 00:02:05.160
+processo. Porém, muitos poréns aqui pra você, é o seguinte, quando nós
+
+22
+00:02:05.160 --> 00:02:10.280
+trabalhamos isso de forma assíncrona, a nossa velocidade de publicação das
+
+23
+00:02:10.280 --> 00:02:15.160
+mensagens vai ser altamente comprometida. Por quê? Porque a gente manda a mensagem,
+
+24
+00:02:15.160 --> 00:02:18.800
+tem que aguardar o retorno da mensagem pra mandar a próxima mensagem.
+
+25
+00:02:18.800 --> 00:02:23.800
+Se você faz isso de forma assíncrona, você pode ir mandando várias
+
+26
+00:02:23.800 --> 00:02:29.160
+mensagens e você tem um outro camarada aguardando o recebimento do resultado
+
+27
+00:02:29.160 --> 00:02:33.680
+dessas mensagens. Então vamos fazer essa parada que eu acho que vai ficar um
+
+28
+00:02:33.680 --> 00:02:38.440
+pouco mais claro aqui pra vocês. O Go, a gente tem um tipo aqui que a gente
+
+29
+00:02:38.440 --> 00:02:42.240
+chama de channels. Os channels fazem a gente conseguir fazer a comunicação de
+
+30
+00:02:42.280 --> 00:02:46.920
+uma função com outra função, de um contexto com outro contexto. Então eu posso
+
+31
+00:02:46.920 --> 00:02:53.480
+mandar uma mensagem nesse canal em uma função e pegar o resultado dessa
+
+32
+00:02:53.480 --> 00:02:57.240
+mensagem que foi enviada pra esse canal, em outra função, em outro contexto. Então eu acho
+
+33
+00:02:57.240 --> 00:03:01.320
+que vai ficar claro aqui pra você. Eu vou colocar aqui, delivery channel,
+
+34
+00:03:01.320 --> 00:03:06.040
+eu vou criar um canal assim com o Go. Como é que eu crio? Eu estou
+
+35
+00:03:06.040 --> 00:03:10.680
+falando que esse canal é um canal e eu vou ler um evento. No final das contas, esse
+
+36
+00:03:10.680 --> 00:03:16.200
+cara é um evento do Kafka que é se a mensagem foi entregue ou não e etc. A gente vai
+
+37
+00:03:16.200 --> 00:03:21.400
+ter os dados desse evento. Mas a grande sacada aqui é que você vai perceber que
+
+38
+00:03:21.400 --> 00:03:29.320
+quando eu publico a mensagem aqui pra mim, eu tenho a opção de passar esse
+
+39
+00:03:29.320 --> 00:03:33.000
+delivery channel para a publicação dessa mensagem. Então vou fazer uma mudança
+
+40
+00:03:33.320 --> 00:03:44.760
+aqui também pra mim. Eu vou colocar aqui um channel, um delivery channel, que é um
+
+41
+00:03:44.760 --> 00:03:55.040
+canal de Kafka. Na realidade, esse canal aqui é um canal
+
+42
+00:03:55.040 --> 00:04:04.480
+simplesmente comum. É um canal de Kafka event. É esse cara aqui.
+
+43
+00:04:04.480 --> 00:04:09.680
+Então o que acontece? Toda vez que ele publicar uma mensagem, eu falo aqui pra
+
+44
+00:04:09.680 --> 00:04:15.120
+ele, olha, o resultado dessa mensagem publica nesse canal. Como for que é aqui, eu vou
+
+45
+00:04:15.120 --> 00:04:19.320
+colocar aqui esse cara. Então o que acontece? Ele vai publicar a mensagem e o
+
+46
+00:04:19.320 --> 00:04:23.400
+resultado da publicação vai ser enviada pra esse canal.
+
+47
+00:04:23.400 --> 00:04:27.920
+Isso aqui é basicamente o que a gente está fazendo. Então agora o que eu vou
+
+48
+00:04:27.920 --> 00:04:33.040
+fazer? Eu vou colocar aqui o canal. Vou passar esse parâmetro aqui. Então o que
+
+49
+00:04:33.040 --> 00:04:37.800
+está acontecendo? Toda vez que ele publicar uma mensagem, o resultado dessa
+
+50
+00:04:37.800 --> 00:04:42.840
+mensagem vai parar aqui nesse delivery channel, que é esse cara aqui. E agora o que
+
+51
+00:04:42.840 --> 00:04:49.880
+que eu vou fazer no final das contas aqui pra mim? Eu vou ficar recebendo a
+
+52
+00:04:49.920 --> 00:04:57.600
+mensagem desse canal. E quando cair alguma mensagem, eu vou ler e vou pegar as
+
+53
+00:04:57.600 --> 00:05:02.000
+informações que eu estou querendo aqui pra mim. Então o que eu vou fazer? Olha só
+
+54
+00:05:02.000 --> 00:05:06.320
+que interessantíssimo. Eu vou pegar aqui o meu evento e eu vou
+
+55
+00:05:06.320 --> 00:05:12.480
+falar o seguinte, esse meu evento vai ficar lendo o que? O meu delivery channel.
+
+56
+00:05:12.480 --> 00:05:16.400
+Então basicamente o que eu estou falando é o seguinte, quando eu publicar uma
+
+57
+00:05:16.400 --> 00:05:21.040
+mensagem, o resultado dessa publicação vai parar nesse delivery channel. E aqui eu
+
+58
+00:05:21.040 --> 00:05:26.000
+fico aguardando o meu delivery channel ser preenchido, ou seja, enquanto não vier
+
+59
+00:05:26.000 --> 00:05:30.560
+uma mensagem pra esse cara, o meu programa vai ficar travado aqui. Por isso que eu
+
+60
+00:05:30.560 --> 00:05:34.960
+digo que essa parada é síncrona. Ele tem que esperar receber o retorno aqui pra
+
+61
+00:05:34.960 --> 00:05:39.840
+ele continuar andando com o meu programa. Então ele trava o meu programa enquanto
+
+62
+00:05:39.840 --> 00:05:44.680
+ele não recebe nenhuma mensagem aqui. Agora partindo do princípio que ele
+
+63
+00:05:44.680 --> 00:05:53.960
+recebeu a mensagem, eu vou falar que essa mensagem aqui é o meu evento.
+
+64
+00:05:53.960 --> 00:05:59.680
+O resultado aqui desse meu evento de uma forma ou de outra. Então eu acho que
+
+65
+00:05:59.680 --> 00:06:07.920
+esse aqui é o meu evento, não. A minha mensagem. Então esse evento tem uma
+
+66
+00:06:07.920 --> 00:06:11.800
+mensagem pra mim. Então eu estou falando o seguinte, pega a mensagem que está
+
+67
+00:06:11.800 --> 00:06:18.520
+dentro desse evento aqui pra mim. E agora eu tenho a mensagem. E a mensagem
+
+68
+00:06:18.520 --> 00:06:25.240
+basicamente aqui pra mim é o resultado do cara. Então eu vou até deixar
+
+69
+00:06:25.240 --> 00:06:30.520
+com uma mensagem mesmo, porque ela é do tipo mensagem, mas agora eu posso fazer
+
+70
+00:06:30.520 --> 00:06:36.520
+alguma validação. Por exemplo, eu vou validar assim. E se a mensagem tiver um
+
+71
+00:06:36.520 --> 00:06:44.200
+no topic partition, tiver algum erro, e esse erro for diferente, se esse
+
+72
+00:06:44.200 --> 00:06:48.800
+erro for diferente de nil, ou seja, se acontecer algum erro, eu vou mandar uma
+
+73
+00:06:48.800 --> 00:06:55.480
+mensagem e vou falar o seguinte. Erro ao enviar.
+
+74
+00:06:55.480 --> 00:07:03.040
+Caso contrário aqui, eu vou falar que a mensagem foi enviada aqui pra gente.
+
+75
+00:07:03.040 --> 00:07:11.560
+Então eu vou colocar fmt, 20ln, vou colocar assim, mensagem enviada. E agora aqui que vem o
+
+76
+00:07:11.560 --> 00:07:18.760
+nosso pulo do gato. Eu vou falar qual que é a mensagem aqui, ponto, opa, ponto
+
+77
+00:07:18.760 --> 00:07:23.680
+topic partition. O que eu estou querendo dizer aqui nesse momento?
+
+78
+00:07:23.680 --> 00:07:31.000
+Vamos lá. Ele mandou a mensagem, a mensagem caiu nesse canal, né. Nesse canal ficou
+
+79
+00:07:31.000 --> 00:07:36.080
+lendo aqui, quando caiu a mensagem, a mensagem foi pra cá, aí eu peguei a
+
+80
+00:07:36.080 --> 00:07:41.600
+mensagem que foi enviada nesse evento, e eu vou ler a mensagem. Se tiver dado um
+
+81
+00:07:41.600 --> 00:07:48.000
+erro aqui nessa mensagem ao enviar, a gente sabe que caiu aqui. Caso contrário, eu
+
+82
+00:07:48.000 --> 00:07:53.760
+quero pegar o resultado que aconteceu, ou seja, pra qual partition essa mensagem foi
+
+83
+00:07:53.760 --> 00:07:57.600
+enviada. Basicamente isso que eu estou querendo saber nesse momento.
+
+84
+00:07:57.600 --> 00:08:02.040
+Então vamos botar essa parada aqui pra rodar, pra entender o que acontece
+
+85
+00:08:02.040 --> 00:08:07.080
+agora aqui pra mim. Então vou rodar essa parada, vamos lá.
+
+86
+00:08:07.080 --> 00:08:13.080
+Pum, mandei. E olha só que muito louco aconteceu aqui pra mim.
+
+87
+00:08:13.080 --> 00:08:25.000
+Ele respondeu mensagem enviada no tópico teste, na partição 1, ok? No offset 1, aqui pra mim.
+
+88
+00:08:25.000 --> 00:08:30.600
+Por que é o offset 1? Porque provavelmente já foi enviado uma mensagem
+
+89
+00:08:30.600 --> 00:08:35.200
+pro offset 0, agora caiu no offset 1. Vamos mandar outra mensagem.
+
+90
+00:08:35.200 --> 00:08:42.400
+Olha só, agora aqui caiu na partição 2, no offset 0. O que significa? Significa que
+
+91
+00:08:42.400 --> 00:08:47.600
+provavelmente é a primeira mensagem que caiu nessa nossa partição 2, né? Ela
+
+92
+00:08:47.600 --> 00:08:53.200
+estava zerada e essa mensagem foi o offset 0. Então galera, o que acontece nesse
+
+93
+00:08:53.200 --> 00:08:59.240
+momento aqui? Você deve perceber que esse trecho de código aqui, no final das
+
+94
+00:08:59.240 --> 00:09:06.720
+contas, é o trecho responsável por pegar o resultado do que aconteceu com o envio
+
+95
+00:09:06.720 --> 00:09:11.520
+dessa mensagem. Então isso aqui que você tem que se ligar.
+
+96
+00:09:11.520 --> 00:09:17.280
+Porém, novamente, como eu digo, da forma como está aqui, não é legal. Por quê?
+
+97
+00:09:17.440 --> 00:09:22.680
+Porque está de forma síncrona. Enquanto não recebemos o resultado, o
+
+98
+00:09:22.680 --> 00:09:29.080
+programa trava. Então isso vai comprometer pra caramba a velocidade, porque
+
+99
+00:09:29.080 --> 00:09:33.120
+ele tem que receber o retorno pra mandar a próxima, receber o retorno pra mandar a
+
+100
+00:09:33.120 --> 00:09:39.360
+próxima. Mas a gente sabe, o programa travou, recebeu a mensagem? Recebeu.
+
+101
+00:09:39.360 --> 00:09:43.560
+Então deixa eu pegar a mensagem desse evento, nessa variável mensagem, e agora
+
+102
+00:09:43.560 --> 00:09:48.640
+aqui eu consigo ter mais informações. Eu posso pegar topic partition, eu posso
+
+103
+00:09:48.640 --> 00:09:52.320
+pegar erro, eu posso falar só qual é a partição, qual é o tópico, qual que é o
+
+104
+00:09:52.320 --> 00:09:57.920
+offset. E aqui nesse caso está sendo string, que ele está retornando naquele
+
+105
+00:09:57.920 --> 00:10:02.640
+padrão ali que a gente está trabalhando. Show de bola, meu povo! Então agora você
+
+106
+00:10:02.640 --> 00:10:08.640
+percebeu que a gente consegue pegar o resultado do que foi enviado ali pra
+
+107
+00:10:08.640 --> 00:10:13.680
+gente. No próximo vídeo, a gente vai dar uma melhorada nessa parada, pra tornar
+
+108
+00:10:13.680 --> 00:10:20.920
+isso assíncrono. E aí a coisa muda de figura, porque ele vai enviando mensagens,
+
+109
+00:10:20.920 --> 00:10:27.320
+e numa outra thread, ele fica recebendo o resultado. E toda vez que der ok o
+
+110
+00:10:27.320 --> 00:10:31.560
+resultado, aí eu posso gravar no banco de dados que foi processado, por exemplo, ou
+
+111
+00:10:31.560 --> 00:10:37.800
+qualquer coisa desse tipo. Então vamos nessa, até o nosso próximo vídeo.
+

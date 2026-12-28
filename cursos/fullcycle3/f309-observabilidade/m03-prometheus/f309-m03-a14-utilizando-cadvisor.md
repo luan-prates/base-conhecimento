@@ -1,0 +1,41 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Observabilidade"
+modulo: "Prometheus"
+aula: 14
+titulo: "Utilizando cAdvisor"
+duracao: "10:22"
+status: transcrita
+conteudo_id: 7164
+video_id: "b7fb1202-90bd-4a7b-8174-1cc4fbbf36ea"
+temas: []
+---
+
+# Utilizando cAdvisor
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Observabilidade](../f309-observabilidade.md) › [Prometheus](f309-m03-prometheus.md)
+
+← [Visão geral do dashboard padrão](../m03-prometheus/f309-m03-a13-visao-geral-do-dashboard-padrao.md) · [Apresentando o Grafana](../m03-prometheus/f309-m03-a15-apresentando-o-grafana.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, tudo bem? Agora a gente vai fazer uma brincadeira aqui, para que nós possamos fazer um monitoramento dos nossos containers docker que estão rodando, legal? E para isso a gente vai utilizar um camarada chamado CatVisor. Vamos dar uma olhada nesse cara aqui? Seguinte, quando eu estou chegando aqui num guide, na própria documentação do Prometheus, falando desse cara aqui, monitoring a docker container matrix using CatVisor. Esse CatVisor basicamente significa container advisor, por isso CatVisor, e ele consegue analisar a utilização dos recursos de performance e tudo mais dos containers que a gente está rodando com o docker. Então a primeira coisa que eu vou fazer aqui, e ele traz aqui para a gente já um exemplo muito claro, é o seguinte, como que a gente faz a configuração desse camarada? Eu já vou copiar aqui, já de cara, na cara dura aqui, para nos ajudar nesse processo, vou colar aqui e aqui ele já tem uma configuração. Somente lembrando uma coisa importantíssima aqui para você, ele utiliza um Redis, provavelmente para pegar um cache, mas isso aqui é super importante, ele está pegando os dados, se você olhar da minha máquina, inclusive os dados de acesso às configurações do docker. Então, provavelmente é com isso que ele vai trabalhar. Eu vou mudar essa porta aqui para 8085, só para, na verdade eu vou
+
+**[01:44]** deixar 8080, é que eu acho que já está utilizado 8080 para algum outro container, mas eu mato todos eles antes de subir, aí já não tem erro. Deixa eu ver, será que eu tenho 8080 utilizado? Deixa eu dar uma olhada aqui. docker ps grep 8080, docker ps-a 8080, é um indinex que já saiu já faz um tempo, só para garantir, docker rm, esse cara aqui, e já era. Show de bola? Então, é o seguinte, a gente vai subir esse cara aqui, vamos ver o que vai acontecer, mas além de subir ele, o que a gente precisa?
+
+**[02:30]** A gente precisa fazer a configuração aqui desse camarada, então eu vou pegar aqui, está vendo, scrape configs, e eu vou adicionar um job aqui no cadvisor, então eu vou adicionar mais um job aqui, que é esse cara aqui, show, e agora vamos botar esses caras aqui para subir. A outra coisa que eu vou precisar, bom, vamos ver, docker compose, app-d, ele está baixando aqui, está criando redis, etc, o prometheus ele não criou, está criando um cadvisor aqui, e está no ar esses camaradas, agora uma coisa é esse cara está no ar, a outra coisa é as configurações dele terem sido aplicadas de forma geral, deixa eu só ver um negócio aqui, está certo, então o que acontece?
+
+**[03:38]** Eu vou chegar aqui no prometheus, vou chegar aqui em status, e a gente vai dar uma olhada aqui em target, e pode ver que ele está trazendo apenas um target aqui do prometheus, a gente não reiniciou esse cara aqui, vamos fazer, é que ele devia pegar, ele só pega rules né, então eu vou fazer o seguinte, docker compose down, mandar esses caras embora, docker compose, app-d, está criando os caras aqui para a gente, show de bola, agora eu vou dar um atualizar, e olha só quem está aparecendo aqui para mim, será que aquela hora tinha aparecido, não tinha percebido? Está aqui ó, o cadvisor ele está pegando aqui as métricas agora aqui então isso aqui é um ponto importante, se eu acessar aqui localhost 2.8080, olha só que maneiro, ele está trazendo aqui o cadvisor com todas as informações que ele quer pegar, então ele traz todo um overview aqui para a gente e tudo mais, de todas as informações em relação à minha máquina, os erros e tudo mais, ele está trazendo todas essas informações para mim, mas Wesley, o que o prometheus tem alguma
+
+**[05:23]** coisa a ver com isso ou qualquer coisa desse tipo? Na realidade, se você acessar localhost 2.8080 e colocar barra métric, deixa eu ver aqui, barra métric, não é só barra métric mesmo, é que ele já está aqui em outro formato, barra métric, olha só que interessante, ele está trazendo todas as informações aqui da minha máquina, então se eu quiser pegar aqui, sei lá, memory, ele mostra o que está sendo utilizado de memory para cache, cara, tem tudo quanto é informação aqui que a gente pode imaginar da minha máquina que está rodando por conta desse cara aqui, no final das contas ele é um exporter aqui que nos ajuda a fazer tudo isso aqui a trabalhar, então a gente está com esse cadvisor e agora se eu for aqui no prometheus em gráfico, eu posso chegar aqui e colocar cadvisor, cadvisor, ele já tem as informações que ele quer trazer, obviamente eu posso utilizar o prefixo container, e eu vou pegar o load average dos últimos 10 segundos, provavelmente ele vai trazer todos os containers que eu tenho aqui, então olha só que maneiro que ele traz aqui para a gente.
+
+**[06:53]** Galera, isso é muito bacana e ele faz aqui, inclusive, essa instância aqui, mostrando qual que é a instância que isso aqui está sendo pego e qual que é sempre o job, porque a gente quer saber qual o job que esse cara está trabalhando. Aqui no site do prometheus, ele traz algumas dicas dinéticas que você pode seguir para fazer algumas perguntas, por exemplo, a utilização do CPU de container com container chamado aqui Redis, por exemplo, então vamos pegar esse cara aqui, por exemplo, a RAID desse cara, então eu vou colocar aqui RAID container, vou dar um executar, opa, veio o result, acho que ele não está nem pegando esse Redis nosso, acho que ele nem deve estar utilizando o Redis por padrão, se não ele já tinha trazido aqui para a gente, vamos ver, deixa eu tirar esse cara aqui, vamos ver qual dos containers que ele está trazendo, aqui metadata, docker, runtime, bom galera, eu não sou um especialista em CADvisor, tem muitas métricas aqui no final das contas para a gente conseguir trazer e botar para rodar, o grande ponto é que com o docker.app-b aqui, a gente consegue fazer miséria e pegar todas aquelas informações que a gente estava buscando.
+
+**[08:24]** Agora, já deu para perceber aqui para vocês que a gente não usa isso aqui, porque é insano fazer isso que a gente está fazendo, vocês têm que concordar comigo, é realmente bem insano, então por conta disso a gente utiliza o Grafana para nos ajudar aí no dia a dia. Maravilha? Pessoal, eu sei que é bastante coisa para ver, principalmente toda essa história aqui de fromQL, QL, as coisas que ele está trazendo aqui para a gente, então ele consegue trazer e fazer todas as buscas e tudo mais aqui para a gente, para a gente conseguir trabalhar, aqui o network, o receiveByte, vamos botar esse cara aqui, vamos dar um execute, e está aqui, utilização de network baseado na interface, e aqui essa interface de rede minha, que está para eu trabalhar com esses dados, essa outra interface, basicamente ele consegue muito a fundo nos dados do meu sistema operacional, até assustador, mas é meio que óbvio que ele já ia fazer isso, porque aqui a gente já acabou colocando tudo que a gente ia dar acesso para ele, então aí as coisas acabaram mudando um pouquinho de figura.
+
+**[09:49]** Legal? Meu povo, era isso que eu queria dar uma mostradinha, somente para você entender como é que funciona adicionar um novo job para a gente trabalhar, e obviamente, obviamente, a gente vai criar também depois um programinha, e esse programinha em Go que a gente vai fazer, a gente vai conseguir expor as métricas e pegar as métricas desse programa, utilizando o Prometheus. Maravilha? Então, um grande abraço para você, tudo de bom, e até o nosso próximo vídeo.
+
+---
+
+← [Visão geral do dashboard padrão](../m03-prometheus/f309-m03-a13-visao-geral-do-dashboard-padrao.md) · [Apresentando o Grafana](../m03-prometheus/f309-m03-a15-apresentando-o-grafana.md) →

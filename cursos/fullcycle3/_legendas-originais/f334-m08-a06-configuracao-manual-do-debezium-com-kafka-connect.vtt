@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.600
+Olá, seja muito bem-vindo a mais uma aula, e na aula de hoje a gente vai configurar o
+
+2
+00:00:08.600 --> 00:00:16.080
+Kafka Connect, porque nas aulas passadas a gente subiu o Kafka, subimos o Kafka Connect,
+
+3
+00:00:16.080 --> 00:00:23.480
+e agora a gente precisa configurar o conector do Debian para escutar do banco de dados que
+
+4
+00:00:23.480 --> 00:00:32.800
+a gente também subiu, então bora lá, o que a gente vai fazer aqui, a gente vai abrir,
+
+5
+00:00:32.800 --> 00:00:38.640
+na verdade eu deixei preparado aqui no postman já, eu vou depois compartilhar com vocês
+
+6
+00:00:38.640 --> 00:00:49.920
+também essa coleção aqui do postman, já deixei aqui prontinho a URL, a request que
+
+7
+00:00:49.920 --> 00:00:57.760
+a gente precisa enviar para o MySQL Debian, para o Kafka Connect para configurar um conector
+
+8
+00:00:57.760 --> 00:01:04.280
+que a gente está chamando aqui de MySQL Debian, se eu não me engano aqui também é possível
+
+9
+00:01:04.280 --> 00:01:12.920
+configurar o AddConnector, MySQL Connector, daria para fazer por aqui também, mas a gente
+
+10
+00:01:12.920 --> 00:01:19.880
+vai usar aqui já esse JSON prontinho que acaba facilitando, tá, então o que tem aqui,
+
+11
+00:01:19.880 --> 00:01:30.080
+o que a gente vai fazer, é um PUT para 8083, lembra que é a porta do nosso querido Kafka
+
+12
+00:01:30.080 --> 00:01:36.520
+Connect, inclusive, só fazendo uma pausa rápida, eu descobri que agora a gente consegue setar o
+
+13
+00:01:36.520 --> 00:01:43.720
+atributo name aqui, que é o project name, então catálogo, por exemplo, a gente poderia fazer isso
+
+14
+00:01:43.720 --> 00:01:51.040
+e aí nessa pasta aqui, a gente não precisaria ter esse nome, então vamos fazer um teste bacana
+
+15
+00:01:51.040 --> 00:02:09.680
+aqui ó, vamos no terminal, cd catálogo-service docker-compose-stop, ok, demora um pouco, porque tem que parar os consumidores de Kafka, etc,
+
+16
+00:02:09.680 --> 00:02:34.120
+docker-compose-rem, sim, beleza, vou sair dessa pasta, o que eu vou fazer, eu vou renomeá-la para só services, e aí aqui a gente vai usar o name, que vai ser catálogo, vamos ver como é que vai ficar,
+
+17
+00:02:34.120 --> 00:02:56.720
+então agora a gente vai entrar em services, docker-compose-up-d, docker-ps, Kafka Connect, vamos ver como é que tá lá no docker-desktop, catálogo, tá vendo, a gente consegue mudar isso aqui, que não é stack name, é project name, poderia rodar com o "-p", também aqui no docker-compose,
+
+18
+00:02:57.720 --> 00:03:25.640
+e aí colocaria esse nome, então a gente não precisa ter essa chance de colocar o nome de uma pasta diferente, como a gente já tinha feito, gambiarra feia, corrigi uma agora, beleza, então o que a gente vai fazer, vamos lar de novo no navegador, vamos dar um refresh aqui, beleza, tá de pé o nosso Kafka Connect, o que a gente vai fazer agora é fazer esse post aqui, esse put para 8083 no recurso connectors, adicionando aqui,
+
+19
+00:03:25.640 --> 00:03:50.240
+você até pode colocar um nome melhor aqui, admin, mais SQL, CDC, tá, e a configuração desse cara, e aí a gente vai colocar connector class, é o connector do division, tasks, quantidade de tarefas para os workers que vão ser assinalados,
+
+20
+00:03:50.240 --> 00:04:12.200
+então eu coloquei um aqui, por simplicidade, se você for levar isso aqui para a produção, eu recomendo dar uma olhada, estudar fundo como isso aqui funciona, key converter, key schemas enable, value converter e o value schemas enable true, aí aqui vem as partes de configuração do banco de dados,
+
+21
+00:04:12.200 --> 00:04:38.560
+então hostname, mais SQL, porque a gente subiu o Kafka Connect e conectou ele na network do banco, do mais SQL, por isso que está assim, porta, usuário, senha, database, server ID, isso aqui é importante, é o ID do server que a gente está configurando, importante não colhida,
+
+22
+00:04:39.120 --> 00:04:58.160
+database, server name, então admin, mais SQL, allow public key retrieval true, database include list, então qual dos esquemas eu quero incluir, no caso a gente está incluindo o único esquema que a gente usa, que é o admin de vídeos,
+
+23
+00:04:58.560 --> 00:05:23.280
+dá para fazer uma inclusão de tabelas também, que é bastante legal, aqui no caso a gente está só incluindo essas aqui, mas na verdade deve ser incluído todas as tabelas, mas as principais são essas, categories, cast members e vídeos, vamos dar uma olhadinha só para ter certeza,
+
+24
+00:05:24.240 --> 00:05:32.160
+cast members, categories, vídeos, faltou o genre,
+
+25
+00:05:32.160 --> 00:05:59.520
+por que não os outros, a gente poderia fazer a introspecção desses caras também, mas como eles são entidades dentro do nosso agregado, a gente está trabalhando com o DDD, é onde a gente precisa que o agregado inteiro, não faz sentido a gente ficar escutando esses caras, porque com certeza vai vir uma modificação aqui nos vídeos também, sempre que vier,
+
+26
+00:05:59.520 --> 00:06:27.200
+do contrário, você vai precisar escutar esses caras, depois disso, database history, as mudanças do nome de dados, para qual tabela que vai, para qual tópico do cárter que vai, e algumas coisinhas aqui, então beleza, vou dar um send aqui, ele retornou created, por que esse conector não existia, se a gente for lá no connect, total connectors,
+
+27
+00:06:29.760 --> 00:06:53.680
+ele, kafka connect, task id, ele não conseguiu se conectar, deixa eu ver, por que ele não conseguiu se conectar, se eu não me engano, era por conta da URL, que está como, vamos ver aqui, docker ps,
+
+28
+00:06:54.640 --> 00:07:01.040
+kafka connect, opa, só que ele está dentro de catálogo, kafka connect né,
+
+29
+00:07:01.040 --> 00:07:26.720
+vamos só ver aqui, catálogo, kafka connect, docker compose, ls, cadê, cd, não, docker compose,
+
+30
+00:07:27.680 --> 00:07:51.200
+vamos ver se a gente mudar aqui, cadê, group id, rest hostname, catálogo, agora não lembro se é com underline ou sem underline, vamos fazer o teste,
+
+31
+00:07:51.840 --> 00:08:15.680
+docker compose stop, docker compose rm, docker compose up-d, vamos ver, beleza,
+
+32
+00:08:16.640 --> 00:08:29.120
+connect, tá, ele não encontrou o connect, vamos ver, está lançando ainda,
+
+33
+00:08:29.120 --> 00:08:44.560
+connect started, vamos ver aqui,
+
+34
+00:08:45.520 --> 00:09:01.040
+failed authentication to mysql database, é por isso que ele está reclamando, network client does not support protocol by server, consider upgrading,
+
+35
+00:09:01.280 --> 00:09:16.560
+a verdade, o que a gente precisa fazer para corrigir esse tipo de problema, vamos lá, para corrigir essa parada, a gente precisa ir até o banco, vamos lá no console,
+
+36
+00:09:17.520 --> 00:09:34.800
+open default console, e aí deixa eu pegar essa queryzinha que eu tenho aqui, e trazer para cá, só que é outer, beleza,
+
+37
+00:09:34.800 --> 00:10:01.840
+então, outer user root, identify with native password by dbz, a gente usa 1,2,3,4,5,6, beleza, ok, modificamos esse cara, agora docker compose restart,
+
+38
+00:10:02.080 --> 00:10:08.240
+vamos ver se ele vai conseguir se conectar corretamente com o banco agora,
+
+39
+00:10:09.840 --> 00:10:16.880
+bom, tive que pausar o áudio aqui, porque vieram de novo gritar na janela, mas enfim, então vamos lá, vamos ver se ele vai agora,
+
+40
+00:10:17.840 --> 00:10:26.240
+pa pa pa, casca connect started, mas vamos ver se vai conectar o nosso cdc,
+
+41
+00:10:28.080 --> 00:10:37.920
+connected to mysql binlog at tal, então, agora funcionou, vamos abrir aqui, running,
+
+42
+00:10:38.160 --> 00:10:49.840
+aí, agora sim, a gente precisou executar essa queryzinha aqui para modificar o root, o nosso usuário, para que ele consiga se conectar daquela maneira,
+
+43
+00:10:49.840 --> 00:11:01.600
+normalmente, o que acontece, normalmente, aqui no postman, a gente não deveria estar usando o root, a gente deveria estar usando o user específico como dbz e a senha dbz,
+
+44
+00:11:01.920 --> 00:11:10.160
+por isso que estava daquele jeito, aqui no caso a gente está usando o root, não use root, mas como era o usuário que a gente tinha configurado aqui,
+
+45
+00:11:10.160 --> 00:11:28.000
+por isso que está assim, então, ok, vamos lá agora fazer um teste, a gente tem aqui, já alguns tópicos, flyway schema e db history,
+
+46
+00:11:28.000 --> 00:11:44.880
+então, a gente vai fazer um teste agora, cadê, data gripe, a gente vai fazer um insert into categories, e aí, vamos colocar aqui todos eles,
+
+47
+00:11:45.760 --> 00:12:05.360
+opa, values, beleza, então, o que a gente vai colocar aqui, id, na verdade, ele é uma string, deixa eu só ver se era isso mesmo, mas acho que era uma string de 32,
+
+48
+00:12:06.320 --> 00:12:27.600
+então, vamos colocar aqui qualquer coisinha, beleza, name, lives, description vai estar vazio, active true, created at now, now, new,
+
+49
+00:12:28.560 --> 00:12:43.760
+beleza, vamos dar aqui o enter, e executar, então, inserimos aqui uma row, se a gente vier aqui até o tópicos novamente, vamos dar um refresh,
+
+50
+00:12:44.480 --> 00:12:56.240
+e agora, está vendo que a gente teve mais um aqui, não dá para eu arrastar isso aqui, dá para eu arrastar isso aqui, e aí veio o de categorias com as mensagens aqui,
+
+51
+00:12:57.440 --> 00:13:10.080
+que eu não sei se ele vai conseguir pegar, porque a mensagem já estava lá, beleza, mas ele já tem uma mensagem, se a gente fizer, vou mudar aqui o identificador,
+
+52
+00:13:10.800 --> 00:13:29.360
+vamos colocar, vou pôr aqui de novo, a gente faz o insert, apareceu aqui a mensagenzinha, e observem que vem bastante informação extraída aqui,
+
+53
+00:13:29.600 --> 00:13:35.280
+a gente vai depois ver como usar essas informações, tá certo?
+
+54
+00:13:35.920 --> 00:13:46.480
+Então, o nosso Kafka Connect já está funcionando bonitamente, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

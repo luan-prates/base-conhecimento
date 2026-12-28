@@ -85,3 +85,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 **Comece por estas:**
 
 - [One Shot e Few Shot](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a04-one-shot-e-few-shot.md) — {Bônus} Prompt Engineering para Devs, 12:39, 7 menções
+
+## Full Cycle 3.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.640
+Salve Dez, beleza? Continuamos essa saga aqui no Key Cloak e na última aula nós fizemos
+
+2
+00:00:04.640 --> 00:00:12.040
+a implementação do login utilizando o DirectGrant ou o ResourceWarner, PasswordCredentials,
+
+3
+00:00:12.040 --> 00:00:20.080
+trava-língua, mais... Agora nessa aula nós vamos implementar o logout. Inclusive até
+
+4
+00:00:20.080 --> 00:00:27.600
+na última aula eu não fiz, a gente poderia incluir aqui o seguinte né, se eu estou lá
+
+5
+00:00:27.600 --> 00:00:32.440
+no Admin e não estou autenticado, ele vai redirecionar para o login. Esses detalhes
+
+6
+00:00:32.440 --> 00:00:40.280
+acho que já ficou bem claro aqui no curso, mas se eu tivesse um RecUser, simplesmente
+
+7
+00:00:40.280 --> 00:00:52.160
+faria lá o redirecting para o Admin e aqui a gente utiliza o ExpectError. Mas como funciona
+
+8
+00:00:52.160 --> 00:01:02.200
+o logout? Claro que para eu que eu consiga fazer a destruição da autenticação do
+
+9
+00:01:02.200 --> 00:01:06.440
+usuário, eu preciso destruir a minha sessão local, isso está embutido, mas agora aqui
+
+10
+00:01:06.440 --> 00:01:14.200
+esse processo de autenticação aqui que a gente fez, ele vai continuar funcionando.
+
+11
+00:01:14.200 --> 00:01:25.360
+Se eu acessar a barra logout, inclusive aqui eu tenho que colocar .user, ele vai fazer
+
+12
+00:01:25.360 --> 00:01:36.080
+o logout. Vamos pegar aqui o browser, vou limpar aqui o meu DevTools, tem que fazer
+
+13
+00:01:36.080 --> 00:01:47.080
+o login aqui novamente. Ao fazer o logout, olha só, ele redirecionou de volta. E no
+
+14
+00:01:47.080 --> 00:01:54.360
+fim das contas, o logout não é só destruir, lá no QCloak, não é somente destruir o
+
+15
+00:01:54.360 --> 00:02:02.640
+cookie lá. Ele vai pegar aquele token access token e vai guardar numa lista de tokens
+
+16
+00:02:02.640 --> 00:02:15.640
+que não estão nem expirados, mas que são inválidos, ou seja, ele foi invalidado. Então
+
+17
+00:02:15.640 --> 00:02:23.360
+esse fluxo aqui, ele não está errado, porém a gente pode fazer um fluxo, já que eu estou
+
+18
+00:02:23.360 --> 00:02:29.600
+escondendo o login do QCloak do usuário, ele nem sabe onde ele está sendo autenticado,
+
+19
+00:02:29.600 --> 00:02:39.680
+eu não. Vou mostrar isso pro usuário também, vou deixar isso aqui comentado como uma forma
+
+20
+00:02:39.680 --> 00:02:50.400
+de lembrar que isso aqui funciona, porém se a gente pegar o refresh token e fazer uma
+
+21
+00:02:50.400 --> 00:02:57.360
+operação de revoke, nós vamos revogar a validade do refresh token, a gente acaba invalidando
+
+22
+00:02:57.360 --> 00:03:07.080
+o id token e o access token. Então nós vamos fazer aqui uma requisição confet,
+
+23
+00:03:07.080 --> 00:03:15.120
+será que o co-pilot vai ajudar? Vamos ver. Não, não ajudou. É, não vou desconsiderar,
+
+24
+00:03:15.120 --> 00:03:23.680
+não vou fazer pouco caso aqui dele não. Na verdade é o protocol openid, porém aqui
+
+25
+00:03:23.680 --> 00:03:36.720
+vai ser a operação de revoke. E nós vamos fazer o uso do método post, com os mesmos
+
+26
+00:03:36.720 --> 00:03:43.080
+headers que a gente já está acostumado aqui, o formal URL encoded, e aí que vem o borg
+
+27
+00:03:43.080 --> 00:03:50.720
+que eu já vou passar direto, que é o clientid, que é o mesmo que a gente usou na nossa autenticação,
+
+28
+00:03:50.720 --> 00:03:59.120
+e o token, que aqui vai ser o refresh token, que a gente vai pegar do usuário, do user
+
+29
+00:03:59.120 --> 00:04:05.200
+que eu estou falando, do user da sessão que vai ser armazenado aqui. Então como ele vai
+
+30
+00:04:05.200 --> 00:04:13.640
+falar que não existe, usa aquela mesma estratégia lá do comentário do TypeScript, e aqui
+
+31
+00:04:13.640 --> 00:04:17.760
+a gente converte já de uma vez, não estou colocando uma variável ali, então isso aqui
+
+32
+00:04:17.760 --> 00:04:30.000
+vai ser assíncrono. Aqui eu recebo uma resposta, a gente até que não está fazendo verificações
+
+33
+00:04:30.000 --> 00:04:36.840
+aqui da resposta que é devolvida, é muito importante que a gente saiba se a resposta
+
+34
+00:04:36.840 --> 00:04:41.960
+está ok, porque eu posso receber uma resposta de erro aqui, e eu não consegui fazer esse
+
+35
+00:04:41.960 --> 00:04:47.960
+revoke. Às vezes esse token que já está até inválido, e a gente tem uma resposta
+
+36
+00:04:47.960 --> 00:04:51.960
+lá do keycloak que o token já está inválido, então não precisaria me preocupar porque
+
+37
+00:04:51.960 --> 00:05:02.280
+já não dá nem para usar mais o refresh token, a gente já estaria já desautenticado.
+
+38
+00:05:02.280 --> 00:05:13.080
+Então fica aqui o disclaimer, verificar se a resposta está ok, que nesse caso aqui
+
+39
+00:05:13.080 --> 00:05:24.200
+a gente não tem nada para usar da resposta em si, mas ainda no final das contas se faz
+
+40
+00:05:24.200 --> 00:05:35.600
+um session destroy, se destrói a sessão, ele vai pedir lá aquela funçãozinha que
+
+41
+00:05:35.600 --> 00:05:41.320
+a gente usou para fazer o destroy, cadê o destroy? A gente já fez isso aqui no curso,
+
+42
+00:05:41.320 --> 00:05:49.680
+vou pegar ela aqui, então se tiver um erro ali ele mostra e tal, e a gente redireciona
+
+43
+00:05:49.680 --> 00:05:58.400
+aqui para a barra login, para poder fazer a autenticação de volta. Então beleza,
+
+44
+00:05:58.400 --> 00:06:03.760
+deixa eu ver se ele atualizou ali bonitinho, maravilha. Então voltando para cá, vamos
+
+45
+00:06:03.760 --> 00:06:10.360
+fazer o login novamente, está aqui o login, então digita o logout, se a gente não sabe
+
+46
+00:06:10.360 --> 00:06:15.600
+o que está acontecendo por detrás, ele redireciona para o login, se eu tentar acessar o admin
+
+47
+00:06:15.600 --> 00:06:23.540
+ele vai voltar para o login, porque eu não estou mais autenticado. Então nós fizemos
+
+48
+00:06:23.540 --> 00:06:29.400
+o revoke, essa operação aqui ela pode ser feita lá no front-end também, é uma operação
+
+49
+00:06:29.400 --> 00:06:36.800
+muito comum quando, por qualquer necessidade, você quer invalidar um token, e esse revoke
+
+50
+00:06:36.800 --> 00:06:43.360
+aqui na verdade ele serve também para o access token, ele é muito útil para o access token,
+
+51
+00:06:43.360 --> 00:06:49.840
+vamos supor que você pegou o access token do Key Cloak e fez alguma operação, mas
+
+52
+00:06:49.840 --> 00:06:56.320
+por questão de segurança você quer destruir, na verdade não é destruir, você quer invalidar
+
+53
+00:06:56.320 --> 00:07:02.600
+aquele access token para que outros não utilizem, você vai gerar um novo ali por questão de
+
+54
+00:07:02.600 --> 00:07:09.400
+segurança, então você vai lá, faz o revoke dele, eu posso passar aqui também, normalmente,
+
+55
+00:07:09.400 --> 00:07:13.680
+pronto, outras pessoas tentarem utilizar, não vão conseguir mais, somente se elas
+
+56
+00:07:13.680 --> 00:07:18.600
+tiverem o meu novo access token, ou se elas tiverem acesso ao meu refresh token, então
+
+57
+00:07:18.600 --> 00:07:27.800
+essa operação é muito usual, em determinados fluxos de comunicação que a gente tem, às
+
+58
+00:07:27.800 --> 00:07:33.720
+vezes eu estou querendo só, muito comum, que você acesse às vezes um endereço,
+
+59
+00:07:33.720 --> 00:07:43.840
+domínio.com, e aí você passa o token JWT, você pode se perguntar, mas tem várias
+
+60
+00:07:43.840 --> 00:07:50.480
+situações que isso é perfeitamente possível, você passa o token aqui, na URL, então isso
+
+61
+00:07:50.480 --> 00:07:55.600
+é muito inseguro, mas você tem que fazer isso para poder trabalhar, e aí logo em seguida
+
+62
+00:07:55.600 --> 00:08:03.200
+que você teve ali o processamento que você queria, faz lá o revoke e mata, por questão
+
+63
+00:08:03.200 --> 00:08:10.640
+de segurança, esse token, foi de bola, então, conseguimos aqui mais um, e eu tenho que tirar
+
+64
+00:08:10.640 --> 00:08:16.600
+essa biblioteca aqui, ficou bem mais simples, 110 linhas apenas, então, finalizamos aqui
+
+65
+00:08:16.600 --> 00:08:23.800
+o fluxo mais fácil que a gente tem, dentro dos fluxos ali do Altiuq, que estão dentro
+
+66
+00:08:23.800 --> 00:08:27.120
+do OpenEDConnect, então pessoal, é isso aí, e até a próxima.
+

@@ -1,0 +1,1374 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.280
+Olá pessoal, tudo bem? Estamos quase chegando ao fim no processo de desenvolvimento do nosso software.
+
+2
+00:00:06.640 --> 00:00:11.080
+Depois disso a gente vai ter o nosso processo de CI, CD e tudo mais,
+
+3
+00:00:11.520 --> 00:00:16.800
+mas o grande ponto aqui é que a parte de desenvolvimento está quase indo embora.
+
+4
+00:00:17.180 --> 00:00:22.200
+O grande ponto que a gente tem que pensar é que quando a gente está trabalhando com multi-threading,
+
+5
+00:00:22.840 --> 00:00:25.000
+nem tudo é tão simples. E por quê?
+
+6
+00:00:25.880 --> 00:00:29.200
+Porque são várias coisas rodando ao mesmo tempo.
+
+7
+00:00:29.580 --> 00:00:33.240
+E muitas vezes essas threads têm que executar o mesmo método.
+
+8
+00:00:33.680 --> 00:00:33.880
+Legal?
+
+9
+00:00:34.280 --> 00:00:38.380
+Mas o grande ponto é que na hora que ela está executando o mesmo método,
+
+10
+00:00:38.780 --> 00:00:39.300
+que é a outra,
+
+11
+00:00:39.640 --> 00:00:41.660
+vou imaginar que eu falo que x é igual a 1.
+
+12
+00:00:42.120 --> 00:00:49.520
+Antes de eu salvar no banco de dados esse x é igual a 1, uma outra thread vai lá e muda para x igual a 2.
+
+13
+00:00:49.680 --> 00:00:54.780
+Então na hora que eu salvo, eu vou estar salvando o valor errado no banco de dados. Consegue entender?
+
+14
+00:00:55.220 --> 00:01:05.840
+Então a race condition é uma situação onde há uma corrida, no final das contas, para quem consegue executar aquele pedaço de código antes.
+
+15
+00:01:06.600 --> 00:01:07.940
+E a gente vai querer evitar
+
+16
+00:01:07.940 --> 00:01:09.780
+porque isso aí
+
+17
+00:01:09.780 --> 00:01:11.980
+pode dar uma zebra danada. Imagina
+
+18
+00:01:11.980 --> 00:01:13.940
+a gente começar a converter um vídeo com ID
+
+19
+00:01:13.940 --> 00:01:16.300
+na hora que a gente vai mudar o status, a gente tá mudando
+
+20
+00:01:16.300 --> 00:01:18.080
+o status do vídeo de outro
+
+21
+00:01:18.080 --> 00:01:20.140
+camarada ou qualquer coisa desse tipo.
+
+22
+00:01:20.580 --> 00:01:21.940
+Então, sem dúvidas, esses
+
+23
+00:01:21.940 --> 00:01:24.160
+tipos de coisa, quando a gente trabalha com thread
+
+24
+00:01:24.160 --> 00:01:26.000
+é realmente chato.
+
+25
+00:01:26.260 --> 00:01:31.960
+A gente já conseguiu minimizar isso ao máximo somente pelo fato de a gente estar trabalhando com channels no Golang.
+
+26
+00:01:32.260 --> 00:01:38.840
+Mas, sem dúvidas, a gente tem que pensar em alguns pontos que, de cara, assim, pra mim,
+
+27
+00:01:39.240 --> 00:01:43.280
+já fica muito claro aonde que a gente vai ter algumas situações como essa.
+
+28
+00:01:43.280 --> 00:01:49.120
+Pra gente fazer isso, com os testes que a gente realizou, parece algo extremamente simples, tá?
+
+29
+00:01:50.100 --> 00:01:54.820
+Mas, quando a gente começa a adicionar mais threads na história, a coisa começa a mudar.
+
+30
+00:02:00.820 --> 00:02:02.960
+Então, somente pra você saber, tá?
+
+31
+00:02:03.120 --> 00:02:07.340
+Aqui tá uma introdução na parte de Race Conditions, tá?
+
+32
+00:02:07.980 --> 00:02:11.500
+E o Go, ele tem um Race Condition Detector, tá?
+
+33
+00:02:11.700 --> 00:02:15.900
+A gente vai utilizar esse camarada aqui, inclusive, pra gente fazer esses testes.
+
+34
+00:02:16.280 --> 00:02:19.340
+Vamos aí direto ao assunto, legal?
+
+35
+00:02:19.960 --> 00:02:24.660
+Parada é o seguinte, eu tenho aqui a mensagem que eu vou querer publicar, legal?
+
+36
+00:02:24.640 --> 00:02:25.760
+Parada é o seguinte, eu tenho aqui a mensagem que eu vou querer publicar, legal?
+
+37
+00:02:29.220 --> 00:02:29.680
+E o grande ponto é que aqui, tá vendo o workers?
+
+38
+00:02:36.980 --> 00:02:37.560
+Eu vou colocar dois workers, ou seja, vão ter, ele vai poder processar até duas mensagens simultaneamente.
+
+39
+00:02:39.000 --> 00:02:39.180
+Mas o que vai acontecer?
+
+40
+00:02:42.000 --> 00:02:42.960
+Na hora que eu estiver processando duas mensagens simultaneamente,
+
+41
+00:02:45.800 --> 00:02:47.800
+eu vou jogar uma terceira mensagem pra ele iniciar o processamento. E o que vai acontecer
+
+42
+00:02:47.800 --> 00:02:49.940
+no meio dessa história é que ele vai estar processando
+
+43
+00:02:49.940 --> 00:02:51.700
+duas quando ele estiver acabando uma
+
+44
+00:02:51.700 --> 00:02:53.620
+e a outra começar a chegar
+
+45
+00:02:53.620 --> 00:02:55.720
+e a outra também
+
+46
+00:02:55.720 --> 00:02:57.920
+estiver alterando os status, vai poder
+
+47
+00:02:57.920 --> 00:02:59.280
+começar a gerar uma loucura.
+
+48
+00:02:59.820 --> 00:03:01.920
+A pior coisa que tem na história
+
+49
+00:03:01.920 --> 00:03:04.060
+de Race Condition é que você não pode
+
+50
+00:03:04.060 --> 00:03:06.660
+imaginar o que vai acontecer.
+
+51
+00:03:06.880 --> 00:03:11.800
+Os resultados são bizarros, eles são, como que eu posso dizer, incalculáveis.
+
+52
+00:03:12.140 --> 00:03:15.900
+Então é por isso que a gente tem que se ligar em relação a parte de Race Condition.
+
+53
+00:03:15.900 --> 00:03:20.200
+Para você fazer isso com Go, é bem simples.
+
+54
+00:03:20.620 --> 00:03:23.600
+Basta você rodar o seguinte comando.
+
+55
+00:03:24.640 --> 00:03:27.120
+Go run e você vai colocar aqui menos
+
+56
+00:03:27.120 --> 00:03:33.560
+race quando você coloca menos race ele vai começar a tentar detectar race
+
+57
+00:03:33.560 --> 00:03:37.880
+conditions que estão acontecendo na hora que você está rodando o nosso código
+
+58
+00:03:37.880 --> 00:03:41.000
+uma coisa que é importante saber como ele vai estar fazendo essa verificação
+
+59
+00:03:41.000 --> 00:03:45.760
+o programa obviamente ele vai ficar muito mais lento. Por outro lado,
+
+60
+00:03:46.020 --> 00:03:47.820
+ele vai conseguir pegar essas
+
+61
+00:03:47.820 --> 00:03:49.960
+paradas aí pra gente e a gente vai
+
+62
+00:03:49.960 --> 00:03:52.020
+tentar entender essas race conditions
+
+63
+00:03:52.020 --> 00:03:53.800
+e como que a gente vai poder resolver
+
+64
+00:03:53.800 --> 00:03:56.080
+cada coisa, legal? Então nesse caso
+
+65
+00:03:56.080 --> 00:03:58.060
+ó, eu tô colocando dois workers apenas
+
+66
+00:03:58.060 --> 00:04:00.240
+eu vou rodar aqui o meu programa
+
+67
+00:04:00.240 --> 00:04:01.900
+server.go, legal?
+
+68
+00:04:02.440 --> 00:04:03.880
+E aqui, o que que eu vou fazer?
+
+69
+00:04:04.300 --> 00:04:07.540
+Eu vou dar um publish em três mensagens, tá?
+
+70
+00:04:07.620 --> 00:04:10.760
+Então eu tenho dois workers, mais três mensagens rodando.
+
+71
+00:04:11.180 --> 00:04:16.740
+E vamos ver o que o Go vai tentar detectar pra gente com essa detector de Erase Condition.
+
+72
+00:04:17.100 --> 00:04:19.140
+Então somente quando eu falar um, dois, três,
+
+73
+00:04:19.460 --> 00:04:23.200
+é que eu tô apertando o botão do mouse três vezes aqui somente pra você saber.
+
+74
+00:04:23.480 --> 00:04:23.940
+Então vamos lá.
+
+75
+00:04:24.300 --> 00:04:25.600
+Uma, duas, três.
+
+76
+00:04:26.000 --> 00:04:32.480
+Comecei a apertar e agora ele vai começar a rodar os meus programas ao mesmo tempo aqui com dois workers
+
+77
+00:04:32.480 --> 00:04:38.800
+e vamos ver o que vai acontecer pra ver se ele pega e se tem alguma situação de race condition.
+
+78
+00:04:39.460 --> 00:04:52.180
+Nossa Wesley, mas não era pra aparecer? como é que funciona tudo isso, da onde que vem, quais são as mensagens que o nosso runtime aqui do Go vai acabar trazendo aqui para a gente.
+
+79
+00:04:52.820 --> 00:04:57.420
+Normalmente, ele coloca uma mensagem como se fosse uma exception, bem grandona aqui.
+
+80
+00:04:57.540 --> 00:05:00.800
+Se ele não der, a gente pode colocar... Opa, já apareceu aqui.
+
+81
+00:05:02.440 --> 00:05:03.160
+Está vendo?
+
+82
+00:05:03.640 --> 00:05:05.240
+Então, olha só que interessante.
+
+83
+00:05:05.800 --> 00:05:09.040
+Ele já achou aqui de cara, ó, um data race, tá?
+
+84
+00:05:09.300 --> 00:05:13.700
+Ou seja, na minha rotina principal, tá rolando um data race, se eu for até o fim aqui.
+
+85
+00:05:15.140 --> 00:05:19.280
+Iniciou pelo meu server.go, que é onde tá rodando, né, a minha função principal.
+
+86
+00:05:19.660 --> 00:05:25.300
+E ele falou que na minha rotina aqui, onde eu tô rodando meu JobWorker, na minha linha 36.
+
+87
+00:05:26.380 --> 00:05:28.080
+Tá? Então, olha só como é
+
+88
+00:05:28.080 --> 00:05:29.940
+que interessante. Na linha 36
+
+89
+00:05:29.940 --> 00:05:31.560
+e depois ele vai dar um Start.
+
+90
+00:05:31.960 --> 00:05:33.920
+E ele detectou aqui também que
+
+91
+00:05:33.920 --> 00:05:35.880
+tem outro DataRace que ele vai trabalhar
+
+92
+00:05:35.880 --> 00:05:37.760
+aqui. Então, vamos tentar olhar
+
+93
+00:05:37.760 --> 00:05:40.080
+esse camarada aqui pra gente tentar entender
+
+94
+00:05:40.080 --> 00:05:41.800
+o que que acontece nessa
+
+95
+00:05:41.800 --> 00:05:43.560
+nossa linha aqui
+
+96
+00:05:43.560 --> 00:05:48.360
+onde que ele tá rodando esse nosso Job Worker aqui.
+
+97
+00:05:48.880 --> 00:05:50.440
+Então vamos lá, deixa eu abaixar aqui.
+
+98
+00:05:51.340 --> 00:05:52.740
+É interessante isso, né pessoal?
+
+99
+00:05:52.860 --> 00:05:57.380
+Senão poderia estar dando um erro e a gente pensa que está tudo ok com o nosso sistema, mas não está.
+
+100
+00:05:57.840 --> 00:06:00.980
+Então eu vou chegar aqui no meu Job Worker, linha aqui 36.
+
+101
+00:06:01.980 --> 00:06:03.700
+E olha só o que ele está fazendo aqui.
+
+102
+00:06:04.220 --> 00:06:06.220
+Ele está provavelmente
+
+103
+00:06:06.220 --> 00:06:08.180
+aqui gerando um ID pra esse
+
+104
+00:06:08.180 --> 00:06:10.120
+cara e em algum
+
+105
+00:06:10.120 --> 00:06:12.180
+momento aqui também que ele vai gerar
+
+106
+00:06:12.180 --> 00:06:14.120
+esse ID, ele vai tá atribuindo um
+
+107
+00:06:14.120 --> 00:06:16.080
+valor, pode estar dando algum problema
+
+108
+00:06:16.080 --> 00:06:17.700
+porque eu atribuo um valor
+
+109
+00:06:17.700 --> 00:06:20.140
+e na hora que eu vou utilizar esse valor logo
+
+110
+00:06:20.140 --> 00:06:22.040
+abaixo, alguém vem e atribui
+
+111
+00:06:22.040 --> 00:06:23.620
+esse valor de novo e vai mudar
+
+112
+00:06:23.620 --> 00:06:26.240
+o valor que eu estava esperando nesse momento.
+
+113
+00:06:26.560 --> 00:06:29.100
+Então é isso que a gente tem que tomar muito cuidado.
+
+114
+00:06:29.540 --> 00:06:34.540
+Como que a gente consegue fazer de uma forma para que quando eu alterar o valor,
+
+115
+00:06:34.540 --> 00:06:41.560
+eu consiga bloquear por algum momento que outros caras modifiquem para eu conseguir trabalhar e fazer qualquer coisa.
+
+116
+00:06:42.020 --> 00:06:45.260
+Isso é totalmente possível a gente conseguir trabalhar,
+
+117
+00:06:45.640 --> 00:06:50.260
+e a gente trabalha com mutex, que é Mutual Exclusion, basicamente.
+
+118
+00:06:50.260 --> 00:06:53.620
+Eu consigo fazer, dar um lock em algum momento,
+
+119
+00:06:54.200 --> 00:06:56.000
+resolver o que eu tenho que resolver,
+
+120
+00:06:56.240 --> 00:07:00.560
+e depois eu dou um unlock para evitar que as outras threads me atrapalhem nesse momento.
+
+121
+00:07:00.860 --> 00:07:01.060
+Legal?
+
+122
+00:07:01.440 --> 00:07:04.340
+Então nesse meu caso aqui, eu vou fazer o seguinte,
+
+123
+00:07:07.040 --> 00:07:20.720
+aqui em cima eu vou criar uma variável, chamada aqui var mutex, e ela vem do pacote sync.mutex, aqui para mim, legal?
+
+124
+00:07:21.200 --> 00:07:29.240
+E agora o que eu vou fazer? Eu vou pegar os principais pontos aqui, onde ele vai atribuir valores que eu vou ter que usar a todo tempo, legal? E agora, o que que eu vou fazer? Eu vou pegar os principais pontos aqui, aonde ele vai atribuir valores que eu vou ter que usar a todo tempo, legal?
+
+125
+00:07:29.760 --> 00:07:38.620
+Por exemplo, na hora que eu vou atribuir uma variável aqui, pra eu conseguir retornar algum valor ou qualquer coisa desse tipo.
+
+126
+00:07:38.620 --> 00:07:46.320
+Então o que que eu vou fazer? Na hora que ele for atribuir esse valor, esse JobServiceVideo, VideoID, para esse camarada aqui,
+
+127
+00:07:46.820 --> 00:07:52.780
+eu vou fazer o seguinte, eu vou dar aqui um mutex.lock, ou seja, eu estou locando esse pedaço,
+
+128
+00:07:52.780 --> 00:08:01.840
+então a partir dessa parte aqui, ninguém consegue executar enquanto essa minha aplicação estiver rodando isso aqui.
+
+129
+00:08:06.500 --> 00:08:11.640
+estiver rodando isso aqui depois que ele conseguir de fato rodar isso aqui atribuir isso nessa variável ou qualquer coisa desse tipo eu posso até rodar um
+
+130
+00:08:11.640 --> 00:08:16.860
+text ponto unlock então a partir desse momento na hora que eu tô rodando essa
+
+131
+00:08:16.860 --> 00:08:22.980
+atribuição legal eu consigo ter esse valor assim impede que eu atribui um
+
+132
+00:08:22.980 --> 00:08:25.400
+valor dando uma marcha ou outro ou
+
+133
+00:08:25.400 --> 00:08:29.540
+qualquer coisa desse tipo outros pontos aqui a gente pode
+
+134
+00:08:29.540 --> 00:08:34.060
+provavelmente encontrar algo parecido por exemplo quando eu vou inserir algo
+
+135
+00:08:34.060 --> 00:08:42.320
+no banco de dados tá vamos tentar olhar aqui job worker 36
+
+136
+00:08:42.320 --> 00:08:48.980
+job manager aqui o job manager chama o JobManager também,
+
+137
+00:08:49.160 --> 00:08:51.440
+provavelmente a gente vai ter que trabalhar com ele aqui.
+
+138
+00:08:52.700 --> 00:08:53.540
+Vamos ver.
+
+139
+00:08:54.940 --> 00:08:59.140
+É, então a gente vai ter que tomar cuidado, na hora que a gente for utilizar esses IDs,
+
+140
+00:09:00.400 --> 00:09:03.420
+eu atribuí um ID, eu vou inserir algo no banco de dados,
+
+141
+00:09:03.560 --> 00:09:06.000
+então nesse caso eu vou preferir, por exemplo,
+
+142
+00:09:06.540 --> 00:09:16.300
+nesse insert video aqui, eu prefiro nesse caso, definitivamente, dar um lock aqui para ninguém poder mexer
+
+143
+00:09:16.300 --> 00:09:20.980
+nesse momento, nesses valores que eu for trabalhar aqui para mim.
+
+144
+00:09:21.080 --> 00:09:24.380
+Eu não preciso nem fazer isso no meu error, no final das contas.
+
+145
+00:09:24.380 --> 00:09:26.600
+No text.unlock aqui para mim. Eu não preciso nem fazer isso no meu erro, no final das contas. mutex.unlock
+
+146
+00:09:26.600 --> 00:09:27.580
+aqui pra mim.
+
+147
+00:09:29.760 --> 00:09:30.580
+Um outro
+
+148
+00:09:30.580 --> 00:09:32.300
+insert que eu devo ter aqui,
+
+149
+00:09:32.840 --> 00:09:34.580
+aqui também. Então eu vou
+
+150
+00:09:34.580 --> 00:09:36.300
+dar um mutex.lock
+
+151
+00:09:36.300 --> 00:09:38.160
+e eu vou dar um
+
+152
+00:09:38.160 --> 00:09:40.580
+mutex.unlock
+
+153
+00:09:41.660 --> 00:09:42.680
+aqui pra mim.
+
+154
+00:09:43.860 --> 00:09:44.420
+Existe mais
+
+155
+00:09:44.420 --> 00:09:45.920
+alguma coisa aqui? Eu acredito
+
+156
+00:09:45.920 --> 00:09:46.460
+que não, né?
+
+157
+00:09:48.220 --> 00:09:49.820
+Agora ele tava falando do
+
+158
+00:09:49.820 --> 00:09:52.120
+meu job manager. O meu job manager
+
+159
+00:09:52.120 --> 00:09:53.920
+é um grande candidato pra eu ter
+
+160
+00:09:53.920 --> 00:09:55.840
+esse tipo de problema. Eu vou até
+
+161
+00:09:55.840 --> 00:09:57.620
+fazer diferente aqui. Eu vou
+
+162
+00:09:57.620 --> 00:09:59.820
+fazer aqui, ó. Eu vou colocar uma mutex aqui.
+
+163
+00:10:03.740 --> 00:10:04.220
+Mutex.
+
+164
+00:10:08.060 --> 00:10:09.700
+Aqui, nessa minha struct, porque daí eu consigo compartilhar
+
+165
+00:10:09.700 --> 00:10:11.600
+isso aqui entre tudo, tá?
+
+166
+00:10:12.060 --> 00:10:13.260
+então o que vai acontecer?
+
+167
+00:10:13.540 --> 00:10:16.000
+deixa eu tirar aqui pra ficar um pouquinho maior
+
+168
+00:10:16.000 --> 00:10:16.860
+aqui pra eu trabalhar
+
+169
+00:10:16.860 --> 00:10:22.080
+o que que acontece é que
+
+170
+00:10:22.080 --> 00:10:24.080
+quando eu vou fazer a minha notificação
+
+171
+00:10:24.680 --> 00:10:25.860
+ele reclamou aqui.
+
+172
+00:10:27.920 --> 00:10:31.480
+Job Manager, Notify Success.
+
+173
+00:10:32.040 --> 00:10:32.900
+Está vendo aqui?
+
+174
+00:10:34.180 --> 00:10:38.240
+Esse cara reclamou aqui no meu Job Manager, no meu processo de notificação.
+
+175
+00:10:38.820 --> 00:10:39.760
+Então o que vai acontecer?
+
+176
+00:10:39.920 --> 00:10:52.500
+Eu vou chegar nesse meu Notify Success e provavelmente o que acontece? Na hora de eu dar um marshal job result, o outro cara pode estar atrapalhando e mudando esse meu job result nesse momento.
+
+177
+00:10:52.840 --> 00:10:54.400
+E daí eu vou ter problema aqui.
+
+178
+00:10:54.400 --> 00:11:05.600
+Então simplesmente eu posso dar um mutex.lock e um mutex ponto unlock
+
+179
+00:11:05.600 --> 00:11:06.760
+aqui pra mim
+
+180
+00:11:06.760 --> 00:11:09.860
+o que mais que eu posso ter
+
+181
+00:11:09.860 --> 00:11:11.020
+de lock e unlock
+
+182
+00:11:11.020 --> 00:11:13.040
+aqui pra mim, notify success
+
+183
+00:11:13.040 --> 00:11:17.600
+acho que é só isso no final das contas
+
+184
+00:11:17.600 --> 00:11:19.500
+e se bobear eu nem preciso desse cara
+
+185
+00:11:19.500 --> 00:11:20.440
+aqui em cima não, viu
+
+186
+00:11:20.440 --> 00:11:23.460
+no meu job manager, vamos ver como é que essa
+
+187
+00:11:23.460 --> 00:11:26.020
+parada vai rodar aqui pessoal. Vamos ver se a gente vai ter
+
+188
+00:11:26.020 --> 00:11:28.120
+algum outro problema rodando
+
+189
+00:11:28.120 --> 00:11:30.400
+com o mutex aqui na nossa aplicação.
+
+190
+00:11:31.140 --> 00:11:32.160
+É complicado isso,
+
+191
+00:11:32.320 --> 00:11:33.680
+pessoal. Não é fácil.
+
+192
+00:11:34.100 --> 00:11:35.960
+Dá trabalho, porque realmente
+
+193
+00:11:35.960 --> 00:11:38.020
+se a gente não tem um recurso como esse
+
+194
+00:11:38.020 --> 00:11:40.020
+aqui na Golang, a gente
+
+195
+00:11:40.020 --> 00:11:42.120
+ia sofrer, porque a gente não
+
+196
+00:11:42.120 --> 00:11:44.060
+tem noção da onde
+
+197
+00:11:44.060 --> 00:11:45.660
+que a gente tá podendo
+
+198
+00:11:45.660 --> 00:11:48.000
+pecar, aonde que as threads estão se
+
+199
+00:11:48.000 --> 00:11:50.240
+emaranhando e trocando os seus valores.
+
+200
+00:11:50.800 --> 00:11:52.080
+Tá? Então eu rodei três
+
+201
+00:11:52.080 --> 00:11:54.080
+vezes aqui novamente e vamos
+
+202
+00:11:54.080 --> 00:11:55.800
+ver se acabou um data race
+
+203
+00:11:55.800 --> 00:11:57.020
+aqui pra gente.
+
+204
+00:11:58.360 --> 00:11:59.980
+Aparentemente até que tá
+
+205
+00:11:59.980 --> 00:12:00.620
+ok, viu?
+
+206
+00:12:02.700 --> 00:12:03.720
+Vamos ver.
+
+207
+00:12:13.780 --> 00:12:14.320
+Ahn... ok, viu? Vamos ver. Encaminhou
+
+208
+00:12:14.320 --> 00:12:14.760
+o message.
+
+209
+00:12:15.960 --> 00:12:18.040
+Galera, não deu data race agora aqui mais
+
+210
+00:12:18.040 --> 00:12:20.520
+pra gente. Eu acho que a gente resolveu
+
+211
+00:12:20.520 --> 00:12:22.320
+finalmente esses nossos problemas.
+
+212
+00:12:23.360 --> 00:12:24.240
+Pelo fato
+
+213
+00:12:24.240 --> 00:12:27.260
+de resolver dessa forma, eu vou tirar essa mutex daqui.
+
+214
+00:12:28.660 --> 00:12:31.240
+Deixa eu só ver se eu não fiz nenhuma besteirinha aqui.
+
+215
+00:12:32.440 --> 00:12:35.080
+E agora, eu vou fazer um pouquinho diferente, tá?
+
+216
+00:12:35.600 --> 00:12:39.900
+Eu vou rodar aqui com mais mensagens.
+
+217
+00:12:40.120 --> 00:12:41.920
+1, 2, 3, 4, 5, 6.
+
+218
+00:12:41.920 --> 00:12:42.120
+Tá?
+
+219
+00:12:43.800 --> 00:12:46.080
+E vamos ver se ele vai rodar algum problema
+
+220
+00:12:46.080 --> 00:12:47.920
+se a gente vai ter algum problema
+
+221
+00:12:47.920 --> 00:12:50.000
+com o Data Arrays aqui pra gente
+
+222
+00:12:50.000 --> 00:12:52.380
+vamos ver
+
+223
+00:12:52.380 --> 00:12:55.980
+e agora
+
+224
+00:12:55.980 --> 00:12:57.880
+nenhum problema, então galera
+
+225
+00:12:57.880 --> 00:13:00.000
+não tem jeito, tem muita coisa que é testar
+
+226
+00:13:00.000 --> 00:13:01.820
+e etc, pelo menos o Go
+
+227
+00:13:01.820 --> 00:13:04.060
+ele tem esse recurso que nos ajuda
+
+228
+00:13:04.060 --> 00:13:06.180
+a linguagem de programação
+
+229
+00:13:06.180 --> 00:13:07.840
+Rust, o compilador
+
+230
+00:13:07.840 --> 00:13:09.800
+dela é muito mais restrito
+
+231
+00:13:09.800 --> 00:13:11.940
+então muitas vezes você nem precisa
+
+232
+00:13:11.940 --> 00:13:14.160
+tentar procurar
+
+233
+00:13:14.160 --> 00:13:15.460
+por race conditions
+
+234
+00:13:15.460 --> 00:13:16.380
+que o próprio
+
+235
+00:13:16.380 --> 00:13:19.860
+o próprio Rust consegue
+
+236
+00:13:19.860 --> 00:13:21.820
+fazer isso pra você e normalmente
+
+237
+00:13:21.820 --> 00:13:24.080
+ele nem deixa compilar se ele ver um código
+
+238
+00:13:24.080 --> 00:13:27.340
+mais ou menos que possa ter esse nível de perigo,
+
+239
+00:13:27.660 --> 00:13:29.860
+então essa é uma grande vantagem que o Rust tem,
+
+240
+00:13:30.200 --> 00:13:33.980
+por outro lado o processo de compilação dele é um pouco mais demorado,
+
+241
+00:13:34.140 --> 00:13:36.720
+bem mais demorado do que o do Go, no final das contas.
+
+242
+00:13:37.680 --> 00:13:42.800
+Então galera, eu acho que rodou, não tivemos problemas aqui de data race acontecendo,
+
+243
+00:13:42.800 --> 00:13:45.580
+então agora eu vou querer fazer um
+
+244
+00:13:45.580 --> 00:13:53.140
+pouquinho diferente ainda agora tá rodando aqui rodou tudo ok
+
+245
+00:13:53.140 --> 00:13:57.340
+eu vou fazer o seguinte eu vou chegar na minha variável de ambiente agora eu vou
+
+246
+00:13:57.340 --> 00:14:01.720
+colocar que cinco workers olha que maneira vou parar aqui a nossa
+
+247
+00:14:01.720 --> 00:14:06.000
+aplicação ea gente vai ter 5 workers trabalhando.
+
+248
+00:14:06.300 --> 00:14:09.660
+E é muito louco porque esses 5 workers, na hora que eles fazem o upload,
+
+249
+00:14:10.040 --> 00:14:14.040
+eles têm 50 threads que eles podem subir para fazer o upload.
+
+250
+00:14:14.040 --> 00:14:19.080
+Então a gente vai ter ali pelo menos 250 uploads simultâneos rolando,
+
+251
+00:14:19.620 --> 00:14:21.840
+fora essas 5 threads rodando.
+
+252
+00:14:21.960 --> 00:14:25.100
+Então assim, vai ser bastante coisa rodando, mas o Go faz isso tranquilamente.
+
+253
+00:14:25.520 --> 00:14:27.720
+O maior problema é que quando você bota muitas threads
+
+254
+00:14:27.720 --> 00:14:31.000
+pra rodar no upload, pode ser que o Google Storage
+
+255
+00:14:31.000 --> 00:14:33.880
+ele possa barrar um pouco as suas conexões, tá?
+
+256
+00:14:34.240 --> 00:14:36.780
+Então, agora aqui, eu vou clicar aqui pra gente
+
+257
+00:14:36.780 --> 00:14:40.860
+15 vezes pra ver o que vai acontecer, tá?
+
+258
+00:14:48.820 --> 00:14:54.780
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15. Vou clicar aqui e vamos ver o que que acontece agora com esse camarada aqui. Lembrando que ele pode ficar um pouquinho mais lento, porque ele tá fazendo o
+
+259
+00:14:54.780 --> 00:15:02.600
+processo de verificação de Erase Condition aqui pra gente. Mas você vai perceber que a gente vai ter um refresh
+
+260
+00:15:02.600 --> 00:15:05.440
+bem mais rápido aqui da tela, porque ele tá fazendo diversas
+
+261
+00:15:05.440 --> 00:15:07.220
+operações ao mesmo tempo, porque
+
+262
+00:15:07.220 --> 00:15:08.380
+basicamente são
+
+263
+00:15:08.380 --> 00:15:11.440
+5 threads fazendo uploads
+
+264
+00:15:11.440 --> 00:15:13.720
+a 50 threads pra cada upload
+
+265
+00:15:13.720 --> 00:15:15.200
+aqui nesse nosso momento
+
+266
+00:15:15.200 --> 00:15:17.040
+então isso aí que é muito maneiro
+
+267
+00:15:17.040 --> 00:15:18.780
+da forma como a gente tá trabalhando
+
+268
+00:15:18.780 --> 00:15:21.340
+então vamos lá, vamos aguardar
+
+269
+00:15:21.340 --> 00:15:23.400
+provavelmente matou
+
+270
+00:15:23.400 --> 00:15:26.360
+o meu sinal aqui, porque estourou um limite de memória,
+
+271
+00:15:26.420 --> 00:15:28.980
+e provavelmente o limite de memória do meu container.
+
+272
+00:15:29.820 --> 00:15:31.540
+Mas, deixa eu subir de novo,
+
+273
+00:15:31.620 --> 00:15:34.400
+se ele não terminou todas as mensagens, ele tem que continuar.
+
+274
+00:15:35.180 --> 00:15:38.160
+Esse é um outro ponto, que daí quando a gente for colocar em produção,
+
+275
+00:15:38.560 --> 00:15:41.660
+a gente vai ajustar os recursos e quantidade de memória
+
+276
+00:15:41.660 --> 00:15:46.640
+que a gente vai dar para o nosso sistema operacional que vai estar rodando no meu container.
+
+277
+00:15:46.860 --> 00:15:47.080
+Legal?
+
+278
+00:15:47.400 --> 00:15:49.540
+O grande ponto é que se o nosso container morrer,
+
+279
+00:15:49.940 --> 00:15:52.020
+não tem problema, quando ele sobe de novo,
+
+280
+00:15:52.180 --> 00:15:53.740
+ele continua de onde ele parou,
+
+281
+00:15:54.160 --> 00:15:56.760
+porque as mensagens estavam em uma fila.
+
+282
+00:15:56.920 --> 00:15:59.980
+Então isso aí para a gente é um dos pontos mais importantes.
+
+283
+00:16:00.400 --> 00:16:03.220
+Isso aí, galera, faz muita diferença.
+
+284
+00:16:03.740 --> 00:16:06.060
+Já pensou se a gente tivesse perdido aquela mensagem?
+
+285
+00:16:06.360 --> 00:16:08.180
+Então não, a gente não perde.
+
+286
+00:16:08.480 --> 00:16:12.180
+Se a gente teve qualquer problema com a mensagem, simplesmente ela está na fila,
+
+287
+00:16:12.420 --> 00:16:15.280
+outra pessoa pode ler e acontecer aqui novamente.
+
+288
+00:16:15.860 --> 00:16:18.680
+A gente está tendo sinal morto aqui diversas vezes,
+
+289
+00:16:19.280 --> 00:16:22.120
+provavelmente é porque pela quantidade de threads,
+
+290
+00:16:22.180 --> 00:16:25.280
+o container que eu estou rodando na minha máquina não está aguentando.
+
+291
+00:16:25.620 --> 00:16:29.320
+Provavelmente eu teria que aumentar a quantidade de memória do meu Docker
+
+292
+00:16:29.320 --> 00:16:31.500
+para ele suportar isso que eu acabei de fazer.
+
+293
+00:16:31.880 --> 00:16:34.000
+Mas vale a nossa tentativa, né?
+
+294
+00:16:34.180 --> 00:16:38.780
+Então está rolando aqui de uma forma ou de outra o nosso sinal.
+
+295
+00:16:38.780 --> 00:16:40.460
+Por enquanto está funcionando.
+
+296
+00:16:40.700 --> 00:16:45.020
+Deixa eu dar uma olhada, inclusive agora aqui, como é que estão as nossas filas.
+
+297
+00:16:45.840 --> 00:16:48.080
+Os vídeos estão recebendo, a gente
+
+298
+00:16:48.080 --> 00:16:50.140
+teve 24 resultados aqui
+
+299
+00:16:50.140 --> 00:16:51.200
+até o momento.
+
+300
+00:16:51.900 --> 00:16:53.940
+E tem 8 vídeos
+
+301
+00:16:53.940 --> 00:16:55.560
+ainda na fila aqui pra gente.
+
+302
+00:16:56.260 --> 00:16:57.660
+Tem 5 agora.
+
+303
+00:16:58.740 --> 00:16:59.940
+Tem 4 vídeos.
+
+304
+00:17:02.000 --> 00:17:03.240
+Vamos aguardar.
+
+305
+00:17:06.780 --> 00:17:08.540
+Se ele ficar muito tempo parado no 4, quer dizer que ele parou de ler, provavelmente
+
+306
+00:17:08.540 --> 00:17:10.740
+o nosso sinal morreu de novo no nosso
+
+307
+00:17:10.740 --> 00:17:12.460
+container, vamos ver aqui
+
+308
+00:17:12.460 --> 00:17:14.620
+não, ele está rolando ainda
+
+309
+00:17:14.620 --> 00:17:16.600
+então provavelmente daqui a pouco vai baixar
+
+310
+00:17:16.600 --> 00:17:17.500
+para 3, 2
+
+311
+00:17:17.500 --> 00:17:20.560
+e 1 até que a gente tenha todos esses nossos
+
+312
+00:17:20.560 --> 00:17:21.560
+resultados
+
+313
+00:17:21.560 --> 00:17:24.260
+vamos aguardar meu povo
+
+314
+00:17:24.260 --> 00:17:26.140
+opa, zerou, quer dizer
+
+315
+00:17:26.140 --> 00:17:27.880
+que ele terminou o nosso trabalho.
+
+316
+00:17:28.340 --> 00:17:30.040
+Pessoal, não teve mais problema
+
+317
+00:17:30.040 --> 00:17:32.020
+de race condition, então de
+
+318
+00:17:32.020 --> 00:17:33.400
+forma geral, tá?
+
+319
+00:17:33.720 --> 00:17:35.840
+A gente tá conseguindo trabalhar.
+
+320
+00:17:36.940 --> 00:17:38.340
+Pessoal, eu realmente
+
+321
+00:17:38.340 --> 00:17:40.020
+tô bem orgulhoso do trabalho que a gente
+
+322
+00:17:40.020 --> 00:17:42.060
+fez aqui. Obviamente, tem
+
+323
+00:17:42.060 --> 00:17:43.720
+muita coisa que dá pra melhorar.
+
+324
+00:17:44.020 --> 00:17:46.600
+Tem muito código que a gente consegue refatorar.
+
+325
+00:17:46.900 --> 00:17:47.960
+O grande ponto aqui
+
+326
+00:17:47.960 --> 00:17:50.240
+não é escrever o melhor código do mundo,
+
+327
+00:17:50.520 --> 00:17:52.180
+mas escrever um código que você
+
+328
+00:17:52.180 --> 00:17:53.700
+consiga entender.
+
+329
+00:17:54.280 --> 00:17:55.940
+E um código que, fundamentalmente,
+
+330
+00:17:56.040 --> 00:17:58.260
+você, inclusive, possa melhorar,
+
+331
+00:17:58.620 --> 00:18:00.260
+brincar e se desafiar
+
+332
+00:18:00.260 --> 00:18:01.840
+durante todo o processo.
+
+333
+00:18:02.260 --> 00:18:04.080
+Então, de fato,
+
+334
+00:18:04.080 --> 00:18:05.340
+eu tô bem feliz que a
+
+335
+00:18:05.340 --> 00:18:08.880
+gente conseguiu botar essa aplicação para rodar e se a gente chegar agora
+
+336
+00:18:08.880 --> 00:18:13.140
+aqui no nosso bucket vamos ver a quantidade de caras que a gente tem aqui
+
+337
+00:18:13.140 --> 00:18:19.300
+de vídeo opa apertei o zoom sem querer olha a quantidade de vídeos aqui
+
+338
+00:18:19.300 --> 00:18:25.200
+tem duas páginas aqui basicamente de vídeos que a gente acabou de subir aqui,
+
+339
+00:18:25.640 --> 00:18:29.000
+todos convertidos bonitinho para o formato que a gente precisa.
+
+340
+00:18:29.400 --> 00:18:33.980
+E o mais bacana é que essas mensagens estão numa fila de resultado,
+
+341
+00:18:34.500 --> 00:18:40.600
+todas deram certinho, porque se tivesse alguma falha, a gente ia ter vídeos que falharam aqui nesse momento.
+
+342
+00:18:41.080 --> 00:18:44.100
+Pessoal, era isso que eu queria te mostrar nesse momento.
+
+343
+00:18:44.100 --> 00:18:46.520
+Um grande abraço e até o nosso próximo.
+

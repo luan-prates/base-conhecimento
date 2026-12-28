@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.360
+Olá pessoal, tudo bem? No nosso vídeo anterior, a gente conseguiu botar para
+
+2
+00:00:05.360 --> 00:00:11.160
+rodar duas versões, ali para a gente, dos nossos deployments e a
+
+3
+00:00:11.160 --> 00:00:16.320
+gente conseguiu ver, inclusive no Kiali, isso aí rodando mais ou menos 50 e 50.
+
+4
+00:00:16.320 --> 00:00:20.560
+A gente colocou também ali na parte do metadata a parte de version,
+
+5
+00:00:20.560 --> 00:00:25.320
+para que a gente consiga ter mais visibilidade ali na hora que a gente está
+
+6
+00:00:25.320 --> 00:00:29.240
+trabalhando no Kiali. Que é mais ou menos isso aqui no final das contas, né?
+
+7
+00:00:29.240 --> 00:00:34.880
+É esse o nosso ponto que a gente acabou chegando, legal?
+
+8
+00:00:34.880 --> 00:00:41.560
+Agora, o negócio é o seguinte pessoal, vamos imaginar que esse cara aqui ó, essa
+
+9
+00:00:41.560 --> 00:00:46.360
+minha versão A, é o meu software que está rodando e essa minha versão B, é um
+
+10
+00:00:46.360 --> 00:00:51.120
+experimento que eu estou fazendo, que eu quero ver como que esse cara se comporta.
+
+11
+00:00:51.120 --> 00:00:55.600
+Então, existe um tipo de deployment, que é chamado de Canary Deploy, o
+
+12
+00:00:55.600 --> 00:00:59.560
+Deploy Canary. O que esse cara faz no final das contas?
+
+13
+00:00:59.560 --> 00:01:04.920
+Ele consegue fazer um split das versões, para que eu consiga controlar a
+
+14
+00:01:04.920 --> 00:01:08.360
+quantidade de tráfico que eu vou mandar para cada versão.
+
+15
+00:01:08.360 --> 00:01:12.760
+Então, nesse meu caso aqui, o que eu quero fazer? Eu quero fazer algo que me
+
+16
+00:01:12.760 --> 00:01:18.720
+ajude a fazer esse split. E se você perceber, o Kubernetes não tem muita
+
+17
+00:01:18.720 --> 00:01:23.080
+ferramenta para você fazer isso. Então, você tem que fazer meio que uma
+
+18
+00:01:23.080 --> 00:01:31.400
+adaptação. Como assim? Vamos imaginar o seguinte, eu vou chegar aqui e eu vou bater
+
+19
+00:01:31.400 --> 00:01:38.600
+aqui, e eu vou falar que esse cara aqui, eu tenho nove réplicas, quer dizer, eu vou
+
+20
+00:01:38.600 --> 00:01:44.160
+colocar que esse cara aqui, eu tenho oito réplicas, legal? E nesse cara aqui, adivinha o que
+
+21
+00:01:44.160 --> 00:01:58.240
+que eu vou fazer? Eu vou falar que nesse cara aqui, opa, eu tenho duas réplicas, ok?
+
+22
+00:01:58.240 --> 00:02:04.240
+Então, o que está acontecendo? Eu vou ter dez pods, sendo que oito da versão A e
+
+23
+00:02:04.240 --> 00:02:09.400
+dois da versão B. Então, vamos fazer isso aqui para a gente botar para rodar.
+
+24
+00:02:09.400 --> 00:02:17.000
+Então, eu vou dar um apply aqui para a gente, e agora eu vou esperar esses pods
+
+25
+00:02:17.000 --> 00:02:23.680
+subirem, getto, então ele está criando esses pods aqui para mim, vai criar dois
+
+26
+00:02:23.680 --> 00:02:28.400
+pods na versão A, na versão B, e oito pods na versão A. Então, vamos aguardar
+
+27
+00:02:28.400 --> 00:02:35.800
+esses caras subirem. Aqui, então eu tenho um pod na versão B, outro pod na
+
+28
+00:02:35.880 --> 00:02:41.880
+versão B, e todos os outros na versão A aqui da minha aplicação. Agora, novamente,
+
+29
+00:02:41.880 --> 00:02:48.400
+eu vou soltar o meu while igual a true, e você vai começar a perceber que, bom, é
+
+30
+00:02:48.400 --> 00:02:52.360
+melhor ver lá no Kiali, porque a gente vai ter uma visualização um pouco melhor em
+
+31
+00:02:52.360 --> 00:02:57.400
+relação a isso. Então, vamos fazer o seguinte, vamos lá no Kiali, vamos aguardar e ver
+
+32
+00:02:57.400 --> 00:03:04.000
+como é que esse cara aqui acaba saindo. Olha só, aqui para a gente. Inclusive, deixa
+
+33
+00:03:04.000 --> 00:03:09.240
+eu só confirmar qual a versão que eu fiz mesmo, tá? Então, em index B eu coloquei
+
+34
+00:03:09.240 --> 00:03:15.720
+duas réplicas, em index A eu coloquei, tá, perfeito. Então, vamos lá. O que que vai
+
+35
+00:03:15.720 --> 00:03:20.520
+começar a acontecer? Mais ou menos isso que a gente está esperando. A gente vai
+
+36
+00:03:20.520 --> 00:03:26.320
+começar a ter mais tráfego para os pods com a versão A, do que para a
+
+37
+00:03:26.320 --> 00:03:32.400
+versão B, ok? Em tese 80-20, que é mais ou menos isso que o Kubernetes, ele vai
+
+38
+00:03:32.400 --> 00:03:38.360
+começar a fazer essa distribuição. Como a distribuição na média é similar,
+
+39
+00:03:38.360 --> 00:03:44.680
+então, em tese, é para eu ter 80% para 20, tá? Nunca vai bater exatamente certinho,
+
+40
+00:03:44.680 --> 00:03:50.800
+mas daqui a pouco você vai ver que vai começar a, ao passar do tempo, você vai
+
+41
+00:03:50.800 --> 00:03:55.800
+começar a perceber que ele vai começar a bater perto de 80% e outro lado, perto de
+
+42
+00:03:55.800 --> 00:04:01.480
+20%. Então, somente de você fazer isso aqui no Kubernetes, você tem uma espécie
+
+43
+00:04:01.480 --> 00:04:06.960
+de deploy canário, né? Porque eu estou conseguindo mandar para uma versão, ó, é
+
+44
+00:04:06.960 --> 00:04:12.720
+20% e 79, porque eu estou conseguindo manter, né, esse meu sistema acessado
+
+45
+00:04:12.720 --> 00:04:17.720
+apenas 20% das vezes e agora eu consigo testar o comportamento desse cara. Se a
+
+46
+00:04:17.720 --> 00:04:25.080
+coisa começar a ficar bacana, estiver ok, eu posso ir mudando, né? Eu posso mudar para
+
+47
+00:04:25.400 --> 00:04:32.760
+70%, 60%, 50% ou até mesmo virar totalmente o jogo aqui para mim, tá? Então, ele
+
+48
+00:04:32.760 --> 00:04:37.560
+sempre vai ter um pouco essa variação, né? Nunca vai ser exato, mas é mais ou menos
+
+49
+00:04:37.560 --> 00:04:42.120
+isso que vai acontecer. Então, esse aí é o nosso principal ponto de quando a gente
+
+50
+00:04:42.120 --> 00:04:48.360
+está fazendo um deploy canário, usando o que a gente tem no Kubernetes e não
+
+51
+00:04:48.360 --> 00:04:53.560
+estamos falando nada de isso, tá? No final das contas, tá? Deixa eu colocar nos
+
+52
+00:04:53.560 --> 00:04:59.080
+últimos cinco minutos. É que não bateu cinco minutos ainda, né? Ele não tem nos
+
+53
+00:04:59.080 --> 00:05:03.040
+últimos dois minutos, senão a gente ia perceber que ele ia ficar mais próximo
+
+54
+00:05:03.040 --> 00:05:06.800
+ainda do tempo que a gente estava imaginando. Então, o grande ponto é o
+
+55
+00:05:06.800 --> 00:05:11.560
+seguinte, com isso a gente consegue ter esses tipos de recursos, mas você
+
+56
+00:05:11.560 --> 00:05:15.800
+concorda comigo que esse negócio cheira um pouquinho de gambiarra? Cheira um
+
+57
+00:05:15.800 --> 00:05:20.120
+pouquinho, né? Porque você fica controlando ali na mão a quantidade somente para você
+
+58
+00:05:20.120 --> 00:05:25.320
+testar. Seria muito legal a gente ter uma forma um pouquinho diferente para a gente
+
+59
+00:05:25.320 --> 00:05:30.360
+conseguir criar esses tipos de deployment, tá? E o Ito, ele tem um recurso
+
+60
+00:05:30.360 --> 00:05:35.280
+especificamente para fazer esses tipos de controle de tráfego. E o mais legal de
+
+61
+00:05:35.280 --> 00:05:39.160
+tudo isso é que para a gente rolar essa parada, a gente tem que ter um virtual
+
+62
+00:05:39.160 --> 00:05:46.080
+service e também a gente tem que ter o quê? Uma destination rule, legal? Então, nos
+
+63
+00:05:46.080 --> 00:05:49.880
+próximos vídeos, a gente vai botar isso aqui para rodar, para ficar um pouquinho
+
+64
+00:05:49.880 --> 00:05:54.160
+mais fácil para a gente trabalhar. Maravilha? Espero que você tenha gostado, até
+
+65
+00:05:54.160 --> 00:05:58.880
+agora tem muita novidade, olha que legal, bateu aí 80-20 mesmo. Então, é isso aí
+
+66
+00:05:58.880 --> 00:06:01.000
+galera!
+

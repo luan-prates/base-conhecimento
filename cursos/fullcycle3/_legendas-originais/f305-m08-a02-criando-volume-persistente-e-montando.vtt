@@ -1,0 +1,514 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.960
+Olá pessoal, tudo bem? Agora que a gente teve uma ideia básica de como que
+
+2
+00:00:04.960 --> 00:00:09.000
+funciona essa história de volumes persistentes, a gente tem a parte estática
+
+3
+00:00:09.000 --> 00:00:12.520
+que a gente pode deixar um pedaço, a gente tem a parte dinâmica que nós
+
+4
+00:00:12.520 --> 00:00:17.080
+conseguimos inclusive utilizar um storage class que fica criando isso pra
+
+5
+00:00:17.080 --> 00:00:20.360
+gente, legal? Se você chegar aqui, por exemplo, no
+
+6
+00:00:20.360 --> 00:00:27.440
+kubectl get storage class, aqui, você vai ver que o
+
+7
+00:00:27.440 --> 00:00:32.800
+storage class padrão aqui pra gente é o rancher.io barra local path.
+
+8
+00:00:32.800 --> 00:00:36.560
+Provavelmente o kind está utilizando esse recurso do rancher, que é uma outra
+
+9
+00:00:36.560 --> 00:00:40.520
+ferramenta que ajuda a gente a gerenciar kubernetes e tudo mais, e está
+
+10
+00:00:40.520 --> 00:00:44.360
+utilizando esse cara aqui chamado local path, que provavelmente ele pega um
+
+11
+00:00:44.360 --> 00:00:49.320
+pedaço do nosso espaço em disco e disponibiliza pra isso aí virar um
+
+12
+00:00:49.320 --> 00:00:54.320
+volume persistente ali no kubernetes, legal? O grande ponto é que isso aqui sempre
+
+13
+00:00:54.440 --> 00:00:59.040
+vai mudar de provedor para provedor, então se você estiver na amazon é um
+
+14
+00:00:59.040 --> 00:01:03.520
+cara, se a gente estiver na digital ocean é outro cara e etc. O grande ponto é que
+
+15
+00:01:03.520 --> 00:01:07.040
+todas as vezes que a gente precisa gerar um volume persistente, a gente tem esse
+
+16
+00:01:07.040 --> 00:01:11.080
+cara aqui que vai gerar isso pra gente. Como que eu posso mostrar que isso é
+
+17
+00:01:11.080 --> 00:01:16.400
+verdade? Olha só que interessante, vou dar um kubectl config get context
+
+18
+00:01:16.400 --> 00:01:21.040
+e eu tenho três contextos aqui, a gente está aqui no nosso kind, eu vou pegar
+
+19
+00:01:21.040 --> 00:01:25.200
+aqui um cluster que eu tô na minha digital ocean, eu vou dar um kubectl
+
+20
+00:01:25.200 --> 00:01:32.240
+config use context, mudei aqui pra digital ocean, se eu der um kubectl get
+
+21
+00:01:32.240 --> 00:01:36.840
+nodes, inclusive aqui, vai aparecer os nodes aqui da minha digital ocean aqui
+
+22
+00:01:36.840 --> 00:01:44.880
+pra mim. Agora olha só que interessante, se eu der um kubectl get storage class,
+
+23
+00:01:44.880 --> 00:01:52.080
+olha só que maneiro que vai aparecer. Nada, porque eu digitei duas vezes get.
+
+24
+00:01:52.080 --> 00:01:58.240
+Olha só que maneiro que vai aparecer, ele vai aparecer que o meu storage class
+
+25
+00:01:58.240 --> 00:02:04.560
+aqui é um DO block storage, ou seja, digital ocean block storage. Isso
+
+26
+00:02:04.560 --> 00:02:10.280
+significa que toda vez que eu fizer uma claim, esse camarada, essa storage class
+
+27
+00:02:10.280 --> 00:02:14.920
+vai ser chamada e essa storage class provavelmente tem uma interface com o
+
+28
+00:02:14.920 --> 00:02:19.560
+sistema de armazenamento da digital ocean, que vai me gerar um disco lá na
+
+29
+00:02:19.560 --> 00:02:24.880
+digital ocean pra mim. Provavelmente se você for no Azure, se
+
+30
+00:02:24.880 --> 00:02:30.680
+você for no GCP, se você for na Amazon, todos esses caras aqui vão ser diferentes
+
+31
+00:02:30.680 --> 00:02:35.600
+de acordo com o seu cloud provider. No kind a gente está utilizando aquele
+
+32
+00:02:35.600 --> 00:02:39.880
+local path, porque a gente está fazendo testes locais, mas você vai perceber que
+
+33
+00:02:39.980 --> 00:02:44.200
+todas as vezes que você pedir um volume externo, por exemplo, utilizando uma
+
+34
+00:02:44.200 --> 00:02:49.920
+digital ocean da vida, uma Amazon e etc, ele vai gerar ali um novo volume, um
+
+35
+00:02:49.920 --> 00:02:54.560
+block storage pra você, pra você guardar esses dados e esse volume vai ser
+
+36
+00:02:54.560 --> 00:03:01.280
+atachado no seu node pra você conseguir trabalhar. Legal? Então isso aí é algo
+
+37
+00:03:01.280 --> 00:03:07.840
+extremamente importantíssimo aí pra você. Deixa eu voltar aqui para o nosso
+
+38
+00:03:07.840 --> 00:03:16.560
+cluster correto, para não sair fazendo besteira nesse aqui da digital ocean.
+
+39
+00:03:16.560 --> 00:03:24.760
+Legal? Então estou aqui, cuboctl, get nodes, estou aqui com o meu kind aqui rodando.
+
+40
+00:03:24.760 --> 00:03:28.680
+Wesley, como que a gente consegue fazer um teste e ver a gente trabalhando com
+
+41
+00:03:28.680 --> 00:03:33.920
+esses esquemas de volumes aqui? Bom, na realidade galera, de certa forma é bem
+
+42
+00:03:33.920 --> 00:03:41.000
+simples. Eu vou até duplicar esse camarada aqui que a gente fez e eu vou
+
+43
+00:03:41.000 --> 00:03:48.520
+chamar ele de PVC, Persistent Volume Claim. A claim é quando você faz a
+
+44
+00:03:48.520 --> 00:03:54.440
+solicitação que você precisa de um determinado volume. Legal? Então o que eu
+
+45
+00:03:54.440 --> 00:04:03.120
+vou fazer? API v1, Persistent Volume Claim aqui, metadata eu vou chamar assim, por
+
+46
+00:04:03.120 --> 00:04:13.800
+exemplo, GoServer PVC. Capacidade, aqui eu não quero colocar por enquanto.
+
+47
+00:04:13.800 --> 00:04:19.400
+Access Modes, eu vou colocar Read, Write Once.
+
+48
+00:04:19.400 --> 00:04:26.640
+Legal? E aqui eu vou colocar Resources e eu vou falar aqui o quanto que eu estou
+
+49
+00:04:26.640 --> 00:04:35.120
+precisando. Requests, eu vou colocar assim, Storage, eu vou falar que eu quero 5GB.
+
+50
+00:04:35.120 --> 00:04:42.520
+Legal? Então é basicamente isso que eu faço galera. Eu vou para o Kubernetes e
+
+51
+00:04:42.520 --> 00:04:46.920
+falo, olha eu estou solicitando, eu estou fazendo uma claim de um volume
+
+52
+00:04:46.920 --> 00:04:52.360
+persistente. O nome desse volume persistente vai ser GoServer PVC, ele vai
+
+53
+00:04:52.360 --> 00:04:59.160
+ser do Access Mode Read, Write Once, eu vou solicitar de recursos 5GB
+
+54
+00:04:59.160 --> 00:05:03.680
+aqui pra ele. Como que eu consigo fazer isso aqui agora?
+
+55
+00:05:03.680 --> 00:05:13.120
+Basicamente eu vou dar um kubectl apply-f k8spvc.yml
+
+56
+00:05:13.560 --> 00:05:20.840
+Faltou apply-f, né? Deixa eu aumentar isso aqui que tá.
+
+57
+00:05:21.680 --> 00:05:28.120
+apply-f e prontinho, criei aqui esse camarada.
+
+58
+00:05:28.120 --> 00:05:35.120
+Agora olha só que interessante, kubectl get-pvc, Persistent Volume Claim, e olha o
+
+59
+00:05:35.120 --> 00:05:39.480
+que ele vai trazer aqui pra mim. Olha só que legal, eu tenho agora já que minha
+
+60
+00:05:39.480 --> 00:05:44.880
+Persistent Volume Claim, GoServer PVC, Pending, o volume está em branco, a
+
+61
+00:05:44.880 --> 00:05:48.520
+capacidade está em branco, o Access Mode está em branco, o Storage Class está
+
+62
+00:05:48.520 --> 00:05:53.040
+Standard, que é aquele Storage Class padrão que a gente trabalhou. Se a gente
+
+63
+00:05:53.040 --> 00:05:57.160
+tiver mais de uma Storage Class, inclusive que a gente quiser trabalhar, a
+
+64
+00:05:57.160 --> 00:06:02.840
+gente pode informar ela aqui, daí ele vai criar baseado no formato daquela
+
+65
+00:06:02.840 --> 00:06:07.840
+Storage Class. A gente não precisa ir tão a fundo aqui nesse detalhe, legal?
+
+66
+00:06:07.840 --> 00:06:14.200
+Wesley, por que está pendente? Porque a gente, nesse momento, a gente não fez uma
+
+67
+00:06:14.200 --> 00:06:22.800
+conexão ainda com esse cara. Olha só, get-storage-class, esse cara aqui, ele
+
+68
+00:06:22.800 --> 00:06:29.280
+fala, como que funciona o binding do volume, né? Como que eu faço o binding do
+
+69
+00:06:29.280 --> 00:06:35.280
+volume que a gente vai trabalhar? E ele fala, eu wait for first consumer, então
+
+70
+00:06:35.280 --> 00:06:40.640
+ao invés dele já sair liberando e esperando, ele espera, ele recebeu o binding e
+
+71
+00:06:40.640 --> 00:06:46.880
+daí ele faz a liberação ali pra gente, tá? Então é basicamente essa a ideia que
+
+72
+00:06:46.880 --> 00:06:51.800
+acontece aqui. E pra gente fazer o binding, a gente vai ter que montar, então, esse
+
+73
+00:06:51.800 --> 00:06:56.560
+nosso volume. Então, olha só o que eu vou fazer, eu vou chegar aqui no nossa
+
+74
+00:06:56.560 --> 00:07:01.040
+aplicação maravilhosa, a gente já tem até uma parte aqui
+
+75
+00:07:01.040 --> 00:07:05.560
+chamada de volumes, que a gente está trabalhando com o config map, e a gente
+
+76
+00:07:05.560 --> 00:07:10.520
+tem aqui volume mount, inclusive. Então, o que eu vou fazer? Olha só o que eu vou
+
+77
+00:07:10.520 --> 00:07:18.360
+fazer, eu vou chegar aqui na minha parte de volumes, vou colocar até aqui em
+
+78
+00:07:18.360 --> 00:07:22.560
+cima pra ficar mais fácil pra gente ler, eu vou colocar esse cara assim, go-server,
+
+79
+00:07:22.560 --> 00:07:30.080
+tem que colocar name, né? Vou colocar go-server-pvc, eu poderia chamar isso
+
+80
+00:07:30.080 --> 00:07:34.680
+aqui de qualquer outro nome, tá? É só o nome que eu estou identificando o nome do
+
+81
+00:07:34.680 --> 00:07:42.560
+meu volume aqui. E aqui eu vou falar que o tipo desse cara aqui é um persistent
+
+82
+00:07:42.560 --> 00:07:48.320
+volume claim, e aqui ele já fala qual que é o claim name aqui pra mim, o claim name
+
+83
+00:07:48.320 --> 00:07:55.280
+vai ser esse cara aqui, go-server-pvc, legal? Eu vou chegar aqui, vou
+
+84
+00:07:55.280 --> 00:08:01.000
+colocar go-server-pvc, é esse cara aqui, então eu tô criando um volume chamado
+
+85
+00:08:01.000 --> 00:08:09.120
+go-server-pvc, cujo esse cara utiliza um persistent volume claim, que tem o nome de
+
+86
+00:08:09.120 --> 00:08:15.880
+go-server-pvc, eu poderia chamar isso aqui de go-server-volume, por exemplo, tá?
+
+87
+00:08:17.120 --> 00:08:22.960
+Poderia, não tem problema nenhum, desde que ele esteja chamando o claim name pvc.
+
+88
+00:08:23.400 --> 00:08:29.480
+Como que eu monto esse volume agora aqui na minha aplicação? A gente tem uma parte
+
+89
+00:08:29.480 --> 00:08:34.040
+ali que a gente chama de volume mount, lembra? Que a gente montou inclusive o
+
+90
+00:08:34.040 --> 00:08:38.720
+nosso config map? Então, nesse volume mount, a única coisa que eu vou fazer, eu vou
+
+91
+00:08:38.720 --> 00:08:43.920
+adicionar mais um, eu vou colocar assim ó, mount path, e eu vou falar, vamos ver,
+
+92
+00:08:43.920 --> 00:08:49.680
+barra go barra pvc, por exemplo, legal? E qual que é o nome do volume que você
+
+93
+00:08:49.680 --> 00:08:56.800
+quer montar aqui? Go-server-volume, legal? Eu quero montar esse go-server-volume
+
+94
+00:08:56.800 --> 00:09:02.600
+nesse endereço, e quando eu chamar esse go-server-volume, ele vai chamar aquele
+
+95
+00:09:02.600 --> 00:09:09.040
+volume do persistent volume claim que a gente acabou criando, legal? Então agora eu
+
+96
+00:09:09.040 --> 00:09:16.160
+vou atualizar o meu deployment, cubectl apply-f, a k8s deployment.yml
+
+97
+00:09:16.160 --> 00:09:21.880
+configurou o meu deployment. Agora, a grande questão é, vamos ver como é que
+
+98
+00:09:21.880 --> 00:09:29.000
+está o nosso persistent volume claim? Vamos ver. Olha agora como a coisa mudou.
+
+99
+00:09:29.000 --> 00:09:36.480
+Ele está aqui, o go-server-pvc, ele está como bound, ou seja, o bound foi realizado, né?
+
+100
+00:09:36.480 --> 00:09:43.880
+O id desse meu volume é esse cara aqui, ele tem a capacidade de 5 gigas, e ele
+
+101
+00:09:43.880 --> 00:09:53.160
+tem read, write, once, o modo que ele tem aqui, legal? Então, essa que é a grande sacada, a
+
+102
+00:09:53.160 --> 00:09:57.620
+gente acabou de montar um volume aqui para a nossa aplicação.
+
+103
+00:09:57.620 --> 00:10:01.840
+Wesley, eu poderia fazer isso no meu MySQL para eu guardar os dados do banco de
+
+104
+00:10:01.840 --> 00:10:07.200
+dados, mesmo que eu possa perder o pod? Sim, você pode fazer, depois a gente vai
+
+105
+00:10:07.200 --> 00:10:13.640
+discutir um pouco mais sobre aplicações que são stateful, como um banco de
+
+106
+00:10:13.640 --> 00:10:18.800
+dados. Apesar dessa nossa aplicação, de forma geral, ser stateless, eu estou montando
+
+107
+00:10:18.800 --> 00:10:24.760
+um volume para a gente conseguir guardar qualquer coisa, e etc, e etc, legal?
+
+108
+00:10:24.760 --> 00:10:34.680
+Agora, o que vai acontecer? Eu vou chegar aqui, vou dar um cubectl get pods, vou
+
+109
+00:10:34.680 --> 00:10:47.880
+pegar esse meu pod aqui, cubectl exec-it, vou entrar nesse meu pod, e se eu
+
+110
+00:10:47.880 --> 00:10:53.320
+entrar aqui, eu tenho uma pasta chamada pvc, pvc, não tem nada dentro, eu vou
+
+111
+00:10:53.320 --> 00:11:01.040
+colocar touch oi, e o meu arquivinho oi foi guardado aqui dentro, show de bola?
+
+112
+00:11:01.040 --> 00:11:07.600
+Agora, o que eu vou fazer? Eu vou dar um cubectl delete pod, e vou remover esse
+
+113
+00:11:07.600 --> 00:11:12.000
+meu pod. Se esse cara não estivesse dentro de um volume persistente, eu ia
+
+114
+00:11:12.000 --> 00:11:17.080
+perder esse meu arquivinho oi, que foi colocado aí dentro, mas o volume que está
+
+115
+00:11:17.080 --> 00:11:21.720
+montado aí dentro é um volume persistente, então isso significa que o
+
+116
+00:11:21.720 --> 00:11:26.800
+próximo pod que entrar vai montar esse volume, e o oi vai ter que estar aí
+
+117
+00:11:26.800 --> 00:11:32.560
+dentro. Então vamos lá, cubectl get pods, vou pegar um novo pod que foi gerado aqui
+
+118
+00:11:32.560 --> 00:11:43.720
+pra mim, vou dar um cubectl exec-it, bash, aí eu vou entrar em pvc, e vamos lá, o meu
+
+119
+00:11:43.720 --> 00:11:50.000
+arquivo oi está aqui dentro ainda. Isso é porque nós estamos trabalhando com
+
+120
+00:11:50.240 --> 00:11:56.480
+volumes aqui no kubernetes. Então se por algum motivo você tem uma
+
+121
+00:11:56.480 --> 00:12:02.640
+aplicação, e essa aplicação ela não pode em hipótese alguma perder essas
+
+122
+00:12:02.640 --> 00:12:07.280
+informações, você pode criar um volume e mandar os dados serem guardados aí.
+
+123
+00:12:07.280 --> 00:12:18.120
+Lembrando que o access mode aqui é de read, write, once, ou seja, outros pods que
+
+124
+00:12:18.120 --> 00:12:24.680
+estiverem em outro node não vão conseguir acessar necessariamente esse
+
+125
+00:12:24.680 --> 00:12:32.280
+cara aí, beleza? Então isso aí é um ponto importantíssimo pra você se ligar, mas a
+
+126
+00:12:32.280 --> 00:12:38.720
+partir de agora você já sabe como trabalhar com o volume, e agora a parada
+
+127
+00:12:38.720 --> 00:12:44.120
+vai chegando num ponto importante, porque nós vamos começar no nosso próximo
+
+128
+00:12:44.120 --> 00:12:53.800
+vídeo a falar sobre stateful sets e pra que que serve essa parada, vamos lá.
+

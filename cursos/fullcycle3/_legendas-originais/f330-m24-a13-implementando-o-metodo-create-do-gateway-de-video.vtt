@@ -1,0 +1,162 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.840
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai
+
+2
+00:00:05.840 --> 00:00:14.340
+criar a implementação do método de create do vídeo
+
+3
+00:00:14.340 --> 00:00:19.440
+gateway. Então, bora lá! Vamos criar aqui uma nova classe chamada
+
+4
+00:00:19.440 --> 00:00:25.760
+DefaultVideoGateway. Diferente dos outros que a gente andou colocando
+
+5
+00:00:25.760 --> 00:00:32.640
+VideoMySQLGateway, esse eu vou deixar DefaultVideoGateway mesmo porque ele vai
+
+6
+00:00:32.640 --> 00:00:38.840
+ter um comportamento a mais do que o do próprio e apenas MySQL. Esse cara
+
+7
+00:00:38.840 --> 00:00:46.080
+ele vai usar do repositório do MySQL para fazer toda a camada de persistência
+
+8
+00:00:46.080 --> 00:00:50.800
+mas ele vai ter também, toda vez que uma alteração acontecer, ele vai publicar uma
+
+9
+00:00:50.800 --> 00:00:55.320
+mensagem no broker do RabbitMQ para que seja notificado o outro microserviço de
+
+10
+00:00:55.320 --> 00:01:00.600
+encoder, como a gente já comentou. Então, ele vai ter umas logiquinhas a mais aí
+
+11
+00:01:00.600 --> 00:01:07.480
+por isso o nome vai mudar. Então, esse cara aqui, RefactorMove, vamos mover ele
+
+12
+00:01:07.480 --> 00:01:12.760
+para fora. DefaultVideoGateway, beleza! E aí ele
+
+13
+00:01:12.760 --> 00:01:18.000
+implementa o VideoGateway. E aí, show de bola!
+
+14
+00:01:18.000 --> 00:01:25.040
+Esse cara, a gente vai precisar do VideoRepository, perfeito!
+
+15
+00:01:25.040 --> 00:01:31.960
+Vamos precisar do construtor. Então, essa receitinha de bolo que a gente já
+
+16
+00:01:31.960 --> 00:01:36.120
+conhece bastante. E a gente vai fazer o primeiro método que é o
+
+17
+00:01:36.120 --> 00:01:41.280
+create aqui. E pela primeira vez a gente não começou com o TDD.
+
+18
+00:01:41.320 --> 00:01:48.520
+É bom observar. Não comecei com o TDD porque a gente vai precisar incluir outros
+
+19
+00:01:48.520 --> 00:01:55.240
+comportamentos como a integração com o Rabbit, entre outros. Então, a gente vai
+
+20
+00:01:55.240 --> 00:01:58.640
+fazer a primeira implementação, depois a gente vai lá fazer um teste. Para vocês
+
+21
+00:01:58.640 --> 00:02:01.160
+também tem essa perspectiva de como é fazer a implementação primeiro e depois
+
+22
+00:02:01.160 --> 00:02:04.760
+voltar a fazer um teste sem seguir o TDD.
+
+23
+00:02:05.320 --> 00:02:13.320
+Bom, beleza! Então, aqui eu já chamei o Save, só que eu vou fazer um
+
+24
+00:02:13.320 --> 00:02:17.680
+cara diferente aqui, que é colocar o Transactional aqui.
+
+25
+00:02:17.680 --> 00:02:30.000
+Opa, Transactional do Spring aqui. Esse cara eu vou, basicamente, colocar ele no
+
+26
+00:02:30.000 --> 00:02:33.960
+escopo maior do que apenas no Repository, que normalmente aqui no
+
+27
+00:02:33.960 --> 00:02:39.360
+Repository do Spring, ele já vem declarado com os Transactional pra gente.
+
+28
+00:02:39.360 --> 00:02:42.520
+Então, a gente não precisa declarar. Só que como eu quero que o escopo
+
+29
+00:02:42.520 --> 00:02:47.520
+transacional seja um escopo maior do que apenas o da persistência. Então, eu vou
+
+30
+00:02:47.520 --> 00:02:52.360
+tentar persistir primeiro, depois eu vou mandar mensagem para o broker e depois eu
+
+31
+00:02:52.360 --> 00:02:57.280
+vou cometer a transação. Se der um problema na hora de mandar para o
+
+32
+00:02:57.280 --> 00:03:01.200
+broker a mensagem, ele vai dar rollback na transação. Então, ele vai ficar um pouco,
+
+33
+00:03:01.200 --> 00:03:09.880
+vai ficar com uma, meio que junto, atômico. Essa é a palavra, atômico.
+
+34
+00:03:09.880 --> 00:03:15.800
+Então, beleza! Esse é o nosso create por hora. A gente vai implementar os
+
+35
+00:03:15.800 --> 00:03:20.760
+outros também. Depois a gente vai vir e adicionar a nossa
+
+36
+00:03:20.760 --> 00:03:25.280
+querida interação com o Rabbit. Ok? Então, não tem muito segredo. A gente está
+
+37
+00:03:25.280 --> 00:03:31.200
+chamando o vídeo JPA Entity From, convertendo ele para o JPA Entity. Depois do que
+
+38
+00:03:31.200 --> 00:03:35.600
+voltar nesse save, a gente volta para um agregado para devolver para a nossa
+
+39
+00:03:35.600 --> 00:03:38.080
+camada e manter a compatibilidade de interfaces.
+
+40
+00:03:38.080 --> 00:03:44.960
+Então, é isso! Espero que vocês tenham gostado. Vejo vocês na próxima aula!
+

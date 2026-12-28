@@ -1,0 +1,962 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.440
+Olá pessoal, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje, eu vou
+
+2
+00:00:06.440 --> 00:00:13.600
+apresentar aqui pra vocês um pouquinho, né, o básico, os conceitos base do Elasticsearch
+
+3
+00:00:13.600 --> 00:00:20.640
+e a gente vai brincar com ele através da sua API REST, né, via Postman. Vamos brincar
+
+4
+00:00:20.640 --> 00:00:25.200
+um pouquinho pra entender, né, colocar na prática aqui o que eu tô falando. Então,
+
+5
+00:00:25.200 --> 00:00:32.200
+bora lá, né. Então, vamos começar pelo básico do básico, que é como o Elasticsearch
+
+6
+00:00:32.200 --> 00:00:39.360
+se comporta e como ele estrutura os dados, tá bom? O Elasticsearch, ele é um banco
+
+7
+00:00:39.360 --> 00:00:50.840
+não-relacional, tá, ele se estrutura internamente através de shards, né, que são, primeiro,
+
+8
+00:00:50.840 --> 00:00:59.240
+eles se estruturam através de índices, né, então, o índice é um grupo lógico
+
+9
+00:00:59.240 --> 00:01:06.280
+de documentos, né, então vamos ter, por exemplo, o índice de categorias, o índice
+
+10
+00:01:06.280 --> 00:01:15.080
+de vídeos, o índice de gêneros, né, então é um grupo lógico de dados. E, além do
+
+11
+00:01:15.080 --> 00:01:21.000
+índice, né, o Elasticsearch quebra esses índices em shards, né, como vocês podem
+
+12
+00:01:21.000 --> 00:01:27.520
+ver aqui. Então, é uma forma dele dividir esse grupo de dados em pequenos grupos pra
+
+13
+00:01:27.520 --> 00:01:35.440
+que ele consiga trabalhar horizontalmente, né, ou seja, ele consiga trabalhar com múltiplas
+
+14
+00:01:35.440 --> 00:01:42.560
+máquinas trabalhando num mesmo índice, então isso ajuda na escalabilidade do Elasticsearch
+
+15
+00:01:42.560 --> 00:01:56.920
+e que facilite também a parte de replicação desses pequenos caras, né, e também de recuperação
+
+16
+00:01:56.920 --> 00:02:03.560
+de falhas, né, então, por exemplo, se uma máquina cair, é mais rápido pra eu recuperar
+
+17
+00:02:03.560 --> 00:02:11.960
+o meu Elasticsearch desse desastre, né, disaster recovery, porque eu tenho pequenos
+
+18
+00:02:11.960 --> 00:02:18.920
+blocos de dados cujo eu consigo replicar de maneira mais rápida e consigo fazer com que
+
+19
+00:02:18.920 --> 00:02:23.720
+o meu cluster se recupere consequentemente de maneira mais rápida, então, por exemplo,
+
+20
+00:02:23.720 --> 00:02:30.880
+se eu perdi aqui o nó ES01, né, que ele perdeu, vamos usar o exemplo do ES03 aqui
+
+21
+00:02:30.880 --> 00:02:36.560
+que tem menos caras, né, então, perdi o nó ES03, eu vou precisar subir uma nova máquina,
+
+22
+00:02:36.560 --> 00:02:44.000
+o ES04, o ES03.1, sei lá, e eu vou precisar replicar apenas esses campos, então, castmembers
+
+23
+00:02:44.000 --> 00:02:54.520
+charge 3, videos charge 3, castmembers replica 1 e videos replica 1, então, ele já tá quebrado,
+
+24
+00:02:54.520 --> 00:02:58.200
+né, agora imagina se eu não tivesse esse conceito do charge, eu teria que replicar
+
+25
+00:02:58.200 --> 00:03:06.400
+o índice inteiro de vídeos e o índice inteiro de castmembers, o que pode levar muito tempo,
+
+26
+00:03:06.400 --> 00:03:10.920
+né, se eu tiver muitos vídeos, por exemplo, se eu tiver muitos castmembers, por exemplo,
+
+27
+00:03:10.920 --> 00:03:17.080
+então aqui eu só recupero uma, perco e recupero uma partezinha dele, né, um charge e um charge
+
+28
+00:03:17.080 --> 00:03:26.440
+réplica, né, então, é isso, índice, é o grande, a grande pasta, o grande aglomerado
+
+29
+00:03:26.440 --> 00:03:32.800
+de documentos que pertence a uma mesma categoria, né, um dado que pertence a um mesmo tipo,
+
+30
+00:03:32.800 --> 00:03:38.240
+além do índice, o que é o relincharge, que são pequenos grupos desse dado, e, além
+
+31
+00:03:38.240 --> 00:03:43.680
+dos charges, a gente ainda tem os replicacharges, né, que é, pra cada um desses charges, a
+
+32
+00:03:43.680 --> 00:03:47.800
+gente consegue configurar quantas réplicas a gente chega e tenha, e o Elasticsearch vai
+
+33
+00:03:47.800 --> 00:03:53.120
+distribuir essas réplicas nos nossos nós, em cada máquina, pra que a gente tenha uma
+
+34
+00:03:53.120 --> 00:03:57.360
+redundância dos dados e que a gente não perca todos os dados caso aconteça alguma
+
+35
+00:03:57.360 --> 00:04:04.160
+coisa catastrófica, né, então, isso é extremamente importante.
+
+36
+00:04:04.160 --> 00:04:09.200
+Cada máquina aqui, se conversa uma com a outra, né, então, se você, por exemplo,
+
+37
+00:04:09.200 --> 00:04:14.760
+está usando um client HTTP, que se comunica com um node, e você está pedindo um dado
+
+38
+00:04:14.760 --> 00:04:19.240
+que o Elasticsearch sabe que está num charge em outro node, ele redireciona pra aquele
+
+39
+00:04:19.240 --> 00:04:26.040
+node que sabe responder a tua pergunta e devolve esses dados, né.
+
+40
+00:04:26.040 --> 00:04:33.840
+A quantidade de charges é importante num cluster de Elasticsearch, né, ir pra um índice,
+
+41
+00:04:33.840 --> 00:04:40.000
+porque a quantidade de charges é o que permite que o Elasticsearch tenha um throughput de
+
+42
+00:04:40.000 --> 00:04:46.800
+escrita e leitura maior, né, mas como as réplicas também ajudam no conceito da leitura,
+
+43
+00:04:46.800 --> 00:04:53.120
+em focar na escrita aqui, né, então, imagina, se eu tivesse um único índicezão grande
+
+44
+00:04:53.120 --> 00:04:59.200
+numa única máquina, a quantidade de throughput, né, a quantidade de dado que eu poderia escrever
+
+45
+00:04:59.200 --> 00:05:02.880
+nessa máquina fica muito limitado, correto?
+
+46
+00:05:02.880 --> 00:05:09.160
+Como eu reparti esse meu índice grande em vários pequenos blocos, eu consigo distribuir
+
+47
+00:05:09.160 --> 00:05:14.720
+a escrita em cada uma dessas máquinas, né, ou seja, se eu conseguir escrever um X, agora
+
+48
+00:05:14.720 --> 00:05:19.880
+eu consigo escrever 3X, né, consigo escrever 3 vezes mais, então, a quantidade de charges
+
+49
+00:05:19.880 --> 00:05:25.000
+é importante por conta disso, e a quantidade de réplicas por charge também é importante
+
+50
+00:05:25.000 --> 00:05:32.760
+porque ajuda ainda mais na leitura dos dados, inclusive, né, então, eu escrevo em 3, mas
+
+51
+00:05:32.760 --> 00:05:38.320
+consigo ler em 6, né, que esses dados estão replicados aí, claro, tem que levar em conta
+
+52
+00:05:38.320 --> 00:05:46.360
+um pouquinho de consistência eventual, né, mas é uma maneira da gente conseguir uma
+
+53
+00:05:46.360 --> 00:05:54.720
+escala muito boa aqui com o Elasticsearch, legal, então, vamos aqui falar um pouquinho
+
+54
+00:05:54.720 --> 00:06:00.120
+dos types, né, então, o Elasticsearch é um banco não relacional, né, a gente passa
+
+55
+00:06:00.120 --> 00:06:08.280
+pra ele um JSON, e ele armazena esse cara, e pra cada documento que ele armazena, ele
+
+56
+00:06:08.280 --> 00:06:15.440
+analisa os campos, né, e se esse campo é um novo campo que você está tentando persistir,
+
+57
+00:06:15.440 --> 00:06:20.560
+ele tem que identificar o número, tem que identificar o tipo deste campo, e aí ele
+
+58
+00:06:20.560 --> 00:06:29.720
+faz um mapping dinâmico por debaixo dos planos, mas pra saber quais os campos existem em cada
+
+59
+00:06:29.720 --> 00:06:34.280
+documento, naquele índice, e quais os tipos desses campos, né, então, a gente vai ver
+
+60
+00:06:34.280 --> 00:06:39.640
+isso na prática já, mas vamos aqui focar um pouquinho nos tipos, os tipos principais,
+
+61
+00:06:39.640 --> 00:06:44.120
+né, na verdade, então, numérico, date e booleano, eu não vou nem comentar, esses
+
+62
+00:06:44.120 --> 00:06:48.320
+aqui são bem óbvios, né, então numérico é integer, long, float, double, né, possui
+
+63
+00:06:48.320 --> 00:06:55.040
+subtipos aqui, date é para datas, que permite a gente buscar por intervalos, etc, e booleano
+
+64
+00:06:55.040 --> 00:06:56.040
+é true ou false.
+
+65
+00:06:56.040 --> 00:07:00.480
+Um conceito importante que a gente precisa ter sobre os types são sobre esses dois primeiros
+
+66
+00:07:00.480 --> 00:07:06.440
+campos aqui, que confunde muita gente, inclusive eu já fiquei muito confuso por conta disso,
+
+67
+00:07:06.440 --> 00:07:10.800
+mas a gente vai ver também na prática isso quando for codificar o impacto que gera esses
+
+68
+00:07:10.800 --> 00:07:17.320
+dois campos aqui, tá, mas é basicamente o seguinte, então, o tipo text, ele é usado
+
+69
+00:07:17.320 --> 00:07:27.160
+pra busca, busca textual mesmo, onde a gente pode buscar por conteúdo parcial ou completo,
+
+70
+00:07:27.160 --> 00:07:33.280
+então, por exemplo, a gente indexa um campo nome, um campo descrição, como text permite
+
+71
+00:07:33.280 --> 00:07:37.320
+que a gente busque, vai de uma descrição comprida, Lorem, isso, não sei o que, eu
+
+72
+00:07:37.320 --> 00:07:43.560
+digitar Lorem, vai aparecer lá todos os que dão match com Lorem, né, porque ele justamente
+
+73
+00:07:43.560 --> 00:07:53.400
+tokenizou cada palavra, cada letra ali, e ele sabe fazer essa busca reversa aí, então
+
+74
+00:07:53.400 --> 00:08:00.360
+é pra isso que funciona o tipo text, tá, no Elasticsearch, no Lucini, que é a engine
+
+75
+00:08:00.360 --> 00:08:06.760
+por debaixo do Elasticsearch, principalmente, ele, esses dois tipos text e keyword são
+
+76
+00:08:06.760 --> 00:08:14.440
+ultra importantes, porque o text é justamente pra isso, pra essa busca textual, o keyword
+
+77
+00:08:14.440 --> 00:08:19.200
+ele é diferente, o keyword é usado como uma semântica de palavra-chave, então, por
+
+78
+00:08:19.200 --> 00:08:26.200
+exemplo, um nome, se for só como keyword e não como text, eu não consigo buscar,
+
+79
+00:08:26.200 --> 00:08:31.680
+por exemplo, Gabriel com G minúsculo, eu precisaria usar o G maiúsculo, porque o keyword
+
+80
+00:08:31.680 --> 00:08:38.800
+ele faz o match exato, o termo palavra-chave vem por isso, porque ele faz o match exato,
+
+81
+00:08:38.800 --> 00:08:45.360
+então ele é bom pra tags, pra edis, então, tudo que é texto, mas que você precisa fazer
+
+82
+00:08:45.360 --> 00:08:52.320
+o match exato é como keyword, e além, só no keyword, só com o tipo keyword eu consigo
+
+83
+00:08:52.320 --> 00:09:01.400
+fazer, por exemplo, ordenação e agregação dos dados, vocês vão ver que o campo name
+
+84
+00:09:01.400 --> 00:09:08.760
+da categoria, do gênero, do cast member, ele vai precisar ser mapeado como dois tipos,
+
+85
+00:09:08.760 --> 00:09:14.600
+então o Elasticsearch também permite isso, você dar dois tipos pra um campo, claro que
+
+86
+00:09:14.600 --> 00:09:23.080
+você não dá dois tipos simplesmente assim, você precisa dar o tipo padrão e aí você
+
+87
+00:09:23.080 --> 00:09:30.360
+concatena um sufixo ou um prefixo, você pega esse atributo e concatena algum valor e dá
+
+88
+00:09:30.360 --> 00:09:35.560
+um novo tipo pra esse valor, então, por exemplo, o name por padrão vai ser text, pra gente
+
+89
+00:09:35.560 --> 00:09:43.480
+poder buscar por Gabriel minúsculo, buscar por Gab e retornar, aulas, buscar só por
+
+90
+00:09:43.480 --> 00:09:50.400
+um trecho, e aí vai ter aulas.keyword, que é a versão desse name, e.keyword, que é
+
+91
+00:09:50.400 --> 00:09:56.160
+a versão desse atributo, mas de forma palavra-chave, pra que a gente possa usar esse.keyword pra
+
+92
+00:09:56.160 --> 00:10:02.520
+trazer ordenação, pra trazer agregação, etc, então, é um conceito importante.
+
+93
+00:10:02.520 --> 00:10:11.840
+E por último, indexes e mapping types, pra gente entender um pouquinho, nas versões
+
+94
+00:10:11.840 --> 00:10:18.600
+antigas, antes das 6, principalmente antes das 7, porque a partir das 6 foi deprecado,
+
+95
+00:10:18.600 --> 00:10:24.560
+e a partir das 7 teve menos suporte ainda, antigamente a gente tinha um index macro,
+
+96
+00:10:24.560 --> 00:10:30.200
+um index grandão, como por exemplo o codeflix, que é o nome do nosso projeto, e aí dentro
+
+97
+00:10:30.200 --> 00:10:35.600
+desse index existiam vários documentos de características diferentes, mas que eles
+
+98
+00:10:35.600 --> 00:10:43.880
+tinham um atributo, que era um atributo usado por trás dos panos, pelo elasticsearch, que
+
+99
+00:10:43.880 --> 00:10:49.040
+era o tipo desse cara, então, na hora que você manipulava, você colocava barra o nome
+
+100
+00:10:49.040 --> 00:10:56.720
+do index, então por exemplo, barra codeflix, barra categories, barra id, então você tinha
+
+101
+00:10:56.720 --> 00:11:01.880
+esse categories na frente, que era o type dele, e aí você poderia ter vários, então
+
+102
+00:11:02.200 --> 00:11:07.800
+categorias, gêneros, vídeos, estaria tudo dentro do mesmo index, mas com types diferentes,
+
+103
+00:11:07.800 --> 00:11:15.000
+como se o type fosse a classe a qual aquele cara pertence, pensando ali num polimorfismo,
+
+104
+00:11:15.000 --> 00:11:21.680
+pensando num suporte a várias classes, vários tipos diferentes, esse era o conceito por
+
+105
+00:11:21.680 --> 00:11:23.200
+trás dos panos.
+
+106
+00:11:23.200 --> 00:11:29.240
+A partir dos 7, então, isso foi deprecado total, bem não recomendado, e a recomendação
+
+107
+00:11:29.240 --> 00:11:35.760
+agora é você ter um index por tipo de documento, então por exemplo, a gente vai ter um index
+
+108
+00:11:35.760 --> 00:11:40.560
+por categoria, um index para categoria, um index para gênero, um index para castmember
+
+109
+00:11:40.560 --> 00:11:45.680
+e um index para vídeos, tá bom?
+
+110
+00:11:45.680 --> 00:11:51.640
+Além disso, é importante dizer, que assim, como eu falei pra vocês na parte dos types
+
+111
+00:11:51.640 --> 00:11:58.520
+aqui, o elasticsearch, ele suporta você fazer uma configuração dos tipos manualmente,
+
+112
+00:11:58.520 --> 00:12:03.880
+mas ele também suporta a configuração dos tipos dinamicamente, então, você envia
+
+113
+00:12:03.880 --> 00:12:08.560
+o documento pra ele, sem falar quais são os tipos, e ele vai tentar fazer a melhor
+
+114
+00:12:08.560 --> 00:12:15.320
+adivinhação dos tipos dele, e vai armazenar como aquilo, se ele adivinhar uma forma errada,
+
+115
+00:12:15.320 --> 00:12:19.600
+a gente tá lascado, porque se precisar mudar, a gente vai precisar basicamente, mudar é
+
+116
+00:12:19.600 --> 00:12:25.960
+fácil, mas ter que ficar reindexando aquele nosso índice, e isso é custoso, porque se
+
+117
+00:12:25.960 --> 00:12:32.920
+copiar todos os valores, passar pra um novo índice, com os novos mapping types.
+
+118
+00:12:32.920 --> 00:12:38.560
+Além da forma dinâmica, o elasticsearch também suporta uma configuração fixa, sendo ela
+
+119
+00:12:38.560 --> 00:12:44.040
+estrita ou não, a configuração do mapping type strict, é basicamente, se você enviar
+
+120
+00:12:44.040 --> 00:12:47.080
+um atributo novo, qual ele não conhece, ele vai retornar um erro, ele não vai deixar
+
+121
+00:12:47.080 --> 00:12:53.240
+você indexar aquele documento, ou, se ele for não estrito, se ele só não for dinâmico,
+
+122
+00:12:53.400 --> 00:12:59.520
+ele vai indexar, só que ele vai ignorar esses novos campos que ele não conhece, quer dizer,
+
+123
+00:12:59.520 --> 00:13:05.280
+ele vai salvar aquele cara, mas ele não vai indexar esses novos campos que ele não conhece.
+
+124
+00:13:05.280 --> 00:13:10.400
+É basicamente isso, agora a gente pode vir pro Postman aqui, rapidinho, pra vocês verem
+
+125
+00:13:10.400 --> 00:13:16.520
+na prática esses conceitos, então, a gente tem aqui o nosso cluster de pé, a gente subiu
+
+126
+00:13:16.520 --> 00:13:23.880
+na aula anterior, o cluster se chama CodeFlix, e esse nó é o ES01, e a gente pode aqui
+
+127
+00:13:23.880 --> 00:13:30.000
+fazer um count de documentos, e ele não tem nada de documentos, nem charge, ele tá totalmente
+
+128
+00:13:30.000 --> 00:13:31.000
+limpo.
+
+129
+00:13:31.000 --> 00:13:35.560
+Então, o que que a gente vai fazer aqui, a gente vai criar um índice, eu tenho aqui
+
+130
+00:13:35.560 --> 00:13:42.280
+já a minha coleção, já meio bonitinha, depois eu posso compartilhar com vocês, mas
+
+131
+00:13:42.280 --> 00:13:43.960
+como que cria o índice?
+
+132
+00:13:43.960 --> 00:13:50.600
+HTTP, localhost, porta do Elasticsearch, barra Categories, barra o nome do índice, então
+
+133
+00:13:50.600 --> 00:13:55.760
+eu vou colocar como Categories, e aí a gente pode colocar umas configurações, então,
+
+134
+00:13:55.760 --> 00:13:59.720
+por exemplo, Categories, a gente não vai ter muita coisa, o throughput não vai ser muito
+
+135
+00:13:59.720 --> 00:14:06.680
+alto, então a gente pode ter um único charge, e uma única réplica, isso não tem problema,
+
+136
+00:14:06.680 --> 00:14:12.480
+mas podemos passar duas, duas réplicas, por exemplo, não tem problema, então vamos
+
+137
+00:14:12.480 --> 00:14:18.200
+mandar criar, e beleza, tá criado, se a gente voltar lá de novo nas informações
+
+138
+00:14:18.200 --> 00:14:26.440
+do cluster, localhost 9200, underline count, e ele vai falar aqui que a gente tem agora
+
+139
+00:14:26.440 --> 00:14:31.720
+um charge criado com sucesso, que é o da categoria.
+
+140
+00:14:31.720 --> 00:14:38.560
+Reparem que a gente criou esse índice, e esse único charge desse nosso índice, sem
+
+141
+00:14:38.560 --> 00:14:45.520
+passar o mapping type, sem passar os tipos ainda, nesse put ele suporta também a gente
+
+142
+00:14:45.520 --> 00:14:49.080
+passar os tipos aqui, mas eu não passei porque eu queria mostrar pra vocês como fazer isso
+
+143
+00:14:49.080 --> 00:14:56.360
+de forma separada, então eu tenho aqui um mapping, a gente pode buscar o mapping type
+
+144
+00:14:56.360 --> 00:15:03.080
+desse índice através do nome do índice, barra, underline, mapping, e vocês vão ver
+
+145
+00:15:03.080 --> 00:15:07.920
+que ele não tem nada ainda, de fato ele não tem porque a gente não indexou nenhum documento.
+
+146
+00:15:07.920 --> 00:15:13.160
+Por isso, antes de indexar o documento, não é obrigatório esse passo, como eu falei,
+
+147
+00:15:13.160 --> 00:15:21.600
+eu acho que você consegue tentar adivinhar os tipos quando você manda o documento pra
+
+148
+00:15:21.600 --> 00:15:28.080
+você, mas eu acho importante a gente trabalhar no mapping de cada um deles pra que a gente
+
+149
+00:15:28.080 --> 00:15:34.240
+tenha um mapping mais assertivo, então, por exemplo, a gente vai junto aqui cadastrar
+
+150
+00:15:34.240 --> 00:15:42.360
+o mapping do documento do índice de categoria, então é um put para barra categories, barra
+
+151
+00:15:42.360 --> 00:15:49.840
+underline mapping, e o JSON, o primeiro atributo é properties, e aí logo depois vem um atributo
+
+152
+00:15:49.840 --> 00:15:57.320
+pelo nome do atributo, então, active, e aí eu type boolean, created at, eu type date,
+
+153
+00:15:57.320 --> 00:16:04.480
+description, eu type text, id, eu type keyword, o identificador é um keyword, eu não quero
+
+154
+00:16:04.480 --> 00:16:10.120
+buscar por metade do id, eu quero buscar por id exato, name, aqui tem uma parada legal,
+
+155
+00:16:10.120 --> 00:16:11.120
+lembra que eu falei pra vocês?
+
+156
+00:16:11.240 --> 00:16:19.160
+O name tá com um tipo text, e aí ele tem um subfield, um field dentro dele, que é
+
+157
+00:16:19.160 --> 00:16:26.880
+ponto keyword, ou seja, ele agrega esse ponto, esse aqui, então vai ser name.keyword, que
+
+158
+00:16:26.880 --> 00:16:33.760
+é do tipo keyword, e a gente passa aqui pra ele ignorar se for maior de 2, 5, 6, ou seja,
+
+159
+00:16:33.760 --> 00:16:40.680
+ele não gerar um keyword com mais de 256 caracteres, e depois tem o updated at e o deleted at,
+
+160
+00:16:40.680 --> 00:16:44.920
+que é do tipo date, então eu vou fazer o send aqui, e ele enviou, se eu vier aqui
+
+161
+00:16:44.920 --> 00:16:50.080
+pro get de novo, ele vai me retornar esse mapping que a gente acabou de criar.
+
+162
+00:16:50.080 --> 00:16:56.640
+Bom, agora vamos indexar um documento, a gente vai enviar um documento, então, qual que
+
+163
+00:16:56.640 --> 00:16:57.640
+é a rota?
+
+164
+00:16:57.640 --> 00:17:06.480
+Put pra localhost 9200, barra o nome do int, categories, underline docs, tá, essa aqui
+
+165
+00:17:06.480 --> 00:17:12.720
+é a rota pra indexar um documento, e o id do documento, né, por isso que é um put.
+
+166
+00:17:12.720 --> 00:17:17.240
+Poderia ser post, isso aqui poderia ser underline create, né, pra só criar e não atualizar,
+
+167
+00:17:17.240 --> 00:17:21.660
+mas aqui o put, ele é o que normalmente todo mundo usa, né, que vai fazer uma sobreescrita
+
+168
+00:17:21.660 --> 00:17:25.760
+da informação se tiver lá, se não tiver, ele vai criar.
+
+169
+00:17:25.760 --> 00:17:32.320
+Então eu tô passando aqui o id 1, e o json, né, da categoria, né, então aulas, a categoria
+
+170
+00:17:32.320 --> 00:17:35.240
+mais assistida, e aqui as informações.
+
+171
+00:17:35.240 --> 00:17:40.120
+Então eu vou enviar, e olha o que ele me retornou aqui, ó, ele me retornou que o índice
+
+172
+00:17:40.120 --> 00:17:45.960
+usado foi categorias, né, categories, o tipo é underline doc, né, é meio que uma gambiarra,
+
+173
+00:17:45.960 --> 00:17:49.520
+né, porque agora a gente não tem mais, agora é um único tipo por índice, então todo
+
+174
+00:17:49.520 --> 00:17:52.320
+underline, todo tipo é underline doc.
+
+175
+00:17:52.320 --> 00:17:58.400
+O id que eu passei, né, o id aqui, a version que eu passei, que eu passei não, né, a
+
+176
+00:17:58.400 --> 00:18:02.920
+version dele, porque ele suporta optimistic in lock, né, então é a versão número
+
+177
+00:18:02.920 --> 00:18:03.920
+1.
+
+178
+00:18:03.920 --> 00:18:09.240
+O resultado da operação, que foi created, tá vendo, então eu criei um valor porque
+
+179
+00:18:09.240 --> 00:18:21.440
+não tinha nada, impactor, shards, é, um total de 1 shard, é, cadê, sequência numérica,
+
+180
+00:18:21.440 --> 00:18:24.520
+não estamos trabalhando com sequência, isso aqui é meio que uma forma também de trabalhar
+
+181
+00:18:24.520 --> 00:18:30.000
+com optimistic in lock, se eu não me engano, e isso aqui, whatever, então, ó, vou fazer
+
+182
+00:18:30.000 --> 00:18:37.600
+o put de novo pra vocês verem que agora ficou como update e o version 2, tá vendo, então
+
+183
+00:18:37.600 --> 00:18:42.480
+o próprio elasticsearch já tem esse conceito de upsert aí.
+
+184
+00:18:42.480 --> 00:18:50.160
+Agora vamos buscar um documento por id, ó, o url da sua máquina, localhost 9200, barra
+
+185
+00:18:50.160 --> 00:18:57.800
+categories, e aí aqui a gente tem a underline doc e o id do documento, então é o 1 e a
+
+186
+00:18:57.800 --> 00:19:05.000
+gente vai fazer o get aqui e ele vai retornar os mesmos metadatos, né, metadado, e os underline
+
+187
+00:19:05.000 --> 00:19:11.200
+search aqui que é o nosso JSON que a gente passou pra ele, né, então tem que, se a gente
+
+188
+00:19:11.200 --> 00:19:15.440
+chamasse diretamente, vai consumindo de um script de algum lugar, a gente precisaria pegar
+
+189
+00:19:15.440 --> 00:19:21.120
+esse underline search aqui e o found true, né, bacana?
+
+190
+00:19:21.120 --> 00:19:26.440
+Agora por último, só pra gente brincar aqui, ó, as buscas, né, então aqui eu tenho um
+
+191
+00:19:26.440 --> 00:19:32.880
+exemplo, ó, buscando pra vocês, né, a gente tá, é, o search, qual que é o url, então
+
+192
+00:19:32.880 --> 00:19:41.760
+é get localhost 9200, o nome do índice, né, categories e underline search, aqui a
+
+193
+00:19:41.760 --> 00:19:49.360
+gente tá passando um JSON no get e esse JSON ele, ele tem alguns atributos, tá, então
+
+194
+00:19:49.360 --> 00:19:55.120
+o primeiro deles e um dos mais importantes é o query, né, aqui a gente passa, por exemplo,
+
+195
+00:19:55.120 --> 00:20:02.880
+como que a gente quer fazer a busca, então no caso a gente tá usando o critério match
+
+196
+00:20:02.880 --> 00:20:08.840
+para o nome aulas, essa aqui eu deixei comentado que é uma maneira de fazer paginação, né,
+
+197
+00:20:08.840 --> 00:20:15.120
+uma paginação performática com elasticsearch, que é através do search after, aqui a gente
+
+198
+00:20:15.120 --> 00:20:18.440
+pode passar, por exemplo, o size, tá vendo, quantos elementos eu quero que retornem na
+
+199
+00:20:18.440 --> 00:20:24.760
+minha página e o lance da ordenação, lembra que eu falei pra vocês que o nosso atributo
+
+200
+00:20:24.760 --> 00:20:29.080
+name tava mapeado como tipo primário, né, vamos lá dar uma olhada aqui, ó, tipo primário
+
+201
+00:20:29.080 --> 00:20:37.840
+text, então por isso ele não pode ser usado como ordenação, é, quem pode ser usado
+
+202
+00:20:37.840 --> 00:20:42.840
+como ordenação é o keyword, e aí lembra que a gente criou aqui um keyword pra ele,
+
+203
+00:20:42.840 --> 00:20:48.200
+então type keyword e aqui o nome desse campo, né, que é o sustituto keyword, então é
+
+204
+00:20:48.200 --> 00:20:53.960
+isso que a gente tá usando aqui, name.keyword.orddesk, então se a gente fizer a chamada aqui, por
+
+205
+00:20:53.960 --> 00:21:02.120
+exemplo, ele vai retornar esse cara aqui pra gente, né, se eu tentar só usar o nome,
+
+206
+00:21:02.120 --> 00:21:09.440
+por exemplo, ele vai retornar um erro escroto aqui, né, então ele retorna um erro bem
+
+207
+00:21:09.440 --> 00:21:15.440
+ruim, bem feio, mas ele até fala please use a keyword field instead, né, então ele até
+
+208
+00:21:15.440 --> 00:21:22.480
+tem uma descrição, lá usando o client java ele falha e um erro bem feio, não dá dicas,
+
+209
+00:21:22.480 --> 00:21:27.760
+tá, então normalmente quando você tem um erro desse tipo aqui, a all shards failed,
+
+210
+00:21:27.760 --> 00:21:32.200
+sabe, a all shards failed, por exemplo, você pode ter uma noção de que com certeza é
+
+211
+00:21:32.200 --> 00:21:36.960
+algo com os tipos de atributos versus a sua busca, tá.
+
+212
+00:21:36.960 --> 00:21:40.440
+Bom, o que mais que a gente tem?
+
+213
+00:21:40.440 --> 00:21:44.960
+Ah, essa aqui é a busca por dsl, mas também tem a busca light, né, onde a gente usa um
+
+214
+00:21:44.960 --> 00:21:50.080
+query params, name dois pontos aulas, tá vendo, então ele funciona também da mesma
+
+215
+00:21:50.080 --> 00:21:59.160
+forma, a gente tem a busca do tipo full text, ou por frase, né, então a gente consegue
+
+216
+00:21:59.160 --> 00:22:03.400
+fazer também dessas duas formas, por frase, ó, tô passando o minúsculo aqui, e ele
+
+217
+00:22:03.400 --> 00:22:08.800
+retorna, né, o que muda é o json, na verdade, né, o que muda internamente é o json, e
+
+218
+00:22:08.800 --> 00:22:17.200
+se eu não me engano aqui, nos query params, aqui não tem, mas aqui no full text, se a
+
+219
+00:22:17.200 --> 00:22:25.040
+gente passar o match all, né, sem critério nenhum, por exemplo, ó, ele retorna todos
+
+220
+00:22:25.040 --> 00:22:30.080
+os elementos do nosso índice, que no caso a gente só tem um, né, então se a gente
+
+221
+00:22:30.080 --> 00:22:37.960
+criar mais um ali, por exemplo, opa, cadê, document index, vamos criar o número dois,
+
+222
+00:22:37.960 --> 00:22:45.000
+número dois, que vai ser as lives, então criei esse cara, se a gente vier agora aqui
+
+223
+00:22:45.000 --> 00:22:52.040
+no search, ele traz os dois caras pra mim aqui, tá vendo, é, se eu fizer uma busca
+
+224
+00:22:52.040 --> 00:22:59.360
+por frase aulas, ele só traz esse carinha aqui, que é o da aulas, né, se eu fizer
+
+225
+00:22:59.360 --> 00:23:09.560
+uma busca por lives, ele vai encontrar aqui pra gente, e tem um critério que busca parcial,
+
+226
+00:23:09.640 --> 00:23:20.960
+né, que é através dos wildcards, né, então, através do asterisco, né, deixa eu, acho
+
+227
+00:23:20.960 --> 00:23:25.560
+que eu nem, não tenho aqui o full text, tenho aqui, então, por exemplo, se a gente usa,
+
+228
+00:23:25.560 --> 00:23:36.320
+ao invés de match, usasse wildcard, name, é, asterisco a, por exemplo, aí ele retornaria
+
+229
+00:23:36.320 --> 00:23:44.000
+aqui pra gente o aulas, né, o l, acho que tá presente tanto em lives quanto no aulas,
+
+230
+00:23:44.000 --> 00:23:52.000
+então, ele retorna os dois, né, então essa é uma maneira de fazer uma busca por qualquer
+
+231
+00:23:52.000 --> 00:24:01.240
+caracter, né, é, por padrão, né, opa, é, full text, deixa eu salvar o full text aqui,
+
+232
+00:24:01.240 --> 00:24:07.320
+por padrão, ele é parcial, assim, no sentido de palavra, mas que você não sabe dar o
+
+233
+00:24:07.320 --> 00:24:12.200
+match exato da palavra, então, por exemplo, eu digitei minúsculo e aqui encontrou o maiúsculo.
+
+234
+00:24:12.200 --> 00:24:20.120
+Bom, é isso, né, acho que já deu pra dar uma boa introdução dos conceitos, acho que
+
+235
+00:24:20.120 --> 00:24:26.480
+a gente consegue já ir por a mão na massa, lembrando que a gente tem módulos específicos
+
+236
+00:24:26.480 --> 00:24:30.600
+aqui pra aprender mais sobre Elasticsearch no curso da Full Cycle, né, eu dei só um
+
+237
+00:24:30.600 --> 00:24:38.280
+panorama geral pra refrescar os conhecimentos aqui, mas fique à vontade de dar uma pausa,
+
+238
+00:24:38.280 --> 00:24:41.600
+ir lá terminar os módulos de Elasticsearch, porque eu acho que com certeza vai agregar
+
+239
+00:24:41.600 --> 00:24:42.920
+muito.
+
+240
+00:24:42.920 --> 00:24:47.400
+Então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

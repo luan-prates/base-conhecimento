@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Ansible"
+modulo: "Iniciando com ansible"
+aula: 5
+titulo: "Configurando nodes e configurando chaves"
+duracao: "08:40"
+status: transcrita
+conteudo_id: 7333
+video_id: "2c083dcf-ce26-4a49-973f-c164ef84cb57"
+temas: []
+---
+
+# Configurando nodes e configurando chaves
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Ansible](../f312-ansible.md) › [Iniciando com ansible](f312-m01-iniciando-com-ansible.md)
+
+← [Configurando Ubuntu com Ansible e Docker](../m01-iniciando-com-ansible/f312-m01-a04-configurando-ubuntu-com-ansible-e-docker.md) · [Executando primeiros comandos](../m01-iniciando-com-ansible/f312-m01-a06-executando-primeiros-comandos.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, tudo bem? No nosso vídeo anterior a gente botou o Ansible pra rodar dentro de um container nosso aqui, a gente fez até o esquema do ping pong aqui, né? E agora o que a gente vai fazer? A gente vai pegar uma outra máquina, subir, né? Mas a gente quer ter certeza que o Ansible vai ser capaz de executar comandos nela. E a única forma de a gente fazer isso é através de chaves, tá? Então vamos ver como é que toda essa parada funciona, vamos lá. Então o que eu vou fazer aqui, pessoal? Eu vou copiar basicamente esse cara aqui, vou chamar esse cara aqui que tá como control de node 1, legal? E não vou compartilhar o volume. A gente não quer compartilhar o volume nessas máquinas. Show de bola? Então agora eu vou criar aqui um outro terminal, vou dar um docker compose app-d, vou subir o meu node 1 aqui, máquina tá subida, tá subindo, docker exec-it node 1 bash, estamos nessa máquina agora aqui. Agora a primeira coisa que a gente tem que pensar é o seguinte, essa máquina do Ansible, aqui ó, não essa, deixa eu apagar esse cara aqui, essa máquina aqui ó, do nosso control, ela tem que poder logar via SSH nessa máquina aqui que é o node 1, tá? Então se eu fizer assim ó, ssh root arroba node 1, eu tenho que conseguir entrar naquela máquina. E de cara que tá falando que o connection tá
+
+**[01:40]** refused, provavelmente porque o SH tá baixado o serviço, ssh start, opa, aí, e agora vamos ver ó. Então se eu rodar aqui ó, sh arroba node 1, ele vai até pedir pra eu checar né, é a primeira vez, ele vai pedir a senha aqui pra mim, mas o grande ponto aqui é que eu não posso chegar e digitar full cycle, que eu sei qual é a senha né, eu não quero fazer isso, eu quero que isso seja automático, e pra que isso seja automático, adivinha só o que eu tenho que fazer, eu preciso ter uma chave, tá? Essa chave vai ser enviada também pra outra máquina, tá? Eu vou ter uma chave privada, uma chave pública, eu vou jogar a chave pública lá, e aí toda vez que eu tentar fazer login naquela máquina, eu vou conseguir. Então olha só o que eu vou fazer, como que eu consigo fazer esse processo, eu vou rodar o comando aqui ó, sh keygen, e vou dar um enter, vou dar um enter, vou dar um enter, vou dar um enter, e ele gerou minha chave aqui ó. Então se você olhar aqui no //root.ssh, ele gerou aqui uma chave pra mim privada, que é o idrsa, e um idsra pub, que é a minha chave pública, tá? Então ó, se eu entrar aqui //root.ssh, você vai ver aqui ó, que eu tenho aqui o meu R, o idrsa, e o idrsa pub. Essa chave aqui você nunca dá pra ninguém, essa chave é quando você quer validar se os outros podem. Agora como que eu posso fazer pra que toda vez que eu quiser logar naquele node1,
+
+**[03:27]** eu consiga utilizar a chave que eu quero? Então pra fazer isso, a gente vai ter que fazer uma cópia dessa chave lá pra outra máquina, e botar no non-hosts dele inclusive. Então o que que eu vou fazer nesse momento? A gente tem um comando próprio pra fazer isso, tá? Que é o ssh copy id, né? Quando eu dou um ssh copy id, basicamente eu tô falando que eu quero copiar a chave que tá aqui pra outra máquina pra eu fazer login. E aqui eu vou passar root arroba node1, vou entrar, ele vai pedir aqui a senha, eu vou digitar full cycle, vai ser a última vez que eu vou precisar digitar a senha aqui pra mim, legal? Vamos dar enter, e prontinho, ele acabou de copiar a chave ali pra ele, legal? Agora uma vez que essa chave tá lá, olha só que interessante agora. Eu vou dar um ssh root arroba node1, vou dar um enter e eu já tenho que entrar lá direto, não tenho que digitar a senha, não tenho que fazer nada, olha só. Pum, já tô lá naquela máquina. Por quê? Porque eu dei um ssh copy id e ele joga aquilo ali pra mim, legal?
+
+**[04:41]** Então se eu for lá, um barra root, barra ssh, você vai ver que eu tenho um authorized keys e essa authorized keys é aqui daquele meu root arroba control. E esse cara aqui é o que me permite eu fazer o login, legal? Então essa que é a grande pegada aqui, galera. Então agora, olha só que interessante, olha só. Eu vou sair daqui, né? Tô dentro do control, deixa eu entrar barra root, barra ansible aqui, vou chegar aqui no meu Visual Studio Code, eu vou mudar esse localhost, vou apagar ele e eu vou colocar aqui, node1, tá? Aqui pra gente. Vamos ver o que que vai acontecer. Eu vou dar ansible-irhosts all e olha só agora, ele conseguiu entrar no node1 e executar o ping pra gente. E isso só aconteceu porque ele tinha permissão pra acessar aquela outra máquina. E baseado nisso a gente tem um monte de comando que a gente consegue rodar. Por exemplo, eu posso chegar e falar o seguinte, ansible-irhosts all-m, aí eu quero rodar um shell lá dentro e eu posso colocar o shell-a, que são os argumentos, e eu vou colocar aqui, uptime, esse cara aqui. E ele vai mostrar pra mim quanto tempo aquela máquina, por exemplo, tá ligada ou quando ela foi criada e etc. Então essa que é a grande pegada, pessoal.
+
+**[06:23]** E se a gente quiser, a gente pode subir uma outra máquina. Vamos fazer isso rapidamente? Vou chegar aqui, vou duplicar esse cara, vou chamar esse cara aqui de node2, node2, node2. Vou chegar aqui, vou dar um docker compose app-d, docker exec-it, node2-bash, service-sh-start. Agora o que que eu vou fazer? Vou chegar nesse meu cara aqui, eu vou dar um sh copy-id pra node2, root-arroba-node2, vou dar um yes, qualquer senha, full cycle, e prontinho, agora aqui pra mim. Adicionei a chave naquela outra máquina também. E agora, olha só que interessante, eu vou chegar aqui e vou colocar aqui, node2. Então eu vou pedir pra ele rodar o meu comando de ping, tanto no node1 quanto no node2. Então vamos fazer aqui, cadê meu comando de ping? Vou dar um enter. E olha só, rodou o ping no node1, rodou o ping no node2. Então estamos funcionando, galera. Temos uma máquina como controlador e outras duas máquinas aqui.
+
+**[08:05]** Somente pra você saber, tanto na máquina node1 e node2, eu não preciso ter o Ansible instalado. Eventualmente eu preciso ter o Python instalado, alguma coisa do tipo, mas de forma geral eu não preciso ter o Ansible instalado nessas máquinas. Eu tenho porque eu estou usando a mesma imagem, mas eu não sou obrigado. Show de bola? Então agora a gente tem o ambiente setado pra gente começar a fazer as nossas brincadeiras aqui com Ansible e entender como tudo funciona. Maravilha? Um grande abraço e até o nosso próximo vídeo. Legendas pela comunidade Amara.org
+
+---
+
+← [Configurando Ubuntu com Ansible e Docker](../m01-iniciando-com-ansible/f312-m01-a04-configurando-ubuntu-com-ansible-e-docker.md) · [Executando primeiros comandos](../m01-iniciando-com-ansible/f312-m01-a06-executando-primeiros-comandos.md) →

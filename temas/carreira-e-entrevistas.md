@@ -97,3 +97,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 **Comece por estas:**
 
 - [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 06:26, 7 menções
+
+## Full Cycle 3.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

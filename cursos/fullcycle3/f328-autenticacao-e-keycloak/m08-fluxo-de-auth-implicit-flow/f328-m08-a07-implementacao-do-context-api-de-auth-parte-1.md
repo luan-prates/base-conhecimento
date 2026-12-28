@@ -1,0 +1,59 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Autenticação e Keycloak"
+modulo: "Fluxo de auth - Implicit Flow"
+aula: 7
+titulo: "Implementação do Context API de Auth - parte 1"
+duracao: "13:39"
+status: transcrita
+conteudo_id: 11014
+video_id: "1f8d6696-5906-4f03-9fc5-991827788cc7"
+temas: []
+---
+
+# Implementação do Context API de Auth - parte 1
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Autenticação e Keycloak](../f328-autenticacao-e-keycloak.md) › [Fluxo de auth - Implicit Flow](f328-m08-fluxo-de-auth-implicit-flow.md)
+
+← [Implementando callback da autenticação](../m08-fluxo-de-auth-implicit-flow/f328-m08-a06-implementando-callback-da-autenticacao.md) · [Implementação do Context API de Auth - parte 2](../m08-fluxo-de-auth-implicit-flow/f328-m08-a08-implementacao-do-context-api-de-auth-parte-2.md) →
+
+## Transcrição
+
+**[00:00]** Salve, Daz, beleza? Continuando essa saga aqui no Kikloken. Uma vez que nós implementamos o callback, o processo de autenticação está feito. Agora, nós vamos pensar um pouco mais React-like. Nós temos que permitir que essa autenticação que foi feita seja integrada com a nossa aplicação React, para poder ficar fácil de saber que nós estamos autenticados, de acessar os dados da autenticação, e também, depois, para poder fazer o logout. Então, na última aula, nós fizemos aquele processo de chamar a nossa função login de útils, que recebe o access token e o edit token e o state param. Ela vai armazenar o access token e o edit token no cookie.
+
+**[00:47]** Então, isso que garante que nós estamos autenticados. Lembrando que, em produção, você vai rodar com o HTTPS e criar cookie em modo seguro. Então, o cookie que a gente está criando aqui por estar trabalhando com HTTP é um cookie não seguro. Mas isso aí são outros 500. A questão é como a gente vai permitir que essa informação que nós estamos autenticados esteja acessível a todos os componentes da nossa aplicação. Tem que ser fácil. Qualquer componente que necessitar de ver se está autenticado, se não está, de ter que capturar as informações do usuário, essa informação de autenticação tem que estar facilmente acessível. E aí eu poderia trabalhar com um Redux da vida, que é um gerenciamento de estado, que eu posso utilizar junto com o React.
+
+**[01:36]** Poderia trabalhar com ele muito bem. Mas o caso de um Redux ou algo do tipo seria, basicamente, que a gente agregar uma ferramenta com mais complexidade para poder resolver um problema simples, que é só ter uma informação de autenticação, que vai ser um objeto, disponível para todos os nossos componentes. Então, a gente pode usar o próprio gerenciamento de estado do React, que é o Context API. Estou colocando aqui ao contrário. A gente tem sempre essa briga aí, Context API versus Redux versus outros gerenciadores de estados de componentes. O Context API é bem simples, vai ser um próprio componente. A gente consegue envolver toda a nossa aplicação.
+
+**[02:23]** Então, eu não quero desenvolver ele aqui do zero, apesar que ele não é complexo, mas o foco aqui, no momento, é você entender a ideia e o código também vai estar disponível para você poder estudar. E, obviamente, vou explicar tudo o que eu fiz. A gente vai criar aqui, na raiz, esse Context API, que eu vou chamar de Auth Provider. E vai ser exatamente esse código aqui. Agora, eu tenho que ver, exatamente, se eu tenho que instalar alguma coisa. Acredito que não. Ele deu um erro aqui no getAlf. Aí, eu tenho que implementar... uma função dentro aqui do útils para saber se aquela história.
+
+**[03:10]** A gente está aqui dentro do útils fazendo de forma mais abstrata. Eu tenho que ter uma função para saber se eu estou autenticado ou não. Eu já quero colocar essa função, que é muito simples. Então, tem um getAlf, que eu verifico se eu tenho acesso token. O meu objetivo é ver se eu tenho linhas. Se eu não tiver, retorna NULL. Caso contrário, eu vou pegar esse token lá do KUX, eu não posso confiar, passo a decodificação dele com o Rosset e aí ele vai retornar aqui o payload, o já codificado. Caso contrário, ele vai lançar um NULL, mas colocamos ali um erro para ficar registrado isso que aconteceu. Então, é um getAlf, não é um isAlf no final das contas.
+
+**[03:57]** Então, esse contexto aqui é um contexto que vai abrigar essas informações. É legal de trabalhar com TypeScript que a gente vê claramente as informações, as tipagens. Lembra que lá no login, terminamos esse alfcontext aqui, então, é aquele mesmo que a gente está criando ali agora. Então, o alf, na verdade, para saber se a gente está autenticado ou não, não é informação exatamente booleana. Nós vamos ter um JWTPayload, que é o tipo ali que o Rosset tipa o payload, ou NULL. Estou colocando ali dentro de um if. Se não tiver o alf, a gente sabe que não está autenticado.
+
+**[04:43]** Então, é mais interessante, porque toda vez que eu quiser acessar a informação de autenticação, eu aponto para o alf. E aí, as outras informações aqui que estão dentro desse contexto são informações do próprio útil. Estou colocando ela dentro do próprio contexto para poder ficar fácil de acessar dentro dos componentes, que eu não preciso nem ficar fazendo um import. Daqui a pouco você vai ver que a gente não tem que fazer um import diretamente para poder usar esse makeLoginURL. Eu uso o próprio contexto, então, apenas por conveniência. Mas eu poderia retirar essas três informações e deixar apenas o alf. Mas assim fica bem React-like de trabalhar. Então, eu tenho o makeURLLogin, que vai envolver o makeURLLogin de útils.
+
+**[05:34]** Então, é uma função que não recebe nada e retorna... Isso é apenas a tipagem, retorna apenas a string ali, o endereço. O login que recebe os três parâmetros, ele vai retornar um JWTPayload ou vai retornar um NULL. Porque no caso nosso aqui, apesar que não tem chance de retornar NULL, né? Senão ele retornaria um erro. Na verdade, aqui eu não retorno NULL. Acabo só retornando se tiver qualquer problema. Ele vai lançar um erro. Foi até bom que eu vi isso aqui. E o logout, que não foi implementado ainda. Então, essa aqui é a tipagem. Aí o contexto vai ser exatamente essa variável.
+
+**[06:22]** A gente chama isso aqui de... Na verdade, até um bom nome aqui. De init é o dado inicial do contexto que o meu alph é NULL. O meu makeURL... Vai ser o meu útils.makeLoginURL. Peguei ele do útils. E por que eu não coloquei aqui diretamente o login? Porque esse login aqui, ele vai ser uma função que eu quero atualizar aqui dentro do meu próprio componente do contexto. Então, eu crio o contexto em si usando o createContext com esse objeto.
+
+**[07:08]** Então, agora ele vai ficar acessível. E aí eu tenho que criar o componente que vai envolver tudo. Inclusive o logout aqui, ele vai dar um erro que não existe. A gente coloca, por enquanto, aqui uma... Funçãozinha. Só pra... Eu diria que em Minas... Só pra inglês ver. Aí... Poderia colocar aqui um expectError, sei lá. Ou ignore. Na verdade, ele está dando só... Um erro de TypeScript, exatamente.
+
+**[07:58]** Ele está dando esse erro aqui. Eu acho que não vai impedir dele compilar, não. Então, eu vou deixar esse carinha aqui. Que é só do slint. Então, o que está acontecendo aqui pra gente poder entender o login? Quando esse componente começar, ele vai envolver a nossa aplicação inteira, pra todo mundo ter acesso à autenticação. Eu tenho o makeLogin. O makeLogin. Que é uma função que está sendo montada com o useCallback do React. Isso aqui é justamente porque isso aqui é chamado várias vezes. Pra eu não ter que montar essa função novamente várias vezes, usa o useCallback, porque aí ele grava ela.
+
+**[08:45]** E como ele não tem nenhuma dependência ali, nenhuma variável pra ele poder vigiar, está vazio. Então, ele vai ser montado apenas uma vez, e não vai ser montado mais. Então, essa função aqui, ela recebe o accessToken, o editToken e o state. Aí ela vai chamar... O utils.login, passando essas informações, pegando ali o authData. Aí eu vou ter aqui uma informação pra poder guardar o estado atual do meu contexto, que é o estado que fica dentro desse próprio componente. Então, quando eu chamar essa função, ele vai atualizar o estado do meu contexto.
+
+**[09:34]** Por isso que eu não coloquei ela direto aqui, porque ela tem que ser definida dentro do React. Porque aonde que ela está sendo passada, está sendo passada pra cá. Então, ela fica ali dentro do estado do meu contexto, que é a função gerada dentro do React, que chama a outra. Aí eu tenho o authData, a gente vai atualizar o nosso contexto. A função de makeLogin é a mesma, por isso que eu estou pegando aqui os dados antigos, que eu posso ter atualizado várias vezes, mas vamos supor que seja a segunda vez, eu estou pegando o estado inicial, que é esse que eu tenho aqui. Então, eu posiciono a minha função. Tenho o meu authDataLogin, e esse authDataLogin vai ser justamente o makeLogin aqui de cima.
+
+**[10:25]** Então, olha que interessante. Essa função, porque quando eu estou executando o componente pela primeira vez, estou gerando esse estado aqui, na verdade, que a gente acaba passando para o provedor, que é o nosso contexto. Eu tenho o estado inicial apenas para poder formalizar, mas na primeira renderização, eu passo o valor. É esse cara que define, de fato, o valor que vai ser acessível para os componentes. Então, eu passo o getAuth, que é a própria função, que já está pegando se eu estou autenticado ou não. Então, ela vai armazenar aqui o valor do payload ou o próprio NULL, se eu não tiver o access token, vai ser armazenado NULL, ou retornou por aqui ou retornou por aqui.
+
+**[11:19]** Armazenei o meu endereço. A minha função aqui de cima, que toda vez que eu disparar, eu tenho que atualizar o meu contexto, porque mudou a minha informação de autenticação. Ou eu me reautentiquei de novo, gerou novos tokens, ou agora não estou autenticado mais. Então, isso aqui vai propagar uma renderização em toda a minha aplicação. Claro, se eu mudei o estado da autenticação, tem que ser propagado por todos os componentes. Beleza. Então, aqui tem o alphcontext que nós criamos aqui em cima, que é justamente esse cara que foi criado aqui com esse flag de dados inicialmente. Aí, lá no app, que a gente vai passar esse contexto aqui. Esse contexto vai ficar exatamente envolvendo o RouteProvider aqui.
+
+**[12:11]** Então, eu vou passar o alphprovider e dentro o nosso provedor de rotas. Então, com isso aqui agora, todos esses componentes têm acesso à autenticação. Eu não quero usar exatamente nessa aula, mas a gente vai fazer exatamente dessa forma aqui. UseContext, modo do React, de acessar o contexto via o hook dele. Então, aqui eu importo o contexto lá do meu arquivo. Então, agora eu tenho acesso à informação de autenticação. Se eu quiser fazer o login, o logout que não foi implementado, e a URL para poder fazer o login. Então, aqui eu não preciso mais importar do utils.
+
+**[12:59]** Fica bem fácil para sempre, quando eu quiser fazer alguma coisa de autenticação, me volto para o contexto, uma forma de organizar. Lembrando que eu não precisaria dessas informações, como eu expliquei anteriormente. Show de bola, pessoal. Então, nessa aula aqui, a gente entendeu, até melhor não ter desenvolvido isso do zero, porque eu não queria dar uma aula de React aqui nesse capítulo, para você poder entender a ideia. A gente está armazenando uma informação aqui centralizada que vai ficar disponível nos componentes. Na próxima aula, a gente faz a implementação disso. Vai ficar bem simples e já dá para a gente poder testar. Então, vamos continuar a nossa saga. É isso aí e até a próxima.
+
+---
+
+← [Implementando callback da autenticação](../m08-fluxo-de-auth-implicit-flow/f328-m08-a06-implementando-callback-da-autenticacao.md) · [Implementação do Context API de Auth - parte 2](../m08-fluxo-de-auth-implicit-flow/f328-m08-a08-implementacao-do-context-api-de-auth-parte-2.md) →

@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.560
+Olá pessoal, tudo bem? Agora nós vamos falar sobre o nosso último tipo de
+
+2
+00:00:05.560 --> 00:00:10.520
+serviço. Existe mais um, mas nesse contexto que a gente está falando, a gente vai
+
+3
+00:00:10.520 --> 00:00:15.880
+falar sobre o último tipo de serviço. E esse tipo de serviço ele é chamado de
+
+4
+00:00:15.880 --> 00:00:20.720
+load balancer. Então vamos lá, a primeira coisa que eu vou ter que fazer é
+
+5
+00:00:20.720 --> 00:00:26.720
+deletar esse serviço anterior, porque não dá pra renomear um node port, se não me
+
+6
+00:00:26.720 --> 00:00:31.720
+engano. kubectl delete service, passei o nome do meu serviço,
+
+7
+00:00:31.720 --> 00:00:39.800
+deletei esse camarada, agora eu vou falar que o tipo aqui é load balancer, e vou
+
+8
+00:00:39.800 --> 00:00:46.000
+tirar esse cara aqui. Nossa Wesley, mas só isso de diferença, pra que serve isso
+
+9
+00:00:46.000 --> 00:00:51.680
+aqui? Vamos lá pessoal, lembra que eu falei pra vocês que nós temos o cluster
+
+10
+00:00:51.680 --> 00:00:58.600
+IP, IP interno do servidor. Node port, você consegue expor pra fora através de
+
+11
+00:00:58.600 --> 00:01:05.160
+uma porta em qualquer um dos nodes. E o load balancer, na realidade, ele gera um
+
+12
+00:01:05.160 --> 00:01:11.560
+IP pra você acessar a sua aplicação de fora. E esse tipo de serviço, ele é
+
+13
+00:01:11.560 --> 00:01:19.560
+normalmente muito utilizado quando você utiliza um cluster gerenciado, ou até
+
+14
+00:01:19.560 --> 00:01:26.320
+mesmo um cluster kubernetes, que está conectado diretamente a um provedor de
+
+15
+00:01:26.320 --> 00:01:32.160
+nuvem. Como assim Wesley? O que significa é, vamos imaginar que eu estou na AWS, ou na
+
+16
+00:01:32.160 --> 00:01:36.860
+Azure, ou no Google Cloud Platform, na DigitalOcean, não interessa. Quando eu
+
+17
+00:01:36.860 --> 00:01:43.000
+crio um serviço do tipo load balancer, ele vai gerar pra mim automaticamente um
+
+18
+00:01:43.000 --> 00:01:50.960
+IP externo. E todo mundo que acessar esse IP externo, vai conseguir, no final das
+
+19
+00:01:50.960 --> 00:01:59.680
+contas, acessar determinado servidor. Então isso aí é uma grande sacada em
+
+20
+00:01:59.680 --> 00:02:05.320
+relação a isso. Como assim Wesley? Vamos olhar? Vamos, mas eu vou te deixar um
+
+21
+00:02:05.320 --> 00:02:09.960
+pouco desapontado, de leve. Vamos lá, vou fazer o seguinte, eu vou dar um
+
+22
+00:02:09.960 --> 00:02:17.180
+kubectl apply-f k8s service. Prontinho, criou o nosso serviço do
+
+23
+00:02:17.180 --> 00:02:22.680
+tipo load balancer. Agora que ele está criado, eu vou dar um kubectl get service e
+
+24
+00:02:22.680 --> 00:02:28.200
+eu vou ver aqui o meu serviço. E você vai perceber aqui, que da mesma forma como o
+
+25
+00:02:28.200 --> 00:02:34.360
+cluster IP tem um IP interno, ele vai ter também um IP interno, o load balancer.
+
+26
+00:02:34.360 --> 00:02:42.200
+Porém, se você olhar aqui, ele vai gerar um IP externo também.
+
+27
+00:02:42.200 --> 00:02:48.320
+Ou seja, um IP que eu vou poder passar pra qualquer outro sistema, pra eu
+
+28
+00:02:48.320 --> 00:02:52.160
+colocar lá no meu DNS, para utilizar o meu cluster.
+
+29
+00:02:52.160 --> 00:02:56.200
+Obviamente que como a minha máquina não tem os drivers de nuvem, eu não sou um
+
+30
+00:02:56.200 --> 00:03:01.160
+provedor de nuvem, ele não vai gerar o IP externo. Mas se você tiver, por exemplo,
+
+31
+00:03:01.520 --> 00:03:07.280
+numa Amazon da vida e rodar esse serviço, você vai ver que vai aparecer um novo IP
+
+32
+00:03:07.280 --> 00:03:11.840
+aqui pra você e qualquer pessoa vai ter acesso a esse IP. Uma outra coisa
+
+33
+00:03:11.840 --> 00:03:16.160
+interessante é que quando você usa o load balancer também, ele vai gerar
+
+34
+00:03:16.160 --> 00:03:21.680
+também um node port. Então o load balancer é o supra sumo, ele tem um
+
+35
+00:03:21.680 --> 00:03:28.080
+cluster IP, ele consegue liberar a porta e ao mesmo tempo ele tem um IP
+
+36
+00:03:28.080 --> 00:03:32.400
+exclusivo aí pra você. Deixa eu ver se eu consigo fazer uma
+
+37
+00:03:32.400 --> 00:03:39.360
+parada aqui pra mostrar algo aqui. Kubernetes, eu tenho esse meu cluster na
+
+38
+00:03:39.360 --> 00:03:45.920
+DigitalOcean, estou trocando de cluster aqui. Então se eu der um kubectl get
+
+39
+00:03:45.920 --> 00:03:57.120
+service, eu tenho diversos serviços aqui, já deu pra você perceber, mas olha só,
+
+40
+00:03:57.120 --> 00:04:06.120
+esse serviço aqui tem um external IP, legal? E esse IP aqui, se você olhar aqui, é
+
+41
+00:04:06.120 --> 00:04:13.920
+porque esse serviço é do formato load balancer, legal? Então tá aqui mais um
+
+42
+00:04:13.920 --> 00:04:19.360
+tipo de serviço que você conheceu e normalmente que quando você quer expor
+
+43
+00:04:19.360 --> 00:04:26.240
+qualquer aplicação pra internet de forma geral, você vai utilizar o famoso load
+
+44
+00:04:26.240 --> 00:04:32.000
+balancer, legal? Então deixa eu voltar aqui para o meu
+
+45
+00:04:32.000 --> 00:04:39.840
+kind aqui, normal, e agora você já sabe, precisou de um IP externo, usa load
+
+46
+00:04:39.840 --> 00:04:44.720
+balancer e seja feliz, você vai conseguir trabalhar aí com o seu
+
+47
+00:04:44.720 --> 00:04:51.200
+Kubernetes e dar acesso para qualquer pessoa entrar na sua aplicação,
+
+48
+00:04:51.200 --> 00:04:56.160
+maravilha? Pessoal, eu realmente espero que você tenha entendido, ter pegado o
+
+49
+00:04:56.840 --> 00:05:00.560
+jeito em toda essa história em relação aos serviços do Kubernetes,
+
+50
+00:05:00.560 --> 00:05:04.960
+eu acredito que o grande ponto é muito mais conceitual, se você olhar aqui,
+
+51
+00:05:04.960 --> 00:05:10.280
+a gente tem três linhas no final das contas do arquivo de manifesto e sempre
+
+52
+00:05:10.280 --> 00:05:14.880
+quando a gente muda é uma linha ou outra, então o importante é entender a ideia, o
+
+53
+00:05:14.880 --> 00:05:21.240
+resto você vai aprendendo no dia a dia, essa que é a grande pegada. Um grande
+
+54
+00:05:21.240 --> 00:05:25.520
+abraço e vamos que vamos!
+

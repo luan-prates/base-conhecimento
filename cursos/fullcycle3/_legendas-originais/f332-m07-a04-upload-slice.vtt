@@ -1,0 +1,314 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.160
+Fala pessoal, como é que vocês estão? Espero que vocês estejam muito bem, eu estou muito bem,
+
+2
+00:00:04.160 --> 00:00:08.000
+sejam muito bem-vindos, sejam muito bem-vindas a mais uma das nossas aulas.
+
+3
+00:00:08.000 --> 00:00:13.120
+Galera, a gente vai dar continuidade agora, aqui na parte de uploads, com o modo que a gente já vem
+
+4
+00:00:13.120 --> 00:00:16.960
+desenvolvendo, né? Então, na última aula, a gente deu ali uma olhada na UI, como é que ela vai ser
+
+5
+00:00:16.960 --> 00:00:24.160
+apresentada, e agora o que a gente vai fazer, de fato, é pegar essa UI que a gente tem e
+
+6
+00:00:24.160 --> 00:00:28.800
+começar a criar um Slice para ela. E aí, o interessante é que a gente vai entender
+
+7
+00:00:28.800 --> 00:00:32.960
+como é que a gente vai adicionar esses arquivos dentro do nosso Slice, como é que a gente vai
+
+8
+00:00:32.960 --> 00:00:37.680
+removê-los também, e como é que a gente registra o Slice na Store. Então, esses são os primeiros
+
+9
+00:00:37.680 --> 00:00:42.080
+passos básicos, e a diferença desse modo em si é que, como a gente vai fazer uma coisa um pouco
+
+10
+00:00:42.080 --> 00:00:49.360
+mais elaborada, a gente vai criar um tanque, ou seja, a gente vai fazer requisições HTTP, um pouco
+
+11
+00:00:49.360 --> 00:00:54.160
+mais customizadas ali, com o nosso Slice, então vai ter muita coisa legal, e a gente vai abordar
+
+12
+00:00:54.160 --> 00:00:59.840
+também o conceito de middleware, que é uma coisa super poderosa no Redux, que você deve fazer mais
+
+13
+00:00:59.840 --> 00:01:06.480
+uso, com certeza, porque é incrível. Então, vem aqui comigo que a gente vai começar agora a codar,
+
+14
+00:01:06.480 --> 00:01:13.440
+tá certo? Então, deixa eu te mudar a minha tela pra gente começar. Olha só, a gente parou aqui na última
+
+15
+00:01:13.440 --> 00:01:20.080
+aula, onde a gente tem os campos que eu posso adicionar arquivos, tá certo? E o nosso formulário
+
+16
+00:01:20.080 --> 00:01:25.920
+já tá funcionando, belezinha. A gente tem aqui a nossa lista de uploads também, já sendo apresentada,
+
+17
+00:01:25.920 --> 00:01:30.800
+então quando a gente tiver uploads, eles vão aparecer aqui. O que a gente fez da última vez também foi
+
+18
+00:01:31.440 --> 00:01:39.600
+conseguir ali, tanto trazer um UI um pouco melhor, trazer aqui o título desses arquivos também,
+
+19
+00:01:39.600 --> 00:01:43.360
+e agora a gente vai trabalhar com Slice. Então, a gente vai vir aqui, a primeira coisa que eu vou fazer
+
+20
+00:01:43.360 --> 00:01:49.440
+aqui, eu tenho o meu arquivo de Slice aqui já criado, tá? Então, a primeira coisa é só colocar o export
+
+21
+00:01:49.440 --> 00:01:55.120
+aqui pro test, se eu te não reclamar, mas a gente vai começar do zero, beleza? Então, assim, a primeira coisa
+
+22
+00:01:55.840 --> 00:02:01.280
+que eu queria que vocês entendessem, esse Slice, a diferença dele é que a gente vai, de fato, né, como a gente
+
+23
+00:02:01.280 --> 00:02:06.800
+tinha nos outros aqui, olha só, vamos abrir aqui um Slice, parece que é de gêmeo, aqui a gente já tinha toda a
+
+24
+00:02:06.800 --> 00:02:13.840
+questão de ligação com a API, tá? Porque a gente estava utilizando o Redux to Git Query,
+
+25
+00:02:14.800 --> 00:02:18.480
+e aqui a gente vai ter um trabalho um pouquinho diferente, por quê? Porque eu quero controlar
+
+26
+00:02:19.040 --> 00:02:25.040
+quando é que eu vou ter aqui uma fila de atualização. Então, pra isso, é bom que a gente faça aqui um
+
+27
+00:02:25.040 --> 00:02:30.320
+Slice na mão, até pra vocês entenderem um pouquinho dessa diferença, né, o que o Redux to Git tá fazendo
+
+28
+00:02:30.320 --> 00:02:35.520
+pra mim, o que que eu tô fazendo na mão. Então, vamos lá, a primeira coisa que eu vou querer fazer, eu vou
+
+29
+00:02:35.520 --> 00:02:46.400
+importar o createSlice do Redux to Git, tá? E uma coisa que eu vou importar logo aqui, que a gente vai
+
+30
+00:02:46.400 --> 00:02:54.560
+utilizar um pouquinho mais lá na frente, é o payload action. Isso aqui é pra tipagem, tá? E aí, a primeira
+
+31
+00:02:54.560 --> 00:03:01.840
+coisa que eu faço fazer, eu faço o seguinte, const uploadSlice, eu vou chamar o meu createSlice, tá?
+
+32
+00:03:01.840 --> 00:03:08.320
+E aqui a gente tem, como primeiro argumento, o nome, que vai ser o nome do nosso Slice na minha Redux
+
+33
+00:03:08.320 --> 00:03:15.040
+Store, tá certo? Logo em seguida, a gente vai ter um estado inicial. E aí, por enquanto, eu vou simplesmente
+
+34
+00:03:15.040 --> 00:03:20.560
+dizer que vai ser um objeto vazio, só por enquanto, tá? E aqui a gente tem o nosso reducer, como o nosso
+
+35
+00:03:20.560 --> 00:03:26.480
+próximo argumento. Então, aqui a gente pode, como a gente tinha no Redux mais clássico, né, a gente poderia
+
+36
+00:03:26.480 --> 00:03:35.200
+adicionar aqui ações, e a gente poderia, tem um caso aqui no suite statement, por exemplo, a gente adicionaria
+
+37
+00:03:35.200 --> 00:03:42.320
+ou removeria arquivos, tá? Então, essa aqui é a configuração básica, e isso me dá a possibilidade de fazer
+
+38
+00:03:42.320 --> 00:03:50.880
+o quê? De vir aqui e exportar como default. Eu poderia vir aqui, olha só, dar um export, uploadReducer,
+
+39
+00:03:50.880 --> 00:03:58.640
+.reducer, tá? Então, aqui a gente vai ter o uploadReducer, vai ser o uploadSlice, .reducer, então, dentro desse
+
+40
+00:03:58.640 --> 00:04:05.520
+uploadSlice, a gente vai ter um objeto, e a gente vai exportar o reducer pra ser injetado na nossa Store,
+
+41
+00:04:05.520 --> 00:04:11.040
+beleza? Agora, vamos parar pra entender um pouquinho o que a gente vai fazer com ele. Eu quero adicionar duas
+
+42
+00:04:11.280 --> 00:04:19.840
+funcionalidades muito básicas, que é adicionar e remover arquivos, beleza? Pra isso, a gente tem que pensar
+
+43
+00:04:19.840 --> 00:04:24.240
+o que é um arquivo, e como é que a gente vai representar. Então, a melhor forma da gente começar, antes de
+
+44
+00:04:24.240 --> 00:04:30.640
+escrever qual que é a lógica, é pensar na tipagem. Por quê? Porque a tipagem vai editar qual vai ser o shape
+
+45
+00:04:30.640 --> 00:04:38.480
+do nosso objeto, da nossa interface, e a partir dela é que vale a pena a gente criar cenários mais complexos.
+
+46
+00:04:38.480 --> 00:04:45.760
+Então, aqui eu vou dar um export, interface, uploadState, tá? Esse vai ser o estado do meu upload. O que
+
+47
+00:04:45.760 --> 00:04:50.080
+o upload vai ter? Vamos lá, vamos pensar. A gente vai ter uma lista de uploads, tá? Vou voltar aqui, tá vendo
+
+48
+00:04:50.080 --> 00:04:56.160
+eles aqui? Então, eles vão ser uns arquivos, e eu vou precisar do id desse arquivo, eu quero serializar
+
+49
+00:04:56.160 --> 00:05:02.720
+esse arquivo, né? Que é o quê? Eu quero atribuir um id único pra ele, eu quero ter o id do vídeo, porque
+
+50
+00:05:02.720 --> 00:05:12.000
+cada arquivo pertence a um vídeo, tá certo? Eu quero ter também o nome do campo, o field, que vai ser
+
+51
+00:05:12.000 --> 00:05:19.440
+representado, porque nós temos aqui thumbnail, banner, vídeo e trailer, são campos diferentes, e eu quero
+
+52
+00:05:19.440 --> 00:05:25.680
+ter um progresso, a gente tem aqui, como vocês podem ver, a barra de progresso, e a gente vai ter também
+
+53
+00:05:25.680 --> 00:05:32.320
+o status. Então, pode ser que esse download tenha sido um sucesso, pode ser que esse download esteja falhando
+
+54
+00:05:32.320 --> 00:05:38.080
+por algum motivo, pode ser que ele esteja carregando, pode ser que ele esteja idle, né? Parado. Então, vamos
+
+55
+00:05:38.080 --> 00:05:46.960
+representar isso. Vamos começar com o id. Meu id aqui vai ser um string, beleza? Logo depois, nós vamos ter
+
+56
+00:05:46.960 --> 00:05:53.680
+aqui o id do vídeo, o vídeo também vai ser string. A gente vai ter um campo, né? O nome do campo, se ele vai ser
+
+57
+00:05:53.680 --> 00:06:00.800
+o banner, se ele vai ser o trailer, vai ser o string também. A gente vai ter aqui o file, que vai ser o arquivo
+
+58
+00:06:00.800 --> 00:06:08.160
+em si, e aqui eu estou dizendo que ele vai ser do tipo file. A gente vai ter aqui o nosso progresso, e aí uma coisa
+
+59
+00:06:08.160 --> 00:06:18.080
+que pode acontecer é que, como eu posso querer criar um upload, mas que ele não comece ainda a ser enviado
+
+60
+00:06:18.080 --> 00:06:25.920
+para o back-end, eu vou deixar como opcional essa propriedade aqui do progress, tá? E, por último, eu quero um
+
+61
+00:06:25.920 --> 00:06:35.680
+status aqui também, e esse status, tá? Ele vai ser opcional também, mas eu já quero deixar quais são os tipos que eu posso
+
+62
+00:06:35.680 --> 00:06:43.840
+passar para ele. Então, a gente vai ter aqui idle, eu vou ter também loading, eu posso colocar, mas eu acho que a gente vai
+
+63
+00:06:43.840 --> 00:06:54.240
+acabar não precisando, talvez a gente pode retornar. Aqui eu vou ter o success, tá? Está faltando aqui, é, aliás, eu vou
+
+64
+00:06:54.240 --> 00:07:08.640
+criar só o success. Beleza? Failed, caso o meu upload falhe, né? Então, aqui, essa interface, ela já dá para a gente um
+
+65
+00:07:08.640 --> 00:07:16.400
+panorama legal, e com isso a gente vem aqui e criou já o nosso scope aqui do que que ele vai ser, o que que vai ser o nosso
+
+66
+00:07:16.400 --> 00:07:24.480
+slice, né? E aí a gente já tem a nossa tipagem, o que eu vou fazer por último agora é criar o nosso estado inicial.
+
+67
+00:07:24.480 --> 00:07:34.240
+Então, eu vou fazer o que? const initialState, e aí o meu initialState, ele vai aproveitar da minha interface, a gente vai ter um
+
+68
+00:07:34.320 --> 00:07:44.960
+uploadState, e ele vai ser um array. Olha só que interessante. E aí, por que um array? Porque eu posso ter vários arquivos que eu vou
+
+69
+00:07:44.960 --> 00:07:51.200
+fazer o upload, e para cada arquivo a gente vai ter essa interface aqui. Belezinha? Deixa eu até colocar aqui em ordem crescente, né?
+
+70
+00:07:51.200 --> 00:07:57.440
+Porque eu gosto de deixar mais bonitinho aqui. E agora a gente pode simplesmente dizer que o nosso initialState, ele vai ser passado
+
+71
+00:07:57.440 --> 00:08:07.280
+para o nosso objeto dessa forma, e com isso, a gente conclui aqui a criação básica do nosso slice. Beleza? Então, eu vou parar por aqui
+
+72
+00:08:07.280 --> 00:08:12.320
+para a gente dar continuidade na próxima aula, e na próxima aula a gente começa a criar os casos de adicionar e remover elementos,
+
+73
+00:08:12.320 --> 00:08:20.080
+e a partir daí a gente vai adicionando mais e mais funcionalidades aqui no nosso slice. Beleza? Então é isso, galera, eu espero que você
+
+74
+00:08:20.080 --> 00:08:26.560
+tenha gostado dessa aula. Se ficou alguma dúvida, me manda essa dúvida, me adiciona nas redes sociais, é vitormlnk em todas elas, tá bom?
+
+75
+00:08:26.800 --> 00:08:34.160
+Manda lá sua pergunta, sua dúvida, é extremamente importante para mim e para você. Então, não perca tempo, tá? Não espere acontecer,
+
+76
+00:08:34.160 --> 00:08:39.280
+manda lá, porque só assim a gente vai melhorar o curso cada vez mais, e eu estou muito curioso para ouvir o feedback de vocês
+
+77
+00:08:39.280 --> 00:08:44.880
+quanto às aulas, então me adiciona lá e me manda, olha, eu estou curtindo as aulas, estou aprendendo isso, isso, isso, me deixa muito mais
+
+78
+00:08:44.880 --> 00:08:51.840
+empolgado para fazer as aulas, para estar aqui ensinando vocês, tá certo? Eu vou ficando por aqui, e eu vejo você na próxima aula. Até mais!
+

@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.480
+Bom pessoal, a gente viu como fazer a configuração das ferramentas adicionais
+
+2
+00:00:06.480 --> 00:00:11.480
+a gente fez a instalação do kong, agora a gente vai fazer a configuração do kong
+
+3
+00:00:11.480 --> 00:00:16.480
+usando os objetos do kubernetes. E como que o kong faz isso? Como que a
+
+4
+00:00:16.480 --> 00:00:22.400
+gente vai imputar objetos do kong e o kubernetes entender? É através das
+
+5
+00:00:22.400 --> 00:00:30.040
+custom resources definitions. Na prática, são objetos do kong em
+
+6
+00:00:30.040 --> 00:00:35.080
+formato kubernetes, então eu vou lá, então a gente vai ter uma referência para
+
+7
+00:00:35.080 --> 00:00:41.840
+kong plugin, por exemplo, um tipo do kubernetes, um kind kong plugin, que na
+
+8
+00:00:41.840 --> 00:00:47.960
+verdade o kubernetes vai entender, ele vai chamar o ingress controller do kong e
+
+9
+00:00:47.960 --> 00:00:53.560
+esse ingress controller do kong vai fazer a configuração do kong. Então, na prática, para
+
+10
+00:00:53.560 --> 00:00:57.760
+cada entidade do kong, lembra no módulo anterior que a gente tem, a gente vai
+
+11
+00:00:57.760 --> 00:01:03.800
+poder fazer a configuração. Então, por exemplo, a gente tem aqui o kong plugin,
+
+12
+00:01:03.800 --> 00:01:10.640
+que corresponde a entidade plugin. A mesma coisa para o kong ingress,
+
+13
+00:01:10.640 --> 00:01:15.920
+para o kong consumer, para o tcp, para o udp, para o kong kubernetes. Então, para cada
+
+14
+00:01:16.440 --> 00:01:23.920
+entidade, a gente vai ter um objeto do kubernetes correspondente. Então, vamos
+
+15
+00:01:23.920 --> 00:01:29.840
+começar pelo kong plugin. A gente vai fazer a configuração
+
+16
+00:01:29.840 --> 00:01:36.000
+desse kong plugin. A primeira coisa que a gente pode perceber é que tem aqui o
+
+17
+00:01:36.000 --> 00:01:40.560
+api version já não é muito similar ao que a gente estava acostumado nos
+
+18
+00:01:40.560 --> 00:01:45.800
+deployments. Se a gente olhar os deployments lá, a gente vê apps v1, e aqui o do
+
+19
+00:01:45.800 --> 00:01:50.120
+rate limit é configuration kong hq. Então, você percebe que já tem uma
+
+20
+00:01:50.120 --> 00:01:55.000
+estratégia de namespace já diferente, já que é do kong ali. O jeito de configurar,
+
+21
+00:01:55.000 --> 00:02:00.760
+a versão da API. O kind é para o plugin, a gente está falando especificamente de
+
+22
+00:02:00.760 --> 00:02:03.560
+plugin. Eu dou um nome qualquer aqui, eu coloquei
+
+23
+00:02:03.560 --> 00:02:10.000
+rate limit in by header. E aqui, na seção config desse objeto, eu vou
+
+24
+00:02:10.000 --> 00:02:16.120
+começar a fazer as configurações do meu rate limit. Então, vamos lá. É bem simples de
+
+25
+00:02:16.120 --> 00:02:20.120
+entender. Aqui a gente tem, eu estou usando rate limit por minuto, então 5 requests por
+
+26
+00:02:20.120 --> 00:02:25.920
+minuto. Eu quero fazer o limit, o rate limit usando o header aqui. Então, isso é
+
+27
+00:02:25.920 --> 00:02:31.080
+importante. Então, o atributo do header lá, para fazer rate limit. A política
+
+28
+00:02:31.080 --> 00:02:35.760
+local. Então, eu não vou usar o rate aqui, eu quero fazer a contagem por cada
+
+29
+00:02:35.760 --> 00:02:41.280
+instância de kong. E o header name, que eu quero fazer o rate limit, é o x-credential
+
+30
+00:02:41.280 --> 00:02:45.480
+identifier. Por que x-credential identifier? A gente vai entender mais em detalhes daqui a
+
+31
+00:02:45.480 --> 00:02:52.120
+pouco. Mas, na verdade, esse cara aqui, quando a gente usa o plugin de OpenID
+
+32
+00:02:52.120 --> 00:02:58.320
+Connect da comunidade do kong, esse plugin, ele cria esse header pra gente,
+
+33
+00:02:58.320 --> 00:03:05.120
+identificando o usuário do token, usando a especificação OpenID Connect. Então,
+
+34
+00:03:05.120 --> 00:03:10.240
+aqui, na real, a gente está usando o valor que vem aqui, é o valor sub do token
+
+35
+00:03:10.240 --> 00:03:14.720
+jwt. Então, isso daqui é uma identificação de usuário, por exemplo. Eu
+
+36
+00:03:14.720 --> 00:03:18.800
+conseguiria identificar, nesse caso aqui, eu estou fazendo rate limit por usuário,
+
+37
+00:03:18.800 --> 00:03:25.400
+usando o sub do token, que o plugin de OpenID transforma em x-credential
+
+38
+00:03:25.400 --> 00:03:31.640
+identifier. E o nome do plugin, então aqui, rate limit. Simples assim, você pode
+
+39
+00:03:31.640 --> 00:03:35.440
+ver, é um objeto simples de você configurar. Lembra que isso a gente
+
+40
+00:03:35.440 --> 00:03:40.360
+fazia no módulo anterior, usando o kong, né? E agora a gente não vai usar o kong, né?
+
+41
+00:03:40.360 --> 00:03:45.160
+Então, vamos lá. Lembra que o kong plugin, ele é namespaced, então
+
+42
+00:03:45.160 --> 00:03:49.320
+significa que a gente vai colocar no namespace que a gente gostaria, né?
+
+43
+00:03:49.320 --> 00:03:53.840
+Então, no nosso caso, é o backs. Então, eu vou pegar aqui, vou copiar o caminho aqui do
+
+44
+00:03:53.840 --> 00:03:59.240
+arquivo, né? E vou lá, né? Usando o cubectl apply, né? Então, deixa eu parar esse log aqui.
+
+45
+00:03:59.240 --> 00:04:07.320
+Tá acontecendo um erro, então eu subi aqui. Cubectl, né? Apply, menos f, vou passar o nome do
+
+46
+00:04:07.320 --> 00:04:16.840
+arquivo, rate limit, menos n, backs. Bom, meu namespace backs não estava criado, eu apaguei aqui.
+
+47
+00:04:16.840 --> 00:04:20.560
+Eu posso criar o namespace backs.
+
+48
+00:04:21.680 --> 00:04:28.160
+Vou dar um create aqui. Criei. E agora sim, eu vou aplicar esse cara. Então, isso
+
+49
+00:04:28.160 --> 00:04:33.560
+significa que eu fiz a configuração de rate limit por header aqui e eu fiz a
+
+50
+00:04:33.560 --> 00:04:37.800
+configuração do plugin, né? Beleza, então a gente viu o kong plugin.
+
+51
+00:04:37.800 --> 00:04:43.840
+A próxima maneira que a gente tem pra configurar um plugin, né? Lembra que o
+
+52
+00:04:43.840 --> 00:04:49.000
+kong tem a ideia de plugins globais, né? Aqui também você pode fazer isso.
+
+53
+00:04:49.000 --> 00:04:53.960
+Perceba que eu vou usar o promixos, né? Porque eu quero mapear todas as rotas lá,
+
+54
+00:04:54.160 --> 00:04:59.000
+eu quero fazer a mape de todas as rotas minhas, né? Então, eu venho aqui, né? Se a gente
+
+55
+00:04:59.000 --> 00:05:06.640
+olhar, configuration kong-hq-v1-kong-cluster-plugin. Perceba que aqui já não é mais plugin, né?
+
+56
+00:05:06.640 --> 00:05:11.200
+É cluster plugin. Qual que é a diferença disso? Esse objeto, ele não é, não tem
+
+57
+00:05:11.200 --> 00:05:15.160
+escopo de namespace, né? Então, ele vale para o cluster todo, né? Então, por isso
+
+58
+00:05:15.160 --> 00:05:20.200
+cluster, por isso kong-cluster-plugin. Eu coloquei aqui, né? O nome do plugin,
+
+59
+00:05:20.200 --> 00:05:26.520
+coloquei que esse plugin vai funcionar pro ingress class kong, né? E coloquei
+
+60
+00:05:26.520 --> 00:05:31.240
+global. Nesse caso, o plugin do promixos, eu não preciso fazer nenhuma configuração
+
+61
+00:05:31.240 --> 00:05:36.240
+específica, eu não quero reescrever nada e eu vou usar o plugin do promixos. E perceba que
+
+62
+00:05:36.240 --> 00:05:42.160
+daí, aqui, essa configuração vale para todos os namespaces, né? Então, a gente vai
+
+63
+00:05:42.160 --> 00:05:48.240
+fazer, vai aplicar a configuração do promixos, né? No nosso cluster e daqui a
+
+64
+00:05:48.240 --> 00:05:52.520
+pouquinho, a gente vai ver tudo isso funcionando. Então, eu vou dar lá o ctl, né?
+
+65
+00:05:52.520 --> 00:06:01.400
+Apply, menos F, eu vou passar aqui a minha configuração e vou aplicar no
+
+66
+00:06:01.400 --> 00:06:06.760
+cluster e beleza, eu tenho o feedback lá que essa configuração foi aplicada, muito
+
+67
+00:06:06.760 --> 00:06:11.840
+provavelmente, ela já está refletindo lá no kong, né? Então, veja como é
+
+68
+00:06:11.840 --> 00:06:17.680
+bastante simples, né? Da gente fazer a configuração de plugins, né? Usando o
+
+69
+00:06:17.680 --> 00:06:23.280
+kong, né? Usando o kubernetes. Veja que muda o approach, né? Eu coloco um arquivo
+
+70
+00:06:23.280 --> 00:06:28.880
+declarativo aqui, né? E eu chamo o kubernetes para fazer essa configuração, né? Eu envio
+
+71
+00:06:28.880 --> 00:06:32.480
+esse objeto para o kubernetes, o kubernetes que vai fazer a configuração do meu
+
+72
+00:06:32.480 --> 00:06:38.240
+API Gateway, no caso o kong, né? Então, é bastante simples. Veja que a gente tem
+
+73
+00:06:38.240 --> 00:06:41.720
+alguma característica bem legal aqui, que está no arquivo, então isso eu já posso
+
+74
+00:06:41.720 --> 00:06:48.680
+adicionar, já puxando um pouquinho ali para a ideia de infrastructure as a code,
+
+75
+00:06:48.680 --> 00:06:54.520
+IAC, né? Que você tem arquivos declarativos que fazem como, mostram como criar a sua
+
+76
+00:06:54.520 --> 00:06:59.400
+infraestrutura. Então, perceba que a gente tem alguns detalhes interessantes que
+
+77
+00:06:59.400 --> 00:07:06.240
+mais pra frente a gente vai usar, ali usando, junto com o API Ops, junto com o Git Ops, beleza?
+
+78
+00:07:06.240 --> 00:07:13.280
+Então, um arquivo para kong-plugin, para configurar o limit, um arquivo para
+
+79
+00:07:13.280 --> 00:07:17.040
+configurar o kong-cluster-plugin para configurar o kubernetes, porque eu tenho
+
+80
+00:07:17.040 --> 00:07:24.000
+interesse de todos os, de todas as rotas do meu kong, então por isso eu usei o kong-plugin,
+
+81
+00:07:24.000 --> 00:07:31.080
+inclusive tem aqui a label global. Eu fiz a configuração do kong. No próximo, no
+
+82
+00:07:31.080 --> 00:07:37.800
+próximo vídeo, a gente vai, vamos ver o que a gente vai ver, eu acredito que seja o ingress, a gente vai ver a
+
+83
+00:07:37.800 --> 00:07:43.440
+configuração do ingress, então no próximo vídeo a gente vai ver como configurar o ingress do
+
+84
+00:07:43.440 --> 00:07:50.760
+kubernetes, para que essa requisição chegue lá no kong. Então, até lá pessoal!
+

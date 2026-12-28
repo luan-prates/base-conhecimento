@@ -1,0 +1,458 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Bom pessoal, a gente fez a configuração do pipeline, a gente já rodou alguns testes de carga.
+
+2
+00:00:07.000 --> 00:00:17.000
+Agora a ideia desse módulo é deixar um pouco mais perto, no ambiente produtivo, o nosso workload.
+
+3
+00:00:17.000 --> 00:00:22.000
+Então a gente vai instalar algumas ferramentas, a gente vai exercitar o nosso pipeline
+
+4
+00:00:22.000 --> 00:00:27.000
+e a gente vai adicionar alguns comportamentos no Congram.
+
+5
+00:00:27.000 --> 00:00:33.000
+Primeiro, a gente fez monitoramento baseado no Prometheus.
+
+6
+00:00:33.000 --> 00:00:39.000
+Isso já ajuda bastante, porque na verdade você já tem as métricas ali para você trabalhar
+
+7
+00:00:39.000 --> 00:00:44.000
+e você consegue identificar se a sua aplicação está tendo um bom comportamento ou não.
+
+8
+00:00:44.000 --> 00:00:52.000
+Nesse momento a gente vai adicionar mais um ponto para a gente entender o comportamento da nossa aplicação.
+
+9
+00:00:52.000 --> 00:00:55.000
+A gente vai adicionar a coleta de logs.
+
+10
+00:00:55.000 --> 00:01:00.000
+Ou seja, além do monitoramento pelo Prometheus, que a gente já tem,
+
+11
+00:01:00.000 --> 00:01:03.000
+a gente vai adicionar a stack de coleta de logs.
+
+12
+00:01:03.000 --> 00:01:07.000
+Então para começar a nossa brincadeira aqui, para exercitar o nosso pipeline,
+
+13
+00:01:07.000 --> 00:01:10.000
+a gente vai criar as aplicações no Argo.
+
+14
+00:01:10.000 --> 00:01:13.000
+Eu deletei todas as aplicações, o que a gente vai fazer agora?
+
+15
+00:01:13.000 --> 00:01:16.000
+A gente vai criar novamente.
+
+16
+00:01:16.000 --> 00:01:20.000
+Então a gente vai aqui na pastinha infra Argo apps.
+
+17
+00:01:20.000 --> 00:01:26.000
+Se a gente olhar aqui, a gente tem aqui várias das nossas aplicações.
+
+18
+00:01:26.000 --> 00:01:28.000
+O match, o championships, o matches e o players.
+
+19
+00:01:28.000 --> 00:01:30.000
+O que a gente vai fazer?
+
+20
+00:01:30.000 --> 00:01:34.000
+Dessa vez a gente já aplicou elas e a gente já mexeu com elas.
+
+21
+00:01:34.000 --> 00:01:37.000
+A gente vai aplicar tudo de uma vez agora, nesse momento.
+
+22
+00:01:37.000 --> 00:01:39.000
+E como que a gente vai fazer isso?
+
+23
+00:01:39.000 --> 00:01:46.000
+A gente vai fazer o ctl apply menos f, passando o nome da pasta aqui,
+
+24
+00:01:46.000 --> 00:01:55.000
+Argo apps, menos recursive, menos argo cd.
+
+25
+00:01:55.000 --> 00:01:58.000
+Então na hora que eu fazer isso, se a gente olhar aqui no Argo,
+
+26
+00:01:58.000 --> 00:02:01.000
+ele já vai começar a provisionar as aplicações.
+
+27
+00:02:01.000 --> 00:02:04.000
+Lembra que o Argo é um GitOps Operator.
+
+28
+00:02:04.000 --> 00:02:06.000
+Então nesse momento ele está indo lá no GitHub,
+
+29
+00:02:06.000 --> 00:02:09.000
+vendo a pasta que eu configurei para o Realm
+
+30
+00:02:09.000 --> 00:02:14.000
+e executando a criação desses artefatos no meu Kubernetes.
+
+31
+00:02:14.000 --> 00:02:17.000
+Então aqui ele está, se a gente pode ver, está terminando aqui,
+
+32
+00:02:17.000 --> 00:02:22.000
+está rodando provavelmente o levels pro, deu bom.
+
+33
+00:02:22.000 --> 00:02:27.000
+O championships também já está tranquilo, todo mundo está funcionando bem aqui.
+
+34
+00:02:27.000 --> 00:02:32.000
+O match está ready também, beleza, todo mundo certinho.
+
+35
+00:02:32.000 --> 00:02:36.000
+Então na prática eu já tenho essas aplicações aqui rodando.
+
+36
+00:02:36.000 --> 00:02:39.000
+O que a gente vai fazer agora?
+
+37
+00:02:39.000 --> 00:02:43.000
+Agora a gente vai instalar a parte que a gente precisa da infraestrutura.
+
+38
+00:02:43.000 --> 00:02:46.000
+Para fazer a coleta de logs.
+
+39
+00:02:46.000 --> 00:02:50.000
+Então isso é importante porque, vamos lá,
+
+40
+00:02:50.000 --> 00:02:54.000
+a gente quer que o Congue produza alguns logs,
+
+41
+00:02:54.000 --> 00:02:58.000
+então a gente precisa de uma stack de coleta de logs.
+
+42
+00:02:58.000 --> 00:03:03.000
+Uma parte importante, você pode usar qualquer ferramenta
+
+43
+00:03:03.000 --> 00:03:06.000
+que faça a coleta de logs.
+
+44
+00:03:06.000 --> 00:03:10.000
+No nosso caso a gente vai usar um conjunto de ferramentas
+
+45
+00:03:10.000 --> 00:03:13.000
+que a galera chama comumente de AFK,
+
+46
+00:03:13.000 --> 00:03:19.000
+que é a stack Elasticsearch, Fluentd e Kibana.
+
+47
+00:03:19.000 --> 00:03:27.000
+Por que? Porque isso permite que eu suba lá um cara que colete,
+
+48
+00:03:27.000 --> 00:03:32.000
+que é o caso do Fluentd, que eu vou mandar as configurações de ATCP do Congue,
+
+49
+00:03:32.000 --> 00:03:36.000
+ele vai subir lá e ele vai mandar para o Elastic.
+
+50
+00:03:36.000 --> 00:03:40.000
+Só o importante é que a gente vai começar a fazer o procedimento deles agora.
+
+51
+00:03:40.000 --> 00:03:42.000
+A gente não fez nada.
+
+52
+00:03:42.000 --> 00:03:47.000
+Então aqui você vai em infra com K8F, AFK, Elastic.
+
+53
+00:03:47.000 --> 00:03:50.000
+Aqui tem um Values que a gente pode usar,
+
+54
+00:03:50.000 --> 00:03:52.000
+se você quiser aplicar na mão está tranquilo,
+
+55
+00:03:52.000 --> 00:03:57.000
+mas aqui tem um SH que vai ajudar você a fazer as configurações
+
+56
+00:03:57.000 --> 00:04:00.000
+de uma maneira mais fácil, ele vai rodar tudo certinho.
+
+57
+00:04:00.000 --> 00:04:03.000
+Então se você colocar aqui para rodar,
+
+58
+00:04:03.000 --> 00:04:05.000
+aí ele está falando que eu já subi,
+
+59
+00:04:05.000 --> 00:04:07.000
+muito provavelmente eu devo ter testado isso antes,
+
+60
+00:04:07.000 --> 00:04:11.000
+só deixa eu vir aqui e apagar esse cara.
+
+61
+00:04:11.000 --> 00:04:13.000
+Vamos lá.
+
+62
+00:04:13.000 --> 00:04:16.000
+Elme, Delete, Elasticsearch.
+
+63
+00:04:16.000 --> 00:04:18.000
+Deixa eu vir aqui agora.
+
+64
+00:04:18.000 --> 00:04:21.000
+Vamos lá, agora eu acho que eu vou conseguir fazer esse cara.
+
+65
+00:04:21.000 --> 00:04:26.000
+Beleza, eu acredito que ele vai começar a provisionar, né?
+
+66
+00:04:26.000 --> 00:04:28.000
+Aqui, Fluentd, Elastic.
+
+67
+00:04:28.000 --> 00:04:32.000
+Pods, menos Elme Models.
+
+68
+00:04:32.000 --> 00:04:36.000
+Então se eu vir aqui, ele começou a fazer o provisionamento
+
+69
+00:04:36.000 --> 00:04:40.000
+do meu Elasticsearch, então vai funcionar bem legal aqui.
+
+70
+00:04:40.000 --> 00:04:44.000
+Vai começar, daqui a pouco ele deve ficar todo running.
+
+71
+00:04:44.000 --> 00:04:48.000
+Lembra que nesse momento aqui o Elasticsearch vai tentar fazer
+
+72
+00:04:48.000 --> 00:04:51.000
+a configuração do cluster, ele vai fazer algumas coisas aqui.
+
+73
+00:04:51.000 --> 00:04:55.000
+Daqui a pouco a gente já volta aí que ele deve ficar pronto.
+
+74
+00:04:55.000 --> 00:05:00.000
+No Fluentd especificamente, também tem um SH experto
+
+75
+00:05:00.000 --> 00:05:02.000
+que vai fazer o provisionamento para a gente.
+
+76
+00:05:02.000 --> 00:05:06.000
+A parte importante do Fluentd aqui, só a termos de curiosidade,
+
+77
+00:05:06.000 --> 00:05:08.000
+você não precisa ser um experto nisso.
+
+78
+00:05:08.000 --> 00:05:12.000
+Em geral, os times de infraestrutura podem te ajudar a isso.
+
+79
+00:05:12.000 --> 00:05:15.000
+A gente fez com isso, a gente fez a configuração aqui
+
+80
+00:05:15.000 --> 00:05:20.000
+para que a coleta do Fluentd aconteça via TCP.
+
+81
+00:05:20.000 --> 00:05:22.000
+Então basicamente o que eu fiz aqui,
+
+82
+00:05:22.000 --> 00:05:26.000
+eu coloquei que é um tipo JSON, o Kong manda no formato JSON,
+
+83
+00:05:26.000 --> 00:05:29.000
+eu coloquei qual é a porta, coloquei qual é o host,
+
+84
+00:05:29.000 --> 00:05:31.000
+coloquei o delimitador lá.
+
+85
+00:05:31.000 --> 00:05:34.000
+Isso é importante porque é para fazer a configuração
+
+86
+00:05:34.000 --> 00:05:39.000
+para o Fluentd mandar corretamente lá para o Elasticsearch.
+
+87
+00:05:39.000 --> 00:05:43.000
+Vamos ver aqui o Elasticsearch, ele deve estar tudo provisionado,
+
+88
+00:05:43.000 --> 00:05:45.000
+tudo certinho.
+
+89
+00:05:45.000 --> 00:05:48.000
+Então agora a gente vai partir para o segundo passo
+
+90
+00:05:48.000 --> 00:05:50.000
+que a gente vai instalar o Fluentd.
+
+91
+00:05:50.000 --> 00:05:53.000
+Da mesma maneira, tem um SH aqui que a gente pode fazer isso aqui
+
+92
+00:05:53.000 --> 00:05:57.000
+e ele vai muito provavelmente subir o Fluentd.
+
+93
+00:05:57.000 --> 00:06:05.000
+Se a gente vir aqui com o ctrl-get pods-nlogs,
+
+94
+00:06:05.000 --> 00:06:10.000
+eu criei o namespace logs, o Fluentd está running também,
+
+95
+00:06:10.000 --> 00:06:14.000
+tudo certinho, então beleza, tudo ok por enquanto.
+
+96
+00:06:14.000 --> 00:06:17.000
+E agora a gente vai terminando aqui,
+
+97
+00:06:17.000 --> 00:06:22.000
+a gente vai subir o Kibana aqui porque a gente vai querer consultar.
+
+98
+00:06:22.000 --> 00:06:26.000
+Lembrando, o Kibana, o Elastic é o datastore,
+
+99
+00:06:26.000 --> 00:06:30.000
+o Fluentd é o coletor e o Kibana é a parte de visualização
+
+100
+00:06:30.000 --> 00:06:34.000
+das suas configurações.
+
+101
+00:06:34.000 --> 00:06:38.000
+Então com isso, a gente já tem, se a gente olhar aqui,
+
+102
+00:06:38.000 --> 00:06:42.000
+com o ctrl-get pods, o Kibana está quase ficando running aqui,
+
+103
+00:06:42.000 --> 00:06:45.000
+vamos dar uma olhada.
+
+104
+00:06:45.000 --> 00:06:48.000
+Com o ctrl-get pods, daqui a pouco ele deve ficar running,
+
+105
+00:06:48.000 --> 00:06:50.000
+vamos esperar um pouquinho.
+
+106
+00:06:50.000 --> 00:06:55.000
+A gente já tem configurado a parte nossa de coleta de logs.
+
+107
+00:06:55.000 --> 00:07:00.000
+Nas próximas aulas, agora a gente vai usar essa coleta de logs,
+
+108
+00:07:00.000 --> 00:07:04.000
+a gente vai fazer a configuração de cada aplicação,
+
+109
+00:07:04.000 --> 00:07:08.000
+como que eu faço para enviar os logs do Pong
+
+110
+00:07:08.000 --> 00:07:12.000
+para essa stack que eu acabei de configurar
+
+111
+00:07:12.000 --> 00:07:16.000
+e como que a gente pode consultar isso depois na tela.
+
+112
+00:07:16.000 --> 00:07:20.000
+Então é isso, até a próxima aula que a gente vai começar
+
+113
+00:07:20.000 --> 00:07:24.000
+a fazer a configuração da nossa coleta de logs.
+
+114
+00:07:24.000 --> 00:07:26.000
+Até lá, pessoal.
+

@@ -1,0 +1,190 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.440
+Olá pessoal, tudo bem? No nosso vídeo anterior a gente falou um pouco mais
+
+2
+00:00:04.440 --> 00:00:09.600
+sobre essa distribuição dos dados das nossas partições e talvez você deva ter
+
+3
+00:00:09.600 --> 00:00:14.320
+ficado com uma dúvida. Ok Wesley, mas o broker caiu, eu tenho uma
+
+4
+00:00:14.320 --> 00:00:19.160
+cópia, mas uma coisa é ter uma cópia, outra coisa é garantir alta disponibilidade.
+
+5
+00:00:19.160 --> 00:00:23.320
+Como que isso é possível? Então vamos falar um pouquinho disso,
+
+6
+00:00:23.320 --> 00:00:27.760
+vídeo bem rápido, mas para explicar isso um pouquinho no detalhe, como é que essa
+
+7
+00:00:27.760 --> 00:00:34.560
+parada funciona. Seguinte, no Kafka a gente tem algo que a gente chama de
+
+8
+00:00:34.560 --> 00:00:39.120
+Partition Leadership, ou seja, liderança das partições.
+
+9
+00:00:39.120 --> 00:00:44.480
+Então vamos imaginar aqui que eu tenho o broker A, B, C e D, e você vai ver aqui que eu
+
+10
+00:00:44.480 --> 00:00:49.120
+tenho essas partições que estão em azul aqui para mim. Então olhem bem as que
+
+11
+00:00:49.120 --> 00:00:55.320
+estão em azul. O que que significa essas partições em azul? Essas partições em
+
+12
+00:00:55.320 --> 00:01:01.720
+azul são as partições chamadas de leaders. O que isso significa? Significa o
+
+13
+00:01:01.720 --> 00:01:09.240
+seguinte, quando o consumidor vai ler um tópico e esse consumidor vai ter que
+
+14
+00:01:09.240 --> 00:01:15.960
+ler, por exemplo, a partição 1, necessariamente ele vai ler a partição
+
+15
+00:01:15.960 --> 00:01:19.800
+leader. Então vamos ver aqui, por exemplo, a
+
+16
+00:01:19.800 --> 00:01:27.080
+partição 1, aqui nesse caso, está tanto no broker A quanto no broker B, mas quando o
+
+17
+00:01:27.080 --> 00:01:35.400
+consumidor for ler, não tem chance nenhuma, absolutamente nenhuma, de uma hora o
+
+18
+00:01:35.400 --> 00:01:41.560
+consumidor ler às vezes do broker A ou às vezes do broker B. Never! O que vai
+
+19
+00:01:41.560 --> 00:01:49.000
+acontecer vai ser o seguinte, ele sempre vai ler da partição leader, ok?
+
+20
+00:01:49.000 --> 00:01:54.000
+Então isso aí é um ponto importante, eu posso ter 10 cópias dessas partições
+
+21
+00:01:54.000 --> 00:02:00.360
+dos meus brokers, em diversos brokers. O grande ponto é, o consumidor sempre vai
+
+22
+00:02:00.360 --> 00:02:06.920
+ler a partição leader. Aí, pra que então tem as outras cópias? Porque daí a gente cai na
+
+23
+00:02:06.920 --> 00:02:12.800
+seguinte situação, o broker A caiu inteiro, na hora que o broker cair, o que vai
+
+24
+00:02:12.800 --> 00:02:17.920
+acontecer? O Kafka vai perceber que ele caiu, muitas vezes com a ajuda do Zookeeper
+
+25
+00:02:17.920 --> 00:02:22.560
+vai depender do momento que está acontecendo isso aqui, mas o que acontece?
+
+26
+00:02:22.560 --> 00:02:27.240
+Ele vai ver que o broker A caiu, então ele vai falar o seguinte, opa, esse cara caiu.
+
+27
+00:02:27.240 --> 00:02:35.760
+Quais eram as partições que esse cara tinha ali com ele? Ah, tinha a partição 1 das
+
+28
+00:02:35.760 --> 00:02:42.680
+sales, qual outro local, qual outro broker que eu tenho essa partição 1? Ele fala, ah essa
+
+29
+00:02:42.680 --> 00:02:49.880
+partição eu tenho uma cópia dela no broker B. Então, ok, a partir desse momento o
+
+30
+00:02:49.880 --> 00:02:56.720
+broker B vira um líder e não mais um follower. Então a gente tem as partições
+
+31
+00:02:56.720 --> 00:03:05.560
+do tipo líder e do tipo follower. A líder é a que sempre vai ser lida, o follower é a
+
+32
+00:03:05.560 --> 00:03:12.080
+partição reserva. Quando o broker cair e a partição líder não conseguir ser lida,
+
+33
+00:03:12.080 --> 00:03:16.280
+o Kafka vai fazer o sorteio, vai se organizar e vai falar, a partir de agora
+
+34
+00:03:16.280 --> 00:03:22.440
+meu amigo, você é escolhida para que os caras consigam consumir, legal? Então essa
+
+35
+00:03:22.440 --> 00:03:28.400
+que é a grande sacada de como todas essas coisas funcionam.
+
+36
+00:03:28.400 --> 00:03:34.000
+Então a partir daí você já começa a pensar aqui, poxa vida, então se eu tiver
+
+37
+00:03:34.000 --> 00:03:38.840
+diversos brokers e esses brokers tiverem na realidade diversas partições
+
+38
+00:03:38.840 --> 00:03:43.760
+espalhadas, não tem problema eu ter downtime em alguns brokers, porque eu sempre
+
+39
+00:03:43.760 --> 00:03:48.640
+vou ter essas cópias dessas partições e o Kafka sempre vai deixar disponível e o
+
+40
+00:03:48.640 --> 00:03:54.160
+mais louco é que isso acontece assim, muito rápido, caiu aquele cara, na hora o
+
+41
+00:03:54.160 --> 00:03:59.720
+Kafka já está disponibilizando o outro para ser lido com a partição ali para ele.
+
+42
+00:03:59.720 --> 00:04:05.440
+Então essa parte é muito interessante para que você precise realmente entender
+
+43
+00:04:05.440 --> 00:04:11.040
+em relação a essa parte de partition leadership. Então fica ligado porque é
+
+44
+00:04:11.040 --> 00:04:15.520
+realmente importante e eu espero que você esteja gostando até agora, é um
+
+45
+00:04:15.520 --> 00:04:22.880
+assunto bem denso, mas me encanta muito a beleza de como tudo isso foi
+
+46
+00:04:22.880 --> 00:04:26.000
+arquitetado. Então vamos seguir em frente porque a
+
+47
+00:04:26.000 --> 00:04:30.480
+gente tem mais coisa ainda pra ver.
+

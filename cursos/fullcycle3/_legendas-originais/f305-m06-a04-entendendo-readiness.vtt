@@ -1,0 +1,458 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.640
+Olá pessoal, tudo bem? No vídeo anterior a gente viu o liveness probe funcionar e
+
+2
+00:00:05.640 --> 00:00:09.720
+funcionou maravilhosamente bem, espero que você tenha ficado empolgado e um
+
+3
+00:00:09.720 --> 00:00:14.120
+pouco mais seguro então em relação ao kubernetes, como que ele consegue verificar
+
+4
+00:00:14.120 --> 00:00:18.920
+se a sua aplicação está saudável ou não. Uma coisa que eu queria te
+
+5
+00:00:18.920 --> 00:00:24.720
+mostrar e eu esqueci no vídeo anterior, se eu chegar aqui e vejo os meus pods, eu
+
+6
+00:00:24.720 --> 00:00:31.880
+posso chegar aqui nesse pod, por exemplo, dar um kubectl describe pod e ele vai
+
+7
+00:00:31.880 --> 00:00:36.480
+trazer o meu pod aqui, e aqui na hora que ele traz, ele vai mostrar pra mim o
+
+8
+00:00:36.480 --> 00:00:42.280
+histórico todo do meu pod, então criado, iniciado, aí ficou aqui o warning
+
+9
+00:00:42.280 --> 00:00:50.320
+unhealthy, percebe? liveness probe failed. E aí o que vai acontecer? Killing, matou o
+
+10
+00:00:50.320 --> 00:00:55.960
+container e o container subiu novamente aqui pra gente, então isso aqui é
+
+11
+00:00:55.960 --> 00:01:00.200
+importante você saber que você consegue pegar detalhes do pod e como que está o
+
+12
+00:01:00.200 --> 00:01:04.440
+histórico de tudo que está acontecendo, dos logs, do que está acontecendo ali com
+
+13
+00:01:04.440 --> 00:01:08.140
+ele. Maravilha? Mas agora a gente quer testar um outro
+
+14
+00:01:08.140 --> 00:01:12.640
+camarada que é o readiness, o que é o readiness no final das contas?
+
+15
+00:01:12.640 --> 00:01:17.680
+readiness é o camarada que verifica quando a sua aplicação está pronta para
+
+16
+00:01:17.680 --> 00:01:23.840
+receber tráfego, então isso aí é um dos pontos principais quando nós estamos
+
+17
+00:01:23.840 --> 00:01:28.240
+desenvolvendo as nossas aplicações, às vezes a nossa aplicação na hora que o
+
+18
+00:01:28.240 --> 00:01:33.120
+container sobe, ela não está 100% pronto, os processos estão rodando, uma carga está
+
+19
+00:01:33.120 --> 00:01:38.400
+acontecendo, ou ele está subindo um monte de processo, banco de dados está se
+
+20
+00:01:38.400 --> 00:01:41.760
+conectando, ou está acontecendo qualquer coisa que demora, se tem uma aplicação
+
+21
+00:01:41.760 --> 00:01:45.600
+delegada, tem um javan para tirar salvo da galera de java que demora
+
+22
+00:01:45.600 --> 00:01:50.120
+para subir, ou qualquer coisa desse tipo, você vai perceber que você não pode
+
+23
+00:01:50.120 --> 00:01:54.400
+mandar tráfego para uma aplicação que não está pronta, então por conta disso
+
+24
+00:01:54.400 --> 00:01:59.120
+nós temos o readiness, o que ele vai fazer? Ele vai verificar se a sua
+
+25
+00:01:59.120 --> 00:02:03.160
+aplicação está pronta. Então como que eu vou fazer isso nesse
+
+26
+00:02:03.160 --> 00:02:09.520
+momento? Eu vou fazer o seguinte galera, eu vou mudar aqui nesse meu programa e
+
+27
+00:02:09.520 --> 00:02:16.680
+vou fazer o seguinte, se a duration da minha aplicação, prestem bem atenção,
+
+28
+00:02:16.680 --> 00:02:24.480
+for maior que 10, ou seja, for maior que 10, não, deixa eu ver uma forma melhor, isso
+
+29
+00:02:24.480 --> 00:02:29.120
+melhor, se a duration da minha aplicação for menor que 10, ou seja, a minha
+
+30
+00:02:29.120 --> 00:02:34.760
+aplicação, estou simulando que ela vai demorar 10 segundos para ela iniciar,
+
+31
+00:02:34.760 --> 00:02:41.080
+pelo menos 10 segundos para iniciar, então se essa duração for menor que 10,
+
+32
+00:02:41.080 --> 00:02:46.120
+vai estar dando problema, vai mostrar que a minha aplicação não está pronta ainda,
+
+33
+00:02:46.120 --> 00:02:52.360
+ok? Então isso aqui é um ponto importante, vai demorar 10 segundos para a minha
+
+34
+00:02:52.360 --> 00:03:00.240
+aplicação iniciar, pelo menos, e enquanto isso, o que acontece? Eu não quero que o
+
+35
+00:03:00.240 --> 00:03:05.520
+tráfego seja enviado para a minha aplicação, legal? Então o que eu vou
+
+36
+00:03:05.520 --> 00:03:11.360
+fazer nesse momento? Eu vou dar um build, vou enviar uma nova imagem aqui pra gente
+
+37
+00:03:11.360 --> 00:03:17.760
+com essa alteração, nossa aplicação agora demora 10 segundos para subir, então
+
+38
+00:03:17.760 --> 00:03:24.240
+enquanto der 10 segundos, a gente vai ter aquele problema ainda, e agora eu vou
+
+39
+00:03:24.240 --> 00:03:27.160
+subir essa imagem,
+
+40
+00:03:31.360 --> 00:03:38.000
+e está tudo ok, maravilha? Então o que eu vou fazer aqui galera? Somente pra gente
+
+41
+00:03:38.000 --> 00:03:42.200
+não confundir, depois a gente vai trabalhar em paralelo com esses caras, eu
+
+42
+00:03:42.200 --> 00:03:46.800
+vou fazer o seguinte, eu vou comentar o liveness aqui, somente pra gente simular
+
+43
+00:03:46.800 --> 00:03:56.800
+o que eu acabei de falar, mudei a versão 5.4, vou dar um, pra gente ficar
+
+44
+00:03:56.800 --> 00:04:03.920
+verificando, ele está criando aqui o nosso pod, e você vê que já está tudo
+
+45
+00:04:03.920 --> 00:04:08.960
+rodando, mas você percebe que até dar 10 segundos aqui, a minha aplicação não
+
+46
+00:04:08.960 --> 00:04:15.000
+estava pronta, esse é o grande ponto, e mesmo assim o tráfego estava sendo
+
+47
+00:04:15.120 --> 00:04:19.960
+enviado para essa aplicação, isso não pode acontecer, eu vou fazer o seguinte
+
+48
+00:04:19.960 --> 00:04:25.360
+pra gente tentar ser um pouco mais rápido nesse processo, eu vou
+
+49
+00:04:25.360 --> 00:04:35.080
+fazer o seguinte, eu vou dar um delete aqui, agora eu vou dar um
+
+50
+00:04:35.520 --> 00:04:43.360
+kubectl apply, menos f, k8s, deployment, depois que eu fizer isso, eu já vou dar um
+
+51
+00:04:43.400 --> 00:04:47.960
+port forward, e já vou tentar verificar aqui pra você ver como a nossa
+
+52
+00:04:47.960 --> 00:04:55.160
+aplicação não está pronta, então vou tentar ser rápido, vou dar um enter, port forward,
+
+53
+00:04:57.160 --> 00:05:03.120
+tá vendo, a minha aplicação não está pronta, demora 10 segundos pra ela subir, e
+
+54
+00:05:03.120 --> 00:05:07.960
+você percebe que eu estou conseguindo mandar tráfego pra ela ainda? Então, eu
+
+55
+00:05:07.960 --> 00:05:11.360
+não quero que isso aconteça, eu quero que as pessoas só acessem a minha
+
+56
+00:05:11.360 --> 00:05:16.160
+aplicação quando ela estiver pronta, e é por conta disso que eu tenho o
+
+57
+00:05:16.160 --> 00:05:24.600
+camarada chamado de readiness, o que o readiness faz? Ele faz exatamente o que o
+
+58
+00:05:24.600 --> 00:05:31.480
+liveness faz, mas é pra fazer a verificação que a nossa aplicação está
+
+59
+00:05:31.480 --> 00:05:39.320
+pronta, então, opa sai, ela ia em visual studio code aqui, tem hora que readiness,
+
+60
+00:05:39.320 --> 00:05:45.360
+então o readiness, ele vai fazer a consulta também na porta 8000, e ele vai
+
+61
+00:05:45.360 --> 00:05:50.680
+fazer essa consulta a cada tanto tempo, legal?
+
+62
+00:05:50.920 --> 00:05:57.440
+Tem também, a gente tem também essa opção do failure threshold, em relação
+
+63
+00:05:57.440 --> 00:06:03.280
+ao readiness, ou seja, deu problema uma vez, eu falo que a aplicação minha não
+
+64
+00:06:03.280 --> 00:06:07.800
+está pronta, eu vou fazer isso, deu uma vez problema, já vou falar que a minha
+
+65
+00:06:07.800 --> 00:06:11.960
+aplicação não está pronta. E aqui, somente pra, deixa eu apagar o
+
+66
+00:06:11.960 --> 00:06:16.280
+success, porque a gente sabe que é um mesmo, somente pra ficar menos opção pra
+
+67
+00:06:16.280 --> 00:06:21.160
+gente brincar, e o que eu vou fazer? Eu vou pedir pra cada três segundos, por
+
+68
+00:06:21.160 --> 00:06:26.400
+exemplo, ele fazer essa verificação se a minha aplicação está pronta, quando ela
+
+69
+00:06:26.400 --> 00:06:32.000
+estiver pronta, ok? A gente, ele vai deixar a nossa aplicação lá bonitinha pra gente
+
+70
+00:06:32.000 --> 00:06:36.720
+conseguir trabalhar, então vamos lá, timeout seconds, ok, eu vou tirar o timeout
+
+71
+00:06:36.720 --> 00:06:41.360
+seconds, pessoal, a gente sabe que é um também, quanto menos opção aqui pra
+
+72
+00:06:41.360 --> 00:06:46.120
+gente trabalhar, melhor. Então, failure threshold, o que vai acontecer é, deu
+
+73
+00:06:46.120 --> 00:06:52.920
+erro uma vez, a gente sabe que não está ready ainda, tá? E aqui, o period, a seconds,
+
+74
+00:06:52.920 --> 00:06:57.800
+ele vai testar a cada três segundos, legal? Então, o que eu vou fazer aqui nesse
+
+75
+00:06:57.800 --> 00:07:05.360
+momento, vai ser o seguinte, eu vou rodar esse cara, e vamos ver o que
+
+76
+00:07:05.360 --> 00:07:12.880
+acontece, criando container, e perceba, o container está criando, mas ele não está
+
+77
+00:07:12.880 --> 00:07:21.640
+pronto ainda, olha só que interessante, não está pronto ainda, esse cara, agora o
+
+78
+00:07:21.640 --> 00:07:27.520
+cara foi pronto, conseguiu entender a diferença, o que acontece aqui pra gente,
+
+79
+00:07:27.520 --> 00:07:36.360
+ou seja, ele esperou, até o nosso container está pronto, para ele começar
+
+80
+00:07:36.360 --> 00:07:41.640
+mandar o tráfego, enquanto não mandou o tráfego, esse cara não está pronto, uma
+
+81
+00:07:41.640 --> 00:07:45.480
+outra coisa super importante, eu não sei se você viu que por alguns
+
+82
+00:07:45.480 --> 00:07:51.680
+momentos, a gente teve um outro pod, que ficou disponível, por quê? Porque esse
+
+83
+00:07:51.680 --> 00:07:56.960
+pod, ele ia ficar funcionando, até o outro estar pronto, pra daí ele se matar, pra
+
+84
+00:07:56.960 --> 00:08:01.720
+daí a aplicação não ter downtime, então isso é uma forma que o kubernetes, ele
+
+85
+00:08:01.720 --> 00:08:06.520
+trabalha também. Então, olha só que interessante, esse
+
+86
+00:08:06.520 --> 00:08:10.680
+cara ficou pronto, somente nesse ponto, nesse tempo, mas demorou um
+
+87
+00:08:10.680 --> 00:08:14.760
+pouquinho mais, para esse cara ficar pronto, demorou por quê? Eu consigo fazer
+
+88
+00:08:14.760 --> 00:08:20.480
+essas contas pra você, a minha aplicação demora 10 segundos para
+
+89
+00:08:20.480 --> 00:08:29.600
+ficar pronta, ok? A cada 3 segundos, eu tento fazer essa minha verificação,
+
+90
+00:08:29.600 --> 00:08:36.880
+então ele vai fazer uma verificação 3, 6, 9, 12, então ele vai ter que esperar
+
+91
+00:08:36.880 --> 00:08:44.040
+pelo menos 12 segundos, para a minha aplicação ficar ready, por quê?
+
+92
+00:08:44.040 --> 00:08:48.120
+Porque ele testa a cada 3, a minha aplicação demora 10, então tem 2 segundos
+
+93
+00:08:48.160 --> 00:08:55.560
+de lambujo, fora um tempinho, um delay de criação do nosso cara, legal? Agora tem
+
+94
+00:08:55.560 --> 00:09:03.000
+uma coisa muito interessante aqui, nesse meu caso, eu sei que a minha aplicação
+
+95
+00:09:03.000 --> 00:09:08.760
+ela demora 10 segundos para ficar pronta, então eu não preciso falar pra esse
+
+96
+00:09:08.760 --> 00:09:13.760
+cara, sair que nem louco, fazendo requisições, porque eu sei que vai
+
+97
+00:09:13.760 --> 00:09:17.360
+demorar pelo menos 10 segundos, não adianta eu ficar que nem louco fazendo
+
+98
+00:09:17.360 --> 00:09:23.680
+isso, então o que eu vou fazer aqui? Existe um outro comando, outra opção
+
+99
+00:09:23.680 --> 00:09:30.800
+que inclusive funciona também para o liveness, que é chamado de initial delay
+
+100
+00:09:30.800 --> 00:09:36.360
+seconds, o que esse cara faz? Esse cara faz o seguinte, olha, aguarda tanto, segundos,
+
+101
+00:09:36.360 --> 00:09:43.920
+aguarda 10 segundos e daí sim você começa a verificar, ok? Maravilha, então
+
+102
+00:09:43.920 --> 00:09:49.720
+é isso que ele faz, então esse período de 3 segundos, a cada 3 segundos que ele
+
+103
+00:09:49.720 --> 00:09:54.160
+faz a requisição, vai começar a acontecer após 10 segundos,
+
+104
+00:09:54.160 --> 00:10:00.600
+então antes disso o readiness, ele nem começa, entre aspas, a funcionar, vamos
+
+105
+00:10:00.600 --> 00:10:08.680
+botar esse cara aqui para funcionar, então container creating, perceba que o
+
+106
+00:10:08.680 --> 00:10:13.320
+outro ainda não foi mandado embora, então aqui, 3, 4, 5, 6, demora 3 segundos, então vai ser
+
+107
+00:10:13.320 --> 00:10:17.280
+13 segundos mais ou menos, até ele começar a fazer a
+
+108
+00:10:17.280 --> 00:10:27.480
+primeira tentativa, vamos lá, prontinho, está rodando aqui pra gente, legal?
+
+109
+00:10:27.480 --> 00:10:34.280
+Então, se você quer esperar esse cara, pra você não sair fazendo requisição
+
+110
+00:10:34.280 --> 00:10:40.200
+que nem maluco antes de um tempo, você espera um pouquinho, bacana? No próximo
+
+111
+00:10:40.200 --> 00:10:44.680
+vídeo eu vou mostrar os dois combinados e a gente vai começar a entender um
+
+112
+00:10:44.680 --> 00:10:50.000
+pouquinho das surpresas que a gente acaba encontrando quando nós trabalhamos com
+
+113
+00:10:50.000 --> 00:10:55.680
+esses dois caras de uma vez só, maravilha? Então vamos lá!
+
+114
+00:10:57.480 --> 00:11:00.480
+E aí
+

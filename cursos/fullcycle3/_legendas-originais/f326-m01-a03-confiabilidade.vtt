@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.920
+Olá pessoal, tudo bem? Voltamos aqui pra falar de um assunto extremamente
+
+2
+00:00:05.920 --> 00:00:10.440
+importante e que você consiga também entender o comportamento do RabbitMQ
+
+3
+00:00:10.440 --> 00:00:15.520
+quando a gente está falando de confiabilidade ou reliability, ou seja,
+
+4
+00:00:15.520 --> 00:00:20.480
+como que você garante que as mensagens que você está enviando e recebendo
+
+5
+00:00:20.480 --> 00:00:24.280
+elas não estão ficando perdidas no meio do caminho, legal?
+
+6
+00:00:24.280 --> 00:00:29.040
+Isso aí é um tema extremamente importante, é o que você tem que fazer no
+
+7
+00:00:29.040 --> 00:00:33.800
+seu sistema para garantir a confiabilidade de tudo isso, beleza?
+
+8
+00:00:33.800 --> 00:00:37.760
+Então, bora e vamos lá!
+
+9
+00:00:41.120 --> 00:00:45.960
+Bom pessoal, seguinte, confiabilidade no RabbitMQ.
+
+10
+00:00:45.960 --> 00:00:49.600
+Primeira coisa é o seguinte, como que a gente consegue garantir que as mensagens
+
+11
+00:00:49.600 --> 00:00:56.680
+elas não serão perdidas no meio do caminho, tá? Como garantir que as mensagens
+
+12
+00:00:56.680 --> 00:01:01.840
+elas puderam ser processadas corretamente pelos consumidores, tá?
+
+13
+00:01:01.840 --> 00:01:06.280
+Porque acontece o seguinte, cada mensagem, tá? O que eu costumo falar é o seguinte,
+
+14
+00:01:06.280 --> 00:01:11.200
+imagina que cada mensagem valha um milhão de reais, tá?
+
+15
+00:01:11.200 --> 00:01:16.120
+Aí você envia essa mensagem para um consumidor e eu quero garantir que essa
+
+16
+00:01:16.120 --> 00:01:21.560
+mensagem foi entregue e que está tudo ok. Caso não esteja tudo ok, se o meu
+
+17
+00:01:21.560 --> 00:01:26.200
+consumidor soltou uma exception e ele não conseguiu
+
+18
+00:01:26.200 --> 00:01:31.840
+processar aquele um milhão de reais, simplesmente aquele um milhão foi embora, tá?
+
+19
+00:01:31.840 --> 00:01:38.040
+Como que eu consigo garantir que todo esse processo esteja ok, legal?
+
+20
+00:01:38.040 --> 00:01:42.720
+E é por isso que, nesse caso, o RabbitMQ tem alguns recursos muito
+
+21
+00:01:42.720 --> 00:01:48.160
+interessantes, pensados exatamente para resolver essas situações, tá?
+
+22
+00:01:48.160 --> 00:01:53.240
+São três camaradas principais, tá? O primeiro é o Consumer Acknowledgement,
+
+23
+00:01:53.240 --> 00:01:58.440
+ou seja, quando um consumer, o camarada que está consumindo a mensagem, ele fala
+
+24
+00:01:58.440 --> 00:02:01.920
+joinha, recebi, tá tudo ok aqui, legal?
+
+25
+00:02:01.920 --> 00:02:06.760
+Um outro camarada que a gente chama é o Publish Confirm, legal? É a forma mais
+
+26
+00:02:06.760 --> 00:02:10.400
+rápida de você conseguir fazer isso, existem outras formas através de
+
+27
+00:02:10.400 --> 00:02:15.640
+transações, mas vamos pensar aqui no Publish Confirm, ou seja, todas as vezes
+
+28
+00:02:15.640 --> 00:02:20.680
+que você enviar uma mensagem, você quer ter certeza que essa mensagem chegou até
+
+29
+00:02:20.680 --> 00:02:27.200
+a sua Exchange e que está tudo 100%, beleza? E uma outra forma aqui é garantir
+
+30
+00:02:27.200 --> 00:02:33.040
+que as filas e as mensagens, elas sejam duráveis e persistidas, isso aqui não se
+
+31
+00:02:33.040 --> 00:02:38.120
+aplica em todos os momentos, muitas vezes também, porque se você persistir todas
+
+32
+00:02:38.120 --> 00:02:42.960
+as mensagens em disco, tudo vai ficar muito mais lento, mas também é um mecanismo
+
+33
+00:02:42.960 --> 00:02:49.280
+da sua mensagem não ir embora, caso, por exemplo, a sua máquina se perca,
+
+34
+00:02:49.280 --> 00:02:54.480
+aconteça qualquer coisa desse tipo, beleza? Mas vamos focar aqui nesse caso
+
+35
+00:02:54.480 --> 00:02:59.640
+no Consumer Acknowledgement e no Publish Confirm, vamos entender bem essa
+
+36
+00:02:59.640 --> 00:03:05.560
+dinâmica e eu preciso que você entenda, inclusive porque a gente também vai no
+
+37
+00:03:05.560 --> 00:03:10.960
+próximo vídeo mostrar um pouco a UI, a User Interface do RabbitMQ, e daí
+
+38
+00:03:10.960 --> 00:03:15.400
+nesse caso eu vou mostrar algumas publicações de mensagem, como que a
+
+39
+00:03:15.400 --> 00:03:18.920
+gente rejeita uma mensagem, coisas desse tipo, eu não quero que você fique muito
+
+40
+00:03:19.080 --> 00:03:25.480
+perdido, eu quero que você entenda essas partes, beleza? Então vamos lá, seguinte,
+
+41
+00:03:25.480 --> 00:03:30.960
+Consumer Acknowledgement, legal? Praticamente eu tenho três tipos de
+
+42
+00:03:30.960 --> 00:03:39.200
+Acknowledgement, legal? A gente tem o Basic Ack, o Basic Reject e o Basic Neck, tá?
+
+43
+00:03:39.200 --> 00:03:44.840
+O que que isso significa? O Basic Ack é toda vez que você manda uma
+
+44
+00:03:44.840 --> 00:03:49.400
+mensagem para um Consumer e o Consumer dá um Ack pra você, um Acknowledgement, ele
+
+45
+00:03:49.400 --> 00:03:55.440
+fala, tudo ok, recebi e consegui processar a mensagem, legal?
+
+46
+00:03:55.440 --> 00:04:02.040
+Por outro lado, se o meu Consumer, ele recebe a mensagem e ele fala, olha, deu uma
+
+47
+00:04:02.040 --> 00:04:07.520
+exception aqui, tive algum problema, não interessa qual é o problema que o
+
+48
+00:04:07.520 --> 00:04:14.320
+Consumer enfrentou, esse camarada, ele pode retornar pra você um Reject, e o que
+
+49
+00:04:14.320 --> 00:04:21.520
+que esse Reject faz? Ele faz a mensagem voltar e ficar na fila, legal? Por que que
+
+50
+00:04:21.520 --> 00:04:25.720
+isso acontece? Porque o Consumer falou, tô rejeitando essa mensagem porque não
+
+51
+00:04:25.720 --> 00:04:31.640
+tá dando certo. E a gente tem, por último, o Basic Neck, tá? Qual que é a diferença do
+
+52
+00:04:31.640 --> 00:04:37.280
+Reject pro Neck? O Neck, praticamente, ele é exatamente como o Reject, mas ele
+
+53
+00:04:37.280 --> 00:04:41.840
+consegue rejeitar mais do que uma mensagem ao mesmo tempo, diferente do
+
+54
+00:04:41.840 --> 00:04:47.720
+Reject, que você rejeita uma a um, legal? Eu quero mostrar rapidamente aqui, eu
+
+55
+00:04:47.720 --> 00:04:52.040
+preparei uma simples animação pra te mostrar a dinâmica de como tudo isso
+
+56
+00:04:52.040 --> 00:04:56.760
+funciona. Então vamos imaginar que a mensagem já está aqui na nossa fila, e
+
+57
+00:04:56.760 --> 00:05:02.720
+o que que acontece? O Consumidor está lendo, né, essa nossa mensagem. Então a
+
+58
+00:05:02.720 --> 00:05:08.320
+mensagem vai pro Consumidor, aí o Consumidor recebe a mensagem, ele processa
+
+59
+00:05:08.320 --> 00:05:15.640
+a mensagem e ele dá um Basic Neck aqui pra gente, ou seja, ele fala que tudo ok com
+
+60
+00:05:15.640 --> 00:05:19.840
+essa mensagem. Simples assim, a mensagem sai da fila,
+
+61
+00:05:19.840 --> 00:05:26.080
+desaparece e acabou, caso encerrado. Mas a gente tem um outro ponto também.
+
+62
+00:05:26.080 --> 00:05:31.000
+Imagina que a mensagem vai pro nosso Consumer, o Consumer, por qualquer motivo,
+
+63
+00:05:31.000 --> 00:05:35.920
+não interessa o motivo, o ponto é que o Consumer, ele vai dar um Reject na
+
+64
+00:05:35.920 --> 00:05:42.400
+mensagem, tá? Então ele deu um Basic Reject, e o que que acontece? A mensagem vai e volta
+
+65
+00:05:42.400 --> 00:05:48.360
+pra nossa fila, beleza? Então essa que é a ideia principal, beleza?
+
+66
+00:05:48.360 --> 00:05:55.520
+Agora a gente tem um outro caso, o caso é lá no início de todo o processo, que é no
+
+67
+00:05:55.520 --> 00:06:00.320
+processo do Publisher. Imagina que você vai mandar uma mensagem pro RabbitMQ,
+
+68
+00:06:00.680 --> 00:06:06.520
+mas você quer ter a certeza, ok? Que o RabbitMQ recebeu a sua mensagem.
+
+69
+00:06:06.520 --> 00:06:11.360
+Lembra? É um milhão que você está depositando na sua conta. Como que você
+
+70
+00:06:11.360 --> 00:06:15.760
+tem coragem de mandar uma mensagem e não ter a certeza que essa mensagem foi
+
+71
+00:06:15.760 --> 00:06:20.160
+recebida? Então por isso a gente tem o famoso Publisher Confirms.
+
+72
+00:06:20.160 --> 00:06:25.360
+O que que esse camarada faz? Praticamente, o Publisher envia uma mensagem, certo?
+
+73
+00:06:25.360 --> 00:06:33.320
+Essa mensagem vai pro Exchange, legal? E essa mensagem, nesse caso, ela vai ter um ID, legal?
+
+74
+00:06:33.320 --> 00:06:38.760
+E é através desse ID que a gente vai conseguir se organizar pra receber a
+
+75
+00:06:38.760 --> 00:06:42.000
+confirmação. Lembrando que esse ID, ele tem que ser um
+
+76
+00:06:42.000 --> 00:06:48.320
+número inteiro, e é você que tem que dar o ID pra mensagem, tá? Ou seja, isso é a
+
+77
+00:06:48.320 --> 00:06:54.040
+sua responsabilidade, o RabbitMQ, ele simplesmente não está nem aí com isso,
+
+78
+00:06:54.040 --> 00:06:59.360
+legal? Então vamos imaginar que eu pego a imagem, uma mensagem, ID 1 aqui pra
+
+79
+00:06:59.360 --> 00:07:04.480
+gente, e mando pra minha Exchange. O que que vai acontecer? A Exchange recebe,
+
+80
+00:07:04.480 --> 00:07:09.720
+bonitinha, e ela simplesmente fala, olha, Publisher, eu estou dando um ECK na
+
+81
+00:07:09.720 --> 00:07:16.680
+mensagem com ID igual a 1. E daí o que que acontece? Você, como Publisher, fala, ufa, o
+
+82
+00:07:16.680 --> 00:07:22.800
+RabbitMQ recebeu a minha mensagem que tem um milhão de reais ali dentro, beleza?
+
+83
+00:07:22.800 --> 00:07:28.200
+Então esse aí é um ponto extremamente importante, ou seja, o Publisher recebe a
+
+84
+00:07:28.200 --> 00:07:34.200
+confirmação que a mensagem foi de tal, foi recebida. Mas a gente tem também um
+
+85
+00:07:34.200 --> 00:07:40.560
+outro caso. Outro caso é o seguinte, eu tenho uma mensagem número 2, essa
+
+86
+00:07:40.560 --> 00:07:47.920
+mensagem cai na minha Exchange, mas nesse momento a minha Exchange tem algum
+
+87
+00:07:47.920 --> 00:07:51.800
+problema, e normalmente quando eu falo é problema, é um problema interno mesmo, um
+
+88
+00:07:51.800 --> 00:07:55.120
+erro do Erlang. Eu não estou falando se ela teve
+
+89
+00:07:55.120 --> 00:07:59.320
+problema em rotear a mensagem para uma determinada fila, ou qualquer coisa desse
+
+90
+00:07:59.320 --> 00:08:05.240
+tipo, é um erro aí na minha Exchange, legal? O que que acontece nesse caso, a
+
+91
+00:08:05.240 --> 00:08:11.400
+minha Exchange teve um problema, e aí a gente vai receber a mensagem como um NEC,
+
+92
+00:08:11.400 --> 00:08:17.520
+legal? ID igual a 2, ou seja, eu, o Publisher, recebi a mensagem falando,
+
+93
+00:08:17.520 --> 00:08:23.560
+opa, essa mensagem aqui com o ID 2 não foi recebida, tá? Eu vou ter que
+
+94
+00:08:23.560 --> 00:08:28.760
+reenviar isso de uma forma ou de outra para garantir que está tudo ok, beleza?
+
+95
+00:08:28.760 --> 00:08:34.000
+Pessoal, esses são os dois formatos que eu queria mostrar aqui pra vocês, e que é
+
+96
+00:08:34.000 --> 00:08:40.080
+extremamente importante. Um é o consumidor falar para a fila que está tudo ok.
+
+97
+00:08:40.080 --> 00:08:46.720
+Um outro caso é o Publicador, o Publisher, ele receber a mensagem do RabbitMQ da
+
+98
+00:08:46.720 --> 00:08:52.680
+Exchange falando que a mensagem dele chegou ali com sucesso, beleza? Se você
+
+99
+00:08:52.680 --> 00:08:58.240
+não entender bem esses conceitos, você pode trabalhar em casos, vamos dizer, que
+
+100
+00:08:58.240 --> 00:09:02.800
+as mensagens elas não sejam tão críticas, imagina, são mensagens de dados
+
+101
+00:09:02.800 --> 00:09:07.840
+estatísticos, então você, vamos dizer, aceita perder uma ou outra, você
+
+102
+00:09:07.840 --> 00:09:13.880
+eventualmente assume esse risco, tá ok? Mas em mensagens extremamente
+
+103
+00:09:13.880 --> 00:09:19.360
+importantes, vamos dizer assim, você tem que garantir que nesse caso tudo está
+
+104
+00:09:19.360 --> 00:09:26.040
+ok, e aí estão os mecanismos pra você fazer isso, beleza? Espero que você tenha
+
+105
+00:09:26.040 --> 00:09:31.200
+entendido e tenha gostado do que eu acabei de mostrar pra você, e daí a gente vai
+
+106
+00:09:31.200 --> 00:09:34.840
+colocar um pouco a mão na massa e entender um pouco mais na prática como
+
+107
+00:09:34.840 --> 00:09:40.960
+é que funciona o RabbitMQ. Um grande abraço pra você e até o nosso próximo vídeo.
+

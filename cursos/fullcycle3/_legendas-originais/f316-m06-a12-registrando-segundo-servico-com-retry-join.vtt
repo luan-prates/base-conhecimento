@@ -1,0 +1,502 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.560
+Olá pessoal, tudo bem? No nosso vídeo anterior, o que a gente fez? A gente
+
+2
+00:00:04.560 --> 00:00:09.660
+registrou o nosso primeiro serviço. Agora o que a gente vai fazer? A gente vai
+
+3
+00:00:09.660 --> 00:00:15.240
+simular como se nós tivéssemos uma outra máquina e essa outra máquina
+
+4
+00:00:15.240 --> 00:00:22.120
+tivesse o Nginx também. É como se nós tivéssemos dois Nginx, ok? E eu quero
+
+5
+00:00:22.120 --> 00:00:27.280
+saber qual deles eu tenho que acessar. Então, pra eu fazer isso, eu tenho que
+
+6
+00:00:27.280 --> 00:00:33.000
+registrar esses dois serviços e na hora, na busca do DNS, eu vou ter os dois IPs.
+
+7
+00:00:33.000 --> 00:00:38.920
+E é pra isso que, no final das contas, o nosso Service Discovery funciona. É pra
+
+8
+00:00:38.920 --> 00:00:44.920
+isso que isso ficou bonito, né? É pra isso que esse cara vai
+
+9
+00:00:44.920 --> 00:00:50.960
+facilitar a nossa vida. Então, eu posso ter um monte de máquinas, não interessa, na
+
+10
+00:00:50.960 --> 00:00:54.960
+hora que eu subo essas minhas máquinas, ela já sobe com a gente ligado, ela já
+
+11
+00:00:54.960 --> 00:00:59.440
+entra no nosso cluster e aí, uma vez que ela entrou no nosso cluster,
+
+12
+00:00:59.440 --> 00:01:03.600
+adivinha o que acontece? A gente já tem mais um serviço registrado. Então, bora lá,
+
+13
+00:01:03.600 --> 00:01:11.040
+vamos fazer isso, botar mais um Nginx agora aqui. Seguinte, galera. Então, até
+
+14
+00:01:11.040 --> 00:01:17.040
+agora aqui, nós criamos um Nginx, né? Então, vamos voltar aqui no nosso Visual
+
+15
+00:01:17.040 --> 00:01:24.240
+Studio Code, todo bonitão aqui, e a gente vai fazer o seguinte agora. Eu vou
+
+16
+00:01:24.240 --> 00:01:27.960
+adicionar um console.client2.
+
+17
+00:01:32.480 --> 00:01:42.040
+Legal? console.client2, console.client2, console.client2, tudo bonitinho. Aqui é
+
+18
+00:01:42.040 --> 00:01:49.840
+console.client02, e adivinha o que eu vou fazer aqui? Acho que você já adivinhou, né?
+
+19
+00:01:49.840 --> 00:01:59.920
+Eu vou duplicar essa pasta, eu vou chamar essa pasta de console.client02 aqui pra
+
+20
+00:01:59.920 --> 00:02:06.040
+gente, e o volume já vai subir nesse cara aqui. Porém, esse cara aqui, quando ele
+
+21
+00:02:06.040 --> 00:02:13.640
+subir, eu vou chamar esse cara aqui, o ID dele de Nginx2, mas o nome dele de
+
+22
+00:02:13.960 --> 00:02:19.880
+Nginx, legal? Então, olha só, eu tô mudando o ID do serviço, que tem que ser
+
+23
+00:02:19.880 --> 00:02:26.840
+único, mas o nome do serviço é o mesmo aqui pra gente, legal? Então, agora, vamos
+
+24
+00:02:26.840 --> 00:02:35.040
+lá pro nosso terminal. No nosso terminal aqui, eu vou fazer o seguinte, pra não
+
+25
+00:02:35.040 --> 00:02:41.000
+gerar muita confusão, eu vou adicionar um carinha aqui embaixo, pra ficar mais
+
+26
+00:02:41.000 --> 00:02:53.000
+fácil, tá? Então, eu vou dar um docker exec-it, console.client02.sh, opa,
+
+27
+00:02:53.000 --> 00:03:00.320
+console.client02, como que é o nome do nosso docker-compose? Ah, eu tenho que dar um
+
+28
+00:03:00.320 --> 00:03:09.760
+docker-compose-app, né? "-d", também. Deixa eu fazer isso, isso aqui eu faço por aqui mesmo.
+
+29
+00:03:10.720 --> 00:03:21.200
+docker-compose-app-d, ele tem que criar esse meu console2, criou, agora sim, eu vou
+
+30
+00:03:21.200 --> 00:03:28.240
+entrar. Pronto, entrei nesse cara, e agora a gente tem que fazer o que? Subir o nosso
+
+31
+00:03:28.240 --> 00:03:33.800
+agente, legal? Agora, tem uma coisa muito louca que eu quero mostrar pra você, porque
+
+32
+00:03:33.920 --> 00:03:41.000
+pode parecer um pouco manual, e a gente não quer um nível de manualidade, olha
+
+33
+00:03:41.000 --> 00:03:45.920
+que louco, a gente não quer um nível de algo tão manual possível na hora que a
+
+34
+00:03:45.920 --> 00:03:50.920
+gente vai registrar o nosso agente, porque, imagina, toda vez que eu estou subindo um
+
+35
+00:03:50.920 --> 00:03:56.120
+novo agente, o que eu estou fazendo? Eu subo a máquina, aí eu tenho que subir o
+
+36
+00:03:56.120 --> 00:04:02.280
+client, aí eu tenho que registrar esse meu client no cluster. Subir o agente
+
+37
+00:04:02.280 --> 00:04:06.760
+automático, a gente já consegue fazer com o docker, né? Isso é tranquilo, a gente
+
+38
+00:04:06.760 --> 00:04:11.920
+roda esse comando na hora que ele for inicializar, mas registrar esse cara
+
+39
+00:04:11.920 --> 00:04:16.640
+automaticamente, a coisa já fica um pouco mais difícil, porque em qual que eu vou
+
+40
+00:04:16.640 --> 00:04:22.200
+registrar? Como que eu vou registrar? Então, o que acontece aqui, pode facilitar
+
+41
+00:04:22.200 --> 00:04:28.440
+a nossa vida fazer o seguinte, a gente vai melhorar aquele nosso comando que a
+
+42
+00:04:29.440 --> 00:04:37.440
+gente acabou fazendo, que é o nosso console-agent, o que eu mudei aqui?
+
+43
+00:04:37.440 --> 00:04:42.360
+Espera um pouquinho, aqui, que é o nosso console-agent, então vamos fazer o
+
+44
+00:04:42.360 --> 00:04:47.800
+seguinte, só criar aquela pasta, barra var, barra lib, barra console, show, agora eu vou
+
+45
+00:04:47.800 --> 00:04:54.240
+dar aqui um console-agent, tá? E aqui eu vou colocar, eu preciso saber o IP também,
+
+46
+00:04:54.240 --> 00:04:59.920
+ifconfig, eu vou copiar o IP, esse IP aqui é o 06, então vou precisar colocar aqui,
+
+47
+00:04:59.920 --> 00:05:09.720
+console-agent-bind, o meu IP, menos data dir, é igual a barra, barra var,
+
+48
+00:05:09.720 --> 00:05:17.160
+barra lib, barra console, menos config dir, que é igual a barra etc, barra
+
+49
+00:05:17.160 --> 00:05:23.800
+console.d, e agora, olha só que maneiro que a gente vai fazer, a gente vai
+
+50
+00:05:23.800 --> 00:05:30.440
+utilizar um outro cara aqui, que é extremamente importante e que nos ajuda
+
+51
+00:05:30.440 --> 00:05:37.680
+durante todo esse processo, e esse cara aqui é chamado de retry join, tá? O que
+
+52
+00:05:37.680 --> 00:05:47.200
+que eu faço? Faço menos retry join, e aqui é o seguinte, eu vou passar o IP de
+
+53
+00:05:47.200 --> 00:05:53.080
+um server console, então quando ele subir, ele já vai dar um join automático no
+
+54
+00:05:53.080 --> 00:05:58.520
+nosso cluster, legal? Então vamos pegar o IP de um dos caras aqui, para eu lembrar
+
+55
+00:05:58.520 --> 00:06:08.000
+qual que é o, um dos caras aqui, qual que é o IP dos caras, vamos voltar aqui,
+
+56
+00:06:08.000 --> 00:06:11.200
+para pegar os IPs,
+
+57
+00:06:11.200 --> 00:06:22.640
+para pegar um IP é fácil, só dar um console-members aqui, console-members,
+
+58
+00:06:22.640 --> 00:06:30.960
+então aqui o console-server 01, é o IP 03, então vou copiar esse cara aqui, vou jogar
+
+59
+00:06:30.960 --> 00:06:36.720
+aqui um retry join, e o mais louco do retry join, sabe o que que é?
+
+60
+00:06:36.720 --> 00:06:42.160
+Deixa eu, por que que ele não está pegando inteiro aqui? O mais louco do retry join, é que eu
+
+61
+00:06:42.160 --> 00:06:46.880
+posso fazer quantos retry joins eu quiser, então se ele não conseguir falar com um
+
+62
+00:06:46.880 --> 00:06:53.400
+servidor, ele fala com outro, vamos ver um outro cara aqui, console-server 04
+
+63
+00:06:53.400 --> 00:07:03.080
+também, então quando eu colocar isso aqui, além de ele subir o meu agente, ele
+
+64
+00:07:03.080 --> 00:07:08.600
+também já vai entrar no cluster, então eu consigo configurar de uma forma muito
+
+65
+00:07:08.600 --> 00:07:14.400
+top, automaticamente, imagina que eu vou subir para cada serviço meu, eu tenho um
+
+66
+00:07:14.400 --> 00:07:19.240
+agente, ok? Então eu vou subir o agente, ele já sobe e já faz o join no cluster,
+
+67
+00:07:19.240 --> 00:07:23.560
+porque eu vou ter obviamente o IP dos clusters que eu vou querer subir,
+
+68
+00:07:23.560 --> 00:07:28.560
+maravilha? Então eu vou dar um enter aqui pra gente, e vamos ver se esse cara vai
+
+69
+00:07:28.560 --> 00:07:39.680
+funcionar, pum, entrou, já sincronizou o nosso serviço 02 e ele já deu um join
+
+70
+00:07:39.680 --> 00:07:46.800
+aqui no nosso cluster, legal? Então olha só que maneiro galera, e agora aqui, o que
+
+71
+00:07:46.800 --> 00:07:52.120
+que eu vou fazer? Eu vou abrir
+
+72
+00:07:53.080 --> 00:07:55.080
+um
+
+73
+00:07:57.920 --> 00:08:03.560
+um carinha aqui, para nos ajudar no meio dessa história, então eu vou fazer o
+
+74
+00:08:03.560 --> 00:08:10.120
+seguinte, ele vai dar um docker exec, e agora aqui eu vou dar um console-members,
+
+75
+00:08:10.120 --> 00:08:15.560
+você vai ver que eu tenho o cliente número 02 agora aqui rodando pra mim,
+
+76
+00:08:15.560 --> 00:08:21.600
+legal? Então agora olha só, eu tenho três servers, dois clients rodando, legal? E
+
+77
+00:08:21.600 --> 00:08:32.920
+agora chegou a grande hora, eu vou dar um apk-uedbindtools, e agora que eu
+
+78
+00:08:32.920 --> 00:08:37.600
+dei um bindtools agora pra gente, adivinha o que que vai rolar?
+
+79
+00:08:37.600 --> 00:08:41.840
+Eu posso fazer a consulta dos meus serviços, então eu vou dar um digi
+
+80
+00:08:41.840 --> 00:08:48.320
+arroba localhost-p8600, e aqui eu posso dar um, por exemplo,
+
+81
+00:08:48.320 --> 00:09:00.040
+ndinx.service.console, e olha só que maravilha galera, eu tenho já esse
+
+82
+00:09:00.040 --> 00:09:07.960
+cara aqui bonitão pra mim, é top né? Isso, galera, isso é service discovery,
+
+83
+00:09:07.960 --> 00:09:14.320
+conforme as nossas máquinas do ndinx forem escalando, ele vai entrando no
+
+84
+00:09:14.320 --> 00:09:22.400
+nosso console e por dns, a gente já sabe que tem mais uma máquina, na hora
+
+85
+00:09:22.400 --> 00:09:26.360
+que a gente for chamar, por dns a gente consegue acessar, ou eu posso ter uma
+
+86
+00:09:26.360 --> 00:09:31.720
+lista atualizada a cada tanto tempo de todos os meus services, não interessa, daí
+
+87
+00:09:31.720 --> 00:09:37.520
+eu posso fazer load balancing do jeito que eu quiser, mas o grande ponto aqui
+
+88
+00:09:37.800 --> 00:09:43.760
+é que eu tenho as máquinas que eu tô precisando, e na hora que eu registro os
+
+89
+00:09:43.760 --> 00:09:47.760
+meus serviços, eu posso passar metadados, posso passar informações do
+
+90
+00:09:47.760 --> 00:09:52.640
+servidor, por exemplo, eu posso passar qual é o tipo do server, qual que é a
+
+91
+00:09:52.640 --> 00:09:56.640
+memória, eu posso passar o que eu quiser, por que? Porque depois eu posso botar um
+
+92
+00:09:56.640 --> 00:10:03.280
+load balancer na frente, eu posso fazer busca, eu posso pegar informações
+
+93
+00:10:03.280 --> 00:10:07.320
+do serviço, do cara que consegue receber mais requisição, porque tem mais
+
+94
+00:10:07.320 --> 00:10:12.440
+memória, o cara porque tem mais cpu, não interessa, o ponto é que eu tenho a
+
+95
+00:10:12.440 --> 00:10:17.520
+lista de todos os meus serviços agora na hora que eu vou trabalhar, e
+
+96
+00:10:17.520 --> 00:10:23.040
+obviamente depois é instalar o ndinx, então não tem essa, eu preciso
+
+97
+00:10:23.040 --> 00:10:27.320
+instalar o ndinx, mas sempre saiba, a gente sempre vai ter o nosso serviço
+
+98
+00:10:27.320 --> 00:10:32.160
+rodando e o agente rodando na mesma máquina, e toda vez que esse nosso
+
+99
+00:10:32.360 --> 00:10:36.760
+serviço precisar consultar outro serviço, eu não preciso consultar o
+
+100
+00:10:36.760 --> 00:10:42.000
+service do console, quer dizer, eu não preciso consultar o server do console, eu
+
+101
+00:10:42.000 --> 00:10:47.320
+posso consultar o próprio client do console, que eu vou ter acesso a todos os
+
+102
+00:10:47.320 --> 00:10:53.920
+services, porque todos os serviços ficam sincronizados entre o client e o server,
+
+103
+00:10:53.920 --> 00:10:59.080
+isso é muito bonito de ver, porque ao invés daí eu ficar fazendo uma consulta
+
+104
+00:10:59.080 --> 00:11:04.080
+fora da minha máquina, eu faço uma consulta localmente no meu agente para
+
+105
+00:11:04.080 --> 00:11:08.200
+eu saber todos os meus services que eu estou rodando, e aí a coisa começa a
+
+106
+00:11:08.200 --> 00:11:13.680
+ficar muito fácil, por exemplo, eu sei que o meu ip, qual é o meu ip mesmo?
+
+107
+00:11:13.680 --> 00:11:21.760
+Console Members, eu sei que o meu ip é o 06, mas eu sei que tem uma máquina com
+
+108
+00:11:21.760 --> 00:11:26.920
+ndinx com 05, então se eu quiser chamar agora a máquina com 05, eu posso
+
+109
+00:11:26.920 --> 00:11:32.080
+chamar, por que eu estou fazendo isso? Porque eu sei todas as máquinas que
+
+110
+00:11:32.080 --> 00:11:37.920
+estão registradas, e se você perceber, o digi que eu fiz aqui foi localhost,
+
+111
+00:11:37.920 --> 00:11:44.000
+então eu estou consultando o dns local do console na minha máquina, e mesmo
+
+112
+00:11:44.000 --> 00:11:49.760
+assim eu tenho acesso a todos os serviços registrados, por quê? Porque tudo é
+
+113
+00:11:49.760 --> 00:11:55.320
+sincronizado, tudo que os clients tem para acessar,
+
+114
+00:11:55.320 --> 00:12:01.920
+o server tem, e tudo que o server tem, o cliente tem, a não ser a parte de
+
+115
+00:12:01.920 --> 00:12:05.640
+membership, que é a parte onde eles falam quem é o líder, toda aquela
+
+116
+00:12:05.640 --> 00:12:10.360
+história para gerenciar e tudo mais, mas fora isso, os clients têm todas as
+
+117
+00:12:10.360 --> 00:12:15.520
+informações que o server tem, então isso aí facilita muito a vida, então a
+
+118
+00:12:15.520 --> 00:12:19.760
+partir de agora, vamos imaginar que o meu ndinx, ele tinha que acessar uma
+
+119
+00:12:19.760 --> 00:12:25.440
+aplicação que é o Node.js, mas ele não sabe o IP do Node, mas ele sabe que o
+
+120
+00:12:25.440 --> 00:12:29.680
+nome do serviço chama Node.js, então toda hora que ele for chamar, ele vai chamar o
+
+121
+00:12:29.680 --> 00:12:34.320
+serviço lá, nodejs.service.console, vai mandar ele direto para aquele IP, por
+
+122
+00:12:34.320 --> 00:12:39.040
+exemplo, porque no dns isso aí está configurado, legal? Então isso aí é muito
+
+123
+00:12:39.040 --> 00:12:43.640
+bonito de ver, e no próximo vídeo tem algumas surpresas para você de
+
+124
+00:12:43.640 --> 00:12:48.560
+alguns recursos que o console acaba tendo, que faz toda a diferença,
+
+125
+00:12:48.560 --> 00:12:54.160
+beleza? Então vamos nessa, vamos lá para o nosso próximo vídeo.
+

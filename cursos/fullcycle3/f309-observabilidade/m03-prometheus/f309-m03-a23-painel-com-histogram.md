@@ -1,0 +1,41 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Observabilidade"
+modulo: "Prometheus"
+aula: 23
+titulo: "Painel com Histogram"
+duracao: "09:59"
+status: transcrita
+conteudo_id: 7177
+video_id: "6cf11c51-4936-4ff5-a66f-dabf3333d398"
+temas: []
+---
+
+# Painel com Histogram
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Observabilidade](../f309-observabilidade.md) › [Prometheus](f309-m03-prometheus.md)
+
+← [Adicionando painel Counter](../m03-prometheus/f309-m03-a22-adicionando-painel-counter.md) · [Configurando alerta no Grafana](../m03-prometheus/f309-m03-a24-configurando-alerta-no-grafana.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, tudo bem? Agora a gente vai para o gran finale aqui, para a gente conseguir colocar o nosso Instagram para rodar ali. Mas eu quero fazer algumas alterações para deixar a coisa um pouco mais emocionante aqui para a gente. Vamos nessa? Vamos lá comigo então que eu quero mostrar o que eu planejei de fazer aqui. Inclusive eu já fiz, testei, funcionou, então agora eu quero mostrar aqui para você. Seguinte pessoal, quando a gente está trabalhando aqui com o Instagram, a gente criou algumas labels, o handler aqui da página home. Então o que eu quero fazer? Eu quero criar outras páginas, eu vou criar mais uma página de contato para a gente conseguir trabalhar. Uma outra coisa aqui, lembra que no vídeo atrás o meu time.sleep não funcionou? Esse cara aqui não funcionou porque ele estava aqui no meio, então já tinha sido enviado um header para o usuário final. Então eu vou deixar esse cara aqui. Então significa que ele vai dormir até 8 minutos, até 8 minutos não, até 8 segundos aqui para a gente trabalhar. Então o que eu vou fazer?
+
+**[01:18]** Eu vou fazer o seguinte, eu vou copiar essa página home, eu vou colocar como contact aqui dentro. E aqui eu até vou botar, sei lá, para 18 segundos. E aqui eu vou colocar aqui, contact, aqui para a gente. Legal? E agora, o que eu vou fazer? Eu vou duplicar esse cara aqui, vou colocar como D2, vou colocar o handler como contact, vou colocar aqui a nossa página contact aqui para a gente. E agora, o que eu vou fazer? Eu vou colocar aqui, barra contact, vai para o D2. Então basicamente o que eu fiz foi duplicar essa parada toda, criando uma nova página para a gente fazer esse teste. Então o que eu vou fazer? Vou parar, vou subir aqui a nossa aplicação novamente e agora eu vou fazer o acesso aqui na página, aqui 8181. Vamos lá, então pode ver que agora o nosso time.sleep está funcionando. Deixa eu tirar essa parada do zoom aqui que está... Aqui, pode ver, está demorando um tempinho mais agora. Vai depender de quanto tempo aquele valor randômico vai demorar para essa página carregar. E a mesma coisa aqui vai ser para o barra contact, tá? Onde ele está demorando agora aqui para cair, vai depender de quanto tempo sair lá
+
+**[03:04]** no nosso contact, lá no nosso time.sleep também aqui. Show de bola? Então eu vou deixar esse cara aqui, ele vai acessar aqui para a gente e tudo mais. Maravilha. Agora o que acontece? Eu vou dar um localhost 2.8181, barra metrics e a gente vai ver algo um pouco diferente. A gente vai ver aqui o seguinte, o app request, o handler contact está com essa informação aqui. E daí a gente tem o app request aqui, mas do home, o duration aqui do home. Como é que esse cara aqui funciona no final das contas, pessoal? Funciona da seguinte forma, aqui é o tempo que ele demorou aqui para carregar, tá? Então, por exemplo, a gente teve uma página com menor ou igual a 10 segundos, tá? Aqui, duas páginas, tá?
+
+**[04:04]** Acima desse valor aqui, provavelmente. Ou seja, dois acessos aqui que esse cara vai trabalhando. Eu preciso botar mais caras aqui para acessar, para ficar melhor aqui para a gente realmente. Porque senão vai ficar ruim para a gente conseguir interpretar melhor, para vocês conseguirem entender como é que esse cara funciona. Inclusive, deixa eu até fazer o seguinte, eu vou diminuir esse cara aqui para 18 segundos. Eu vou colocar para 5 segundos. Vamos lá. Vai ficar melhor. Então, vamos lá. Vou acessar, no máximo até 5 segundos. Vamos lá. Vamos lá. Show. Então, olha só. Eu tive 3 visitas com 2.5 segundos aqui. Eu tive 5 visitas com tempo menor ou igual a 5, né? E aqui também é 5, né? Porque é 10 e etc. Então, é basicamente essa pegada que a gente tem. Agora, como a gente tem isso aqui, o que nós vamos fazer? Deixa eu acertar. Eu vou adicionar um novo panel aqui. E o panel que eu vou adicionar, eu vou escolher esse gráfico aqui mesmo, pode ser esse tipo de visualização. E agora, preste bem atenção, eu vou colocar app, é Go app, né? Go app total request duration bucket, que é exatamente o cara que a gente
+
+**[05:49]** precisa para ter essas informações. Porém, nesse bucket, eu preciso trabalhar com as informações. Qual informação que eu tenho? Eu tenho o handler, o instance, o job e o LE. Esse LE é a informação que eu quero filtrar, que é o less or equal, em relação ao tempo da distribuição que a gente está colocando. Então, eu vou colocar LE e esse mais inf significa até o valor máximo que ele consegue trabalhar. Então, olha só que bacana o que aconteceu aqui pra gente, né? Então, aqui a gente tem o date e hora, basicamente, o tempo que esse cara está trabalhando e a gente tem aqui o tempo que demorou para carregar a página. Legal? E aqui é a quantidade de visitas que essa página teve. Então, eu tenho tantas visitas, o tempo que ela demorou para carregar e a ordem de distribuição desse camarada aqui. Agora, você deve estar pensando, poxa Wesley, mas olha, essa legenda aqui está bem ruim, né? Porque, como que eu vou mostrar isso aqui dessa forma? Então, a gente pode pensar o seguinte, a gente não tem um handler, eu mostrar esse handler aqui seria muito bom, porque iria me ajudar. Então, o que eu posso fazer? Eu posso simplesmente colocar aqui, oh, handler e olha só, eu tenho o home e tenho o contact aqui rodando já pra gente. E a partir disso, pessoal, aí a gente já consegue brincar com outros tipos de gráfico e coisas desse tipo, tá? Eu acho que tem até bargalde não, mas hitmap,
+
+**[07:31]** que daria para colocar, mudar aqui o time series para hitmap, não iria ajudar muito mais nesse nosso caso. Mas, no nosso caso aqui, é esse tipo de gráfico que a gente está esperando, tá? E agora aqui, eu vou colocar tempo de carregamento versus acessos. Legal? Show de bola? Vou dar um apply aqui pra mim e olha só que maneiro, galera. Vamos deixar ficar aqui. E agora sim, eu vou colocar isso nos últimos cinco minutos, né? Aqui são os testes que a gente tinha feito antes, aqui são as visualizações dos últimos cinco minutos, eu consigo filtrar, consigo mudar a cor e enquanto isso, eu tenho a total de requests rodando, eu tenho também a quantidade de usuários online que a gente está trabalhando.
+
+**[08:31]** Pessoal, é muito top esse tipo de informação que a gente acaba trazendo. Eu não tenho dúvidas que a cada vez que você vai tendo essa experiência em trabalhar aqui com o Grafana, mais vai ficando fácil de você criar esses dashboards. Eu acho que a dica que eu posso passar aqui pra você realmente é o quê? É que você tenha a clareza do que você quer ter de informação. Uma vez que você tem clareza do que você quer com essas informações, eu acho que vai ficando mais claro você conseguir trabalhar com esses dashboards ou com a informação que seja. Então aqui eu vou colocar, vou salvar meu dashboard chamado como Go, app, vou salvar e agora o nosso dashboard está salvo. Então se eu chegar aqui em dashboards, eu posso ver o que é Advisor etc ou o Go app que eu vou clicar aqui e eu vou ter acesso pra trabalhar com esse camarada. Maravilha, meu povo! Então eu espero que você tenha gostado, a gente conseguiu fazer um tour bem bacana em relação a esses caras, a gente conseguiu mexer um pouquinho aí com cada tipo de informação, legal, e o mais bacana de tudo é que a gente vai poder, inclusive, criar alertas, mas depois a gente fala disso aí, fechou?
+
+**[09:54]** Um grande abraço pra você e até o nosso próximo vídeo.
+
+---
+
+← [Adicionando painel Counter](../m03-prometheus/f309-m03-a22-adicionando-painel-counter.md) · [Configurando alerta no Grafana](../m03-prometheus/f309-m03-a24-configurando-alerta-no-grafana.md) →

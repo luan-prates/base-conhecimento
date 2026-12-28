@@ -1,0 +1,826 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.000
+Olá, sejam bem-vindos a mais uma aula. E, bom, dando continuidade aqui, agora a gente vai implementar, de fato, o nosso get-by-edit.
+
+2
+00:00:10.000 --> 00:00:19.000
+Mas antes, tem um detalhe aqui. Esse twistring aqui, vamos tirar ele, porque o delete-edit vai estar nulo.
+
+3
+00:00:19.000 --> 00:00:26.000
+Então, esse cara aqui não faz sentido. E aí, se a gente tentar dar um twistring aqui, ele vai quebrar no pointer.
+
+4
+00:00:26.000 --> 00:00:31.000
+Ele provavelmente até deve ter quebrado em algum lugar postado no pointer.
+
+5
+00:00:31.000 --> 00:00:36.000
+Bom, vamos lá. Vamos implementar, primeiro de tudo, o category API.
+
+6
+00:00:36.000 --> 00:00:45.000
+A gente tem os métodos que a gente já tinha criado. Agora a gente vai criar o get-by-edit.
+
+7
+00:00:45.000 --> 00:01:05.000
+Então, vamos colocar aqui, lá embaixo. Vamos lá. Então, category-output. Na verdade, é category-API-output.
+
+8
+00:01:05.000 --> 00:01:20.000
+Esse cara ainda não existe. A gente vai criar. Get-by-id. E aí, ele vai ser o quê? Ele vai ser um get-mapping, com a URL sendo apenas id.
+
+9
+00:01:20.000 --> 00:01:27.000
+Lembrando que eu não preciso pôr o barra aqui. Pode pôr? Pode pôr, mas não é obrigatório. O próprio Spring já coloca.
+
+10
+00:01:28.000 --> 00:01:41.000
+A gente pode também colocar o primeiro aqui. Então, consumes e produces. Já é padrão o JSON, mas vamos colocar aqui.
+
+11
+00:01:41.000 --> 00:02:01.000
+E a gente também já pode pôr as nossas anotações de documentação. Então, operation, summary, get a category by its identifier.
+
+12
+00:02:02.000 --> 00:02:11.000
+E a gente pode colocar também as possíveis respostas. Então, 200.
+
+13
+00:02:11.000 --> 00:02:27.000
+Category retrieved successfully. 422, acho que talvez nem tem. Vamos mudar esse cara para 404.
+
+14
+00:02:28.000 --> 00:02:37.000
+Category was not found. 1501, internal server error. Ok.
+
+15
+00:02:37.000 --> 00:02:44.000
+Então, vamos criar esse nosso model de resposta. Então, vamos vir até aqui.
+
+16
+00:02:44.000 --> 00:02:58.000
+Category API output. Deixa eu colapsar. Ele vai ser um record class. E aqui a gente vai colocar todas as nossas propriedades.
+
+17
+00:02:58.000 --> 00:03:05.000
+Então, vamos colocar aqui name, description, executive e vamos colocar as outras três.
+
+18
+00:03:05.000 --> 00:03:14.000
+Instant, created at, deleted e updated.
+
+19
+00:03:14.000 --> 00:03:28.000
+Então, updated, deleted. Beleza. Então, aqui vai ser created at, updated at, deleted at.
+
+20
+00:03:28.000 --> 00:03:35.000
+Ai, tá faltando uma aqui que é o ID. Show de bola.
+
+21
+00:03:35.000 --> 00:03:40.000
+Agora a gente pode falar que ele devolve esse cara e tá faltando também o nosso parâmetro de entrada.
+
+22
+00:03:40.000 --> 00:03:46.000
+Então, a gente não falou que na URL ele recebe um ID. A gente tem que receber esse ID na assinatura do nosso método.
+
+23
+00:03:46.000 --> 00:03:51.000
+Como que a gente faz isso? Arroba path variable.
+
+24
+00:03:51.000 --> 00:04:01.000
+Esse cara vai fazer o bind do ID pra gente, pra esse string. A gente pode até colocar aqui também o name identifier aqui.
+
+25
+00:04:01.000 --> 00:04:08.000
+Show de bola. Vamos até o nosso controller. Ele vai estar reclamando porque ele ainda não tem esse novo método.
+
+26
+00:04:08.000 --> 00:04:20.000
+Então, vamos implementá-lo aqui. Final. Vamos criar aqui também. Vamos injetar o private final getByIdUsingCase.
+
+27
+00:04:20.000 --> 00:04:29.000
+Vamos colocá-lo aqui no nosso construtor. Da mesma forma que a gente fez com o de baixo.
+
+28
+00:04:29.000 --> 00:04:38.000
+Então, dis igual a objectRequiresNoneNull. Show de bola.
+
+29
+00:04:39.000 --> 00:04:42.000
+Aí aqui no nosso método a gente vai chamar esse cara.
+
+30
+00:04:42.000 --> 00:04:53.000
+Então, dis.getCategoryByUsingCase. Execute. E ele recebe um ID.
+
+31
+00:04:53.000 --> 00:04:58.000
+Ele recebe a string ID.
+
+32
+00:04:58.000 --> 00:05:08.000
+Ele retorna o CategoryOutput. Então, a gente vai converter o CategoryOutput para um CategoryApiOutput.
+
+33
+00:05:08.000 --> 00:05:13.000
+Então, como é que a gente pode fazer isso? Existem várias maneiras.
+
+34
+00:05:13.000 --> 00:05:22.000
+A primeira é basicamente a gente criar aqui no nosso CategoryApiOutput um construtor.
+
+35
+00:05:22.000 --> 00:05:26.000
+Recebendo esse cara. Mas a gente já fez isso várias vezes. Então, eu vou fazer de outra maneira.
+
+36
+00:05:26.000 --> 00:05:34.000
+Vou vir aqui dentro do PackageCategory. Vou criar um Package novo chamado Presenters.
+
+37
+00:05:34.000 --> 00:05:44.000
+E vou criar aqui o CategoryApiPresenter.
+
+38
+00:05:44.000 --> 00:05:52.000
+Esse cara vai ser um cara útil. Então, eu vou colocar ele como uma interface.
+
+39
+00:05:52.000 --> 00:05:58.000
+Eu já ensinei vocês a criar classes úteis. Então, como classe mesmo.
+
+40
+00:05:58.000 --> 00:06:03.000
+Então, é basicamente, só pra você não relembrar. Você tem que pôr um final aqui.
+
+41
+00:06:03.000 --> 00:06:09.000
+Pra que ninguém estenda dessa classe. E você tem que colocar um construtor privado.
+
+42
+00:06:09.000 --> 00:06:14.000
+Pra que se alguém forçadamente estender não consiga instanciar a classe.
+
+43
+00:06:15.000 --> 00:06:20.000
+Essa é uma maneira. Uma outra maneira de criar úteis também é definindo a interface.
+
+44
+00:06:20.000 --> 00:06:25.000
+E aí você cria ou métodos estáticos aqui, que é o nosso caso.
+
+45
+00:06:25.000 --> 00:06:30.000
+Então, CategoryApiOutput.
+
+46
+00:06:31.000 --> 00:06:33.000
+Present.
+
+47
+00:06:34.000 --> 00:06:37.000
+Final. CategoryOutput.
+
+48
+00:06:38.000 --> 00:06:40.000
+Output.
+
+49
+00:06:40.000 --> 00:06:47.000
+E aí aqui a gente vai retornar o CategoryApiOutput passando todos os parâmetros.
+
+50
+00:06:47.000 --> 00:07:02.000
+Então, Output.Name. Output.Description. Output.Exec. Output.CreatedAt. Output.Deleted.
+
+51
+00:07:02.000 --> 00:07:17.000
+E o Output.Value.
+
+52
+00:07:21.000 --> 00:07:26.000
+Essa é uma maneira. Existem outras maneiras também.
+
+53
+00:07:26.000 --> 00:07:31.000
+A gente poderia definir aqui, em vez de ser um método estático, a gente poderia definir uma propriedade.
+
+54
+00:07:31.000 --> 00:07:41.000
+Então, vamos definir uma propriedade que seria uma function que recebe CategoryOutput e retorna CategoryApiOutput.
+
+55
+00:07:41.000 --> 00:07:43.000
+Então, Present.
+
+56
+00:07:44.000 --> 00:07:50.000
+E aí a gente tem a implementação que é basicamente Output fazendo a mesma coisa aqui.
+
+57
+00:07:50.000 --> 00:07:52.000
+Vou quebrar uma linha aqui.
+
+58
+00:07:53.000 --> 00:07:55.000
+Igual.
+
+59
+00:07:56.000 --> 00:07:58.000
+Fazendo a mesma coisa.
+
+60
+00:07:58.000 --> 00:08:01.000
+Ambos funcionam corretamente.
+
+61
+00:08:01.000 --> 00:08:03.000
+Como é que a gente chama esses caras?
+
+62
+00:08:03.000 --> 00:08:09.000
+A gente vai chamar aqui CategoryApiPresenter.Present.
+
+63
+00:08:09.000 --> 00:08:17.000
+Ou .Present com a nossa função que a gente tem que chamar .Apply aqui.
+
+64
+00:08:17.000 --> 00:08:21.000
+Então, vai funcionar do mesmo jeito.
+
+65
+00:08:21.000 --> 00:08:24.000
+Dá até para fazer diferente. Dá até para fazer o seguinte.
+
+66
+00:08:24.000 --> 00:08:26.000
+O .Apply ser o id.
+
+67
+00:08:26.000 --> 00:08:32.000
+E .Compose ser o nosso método execute.
+
+68
+00:08:32.000 --> 00:08:33.000
+Está vendo?
+
+69
+00:08:33.000 --> 00:08:35.000
+Aí começa a ficar mais funcional.
+
+70
+00:08:35.000 --> 00:08:37.000
+Então, o que ele basicamente está fazendo?
+
+71
+00:08:37.000 --> 00:08:40.000
+Como isso aqui é uma função, eu estou falando.
+
+72
+00:08:40.000 --> 00:08:43.000
+Primeiro você chama a função do .Compose.
+
+73
+00:08:43.000 --> 00:08:47.000
+E depois, com o resultado dessa função, você chama essa daqui.
+
+74
+00:08:47.000 --> 00:08:51.000
+E aí aplica o id, que é o parâmetro inicial.
+
+75
+00:08:51.000 --> 00:08:53.000
+E também dá para colocar mais coisa aqui.
+
+76
+00:08:53.000 --> 00:08:54.000
+And then.
+
+77
+00:08:54.000 --> 00:08:57.000
+Então, se eu quisesse fazer uma outra função map.
+
+78
+00:08:57.000 --> 00:09:01.000
+Se eu quisesse converter o nosso caso de uso aqui.
+
+79
+00:09:01.000 --> 00:09:03.000
+Para esse use case.
+
+80
+00:09:03.000 --> 00:09:07.000
+Para estender ele de uma função, eu também consigo.
+
+81
+00:09:07.000 --> 00:09:09.000
+Implementar a function.
+
+82
+00:09:09.000 --> 00:09:12.000
+Também dá para fazer de várias maneiras diferentes.
+
+83
+00:09:12.000 --> 00:09:16.000
+Para esse cenário aqui mais simples, eu vou fazer o básico.
+
+84
+00:09:16.000 --> 00:09:21.000
+Então, Category.API.Presenter.Present.
+
+85
+00:09:21.000 --> 00:09:23.000
+E a informação aqui.
+
+86
+00:09:23.000 --> 00:09:24.000
+Estou de bola?
+
+87
+00:09:24.000 --> 00:09:27.000
+E aí eu vou apagar esse carinha.
+
+88
+00:09:27.000 --> 00:09:29.000
+Vou deixar só o método estático.
+
+89
+00:09:29.000 --> 00:09:30.000
+Bom, beleza.
+
+90
+00:09:30.000 --> 00:09:32.000
+Então, o nosso getByEdge está implementado.
+
+91
+00:09:32.000 --> 00:09:34.000
+Vamos ver os nossos testes.
+
+92
+00:09:34.000 --> 00:09:38.000
+Se eles vão passar ou o que vai acontecer.
+
+93
+00:09:38.000 --> 00:09:42.000
+Vamos primeiro executar esse aqui, que é o cenário feliz.
+
+94
+00:09:43.000 --> 00:09:47.000
+E aí depois a gente implementa o cenário triste.
+
+95
+00:09:48.000 --> 00:09:50.000
+Beleza, o cenário feliz não passou.
+
+96
+00:09:50.000 --> 00:09:52.000
+Vamos só ver o seguinte.
+
+97
+00:09:52.000 --> 00:09:55.000
+Porque esse cara aqui está faltando aqui embaixo.
+
+98
+00:09:55.000 --> 00:09:57.000
+A gente acabou esquecendo de colocar.
+
+99
+00:09:57.000 --> 00:09:59.000
+Só que aqui não é o then return.
+
+100
+00:09:59.000 --> 00:10:01.000
+É o then throw.
+
+101
+00:10:03.000 --> 00:10:04.000
+Then throw o que?
+
+102
+00:10:04.000 --> 00:10:05.000
+Then throw.
+
+103
+00:10:05.000 --> 00:10:06.000
+Opa.
+
+104
+00:10:06.000 --> 00:10:10.000
+Essa domain exception aqui.
+
+105
+00:10:10.000 --> 00:10:15.000
+Hoje ela está meio solitária.
+
+106
+00:10:15.000 --> 00:10:25.000
+A gente até deve convertê-la em uma querida classe específica para ela.
+
+107
+00:10:25.000 --> 00:10:27.000
+Ela está muito genérica aqui.
+
+108
+00:10:27.000 --> 00:10:29.000
+Mas a gente já volta aqui.
+
+109
+00:10:29.000 --> 00:10:31.000
+Então vamos ver o que quebrou nesse método de cima.
+
+110
+00:10:31.000 --> 00:10:33.000
+And isOK?
+
+111
+00:10:33.000 --> 00:10:34.000
+Não, não é OK.
+
+112
+00:10:34.000 --> 00:10:36.000
+IsNotFound?
+
+113
+00:10:36.000 --> 00:10:37.000
+Opa, não, pera aí.
+
+114
+00:10:37.000 --> 00:10:38.000
+Não, pera aí.
+
+115
+00:10:38.000 --> 00:10:39.000
+É isOK.
+
+116
+00:10:39.000 --> 00:10:41.000
+A gente já está no método correto.
+
+117
+00:10:41.000 --> 00:10:46.000
+Vamos ver o que que ele reclamou aqui.
+
+118
+00:10:47.000 --> 00:10:49.000
+Is415.
+
+119
+00:10:49.000 --> 00:10:51.000
+Status?
+
+120
+00:10:52.000 --> 00:10:54.000
+415?
+
+121
+00:10:54.000 --> 00:10:55.000
+Vamos ver.
+
+122
+00:10:58.000 --> 00:11:01.000
+Por que que ele retornou um 415?
+
+123
+00:11:01.000 --> 00:11:03.000
+GetById?
+
+124
+00:11:03.000 --> 00:11:04.000
+OK.
+
+125
+00:11:04.000 --> 00:11:05.000
+Passou o id.
+
+126
+00:11:05.000 --> 00:11:06.000
+Performa.
+
+127
+00:11:07.000 --> 00:11:10.000
+Vamos ver se ele chegou a bater no nosso controller aqui.
+
+128
+00:11:16.000 --> 00:11:18.000
+Tá, ele nem bateu aqui no nosso controller.
+
+129
+00:11:18.000 --> 00:11:19.000
+Vamos ver o porquê.
+
+130
+00:11:19.000 --> 00:11:21.000
+Como é que está aqui?
+
+131
+00:11:21.000 --> 00:11:22.000
+GetMapping?
+
+132
+00:11:22.000 --> 00:11:23.000
+Id?
+
+133
+00:11:23.000 --> 00:11:24.000
+PathVariable?
+
+134
+00:11:24.000 --> 00:11:25.000
+GetById?
+
+135
+00:11:25.000 --> 00:11:26.000
+Tá.
+
+136
+00:11:26.000 --> 00:11:28.000
+Vamos ver como é que está a requisição.
+
+137
+00:11:29.000 --> 00:11:31.000
+RequestCategories?
+
+138
+00:11:32.000 --> 00:11:33.000
+URL?
+
+139
+00:11:33.000 --> 00:11:35.000
+Parameters?
+
+140
+00:11:36.000 --> 00:11:37.000
+Ah, tá.
+
+141
+00:11:37.000 --> 00:11:39.000
+MethodMediaNotSupported.
+
+142
+00:11:39.000 --> 00:11:40.000
+O que aconteceu?
+
+143
+00:11:40.000 --> 00:11:43.000
+Como a gente falou aqui que a gente está recebendo
+
+144
+00:11:44.000 --> 00:11:48.000
+ConsumesApplication.json e eu não mandei o ContentType.json,
+
+145
+00:11:48.000 --> 00:11:49.000
+ele está reclamando disso.
+
+146
+00:11:49.000 --> 00:11:51.000
+Por isso que ele não deu o match.
+
+147
+00:11:51.000 --> 00:11:52.000
+Então, o que que a gente pode fazer?
+
+148
+00:11:52.000 --> 00:11:54.000
+A gente pode tirar esse cara.
+
+149
+00:11:55.000 --> 00:11:56.000
+Ou...
+
+150
+00:11:56.000 --> 00:11:57.000
+Tá vendo? Agora deu o match.
+
+151
+00:11:57.000 --> 00:11:58.000
+Ou...
+
+152
+00:11:58.000 --> 00:11:59.000
+Vamos voltar lá.
+
+153
+00:12:00.000 --> 00:12:01.000
+Deixar ele aqui.
+
+154
+00:12:01.000 --> 00:12:05.000
+E no nosso teste, colocar esse cara aqui no nosso request.
+
+155
+00:12:05.000 --> 00:12:07.000
+Então, ContentType.
+
+156
+00:12:07.000 --> 00:12:09.000
+Application.json.
+
+157
+00:12:10.000 --> 00:12:13.000
+Ele recebe um ContentType mesmo.
+
+158
+00:12:14.000 --> 00:12:15.000
+Beleza.
+
+159
+00:12:15.000 --> 00:12:16.000
+Então, são as duas maneiras.
+
+160
+00:12:16.000 --> 00:12:19.000
+Então, vamos executar de novo para garantir que está funcionando.
+
+161
+00:12:19.000 --> 00:12:20.000
+Existem essas duas maneiras.
+
+162
+00:12:21.000 --> 00:12:24.000
+Vamos deixar esse cara aqui, porque daí força todos os consumidores
+
+163
+00:12:24.000 --> 00:12:26.000
+a enviar o header, né?
+
+164
+00:12:26.000 --> 00:12:28.000
+Realmente, o que eles esperam.
+
+165
+00:12:28.000 --> 00:12:32.000
+O que eles deveriam estar enviando e que provavelmente a gente vai retornar.
+
+166
+00:12:33.000 --> 00:12:37.000
+E aí, inclusive, aqui na response, a gente pode também verificar.
+
+167
+00:12:38.000 --> 00:12:45.000
+header.contenttype.
+
+168
+00:12:46.000 --> 00:12:52.000
+E aí, application.mediatype.
+
+169
+00:12:52.000 --> 00:12:54.000
+Application.json.
+
+170
+00:12:55.000 --> 00:12:59.000
+E aqui, a gente também pode colocar um outro header, que é o accept.
+
+171
+00:12:59.000 --> 00:13:01.000
+Que é também falando, ó.
+
+172
+00:13:01.000 --> 00:13:03.000
+Aceito application.json.
+
+173
+00:13:03.000 --> 00:13:04.000
+Tá vendo?
+
+174
+00:13:04.000 --> 00:13:06.000
+Porque assim, dessa maneira, o Spring sabe.
+
+175
+00:13:06.000 --> 00:13:07.000
+Ah, beleza.
+
+176
+00:13:07.000 --> 00:13:09.000
+É tudo o que a gente forçou que só vai retornar application.json, né?
+
+177
+00:13:09.000 --> 00:13:12.000
+Mas é uma outra maneira de haver um content negotiation.
+
+178
+00:13:13.000 --> 00:13:14.000
+O cliente está falando, ó.
+
+179
+00:13:14.000 --> 00:13:15.000
+Eu aceito o json.
+
+180
+00:13:15.000 --> 00:13:18.000
+O Spring vai interpretar e vai devolver application.json, então.
+
+181
+00:13:19.000 --> 00:13:21.000
+Beleza? Vamos rodar o nosso teste novamente,
+
+182
+00:13:21.000 --> 00:13:23.000
+para garantir que está tudo passando.
+
+183
+00:13:23.000 --> 00:13:26.000
+E os asserts continuam bonitos.
+
+184
+00:13:26.000 --> 00:13:27.000
+Show de bola.
+
+185
+00:13:27.000 --> 00:13:29.000
+Então, já temos todos os asserts aqui.
+
+186
+00:13:29.000 --> 00:13:31.000
+O que foi retornado.
+
+187
+00:13:31.000 --> 00:13:32.000
+É isso.
+
+188
+00:13:32.000 --> 00:13:34.000
+Agora, vamos executar o nosso teste aqui, ó.
+
+189
+00:13:34.000 --> 00:13:35.000
+O erro.
+
+190
+00:13:35.000 --> 00:13:36.000
+O cenário de erro.
+
+191
+00:13:40.000 --> 00:13:41.000
+E o cenário de erro, ele não passou.
+
+192
+00:13:41.000 --> 00:13:42.000
+Vamos ver o que ele não...
+
+193
+00:13:42.000 --> 00:13:43.000
+Ah, tá.
+
+194
+00:13:43.000 --> 00:13:44.000
+Is not found.
+
+195
+00:13:45.000 --> 00:13:47.000
+Mas foi um precondition fail.
+
+196
+00:13:47.000 --> 00:13:49.000
+Por que foi um precondition fail?
+
+197
+00:13:49.000 --> 00:13:52.000
+Porque a gente não tem um error handler correto.
+
+198
+00:13:52.000 --> 00:13:54.000
+O nosso error handler de domain exception,
+
+199
+00:13:54.000 --> 00:13:55.000
+lembra que a gente criou?
+
+200
+00:13:56.000 --> 00:13:58.000
+O nosso domain exception aqui,
+
+201
+00:13:58.000 --> 00:14:00.000
+ele está sempre retornando no processo aboente.
+
+202
+00:14:00.000 --> 00:14:02.000
+Então, a gente tem que corrigir esse cara.
+
+203
+00:14:02.000 --> 00:14:05.000
+E nós vamos corrigir esse teste na próxima aula.
+
+204
+00:14:06.000 --> 00:14:07.000
+Obrigado até aqui.
+
+205
+00:14:07.000 --> 00:14:08.000
+Espero que vocês tenham gostado.
+
+206
+00:14:08.000 --> 00:14:10.000
+Vejo vocês na próxima aula.
+

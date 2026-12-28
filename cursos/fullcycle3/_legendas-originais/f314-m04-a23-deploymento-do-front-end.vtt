@@ -1,0 +1,726 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.980
+Bom pessoal, agora que o nosso back-end já está disponível lá no nosso cluster, nós podemos subir o front-end do administrador do catálogo de vídeos.
+
+2
+00:00:07.400 --> 00:00:13.720
+Para isso, eu fiz o clone do código-fonte, tem o código-fonte aqui na minha máquina, você faça aí também caso você não tenha.
+
+3
+00:00:14.140 --> 00:00:17.620
+Eu fiz utilizando ali o próprio repositório da Fullcycle, tá?
+
+4
+00:00:17.700 --> 00:00:27.300
+Então acesse lá, caso você ainda não tenha feito o módulo de front-end, acesse para você baixar o código fonte, beleza? E eu fiz alguns ajustes, nós vamos precisar ajustar aqui o projeto,
+
+5
+00:00:27.420 --> 00:00:29.420
+pelo menos até o momento da gravação dessa aula,
+
+6
+00:00:30.120 --> 00:00:33.900
+alguns ajustes precisavam ser feitos, mas são coisas bem simples.
+
+7
+00:00:34.200 --> 00:00:39.140
+O primeiro deles é a criação do Dockerfile, nós não tínhamos o Dockerfile ali no projeto,
+
+8
+00:00:39.560 --> 00:00:42.940
+então eu acabei criando esse arquivo, muito simples, não tem nenhum segredo,
+
+9
+00:00:45.760 --> 00:00:46.360
+baseado aqui na imagem Node-Alpine.
+
+10
+00:00:54.160 --> 00:01:01.940
+Faço a cópia dos arquivos package.json, rodo o npm install, copio todos os arquivos para dentro da nossa imagem, rodo o npm run build, expõe a porta 3000, então o nosso comando é o comando npm start para iniciar a nossa aplicação.
+
+11
+00:01:01.940 --> 00:01:02.480
+para iniciar a nossa aplicação.
+
+12
+00:01:02.480 --> 00:01:04.760
+Beleza, um Dockerfile bem básico mesmo.
+
+13
+00:01:04.740 --> 00:01:05.160
+Beleza, um Dockerfile bem básico mesmo.
+
+14
+00:01:07.680 --> 00:01:08.080
+Além disso, eu ajustei o package.json,
+
+15
+00:01:11.560 --> 00:01:12.140
+porque eu precisei atualizar aqui a versão do package do Keycloak.
+
+16
+00:01:16.220 --> 00:01:16.600
+Utilizando a versão anterior, a versão que estava aqui no momento em que eu baixei esse código-fonte,
+
+17
+00:01:20.780 --> 00:01:20.940
+era a versão 21.0.2, e essa versão aqui não funcionou para mim.
+
+18
+00:01:25.900 --> 00:01:28.940
+Como eu estava utilizando o HTTP, ele fazia uma certa validação que impedia a comunicação com o Keycloak. Na versão 25.0.1
+
+19
+00:01:28.940 --> 00:01:30.280
+eu não tive esse problema.
+
+20
+00:01:30.440 --> 00:01:31.920
+Então, atualize aí também
+
+21
+00:01:31.920 --> 00:01:34.000
+a versão do pack de Keycloak
+
+22
+00:01:34.000 --> 00:01:35.560
+traço JS, beleza?
+
+23
+00:01:36.600 --> 00:01:37.840
+Bom, nós temos aqui também o arquivo
+
+24
+00:01:37.840 --> 00:01:39.920
+Keycloak config.ts
+
+25
+00:01:39.920 --> 00:01:41.320
+dentro da pasta source,
+
+26
+00:01:41.860 --> 00:01:45.340
+que possui as informações para se conectar ali ao
+
+27
+00:01:45.340 --> 00:01:48.340
+keycloak e também para realizar a autenticação tá então nós temos aqui a
+
+28
+00:01:48.340 --> 00:01:54.460
+url e aqui eu utilizei o hostname do nosso load balancer tá então no momento
+
+29
+00:01:54.460 --> 00:02:00.520
+em que nós criamos ali o nosso ingress só relembrando nós conseguimos acessar a
+
+30
+00:02:00.520 --> 00:02:07.600
+url para acesso ao load balancer, inclusive, para mostrar aí para você, caso você não se lembre, eu posso voltar aqui e fazer o seguinte,
+
+31
+00:02:08.240 --> 00:02:15.620
+kubectl get ingress ingress-n, que é a nossa namespace,
+
+32
+00:02:15.880 --> 00:02:18.300
+e esse segundo ingress aqui é o nome do nosso ingress,
+
+33
+00:02:18.300 --> 00:02:22.500
+poderia ter escolhido um nome mais criativo, mas vamos deixar assim mesmo,
+
+34
+00:02:22.860 --> 00:02:29.620
+e aqui eu tenho o address, esse daqui, essa daqui é o URL que nós temos já disponível automaticamente
+
+35
+00:02:29.620 --> 00:02:33.540
+no momento em que o load balancer é criado, e nós utilizamos esse address
+
+36
+00:02:33.540 --> 00:02:39.000
+aqui no nosso front-end, tá? Então fiz este ajuste, e é claro que sempre
+
+37
+00:02:39.000 --> 00:02:42.960
+que você destruir o seu load balancer, destruindo o seu ingress, e depois
+
+38
+00:02:42.960 --> 00:02:45.980
+criar novamente, você vai precisar atualizar essa URL aqui.
+
+39
+00:02:46.740 --> 00:02:51.540
+Esse problema, evidentemente, seria resolvido caso você tenha o seu próprio domínio,
+
+40
+00:02:51.640 --> 00:02:55.420
+e você poderia criar um subdomínio para o seu front-end, por exemplo,
+
+41
+00:02:55.500 --> 00:02:57.400
+e não precisaria alterar mais.
+
+42
+00:02:57.400 --> 00:03:00.420
+Mas, para o nosso caso aqui, nós vamos precisar alterar.
+
+43
+00:03:00.780 --> 00:03:02.600
+Além disso, eu atualizei o nome do nosso Realm,
+
+44
+00:03:09.080 --> 00:03:09.820
+o Realm FC3-codeflix e o nosso client id é fc3-catalog-admin.
+
+45
+00:03:11.460 --> 00:03:13.460
+Estes foram os ajustes aqui no keyclock config, porém, no arquivo
+
+46
+00:03:13.460 --> 00:03:17.220
+api-slice, nós temos a constante base
+
+47
+00:03:17.220 --> 00:03:19.960
+url, que é para nós chamarmos ali o
+
+48
+00:03:19.960 --> 00:03:21.660
+nosso back-end. Então, eu coloquei aqui
+
+49
+00:03:21.660 --> 00:03:25.820
+a mesma url, porém, no então eu coloquei aqui a mesma URL, porém no final eu coloquei barra API, porque
+
+50
+00:03:25.820 --> 00:03:27.680
+todos os nossos endpoints, os endpoints
+
+51
+00:03:27.680 --> 00:03:29.980
+do back-end, do administrador do catálogo
+
+52
+00:03:29.980 --> 00:03:32.100
+de vídeos, estão expostos
+
+53
+00:03:32.100 --> 00:03:33.960
+aqui com uma rota
+
+54
+00:03:33.960 --> 00:03:35.420
+prefixada com API
+
+55
+00:03:35.420 --> 00:03:36.920
+barra, beleza?
+
+56
+00:03:37.980 --> 00:03:40.160
+E esses aqui são os ajustes, tá? São ajustes
+
+57
+00:03:40.160 --> 00:03:41.860
+simples, depois de
+
+58
+00:03:41.860 --> 00:03:43.860
+realizar os ajustes, você pode
+
+59
+00:03:43.860 --> 00:03:46.960
+gerar uma nova imagem então você vai rodar
+
+60
+00:03:46.960 --> 00:03:51.280
+aqui o comando docker build especificando a plataforma caso você esteja numa plataforma
+
+61
+00:03:51.280 --> 00:03:59.380
+diferente da Linux traço AMD64 você especifica sua tag e especifica o diretório que no meu caso aqui
+
+62
+00:03:59.380 --> 00:04:06.860
+é o próprio diretório onde nós estamos rodando o comando. Depois de fazer o build da sua imagem, você faz o push para o seu repositório, tá?
+
+63
+00:04:06.920 --> 00:04:11.620
+Então eu estou fazendo o push aqui para o meu repositório lá no Docker Hub, beleza?
+
+64
+00:04:12.260 --> 00:04:16.200
+Então eu já tenho a imagem disponível, eu já fiz, já rodei esses comandos, a minha imagem já está lá
+
+65
+00:04:16.200 --> 00:04:18.080
+e eu já posso utilizá-la.
+
+66
+00:04:18.180 --> 00:04:27.360
+Então nós vamos voltar aqui no nosso projeto, deixa eu navegar aqui até o nosso projeto e nós iremos criar um novo arquivo, tá?
+
+67
+00:04:27.360 --> 00:04:33.740
+Nós iremos criar aqui um front.eml com a definição do nosso deployment, então deixa eu pegar aqui,
+
+68
+00:04:33.860 --> 00:04:43.640
+nós não vamos perder muito tempo, tá? Eu vou simplesmente pegar minhas anotações e já fazer a criação deste arquivo,
+
+69
+00:04:43.640 --> 00:04:46.040
+uma vez que nós já vimos como fazer a criação deste arquivo, uma vez que nós já vimos como fazer
+
+70
+00:04:46.040 --> 00:04:47.440
+a criação de deployments, tá?
+
+71
+00:04:48.140 --> 00:04:49.940
+O nome será mais uma vez bem criativo,
+
+72
+00:04:50.060 --> 00:04:51.960
+será front, nós iremos rodar uma
+
+73
+00:04:51.960 --> 00:04:53.780
+única réplica e nós estamos
+
+74
+00:04:53.780 --> 00:04:55.740
+referenciando a imagem que eu acabei de criar,
+
+75
+00:04:55.860 --> 00:04:58.000
+você pode observar aqui que a tag é a tag
+
+76
+00:04:58.000 --> 00:04:59.800
+v5, coloquei aqui uma imagem
+
+77
+00:04:59.800 --> 00:05:01.840
+pool policy, mas é algo opcional,
+
+78
+00:05:06.140 --> 00:05:07.980
+tá? Caso você esteja trabalhando com imagens imutáveis, que é o recomendado, você nem precisa colocar esse image pool policy aqui
+
+79
+00:05:07.980 --> 00:05:09.340
+como sendo always.
+
+80
+00:05:10.120 --> 00:05:11.520
+Beleza? Já vamos, então,
+
+81
+00:05:12.000 --> 00:05:13.960
+fazer o deployment desse cara, fazer o apply,
+
+82
+00:05:14.080 --> 00:05:15.440
+vamos lá, aqui, o bctl
+
+83
+00:05:15.440 --> 00:05:17.620
+apply-f front,
+
+84
+00:05:17.820 --> 00:05:19.820
+beleza? E agora, enquanto
+
+85
+00:05:19.820 --> 00:05:21.980
+o nosso front fica disponível, nós iremos
+
+86
+00:05:21.980 --> 00:05:23.420
+também definir o nosso serviço.
+
+87
+00:05:29.500 --> 00:05:36.140
+Vamos criar aqui front-service.eml, beleza? E vamos colocar aqui um cluster IP bem simples, com uma porta com o nome front-service,
+
+88
+00:05:36.680 --> 00:05:43.460
+e nós vamos acessar aqui o nosso pod na porta 80 e direcionar para a porta 3000 do nosso container, beleza?
+
+89
+00:05:42.800 --> 00:05:43.260
+e direcionar para a porta 3000 do nosso container.
+
+90
+00:05:43.620 --> 00:05:43.840
+Beleza?
+
+91
+00:05:45.660 --> 00:05:46.080
+Então, novamente, sem nenhum segredo,
+
+92
+00:05:51.360 --> 00:05:52.320
+vamos aplicar este arquivo, front-service.eml.
+
+93
+00:05:52.720 --> 00:05:53.100
+Beleza.
+
+94
+00:05:55.420 --> 00:05:55.580
+Temos aqui já os nossos recursos criados,
+
+95
+00:05:57.460 --> 00:05:57.560
+porém nós precisamos atualizar o nosso ingress,
+
+96
+00:05:58.960 --> 00:06:01.880
+porque nós não temos nenhuma rota que direcione para esse serviço que nós acabamos de criar.
+
+97
+00:06:02.040 --> 00:06:05.040
+Então, no nosso arquivo ingress.eml,
+
+98
+00:06:07.700 --> 00:06:10.080
+nós precisamos criar aqui uma nova rota e a rota que nós teremos será uma rota padrão, tá?
+
+99
+00:06:10.500 --> 00:06:13.080
+Então, quando nós não tivermos o match aqui
+
+100
+00:06:13.080 --> 00:06:14.800
+com nenhuma dessas rotas definidas,
+
+101
+00:06:15.340 --> 00:06:17.380
+quer dizer que nós estamos querendo acessar
+
+102
+00:06:17.380 --> 00:06:18.540
+o nosso front-end.
+
+103
+00:06:19.040 --> 00:06:22.120
+Por isso, nós teremos aqui o seguinte.
+
+104
+00:06:22.840 --> 00:06:28.700
+O nosso path, ele será barra beleza estamos trabalhando aqui com pf
+
+105
+00:06:28.700 --> 00:06:36.380
+Type igual prefix e o nosso back-end vai ser o serviço fonte traço service na porta 80 certo
+
+106
+00:06:36.380 --> 00:06:45.400
+vou salvar o arquivo e agora eu vou aplicar as alterações também no nosso ingresso que o pctl kubectl apply-f ingress.eml
+
+107
+00:06:45.400 --> 00:06:47.340
+e vamos aguardar aqui
+
+108
+00:06:47.340 --> 00:06:50.200
+que as alterações aconteçam, tá?
+
+109
+00:06:50.580 --> 00:06:52.000
+Aqui ele está até comand-changed
+
+110
+00:06:52.000 --> 00:06:54.120
+porque eu havia já feito um teste
+
+111
+00:06:54.120 --> 00:06:56.360
+anteriormente e acabei não atualizando o meu ingress.
+
+112
+00:06:56.520 --> 00:06:57.920
+Mas, pra você aí
+
+113
+00:06:57.920 --> 00:07:00.120
+vai aparecer que foi alterado
+
+114
+00:07:00.120 --> 00:07:01.760
+que foi criado com sucesso, beleza?
+
+115
+00:07:02.580 --> 00:07:03.860
+Então, já temos aqui
+
+116
+00:07:03.860 --> 00:07:05.120
+tudo ajustado,
+
+117
+00:07:05.920 --> 00:07:08.860
+porém, nós precisamos ainda acessar o Keycloak
+
+118
+00:07:08.860 --> 00:07:11.200
+para fazer uma alteração lá no nosso client, tá bom?
+
+119
+00:07:11.700 --> 00:07:14.660
+Vamos aqui pegar o nosso, a nossa URL,
+
+120
+00:07:15.500 --> 00:07:16.340
+deixa eu pegar aqui,
+
+121
+00:07:16.820 --> 00:07:22.380
+e vamos acessar o nosso, o admin do Keycloak,
+
+122
+00:07:22.380 --> 00:07:24.720
+então vamos acessar aqui o console do Keycloak,
+
+123
+00:07:25.720 --> 00:07:29.200
+admin, beleza, ele está falando que a conexão não é
+
+124
+00:07:29.200 --> 00:07:31.300
+segura, vamos continuar da mesma forma
+
+125
+00:07:31.300 --> 00:07:32.800
+nós sabemos disso
+
+126
+00:07:32.800 --> 00:07:34.880
+nós iremos então agora
+
+127
+00:07:34.880 --> 00:07:37.320
+aqui colocar admin
+
+128
+00:07:37.320 --> 00:07:39.060
+que é o nosso usuário e precisamos
+
+129
+00:07:39.060 --> 00:07:41.240
+de uma senha, tá? E nós precisamos
+
+130
+00:07:41.240 --> 00:07:43.180
+rodar aquele comandinho que eu já mostrei pra vocês
+
+131
+00:07:43.180 --> 00:07:44.600
+pra obter a senha
+
+132
+00:07:44.600 --> 00:07:45.200
+só dar aqui o get secret, beleza e E nós precisamos rodar aquele comandinho que eu já mostrei para vocês para obter a senha.
+
+133
+00:07:47.040 --> 00:07:47.780
+Vou só dar aqui o get secret, beleza.
+
+134
+00:07:51.180 --> 00:07:51.680
+E agora sim, nós temos a nossa senha.
+
+135
+00:07:53.420 --> 00:07:55.340
+Vamos colocar aqui a senha, beleza.
+
+136
+00:07:59.200 --> 00:07:59.400
+E nós vamos acessar o nosso Realm, o Realm FC3 Code Flix.
+
+137
+00:08:03.240 --> 00:08:03.920
+Vamos até Clients, vamos acessar o Client FC3 Catalog Admin.
+
+138
+00:08:09.040 --> 00:08:09.580
+E aqui nós precisamos de atualizar esse valid redirect URIs.
+
+139
+00:08:14.660 --> 00:08:23.780
+Porque o que acontece? A nossa aplicação, quando ela é iniciada, o nosso front-end, né, quando nós acessamos o front-end, caso a gente não esteja logado, ele vai direcionar o usuário para a URL do QCLOCK com um redirect URI, tá?
+
+140
+00:08:23.800 --> 00:08:24.300
+Para a URL do QCLOCK com um redirect URI, tá?
+
+141
+00:08:27.880 --> 00:08:28.500
+Como URL para ser redirecionada após o login.
+
+142
+00:08:29.600 --> 00:08:29.900
+E ele faz uma validação.
+
+143
+00:08:34.900 --> 00:08:35.020
+Se essa URL ou essa URI, ela é válida de acordo com este campo, tá?
+
+144
+00:08:39.280 --> 00:08:39.700
+E aqui nós estamos permitindo somente o redirecionamento para localhost 3000.
+
+145
+00:08:44.020 --> 00:08:46.000
+Nós precisamos permitir o redirecionamento para a nossa própria URL, tá? Agora que nós temos o nosso ingress.
+
+146
+00:08:46.100 --> 00:08:48.440
+Então, nós vamos atualizar aqui, beleza?
+
+147
+00:08:49.220 --> 00:08:55.600
+Para a nossa nova URL e para qualquer path dentro dessa URL, tá bom?
+
+148
+00:08:56.020 --> 00:08:58.040
+Essa daqui é a única alteração que nós precisamos fazer.
+
+149
+00:08:58.160 --> 00:08:59.340
+Então, vamos dar aqui um save.
+
+150
+00:09:00.520 --> 00:09:00.960
+Beleza.
+
+151
+00:09:01.100 --> 00:09:02.740
+Vamos dar uma olhada aqui nos logs.
+
+152
+00:09:02.740 --> 00:09:03.900
+Não nos logs, né?
+
+153
+00:09:03.940 --> 00:09:07.780
+Mas no status dos nossos containers, vamos dar um get all,
+
+154
+00:09:07.780 --> 00:09:19.560
+menos n, old flix, para verificar se o nosso front já está de pé, vamos olhar aqui, front, temos um container rodando,
+
+155
+00:09:19.660 --> 00:09:25.900
+uma réplica rodando, então nós já conseguimos acessar pelo menos na teoria vamos verificar aqui numa
+
+156
+00:09:25.900 --> 00:09:27.060
+outra aba
+
+157
+00:09:27.060 --> 00:09:29.740
+e beleza, ele já abriu aqui
+
+158
+00:09:29.740 --> 00:09:32.440
+o nosso front-end e já nos redirecionou
+
+159
+00:09:32.440 --> 00:09:34.360
+até a tela de login
+
+160
+00:09:34.360 --> 00:09:35.960
+do Keycloak, então eu vou colocar aqui
+
+161
+00:09:35.960 --> 00:09:38.200
+admin, que também é um usuário que eu já havia
+
+162
+00:09:38.200 --> 00:09:40.080
+criado, que está lá naquele arquivo de
+
+163
+00:09:40.080 --> 00:09:42.060
+importação do Keycloak
+
+164
+00:09:42.060 --> 00:09:44.160
+eu vou colocar a senha 123456
+
+165
+00:09:45.020 --> 00:09:46.620
+que importação do Keycloak eu vou colocar a senha 123456 que é a senha desse usuário
+
+166
+00:09:46.620 --> 00:09:48.420
+vou dar um sign in, ele vai redirecionar
+
+167
+00:09:48.420 --> 00:09:50.620
+para a aplicação, aqui ele dá um erro
+
+168
+00:09:50.620 --> 00:09:52.420
+mas se nós navegarmos aqui
+
+169
+00:09:52.420 --> 00:09:54.420
+para outro lugar, nós não vemos
+
+170
+00:09:54.420 --> 00:09:56.440
+mais este erro, eu acho que é um probleminha
+
+171
+00:09:56.440 --> 00:09:58.380
+simplesmente um ajuste que precisa ser feito
+
+172
+00:09:58.380 --> 00:10:00.400
+no front-end, não vou trabalhar nisso
+
+173
+00:10:00.400 --> 00:10:02.660
+agora, é simplesmente um ajuste
+
+174
+00:10:02.660 --> 00:10:05.820
+fino mesmo e aqui ele já não dá mais nenhum erro
+
+175
+00:10:05.820 --> 00:10:11.460
+tá vamos tentar criar uma nova categoria vou colocar aqui teste beleza eu vou colocar aqui
+
+176
+00:10:11.460 --> 00:10:19.380
+teste description e vou colocar essa categoria como ativa vou salvar ele falou que a categoria
+
+177
+00:10:19.380 --> 00:10:25.120
+foi criada com sucesso ao retornar nós já temos aqui a nossa categoria e podemos, inclusive, excluí-la.
+
+178
+00:10:25.920 --> 00:10:29.100
+Beleza? Então, nós já temos agora a nossa aplicação funcionando,
+
+179
+00:10:29.200 --> 00:10:34.440
+pelo menos a parte da administradora do catálogo de vídeos já está funcionando aí de ponta a ponta.
+
+180
+00:10:34.700 --> 00:10:36.620
+E eu realmente espero que você tenha gostado.
+
+181
+00:10:37.160 --> 00:10:38.640
+Vejo você na nossa próxima aula.
+

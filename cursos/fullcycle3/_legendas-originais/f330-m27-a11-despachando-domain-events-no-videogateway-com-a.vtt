@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.960
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai fazer a parte da
+
+2
+00:00:06.960 --> 00:00:13.440
+infrastructure para se conectar com os nossos Domain Events e o Rabbit, né? Então a gente vai
+
+3
+00:00:13.440 --> 00:00:19.960
+criar agora mais ilustrações. Tenta que lá vem código. Então, bora lá. Vamos abrir aqui a parte
+
+4
+00:00:19.960 --> 00:00:27.840
+de infrastructure, src, main, java. Aqui a gente tem a parte de services e a gente vai criar um
+
+5
+00:00:27.840 --> 00:00:40.160
+servicinho novo. Um app, um serviço novo, alt, insert, event, service. Perfeito. Então, esse
+
+6
+00:00:40.160 --> 00:00:50.000
+cara, ele é uma interface e a gente vai ter um único método chamado send que recebe um Domain
+
+7
+00:00:50.000 --> 00:01:04.080
+Event e não faz absolutamente nada com ele. Esse cara, na verdade, por ser um cara genérico, a gente
+
+8
+00:01:04.080 --> 00:01:10.840
+pode também mapeá-lo como object. Aqui não vai fazer muita diferença para a gente a assinatura
+
+9
+00:01:10.840 --> 00:01:17.160
+do método, porque ele pode ser uma service genérica mesmo, que recebe um cara e passa
+
+10
+00:01:17.160 --> 00:01:25.480
+para frente através do RabbitMQ, por exemplo. Então, bora lá. Vamos deixar ela como um object
+
+11
+00:01:25.480 --> 00:01:34.920
+genérico aqui. Vamos para a implementação. Vamos criar uma implementaçãozinha. Então, alt,
+
+12
+00:01:34.920 --> 00:01:55.160
+main, alt, insert e a gente vai chamar a implementação de RabbitEventService. ImplementEventService e aí vamos
+
+13
+00:01:55.160 --> 00:02:02.880
+criar o métodozinho aqui. Esse cara, a gente não vai colocar annotation nele por hora, justamente por ele
+
+14
+00:02:02.880 --> 00:02:18.000
+ser um service que não é genérico. Esse RabbitEventService é específico para publicar ou receber eventos
+
+15
+00:02:18.000 --> 00:02:29.600
+específicos com binds de exchanges e route keys específicas. Então, bora lá. Vamos criar aqui dois
+
+16
+00:02:29.600 --> 00:02:48.160
+caras, PrivateFinalStringExchange, PrivateFinalStringRoutingKey e PrivateFinalRabbitOperationsOps.
+
+17
+00:02:48.160 --> 00:02:59.440
+Vamos precisar de um construtor e ir instanciando, recebendo como parâmetro todos eles.
+
+18
+00:02:59.440 --> 00:03:18.160
+Beleza, e aí aqui a gente coloca os nossos queridinhos. Então, objects.requiresNoneNull,
+
+19
+00:03:18.160 --> 00:03:34.160
+objects.requiresNoneNull, objects.requiresNoneNull. E aqui é simplesmente dis.ops.convertAndSend,
+
+20
+00:03:34.160 --> 00:03:59.520
+e aí dis.exchange, dis.routingKey e json.writeValueAsString. Ops, opcional, event. Perfeito, então é
+
+21
+00:03:59.680 --> 00:04:12.480
+simplesmente isso o nosso RabbitEventService. Agora sim, a gente vai fazer a configuração,
+
+22
+00:04:12.480 --> 00:04:19.360
+ou melhor, a gente vai fazer o uso desse nosso EventService aqui na parte de infrastructure.
+
+23
+00:04:19.360 --> 00:04:33.040
+Então, ele vai ser usado principalmente aqui em vídeo, DefaultVideoGateway, no save.
+
+24
+00:04:33.040 --> 00:04:40.800
+Aqui ao invés de a gente dar um return direto, a gente vai chamar esse cara. Então, precisamos
+
+25
+00:04:40.800 --> 00:04:52.320
+primeiro ter um PrivateFinalEventService aqui. Beleza, vamos colocar esse cara no construtor.
+
+26
+00:04:52.320 --> 00:05:13.880
+Objects.requiresNoneNull, beleza. Vamos só ordenar aqui. Fechou, e agora lá embaixo
+
+27
+00:05:13.880 --> 00:05:28.440
+a gente vai fazer isso. Então, finalVar result, return result, e aí aqui a gente vai
+
+28
+00:05:28.440 --> 00:05:46.760
+e vídeo.publishDomainEvent, dis.eventService.send. Ou seja, passamos um MethodReference, a referência
+
+29
+00:05:46.760 --> 00:05:54.120
+deste método, como se fosse a implementação do nosso DomainEventPublisher. E como o nosso
+
+30
+00:05:54.120 --> 00:06:04.040
+cara recebe um object, ele simplesmente funciona muito bem. Ficou de bola. E agora, por último,
+
+31
+00:06:04.040 --> 00:06:14.920
+falta a nossa querida configuração, porque o nosso RabbitEventService recebe um Exchange
+
+32
+00:06:14.920 --> 00:06:21.960
+e uma RoutingKey. Então, agora a gente vai fazer essa configuração do Rabbit. Vamos
+
+33
+00:06:21.960 --> 00:06:36.200
+lá em configuration, aqui a gente vai criar um novo cara, então routingSearchEventConfig,
+
+34
+00:06:36.200 --> 00:06:44.200
+esse cara recebe o arroba configuration, e aí aqui a gente devolve o eventService, e
+
+35
+00:06:44.360 --> 00:06:54.040
+aí a gente vai criar um novo eventService, que é o seguinte, é um serviço, este eventService
+
+36
+00:06:54.040 --> 00:07:06.280
+específico, ele faz o binding para Exchange de ADM de vídeos com a RoutingKey de vídeo
+
+37
+00:07:06.360 --> 00:07:18.760
+created. Então, por isso a gente vai colocar aqui, vídeo created eventService. Beleza.
+
+38
+00:07:18.760 --> 00:07:31.480
+A gente vai dar um return, new RabbitEventService, a gente vai injetar aqui, então, QueueProperties,
+
+39
+00:07:31.480 --> 00:07:44.040
+e vamos injetar também o RabbitOperationsOps, formatar, a gente vai passar o ops pra cá,
+
+40
+00:07:44.040 --> 00:07:53.720
+e aí vamos passar props.getExchange e props.getRoutingKey. E aí, como a gente já sabe, esse cara aqui
+
+41
+00:07:53.800 --> 00:08:04.040
+é o do vídeoCreatedQueue, e, opa, esse cara é do vídeoCreatedQueue, e esse aqui é um
+
+42
+00:08:04.040 --> 00:08:14.600
+pin. E aí, perfeito, então a gente criou uma implementação do eventService que faz
+
+43
+00:08:14.600 --> 00:08:23.560
+o bind para a Exchange do vídeoCreated através da implementação RabbitEventService, e aí
+
+44
+00:08:23.560 --> 00:08:31.560
+a gente precisa desse cara aqui, lá no nosso defaultVideoGateway, aqui, pra falar que a
+
+45
+00:08:31.560 --> 00:08:41.000
+gente quer, aqui não, na verdade, pra falar que a gente quer a implementação do vídeoCreatedQueue.
+
+46
+00:08:42.600 --> 00:08:50.840
+Aí sim, perfeito. Então, vamos rodar os testes aqui da camada de infrastructure.
+
+47
+00:08:54.440 --> 00:08:58.280
+Acho que os testes com o docker vão falhar, porque eu acho que meu docker não tá de pé,
+
+48
+00:08:59.080 --> 00:09:05.880
+mas vamos ver se nenhuma outra coisa quebra, né, além disso.
+
+49
+00:09:23.560 --> 00:09:41.880
+Ok, então, opa, deu algum probleminha de FailedLoadApplicationContext.
+
+50
+00:09:42.440 --> 00:09:48.200
+ConstructorResolver, UnsatisfiedDepends, NoSearch.
+
+51
+00:09:50.520 --> 00:09:52.680
+Vamos pegar algum outro teste aqui, pera aí.
+
+52
+00:09:54.600 --> 00:10:02.200
+Aqui.
+
+53
+00:10:03.160 --> 00:10:14.520
+Tá, será que é esse aqui? Vamos ver, eventService, vídeoCreatedQueue, vídeoCreatedQueue,
+
+54
+00:10:14.520 --> 00:10:26.520
+vídeoCreated, ExchangingRouting, será que é esse aqui?
+
+55
+00:10:26.840 --> 00:10:30.840
+Aqui, acho que talvez dê pra ver melhor esse aqui.
+
+56
+00:10:30.840 --> 00:10:42.040
+Qualifying, ah, a gente não tem a configuração do Rabbit aqui ainda.
+
+57
+00:10:42.040 --> 00:10:52.840
+Faltou a configuração do RabbitOperations, deixa eu ver se...
+
+58
+00:10:57.400 --> 00:11:06.840
+Vamos ver se aqui tá, ah tá, aqui tá excluindo o Rabbit, aqui também tá excluindo o Rabbit,
+
+59
+00:11:08.120 --> 00:11:15.320
+e é obviamente que ele não vai funcionar porque a gente não fez a configuração dos
+
+60
+00:11:15.320 --> 00:11:18.280
+testes ainda que a gente vai fazer na próxima aula.
+
+61
+00:11:18.280 --> 00:11:26.200
+Então, beleza, a gente não conseguiu rodar o teste ainda porque não existe a configuração
+
+62
+00:11:26.360 --> 00:11:31.720
+do RabbitOperations ainda, e aí a gente vai configurar todo o setup de teste agora na
+
+63
+00:11:31.720 --> 00:11:39.960
+próxima aula pra ver os nossos testes funcionando com o Rabbit integrado na nossa aplicação.
+
+64
+00:11:39.960 --> 00:11:46.040
+Então é isso, não perca a próxima aula, super importante, vejo vocês na próxima aula.
+

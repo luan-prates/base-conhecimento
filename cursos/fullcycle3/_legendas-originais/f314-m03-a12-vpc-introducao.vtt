@@ -1,0 +1,418 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.440
+Show de bola! Então agora que você já sabe trabalhar com máquinas EC2, você criou uma
+
+2
+00:00:04.440 --> 00:00:08.880
+máquina EC2, uma máquina virtual utilizando o sistema operacional Windows,
+
+3
+00:00:08.880 --> 00:00:14.280
+criou com Windows, criou uma máquina virtual EC2 com o Amazon Linux,
+
+4
+00:00:14.280 --> 00:00:18.840
+vamos entender mais sobre um ponto muito importante quando a gente fala em
+
+5
+00:00:18.840 --> 00:00:25.640
+infraestrutura, seja on-premises ou em cloud, vamos falar sobre redes, porque
+
+6
+00:00:25.640 --> 00:00:30.480
+quando a gente trabalhou com as duas máquinas que criamos aqui nas aulas,
+
+7
+00:00:30.480 --> 00:00:37.640
+a gente utilizou o modelo, a rede criada ali padrão da AWS, toda vez que você
+
+8
+00:00:37.640 --> 00:00:45.200
+cria uma conta na AWS, é criada também essa rede padrão em cada região da AWS,
+
+9
+00:00:45.200 --> 00:00:49.360
+depois a gente vai ver porque em cada região, mas o importante é que o
+
+10
+00:00:49.360 --> 00:00:55.160
+seguinte, você não deve utilizar essa rede padrão nos seus ambientes para
+
+11
+00:00:55.160 --> 00:01:00.480
+executar as suas aplicações, porque existem diversos elementos de segurança
+
+12
+00:01:00.480 --> 00:01:05.560
+e de infraestrutura que essa rede não tem, ela é padrão para você criar algo
+
+13
+00:01:05.560 --> 00:01:10.480
+que vai ter acesso à internet e acabou, mas tem elementos da sua infraestrutura
+
+14
+00:01:10.480 --> 00:01:13.840
+como por exemplo o banco de dados, que não faz muito sentido ter acesso à
+
+15
+00:01:13.840 --> 00:01:20.080
+internet, você vai colocar fechado dentro da sua rede, porque só as máquinas
+
+16
+00:01:20.080 --> 00:01:24.840
+ou os recursos que precisam acessar esse banco de dados realmente vão
+
+17
+00:01:24.840 --> 00:01:30.080
+acessar, então agora a gente vai aprender como fazer isso entendendo os
+
+18
+00:01:30.080 --> 00:01:35.200
+principais elementos de rede da AWS, então a gente vai estudar agora o
+
+19
+00:01:35.200 --> 00:01:42.200
+serviço de VPC. Bom, a primeira coisa que eu quero te explicar aqui é o que é VPC
+
+20
+00:01:42.200 --> 00:01:50.400
+VPC é a Virtual Private Cloud, a sua rede privada dentro da AWS, fazendo uma
+
+21
+00:01:50.400 --> 00:01:56.520
+comparação aqui com o ambiente on-premise, com o ambiente de data center, uma VPC é uma
+
+22
+00:01:56.520 --> 00:02:02.160
+rede, toda vez que você cria os seus elementos de infraestrutura, vai criar uma
+
+23
+00:02:02.160 --> 00:02:08.200
+infraestrutura corporativa, você precisa criar uma rede e a VPC é exatamente a
+
+24
+00:02:08.200 --> 00:02:13.360
+mesma coisa, então compartilhando aqui a tela, toda vez que você vai criar uma VPC
+
+25
+00:02:13.360 --> 00:02:21.280
+você na verdade vai criar uma rede dentro da AWS, criando uma VPC você vai
+
+26
+00:02:21.280 --> 00:02:27.080
+ter aí a sua rede privada na AWS. É importante o seguinte, lembra que eu
+
+27
+00:02:27.080 --> 00:02:32.800
+falei que é importante você entender os elementos regionais, a distribuição
+
+28
+00:02:32.800 --> 00:02:39.040
+geográfica da AWS, para que você crie soluções melhores dentro dela?
+
+29
+00:02:39.040 --> 00:02:46.560
+Então, vamos começar a entender o porquê disso agora, falando em VPC, porque toda
+
+30
+00:02:46.560 --> 00:02:52.520
+vez que você vai criar uma VPC, quando você vai criar a sua rede privada dentro
+
+31
+00:02:52.520 --> 00:03:01.600
+da AWS, você vai vincular essa VPC a uma região, aqui ó, então toda vez que
+
+32
+00:03:01.600 --> 00:03:08.600
+você for escolher a criação de uma VPC, você vai escolher a região que essa
+
+33
+00:03:08.600 --> 00:03:14.240
+VPC vai estar, por isso que toda vez que você cria uma conta na AWS, você tem
+
+34
+00:03:14.240 --> 00:03:20.360
+aí uma rede padrão em cada região, porque cada VPC vai estar vinculada a uma
+
+35
+00:03:20.360 --> 00:03:27.720
+região, e é importante o seguinte, essa VPC é uma rede isolada, por padrão você
+
+36
+00:03:27.720 --> 00:03:33.720
+não comunica VPCs entre si, certo? Você pode ter várias VPCs vinculadas a uma
+
+37
+00:03:33.720 --> 00:03:40.400
+mesma região, se não me engano, deixa eu pensar aqui, a AWS ela permite você
+
+38
+00:03:40.400 --> 00:03:47.520
+colocar 5 VPCs por região, certo? Pode ser que seja mais, pode ser que
+
+39
+00:03:47.520 --> 00:03:54.200
+seja menos, dependendo do momento ali que vai estar esse vídeo aqui, e talvez a
+
+40
+00:03:54.200 --> 00:04:01.360
+AWS mude isso, mas enfim, agora, no momento que eu estou falando, são 5 VPCs por
+
+41
+00:04:01.480 --> 00:04:06.640
+região, ok? E essas VPCs não se comunicam por padrão.
+
+42
+00:04:06.640 --> 00:04:11.040
+Ah, mas Fabrício, eu tenho aqui uma solução, eu tenho um microserviço que
+
+43
+00:04:11.040 --> 00:04:15.840
+precisa se comunicar com o microserviço que está numa outra região,
+
+44
+00:04:15.840 --> 00:04:20.880
+numa outra VPC, eu não consigo fazer isso, vou ter que sair da internet e fazer
+
+45
+00:04:20.880 --> 00:04:26.200
+essa comunicação? Não, você consegue fazer essa comunicação sim, mas você
+
+46
+00:04:26.200 --> 00:04:30.880
+precisa de outros elementos que eu não vou abordar aqui no curso, você pode
+
+47
+00:04:30.880 --> 00:04:35.600
+utilizar um Transit Gateway, você pode utilizar um VPC Peering para fazer
+
+48
+00:04:35.600 --> 00:04:39.640
+isso, mas eu não vou abordar aqui no curso, então tudo que a gente vai criar
+
+49
+00:04:39.640 --> 00:04:46.060
+aqui vai estar dentro de uma única VPC para que haja essa comunicação, mas é
+
+50
+00:04:46.060 --> 00:04:50.560
+importante que você saiba que toda VPC está linkada a uma região, eu estou
+
+51
+00:04:50.560 --> 00:04:54.160
+reforçando bastante isso, porque isso é muito importante, ok?
+
+52
+00:04:54.160 --> 00:05:00.360
+Bom, criada ali a minha rede, eu preciso ter também subredes dentro dessa rede,
+
+53
+00:05:00.360 --> 00:05:05.400
+ou que a gente chama também de subnet, e para que serve uma subnet? Para você
+
+54
+00:05:05.400 --> 00:05:12.440
+criar justamente subredes para criar algum isolamento dentro da sua própria
+
+55
+00:05:12.440 --> 00:05:17.480
+rede, porque nem sempre todos os elementos de infraestrutura vão se
+
+56
+00:05:17.480 --> 00:05:23.320
+comunicar entre si, vão ter aí um agrupamento entre eles, como por exemplo
+
+57
+00:05:23.320 --> 00:05:27.240
+uma aplicação web, você tem uma aplicação web que se comunica com um
+
+58
+00:05:27.240 --> 00:05:33.720
+banco de dados, faz sentido você colocar o seu banco de dados em uma subrede, a
+
+59
+00:05:33.720 --> 00:05:39.800
+sua aplicação web em uma outra subrede, fazer eles se comunicarem, porque você pode ter
+
+60
+00:05:39.800 --> 00:05:44.160
+outras aplicações, outras soluções de infraestrutura que não precisam se
+
+61
+00:05:44.160 --> 00:05:49.400
+comunicar com esse banco de dados, certo? Ah, eu poderia colocar todos eles em uma
+
+62
+00:05:49.400 --> 00:05:56.240
+única subrede? Poderia, mas a gente vai ver também sobre comunicação à internet e
+
+63
+00:05:56.240 --> 00:06:00.840
+a aplicação web tem que ser acessível à internet, a gente vai montar algo
+
+64
+00:06:00.840 --> 00:06:07.040
+parecido, vamos montar isso na nossa solução, na nossa aplicação, e aí você
+
+65
+00:06:07.040 --> 00:06:14.560
+vai entender porque que elas devem ficar separadas, mas não tem ali algo que está
+
+66
+00:06:14.560 --> 00:06:21.080
+escrito em pedra, que não pode, ou pode, você tem que entender os conceitos e
+
+67
+00:06:21.080 --> 00:06:26.120
+montar a melhor solução, levando em conta os requisitos, mas a gente vai ver
+
+68
+00:06:26.120 --> 00:06:33.000
+porque colocar esses caras em subnets diferentes, separadas, mas é importante
+
+69
+00:06:33.000 --> 00:06:39.120
+você entender esse isolamento que a subnet dá dentro da VPC, certo?
+
+70
+00:06:39.120 --> 00:06:45.320
+Um outro ponto importante é o seguinte, você vai ter a criação da sua subnet e
+
+71
+00:06:45.320 --> 00:06:55.000
+toda subnet, toda subnet aqui, ela é vinculada a uma zona de disponibilidade, a
+
+72
+00:06:55.000 --> 00:06:59.880
+uma availability zone, então dentro da região tem várias zonas de
+
+73
+00:06:59.880 --> 00:07:06.880
+disponibilidade, que é na verdade o nosso datacenter, e eu vou ter ali a subnet
+
+74
+00:07:06.880 --> 00:07:13.880
+vinculada a essa AZ, a essa zona de disponibilidade, e como eu disse você
+
+75
+00:07:13.880 --> 00:07:21.120
+pode ter também várias subnets dentro de uma zona de disponibilidade, você pode
+
+76
+00:07:21.200 --> 00:07:27.720
+ter isso aqui, e inclusive, por esse cenário do banco de dados e da
+
+77
+00:07:27.720 --> 00:07:35.200
+aplicação web, faz muito sentido você ter aqui várias subnets, uma por
+
+78
+00:07:35.200 --> 00:07:40.120
+aplicação web, outra para o banco de dados, outra para o seu serviço de mensageiria, e por
+
+79
+00:07:40.120 --> 00:07:46.920
+aí vai, e aqui eu posso ter, na verdade é recomendado que você tenha
+
+80
+00:07:47.040 --> 00:07:53.040
+várias subnets em várias zonas de disponibilidade, tendo aqui as réplicas da
+
+81
+00:07:53.040 --> 00:07:57.960
+infraestrutura para você ter contingência, porque a gente já viu que um datacenter, uma
+
+82
+00:07:57.960 --> 00:08:03.080
+zona de disponibilidade pode cair, e aí você tem a contingência, você tem aí uma
+
+83
+00:08:03.080 --> 00:08:08.200
+réplica rodando numa outra zona de disponibilidade, então percebe a
+
+84
+00:08:08.200 --> 00:08:13.680
+importância que é você entender os conceitos de distribuição geográfica,
+
+85
+00:08:13.680 --> 00:08:19.280
+região, zona de disponibilidade e também os elementos de rede, porque dessa
+
+86
+00:08:19.280 --> 00:08:25.760
+forma você consegue montar uma solução com escalabilidade, resiliência, alta
+
+87
+00:08:25.760 --> 00:08:30.120
+disponibilidade e utilizando a arquitetura correta, porque se você não
+
+88
+00:08:30.120 --> 00:08:35.600
+domina esses conceitos, você, beleza, vou botar subnet, vou botar tudo numa zona de
+
+89
+00:08:35.600 --> 00:08:41.360
+disponibilidade, cai aí a sua, a sua não, a zona de
+
+90
+00:08:41.360 --> 00:08:46.480
+disponibilidade da AWS, cai, já era, sua aplicação vai ficar indisponível, porque não
+
+91
+00:08:46.480 --> 00:08:51.480
+tem uma contingência, você não fez a distribuição regional, você não montou a
+
+92
+00:08:51.480 --> 00:08:55.440
+sua arquitetura de rede da maneira correta, então é importante você
+
+93
+00:08:55.440 --> 00:09:00.280
+entender isso. Agora, os outros elementos da comunicação a gente vai fazer aqui no
+
+94
+00:09:00.280 --> 00:09:04.600
+decorrer do curso também, e aí vai ficar muito mais claro, mas é importante nesse
+
+95
+00:09:04.600 --> 00:09:07.800
+momento você entender, subnet está vinculado a uma zona de
+
+96
+00:09:07.800 --> 00:09:12.360
+disponibilidade, VPC a uma região e, outro ponto importante, que eu ainda não falei,
+
+97
+00:09:12.360 --> 00:09:19.520
+mas fica entendido, é que cada subnet ela só é vinculada a uma VPC, certo?
+
+98
+00:09:19.520 --> 00:09:24.680
+Então, isso é importante também, você não vai ter várias, uma subnet vinculada a
+
+99
+00:09:24.680 --> 00:09:29.960
+várias VPCs, ok? Bom, entendido essa estrutura aqui, entendido
+
+100
+00:09:29.960 --> 00:09:36.880
+aqui esse comportamento, vamos agora fazer na prática a criação da VPC, a subnet e
+
+101
+00:09:36.920 --> 00:09:42.600
+a gente vai também evoluir aqui a nossa rede, colocando os próximos elementos na
+
+102
+00:09:42.600 --> 00:09:48.400
+prática, fazendo, e eu vou explicando para no final a gente colocar aqui as máquinas
+
+103
+00:09:48.400 --> 00:09:54.640
+EC2 para rodar nesse ambiente de rede, mas agora da maneira correta. Então, vamos
+
+104
+00:09:54.640 --> 00:09:58.920
+começar aqui criando a VPC.
+

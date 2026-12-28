@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.800
+Olá meu povo, tudo bom? No vídeo anterior foi um pouco tricky, porque a gente teve que criar uma
+
+2
+00:00:06.800 --> 00:00:13.000
+role e aí nessa role a gente atachou duas policies que é o Resource Controller e o Cluster Policy
+
+3
+00:00:13.000 --> 00:00:21.320
+para que o nosso Kubernetes ele possa trabalhar e a gente possa criar as máquinas e etc. Tudo isso
+
+4
+00:00:21.320 --> 00:00:27.520
+usando Terraform a gente precisava dessas permissões aqui pra gente. Agora o que a gente vai ter que
+
+5
+00:00:27.520 --> 00:00:32.400
+fazer? A gente vai criar o nosso cluster. Mas lembre-se galera, uma das coisas que eu não
+
+6
+00:00:32.400 --> 00:00:39.240
+abro mão é de log e o AWS ela tem um camarada chamado CloudWatch onde ele consegue pegar esses
+
+7
+00:00:39.240 --> 00:00:44.440
+logs para a gente. Então o que eu vou aproveitar aqui fazer para vocês? Eu vou configurar o
+
+8
+00:00:44.440 --> 00:00:51.600
+CloudWatch para a gente trabalhar e atachar também o CloudWatch no nosso cluster. Legal? Então vamos
+
+9
+00:00:51.600 --> 00:00:57.320
+lá, vamos fazer essa parada toda funcionar. O que eu vou fazer aqui primeiro vai ser o
+
+10
+00:00:57.320 --> 00:01:13.520
+seguinte, eu vou colocar resource AWS CloudWatch log group aqui pra mim, vou chamar isso aqui de
+
+11
+00:01:13.520 --> 00:01:19.720
+log mesmo e eu vou botar um name para esse cara e deixa eu ver como é que ele colocou o prefixo
+
+12
+00:01:19.720 --> 00:01:26.040
+mais var.clusterName.log. Tá bom, mas normalmente eu gosto de separar isso aqui para ficar melhor
+
+13
+00:01:26.120 --> 00:01:38.280
+dessa forma. AWS barra EKS barra esse camaradinho aqui com clusterName barra cluster. Isso é a
+
+14
+00:01:38.280 --> 00:01:44.400
+convenção inclusive da Amazon. E aqui eu vou falar por quantos dias eu vou deixar esses logs. Então
+
+15
+00:01:44.400 --> 00:01:50.360
+eu vou colocar aqui retention in days e eu vou colocar isso também numa variável, porque a gente
+
+16
+00:01:50.360 --> 00:02:01.040
+pode querer trabalhar. Então eu vou colocar a seguinte, variable, eu vou chamar de retention
+
+17
+00:02:01.040 --> 00:02:13.920
+days. Legal? E eu já vou colocar aqui, retention days. Colocar, sei lá, 30 dias? Ok. E agora eu vou
+
+18
+00:02:13.920 --> 00:02:23.200
+colocar aqui, var.retentionDays. Aqui pra gente. Show de bola, tá? Então eu consigo criar já esse
+
+19
+00:02:23.200 --> 00:02:29.440
+log group aqui pra gente trabalhar focado aí nesse nosso cluster. E agora galera, chegou a hora da
+
+20
+00:02:29.440 --> 00:02:36.320
+verdade, tá? E a hora da verdade é o seguinte, tá? A gente vai criar o nosso cluster e você vai ver
+
+21
+00:02:36.320 --> 00:02:41.760
+como difícil é criar o nosso cluster. Então vamos lá. Vou colocar aqui, resource e eu vou chamar de
+
+22
+00:02:41.840 --> 00:02:51.640
+AWS EKS cluster, tá? E aqui eu vou chamar o meu cluster de cluster. E agora, somente pra você
+
+23
+00:02:51.640 --> 00:02:58.760
+entender, tá? Como é que funciona essa história do cluster. Se você chegar aqui, digitar EKS, você vai
+
+24
+00:02:58.760 --> 00:03:05.320
+ver que a gente tem o Elastic Kubernetes Service. Esse Elastic Kubernetes Service funciona da
+
+25
+00:03:05.320 --> 00:03:12.880
+seguinte forma. Você vai criar o cluster. Dentro do cluster, eu tenho um grupo de nodes e dentro do
+
+26
+00:03:12.880 --> 00:03:19.240
+grupo de nodes, eu tenho as minhas máquinas. Então eu posso ter um cluster com três node groups e
+
+27
+00:03:19.240 --> 00:03:25.720
+dentro desses nodes, cada grupo desses tem máquinas com capacidade diferente, tá? E daí eu posso,
+
+28
+00:03:25.720 --> 00:03:31.440
+nesses grupos, eu posso setar o autoscaling, tá? Então é basicamente essa pegada. Então eu tenho
+
+29
+00:03:31.440 --> 00:03:37.960
+o cluster, eu tenho o grupo de nodes, cada grupo de nodes eu falo qual é o seu limite de escala e
+
+30
+00:03:37.960 --> 00:03:44.360
+qual é o seu poder computacional. E daí ele vai fazendo toda a mágica aí pra gente. Maravilha?
+
+31
+00:03:44.360 --> 00:03:48.320
+Então essa que é a pegada aqui. Como é que a gente vai fazer essa parada? A gente vai fazer o
+
+32
+00:03:48.320 --> 00:03:56.040
+seguinte. Primeira coisa, a gente tem que dar um name e ele já me deu um name aqui. Agora eu vou
+
+33
+00:03:56.040 --> 00:04:06.560
+precisar botar a role ARN. Lembra que a gente tem o Amazon Resource Name e a gente criou a
+
+34
+00:04:06.560 --> 00:04:15.040
+nossa role, basicamente? Então é isso que a gente está fazendo. A gente criou a nossa role aqui, tá?
+
+35
+00:04:15.040 --> 00:04:22.120
+E essa role que a gente criou, eu tô falando que o meu cluster tem essa role. E aí o meu cluster vai
+
+36
+00:04:22.120 --> 00:04:29.400
+poder executar todas essas policies que foram atachadas nessa minha role, tá? Então acho que
+
+37
+00:04:29.400 --> 00:04:35.440
+agora começa a fazer mais sentido pra você. Então eu tenho o meu cluster, o meu cluster tem uma role
+
+38
+00:04:35.440 --> 00:04:43.040
+e essa role tem policies, então o meu cluster pode fazer essas coisas dentro da AWS porque essas
+
+39
+00:04:43.040 --> 00:04:49.680
+policies permitem ele a fazer. Legal? Então essa que é a pegada aqui pra gente. Outra coisa, eu
+
+40
+00:04:49.680 --> 00:05:04.480
+preciso dar um enable cluster logs, tá? Cluster log types. E eu vou falar os tipos de log que eu
+
+41
+00:05:04.480 --> 00:05:10.400
+quero aqui. Eu vou falar o API e eu vou colocar o audit. São os principais aqui que a gente vai
+
+42
+00:05:10.400 --> 00:05:16.480
+precisar. Legal? Agora que a gente já definiu o nosso cluster, a gente já falou qual a role que ele
+
+43
+00:05:16.480 --> 00:05:25.560
+tem e tudo certinho, tá? O que eu vou fazer? Eu vou agora associar esse meu cluster na minha VPC.
+
+44
+00:05:25.560 --> 00:05:36.360
+Legal? Então vamos lá, ó. VPC config. E aqui nessa minha VPC config, eu tenho que falar quais são as
+
+45
+00:05:36.360 --> 00:05:42.400
+minhas subnets que esse meu cluster vai fazer parte. Então vou colocar aqui subnets, IDs, e aqui
+
+46
+00:05:42.400 --> 00:06:04.800
+adivinha, eu vou colocar AWS subnet, ponto, subnets, ponto ID. Então aqui eu vou pegar todas aquelas
+
+47
+00:06:04.800 --> 00:06:11.160
+subnets que a gente colocou aquela hora. Legal? Então essa que é a nossa pegada. Estou pegando todas
+
+48
+00:06:11.160 --> 00:06:19.160
+aquelas subnets que a gente criou e botando aí pra dentro. Legal? Agora que a gente já tem as subnets,
+
+49
+00:06:19.160 --> 00:06:24.240
+eu vou ter que falar também qual que é o security group que ele faz. Olha, ele já até preencheu aqui
+
+50
+00:06:24.240 --> 00:06:35.080
+pra mim, ó. AWS security group, SG, ponto ID, ó. SG, AWS security group, SG, ponto ID do meu security group.
+
+51
+00:06:35.080 --> 00:06:42.720
+Então com isso, o que que eu já tenho aqui pra mim? Eu tenho meu cluster, com a minha policy, falando qual
+
+52
+00:06:42.720 --> 00:06:48.280
+log que ele vai usar e qual rede que ele vai fazer parte. Ele vai fazer parte daquelas minhas subnets e
+
+53
+00:06:48.280 --> 00:06:55.840
+com aquele meu security group que a gente colocou, que permite ele ter acesso a tudo. Legal? E agora
+
+54
+00:06:55.840 --> 00:07:03.640
+eu preciso falar que ele depende de algumas coisas. Isso aqui eu não posso esquecer, que é
+
+55
+00:07:03.640 --> 00:07:14.360
+depends on. E agora a gente vai falar, esse cara depende do meu log, tá? Então eu vou colocar AWS
+
+56
+00:07:14.360 --> 00:07:22.840
+CloudWatch log group, ponto log, que é esse nosso log aqui. E eu vou falar que ele depende daquelas
+
+57
+00:07:22.840 --> 00:07:33.400
+nossas duas policies, né? Que é a AWS, underline IAM, underline policy attachment, cluster resource
+
+58
+00:07:33.400 --> 00:07:45.200
+controller e o cluster policy, que é basicamente aquele cara que a gente colocou. Legal? Então eu
+
+59
+00:07:45.200 --> 00:07:51.080
+tô falando, criei, eu falo qual que é a role que ele tem acesso, né? E quais são as policies que o meu
+
+60
+00:07:51.080 --> 00:07:56.320
+cluster realmente depende para ele conseguir trabalhar. Então com isso eu tenho o meu cluster
+
+61
+00:07:56.320 --> 00:08:05.360
+pronto. Legal? Em tese, vamos ver agora se essa parada funciona. Eu vou dar um auto-approve e já
+
+62
+00:08:05.360 --> 00:08:14.200
+achei erro aqui. Já achei erro, então já enrolou. Vamos lá, unsupported argument linha 51. 51 enable
+
+63
+00:08:14.200 --> 00:08:24.680
+cluster log types. É enabled cluster log types. Tá errado. Você tem razão, meu querido Terraform.
+
+64
+00:08:24.680 --> 00:08:34.320
+Vamos ver se eu não cometi nenhuma outra GAF. Aparentemente não. E agora começou a criar o nosso
+
+65
+00:08:34.320 --> 00:08:42.920
+cluster. Legal? Pessoal, o que acontece? Quando nós estamos criando um cluster, cada provider tem um
+
+66
+00:08:42.920 --> 00:08:47.360
+tempo diferente, né? Obviamente a gente está criando um cluster, então ele não cria tão
+
+67
+00:08:47.360 --> 00:08:52.920
+rapidamente assim, porque todo cluster de serviço gerenciado a gente não tem acesso ao master do
+
+68
+00:08:52.920 --> 00:09:00.240
+cluster, tá? Nesse momento ele deve estar provisionando e tudo mais. Então, por conta disso, a AWS demora
+
+69
+00:09:00.240 --> 00:09:06.240
+um pouquinho, o GCP demora um pouquinho, a Azure demora um pouquinho, mas eu sinto lhe informar que
+
+70
+00:09:06.240 --> 00:09:11.440
+a AWS, pelo menos na minha opinião, quando eu testei, é o que mais demora para criar um cluster. E
+
+71
+00:09:11.440 --> 00:09:18.120
+quando eu falo mais demora, é tipo 10 minutos para criar um cluster, tá? Isso porque a gente não subiu
+
+72
+00:09:18.120 --> 00:09:25.040
+os nós ainda, tá? Então essa paradinha aqui vai demorar um pouco. Eu só quero mostrar isso aqui
+
+73
+00:09:25.040 --> 00:09:35.480
+criando aqui pra você, tá? O full cycle curso FC, que é o nosso cluster. Você vai ver que ele não
+
+74
+00:09:35.480 --> 00:09:43.240
+tem nenhum node, tá vendo? Configurado, né? Não tem nenhum node group, não tem nada. Configuração
+
+75
+00:09:43.240 --> 00:09:53.360
+aqui, ó, ele vai gerar o API endpoint, o certificado, ou seja, ele ainda tá trabalhando. Olha o row
+
+76
+00:09:53.360 --> 00:09:59.160
+ARN que ele tá usando, né? Então é esse cara aqui que ele tá trabalhando. Então, por enquanto,
+
+77
+00:09:59.160 --> 00:10:07.640
+o login tá enabled, o API service, o audit aqui que a gente tá trabalhando, tá vendo? Então aqui a gente
+
+78
+00:10:07.640 --> 00:10:14.720
+tá com o log e etc, porém, o nosso cluster ainda está sendo criado, vai demorar um pouco ainda para
+
+79
+00:10:14.720 --> 00:10:20.920
+acontecer. Então o que que eu vou fazer aqui? Eu vou parar o nosso vídeo, legal? E no próximo vídeo você
+
+80
+00:10:20.920 --> 00:10:27.480
+já vai ver o cluster criado aqui pra você, e em seguida a gente vai começar a fazer a configuração
+
+81
+00:10:28.080 --> 00:10:37.080
+dos nossos nodes. Maravilha? Espero que sim, espero que você tenha gostado dessa aula, tá? Realmente
+
+82
+00:10:37.080 --> 00:10:42.280
+existem alguns pontos que não são triviais, que você tem que conhecer um pouco mais a Amazon,
+
+83
+00:10:42.280 --> 00:10:47.920
+mas se você não conhecia, eu acho um bom começo aí para você começar a trabalhar. Fechou? Um grande
+
+84
+00:10:47.920 --> 00:10:49.520
+abraço e até o nosso próximo vídeo.
+

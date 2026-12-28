@@ -1,0 +1,246 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.840
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai fazer
+
+2
+00:00:06.840 --> 00:00:15.400
+os testes integrados do Revit Event Service, mais específico da implementação do Revit
+
+3
+00:00:15.400 --> 00:00:21.080
+Event Service, que é do Video Created. Então, bora lá. Vamos abrir aqui a parte de
+
+4
+00:00:21.080 --> 00:00:34.280
+Infrastructure, a gente vai criar aqui um OutInsert, um Package chamado Services Implementation
+
+5
+00:00:34.280 --> 00:00:49.120
+e a gente vai OutInsert aqui, Revit Event Service Test. Perfeito. Esse cara a gente
+
+6
+00:00:49.120 --> 00:01:00.760
+vai anotá-lo com arroba a mqptest. A gente vai, agora aqui, precisar de Private Event
+
+7
+00:01:00.760 --> 00:01:18.840
+Service. Vamos injetar esse cara. E a gente vai injetar a implementação Video Created.
+
+8
+00:01:19.360 --> 00:01:30.520
+Então, é essa que a gente vai testar aqui. Depois a gente vai injetar também a Private
+
+9
+00:01:30.520 --> 00:01:40.320
+Revit Listener Test Harness. Lembra que eu falei pra vocês esse cara? Então, Harness,
+
+10
+00:01:40.320 --> 00:01:50.800
+AutoHired. Beleza. Esse cara, pra que ele serve? Ele serve pra gente poder fazer um
+
+11
+00:01:50.800 --> 00:01:59.040
+Verify, como se fosse um Wrapper do Moquito, pra todos os Listeners de Revit que a gente
+
+12
+00:01:59.040 --> 00:02:07.160
+tem na nossa aplicação. Então, ele é um facilitador dos testes. Beleza, então, vamos
+
+13
+00:02:07.680 --> 00:02:14.960
+lá. Para fazer funcionar, lembra na aula passada que eu comentei? Vamos até lá, mqptest
+
+14
+00:02:14.960 --> 00:02:20.880
+configuration. Lembra que eu falei isso aqui? Que ele cria um proxy em volta de todos os
+
+15
+00:02:20.880 --> 00:02:29.440
+Revit Listeners pra usar junto com o Harness. Então, para que a gente possa testar da forma
+
+16
+00:02:29.440 --> 00:02:36.360
+como a gente gostaria mesmo, a gente precisa criar um Listenerzinho dummy, para que ele
+
+17
+00:02:36.360 --> 00:02:43.800
+seja envolvido no Harness e a gente use como expected no nosso teste. Então, vamos criar
+
+18
+00:02:43.800 --> 00:02:55.040
+aqui um VideoNewsListener, bem dummy mesmo, porque é VideoCreatedNewsListener. Ele vai
+
+19
+00:02:55.040 --> 00:03:10.840
+ter o RevitListener aqui, id igual, vamos criar uma simples constante aqui, PrivateStaticFinalString,
+
+20
+00:03:10.840 --> 00:03:19.720
+e a gente coloca qualquer coisa aqui, então, Video.Created. E aí aqui a gente também
+
+21
+00:03:19.720 --> 00:03:31.280
+vai colocar, esse é o mais importante, que é a parte das Queues, e a gente vai passar
+
+22
+00:03:31.280 --> 00:03:41.240
+o caminho da nossa Queue. Então, a mqp. Vamos até lá dar uma olhadinha como tá as configurações.
+
+23
+00:03:42.240 --> 00:03:58.440
+mqp.Queues.VideoCreated.Queues.VideoCreated.RoutingKey. A gente tem que sempre fazer aqui o bind para
+
+24
+00:03:58.440 --> 00:04:10.360
+a RoutingKey. E aí, para pegar de lá, é basicamente assim. Perfeito. O que acontece?
+
+25
+00:04:10.360 --> 00:04:19.120
+No RevitListenerTestHarness, ele faz uma gambiarra, que ele faz o bind da RoutingKey que a gente
+
+26
+00:04:19.120 --> 00:04:25.520
+está passando da mensagem, na hora de produzir a mensagem, lembra que o EventService passa
+
+27
+00:04:25.520 --> 00:04:32.840
+aqui a RoutingKey como parâmetro? Através dessa RoutingKey, ele pega ela e usa ela como
+
+28
+00:04:32.840 --> 00:04:38.160
+um parâmetro para enviar para um Listener que tem o mesmo valor. Então, ele usa a RoutingKey
+
+29
+00:04:38.160 --> 00:04:46.280
+como um valor de PatternMatching de Listener para o cara que está enviando. Bacana? Beleza.
+
+30
+00:04:46.280 --> 00:04:50.400
+Ah, na verdade eu estou comendo bola aqui, porque a gente precisa declarar esse cara
+
+31
+00:04:50.400 --> 00:04:56.240
+como Component e esse cara dentro de um método. Só esqueci desse detalhe. Então, vamos criar
+
+32
+00:04:56.240 --> 00:05:03.440
+aqui um VideoCreated, e aí esse cara recebe esse cara e a gente pode falar que a gente
+
+33
+00:05:03.440 --> 00:05:18.000
+recebe uma Stringona mesmo, porque ele não vai fazer diferença. Então, Message. Beleza.
+
+34
+00:05:18.000 --> 00:05:35.000
+Agora sim, a gente pode criar o nosso teste. Então, public void shouldSendMessage, teste aqui.
+
+35
+00:05:35.000 --> 00:05:47.000
+Então, given, a gente já conhece bem, finalVarNotification igual a new VideoMediaCreated,
+
+36
+00:05:47.000 --> 00:06:02.000
+vamos passar aqui um Resource qualquer e um FilePath qualquer. Aí depois, finalVarExpectedMessage
+
+37
+00:06:02.000 --> 00:06:17.000
+igual a json.writeValueAsString do Notification. Beleza. Então, agora sim, when this.eventService.
+
+38
+00:06:17.000 --> 00:06:29.000
+Então, vamos colocar aqui o Publisher, vamos dar o nome desse cara de EventService para Publisher, .sendNotification.
+
+39
+00:06:29.000 --> 00:06:35.000
+Agora sim, then, vamos verificar que foi enviado corretamente. Então, a gente vai basicamente
+
+40
+00:06:35.000 --> 00:06:46.000
+precisar do harness.getNextInvocationDataForIdListener, que é o que a gente colocou lá em cima, e aí
+
+41
+00:06:46.000 --> 00:06:57.000
+10 seconds. Então, basicamente a gente vai falar para ele esperar, finalVarInvocationData.
+
+42
+00:06:57.000 --> 00:07:10.000
+Então, a gente vai falar para o harness esperar por 10 segundos, que é até muito na verdade.
+
+43
+00:07:10.000 --> 00:07:22.000
+Vamos colocar aqui um segundinho para ver se veio alguma mensagem ou não. Beleza. InvocationData,
+
+44
+00:07:22.000 --> 00:07:42.000
+agora a gente tem que pegar esse cara. Então, assertions.getArgumentsNotNull. Beleza.
+
+45
+00:07:42.000 --> 00:07:54.000
+Agora sim, .getArguments, a gente vai fazer um cast para string do primeiro argumento enviado.
+
+46
+00:07:54.000 --> 00:08:17.000
+FinalVarMessage. Ou seja, o InvocationData é uma lista de todos os valores passados para o listener.
+
+47
+00:08:17.000 --> 00:08:22.000
+Então, por isso que o nome é argument, porque aqui é o primeiro argumento. E a gente vai pegar o primeiro
+
+48
+00:08:22.000 --> 00:08:28.000
+cara. O array só vai ter um cara, porque a gente só está fazendo publish uma única vez. Então, a gente vai pegar
+
+49
+00:08:28.000 --> 00:08:37.000
+esse único cara e a gente vai comparar que agora ele deveria ser igual, equals expectedMessage com actualMessage.
+
+50
+00:08:37.000 --> 00:08:47.000
+Esse cara passado via string deveria ser exatamente igual ao valor do nosso videoMediaCreated para string.
+
+51
+00:08:47.000 --> 00:08:55.000
+Então, vamos colocar aqui um breakpoint. E a gente vê funcionando aqui na prática. Vamos executar com o modo debug.
+
+52
+00:08:55.000 --> 00:09:17.000
+Perfeito. Então, está aqui tudo bonitinho. Vamos continuar aqui.
+
+53
+00:09:18.000 --> 00:09:29.000
+Caiu aqui no publisher. F9. Então, caiu aqui no nosso eventService. Ele vai converter para string e vai enviar.
+
+54
+00:09:29.000 --> 00:09:42.000
+Caiu aqui. InvocationData. Vamos ver o que tem aqui o InvocationData. Invocation. Interceptors. Vamos ver aqui.
+
+55
+00:09:43.000 --> 00:09:52.000
+ActualMessage é a mensagem em string como a gente estava esperando ali. Só a título de curiosidade, a gente pode colocar
+
+56
+00:09:52.000 --> 00:10:04.000
+aqui um fout da message. Só para vocês verem que ele vai cair aqui. Só que não importa isso aqui, porque ele é apenas um dummy
+
+57
+00:10:04.000 --> 00:10:15.000
+class para o teste Harners aqui fazer um spy nele, fazer um proxy em volta dele e pegar todas as vezes que ele for invocado.
+
+58
+00:10:15.000 --> 00:10:25.000
+Mas vamos colocar aqui. Está vendo? Caiu aqui com essa mensagenzinha. Bonito, bem feito. E a gente tem agora o nosso teste
+
+59
+00:10:25.000 --> 00:10:39.000
+integrado com o ecossistema do Rabbit aqui no Spring. Legal? Bom, é isso. Espero que vocês tenham gostado dessa novidade
+
+60
+00:10:39.000 --> 00:10:46.000
+integrando com o Rabbit através do Spring. Claro, sempre existem várias formas de fazer. Essa é uma forma que eu acho muito boa,
+
+61
+00:10:46.000 --> 00:10:57.000
+muito útil, principalmente a longo prazo. Funciona bem aqui. Espero que vocês tenham gostado. Então, vejo vocês na próxima aula.
+

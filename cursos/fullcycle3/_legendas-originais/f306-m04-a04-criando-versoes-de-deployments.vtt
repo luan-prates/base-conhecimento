@@ -1,0 +1,354 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.920
+Olá pessoal, tudo bem? Agora chegou a hora de a gente colocar a mão na massa e
+
+2
+00:00:05.920 --> 00:00:11.120
+começar e avançando para que você consiga entender a diferença de você
+
+3
+00:00:11.120 --> 00:00:15.920
+tomar algumas decisões utilizando apenas o Kubernetes e quando você toma
+
+4
+00:00:15.920 --> 00:00:21.280
+algumas decisões utilizando o Istio para conseguir ter mais granularidade no
+
+5
+00:00:21.280 --> 00:00:27.120
+nível de precisão, vamos dizer assim, quando você está trabalhando aí com os
+
+6
+00:00:27.120 --> 00:00:31.680
+seus serviços para gerenciar o seu tráfego, beleza? Então vamos fazer o
+
+7
+00:00:31.680 --> 00:00:36.360
+seguinte, vamos aqui na tela do meu computador e se você está acompanhando o nosso
+
+8
+00:00:36.360 --> 00:00:40.680
+curso, a gente fez um deploy, né? Nós fizemos um deploy aqui do nosso
+
+9
+00:00:40.680 --> 00:00:47.400
+Nginx, tá? Então é um deployment chamado Nginx, tudo bonitinho aqui pra gente.
+
+10
+00:00:47.400 --> 00:00:53.000
+O grande ponto em relação a esse deploy é o seguinte, eu quero fazer uma pequena
+
+11
+00:00:53.000 --> 00:00:59.480
+modificação, eu vou mudar a imagem desse cara aqui. Então vou chegar nessa
+
+12
+00:00:59.480 --> 00:01:05.720
+imagem, eu vou falar que é Wesley Williams barra Nginx traço AB. O que
+
+13
+00:01:05.720 --> 00:01:11.320
+significa esse Nginx traço AB? Eu criei uma imagem do Nginx e escrevi assim
+
+14
+00:01:11.320 --> 00:01:18.920
+full cycle A, legal? E se eu coloco dois pontos B com a tag B, vai aparecer full cycle B
+
+15
+00:01:19.280 --> 00:01:24.360
+ali pra gente, só pra gente conseguir ter uma diferença aqui pra gente, legal?
+
+16
+00:01:24.360 --> 00:01:32.360
+Agora que eu tenho esse deploy aqui, eu vou duplicar esse cara, vou colocar três
+
+17
+00:01:32.360 --> 00:01:38.120
+pontinhos, vou colar aqui, e eu vou mudar o nome desse deployment pra Nginx B
+
+18
+00:01:38.120 --> 00:01:45.920
+aqui pra mim. E eu vou colocar aqui esse cara com a tag B. Então significa que eu
+
+19
+00:01:45.920 --> 00:01:52.160
+tenho dois deployments, um chamado Nginx e um outro deployment chamado Nginx B.
+
+20
+00:01:52.160 --> 00:01:57.960
+Estou de bola? Mas tem uma coisa que você tem que prestar atenção, ambos os
+
+21
+00:01:57.960 --> 00:02:05.040
+deployments, a match labels aqui dele tá app Nginx, app Nginx. Então o que
+
+22
+00:02:05.040 --> 00:02:09.640
+significa? Apesar de esses pods eles serem gerenciados por deployments
+
+23
+00:02:09.640 --> 00:02:15.000
+diferentes, todos eles têm as mesmas labels. Então o que significa? Significa
+
+24
+00:02:15.000 --> 00:02:19.360
+que se eu criar um serviço, que é o que eu vou fazer agora aqui, vou colocar aqui um
+
+25
+00:02:19.360 --> 00:02:26.640
+serviço, se eu criar um serviço agora chamado de Nginx traço serviço, o que
+
+26
+00:02:26.640 --> 00:02:33.240
+que eu posso fazer? Eu vou colocar pra ele pegar todos os pods que tenham app
+
+27
+00:02:33.240 --> 00:02:38.840
+igual Nginx. Então ele vai pegar todos os pods do meu deployment B e todos os
+
+28
+00:02:38.840 --> 00:02:45.280
+pods do meu deployment A aqui pra mim. Legal? Então a gente sabe que a porta que a
+
+29
+00:02:45.280 --> 00:02:49.760
+gente vai utilizar é a porta 8000, porque foi a porta que a gente configurou no
+
+30
+00:02:49.760 --> 00:02:54.920
+nosso K3S. A target port, que é a porta dos containers, é a porta 80. E eu vou
+
+31
+00:02:54.920 --> 00:03:00.440
+colocar uma outra porta aqui chamada de node port, como 30000, pra que quando
+
+32
+00:03:00.440 --> 00:03:05.640
+acessar a porta 8000 do meu computador, eu seja redirecionado pra porta 30000 do
+
+33
+00:03:05.640 --> 00:03:11.640
+meu pod, do meu serviço, e daí eu consigo acessar esse meu serviço.
+
+34
+00:03:11.640 --> 00:03:17.560
+Pra que eu consiga fazer isso, eu vou ter que falar que esse tipo de serviço aqui
+
+35
+00:03:17.560 --> 00:03:24.200
+meu é um load balancer. Legal? Então agora eu tenho dois deployments e um
+
+36
+00:03:24.200 --> 00:03:29.720
+serviço, o serviço vai apontar para todos os pods, tanto do deployment 1, do
+
+37
+00:03:29.720 --> 00:03:35.840
+deployment 2, do Nginx normal e do Nginx B, que a gente acabou de colocar.
+
+38
+00:03:35.840 --> 00:03:42.200
+Então vamos dar um apply nesse cara aqui.
+
+39
+00:03:45.000 --> 00:03:51.440
+Maravilha! Então ele já deve estar criando os pods aqui pra mim.
+
+40
+00:03:51.440 --> 00:03:57.280
+Está inicializando aqui. Então ele vai inicializar o Nginx normal,
+
+41
+00:03:57.280 --> 00:04:01.960
+vamos ver, vamos aguardar mais uns segundos.
+
+42
+00:04:01.960 --> 00:04:08.800
+Ele está terminando, então vai ficar um Nginx B e um Nginx normal
+
+43
+00:04:08.800 --> 00:04:15.960
+aqui pra gente. Outra coisa, eu posso dar um kubectl get service e eu vou ver o
+
+44
+00:04:15.960 --> 00:04:22.440
+meu Nginx serviço aqui do tipo load balancer. Legal? Aqui está vendo que ele
+
+45
+00:04:22.440 --> 00:04:29.480
+está pegando os IPs desses caras com a porta 8.000 e 30.000 aqui pra mim.
+
+46
+00:04:29.480 --> 00:04:34.120
+Isso significa o que Wesley? Significa que se eu chegar aqui, dar um localhost
+
+47
+00:04:34.120 --> 00:04:39.960
+porta 8.000, eu vou bater nesses serviços aqui pra mim.
+
+48
+00:04:39.960 --> 00:04:44.600
+Pra ficar um pouco mais fácil, pra ver se ambos os caras estão funcionando,
+
+49
+00:04:44.600 --> 00:04:49.640
+o que eu posso fazer? Eu posso chegar aqui e fazer o seguinte, até tem um
+
+50
+00:04:49.640 --> 00:04:53.920
+comandinho aqui que eu já deixei meio nasco, coloco while true, daí eu vou dar um
+
+51
+00:04:53.920 --> 00:04:59.760
+curl localhost 8.000, peço pra ele dar um sleep entre uma requisição e outra e
+
+52
+00:04:59.760 --> 00:05:06.200
+agora vamos ver se ele começa a chamar esses caras. Então, full cycle A, full cycle B,
+
+53
+00:05:06.200 --> 00:05:11.480
+full cycle A, então ele fica distribuindo o tráfego ali pra mim.
+
+54
+00:05:11.480 --> 00:05:17.040
+Legal? Agora o grande ponto é, deixa eu deixar rodando isso aqui, se eu chegar
+
+55
+00:05:17.040 --> 00:05:24.600
+aqui no meu Kiali, você vai perceber o seguinte aqui, você vai ver que eu tenho
+
+56
+00:05:24.600 --> 00:05:27.960
+o tráfego que está vindo de um lugar desconhecido, porque eu tô acessando pelo
+
+57
+00:05:27.960 --> 00:05:34.640
+meu computador e agora aqui você vai perceber que ele vai bater, se você
+
+58
+00:05:34.640 --> 00:05:42.400
+olhar na legenda, o triângulo é o serviço, legal? E esse cara aqui é a APP.
+
+59
+00:05:42.400 --> 00:05:47.680
+A APP significa que ela pode ter um ou mais workloads, que são os nossos pods,
+
+60
+00:05:47.680 --> 00:05:52.200
+legal? Então isso é importante pra você entender. Então o que acontece, quando eu
+
+61
+00:05:52.200 --> 00:05:55.960
+bato no meu indirect service, uma hora ele manda para um lado, uma hora manda para o outro
+
+62
+00:05:55.960 --> 00:06:01.600
+lado e aqui tem mais ou menos, 50 por 51% das vezes está nesse, 50% das
+
+63
+00:06:01.600 --> 00:06:06.000
+vezes está nesse cara aqui. Agora, a minha primeira questão que eu quero fazer aqui
+
+64
+00:06:06.000 --> 00:06:12.320
+pra você é o seguinte, como que eu consigo saber qual desses caras é qual
+
+65
+00:06:12.320 --> 00:06:17.560
+versão? Então isso aí é um ponto importante pra você se ligar. Por quê? O Istio, por
+
+66
+00:06:17.560 --> 00:06:22.920
+padrão, ele consegue adivinhar o indirect service, ele consegue adivinhar
+
+67
+00:06:22.920 --> 00:06:27.440
+esses caras, por quê? Porque ele parte do princípio que você está usando a tag
+
+68
+00:06:27.440 --> 00:06:33.960
+chamada APP. Deixa eu colocar aqui, ele parte do princípio que você está usando a
+
+69
+00:06:33.960 --> 00:06:39.120
+tag APP. E por conta disso, ele consegue reconhecer os nossos serviços, workloads, etc.
+
+70
+00:06:39.120 --> 00:06:43.840
+Mas o Istio, ele consegue também verificar uma coisa muito bacana pra
+
+71
+00:06:43.840 --> 00:06:48.120
+gente, que é a versão. Então se eu chegar aqui e colocar
+
+72
+00:06:48.120 --> 00:06:55.280
+version, eu vou colocar aqui A, por exemplo, e vou chegar nesse outro cara aqui, e vou
+
+73
+00:06:55.280 --> 00:07:03.520
+colocar a version B, o Kiali, ele vai me ajudar aqui agora. Deixa eu dar um
+
+74
+00:07:03.520 --> 00:07:09.880
+apply nesses caras, pra ele fazer o deploy, e vou deixar já o WildTrue
+
+75
+00:07:09.880 --> 00:07:14.520
+rodando aqui, uma hora ele vai começar a rodar as versões. Pode ver que ele deu
+
+76
+00:07:14.520 --> 00:07:18.960
+uma caidinha aqui, enquanto provavelmente a gente só tinha um pod rodando,
+
+77
+00:07:18.960 --> 00:07:23.080
+como a gente só tinha um pod rodando quando ele caiu, ficou offline. Por isso que é
+
+78
+00:07:23.080 --> 00:07:27.520
+importante você ter pelo menos, no mínimo, duas réplicas pra que você evite
+
+79
+00:07:27.520 --> 00:07:32.880
+qualquer tipo de downtime. Então o que acontece? Eu vou chegar agora no Kiali,
+
+80
+00:07:32.880 --> 00:07:38.880
+cada 10 segundos ele altera, vamos aguardar aqui alguns momentos.
+
+81
+00:07:39.360 --> 00:07:44.880
+Vamos lá, olha só que maravilha. Agora eu sei que quando eu bato no
+
+82
+00:07:44.880 --> 00:07:49.760
+Indienex Service, eu vou bater no serviço A, depois aqui no serviço B.
+
+83
+00:07:49.760 --> 00:07:55.880
+Provavelmente ele está com o tráfego meio atrasado, naquela hora, daqui a
+
+84
+00:07:55.880 --> 00:08:01.800
+pouco já volta ao normal aqui. Então, mais ou menos 50 e 50, A e B aqui pra
+
+85
+00:08:01.800 --> 00:08:06.720
+gente. Legal? O que a gente vai fazer agora, pessoal? No próximo vídeo, a gente vai
+
+86
+00:08:06.720 --> 00:08:12.120
+utilizar recursos que a gente já tem no Kubernetes para tentar fazer uma
+
+87
+00:08:12.120 --> 00:08:16.440
+espécie de deploy canário aí. Maravilha? Então esse vídeo vai ficar muito grande.
+
+88
+00:08:16.440 --> 00:08:19.680
+Então, bora lá!
+

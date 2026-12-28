@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá! Sejam todos muito bem-vindos a mais uma aula e bem-vindos a mais um módulo, né?
+
+2
+00:00:07.000 --> 00:00:13.000
+Um módulo muito bacana, bastante aguardado também por alguns, é o módulo de observabilidade, né?
+
+3
+00:00:13.000 --> 00:00:18.000
+Onde a gente vai trabalhar fortíssimo, principalmente com logs, né?
+
+4
+00:00:18.000 --> 00:00:22.000
+Então, bora pro PowerPoint.
+
+5
+00:00:23.000 --> 00:00:27.000
+A gente vai trabalhar aqui nesse módulo, muito forte com observabilidade, né? Conforme eu comentei.
+
+6
+00:00:27.000 --> 00:00:32.000
+E a gente vai trabalhar ela em cima da Elastic Stack, né?
+
+7
+00:00:32.000 --> 00:00:36.000
+Uma stack muito famosa, que pra quem não conhece, não se assuste, né?
+
+8
+00:00:36.000 --> 00:00:41.000
+Você vai conhecer tudo sobre ela aqui no decorrer do nosso módulo.
+
+9
+00:00:41.000 --> 00:00:47.000
+E ela é uma stack que antigamente era conhecida como ELK Stack, né? Stack ELK.
+
+10
+00:00:47.000 --> 00:00:53.000
+Porque ela só tinha três componentes, né? O Elasticsearch, o Logstash e o Kibana.
+
+11
+00:00:53.000 --> 00:00:55.000
+Por isso, ELK.
+
+12
+00:00:55.000 --> 00:01:01.000
+Um tempo depois, veio um novo componente, que é o Bits, né? O FileBits.
+
+13
+00:01:01.000 --> 00:01:05.000
+E aí, não tinha como fazer ELKB, né? Ia ficar estranho.
+
+14
+00:01:05.000 --> 00:01:10.000
+E eles mudaram toda a stack pra ser conhecida como Elastic Stack.
+
+15
+00:01:10.000 --> 00:01:16.000
+Então, quem são os componentes dessa Elastic Stack que a gente vai aprender aqui nesse módulo?
+
+16
+00:01:16.000 --> 00:01:19.000
+Vamos começar com o Bits, né?
+
+17
+00:01:19.000 --> 00:01:25.000
+O Bits é uma simples aplicação, escrita em Go, a título de curiosidade.
+
+18
+00:01:25.000 --> 00:01:31.000
+O papel dela é ficar observando os arquivos de log e logs de Docker, por exemplo.
+
+19
+00:01:31.000 --> 00:01:35.000
+Logs de MySQL, logs de Nginx, logs de Apache.
+
+20
+00:01:35.000 --> 00:01:39.000
+Ela observa arquivos de log de forma muito eficiente.
+
+21
+00:01:39.000 --> 00:01:47.000
+E o papel dela é ler estes logs, saber em que ID de log ela está, né?
+
+22
+00:01:47.000 --> 00:01:52.000
+Pra caso a instância do Bits morra e volte ao normal, ela é persistente.
+
+23
+00:01:52.000 --> 00:01:58.000
+E aí, com base nisso, ela vai basicamente pegar estes logs e fazer a injeção deles no Logstash.
+
+24
+00:01:58.000 --> 00:02:04.000
+Existe também uma forma de você fazer a injeção direto no Elasticsearch, se você não for precisar do Logstash.
+
+25
+00:02:04.000 --> 00:02:09.000
+Mas aqui eu vou ensinar pra vocês a stack completa, então a gente vai utilizar o Logstash.
+
+26
+00:02:09.000 --> 00:02:13.000
+Claro, vai ser um uso bem superficial, fazer praticamente nada, mas ele vai estar lá.
+
+27
+00:02:13.000 --> 00:02:16.000
+O que o Logstash faz?
+
+28
+00:02:16.000 --> 00:02:23.000
+O papel do Logstash é receber estes logs do Bits, fazer um filtro e transformação em cima deles.
+
+29
+00:02:23.000 --> 00:02:29.000
+Manipular basicamente estes logs, e aí a partir do Logstash enviar para o Elasticsearch.
+
+30
+00:02:29.000 --> 00:02:36.000
+Então, pra você ter uma ideia, é como se o Bits observa os logs e envia para o Logstash.
+
+31
+00:02:36.000 --> 00:02:42.000
+No Logstash, por exemplo, a gente pode fazer uns filtros para esconder dados sensíveis que estão vindo de log.
+
+32
+00:02:42.000 --> 00:02:48.000
+E aí o Logstash faz isso e envia para o Elasticsearch para que estes logs sejam armazenados.
+
+33
+00:02:48.000 --> 00:02:55.000
+Numa ferramenta que é o Elasticsearch, que é uma ferramenta de busca fulltext search muito eficiente.
+
+34
+00:02:55.000 --> 00:02:58.000
+E aí basicamente, abre aspas, acaba aí.
+
+35
+00:02:58.000 --> 00:03:02.000
+Porque a partir do momento que o dado está armazenado, a última perna é o do Kibana,
+
+36
+00:03:02.000 --> 00:03:09.000
+só que o Kibana é pra ler este dado armazenado e disponibilizar pra você com base em uns dashboards muito elegantes.
+
+37
+00:03:09.000 --> 00:03:12.000
+Então, o papel dele é trabalhar com a visualização.
+
+38
+00:03:12.000 --> 00:03:16.000
+Só pra entender um pouco rapidinho como é que funciona a arquitetura disso,
+
+39
+00:03:16.000 --> 00:03:23.000
+numa arquitetura cloud, onde a gente tem várias instâncias rodando, é basicamente assim que você vai encontrar normalmente.
+
+40
+00:03:23.000 --> 00:03:29.000
+Então, pra cada servidor que vai estar rodando a sua aplicação, você vai ter um agent do Bits rodando junto.
+
+41
+00:03:29.000 --> 00:03:36.000
+E como eu falei, o papel dele é ficar observando os logs da sua aplicação, logs do Nginx, logs de MySQL, logs do que você quiser.
+
+42
+00:03:36.000 --> 00:03:41.000
+E aí o Bits vai enviar esses caras pra um cluster de logstash.
+
+43
+00:03:41.000 --> 00:03:44.000
+O logstash não vai estar rodando aqui junto dos seus servidores.
+
+44
+00:03:44.000 --> 00:03:48.000
+Até poderia estar, antigamente rodava, mas hoje em dia já não faz mais muito sentido.
+
+45
+00:03:48.000 --> 00:03:51.000
+A gente pode fazer um cluster à parte só de logstash.
+
+46
+00:03:51.000 --> 00:03:59.000
+O logstash vai receber esses logs, filtrar, transformar, fazer as modificações necessárias.
+
+47
+00:03:59.000 --> 00:04:04.000
+E aí vai enviar pro outro cluster, que é um cluster focado no Elasticsearch.
+
+48
+00:04:04.000 --> 00:04:06.000
+Então, outro cluster à parte aí.
+
+49
+00:04:06.000 --> 00:04:13.000
+E como eu falei, aqui tá exemplificando o Bits mandando direto pro Elasticsearch, pulando a perninha do logstash.
+
+50
+00:04:13.000 --> 00:04:23.000
+Uma vez que tá armazenado no nosso Elasticsearch, o Kibana extrai essas informações e mostra, visualiza pra você de uma maneira bem elegante.
+
+51
+00:04:23.000 --> 00:04:30.000
+Você consegue ver todos os logs lá, você consegue gerar dashboards em cima dele, trabalha com transação distribuída.
+
+52
+00:04:30.000 --> 00:04:33.000
+Tem várias coisas pra gente fazer aqui em cima dele.
+
+53
+00:04:33.000 --> 00:04:37.000
+Tá curioso pra ver e colocar uma lamaça? Então, bora lá!
+

@@ -1,0 +1,406 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.960
+Olá pessoal, tudo bem? Agora a gente vai entrar num assunto que vai fazer toda a diferença
+
+2
+00:00:08.960 --> 00:00:14.120
+para você garantir resiliência dos seus sistemas e para garantir que você não gere
+
+3
+00:00:14.120 --> 00:00:20.000
+um efeito dominó na hora que você estiver trabalhando com as suas aplicações, principalmente
+
+4
+00:00:20.000 --> 00:00:27.160
+se você estiver utilizando microserviços. Então, nós vamos iniciar agora para falar
+
+5
+00:00:27.160 --> 00:00:32.920
+de um assunto que particularmente eu gosto demais, que é sobre Circuit Breaker. Então,
+
+6
+00:00:32.920 --> 00:00:37.240
+vamos lá, vamos falar sobre esse cara, sobre Circuit Breaker. Como é que funciona essa
+
+7
+00:00:37.240 --> 00:00:44.480
+parada? Vamos lá. Vamos imaginar que nós temos um microserviço A, nós temos um microserviço
+
+8
+00:00:44.480 --> 00:00:52.320
+B e nós temos também um microserviço C. O que acontece? O microserviço A vai chamar
+
+9
+00:00:52.320 --> 00:00:58.480
+o microserviço B. O microserviço B, adivinha o que vai acontecer? Ele vai chamar o microserviço
+
+10
+00:00:58.480 --> 00:01:04.080
+C. Não tem nada de errado com isso, é a coisa mais comum do mundo a gente trabalhar
+
+11
+00:01:04.080 --> 00:01:11.320
+dessa forma. Por outro lado, o que acontece? Vamos imaginar que o microserviço C está
+
+12
+00:01:11.320 --> 00:01:18.240
+lento. Então, se você perceber, a requisição do microserviço A para o microserviço B
+
+13
+00:01:18.240 --> 00:01:24.080
+vai ficar, entre aspas, presa. Por quê? Porque o microserviço B está chamando o microserviço
+
+14
+00:01:24.080 --> 00:01:30.720
+C. Então, basicamente, a gente vai ter esse resultado aqui. Um monte de requisição chegando
+
+15
+00:01:30.720 --> 00:01:37.040
+para o A, o A demorando, cada vez ficando mais lento, porque o B está lento, porque
+
+16
+00:01:37.040 --> 00:01:44.200
+o C está lento. Então, se você começar a perceber, a gente entra em um espiral muito
+
+17
+00:01:44.200 --> 00:01:51.960
+complexo, porque um microserviço lento pode deixar todos os outros microserviços lentos
+
+18
+00:01:51.960 --> 00:01:57.000
+aí no meio da história. Conforme o tempo passa, a gente percebe que cada vez mais a
+
+19
+00:01:57.000 --> 00:02:01.520
+gente manda a requisição do A para o B, o B vai mandando mais requisição para o C,
+
+20
+00:02:01.520 --> 00:02:07.320
+até que uma hora o C fala assim, Wesley, eu desisto. Eu não estou aguentando nem resolver
+
+21
+00:02:07.320 --> 00:02:13.200
+as requisições que eu estou recebendo e você está me mandando mais, então realmente
+
+22
+00:02:13.200 --> 00:02:19.680
+eu estou fora do A. E na hora que isso acontece, aí sim o microserviço B vai ter uma resposta
+
+23
+00:02:19.680 --> 00:02:25.480
+falando que aquela requisição está falhando e daí o microserviço A também. Então,
+
+24
+00:02:25.480 --> 00:02:30.960
+isso aí pode gerar, no final das contas, esse resultado. A gente pode ter aí, no caso,
+
+25
+00:02:30.960 --> 00:02:37.680
+três microserviços fora do A por conta de um cara. O microserviço C estava lento, deixou
+
+26
+00:02:37.680 --> 00:02:43.840
+o B lento, deixou o A lento, ninguém consegue mais receber requisição, os três microserviços
+
+27
+00:02:43.840 --> 00:02:50.560
+caem e a coisa ficou feia. Eu acredito que você conseguiu entender o nosso drama aqui.
+
+28
+00:02:50.560 --> 00:02:57.760
+Agora, o que acontece? Vamos imaginar que em algum momento o nosso microserviço C
+
+29
+00:02:57.760 --> 00:03:03.680
+está passando por esse problema. O A chamou o B, o B chamou o C e o C está com esse problema.
+
+30
+00:03:03.680 --> 00:03:09.680
+O que acontece? Vamos imaginar que a gente coloca uma linha, vamos imaginar que a gente
+
+31
+00:03:09.680 --> 00:03:13.960
+coloca uma linha imaginária boa, mas somente para você entender, como se isso aqui fosse
+
+32
+00:03:13.960 --> 00:03:21.960
+uma parede. E essa parede vai fazer o seguinte, quando o microserviço C começar a ficar
+
+33
+00:03:21.960 --> 00:03:28.840
+lento daquela forma, essa parede vai surgir e todas as requisições que baterem aqui
+
+34
+00:03:28.840 --> 00:03:35.560
+nele agora, vão retornar um erro 500. Normalmente 500 de 3, normalmente 500 de 4, como gateway
+
+35
+00:03:35.560 --> 00:03:43.080
+timeout e coisas desse tipo. Então, o que acontece? Apesar de nós termos um erro 500,
+
+36
+00:03:43.080 --> 00:03:50.000
+o microserviço B tem um resultado na hora. O microserviço B vai falar, chamou o C, retornou
+
+37
+00:03:50.000 --> 00:03:56.000
+500, ele já retorna um resultado para o A que ele estava esperando. Obviamente, é bom
+
+38
+00:03:56.160 --> 00:04:02.520
+retornar um erro 500? Não é, mas é melhor do que manter a conexão presa, porque manter
+
+39
+00:04:02.520 --> 00:04:06.720
+a conexão presa é que é o problema. Por quê? Se você é um ótimo desenvolvedor,
+
+40
+00:04:06.720 --> 00:04:11.880
+você com certeza tem alguma política de fallback, que quando o microserviço que você
+
+41
+00:04:11.880 --> 00:04:18.000
+chama está dando problema, você vai resolver de outra forma. Então, isso aí é um ponto
+
+42
+00:04:18.000 --> 00:04:23.880
+importante. O microserviço B chamou, retornou um erro 500, a conexão não ficou presa e
+
+43
+00:04:23.960 --> 00:04:29.200
+eu estou feliz e contente com esse tipo de resultado. Agora, o mais legal de tudo isso
+
+44
+00:04:29.200 --> 00:04:34.800
+é o seguinte, vamos imaginar que quando ele começa a mandar as requisições e dar aqueles
+
+45
+00:04:34.800 --> 00:04:41.800
+problemas, ele vai retornar, por exemplo, por 10 segundos o erro 500. Por quê? É um
+
+46
+00:04:42.440 --> 00:04:49.320
+tempo mais ou menos do microserviço C se recuperar para começar a conseguir resolver
+
+47
+00:04:49.320 --> 00:04:55.560
+as requisições pendentes e para evitar que novas requisições cheguem nele. Aí
+
+48
+00:04:55.560 --> 00:05:00.640
+vai passar 10 segundos, o que vai acontecer? Quando o microserviço B mandar a requisição
+
+49
+00:05:00.640 --> 00:05:07.640
+para o microserviço C, se ele começar a ficar lento ou ter todo aquele problema, adivinha?
+
+50
+00:05:08.920 --> 00:05:15.480
+20 segundos agora fora do ar. Todo mundo que bater por 20 segundos vai receber o erro 500.
+
+51
+00:05:15.480 --> 00:05:20.920
+Depois de 20 segundos, vamos mandar a mensagem, deu problema? Agora 40 segundos, depois 80
+
+52
+00:05:20.920 --> 00:05:27.920
+segundos, aí 160 e a coisa vai dobrando cada vez mais para dar tempo do microserviço
+
+53
+00:05:29.120 --> 00:05:34.200
+se curar. Quando a gente está falando sobre o microserviço se curar, a gente está falando
+
+54
+00:05:34.200 --> 00:05:38.600
+de algo que a gente chama de self-healing. Às vezes o microserviço não está conseguindo
+
+55
+00:05:38.600 --> 00:05:45.440
+lidar com tantas requests, então ele começa a se recuperar, ele começa a subir mais podes,
+
+56
+00:05:45.600 --> 00:05:50.480
+por exemplo, às vezes os podes não deram tempo de subir e daí quando ele consegue
+
+57
+00:05:50.480 --> 00:05:55.920
+responder essas requisições, está tudo ok, ele para de retornar 500 e funciona normal.
+
+58
+00:05:55.920 --> 00:06:01.920
+Começou a dar problema, ele, pum, barra e coloca essa linha imaginária. Essa linha
+
+59
+00:06:01.920 --> 00:06:07.040
+imaginária, no final das contas, que eu coloco aqui, é mais fácil para explicar, mas isso
+
+60
+00:06:07.040 --> 00:06:13.360
+no final das contas, imagina que você tem um circuito elétrico, então quando esse
+
+61
+00:06:13.360 --> 00:06:19.200
+circuito elétrico está funcionando, vamos dizer mais ou menos assim, a energia está
+
+62
+00:06:19.200 --> 00:06:24.720
+passando de um lado para o outro. Quando começa a dar um problema, o que a gente faz? Abre
+
+63
+00:06:24.720 --> 00:06:31.080
+o circuito, ou seja, a energia para de passar enquanto esse lado está com problema. Passou
+
+64
+00:06:31.080 --> 00:06:36.400
+um tempo, fecha o circuito novamente, é assim que a coisa fica. Por isso que a gente chama
+
+65
+00:06:36.400 --> 00:06:43.080
+esse padrão de circuit breaker, porque o circuito abre para evitar mais danos, mais
+
+66
+00:06:43.080 --> 00:06:48.440
+ou menos como um disjuntor funciona, que quando recebe uma sobrecarga de energia,
+
+67
+00:06:48.440 --> 00:06:55.960
+ele dá um trip, ele desarma, para quê? Para que não aconteça nenhum dano ali, onde
+
+68
+00:06:55.960 --> 00:07:02.040
+que ele esteja ligado, sei lá, na sua casa ou qualquer coisa desse tipo. Legal?
+
+69
+00:07:02.040 --> 00:07:07.480
+Uma coisa importante que eu queria falar para você sobre circuit breaker. Como que normalmente
+
+70
+00:07:07.480 --> 00:07:14.160
+a gente pode resolver essa parada com circuit breaker? De forma geral, por muito tempo,
+
+71
+00:07:14.160 --> 00:07:20.640
+os desenvolvedores criavam ali mecanismos dentro do seu próprio serviço para conter
+
+72
+00:07:20.640 --> 00:07:27.080
+esse tipo de problema. Então eu criei ali, se você olhar, um bloquinho cinza. E esse
+
+73
+00:07:27.080 --> 00:07:33.280
+bloquinho cinza, no final das contas, o que ele significa? Significa que é uma implementação
+
+74
+00:07:33.280 --> 00:07:37.920
+de um circuit breaker. Então significa o seguinte, quando o meu microserviço A chama
+
+75
+00:07:37.920 --> 00:07:45.680
+o B por várias vezes e o B está demorando, o meu próprio microserviço percebe isso
+
+76
+00:07:45.680 --> 00:07:51.880
+e aí ele para de mandar requisição para esse cara. Ou seja, eu tenho que implementar
+
+77
+00:07:51.880 --> 00:07:59.280
+essa solução. Existem diversas soluções prontas. Por exemplo, em Golang tem o Go breaker,
+
+78
+00:07:59.280 --> 00:08:04.800
+um circuit breaker famoso em Java da Netflix, como se chamava? Istrix? Alguma coisa desse
+
+79
+00:08:04.800 --> 00:08:09.720
+tipo. Então o que acontece? Você programa isso, você fala, eu vou chamar esse cara,
+
+80
+00:08:09.720 --> 00:08:15.040
+se der problema tantas vezes nesse cara, o que eu vou fazer? Eu vou parar de mandar requisição
+
+81
+00:08:15.040 --> 00:08:19.400
+para ele. Então você programa isso. Mas vamos imaginar que na empresa que você trabalha,
+
+82
+00:08:19.400 --> 00:08:24.760
+você usa Python, você usa PHP, você usa Golang, você usa Java. Você tem um monte
+
+83
+00:08:24.760 --> 00:08:31.600
+de microserviços e cada um desses microserviços tem necessidades diferentes, tem configurações
+
+84
+00:08:31.600 --> 00:08:37.040
+diferentes e você tem que ter todas essas implementações. Olha o trabalho que a gente
+
+85
+00:08:37.040 --> 00:08:45.240
+acaba tendo. Agora, a nossa grande vantagem nesse caso é que você tem a chance de estar
+
+86
+00:08:45.240 --> 00:08:51.600
+trabalhando com o Istio, nesse caso, ou com alguma solução de mesh. Por que? Vamos imaginar
+
+87
+00:08:51.600 --> 00:08:57.480
+ali que eu tenho a minha aplicação A, mandando a requisição para a minha aplicação B.
+
+88
+00:08:57.480 --> 00:09:03.640
+Mas a nossa diferença nesse momento, o que é? É que nós temos algo que é o nosso
+
+89
+00:09:03.640 --> 00:09:10.720
+querido proxy. Nesse nosso caso com Istio, ele usa o Envoy. E o que isso significa? Significa
+
+90
+00:09:10.720 --> 00:09:18.520
+que eu não preciso implementar o circuit breaker na minha aplicação. E isso aí faz
+
+91
+00:09:18.520 --> 00:09:25.080
+toda a diferença. Por que? Porque agora, ao invés de eu implementar isso na aplicação
+
+92
+00:09:25.080 --> 00:09:30.320
+e o desenvolvedor ficar preocupado com isso, eu organizo isso na minha mesh. Então, o
+
+93
+00:09:30.320 --> 00:09:37.120
+que vai acontecer? Quando a aplicação A mandar uma mensagem, vai mandar para o proxy,
+
+94
+00:09:37.120 --> 00:09:44.160
+no proxy ali, ele mesmo tem a configuração falando. Se eu mandar tantas tentativas e
+
+95
+00:09:44.160 --> 00:09:50.880
+começar a dar problema, eu vou abrir o circuito ali para a gente. Legal?
+
+96
+00:09:50.880 --> 00:09:59.960
+Pessoal, isso aí é um ponto e é algo extremamente importante para a gente entender. Então,
+
+97
+00:09:59.960 --> 00:10:05.320
+a partir de agora, a gente vai colocar e vai botar essa parada para funcionar na prática,
+
+98
+00:10:05.320 --> 00:10:10.120
+para você entender como que isso funciona. Na realidade, são apenas algumas linhas
+
+99
+00:10:10.280 --> 00:10:15.480
+para você configurar isso no Istio, mas obviamente que a gente tem que organizar todo o ambiente
+
+100
+00:10:15.480 --> 00:10:19.680
+para a gente conseguir simular isso. E eu fiz isso aqui com uma aplicação e a gente
+
+101
+00:10:19.680 --> 00:10:25.360
+já vai ver isso no nosso próximo vídeo. Maravilha? Então, vamos que vamos!
+

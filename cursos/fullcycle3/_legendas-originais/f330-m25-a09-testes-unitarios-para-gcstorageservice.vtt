@@ -1,0 +1,650 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.000
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai fazer os testes unitários do nosso G6 Storage Service.
+
+2
+00:00:12.000 --> 00:00:21.000
+Então, bora lá. Eu vou clicar nele aqui e vamos usar aqui do IntelliJ para criar um teste record aqui. Ok.
+
+3
+00:00:21.000 --> 00:00:26.000
+E aí, vamos ver onde ele foi criado. Criou no lugar correto mesmo.
+
+4
+00:00:26.000 --> 00:00:34.000
+Ele vai ser um teste unitário também, dado a complexidade de testar de maneira integrada o Storage.
+
+5
+00:00:34.000 --> 00:00:38.000
+E vocês vão ver que até o teste unitário já é difícil de fazer para ele.
+
+6
+00:00:38.000 --> 00:00:45.000
+Bom, vamos lá. Quem a gente precisa aqui? GC Storage Service, o nosso target.
+
+7
+00:00:45.000 --> 00:00:58.000
+E a gente também vai precisar aqui do Storage do Google. E além disso também vamos precisar do nosso querido Bucket.
+
+8
+00:00:58.000 --> 00:01:06.000
+O Bucket a gente já pode colocar um valor para ele aqui. Então, FC3 test. Aqui é indiferente.
+
+9
+00:01:06.000 --> 00:01:11.000
+Aí, vamos precisar criar o nosso void, o setup aqui.
+
+10
+00:01:18.000 --> 00:01:28.000
+E aqui a gente vai fazer a pequena primeira maracutaia, que é dis.target igual a new GC Storage Service.
+
+11
+00:01:28.000 --> 00:01:33.000
+E aí ele recebe o Bucket e o Storage. Então vamos ter que criar.
+
+12
+00:01:33.000 --> 00:01:41.000
+O Bucket a gente já tem, dis.bucket. E o Storage é basicamente o dis.storage.
+
+13
+00:01:41.000 --> 00:01:52.000
+Só que esse dis.storage a gente vai criar ele aqui agora através do moquito.moqstorage.class.
+
+14
+00:01:53.000 --> 00:02:07.000
+Perfeito. Agora sim, criamos o nosso moque através do moquito e criamos o nosso target instanciando ele manualmente.
+
+15
+00:02:07.000 --> 00:02:28.000
+Agora a gente pode ir para o primeiro teste. Então, public void givenValidResource when calls star should persisted.
+
+16
+00:02:29.000 --> 00:02:35.000
+Então, ele é arroba test. Vamos lá.
+
+17
+00:02:35.000 --> 00:03:03.000
+Então, dado finalVarExpectedName igual a idUtils.uid e finalVarExpectedResource que é fixture.video.resource. E a gente vai passar aqui uma mídia qualquer.
+
+18
+00:03:04.000 --> 00:03:23.000
+Beleza. Primeiro de tudo, agora a gente vai começar a trabalhar com moques. Como a gente vai armazenar as informações, a gente precisa trabalhar com moques.
+
+19
+00:03:23.000 --> 00:03:37.000
+Mas, de qualquer forma, a gente ainda não vai precisar dele, se eu não me engano. Deixa eu ver o que o nosso método create aqui faz. O create é o createReturnLob, então a gente precisa sim dele agora.
+
+20
+00:03:37.000 --> 00:03:52.000
+Vamos lá. A gente vai criar um método chamado moqueBlob, que vai nos ajudar a criar um moque finalVarBlob a partir de um resource.
+
+21
+00:03:53.000 --> 00:04:07.000
+Eu vou criar esse carinha aqui. E ele recebe esse cara e ele retorna um blob do Google Cloud Storage Blob, que é basicamente a gente fazer isso aqui.
+
+22
+00:04:07.000 --> 00:04:27.000
+moquito.moqueBlob.class finalVarBlob. E aí a gente usa do moquito, como por exemplo o when, moquito.when, a gente vai até fazer o importo estático desse cara.
+
+23
+00:04:27.000 --> 00:04:49.000
+blob.getBlobId, then return blobId of this.bucket e expectedFinalStringName aqui.
+
+24
+00:04:49.000 --> 00:05:08.000
+Beleza, que é esse nome aqui. Legal. O segundo cara que a gente precisa mocar é getCRFX, então esse cara expectedResource.checkSum.
+
+25
+00:05:08.000 --> 00:05:21.000
+O terceiro cara que a gente precisa mocar é getContent.content. E o quarto cara que a gente precisa mocar é getContentType.
+
+26
+00:05:21.000 --> 00:05:41.000
+E por último o name, que é o name aqui dele. Na verdade é este name aqui. E aí a gente vai retornar o blob. Legal. Então temos aqui o nosso blob.
+
+27
+00:05:42.000 --> 00:05:54.000
+Agora a gente vai mocar também a parte do storage.create. Então vamos lá.
+
+28
+00:05:54.000 --> 00:06:21.000
+do return blob when storage.create e aqui vai ser basicamente N e aqui N porque vai ser indiferente pra gente.
+
+29
+00:06:22.000 --> 00:06:30.000
+E aqui também N. Deixa eu só ver o que ele está reclamando aqui.
+
+30
+00:06:31.000 --> 00:06:55.000
+N.blobinfo.class NByte
+
+31
+00:06:56.000 --> 00:07:00.000
+E aqui acho que a gente não precisa, deixa eu ver.
+
+32
+00:07:00.000 --> 00:07:10.000
+Ah tá, é porque aqui é NByteArray. Beleza.
+
+33
+00:07:11.000 --> 00:07:20.000
+Agora, when this.target.store.expectedNameExpectedResource
+
+34
+00:07:21.000 --> 00:07:43.000
+E aí no Demo a gente vai usar do argument.capture.forClassBlobInfo.classFinalVarCapture
+
+35
+00:07:44.000 --> 00:07:54.000
+Esse cara a gente vai usar para capturar os parâmetros de uma chamada do Moquito através do Verify.
+
+36
+00:07:54.000 --> 00:08:12.000
+Verify.storage.times1.create.capture.capture e eq.expectedResource.content
+
+37
+00:08:12.000 --> 00:08:24.000
+E aí a gente vai usar o capture.getValue.finalVarActualBlob
+
+38
+00:08:25.000 --> 00:08:39.000
+E aí a gente vai usar assertions.assertEquals.bucket.actualBlob.getBucket
+
+39
+00:08:39.000 --> 00:09:00.000
+ExpectedName.getName.expectedResource.checkSum.actualBlob.getCRFX
+
+40
+00:09:01.000 --> 00:09:19.000
+ActualContentType.getContentType.getGetName
+
+41
+00:09:20.000 --> 00:09:28.000
+Beleza, vamos rodar esse cara aqui para ver se vai passar corretamente ou se o CRF vai precisar ser de um formato correto.
+
+42
+00:09:28.000 --> 00:09:30.000
+Não, mas beleza, passou.
+
+43
+00:09:30.000 --> 00:09:36.000
+Então, significa que o nosso create já tá bonitão.
+
+44
+00:09:36.000 --> 00:09:38.000
+Se a gente até colocar um debug aqui nele, ó.
+
+45
+00:09:38.000 --> 00:09:48.000
+A gente colocar um debugzinho, vocês vão conseguir ver ele caindo aqui no nosso breakpoint.
+
+46
+00:09:50.000 --> 00:09:58.000
+Olha lá, caiu no nosso breakpoint com o nosso BlobInfo bonitão aqui.
+
+47
+00:09:58.000 --> 00:10:00.000
+E é isso.
+
+48
+00:10:00.000 --> 00:10:06.000
+Beleza, vamos para o nosso próximo teste.
+
+49
+00:10:06.000 --> 00:10:17.000
+Então, deixa eu na real, vamos copiar o nome dos outros testes aqui, porque em teste vai ser a mesma coisa.
+
+50
+00:10:17.000 --> 00:10:19.000
+Então, vamos lá.
+
+51
+00:10:19.000 --> 00:10:21.000
+Create.
+
+52
+00:10:25.000 --> 00:10:27.000
+Esse aqui.
+
+53
+00:10:30.000 --> 00:10:35.000
+Esse aqui de getEmpty ou getCompleto.
+
+54
+00:10:38.000 --> 00:10:40.000
+Esse aqui.
+
+55
+00:10:40.000 --> 00:10:42.000
+Esse aqui.
+
+56
+00:10:46.000 --> 00:10:50.000
+O delete é o último? É, o delete que é o último.
+
+57
+00:10:52.000 --> 00:10:55.000
+Beleza, então, agora o do get.
+
+58
+00:10:55.000 --> 00:10:57.000
+Vamos lá.
+
+59
+00:10:57.000 --> 00:11:04.000
+Vamos copiar esse aqui de cima, que algumas partes vai ser bem parecido, menos algumas outras.
+
+60
+00:11:05.000 --> 00:11:10.000
+Vamos mocar o blob, e a diferença é que a gente vai ter que mocar o get.
+
+61
+00:11:10.000 --> 00:11:26.000
+Então, quando for get para eq, melhor, n, n, e aí aqui na verdade é nString, né.
+
+62
+00:11:27.000 --> 00:11:35.000
+String, e nString também, deixa eu ver o que a gente está passando aqui.
+
+63
+00:11:35.000 --> 00:11:38.000
+GetBucketName, perfeito.
+
+64
+00:11:38.000 --> 00:11:43.000
+Quando for nString, a gente vai retornar esse cara.
+
+65
+00:11:43.000 --> 00:11:48.000
+A gente vai chamar aqui o get, passando o expectedName.
+
+66
+00:11:48.000 --> 00:11:54.000
+E a gente vai chamar o get direto, finalVarActualBlob.
+
+67
+00:11:55.000 --> 00:11:59.000
+A gente não precisa mais do captor aqui, também não precisamos mais desse cara.
+
+68
+00:12:01.000 --> 00:12:06.000
+E, na verdade não é actualBlob, é actualResource.
+
+69
+00:12:08.000 --> 00:12:16.000
+E aí esse cara aqui, indiferente, indiferente, diferente, a gente pode comparar direto um resource com o outro.
+
+70
+00:12:16.000 --> 00:12:21.000
+E aí aqui a gente só vai verificar que foi feito chamada para o get.
+
+71
+00:12:21.000 --> 00:12:28.000
+E aqui é eqDis.Bucket e aqui é eqExpectedName.
+
+72
+00:12:29.000 --> 00:12:34.000
+Excelente, então vamos rodar aqui o testezinho.
+
+73
+00:12:37.000 --> 00:12:48.000
+E, opa, o teste falhou na comparação do nosso querido resource aqui, deixa eu ver como é que ele está.
+
+74
+00:12:48.000 --> 00:12:59.000
+A gente pode sobrescrever aqui o equals e o hashCode.
+
+75
+00:13:02.000 --> 00:13:05.000
+Perfeito, vamos rodar de novo aqui o teste.
+
+76
+00:13:08.000 --> 00:13:11.000
+Vamos dar uma quebrada aqui de linha, identada.
+
+77
+00:13:11.000 --> 00:13:21.000
+Aqui que ele está reclamando.
+
+78
+00:13:25.000 --> 00:13:29.000
+Bom, vamos ver se ele está diferente mesmo.
+
+79
+00:13:30.000 --> 00:13:35.000
+Porque como a gente reconstruiu ele a partir da outra informação, pode ser sim que algum valor esteja diferente.
+
+80
+00:13:37.000 --> 00:13:39.000
+Vamos dar uma olhadinha.
+
+81
+00:13:40.000 --> 00:13:50.000
+ActualResource, ExpectedResource, Name, o nome está diferente.
+
+82
+00:13:51.000 --> 00:13:58.000
+Checksum está o mesmo, mas o nome está diferente.
+
+83
+00:13:59.000 --> 00:14:03.000
+Ok, agora o nome está diferente por conta do...
+
+84
+00:14:06.000 --> 00:14:08.000
+Por conta do mock, será? Cadê?
+
+85
+00:14:09.000 --> 00:14:12.000
+Content, Checksum, Name.
+
+86
+00:14:13.000 --> 00:14:15.000
+Vamos ver como está a implementação dele.
+
+87
+00:14:16.000 --> 00:14:22.000
+With Checksum, Content, Name.
+
+88
+00:14:28.000 --> 00:14:30.000
+Será que é isso?
+
+89
+00:14:32.000 --> 00:14:37.000
+Vamos rodar com o modo debug de novo, mas mesmo assim não deveria ser, porque o ExpectedName aqui é o mesmo.
+
+90
+00:14:37.000 --> 00:14:41.000
+Ah, tá.
+
+91
+00:14:42.000 --> 00:14:46.000
+Não, de fato é porque o Resource está com um nome diferente.
+
+92
+00:14:47.000 --> 00:14:54.000
+É o seguinte, vamos adequar aqui para este GetName, ele vai retornar o do ExpectedResource.Name.
+
+93
+00:14:55.000 --> 00:14:58.000
+E é o nome daqui que vai ser este cara.
+
+94
+00:14:59.000 --> 00:15:00.000
+Vamos ver agora.
+
+95
+00:15:01.000 --> 00:15:04.000
+É só uma questão problemática de mocks, na verdade.
+
+96
+00:15:05.000 --> 00:15:12.000
+Porque o Resource gera um nome randômico toda vez.
+
+97
+00:15:13.000 --> 00:15:15.000
+Então, agora sim passou.
+
+98
+00:15:16.000 --> 00:15:17.000
+Perfeito.
+
+99
+00:15:19.000 --> 00:15:21.000
+Agora o OneCalls, aquele ali.
+
+100
+00:15:22.000 --> 00:15:24.000
+Então vamos trazer este mesmo para cá.
+
+101
+00:15:25.000 --> 00:15:31.000
+A diferença é que a gente vai retornar aqui do Return.Null.
+
+102
+00:15:32.000 --> 00:15:34.000
+A gente não precisa mocker este cara.
+
+103
+00:15:35.000 --> 00:15:37.000
+Aqui a gente não vai pegar este cara.
+
+104
+00:15:38.000 --> 00:15:42.000
+E aqui Exempt e AssertTrue.
+
+105
+00:15:44.000 --> 00:15:45.000
+Beleza.
+
+106
+00:15:46.000 --> 00:15:48.000
+Agora, Listagem de Prefixo.
+
+107
+00:15:49.000 --> 00:15:50.000
+Vamos lá.
+
+108
+00:15:51.000 --> 00:15:52.000
+Vamos copiar este cara aqui de novo.
+
+109
+00:15:53.000 --> 00:15:55.000
+A Listagem de Prefixo, vamos fazer o seguinte.
+
+110
+00:15:56.000 --> 00:15:59.000
+Vamos criar dois recursos.
+
+111
+00:15:59.000 --> 00:16:04.000
+Vamos criar aqui o Video e o Banner.
+
+112
+00:16:09.000 --> 00:16:10.000
+Banner, perfeito.
+
+113
+00:16:11.000 --> 00:16:20.000
+A gente vai criar o Name Video e o Name Banner.
+
+114
+00:16:21.000 --> 00:16:22.000
+Então vamos ter estes dois carinhas aí.
+
+115
+00:16:23.000 --> 00:16:26.000
+Aí a gente vai precisar mocker dois Blobs, consequentemente.
+
+116
+00:16:27.000 --> 00:16:35.000
+Então o Blob do Vídeo e o Blob do Banner.
+
+117
+00:16:39.000 --> 00:16:50.000
+E aí a diferença aqui é que no do Return, a gente vai precisar gerar uma página mockada também.
+
+118
+00:16:51.000 --> 00:16:59.000
+Que é mockito.mockpage do Google.
+
+119
+00:17:02.000 --> 00:17:08.000
+E a gente vai retornar esta página mockada quando chamar o Storage para List.
+
+120
+00:17:09.000 --> 00:17:20.000
+E aqui NString e aqui NArray.
+
+121
+00:17:24.000 --> 00:17:28.000
+Na verdade vendo isto aqui dá para colocar um N direto.
+
+122
+00:17:29.000 --> 00:17:45.000
+E também vamos precisar mocker o Retorno que vai ser uma Lista de Blob Video e Blob Banner
+
+123
+00:17:46.000 --> 00:17:53.000
+quando no Page fizerem a chamada para Iterate All.
+
+124
+00:17:54.000 --> 00:18:01.000
+Ou seja, estamos criando o mock do Page aqui e depois a gente está criando o mock do Storage
+
+125
+00:18:02.000 --> 00:18:04.000
+para retornar este Page que a gente acabou de criar.
+
+126
+00:18:05.000 --> 00:18:09.000
+Então aqui a gente vai chamar List com o prefixo.
+
+127
+00:18:10.000 --> 00:18:16.000
+Vamos colocar um prefixo aqui para ser mais poeso.
+
+128
+00:18:16.000 --> 00:18:26.000
+MediaUnderline, MediaUnderline e a gente vai passar aqui MediaUnderline.
+
+129
+00:18:27.000 --> 00:18:35.000
+Ou melhor, este cara precisa FinalVarExpectedPrefix igual a isto aqui.
+
+130
+00:18:36.000 --> 00:18:43.000
+Estes carinhas a gente usa este e aqui a gente passa ele para cá e vai ter os recursos.
+
+131
+00:18:44.000 --> 00:18:56.000
+Vamos fazer o Verify de que foi List com o eqBucket e com o eqStorage.BlobListOption.PrefixExpectedPrefix
+
+132
+00:18:57.000 --> 00:18:59.000
+A gente vai até Import Estático aqui.
+
+133
+00:19:00.000 --> 00:19:06.000
+E ExpectedResources é basicamente estes carinhas aqui.
+
+134
+00:19:06.000 --> 00:19:12.000
+Ou seja, vamos colocar ExpectedBlobs.
+
+135
+00:19:15.000 --> 00:19:20.000
+Na verdade a gente pode deixar eles assim, mas a gente pode criar um cara novo que é
+
+136
+00:19:21.000 --> 00:19:42.000
+FinalVarExpectedResources que é igual a List de ExpectedBanner, ExpectedVideoName.
+
+137
+00:19:43.000 --> 00:19:46.000
+E aí a gente vai comparar a SearchTrue.
+
+138
+00:19:47.000 --> 00:20:00.000
+ExpectedResources.Size igual a ActualResources.Size e ContainsAllActualResources.
+
+139
+00:20:01.000 --> 00:20:02.000
+Show de bola!
+
+140
+00:20:03.000 --> 00:20:10.000
+E agora o último, vamos passar aqui para o Delete.
+
+141
+00:20:12.000 --> 00:20:15.000
+Então, o último é um pouquinho mais simples na verdade.
+
+142
+00:20:16.000 --> 00:20:22.000
+A gente nem precisa dos recursos, a gente vai precisar só dos nomes mesmo.
+
+143
+00:20:25.000 --> 00:20:27.000
+Aqui a gente vai mocar.
+
+144
+00:20:29.000 --> 00:20:37.000
+Na verdade a gente nem precisa mocar, o que a gente vai utilizar aqui é o seguinte.
+
+145
+00:20:37.000 --> 00:20:40.000
+Vamos pegar estes carinhas aqui.
+
+146
+00:20:41.000 --> 00:20:43.000
+Vamos passar para o DeleteAll.
+
+147
+00:20:44.000 --> 00:20:48.000
+ExpectedResources, ele é Void.
+
+148
+00:20:50.000 --> 00:20:58.000
+E aí aqui embaixo a gente vai usar o ArgumentCapture de novo para a classe de Lista.
+
+149
+00:21:00.000 --> 00:21:01.000
+FinalVar.
+
+150
+00:21:03.000 --> 00:21:04.000
+Capture.
+
+151
+00:21:07.000 --> 00:21:10.000
+E aí Storage para Delete.
+
+152
+00:21:12.000 --> 00:21:14.000
+Capture.Capture.
+
+153
+00:21:16.000 --> 00:21:24.000
+E aí a gente vai aqui GetValue, que o Value é uma Lista de BlobID.
+
+154
+00:21:25.000 --> 00:21:37.000
+E aí este cara a gente vai já usar do String para converter ele para GetName.
+
+155
+00:21:38.000 --> 00:21:41.000
+E aí a gente vai no List aqui.
+
+156
+00:21:42.000 --> 00:21:43.000
+FinalVar.
+
+157
+00:21:44.000 --> 00:21:48.000
+ActualResources.
+
+158
+00:21:49.000 --> 00:21:57.000
+Daí a gente vai comparar ActualResources com ActualResources, que é o que a gente recebeu aqui.
+
+159
+00:22:00.000 --> 00:22:01.000
+Perfeito.
+
+160
+00:22:02.000 --> 00:22:09.000
+Então, vamos rodar todos os testes da nossa classe para garantir que todos passaram corretamente.
+
+161
+00:22:10.000 --> 00:22:16.000
+E excelente, todos passaram corretamente, então a nossa classe já está bem testadinha.
+
+162
+00:22:16.000 --> 00:22:21.000
+É isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

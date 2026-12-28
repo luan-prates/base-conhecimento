@@ -1,0 +1,1318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:10.000
+E bom, vamos começar a implementar o nosso Keycloak Identity Provider.
+
+3
+00:00:10.000 --> 00:00:18.000
+Faltou um cara aqui que ia especificar que a gente quer o REST Client Keycloak Admin.
+
+4
+00:00:18.000 --> 00:00:24.000
+E o Properties... não, é só esse cara mesmo que a gente precisa da configuração do Admin aqui.
+
+5
+00:00:24.000 --> 00:00:31.000
+E a gente já pode começar a implementar os nossos métodos.
+
+6
+00:00:31.000 --> 00:00:35.000
+Vamos colocar aqui já os final em tudo.
+
+7
+00:00:35.000 --> 00:00:53.000
+Eu vou começar adicionando aqui um log.
+
+8
+00:00:53.000 --> 00:01:00.000
+Isso aqui vai ser bastante útil, principalmente para a gente ganhar observabilidade.
+
+9
+00:01:00.000 --> 00:01:04.000
+Vou colocar aqui como Info.
+
+10
+00:01:04.000 --> 00:01:20.000
+Creating User with Keycloak IDP Provider.
+
+11
+00:01:20.000 --> 00:01:26.000
+E aí passando a Account ID aqui.
+
+12
+00:01:26.000 --> 00:01:33.000
+Então aqui a gente já tem um primeiro log.
+
+13
+00:01:33.000 --> 00:01:38.000
+E o que a gente vai fazer? Se a gente for dar uma olhada lá no Post, eu já até deixei separado aqui.
+
+14
+00:01:38.000 --> 00:01:44.000
+Deixa eu fechar esse cara, fechar, fechar, fechar. A gente não vai precisar desses caras por enquanto.
+
+15
+00:01:44.000 --> 00:01:50.000
+A gente tem o nosso login com client, mas eu quero o Create User aqui.
+
+16
+00:01:50.000 --> 00:01:58.000
+O Create User, tá vendo? Ele recebe esses parâmetros aqui.
+
+17
+00:01:58.000 --> 00:02:07.000
+FirstName, LastName, Username, Email, Enabled, Verified, Attributes.
+
+18
+00:02:07.000 --> 00:02:11.000
+Dentro de Attributes a gente vai colocar qualquer coisa, inclusive o User ID não.
+
+19
+00:02:11.000 --> 00:02:14.000
+Inclusive o Account ID, que é o que a gente vai criar.
+
+20
+00:02:14.000 --> 00:02:17.000
+Date of Birth, a gente não vai usar nem endereço.
+
+21
+00:02:17.000 --> 00:02:22.000
+E o Credentials, que são as senhas do nosso usuário.
+
+22
+00:02:22.000 --> 00:02:28.000
+Então com isso a gente consegue brincar de criar o usuário lá no nosso Keycloak automaticamente.
+
+23
+00:02:28.000 --> 00:02:30.000
+Então vamos lá, o que a gente precisa fazer aqui?
+
+24
+00:02:30.000 --> 00:02:34.000
+A gente vai usar o bom e velho HashMap.
+
+25
+00:02:34.000 --> 00:02:40.000
+Parece rudimentar, mas ele vai funcionar muito bem para o que a gente precisa.
+
+26
+00:02:41.000 --> 00:02:50.000
+Então vamos lá, mapa.put, e aí a gente vai pegar o primeiro carinha aqui.
+
+27
+00:02:50.000 --> 00:02:55.000
+FirstName, e vai ser alguma coisa aqui.
+
+28
+00:02:55.000 --> 00:02:57.000
+Depois a gente volta aqui para modificar.
+
+29
+00:02:57.000 --> 00:03:08.000
+Então, FirstName, LastName, Username, Email, Enabled.
+
+30
+00:03:08.000 --> 00:03:11.000
+Esse Email Verified não precisa.
+
+31
+00:03:11.000 --> 00:03:16.000
+Attributes, e Credentials.
+
+32
+00:03:16.000 --> 00:03:18.000
+Esse é o básico.
+
+33
+00:03:18.000 --> 00:03:20.000
+Então aqui a gente já pode ir substituindo.
+
+34
+00:03:20.000 --> 00:03:26.000
+User.Name.FirstName.
+
+35
+00:03:26.000 --> 00:03:31.000
+User.Name.LastName.
+
+36
+00:03:31.000 --> 00:03:36.000
+User.Username, que é o Email.
+
+37
+00:03:36.000 --> 00:03:40.000
+Aqui a gente vai usar o Email também.
+
+38
+00:03:40.000 --> 00:03:43.000
+Enabled.True.
+
+39
+00:03:44.000 --> 00:03:47.000
+A gente já pode usar aqui o Boolean.True.
+
+40
+00:03:47.000 --> 00:03:50.000
+Uma constante.
+
+41
+00:03:50.000 --> 00:03:55.000
+Atributes, a gente vai passar o mapa.off.
+
+42
+00:03:55.000 --> 00:03:58.000
+E aí vamos passar aqui basicamente.
+
+43
+00:03:58.000 --> 00:04:01.000
+AccountID.
+
+44
+00:04:01.000 --> 00:04:03.000
+Underline.
+
+45
+00:04:03.000 --> 00:04:08.000
+User.AccountID.Value.
+
+46
+00:04:08.000 --> 00:04:14.000
+E para Credentials, é uma lista de mapa.
+
+47
+00:04:14.000 --> 00:04:16.000
+Ou seja, é uma lista com um único valor.
+
+48
+00:04:16.000 --> 00:04:21.000
+Uma lista com um mapa, que a gente vai passar isso aqui.
+
+49
+00:04:21.000 --> 00:04:25.000
+Então, Types.
+
+50
+00:04:25.000 --> 00:04:29.000
+Vai ser Password.
+
+51
+00:04:29.000 --> 00:04:31.000
+Hardcoded mesmo.
+
+52
+00:04:31.000 --> 00:04:34.000
+Value.
+
+53
+00:04:34.000 --> 00:04:39.000
+Vai ser Unuser.Password.
+
+54
+00:04:39.000 --> 00:04:42.000
+Temporary.
+
+55
+00:04:42.000 --> 00:04:47.000
+Vai ser Boolean.False.
+
+56
+00:04:47.000 --> 00:04:51.000
+Então com isso a gente tem esse mesmo payload que a gente tem aqui.
+
+57
+00:04:51.000 --> 00:04:55.000
+Só que aqui em formato de mapa.
+
+58
+00:04:55.000 --> 00:04:58.000
+E aí o que a gente vai fazer aqui então?
+
+59
+00:04:58.000 --> 00:05:01.000
+A gente vai colocar a rumbela de um Try.
+
+60
+00:05:01.000 --> 00:05:05.000
+Para ajudar a gente um pouco na tratativa de erro.
+
+61
+00:05:05.000 --> 00:05:07.000
+E aí vamos chamar aqui.
+
+62
+00:05:07.000 --> 00:05:12.000
+Dis.RestClient.Post.
+
+63
+00:05:12.000 --> 00:05:17.000
+.Body, passar o mapa.
+
+64
+00:05:17.000 --> 00:05:20.000
+.Uri, URL.
+
+65
+00:05:20.000 --> 00:05:26.000
+A gente vai passar Dis.KeyCloakProperties.
+
+66
+00:05:26.000 --> 00:05:30.000
+.Admin aqui.
+
+67
+00:05:30.000 --> 00:05:38.000
+A gente vai passar que a gente aceita MediaType.JSON.
+
+68
+00:05:38.000 --> 00:05:44.000
+E que o nosso ContentType também é MediaType.JSON.
+
+69
+00:05:44.000 --> 00:05:49.000
+A gente vai precisar passar um header de autorização.
+
+70
+00:05:49.000 --> 00:05:52.000
+Então a gente até pode utilizar do HTTP headers aqui.
+
+71
+00:05:52.000 --> 00:05:55.000
+.Autorization.
+
+72
+00:05:55.000 --> 00:05:59.000
+.Beater, espaço. Não esqueça desse espaço.
+
+73
+00:05:59.000 --> 00:06:04.000
+Porque eu já esqueci algumas vezes e não consegui entender porque estava dando pau.
+
+74
+00:06:04.000 --> 00:06:10.000
+.Map, .Retrieve e aí .ToBodylessEntity.
+
+75
+00:06:10.000 --> 00:06:13.000
+Por que Bodyless? Porque não tem resposta.
+
+76
+00:06:13.000 --> 00:06:19.000
+A gente quer só o response aqui, mas ele não tem body de resposta.
+
+77
+00:06:19.000 --> 00:06:22.000
+O Keycloak não devolve body de resposta.
+
+78
+00:06:22.000 --> 00:06:25.000
+Se a gente tentar criar aqui.
+
+79
+00:06:25.000 --> 00:06:28.000
+Claro, ele não vai deixar porque a gente não tem autenticação.
+
+80
+00:06:28.000 --> 00:06:30.000
+Agora logamos.
+
+81
+00:06:30.000 --> 00:06:33.000
+Username, então vou colocar qualquer outra coisa aqui.
+
+82
+00:06:33.000 --> 00:06:38.000
+Se a gente tentar criar, ele volta 201 created, mas não volta payload.
+
+83
+00:06:38.000 --> 00:06:43.000
+O que ele volta na verdade dentro dos headers é o location desse cara.
+
+84
+00:06:43.000 --> 00:06:47.000
+E aí se a gente conseguir pegar o ID aqui.
+
+85
+00:06:47.000 --> 00:06:49.000
+Essa é a moterada que a gente vai fazer.
+
+86
+00:06:49.000 --> 00:06:59.000
+Então, if res.getStatusCode diferente de httpStatusCode.created
+
+87
+00:06:59.000 --> 00:07:01.000
+A gente tem um problema.
+
+88
+00:07:01.000 --> 00:07:04.000
+Então vamos lançar um throw.
+
+89
+00:07:05.000 --> 00:07:09.000
+InternalError.ifMessage.
+
+90
+00:07:09.000 --> 00:07:19.000
+UnexpectedKeycloakResponse.
+
+91
+00:07:19.000 --> 00:07:24.000
+Status %s.
+
+92
+00:07:24.000 --> 00:07:27.000
+Formatted.
+
+93
+00:07:27.000 --> 00:07:32.000
+res.getStatusCode.value.
+
+94
+00:07:32.000 --> 00:07:36.000
+E aí a gente passa só isso na verdade.
+
+95
+00:07:36.000 --> 00:07:39.000
+E aí a gente deve logar também.
+
+96
+00:07:45.000 --> 00:07:54.000
+Normalmente, res.getBody.
+
+97
+00:07:54.000 --> 00:07:56.000
+Esse cara.
+
+98
+00:07:58.000 --> 00:08:00.000
+Deixa eu fazer um teste aqui.
+
+99
+00:08:04.000 --> 00:08:06.000
+Retrieve.
+
+100
+00:08:07.000 --> 00:08:09.000
+Normalmente.
+
+101
+00:08:09.000 --> 00:08:11.000
+Exchange.
+
+102
+00:08:14.000 --> 00:08:17.000
+Pode ser mais fácil a gente usar o Exchange, mas vamos seguir aqui assim.
+
+103
+00:08:17.000 --> 00:08:21.000
+Então se vier, a gente vai logar que foi anesperado.
+
+104
+00:08:21.000 --> 00:08:24.000
+Vai lançar uma exception que foi anesperado.
+
+105
+00:08:24.000 --> 00:08:26.000
+Se não, a gente vai tentar ler.
+
+106
+00:08:26.000 --> 00:08:33.000
+getUserId das headers.
+
+107
+00:08:33.000 --> 00:08:41.000
+E esse cara basicamente, a gente pode até criar aqui um métodozinho helper.
+
+108
+00:08:41.000 --> 00:08:43.000
+Que é.
+
+109
+00:08:44.000 --> 00:08:46.000
+A gente vai pegar aqui.
+
+110
+00:08:46.000 --> 00:08:49.000
+if headers == NULL
+
+111
+00:08:49.000 --> 00:08:53.000
+retorna NULL
+
+112
+00:08:55.000 --> 00:08:58.000
+Ele deveria retornar uma string na verdade.
+
+113
+00:08:59.000 --> 00:09:07.000
+headers.getLocation.path.split
+
+114
+00:09:08.000 --> 00:09:09.000
+por barra.
+
+115
+00:09:09.000 --> 00:09:11.000
+Que ele está reclamando aqui.
+
+116
+00:09:12.000 --> 00:09:14.000
+Pode não ter path.
+
+117
+00:09:14.000 --> 00:09:16.000
+Então eu vou fazer o seguinte.
+
+118
+00:09:17.000 --> 00:09:23.000
+optional.of nullable headers.
+
+119
+00:09:25.000 --> 00:09:44.000
+.mapLocation.mapGetPath.mapIt.split
+
+120
+00:09:44.000 --> 00:09:46.000
+por barra.
+
+121
+00:09:46.000 --> 00:09:48.000
+.left
+
+122
+00:09:48.000 --> 00:09:50.000
+A gente não tem aqui.
+
+123
+00:09:50.000 --> 00:09:52.000
+Ele é 1.
+
+124
+00:09:52.000 --> 00:09:54.000
+Ele retorna um array.
+
+125
+00:09:55.000 --> 00:09:59.000
+arrays.string.
+
+126
+00:09:59.000 --> 00:10:01.000
+Deixa eu ver se a gente tem um last.
+
+127
+00:10:03.000 --> 00:10:05.000
+Não.
+
+128
+00:10:05.000 --> 00:10:07.000
+Não tem problema.
+
+129
+00:10:07.000 --> 00:10:09.000
+Então a gente faz da maneira rudimentar.
+
+130
+00:10:09.000 --> 00:10:21.000
+last.of.getLast.orElse null
+
+131
+00:10:25.000 --> 00:10:26.000
+E aí beleza.
+
+132
+00:10:26.000 --> 00:10:28.000
+A gente nem precisa mais desse cara.
+
+133
+00:10:30.000 --> 00:10:33.000
+A gente já extrai o valor.
+
+134
+00:10:33.000 --> 00:10:35.000
+De maneira bem segura aqui.
+
+135
+00:10:35.000 --> 00:10:37.000
+Nos protegendo de nulos.
+
+136
+00:10:37.000 --> 00:10:41.000
+finalVar.actualUserId
+
+137
+00:10:43.000 --> 00:10:45.000
+E aí a gente pode logar.
+
+138
+00:10:45.000 --> 00:10:47.000
+Info ou debug.
+
+139
+00:10:48.000 --> 00:10:56.000
+UserCreatedSuccessfullyOnKeyCloak
+
+140
+00:10:57.000 --> 00:10:59.000
+AccountId
+
+141
+00:11:03.000 --> 00:11:06.000
+UserId
+
+142
+00:11:08.000 --> 00:11:10.000
+Então.
+
+143
+00:11:10.000 --> 00:11:12.000
+user.account.value
+
+144
+00:11:12.000 --> 00:11:14.000
+actualUserId
+
+145
+00:11:16.000 --> 00:11:18.000
+E aí a gente pode retornar.
+
+146
+00:11:19.000 --> 00:11:21.000
+newUserId
+
+147
+00:11:21.000 --> 00:11:24.000
+Passando esse cara aqui.
+
+148
+00:11:27.000 --> 00:11:32.000
+Então com isso a gente já começa a ter uma brincadeira interessante.
+
+149
+00:11:33.000 --> 00:11:35.000
+Aqui a gente vai dar um catch.
+
+150
+00:11:35.000 --> 00:11:37.000
+A gente pode fazer um catch.
+
+151
+00:11:37.000 --> 00:11:40.000
+HttpStatusCode
+
+152
+00:11:41.000 --> 00:11:42.000
+A primeira faz o seguinte.
+
+153
+00:11:42.000 --> 00:11:44.000
+A gente pode pegar um.
+
+154
+00:11:46.000 --> 00:11:50.000
+HttpStatusCode.conflict
+
+155
+00:11:50.000 --> 00:11:52.000
+No http.
+
+156
+00:11:52.000 --> 00:11:55.000
+ClientError.conflict
+
+157
+00:11:56.000 --> 00:11:57.000
+Ex
+
+158
+00:11:57.000 --> 00:12:00.000
+Então conflict é no caso de retornar.
+
+159
+00:12:00.000 --> 00:12:03.000
+Aquela mesma mensagem que a gente teve aqui.
+
+160
+00:12:05.000 --> 00:12:08.000
+Quando a gente tenta criar o mesmo usuário.
+
+161
+00:12:08.000 --> 00:12:10.000
+Ele retorna conflito.
+
+162
+00:12:11.000 --> 00:12:13.000
+E retorna esse error message aqui.
+
+163
+00:12:13.000 --> 00:12:15.000
+Usuário.
+
+164
+00:12:16.000 --> 00:12:18.000
+Já existente com esse nome.
+
+165
+00:12:18.000 --> 00:12:20.000
+Então quando eu cair nesse cenário.
+
+166
+00:12:20.000 --> 00:12:22.000
+A gente pode devagar também.
+
+167
+00:12:22.000 --> 00:12:24.000
+Então user.
+
+168
+00:12:26.000 --> 00:12:28.000
+User não né.
+
+169
+00:12:28.000 --> 00:12:34.000
+ConflictResponseObservedFromKeyCloak
+
+170
+00:12:35.000 --> 00:12:37.000
+AccountId
+
+171
+00:12:39.000 --> 00:12:41.000
+Message
+
+172
+00:12:41.000 --> 00:12:43.000
+AccountId
+
+173
+00:12:43.000 --> 00:12:49.000
+Ex.getResponseAsString
+
+174
+00:12:50.000 --> 00:12:52.000
+Esse AccountId.
+
+175
+00:12:52.000 --> 00:12:54.000
+Como a gente está usando em vários lugares.
+
+176
+00:12:54.000 --> 00:12:57.000
+Vamos fazer um account.
+
+177
+00:12:59.000 --> 00:13:02.000
+Fazer uma variávelzinha aqui para a gente usar ele.
+
+178
+00:13:03.000 --> 00:13:04.000
+Então.
+
+179
+00:13:05.000 --> 00:13:08.000
+Aqui a gente vai ter o.
+
+180
+00:13:08.000 --> 00:13:09.000
+A resposta né.
+
+181
+00:13:09.000 --> 00:13:11.000
+Response.
+
+182
+00:13:12.000 --> 00:13:13.000
+E.
+
+183
+00:13:13.000 --> 00:13:15.000
+Podemos logar um troll.
+
+184
+00:13:16.000 --> 00:13:19.000
+DomainException.ifMessage
+
+185
+00:13:20.000 --> 00:13:24.000
+InvalidUserName or Password
+
+186
+00:13:25.000 --> 00:13:26.000
+E aí por fim.
+
+187
+00:13:26.000 --> 00:13:30.000
+A gente até pode pegar um catch mais genérico ainda.
+
+188
+00:13:30.000 --> 00:13:31.000
+Então.
+
+189
+00:13:31.000 --> 00:13:33.000
+Ex aqui.
+
+190
+00:13:34.000 --> 00:13:35.000
+Que é.
+
+191
+00:13:35.000 --> 00:13:36.000
+Inclusive quem esteja em gênero.
+
+192
+00:13:36.000 --> 00:13:39.000
+Esse aqui é especifico para 400X.
+
+193
+00:13:39.000 --> 00:13:41.000
+Mas a gente pode agora pegar esse mais genéricão.
+
+194
+00:13:41.000 --> 00:13:43.000
+Para qualquer outra resposta.
+
+195
+00:13:43.000 --> 00:13:45.000
+A gente tratar aqui.
+
+196
+00:13:45.000 --> 00:13:47.000
+Então a gente pode colocar aqui.
+
+197
+00:13:49.000 --> 00:13:52.000
+ErrorResponseObservedFromKeyCloak
+
+198
+00:13:52.000 --> 00:13:54.000
+Do mesmo jeitão.
+
+199
+00:13:54.000 --> 00:13:56.000
+E aí aqui a gente pode colocar.
+
+200
+00:13:57.000 --> 00:13:59.000
+Na verdade um troll.
+
+201
+00:14:00.000 --> 00:14:04.000
+InternalError.ifMessage
+
+202
+00:14:07.000 --> 00:14:08.000
+T.
+
+203
+00:14:09.000 --> 00:14:12.000
+Ex.getMessage
+
+204
+00:14:15.000 --> 00:14:16.000
+E boa.
+
+205
+00:14:17.000 --> 00:14:19.000
+Isso aqui eu acho que já é.
+
+206
+00:14:19.000 --> 00:14:21.000
+Já é suficiente para a gente.
+
+207
+00:14:21.000 --> 00:14:24.000
+A gente já consegue criar um usuário.
+
+208
+00:14:25.000 --> 00:14:26.000
+Dessa maneira.
+
+209
+00:14:26.000 --> 00:14:28.000
+Vamos fazer um teste aqui.
+
+210
+00:14:28.000 --> 00:14:30.000
+Vamos rodar a nossa aplicação.
+
+211
+00:14:30.000 --> 00:14:33.000
+Vou até pôr o breakpoint aqui.
+
+212
+00:14:33.000 --> 00:14:34.000
+Na verdade.
+
+213
+00:14:34.000 --> 00:14:35.000
+Pôr o breakpoint aqui.
+
+214
+00:14:35.000 --> 00:14:37.000
+E vamos simular o createUser de novo.
+
+215
+00:14:37.000 --> 00:14:38.000
+Então.
+
+216
+00:14:38.000 --> 00:14:39.000
+Cadê.
+
+217
+00:14:39.000 --> 00:14:40.000
+createUser.
+
+218
+00:14:41.000 --> 00:14:43.000
+Não do KeyCloak.
+
+219
+00:14:43.000 --> 00:14:45.000
+Eu quero chamar o signup.
+
+220
+00:14:45.000 --> 00:14:46.000
+Na verdade.
+
+221
+00:14:46.000 --> 00:14:48.000
+Vamos chamar aqui o signup.
+
+222
+00:14:48.000 --> 00:14:49.000
+Bateu aqui.
+
+223
+00:14:50.000 --> 00:14:52.000
+Temos o accountId.
+
+224
+00:14:53.000 --> 00:14:54.000
+Logamos.
+
+225
+00:14:54.000 --> 00:14:58.000
+Que a gente está tentando criar um user com esse cara.
+
+226
+00:14:58.000 --> 00:15:00.000
+Vou pôr um breakpoint aqui.
+
+227
+00:15:00.000 --> 00:15:01.000
+E aqui.
+
+228
+00:15:01.000 --> 00:15:03.000
+Porque deve retornar um conflito.
+
+229
+00:15:03.000 --> 00:15:04.000
+Opa.
+
+230
+00:15:04.000 --> 00:15:06.000
+Retornou 500.
+
+231
+00:15:07.000 --> 00:15:08.000
+Error.
+
+232
+00:15:08.000 --> 00:15:09.000
+UnknownError.
+
+233
+00:15:10.000 --> 00:15:11.000
+Response.
+
+234
+00:15:12.000 --> 00:15:13.000
+UnknownError.
+
+235
+00:15:14.000 --> 00:15:15.000
+Interessantíssimo.
+
+236
+00:15:16.000 --> 00:15:17.000
+Interessantíssimo.
+
+237
+00:15:18.000 --> 00:15:19.000
+Aí.
+
+238
+00:15:19.000 --> 00:15:21.000
+A gente pode ver que o nosso retornou 401.
+
+239
+00:15:21.000 --> 00:15:22.000
+Mas.
+
+240
+00:15:22.000 --> 00:15:24.000
+A gente tem que melhorar esse cara.
+
+241
+00:15:24.000 --> 00:15:28.000
+Vamos ver como é que está o nosso GlobalExceptionHandler.
+
+242
+00:15:28.000 --> 00:15:31.000
+A gente tem um handler para Forbidden.
+
+243
+00:15:33.000 --> 00:15:37.000
+Temos um handle para UnprocessableEntity.
+
+244
+00:15:38.000 --> 00:15:40.000
+Mas a gente não tem para DomainException.
+
+245
+00:15:40.000 --> 00:15:41.000
+Então.
+
+246
+00:15:41.000 --> 00:15:43.000
+Vamos criar um para DomainException.
+
+247
+00:15:43.000 --> 00:15:44.000
+Então.
+
+248
+00:15:44.000 --> 00:15:45.000
+DomainException.
+
+249
+00:15:45.000 --> 00:15:46.000
+Handler.
+
+250
+00:15:46.000 --> 00:15:47.000
+Handle.
+
+251
+00:15:47.000 --> 00:15:48.000
+DomainException.
+
+252
+00:15:49.000 --> 00:15:52.000
+Ele também é UnprocessableEntity.
+
+253
+00:15:53.000 --> 00:15:54.000
+.body.
+
+254
+00:15:55.000 --> 00:15:57.000
+Ex.getErrors.
+
+255
+00:15:57.000 --> 00:15:58.000
+Aqui.
+
+256
+00:15:58.000 --> 00:16:00.000
+Pode ter uma lista de errors.
+
+257
+00:16:01.000 --> 00:16:02.000
+E.
+
+258
+00:16:02.000 --> 00:16:07.000
+Também para o nosso InternalErrorException.
+
+259
+00:16:07.000 --> 00:16:08.000
+Que é o nosso.
+
+260
+00:16:08.000 --> 00:16:09.000
+Esse aqui.
+
+261
+00:16:09.000 --> 00:16:10.000
+É o nosso.
+
+262
+00:16:11.000 --> 00:16:12.000
+InternalErrorException.
+
+263
+00:16:13.000 --> 00:16:15.000
+InternalError.
+
+264
+00:16:15.000 --> 00:16:16.000
+Infelizmente.
+
+265
+00:16:16.000 --> 00:16:19.000
+Ex.getMessage.
+
+266
+00:16:20.000 --> 00:16:21.000
+A NewError.
+
+267
+00:16:22.000 --> 00:16:23.000
+Opa.
+
+268
+00:16:23.000 --> 00:16:24.000
+NewError.
+
+269
+00:16:25.000 --> 00:16:26.000
+Aqui.
+
+270
+00:16:26.000 --> 00:16:27.000
+Beleza.
+
+271
+00:16:27.000 --> 00:16:31.000
+Assim a gente também já para de ter esse response tosco 401.
+
+272
+00:16:31.000 --> 00:16:33.000
+O ideal é fazer o teste para tudo isso.
+
+273
+00:16:34.000 --> 00:16:35.000
+Mas vamos ver aqui de novo.
+
+274
+00:16:36.000 --> 00:16:37.000
+Vai cair aqui.
+
+275
+00:16:39.000 --> 00:16:41.000
+E aí ele caiu aqui embaixo.
+
+276
+00:16:43.000 --> 00:16:44.000
+No.
+
+277
+00:16:46.000 --> 00:16:47.000
+Simplesmente.
+
+278
+00:16:47.000 --> 00:16:48.000
+Detei um message.
+
+279
+00:16:49.000 --> 00:16:52.000
+Simplesmente ele está retornando 500.
+
+280
+00:16:52.000 --> 00:16:53.000
+Aqui.
+
+281
+00:16:53.000 --> 00:16:54.000
+Response.
+
+282
+00:16:55.000 --> 00:16:57.000
+ResponseHeaders.
+
+283
+00:16:58.000 --> 00:16:59.000
+Beleza.
+
+284
+00:17:01.000 --> 00:17:06.000
+A gente retornou aqui o InternalError.
+
+285
+00:17:07.000 --> 00:17:11.000
+Só está errado aqui a parada.
+
+286
+00:17:11.000 --> 00:17:12.000
+Que é o seguinte.
+
+287
+00:17:13.000 --> 00:17:15.000
+Vamos lá mudar.
+
+288
+00:17:17.000 --> 00:17:19.000
+GlobalExceptionRender.
+
+289
+00:17:20.000 --> 00:17:21.000
+Aqui na verdade.
+
+290
+00:17:25.000 --> 00:17:27.000
+O property é vazio.
+
+291
+00:17:27.000 --> 00:17:28.000
+Beleza.
+
+292
+00:17:29.000 --> 00:17:31.000
+Vamos dar uma olhada no log do QCloak.
+
+293
+00:17:31.000 --> 00:17:34.000
+O que pode estar acontecendo de erro aqui.
+
+294
+00:17:37.000 --> 00:17:41.000
+CannotDeserializeString.
+
+295
+00:17:41.000 --> 00:17:44.000
+UserRepresentationEmail.
+
+296
+00:17:45.000 --> 00:17:47.000
+Email é o problema.
+
+297
+00:17:49.000 --> 00:17:51.000
+Ah, claro.
+
+298
+00:17:53.000 --> 00:17:54.000
+Pronto.
+
+299
+00:17:54.000 --> 00:17:55.000
+Agora sim.
+
+300
+00:17:55.000 --> 00:17:57.000
+É porque a gente está tratando de objetos de valor.
+
+301
+00:17:57.000 --> 00:18:00.000
+Então, aqui ele está certo.
+
+302
+00:18:02.000 --> 00:18:04.000
+Até apagar o log aqui.
+
+303
+00:18:04.000 --> 00:18:06.000
+Vamos lá de novo.
+
+304
+00:18:07.000 --> 00:18:09.000
+Opa, agora sim.
+
+305
+00:18:10.000 --> 00:18:11.000
+Agora sim.
+
+306
+00:18:11.000 --> 00:18:13.000
+E agora temos o nosso UserID aqui.
+
+307
+00:18:13.000 --> 00:18:15.000
+Retornamos esse UserID.
+
+308
+00:18:16.000 --> 00:18:18.000
+E é sucesso.
+
+309
+00:18:21.000 --> 00:18:23.000
+DuplicatedKeyException.
+
+310
+00:18:23.000 --> 00:18:24.000
+Insert.
+
+311
+00:18:25.000 --> 00:18:27.000
+Account.
+
+312
+00:18:31.000 --> 00:18:32.000
+Duplicated.
+
+313
+00:18:32.000 --> 00:18:33.000
+Ah, claro.
+
+314
+00:18:33.000 --> 00:18:36.000
+Porque a gente já tinha esse usuário no nosso banco antes.
+
+315
+00:18:37.000 --> 00:18:39.000
+Antes de...
+
+316
+00:18:42.000 --> 00:18:45.000
+A gente já tinha esse usuário no nosso banco, mas não tinha no QCloak.
+
+317
+00:18:45.000 --> 00:18:47.000
+Agora a gente tem no QCloak e tem na nossa base.
+
+318
+00:18:47.000 --> 00:18:49.000
+Então está com um dado divergente, mas não tem problema.
+
+319
+00:18:49.000 --> 00:18:51.000
+Porque isso não aconteceria em produção.
+
+320
+00:18:53.000 --> 00:18:54.000
+Agora sim.
+
+321
+00:18:54.000 --> 00:18:55.000
+Enviei de novo.
+
+322
+00:18:55.000 --> 00:18:59.000
+E o QCloak retornou nosso 409 Conflict.
+
+323
+00:18:59.000 --> 00:19:01.000
+E aí a gente está devolvendo para o cliente.
+
+324
+00:19:01.000 --> 00:19:04.000
+Invalid Username or Password.
+
+325
+00:19:05.000 --> 00:19:08.000
+422 Unprocessable Entity.
+
+326
+00:19:10.000 --> 00:19:14.000
+O nosso criar já está funcionando.
+
+327
+00:19:15.000 --> 00:19:16.000
+Bacana.
+
+328
+00:19:16.000 --> 00:19:23.000
+Agora a gente tem que fazer, na verdade, os testes desse nosso método que a gente vai fazer na próxima aula.
+
+329
+00:19:24.000 --> 00:19:25.000
+Até já.
+

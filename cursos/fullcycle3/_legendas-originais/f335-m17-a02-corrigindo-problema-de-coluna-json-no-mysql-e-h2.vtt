@@ -1,0 +1,162 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:13.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e bom, na aula de hoje a gente vai corrigir um problema que eu peguei durante os testes de regressão
+
+2
+00:00:13.000 --> 00:00:23.000
+que tem uma divergência entre a forma como o H2 e o MySQL interpretam o tipo de campo JSON, tá?
+
+3
+00:00:23.000 --> 00:00:29.000
+e a gente vai fazer um fix que vai fazer funcionar para esses dois caras, né?
+
+4
+00:00:29.000 --> 00:00:42.000
+considera um pouquinho o workaround, né, para não ser gambiarra, mas eu estava analisando outras bibliotecas pelo GitHub e eles fazem algo muito próximo, muito parecido
+
+5
+00:00:42.000 --> 00:00:58.000
+então qual é o problema e o que a gente vai fazer? O principal problema é na tabela de eventos, que a gente está usando aqui, event data do tipo JSON, tá?
+
+6
+00:00:58.000 --> 00:01:09.000
+e o H2 interpreta esse cara de uma maneira e o MySQL interpreta de outra maneira, então quando a gente vai lá no nosso repositório aqui de eventos
+
+7
+00:01:09.000 --> 00:01:21.000
+a gente está persistindo esse cara, event data, como binário e o MySQL não deixa armazenar como binário e o H2 deixa, esse é o problema
+
+8
+00:01:21.000 --> 00:01:25.000
+então o que a gente tem que fazer? A gente tem que converter ele para string, tá?
+
+9
+00:01:25.000 --> 00:01:37.000
+a gente vai passar string para o nosso querido como valor desse cara e aqui a gente vai obter como string também
+
+10
+00:01:38.000 --> 00:01:53.000
+e aí o que isso implica? Isso implica principalmente, cadê? Aqui, na hora de serializar, aqui, a gente não vai trabalhar mais com binário, vai trabalhar com tipo string
+
+11
+00:01:53.000 --> 00:01:58.000
+e aí lá em cima a gente tem que usar o writeValue as string também
+
+12
+00:01:59.000 --> 00:02:13.000
+o problema está aqui, na hora de desserializar, quando a gente recebe o evento que veio do banco de dados, para converter para um domem event
+
+13
+00:02:13.000 --> 00:02:25.000
+que a gente pega aquele event type e converte aqui, esse cara ele volta do MySQL, ou melhor, no H2, que é onde tem o problema quando a gente muda para string
+
+14
+00:02:25.000 --> 00:02:33.000
+ele volta como string de string, no MySQL ele volta certo, mas no H2 ele volta como uma string, tipo archar dentro de uma string
+
+15
+00:02:33.000 --> 00:02:39.000
+e aí a gente tem um problema, então o que a gente tem que fazer? A gente vai ter que usar um outro método chamado readTree
+
+16
+00:02:39.000 --> 00:02:44.000
+que esse cara não existe, a gente vai ter que criar, então vamos lá, vamos criar ele
+
+17
+00:02:45.000 --> 00:02:57.000
+é basicamente, vou copiar esse cara aqui e vou chamar ele de readTree, ele recebe um JSON e ele recebe, a gente tem que se educar, a gente vai receber uma class direto
+
+18
+00:02:57.000 --> 00:03:05.000
+e aí o que a gente vai fazer aqui? A gente vai precisar ter uma logiquinha aqui, que é o seguinte
+
+19
+00:03:05.000 --> 00:03:25.000
+a gente vai chamar instance.mapper.readTree.readTree e esse cara, na verdade ele não recebe uma class, ele recebe só o JSON
+
+20
+00:03:25.000 --> 00:03:42.000
+e aí se for do tipo textNode, a gente vai dar um return chamando ele mesmo, chamando readTree de novo, ele fica num loop
+
+21
+00:03:42.000 --> 00:04:08.000
+até tirar o textNode, tirar o textNode, até chegar no JSON correto, do contrário, return instance.mapper.convertValueValEclass
+
+22
+00:04:09.000 --> 00:04:23.000
+tá bom, vou até colocar um breakpoint aqui, porque ao executar os testes, a gente vai ver como que ele fica, vou dar como debug para mostrar para vocês, para vocês conseguirem visualizar direitinho o que acontece
+
+23
+00:04:23.000 --> 00:04:30.000
+vou tirar todos os breakpoints aqui
+
+24
+00:04:30.000 --> 00:04:50.000
+então, o que ele vê de JSON? Tá vendo que ele tá vindo uma string dentro de uma string?
+
+25
+00:04:51.000 --> 00:05:02.000
+é isso que eu tô falando para vocês, que quando muda de binário para text, o h2 ele não entende, e isso ele armazena, faz essa cagada aqui de colocar string dentro de string
+
+26
+00:05:02.000 --> 00:05:12.000
+e aí quando a gente chama esse readTree, ele volta um textNode, e aí justamente é o que a gente tá verificando, então se for textNode, ele cai aqui de novo
+
+27
+00:05:12.000 --> 00:05:34.000
+não passa o próprio JSON, ele passa o val.ftxt, e é aí que a gente vai fazendo o unwrap, ou seja, desdobra, desdobra, desdobra, até chegar no JSON mesmo
+
+28
+00:05:34.000 --> 00:05:45.000
+e não no JSON da string, não a string de JSON, e isso aqui é bastante importante, se passar o JSON igual eu fiz ali, vai ficar num loop infinito
+
+29
+00:05:45.000 --> 00:05:54.000
+então, vai cair aqui de novo, vai ver que é textNode, e vai voltar pra cá, aí ele voltou pra cá, olha como é que tá agora, já fez um unwrap, tá vendo?
+
+30
+00:05:54.000 --> 00:06:06.000
+então ele vai converter, e agora ele já é um objectNode, agora sim ele conseguiu converter para um objeto, e a gente pega esse objeto e converte pra classe que a gente quer
+
+31
+00:06:06.000 --> 00:06:18.000
+e aí se voltar lá, ele vai passar corretamente, então o teste já passou, e funcionou bacana, então o problema é corrigido
+
+32
+00:06:18.000 --> 00:06:27.000
+agora, se a gente rodar a nossa aplicação de novo, vou até rodar no modo debug aqui, e vou voltar com o nosso breakpoint aqui
+
+33
+00:06:27.000 --> 00:06:36.000
+se bem que acho que a gente não vai conseguir ver funcionando esse cara no MySQL, porque a gente não faz o unmarshall dele, eu acho
+
+34
+00:06:36.000 --> 00:06:45.000
+mas se a gente tentar persistir, agora lembra que a gente tentou fazer o signup, tá dando um problema por conta da forma como inseria o dado no MySQL
+
+35
+00:06:45.000 --> 00:07:00.000
+pra esses eventos, então agora se a gente colocar aqui, beleza, vou executar esse cara, caiu até aqui no event repository, vou dar F9
+
+36
+00:07:00.000 --> 00:07:10.000
+e agora ele criou com sucesso, porque a gente corrigiu aquele problema que tava acontecendo, que é o MySQL não entende coluna JSON passando um binário
+
+37
+00:07:10.000 --> 00:07:22.000
+ele espera que a gente passe de fato uma string representando o JSON, então esse nosso id aqui, se a gente for lá no banco, agora a gente tem esse nosso novo usuário
+
+38
+00:07:22.000 --> 00:07:35.000
+aqui, e até temos também o evento de usuário criado, do usuário criado aqui já funcionando, vou colocar uma barra aqui sem querer
+
+39
+00:07:35.000 --> 00:07:44.000
+e salvo aqui as informações, bacana, então com isso a gente resolve esse problema que funciona tanto pro H2 quanto pro MySQL, e espero que funcione
+
+40
+00:07:44.000 --> 00:07:57.000
+pra todos os outros problemas que a gente tem aí, show de bola, então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula
+

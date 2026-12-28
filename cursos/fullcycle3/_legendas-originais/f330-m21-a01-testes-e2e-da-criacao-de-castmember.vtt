@@ -1,0 +1,306 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.600
+Olá! Sejam todos muito bem-vindos a mais uma aula. E na aula de hoje vamos começar o
+
+2
+00:00:06.600 --> 00:00:10.960
+módulo de testes end-to-end para a camada de Cast Member.
+
+3
+00:00:10.960 --> 00:00:15.080
+Então, bora lá! Primeiro a gente vai trabalhar aqui focado na parte de
+
+4
+00:00:15.080 --> 00:00:21.640
+infrastructure, nesse módulo, e focado na parte dos testes. Então, aqui a gente já
+
+5
+00:00:21.640 --> 00:00:26.320
+tem uma pastinha end-to-end, que são todos esses testes. Na última, o módulo de
+
+6
+00:00:26.320 --> 00:00:32.880
+end-to-end, a gente criou o mock.dsl, que é para facilitar a gestão dos
+
+7
+00:00:32.880 --> 00:00:40.280
+nossos mocks e, inclusive, a comunicação com os nossos serviços. E aí a gente vai
+
+8
+00:00:40.280 --> 00:00:44.920
+criar aqui uma nova pastinha, então, chamada Cast Member,
+
+9
+00:00:44.920 --> 00:00:51.760
+Cast Member, aonde a gente vai colocar o novo arquivinho aqui, chamado Cast Member
+
+10
+00:00:51.760 --> 00:01:00.400
+end-to-end test. Bacana! Esse Cast Member, ele implementa o
+
+11
+00:01:00.400 --> 00:01:12.440
+mock.dsl, ele precisa aqui do MVC, e aí a gente vai trazer aqui, então, da
+
+12
+00:01:12.440 --> 00:01:16.320
+mesma forma como a gente fez com os outros caras, a gente vai fazer aqui, então,
+
+13
+00:01:16.320 --> 00:01:23.680
+end-to-end test, test containers, e aí vamos começar a configurar e injetar os
+
+14
+00:01:23.680 --> 00:01:28.000
+bins que a gente precisa aqui. Então, o mock.mvc é um deles,
+
+15
+00:01:28.000 --> 00:01:37.800
+mvc, auto-irig, vou espreguir e injetar. A gente vai precisar também do Cast Member,
+
+16
+00:01:37.800 --> 00:01:48.160
+Cast Member, repository, auto-irig, e a gente vai precisar fazer mais umas
+
+17
+00:01:48.160 --> 00:01:54.040
+configuraçõezinhas aqui para a gente estartar o test container,
+
+18
+00:01:54.040 --> 00:01:59.520
+para ele estartar uma SQL debaixo dos planos pra gente, que a gente possa se
+
+19
+00:01:59.520 --> 00:02:04.440
+conectar para executar os testes end-to-end. Então, como é que a gente vai fazer isso?
+
+20
+00:02:04.440 --> 00:02:11.440
+new private static final mysqlContainer
+
+21
+00:02:11.440 --> 00:02:21.440
+mysqlContainer igual a new mysqlContainer, e aí a gente vai passar aqui,
+
+22
+00:02:21.440 --> 00:02:28.440
+mysql, dois pontos, latest, e aí vamos quebrar uma linha, deixa eu colapsar
+
+23
+00:02:28.440 --> 00:02:35.440
+pra gente focar aqui. Nessa linha de baixo, vamos usar o if password, 123456,
+
+24
+00:02:35.440 --> 00:02:46.440
+o if username root, e o if database name adm-videos.
+
+25
+00:02:46.440 --> 00:02:54.240
+Aí, bacana. Precisamos anotar esse cara com o arroba container, do teste container, e por
+
+26
+00:02:54.240 --> 00:02:59.800
+último, a gente vai precisar configurar as propriedades deste container,
+
+27
+00:02:59.800 --> 00:03:04.840
+configurar o Spring com as propriedades que esse container criou.
+
+28
+00:03:04.840 --> 00:03:15.120
+public static void setDataSearchProperties, e aí esse cara precisa de um
+
+29
+00:03:15.120 --> 00:03:25.120
+finalDynamicPropertyRegistry, e aqui DynamicPropertySearch.
+
+30
+00:03:25.120 --> 00:03:30.120
+Bacana. E aí a gente vai colocar registry.add
+
+31
+00:03:30.120 --> 00:03:41.120
+mysql.port, e uma lambda aqui pra pegar do mysqlContainer.getMappedPort
+
+32
+00:03:41.120 --> 00:03:49.120
+3306. Bacana. Então a gente vai setar essa property aqui no Spring dinamicamente com o
+
+33
+00:03:49.120 --> 00:03:55.120
+valor que veio aqui do teste container. E essa property a gente usa lá nos
+
+34
+00:03:55.120 --> 00:04:04.120
+resources, só pra vocês lembrarem. Então a gente usa, cadê? Aqui, mysqlSchema,
+
+35
+00:04:04.120 --> 00:04:12.120
+URL, beleza, aqui também URL, aqui no teste changeToAngle a gente injeta aqui esse
+
+36
+00:04:12.120 --> 00:04:21.120
+property. Beleza. Bom, esse aqui é o básico que a gente precisa, acho que a gente já pode
+
+37
+00:04:21.120 --> 00:04:26.120
+começar a ir para os testes. Então vamos começar essa de hoje com um teste de
+
+38
+00:04:26.120 --> 00:04:36.120
+criação de um CastMember. E bora lá, public void t, testezinho aqui do Jupyter.
+
+39
+00:04:36.120 --> 00:04:45.120
+E a gente vai começar. Então vamos começar com asacatalog.admin
+
+40
+00:04:45.120 --> 00:05:02.120
+I should be able to create a new CastMember with valid values. Bacana.
+
+41
+00:05:02.120 --> 00:05:09.120
+A gente vai precisar do throwsException aqui. Beleza. Então vamos começar com
+
+42
+00:05:09.120 --> 00:05:18.120
+assertions, assert true, mysqlContainer.isRunning. Então pra cada teste rodar a gente precisa
+
+43
+00:05:18.120 --> 00:05:24.120
+garantir que o mysql tá sendo executado com sucesso. Aí a gente vai ter um outro assert
+
+44
+00:05:24.120 --> 00:05:35.120
+equals, que é 0 CastMemberRepository.count. Ou seja, não é pra ter ninguém cadastrado
+
+45
+00:05:35.120 --> 00:05:43.120
+no nosso banco na hora de a gente executar esse teste. Bom, agora vamos lá.
+
+46
+00:05:43.120 --> 00:05:54.120
+Então finalVar expectedName igual a fixture.name. FinalVar expectedType igual a
+
+47
+00:05:54.120 --> 00:06:09.120
+fixture.CastMember.Type. Bacana. Agora, given a CastMember expectedName expectedType.
+
+48
+00:06:09.120 --> 00:06:13.120
+Bom, chegamos aqui no primeiro método que a gente vai precisar criar, que é o método
+
+49
+00:06:13.120 --> 00:06:22.120
+que vai de fato criar um CastMember no nosso serviço. Então lembra que a gente criou
+
+50
+00:06:22.120 --> 00:06:28.120
+esse mooc esse dela. A gente vai precisar criar a mesma coisa aqui, mas pro CastMember.
+
+51
+00:06:28.120 --> 00:06:35.120
+Então deixa eu copiar esse cara. Delete a genre. Deixa eu só pra facilitar. Vamos
+
+52
+00:06:35.120 --> 00:06:45.120
+nomear aqui. Na verdade eu nem quero fazer isso aqui. Genre. Vamos trazer esse aqui
+
+53
+00:06:45.120 --> 00:06:56.120
+pra cá. Category. E agora a gente vai começar o do CastMember. Deixa eu copiar esse cara
+
+54
+00:06:56.120 --> 00:07:06.120
+de novo. Vou trazer. Na verdade Cast vem antes de Category. Então vamos trazer ele pra cá.
+
+55
+00:07:07.120 --> 00:07:14.120
+CastMember. Beleza. A gente vai precisar do given a category. Então a gente vai precisar
+
+56
+00:07:14.120 --> 00:07:21.120
+da mesma coisa, mas para CastMember. Então given a CastMember. Aqui ele vai retornar
+
+57
+00:07:21.120 --> 00:07:31.120
+um CastMemberId. E aqui a URL vai ser CastMembers. E aqui vai ser create CastMemberRequest.
+
+58
+00:07:31.120 --> 00:07:42.120
+E a gente vai receber a name e vamos receber um CastMemberType. E aí o resto a gente tira fora.
+
+59
+00:07:42.120 --> 00:07:51.120
+Vamos passar o type aqui pra nossa request. E aí. Perfeito. É isso que a gente precisa.
+
+60
+00:07:51.120 --> 00:08:00.120
+Agora ele já vai estar funcionando aqui. Então a gente consegue receber esse cara como um valor
+
+61
+00:08:00.120 --> 00:08:06.120
+aqui. Então ActualMember vai ser o id do CastMember recém criado. E aí a gente vai começar
+
+62
+00:08:06.120 --> 00:08:13.120
+a colocar as validações. Então a gente vai usar agora do repository pra fazer um findById
+
+63
+00:08:13.120 --> 00:08:30.120
+ActualMember.getValue.getFindById ActualMember.getValue.getFindById
+
+64
+00:08:30.120 --> 00:08:35.120
+Agora vamos fazer os assertions. Então assert equals expectedName
+
+65
+00:08:35.120 --> 00:08:41.120
+ActualMember.getName ExpectedType
+
+66
+00:08:41.120 --> 00:08:47.120
+ActualMember.getType ExpectedType
+
+67
+00:08:47.120 --> 00:08:52.120
+Agora vamos para os not null. Assert not null
+
+68
+00:08:52.120 --> 00:09:00.120
+ActualMember.getCreatedYet GetUpdatedYet
+
+69
+00:09:00.120 --> 00:09:10.120
+A gente sabe que como ele acabou de ser criado, o UpdatedYet e o CreatedYet precisam ser iguais.
+
+70
+00:09:10.120 --> 00:09:18.120
+GetUpdatedYet. E por último não. É isso mesmo.
+
+71
+00:09:18.120 --> 00:09:26.120
+Dessa maneira a gente já está verificando muito bem que o nosso CastMember foi criado.
+
+72
+00:09:26.120 --> 00:09:30.120
+Vamos executar aqui o nosso teste então.
+
+73
+00:09:30.120 --> 00:09:59.120
+Como é um teste end-to-end, então precisa subir o container, ele é um teste mais demorado,
+
+74
+00:09:59.120 --> 00:10:05.120
+já sabemos muito bem disso, envolve Docker, envolve um monte de coisa.
+
+75
+00:10:05.120 --> 00:10:17.120
+Mas passou corretamente como esperado. Então, bacana.
+
+76
+00:10:17.120 --> 00:10:23.120
+Bom, é isso. Espero que vocês tenham gostado. Vejo vocês na próxima aula.
+

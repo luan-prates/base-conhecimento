@@ -1,0 +1,582 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.000
+Bom pessoal, a gente viu um pouco como fazer a configuração do Kong usando a configuração de plugins
+
+2
+00:00:09.000 --> 00:00:15.000
+e agora a gente vai ver um pouco de Ingress, o Kong Ingress e a Notation Service.
+
+3
+00:00:15.000 --> 00:00:17.000
+O que a gente vai fazer aqui na real?
+
+4
+00:00:17.000 --> 00:00:20.000
+A gente vai ver a configuração de rotas do Kong na real.
+
+5
+00:00:20.000 --> 00:00:24.000
+Quando a gente fala de Ingress, basicamente a gente está falando de algum endereço,
+
+6
+00:00:24.000 --> 00:00:30.000
+algum path para determinado serviço.
+
+7
+00:00:30.000 --> 00:00:35.000
+É bastante simples a ideia, a gente está falando basicamente de roteamento,
+
+8
+00:00:35.000 --> 00:00:39.000
+nada mais justo de a gente usar o Kong Ingress para fazer isso.
+
+9
+00:00:39.000 --> 00:00:44.000
+Então eu estou abrindo aqui a IDE para a gente poder mexer aqui.
+
+10
+00:00:45.000 --> 00:00:52.000
+A Notation, o Ingress que a gente está interessado, ele está aqui dentro de infra,
+
+11
+00:00:52.000 --> 00:01:00.000
+se vocês orarem, está dentro de MISC, dentro de APIs e a gente vai começar com o Ingress.
+
+12
+00:01:00.000 --> 00:01:03.000
+Vamos lá, vamos entender um pouco.
+
+13
+00:01:03.000 --> 00:01:14.000
+Primeiro, para fazer as configurações de rota aqui, eu uso o Networking K8sIO v1, o Ingress.
+
+14
+00:01:14.000 --> 00:01:18.000
+Isso já é bem legal porque eu estou usando um objeto do Kubernetes,
+
+15
+00:01:18.000 --> 00:01:25.000
+então isso é bem interessante do ponto de vista que eu não preciso ter um objeto específico do Kong.
+
+16
+00:01:25.000 --> 00:01:31.000
+Então o nome desse cara, depois aqui eu começo a colocar algumas anotações interessantes.
+
+17
+00:01:31.000 --> 00:01:35.000
+A primeira é relacionada ao Kong.
+
+18
+00:01:35.000 --> 00:01:41.000
+Eu estou dizendo que o Ingress que eu quero selecionar para servir esse endereço é o Kong.
+
+19
+00:01:41.000 --> 00:01:46.000
+Uma parte importante aqui é que eu estou querendo fazer uma configuração
+
+20
+00:01:46.000 --> 00:01:49.000
+para não preservar o host quando passar pelo Ingress.
+
+21
+00:01:49.000 --> 00:01:51.000
+Ou seja, daqui a pouco a gente vai ver o que é importante.
+
+22
+00:01:51.000 --> 00:01:55.000
+Essa configuração é especialmente importante quando você trabalha com service mesh.
+
+23
+00:01:56.000 --> 00:02:05.000
+O endereço, por exemplo, você pode configurar no Kong para atender requisições de, por exemplo, www.api.bat.com.
+
+24
+00:02:05.000 --> 00:02:13.000
+Então, quando isso chega no Ingress, ele vai entender, vai usar para rotear, para escolher qual é a rota correta
+
+25
+00:02:13.000 --> 00:02:21.000
+e depois o Kong, o comportamento padrão, é repassar isso para o upstream.
+
+26
+00:02:21.000 --> 00:02:23.000
+No nosso caso, a gente não quer que isso aconteça.
+
+27
+00:02:23.000 --> 00:02:28.000
+A gente quer que, uma vez que identificado o host e escolhido a rota,
+
+28
+00:02:28.000 --> 00:02:32.000
+eu não quero que esse host, o header host, vá lá para dentro.
+
+29
+00:02:32.000 --> 00:02:37.000
+Porque eu vou querer usar, por exemplo, uma infraestrutura de mesh para fazer o roteamento com isso
+
+30
+00:02:37.000 --> 00:02:44.000
+e daí utilizaria a anotação do Kubernetes, né, bat.bat.svc.cluster.local.
+
+31
+00:02:44.000 --> 00:02:48.000
+Então, nesse caso, eu estou falando, cara, não preserva o host não,
+
+32
+00:02:48.000 --> 00:02:51.000
+sobrescreve para uma configuração que a gente vai fazer daqui a pouco.
+
+33
+00:02:51.000 --> 00:02:55.000
+E aqui, eu deixei comentado para a gente fazer alguns testes, né,
+
+34
+00:02:55.000 --> 00:03:00.000
+mas, na prática, eu poderia configurar os plugins dessa rota, né.
+
+35
+00:03:00.000 --> 00:03:04.000
+Então, eu estou colocando lá o path, né, aqui é parte da configuração da rota,
+
+36
+00:03:04.000 --> 00:03:12.000
+eu estou falando que é uma rota HTTP e alguns paths, né, aqui para eu fazer esse redirecionamento.
+
+37
+00:03:12.000 --> 00:03:18.000
+Eu estou usando o modelo path prefix, né, então, tudo prefixado por isso vai para o back-end, né,
+
+38
+00:03:18.000 --> 00:03:23.000
+cujo serviço é batch e a porta é 9999, né.
+
+39
+00:03:23.000 --> 00:03:28.000
+Então, perceba que é bastante simples a ideia, né, e aqui você pode explorar diversas maneiras,
+
+40
+00:03:28.000 --> 00:03:33.000
+mas eu estou usando path prefix para passar para o ingress lá.
+
+41
+00:03:33.000 --> 00:03:38.000
+E a parte importante, lembra-se, a minha API, ela tem API barra batch, né.
+
+42
+00:03:39.000 --> 00:03:44.000
+Essa foi a configuração que eu fiz, simples assim, a gente vai aplicar daqui a pouco.
+
+43
+00:03:44.000 --> 00:03:48.000
+Lembra que eu falei do nosso preserve host aqui?
+
+44
+00:03:48.000 --> 00:03:53.000
+Essa é uma parte importante, né, porque você vai funcionar aí com o service mesh, né.
+
+45
+00:03:53.000 --> 00:03:58.000
+Eu fiz aquela configuração lá no cong ingress, né, então, perceba que aqui já é um objeto diferente.
+
+46
+00:03:59.000 --> 00:04:08.000
+O cong, né, ele partiu para a iniciativa de, em vez de a gente ficar colocando muitas annotations aqui,
+
+47
+00:04:08.000 --> 00:04:14.000
+ele criou um objeto que faz extensão do objeto ingress do Kubernetes.
+
+48
+00:04:14.000 --> 00:04:22.000
+Então, quando a gente olha esse cara aqui, configuration cong-hq-v1-cong-ingress,
+
+49
+00:04:22.000 --> 00:04:27.000
+ele permite que eu faça algumas configurações específicas do cong usando esse objeto.
+
+50
+00:04:27.000 --> 00:04:32.000
+No meu caso, né, do nosso preserve host, lembra, isso daqui tem que bater com o que está aqui, né,
+
+51
+00:04:32.000 --> 00:04:36.000
+com o que eu informei aqui, ele usa isso para fazer as configurações.
+
+52
+00:04:36.000 --> 00:04:42.000
+Eu coloquei lá, na rota, eu quero que preserve o host, não quero que preserve o host,
+
+53
+00:04:42.000 --> 00:04:50.000
+e que faça o host header batch.svc.cluster, eu poderia colocar aqui, né, .cluster.local,
+
+54
+00:04:50.000 --> 00:04:58.000
+que é a nomenclatura padrão do Kubernetes, hoje eu vou deixar só svc, acho que tá bom, fica mais declarativo,
+
+55
+00:04:58.000 --> 00:05:08.000
+porque, na verdade, eu estou apontando para o serviço do kubernetes.batch.svc, batch.batch.svc, né.
+
+56
+00:05:08.000 --> 00:05:17.000
+Por que isso? Porque, por padrão, o ingress do cong, ele vai fazer o load balance pelos IPs dos pods.
+
+57
+00:05:18.000 --> 00:05:25.000
+Se você não fazer essa configuração, você está usando o modelo de load balance do cong, né.
+
+58
+00:05:25.000 --> 00:05:32.000
+E, no nosso caso, como a gente está usando o kubernetes para fazer isso, a gente acaba delegando,
+
+59
+00:05:32.000 --> 00:05:37.000
+fazendo essas configurações, a gente delega ao modelo de serviço do kubernetes, né,
+
+60
+00:05:37.000 --> 00:05:40.000
+que pode fazer mais sentido para a gente, né.
+
+61
+00:05:40.000 --> 00:05:45.000
+Uma outra parte importante que a gente não pode esquecer, né, quando a gente faz essa configuração,
+
+62
+00:05:45.000 --> 00:05:50.000
+para delegar o modelo de roteamento do cong para o kubernetes, né,
+
+63
+00:05:50.000 --> 00:05:57.000
+dentro do serviço lá do batch, eu fiz uma declaração, né, eu fiz uma anotação falando
+
+64
+00:05:57.000 --> 00:06:01.000
+ingress kubernetes.io.service.upstream.true.
+
+65
+00:06:01.000 --> 00:06:08.000
+Isso vai falar também, né, para o cong, que ele não é para usar o modelo padrão,
+
+66
+00:06:08.000 --> 00:06:14.000
+que é quando chega a requisição, ele vai pegar os IPs dos pods para fazer upstream
+
+67
+00:06:14.000 --> 00:06:16.000
+e fazer load balance nesse cara.
+
+68
+00:06:16.000 --> 00:06:21.000
+Não é isso que a gente quer, a gente quer deixar isso para o próprio kubernetes.
+
+69
+00:06:21.000 --> 00:06:28.000
+Então, fazendo essa anotação, colocando service upstream true, né, fazendo a declaração
+
+70
+00:06:28.000 --> 00:06:35.000
+para não preservar o host e fazendo batch.batchsvc e colocando essa informação usando
+
+71
+00:06:35.000 --> 00:06:42.000
+o override, com isso eu vou usar o mecanismo do kubernetes para fazer o load balance.
+
+72
+00:06:42.000 --> 00:06:44.000
+Basicamente é isso que eu fiz aqui.
+
+73
+00:06:44.000 --> 00:06:51.000
+Isso pode ser interessante quando você utiliza junto com uma infraestrutura de serviço em mesh,
+
+74
+00:06:51.000 --> 00:06:57.000
+porque daí o mesh vai usar o mecanismo de serviço do kubernetes para fazer roteamento,
+
+75
+00:06:57.000 --> 00:06:59.000
+por exemplo, com o mtls.
+
+76
+00:06:59.000 --> 00:07:03.000
+Se você não fazer isso aqui, você vai ter problema lá.
+
+77
+00:07:03.000 --> 00:07:06.000
+Então, vamos lá fazer a configuração.
+
+78
+00:07:06.000 --> 00:07:12.000
+Eu deixei aqui o log do cong ingress, mas na prática a gente vai fazer a configuração
+
+79
+00:07:12.000 --> 00:07:19.000
+aqui, o que interessa para a gente, do ingress, para fazer a configuração para a minha rota
+
+80
+00:07:19.000 --> 00:07:23.000
+api-batch e eu quero modelo prefixo.
+
+81
+00:07:23.000 --> 00:07:26.000
+Vamos lá, cpctl.
+
+82
+00:07:26.000 --> 00:07:33.000
+Lembra que o ingress é escopo de namespace, então eu vou colocar dentro do namespace
+
+83
+00:07:33.000 --> 00:07:34.000
+batch.
+
+84
+00:07:34.000 --> 00:07:36.000
+Vou colocar dentro do namespace batch.
+
+85
+00:07:36.000 --> 00:07:41.000
+Perceba que aqui o ingress recebeu alguma notificação, ele não achou e conseguiu
+
+86
+00:07:41.000 --> 00:07:43.000
+fazer a configuração.
+
+87
+00:07:43.000 --> 00:07:50.000
+Agora eu vou configurar aquela paradinha para a gente usar o mecanismo de serviço do kubernetes.
+
+88
+00:07:50.000 --> 00:08:00.000
+Eu não quero usar o pod, então vamos lá, cpctl, apply, apply, menos f, vou passar aqui,
+
+89
+00:08:00.000 --> 00:08:04.000
+menos nbatch, então vou fazer a configuração desse cara.
+
+90
+00:08:04.000 --> 00:08:10.000
+Fiz a configuração, ele já mostrou aqui que foi sincronizado com sucesso, então aparentemente
+
+91
+00:08:10.000 --> 00:08:11.000
+tudo certo.
+
+92
+00:08:11.000 --> 00:08:13.000
+Então, o que eu fiz na verdade?
+
+93
+00:08:13.000 --> 00:08:15.000
+Lembra das rotas do cong?
+
+94
+00:08:15.000 --> 00:08:16.000
+Eu transformei em cong ingress.
+
+95
+00:08:16.000 --> 00:08:21.000
+Só uma parte importante, eu usei o path especifico aqui, mas você pode colocar, isso aqui é
+
+96
+00:08:21.000 --> 00:08:26.000
+uma lista, então a gente pode brincar com a lista usando regex, enfim, algumas coisas
+
+97
+00:08:26.000 --> 00:08:29.000
+que passam no sentido do seu contexto.
+
+98
+00:08:29.000 --> 00:08:32.000
+Aqui é mostrando da nossa API batch.
+
+99
+00:08:32.000 --> 00:08:37.000
+Então, eu fiz a configuração do ingress, configurei a minha rota, configurei a minha
+
+100
+00:08:37.000 --> 00:08:38.000
+extensão.
+
+101
+00:08:38.000 --> 00:08:46.000
+Então, uma parte importante, a gente desabilitou, nesse momento, as configurações de plugins.
+
+102
+00:08:46.000 --> 00:08:53.000
+Como que eu conseguiria configurar minhas rotas com plugin?
+
+103
+00:08:53.000 --> 00:08:58.000
+É usando essa anotação aqui, mas a gente não configurou, a gente comentou, porque
+
+104
+00:08:58.000 --> 00:09:01.000
+a gente vai ter que fazer algumas configurações por OpenID ainda.
+
+105
+00:09:01.000 --> 00:09:03.000
+Então, tudo isso aqui está desabilitado.
+
+106
+00:09:03.000 --> 00:09:08.000
+Tanto quanto o idc, tanto quanto o hitlimit, quanto as métricas.
+
+107
+00:09:08.000 --> 00:09:12.000
+Mas, beleza, vamos ver lá se vai funcionar a minha rota.
+
+108
+00:09:12.000 --> 00:09:17.000
+Então, fiz a configuração, aparentemente tudo certo, fez a sincronização, eu vou
+
+109
+00:09:17.000 --> 00:09:19.000
+fazer a chamada lá.
+
+110
+00:09:19.000 --> 00:09:24.000
+Lembra que no kind, a gente fez uma configuração, no momento que a gente deu o kind, a gente
+
+111
+00:09:24.000 --> 00:09:29.000
+fez uma configuração falando que a porta do cong, que está 30 mil, para a porta 80.
+
+112
+00:09:29.000 --> 00:09:34.000
+Então, isso é bem importante, e a gente usou o kind com o ingress-true, porque eu
+
+113
+00:09:34.000 --> 00:09:37.000
+não preciso ficar colocando e fazendo o ctl-portforward.
+
+114
+00:09:37.000 --> 00:09:41.000
+Então, se você olhar aqui, está localhost e api-batch.
+
+115
+00:09:41.000 --> 00:09:47.000
+Fica mais fácil de você trabalhar, mas foi por conta da configuração que eu coloquei
+
+116
+00:09:47.000 --> 00:09:54.000
+para ingress-ready-true e eu fiz a configuração da porta 30 mil, que é a porta http do cong,
+
+117
+00:09:54.000 --> 00:09:59.000
+para 80, e é 30 mil e 3 para https, 443.
+
+118
+00:09:59.000 --> 00:10:01.000
+Então, isso vai facilitar um pouco a gente em uma API.
+
+119
+00:10:01.000 --> 00:10:06.000
+Então, se a gente olhar aqui, http, localhost, api-batch, e eu vou tentar fazer o envio dessa
+
+120
+00:10:06.000 --> 00:10:13.000
+requisição, e olha lá, está chegando com a requisição, eu já bati no serviço, eu
+
+121
+00:10:13.000 --> 00:10:20.000
+já bati no meu batch, e tudo está funcionando, usando apenas configurações do Kubernetes.
+
+122
+00:10:21.000 --> 00:10:29.000
+Veja que abstrai bastante um pouco das ideias de rotas, das ideias de plugins, usando objetos
+
+123
+00:10:29.000 --> 00:10:35.000
+do Kubernetes ali, e o Kubernetes fazendo a sua configuração para a gente.
+
+124
+00:10:35.000 --> 00:10:41.000
+A parte importante é que tudo isso está em arquivo, o que permite que eu configure
+
+125
+00:10:41.000 --> 00:10:45.000
+mais para frente um pipeline de infrastructures a code.
+
+126
+00:10:45.000 --> 00:10:51.000
+Então, o meu cong está recebendo as configurações, se a gente, vamos tentar dar uma, fazer um,
+
+127
+00:10:51.000 --> 00:10:55.000
+vamos pegar os pods, vamos ver se a gente consegue algum log lá no cong, se ele está
+
+128
+00:10:55.000 --> 00:10:59.000
+mostrando, só para a gente identificar que está chegando pelo cong, né?
+
+129
+00:11:00.000 --> 00:11:11.000
+Vamos tentar aqui colocar, "-e", é o container-proxy, "-n", cong, e eu quero fazer um tail.
+
+130
+00:11:12.000 --> 00:11:18.000
+Então, aqui eu estou vendo a requisição do health-check, então, o que está acontecendo
+
+131
+00:11:18.000 --> 00:11:23.000
+aqui é que ele está fazendo o health-check, se a gente for ver, get no status aqui, mas
+
+132
+00:11:23.000 --> 00:11:28.000
+se eu fazer algumas chamadas aqui, no api-batch, aqui eu estou olhando o log do container do cong.
+
+133
+00:11:28.000 --> 00:11:36.000
+A gente vê que está chegando algumas requisições no api-batch, usando o postman, então sou
+
+134
+00:11:36.000 --> 00:11:37.000
+eu mesmo, né?
+
+135
+00:11:37.000 --> 00:11:42.000
+Então, essa requisição está passando pelo cong, chegou no batch, encaminhou pelo serviço
+
+136
+00:11:42.000 --> 00:11:44.000
+e está tudo funcionando.
+
+137
+00:11:44.000 --> 00:11:50.000
+Veja que usando só o objeto do Kubernetes, a gente chegou no nosso objetivo final, que
+
+138
+00:11:50.000 --> 00:11:57.000
+é fazer expor a rota, para que alguém consiga acessar o nosso cluster.
+
+139
+00:11:57.000 --> 00:11:58.000
+Legal?
+
+140
+00:11:58.000 --> 00:12:04.000
+Então, a gente usou objetos como ingress e anotações de serviço.
+
+141
+00:12:04.000 --> 00:12:09.000
+No próximo vídeo, a gente vai... e todos os plugins, a parte importante, todos os plugins
+
+142
+00:12:09.000 --> 00:12:10.000
+estão desabilitados.
+
+143
+00:12:10.000 --> 00:12:15.000
+No próximo vídeo, a gente vai configurar o key-cloak, que é uma implementação de
+
+144
+00:12:15.000 --> 00:12:22.000
+open-end-connect, para a gente habilitar o key-cloak mais o cong, usando o open-end-connect.
+
+145
+00:12:22.000 --> 00:12:23.000
+Então, pessoal, até lá.
+

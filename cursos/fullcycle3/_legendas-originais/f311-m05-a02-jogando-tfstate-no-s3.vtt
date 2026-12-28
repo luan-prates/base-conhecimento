@@ -1,0 +1,182 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.720
+Olá pessoal, tudo bem? No nosso vídeo anterior a gente falou um pouquinho sobre o TF-State
+
+2
+00:00:05.720 --> 00:00:11.800
+e a importância desse cara ser centralizado para que não tenha nenhum problema quando
+
+3
+00:00:11.800 --> 00:00:16.560
+alguém for mexer. E também para garantir que esse camarada não vai ser perdido. Então
+
+4
+00:00:16.560 --> 00:00:23.760
+é por conta disso que a gente vai aprender a salvar remotamente o nosso terraform.tf-state.
+
+5
+00:00:23.760 --> 00:00:31.280
+Como é que funciona essa parada aqui? Qual, na sua opinião, é um dos lugares mais seguros
+
+6
+00:00:31.280 --> 00:00:37.240
+para você ter um arquivo guardado? Ainda mais quando a gente está falando sobre AWS.
+
+7
+00:00:37.240 --> 00:00:43.760
+Um dos lugares preferidos que a gente pode trabalhar no final das contas é o S3. É
+
+8
+00:00:43.760 --> 00:00:51.920
+isso mesmo. Já pensou se todas as alterações que eu fizesse fossem mudadas realmente lá
+
+9
+00:00:51.920 --> 00:00:58.760
+no AWS S3? E isso é totalmente possível. Olha só como é que você faz e na realidade
+
+10
+00:00:58.760 --> 00:01:04.000
+acaba sendo bem mais simples do que muita gente acaba imaginando. Então aqui no meu
+
+11
+00:01:04.000 --> 00:01:09.400
+arquivo onde eu defino as informações do terraform, eu vou colocar uma opção chamada
+
+12
+00:01:09.400 --> 00:01:16.640
+de back-end. E no back-end eu vou colocar que esse meu back-end é do tipo S3. E aqui
+
+13
+00:01:16.640 --> 00:01:21.040
+eu vou falar qual é o meu bucket que eu estou rodando e nesse meu bucket eu vou colocar
+
+14
+00:01:21.160 --> 00:01:30.920
+MyFullCycleBucket. Eu vou falar aqui que esse cara vai trabalhar, eu vou chamar de terraform.tf-state
+
+15
+00:01:30.920 --> 00:01:38.280
+e a região padrão que é US-East-1. Quando eu faço isso, o que vai acontecer? Ele vai
+
+16
+00:01:38.280 --> 00:01:46.320
+pegar todas as informações do nosso tf-state e vai jogar lá na nuvem no nosso bucket S3.
+
+17
+00:01:46.320 --> 00:01:51.360
+Então vamos ver como é que essa parada funciona aqui. Eu vou chegar aqui, vou digitar
+
+18
+00:01:51.360 --> 00:02:02.420
+S3 no meu serviço. Vamos lá. Não tenho nenhum bucket no momento. Deixa eu até aumentar
+
+19
+00:02:02.420 --> 00:02:06.920
+o zoom aqui para ficar melhor para todo mundo ver. Eu sou meio neurótico com essa parada
+
+20
+00:02:06.920 --> 00:02:12.520
+de zoom. Eu vou criar um novo bucket aqui para mim e aqui qual o nome que eu tinha
+
+21
+00:02:12.520 --> 00:02:18.880
+colocado? Vamos garantir que esse bucket exista. Se não existe, a gente troca o nome.
+
+22
+00:02:18.880 --> 00:02:29.520
+US-East-1. Tudo bloqueado por segurança. Eu quero versionar. Cada vez que for alterado
+
+23
+00:02:29.520 --> 00:02:35.760
+o meu terraform.tf-state, ele guarda uma versão e eu consigo voltar as versões. Olha que
+
+24
+00:02:35.760 --> 00:02:42.200
+muito louco. Vou dar um create bucket aqui para mim e ele acabou criando o meu bucket.
+
+25
+00:02:42.200 --> 00:02:47.920
+E quando eu entro no meu bucket, obviamente não tem nada. Então o que acontece agora
+
+26
+00:02:47.920 --> 00:02:56.160
+aqui para mim? Eu tenho essa informação. Ele vai guardar as informações no myfcbucket,
+
+27
+00:02:56.160 --> 00:03:03.080
+o nome do arquivo vai ser esse camarada e vai ser US-East-1. Novamente, o que eu vou
+
+28
+00:03:03.240 --> 00:03:09.240
+fazer? Eu vou rodar, eu vou dar um terraform init somente para ele inicializar o back-end
+
+29
+00:03:09.240 --> 00:03:17.400
+e aqui ele fala, você quer copiar o arquivo state para o new back-end? É isso que ele
+
+30
+00:03:17.400 --> 00:03:24.640
+está perguntando. Você quer copiar? Eu vou falar sim. E agora ele está jogando essas
+
+31
+00:03:24.640 --> 00:03:29.840
+paradas lá para cima. Então olha só que interessante, galera. Eu vou dar um update,
+
+32
+00:03:29.840 --> 00:03:37.680
+não sei se ele já fez alteração. E olha só, terraform.tf-state está aqui no meu
+
+33
+00:03:37.680 --> 00:03:44.040
+bucket da Amazon. Ok Wesley, mas ele vai trabalhar com o tf-state local? Vamos ver. Eu vou abrir
+
+34
+00:03:44.040 --> 00:03:52.560
+no meu terraform.tf-state e olha só, ele está totalmente vazio. Por quê? Porque
+
+35
+00:03:52.560 --> 00:03:58.840
+todas as informações foram jogadas no meu bucket S3 e agora eu estou feliz. Eu posso
+
+36
+00:03:58.840 --> 00:04:04.680
+apagar o meu tf-state. Aqui é o backup da versão anterior. Eu vou apagar esses caras
+
+37
+00:04:04.680 --> 00:04:12.920
+aqui. E agora eu tenho aqui o meu arquivo. Deixa eu apagar até o meu kube-config aqui.
+
+38
+00:04:12.920 --> 00:04:19.280
+Não quero saber desse cara. E agora o que acontece? Eu tenho o meu main.tf, o meu terraform
+
+39
+00:04:19.280 --> 00:04:25.680
+tvars, que é a declaração das minhas variáveis com os valores e as minhas variables.tf, que
+
+40
+00:04:25.680 --> 00:04:32.120
+são as variáveis que eu quis trabalhar aqui pra mim. Legal? Então agora, galera,
+
+41
+00:04:32.120 --> 00:04:39.280
+a vida é outra. Toda vez que eu for trabalhar com terraform, a minha vida vai ser muito
+
+42
+00:04:39.280 --> 00:04:46.760
+mais fácil, porque o meu tf-state está lá em cima. Qualquer pessoa que tiver agora essa
+
+43
+00:04:46.760 --> 00:04:54.400
+configuração, o que vai acontecer? Todas as alterações que ela fizer vão ser refletidas
+
+44
+00:04:54.400 --> 00:05:01.120
+lá na nuvem. Então a gente não tem mais aquele perigo de a gente perder o sincronismo
+
+45
+00:05:01.120 --> 00:05:06.880
+com o nosso tf-state. E aí a nossa vida vai ficar sempre mais fácil.
+

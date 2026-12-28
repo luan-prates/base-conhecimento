@@ -156,3 +156,53 @@ Mais 159 aulas: use a busca.
 - [Proxy Cache](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a10-proxy-cache.md) — Api Gateway, 20:29, 1 menções
 
 Mais 92 aulas: use a busca.
+
+## Full Cycle 3.0 — 140 aulas
+
+**Comece por estas:**
+
+- [Introdução a resiliência](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a01-introducao-a-resiliencia.md) — Fundamentos da arquitetura de software, 04:18, 30 menções
+- [O que é resiliência?](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a02-o-que-e-resiliencia.md) — Arquitetura baseada em microsserviços, 02:55, 8 menções
+- [Rate limiting](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a05-rate-limiting.md) — Arquitetura baseada em microsserviços, 04:59, 14 menções
+- [O que e arquitetura de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a04-o-que-e-arquitetura-de-software.md) — Fundamentos da arquitetura de software, 07:52, 46 menções
+- [Hexagonal vs Clean vs Onion](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a07-hexagonal-vs-clean-vs-onion.md) — Arquitetura hexagonal, 05:16, 28 menções
+- [Situações complexas e decisões de alto nível](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a11-situacoes-complexas-e-decisoes-de-alto-nivel.md) — Fundamentos da arquitetura de software, 07:29, 33 menções
+- [Arquitetura vs Design de software](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a04-arquitetura-vs-design-de-software.md) — Arquitetura hexagonal, 09:28, 50 menções
+- [Circuit breaker](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a06-circuit-breaker.md) — Arquitetura baseada em microsserviços, 06:14, 13 menções
+
+**Também falam do tema:**
+
+- [Arquitetura vs Design de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a07-arquitetura-vs-design-de-software.md) — Fundamentos da arquitetura de software, 07:21, 32 menções
+- [Pontos importantes sobre arquitetura](../cursos/fullcycle3/f322-clean-architecture/m01-conceitos-basicos/f322-m01-a03-pontos-importantes-sobre-arquitetura.md) — Clean Architecture, 06:42, 30 menções
+- [Circuit breaker](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a05-circuit-breaker.md) — Fundamentos da arquitetura de software, 05:59, 22 menções
+- [Rate limit](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a04-rate-limit.md) — Fundamentos da arquitetura de software, 06:04, 21 menções
+- [Arquitetura tecnológica e corporativa](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a02-arquitetura-tecnologica-e-corporativa.md) — Fundamentos da arquitetura de software, 11:16, 43 menções
+- [Vantagens de aprender arquitetura de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a06-vantagens-de-aprender-arquitetura-de-software.md) — Fundamentos da arquitetura de software, 11:51, 46 menções
+- [Introdução a Resiliência](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a01-introducao-a-resiliencia.md) — Arquitetura baseada em microsserviços, 01:45, 4 menções
+- [Resiliência e self healing](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a08-resiliencia-e-self-healing.md) — Arquitetura do projeto prático - Codeflix, 04:59, 9 menções
+- [Apresentando arquitetura Hexagonal](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a05-apresentando-arquitetura-hexagonal.md) — Arquitetura hexagonal, 08:20, 26 menções
+- [Últimas palavras](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a17-ultimas-palavras.md) — Arquitetura baseada em microsserviços, 02:05, 3 menções
+- [Service mesh](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a07-service-mesh.md) — Fundamentos da arquitetura de software, 09:21, 22 menções
+- [Escalabilidade](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m04-escalabilidade/f315-m04-a01-escalabilidade.md) — Fundamentos da arquitetura de software, 06:14, 14 menções
+- [Arquitetura de solução](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a03-arquitetura-de-solucao.md) — Fundamentos da arquitetura de software, 06:58, 16 menções
+- [Circuit breaker na prática](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a15-circuit-breaker-na-pratica.md) — Service Mesh com Istio, 16:53, 19 menções
+- [Rate limiting ip](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a10-rate-limiting-ip.md) — API Gateway, 12:42, 16 menções
+- [A camada de aplicação na arquitetura limpa](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m04-usecases-categoria/f330-m04-a01-a-camada-de-aplicacao-na-arquitetura-limpa.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 02:28, 3 menções
+- [Situações complexas](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a12-situacoes-complexas.md) — Arquitetura baseada em microsserviços, 04:14, 4 menções
+- [Arquitetura baseada em eventos](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m08-microsservico-walletcore/f324-m08-a20-arquitetura-baseada-em-eventos.md) — Arquitetura baseada em microsserviços, 01:34, 2 menções
+- [Pilares da arquitetura de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a09-pilares-da-arquitetura-de-software.md) — Fundamentos da arquitetura de software, 08:24, 14 menções
+- [Service Mesh](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a08-service-mesh.md) — Arquitetura baseada em microsserviços, 06:37, 5 menções
+- [Circuit breaker](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a13-circuit-breaker.md) — Service Mesh com Istio, 10:26, 9 menções
+- [API Gateway](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a07-api-gateway.md) — Arquitetura baseada em microsserviços, 08:34, 6 menções
+- [API Gateway](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a06-api-gateway.md) — Fundamentos da arquitetura de software, 06:15, 8 menções
+- [Introdução](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a01-introducao.md) — Fundamentos da arquitetura de software, 01:43, 8 menções
+- [Comunicação assíncrona](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a08-comunicacao-assincrona.md) — Fundamentos da arquitetura de software, 08:21, 8 menções
+- [Escalabilidade](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a04-escalabilidade.md) — Arquitetura do projeto prático - Codeflix, 05:20, 3 menções
+- [Arquitetura do Prometheus](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a07-arquitetura-do-prometheus.md) — Observabilidade, 12:27, 7 menções
+- [Ciclo de um projeto](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a02-ciclo-de-um-projeto.md) — Arquitetura hexagonal, 22:53, 26 menções
+- [Trabalhe de forma assíncrona](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a09-trabalhe-de-forma-assincrona.md) — Arquitetura baseada em microsserviços, 04:51, 2 menções
+- [Proteger e ser protegido](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a02-proteger-e-ser-protegido.md) — Fundamentos da arquitetura de software, 08:31, 8 menções
+- [Dinâmica da arquitetura](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a06-dinamica-da-arquitetura.md) — Arquitetura hexagonal, 15:02, 14 menções
+- [O que vamos fazer](../cursos/fullcycle3/f325-eda-event-driven-architecture/m04-ajustando-arquitetura/f325-m04-a01-o-que-vamos-fazer.md) — EDA - Event Driven Architecture, 01:43, 1 menções
+
+Mais 100 aulas: use a busca.

@@ -1,0 +1,666 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Salve, DAS, beleza? Continuar essa saga aqui no Kikloke.
+
+2
+00:00:03.540 --> 00:00:07.900
+Nós vamos ver o próximo fluxo do Alt-Tool que nós podemos trabalhar
+
+3
+00:00:08.040 --> 00:00:11.300
+com a autenticação no Kikloke, que é o Implicit Flow.
+
+4
+00:00:11.440 --> 00:00:14.940
+Ele é muito parecido com o Authorization Code.
+
+5
+00:00:15.060 --> 00:00:21.600
+Na verdade, ele vai simplificar o processo de obtenção dos tokens.
+
+6
+00:00:21.740 --> 00:00:27.500
+Então, nessa aula, eu quero falar sobre a teoria desse método.
+
+7
+00:00:28.500 --> 00:00:32.900
+Eu estou criando mais uma pastinha, tem a Authorization Code Flow
+
+8
+00:00:33.040 --> 00:00:36.100
+e o Implicit Flow com a imagem.
+
+9
+00:00:36.240 --> 00:00:39.500
+Se vocês quiserem brincar e fazer alguma coisa com a UML,
+
+10
+00:00:39.640 --> 00:00:42.240
+aqui o diagrama de sequência.
+
+11
+00:00:42.360 --> 00:00:47.400
+E o Readme falando sobre esse método.
+
+12
+00:00:47.540 --> 00:00:51.500
+Vamos ver primeiro a imagem,
+
+13
+00:00:51.700 --> 00:00:58.200
+para que a gente entenda como que é o fluxo dessa autenticação.
+
+14
+00:00:58.340 --> 00:01:01.500
+Então, imagina que eu estou acessando uma página,
+
+15
+00:01:01.640 --> 00:01:06.440
+eu como usuário tenho lá a minha aplicação-alvo.
+
+16
+00:01:06.560 --> 00:01:09.000
+Isso aqui tem um ponto muito importante,
+
+17
+00:01:09.140 --> 00:01:12.400
+que esse fluxo de autenticação vai funcionar
+
+18
+00:01:12.540 --> 00:01:15.040
+para aplicações front-end.
+
+19
+00:01:15.160 --> 00:01:19.900
+Então, a gente não implementa esse fluxo
+
+20
+00:01:19.900 --> 00:01:25.000
+para a nossa aplicação express ser recomendado o Authorization Code.
+
+21
+00:01:25.140 --> 00:01:28.460
+Então, imagina que eu estou acessando um React da vida.
+
+22
+00:01:28.600 --> 00:01:30.160
+No caso, quando eu estou falando front-end,
+
+23
+00:01:30.300 --> 00:01:32.140
+é a aplicação SPA mesmo,
+
+24
+00:01:32.260 --> 00:01:35.560
+que vai rodar com toda a responsabilidade em cima do browser.
+
+25
+00:01:35.700 --> 00:01:39.240
+Eu acessei essa aplicação, não estou autenticado,
+
+26
+00:01:39.360 --> 00:01:43.260
+vai redirecionar para o Authorization Server.
+
+27
+00:01:43.400 --> 00:01:48.400
+Então, obviamente, vai exibir a tela de login do Kikloke,
+
+28
+00:01:48.500 --> 00:01:50.560
+insiro as minhas credenciais,
+
+29
+00:01:50.700 --> 00:01:54.200
+envio esse formulário lá para o Kikloke,
+
+30
+00:01:54.340 --> 00:01:55.740
+autentiquei.
+
+31
+00:01:55.860 --> 00:01:59.060
+Então, o que vai acontecer aqui?
+
+32
+00:01:59.200 --> 00:02:04.200
+No momento que ele autorizar o acesso e for redirecionar,
+
+33
+00:02:04.340 --> 00:02:10.040
+enquanto no Authorization Code ele retorna com o código de autorização,
+
+34
+00:02:10.160 --> 00:02:11.600
+que posteriormente vai ser trocado
+
+35
+00:02:11.740 --> 00:02:14.940
+pelo access token e fresh token e edit token,
+
+36
+00:02:15.080 --> 00:02:20.040
+aqui nós já recebemos os tokens direto na URL.
+
+37
+00:02:20.180 --> 00:02:22.000
+Eu recebo todos eles.
+
+38
+00:02:23.180 --> 00:02:28.480
+E aí, o meu client armazena eles da forma que ele quiser,
+
+39
+00:02:28.600 --> 00:02:33.200
+mas é recomendado, obviamente, cookies diretamente no browser.
+
+40
+00:02:33.340 --> 00:02:36.480
+Esse aqui é o processo, ele é simples assim.
+
+41
+00:02:36.600 --> 00:02:40.880
+Então, essa etapa de eu pegar o código e trocar pelos tokens,
+
+42
+00:02:41.000 --> 00:02:44.080
+eu teria que fazer uma nova requisição, ela foi abstraída.
+
+43
+00:02:45.000 --> 00:02:48.940
+E aqui, precisa ficar muito clara as intenções desse fluxo,
+
+44
+00:02:49.080 --> 00:02:51.380
+as vantagens e as desvantagens.
+
+45
+00:02:51.500 --> 00:02:56.740
+Logo de cara, a gente vê que retornar esses tokens
+
+46
+00:02:56.880 --> 00:03:01.800
+diretamente na URL representa um risco muito grande de segurança.
+
+47
+00:03:01.940 --> 00:03:03.200
+E você pode estar se perguntando assim,
+
+48
+00:03:03.340 --> 00:03:06.380
+mas por que eu faria a implementação desse fluxo
+
+49
+00:03:06.500 --> 00:03:09.100
+já fazendo esse retorno direto?
+
+50
+00:03:09.240 --> 00:03:11.680
+Porque você pode ter algum contexto
+
+51
+00:03:11.800 --> 00:03:14.700
+em que ficar fazendo essas requisições HTTP,
+
+52
+00:03:14.700 --> 00:03:16.700
+você está num ambiente mais limitado.
+
+53
+00:03:16.840 --> 00:03:21.040
+Quanto mais requisições acontecerem é pior,
+
+54
+00:03:21.160 --> 00:03:22.840
+porque vai ser lento, tem uma alta latência,
+
+55
+00:03:22.960 --> 00:03:24.640
+tem problemas de rede.
+
+56
+00:03:24.760 --> 00:03:28.640
+E se você ainda pensa que esse cenário não é possível,
+
+57
+00:03:28.760 --> 00:03:29.840
+sim, ela é possível.
+
+58
+00:03:29.960 --> 00:03:32.460
+Inclusive, a gente conversa até com alunos
+
+59
+00:03:32.600 --> 00:03:37.040
+que têm ali problemas para poder realizar
+
+60
+00:03:37.160 --> 00:03:40.200
+comunicação entre aplicações, é um monolito, enfim.
+
+61
+00:03:40.340 --> 00:03:44.200
+Então, esse fluxo aqui, como ele tem esse risco de segurança,
+
+62
+00:03:44.300 --> 00:03:48.540
+a gente não vai implementar, deixar que terceiros,
+
+63
+00:03:48.660 --> 00:03:51.700
+que a gente crie um novo realme ali no Kikloke,
+
+64
+00:03:51.840 --> 00:03:55.300
+faça a implementação dessa forma, não seria nada recomendado.
+
+65
+00:03:55.440 --> 00:04:01.140
+Nem aplicações expostas na web que são coisas sensíveis,
+
+66
+00:04:01.260 --> 00:04:03.640
+porque aqui, em qualquer momento que alguém conseguir capturar
+
+67
+00:04:03.760 --> 00:04:08.900
+a URL ali, ela é acessível para qualquer um,
+
+68
+00:04:09.040 --> 00:04:13.000
+consegue-se usar a autenticação que é feita.
+
+69
+00:04:13.140 --> 00:04:18.000
+Então, normalmente, o Implicit Flow é usado para ambientes internos,
+
+70
+00:04:18.140 --> 00:04:22.600
+ambientes que a gente tem mais confiança
+
+71
+00:04:22.740 --> 00:04:25.940
+de executar todo esse projeto aqui.
+
+72
+00:04:26.060 --> 00:04:30.860
+Apesar de ele não ser muito usual, ele pode ser útil.
+
+73
+00:04:31.000 --> 00:04:35.540
+Então, é interessante que a gente conheça esse fluxo.
+
+74
+00:04:37.100 --> 00:04:41.940
+Então, o detalhe de ele trabalhar apenas com o front-end
+
+75
+00:04:42.000 --> 00:04:46.640
+vai ser exatamente porque a gente tem esse tipo de retorno aqui.
+
+76
+00:04:46.780 --> 00:04:53.440
+Eu peguei uma URL do lado de redirecionamento do Kikloke
+
+77
+00:04:53.580 --> 00:04:54.780
+para mostrar como exemplo.
+
+78
+00:04:54.900 --> 00:04:58.280
+Então, imagina que eu estou rodando a minha aplicação na porta 3000,
+
+79
+00:04:58.400 --> 00:05:00.480
+ele vai retornar um callback.
+
+80
+00:05:00.600 --> 00:05:05.540
+Ao invés de passar a interrogação para se declarar,
+
+81
+00:05:05.680 --> 00:05:08.580
+os query parameters,
+
+82
+00:05:08.680 --> 00:05:12.480
+ele vai colocar a hashtag, que é a marcação.
+
+83
+00:05:12.620 --> 00:05:17.640
+Eu estou ali em uma página HTML e aí eu quero clicar em um link
+
+84
+00:05:17.780 --> 00:05:21.680
+e mover diretamente para um título na minha página,
+
+85
+00:05:21.820 --> 00:05:23.580
+ali na própria página mesmo.
+
+86
+00:05:23.720 --> 00:05:29.680
+Então, aqui seria o ID, a marcação do ID.
+
+87
+00:05:30.840 --> 00:05:36.580
+Então, essa estratégia de endereçar utilizando hashtag
+
+88
+00:05:36.820 --> 00:05:42.780
+faz com que esses parâmetros não vão para o servidor.
+
+89
+00:05:42.920 --> 00:05:45.380
+Então, é por isso que a gente não consegue implementar ele
+
+90
+00:05:45.520 --> 00:05:49.520
+em um back-end, porque mesmo que eu coloque um node aqui,
+
+91
+00:05:49.640 --> 00:05:55.520
+quando o node receber, ele vai receber apenas um callback.
+
+92
+00:05:55.640 --> 00:05:58.080
+Ele não vai ver esses outros parâmetros para cá.
+
+93
+00:05:58.220 --> 00:06:01.480
+Então, é feito justamente para aplicações do HTML,
+
+94
+00:06:01.620 --> 00:06:03.620
+essas React e Angular da vida.
+
+95
+00:06:03.720 --> 00:06:06.620
+Lembrando que, quando eu estou falando, é a aplicação SPA mesmo,
+
+96
+00:06:06.760 --> 00:06:10.520
+a aplicação que a responsabilidade toda é rodar ali no próprio browser.
+
+97
+00:06:10.660 --> 00:06:12.760
+Então, a gente tem aqui o state param,
+
+98
+00:06:13.880 --> 00:06:15.880
+que é para poder fazer aquela nossa proteção,
+
+99
+00:06:16.020 --> 00:06:18.160
+depois a gente fala mais sobre isso também.
+
+100
+00:06:18.280 --> 00:06:21.920
+O session state, que é relativo a qual é a sessão
+
+101
+00:06:22.060 --> 00:06:24.820
+que foi criada lá no Kiklow, que é o access token.
+
+102
+00:06:24.960 --> 00:06:27.620
+E poderia receber o ID token, mas nesse caso aqui eu não coloquei.
+
+103
+00:06:27.760 --> 00:06:29.520
+Ah, não, eu coloquei aqui também.
+
+104
+00:06:29.660 --> 00:06:33.020
+Se você não passar o escopo, não vem.
+
+105
+00:06:33.080 --> 00:06:38.580
+Então, tem aqui o call type do token e a data de expiração.
+
+106
+00:06:39.460 --> 00:06:41.560
+Sobre a questão do single sign-on,
+
+107
+00:06:42.260 --> 00:06:44.760
+esse fluxo também suporta single sign-on,
+
+108
+00:06:44.880 --> 00:06:48.660
+exatamente porque a gente está fazendo o processo ali,
+
+109
+00:06:48.780 --> 00:06:53.920
+utilizando, redirecionando diretamente para o ambiente do Kiklow.
+
+110
+00:06:54.060 --> 00:06:58.060
+Então, a gente não perde, mas justamente a questão é a segurança.
+
+111
+00:06:58.160 --> 00:07:03.460
+E aqui é um ponto também que a gente pode não se tocar,
+
+112
+00:07:03.600 --> 00:07:08.860
+que não é só o risco de você ter a URL sendo trafegada na rede
+
+113
+00:07:09.000 --> 00:07:10.320
+e ser capturada.
+
+114
+00:07:11.760 --> 00:07:15.200
+A gente, hoje em dia, tem vários sistemas de monitoramento
+
+115
+00:07:15.660 --> 00:07:20.800
+que acabam armazenando as URLs que foram acessadas.
+
+116
+00:07:21.300 --> 00:07:25.460
+Então, olha só, o risco de a gente ter uma URL que foi armazenada ali
+
+117
+00:07:25.800 --> 00:07:28.400
+e de alguém capturar isso em um log,
+
+118
+00:07:28.920 --> 00:07:31.000
+nem que não seja uma pessoa de fora,
+
+119
+00:07:31.120 --> 00:07:34.520
+seja uma pessoa dentro do próprio ambiente empresarial,
+
+120
+00:07:34.660 --> 00:07:37.800
+que não devia ter acesso ali e pode representar vários problemas.
+
+121
+00:07:38.620 --> 00:07:41.360
+Então, isso aqui é recomendado para aplicações
+
+122
+00:07:41.500 --> 00:07:43.820
+que não têm grande risco, ambientes internos,
+
+123
+00:07:43.960 --> 00:07:45.700
+e é justamente a questão de performance,
+
+124
+00:07:45.820 --> 00:07:48.760
+porque esse fluxo aqui é muito mais rápido que a authorization code,
+
+125
+00:07:48.900 --> 00:07:54.760
+que a gente já tem os tokens sendo redirecionados no retorno.
+
+126
+00:07:54.900 --> 00:07:56.760
+Então, aqueles ambientes limitados
+
+127
+00:07:56.900 --> 00:07:59.920
+que você não consegue ficar fazendo muitas requisições,
+
+128
+00:08:00.060 --> 00:08:01.800
+a latência é muito alta,
+
+129
+00:08:02.120 --> 00:08:04.160
+quanto menos requisições você fizer, melhor.
+
+130
+00:08:04.460 --> 00:08:07.320
+Então, a gente pode trabalhar aqui com esse fluxo.
+
+131
+00:08:07.460 --> 00:08:10.560
+E ele é muito parecido com a authorization code,
+
+132
+00:08:10.860 --> 00:08:14.120
+a gente consegue implementar aquela política lá do nonce,
+
+133
+00:08:14.260 --> 00:08:19.220
+do state parent, apesar de elas não serem tão efetivas,
+
+134
+00:08:20.200 --> 00:08:24.420
+porque uma vez que a responsabilidade está toda ali no browser,
+
+135
+00:08:24.760 --> 00:08:27.720
+você pode fazer injeções de código.
+
+136
+00:08:27.860 --> 00:08:30.320
+Eu coloquei essa explicação toda aqui
+
+137
+00:08:30.620 --> 00:08:35.120
+para vocês poderem entender um pouquinho melhor,
+
+138
+00:08:35.260 --> 00:08:39.020
+porque se eu estou no endereço com uma SPA,
+
+139
+00:08:39.360 --> 00:08:41.420
+eu posso fazer uma injeção de código ali,
+
+140
+00:08:41.560 --> 00:08:44.200
+eu posso mudar totalmente como funciona
+
+141
+00:08:44.920 --> 00:08:49.000
+essas questões aí do próprio state parent, do nonce, etc.
+
+142
+00:08:49.120 --> 00:08:51.120
+Elas não vão adiantar muita coisa,
+
+143
+00:08:51.460 --> 00:08:54.000
+porque se a minha aplicação está do lado back-end,
+
+144
+00:08:54.000 --> 00:08:55.440
+eu tenho controle sobre o código.
+
+145
+00:08:55.560 --> 00:08:58.500
+Se está no front-end, eu não tenho controle.
+
+146
+00:08:59.640 --> 00:09:02.540
+Uma extensão instalada no browser, qualquer outra coisa,
+
+147
+00:09:02.800 --> 00:09:05.440
+pode fazer uma mudança ali no código
+
+148
+00:09:05.660 --> 00:09:08.640
+e conseguir capturar tudo isso aqui, etc.
+
+149
+00:09:09.040 --> 00:09:10.040
+Show de bola.
+
+150
+00:09:10.160 --> 00:09:14.900
+Então, como nós vamos ter que construir uma aplicação front-end,
+
+151
+00:09:15.260 --> 00:09:17.560
+eu quero criar aquela aplicação React,
+
+152
+00:09:17.700 --> 00:09:19.600
+eu não quero focar React nesse momento
+
+153
+00:09:19.740 --> 00:09:22.540
+para poder formalizar uma autenticação com o Kikoku,
+
+154
+00:09:22.600 --> 00:09:24.600
+eu só quero que você pegue a ideia.
+
+155
+00:09:24.880 --> 00:09:27.200
+Então, vai ser legal que a gente vai acabar criando
+
+156
+00:09:28.240 --> 00:09:30.980
+a autenticação com esse fluxo sem utilizar nada.
+
+157
+00:09:31.100 --> 00:09:34.540
+A gente vai utilizar o mais básico, React Router com React.
+
+158
+00:09:34.740 --> 00:09:36.980
+Eu não quero adicionar nenhuma lib, nada.
+
+159
+00:09:37.100 --> 00:09:39.340
+Tem o Kikoku.js que pode ser usado,
+
+160
+00:09:39.640 --> 00:09:42.540
+mas a gente precisa entender os fluxos
+
+161
+00:09:42.680 --> 00:09:46.440
+para, de fato, solidificar essa base que a gente está aqui no curso
+
+162
+00:09:46.580 --> 00:09:48.040
+para poder aprender, de fato,
+
+163
+00:09:48.180 --> 00:09:51.080
+como que funcionam esses fluxos de autenticação,
+
+164
+00:09:51.180 --> 00:09:53.420
+como que a gente se protege e etc.
+
+165
+00:09:53.740 --> 00:09:55.440
+Então, vamos seguir na nossa saga.
+
+166
+00:09:55.580 --> 00:09:56.940
+É isso aí e até a próxima.
+

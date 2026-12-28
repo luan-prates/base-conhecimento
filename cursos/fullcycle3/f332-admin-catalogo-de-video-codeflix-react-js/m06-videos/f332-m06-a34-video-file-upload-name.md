@@ -1,0 +1,49 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - React.js (Front-end)"
+modulo: "Videos"
+aula: 34
+titulo: "Video File Upload Name"
+duracao: "09:18"
+status: transcrita
+conteudo_id: 10375
+video_id: "9e3a5047-087b-4154-97ff-efda92a2a336"
+temas: []
+---
+
+# Video File Upload Name
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - React.js (Front-end)](../f332-admin-catalogo-de-video-codeflix-react-js.md) › [Videos](f332-m06-videos.md)
+
+← [Video File Upload Form](../m06-videos/f332-m06-a33-video-file-upload-form.md) · [Upload Accordion](../m07-upload/f332-m07-a01-upload-accordion.md) →
+
+## Transcrição
+
+**[00:00]** Fala pessoal, como é que vocês estão? Espero que vocês estejam muito bem, eu estou muito bem, sejam muito bem-vindos, sejam muito bem-vindas a mais uma das nossas aulas. Então, pessoal, vamos dar aqui a finalização do nosso formulário de vídeo, né? Faltam pequenas coisas aqui que a gente vai estar melhorando agora no nosso... no nosso input aqui, que está recebendo os arquivos, só para deixar um pouco melhor. E aí, logo em seguida, a gente já começa a trabalhar com a parte de uploads em si, que é o que está faltando para a gente finalizar essa parte estrutural aqui do CodeFlix, que vai fechar esse ciclo para a gente, né? Depois a gente tem questão de autenticação, vocês vieram perguntando muito nos fóruns, né? Sobre como é que a gente faz o redirect, como é que a gente faz esse tipo de coisa, e a gente vai endereçar tudo, tá bom? Então, só lembrando, manda lá suas dúvidas, porque é muito importante, e é bem legal interagir com vocês, então todas as dúvidas que estão aparecendo nos fóruns, nas minhas redes sociais, a gente está encaixando nos vídeos, a gente está respondendo com o maior carinho, cuidado possível, então vem aqui comigo que a gente vai agora fazer uma modificação agora nesse input de upload, beleza? Então, bora lá.
+
+**[01:05]** Olha só, aqui está a nossa aplicação, lindo, maravilhosa, tá? A gente já tem aqui a habilidade de trazer arquivos da nossa galeria, seja vídeo, seja imagem. O que eu quero fazer agora é melhorar um pouquinho esse comportamento, porque o que a gente precisa, se a gente vier aqui na API, a gente precisa dos nomes desses inputs, né? Então, se eu vier aqui em uma API, puxar os arquivos de vídeo, por exemplo, eu tenho aqui dentro de vídeo, tá? Olha só, eu tenho os arquivos de thumbnail, do banner, do trailer e do vídeo, tá? E dependendo da API que você estiver fazendo, pode ser que a gente tenha adicionado mais campos também, né?
+
+**[01:51]** No caso, a diferença é que aqui, quando você salva no servidor, ele vai te retornar a URL, quando você estiver mandando esses arquivos, a gente vai mandar o nome do campo, que eu quero editar. Então, tem essa dinâmica que a gente vai fazer agora também, e para isso é importante que a gente modifique um pouquinho o nosso file upload ali, para que ele também entenda o nome do campo. E o nome do campo é relevante para o formulário, então, sabendo disso, vamos aqui, vamos modificar o nosso código. Eu vou começar aqui no create, tá bom? E olha só, aqui é como ficou da última vez, tá? E uma das primeiras coisas que eu queria fazer é entender qual é o tipo que eu vou ter que passar, tá? Nosso arquivo aqui, ele não vai mais ser só files, né? Por enquanto, a gente está no array de files, mas eu quero ter um nome também.
+
+**[02:37]** E para ser honesto, na verdade, eu quero ter um array onde cada campo eu vou ter um arquivo, né? Então, eu vou querer melhorar isso também. Na minha aplicação aqui, é importante que cada campo só tenha um arquivo, então, eu só vou ter um thumbnail, eu só vou ter um vídeo, eu só vou ter um trailer e eu só vou ter um banner. Então, sabendo disso, vamos montar um tipo aqui, super simples, tá? Primeiro passo que a gente vai fazer, e o tipo eu vou pensar que eu vou chamar ele de type, eu vou chamar de file object. E aqui ele vai ter um nome, que vai ser do tipo string, e logo em seguida eu vou passar o file, que vai ser do tipo file. Olha só, é uma pequena modificação, super simples. Então, só isso, eu vou botar um export aqui, na verdade, eu vou vir aqui em type vídeo e eu vou adicionar ele aqui, porque a gente vai utilizar ele também no edit.
+
+**[03:31]** Belezinha. Feito isso, a gente vai modificar algumas coisas. A primeira coisa que eu vou modificar é esse hook aqui, que agora ele vai ser do tipo file object array. Então, ele vai ser um array de objeto que contém um nome e um arquivo. Com isso, eu vou simplificar o meu handle.addFile, que eu não vou mais precisar fazer essa validação aqui. No caso, eu vou até deletar isso aqui tudo e a gente vai criar dessa forma. Eu vou ter um nome e um arquivo sendo passado por esse handle.addFile e aí aqui eu simplesmente vou chamar o meu setSelectedFiles concatenando o meu estado anterior com o meu novo objeto.
+
+**[04:16]** Então, passando um novo objeto ali para o meu array. Com isso, eu também vou fazer uma pequena modificação aqui agora no remove, porque ele vai receber o nome com string e a gente vai selecionar, vai remover essa seleção baseada no nome. Show de bola. Com isso, vocês vão ver que o nosso formulário aqui agora ele vai ficar enchendo o saco, ele não vai mais deixar passar. Por quê? Porque esses tipos estão obsoletos. Sabendo disso, a gente vai dar aqui uma mudada nesses nossos tipos. E a primeira coisa que a gente vai fazer, eu vou passar aqui por enquanto a assinatura completa do addFile e isso já vai me deixar, eu posso até tentar vir aqui, por exemplo, e copiar logo isso tudo.
+
+**[05:02]** Porque é basicamente o que a gente vai estar aqui passando. Passando. E aqui a gente importa o FileObject e o meu retorno é void. Show de bola. No outro, eu vou ter o meu remove, que vai ser o string. Então, tudo certo por enquanto. Tudo certo aqui. E o que eu vou fazer aqui que é bem interessante, eu já tenho acesso aqui ao meu arquivo dentro desse meu callback. O que eu vou fazer, eu vou adicionar handles dentro do formulário em si para tratar cada caso. Porque aí eu deixo o domínio seguro em relação a essa função aqui. Então, eu vou estar passando apenas informações que são relevantes e são reaproveitadas dentro do meu formulário para os campos.
+
+**[05:48]** Com isso, a gente pode vir aqui e criar os nossos handles. Por exemplo, eu vou adicionar o do Thumbnail. E aqui a gente vai ter uma função. Então, const. Vou até colar aqui para agilizar. Agilizar. E a única coisa que eu vou fazer é chamar o nosso handle.addFile passando o nome Thumbnail e o file. Aí eu posso vir aqui e adicionar também um de remove. Então, a gente vai ter aqui um remove. Show de bola. Pra que isso é importante, Victor? Porque aqui agora a gente vai ter o nosso dentro do Thumbnail. Eu posso passar só o handle.addThumbnail e aqui eu posso passar o handle.removeThumbnail. Olha só que legal. E aí, mesma coisa para os outros. Então, todos os outros a gente vai fazer da mesmíssima forma.
+
+**[06:35]** Nada vai ser diferente. Eu vou copiá-los aqui porque eu já tenho eles prontos. Então, só lembrando aí para você. Esse carinha já existe, então a gente não precisa mais adicioná-lo. Vou vir aqui. Olha só. Só lembrando aí para você que é simplesmente uma função para deixar o código mais limpo, fácil de testar. Onde a gente está passando um arquivo tipo file e está chamando o callback aqui. Então, para todos esses casos aqui, a gente pode substituí-los de uma maneira bem mais simples agora e modificá-los de acordo. Então aqui, olha só, eu vou ter um handle. Aqui, no meu caso, eu já tenho o do Thumbnail. Esse outro aqui não vai ser um Thumbnail. Então, até para isso, a gente poderia melhorar aqui outra coisa importante também. Aqui eu posso chamar de Thumbnail e aqui eu posso adicionar outra legenda, por enquanto, do Banner.
+
+**[07:29]** E aí a gente chama aqui, no caso, o nosso HandleAddBanner e aqui o RemoveBanner. Olha só. Perfeito. Mesma coisa para o vídeo. Aqui a gente pode chamar isso de vídeo e aqui eu posso chamar ele de Tailor. E aí, quando eu vier aqui, eu vou adicionar o meu vídeo e quando eu vier aqui, eu estou removendo o meu vídeo. Olha só que legal. Mesma coisa para o meu Trailer. E aí, com isso, os nossos tipaginões estão corretos e agora o nosso formulário em si está um pouco mais aplicativo. E, Vitor, qual o resultado final disso? Por que você fez isso? A gente está logando os nossos arquivos selecionados, os Selected Files, então, para cada arquivo, agora que eu fizer um Upload, vamos dizer esse aqui, por exemplo, eu tenho acesso ao nome e ao objeto em si, o FileObject, que vai ser o objeto que a gente vai estar mandando para a API.
+
+**[08:30]** Então, ficou mais simples, ficou mais fácil de testar e ficou mais explicativo para o usuário que estiver acessando esse formulário também, porque aqui, agora, cada campo tem a sua descrição. Beleza? Então é isso, pessoal. Espero que você tenha gostado dessa aula. Se ficou alguma dúvida, manda aí. É muito importante a sua dúvida para mim e para você. E fala se você está gostando dos vídeos. A gente está botando muito empenho para que vocês tenham uma experiência melhor e a melhor experiência possível sempre. Então, olha, a gente vai ter aqui vários pontos ainda que a gente vai percorrer de Performance, de Autenticação, de Segurança, de Deployment, de CI. Mas, para isso, é muito importante que você que está assistindo esse vídeo dê a sua opinião e fale, cara, eu estou gostando disso, putz, eu estou com essa dúvida, porque só assim a gente vai ter essa interação profissional, beleza? Então, eu vou ficando por aqui e eu vejo você no próximo.
+
+**[09:16]** Até mais.
+
+---
+
+← [Video File Upload Form](../m06-videos/f332-m06-a33-video-file-upload-form.md) · [Upload Accordion](../m07-upload/f332-m07-a01-upload-accordion.md) →

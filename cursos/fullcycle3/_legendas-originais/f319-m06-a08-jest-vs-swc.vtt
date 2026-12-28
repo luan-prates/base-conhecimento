@@ -1,0 +1,362 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.360
+Olá pessoal, tudo bem? Eu estou gravando esse vídeo aqui para a gente compartilhar
+
+2
+00:00:07.360 --> 00:00:12.000
+algo extremamente importante, tá? Eu não sei se você percebeu no vídeo anterior nós
+
+3
+00:00:12.000 --> 00:00:20.720
+tivemos um comportamento muito maluco aqui que me deixou pensativo na hora que isso aconteceu,
+
+4
+00:00:20.720 --> 00:00:26.600
+tá? Que é o seguinte, quando a gente mudou a assinatura do nosso order item aqui, o que
+
+5
+00:00:26.600 --> 00:00:31.760
+aconteceu no final das contas? O meu VSCode na hora ele apontou o erro, né? Porque o
+
+6
+00:00:31.760 --> 00:00:37.180
+TypeScript ele fez a nossa verificação. O grande ponto é que quando eu cheguei e eu
+
+7
+00:00:37.180 --> 00:00:41.960
+rodei um NPM test aqui para mim, e a gente vai rodar aqui, você vai perceber o que vai
+
+8
+00:00:41.960 --> 00:00:50.200
+acontecer, ele deu um erro na realidade, mas se você perceber aqui, né? Lá no vídeo
+
+9
+00:00:50.200 --> 00:00:55.280
+ele passou porque ainda estava passando agora porque a gente mudou o algoritmo, mas se você
+
+10
+00:00:55.280 --> 00:01:02.920
+perceber esse teste ele está sendo executado, tá? E ele está recebendo um valor, ele tentou
+
+11
+00:01:02.920 --> 00:01:09.360
+trabalhar aqui e tudo mais, então se você perceber no meio de toda essa história, isso
+
+12
+00:01:09.360 --> 00:01:15.400
+aqui tinha que ter dado um erro grande, um erro forte que essa parada nem fosse executar,
+
+13
+00:01:15.400 --> 00:01:22.000
+porque isso foi executado no vídeo anterior e ele passou e isso é muito grave, por quê?
+
+14
+00:01:22.200 --> 00:01:31.600
+Hoje aqui eu estou verificando isso porque eu vi aqui no meu VSCode, mas e se eu não
+
+15
+00:01:31.600 --> 00:01:37.920
+tivesse visto isso no VSCode? E se tivesse na minha pipeline CICD? Eu poderia estar deixando
+
+16
+00:01:37.920 --> 00:01:44.400
+um teste que não era para passar, passando. E aí eu fiquei pensando, pô, aonde que está
+
+17
+00:01:44.400 --> 00:01:48.800
+esse problema no final das contas? O grande ponto é o seguinte, a gente está utilizando
+
+18
+00:01:48.800 --> 00:01:56.480
+o SWC para compilar e trabalhar de uma forma muito mais rápida todo o nosso processo.
+
+19
+00:01:56.480 --> 00:02:03.120
+O nosso grande ponto é que o SWC não faz checagem de sintaxe, etc, do TypeScript, porque
+
+20
+00:02:03.120 --> 00:02:10.360
+ele é só o compilador naquele momento, tá? E por conta disso ele gera o JavaScript daquilo
+
+21
+00:02:10.360 --> 00:02:15.880
+e você sabe, né galera? O JavaScript enfia tudo que vai e ele tenta fazer as maluquices
+
+22
+00:02:15.880 --> 00:02:21.800
+dele, legal? Então o que a gente precisa? A gente precisa de alguma forma fazer com
+
+23
+00:02:21.800 --> 00:02:28.760
+que a gente tenha essa verificação para que esse cara não passe, legal? Uma das formas
+
+24
+00:02:28.760 --> 00:02:33.680
+para a gente fazer isso, se você pensar, eu vou deixar dessa forma aqui, é você fazer
+
+25
+00:02:33.680 --> 00:02:40.160
+o seguinte, se você olhar aqui na pasta NodeModules, aqui nossa, você vai ver que a gente tem
+
+26
+00:02:40.160 --> 00:02:45.720
+um ponto bin e você vai ver que eu tenho um camarada que é o TSC. O TSC basicamente
+
+27
+00:02:45.720 --> 00:02:52.760
+é o TypeScript que vai rodar ali pra gente. E o TSC aqui, esse cara iria compilar o meu
+
+28
+00:02:52.760 --> 00:02:57.920
+projeto, mas o que eu posso fazer aqui? Eu posso dar um no, menos, menos, no, emit. E
+
+29
+00:02:57.920 --> 00:03:02.120
+o menos, menos, no, emit, o que que ele vai fazer? Ele vai fazer a verificagem, a checagem
+
+30
+00:03:02.120 --> 00:03:08.480
+dos tipos, tá? Mas não vai compilar, ele não vai gerar os arquivos, né? Então basicamente
+
+31
+00:03:08.480 --> 00:03:14.040
+é algo que vai rodar e ele vai fazer essa verificação e aqui, de cara, ele já viu
+
+32
+00:03:14.040 --> 00:03:19.000
+que estava esperando cinco argumentos e pegou dois argumentos, tá? Então aqui, simplesmente
+
+33
+00:03:19.000 --> 00:03:23.680
+ele não dá mole, tá? Esse TSC não dá mole. Então qual que é a nossa ideia? É
+
+34
+00:03:23.680 --> 00:03:29.820
+a gente rodar o npm test, tá? E fazer com que a gente rode o TSC pra ele fazer essa
+
+35
+00:03:29.820 --> 00:03:34.480
+verificação e depois em seguida o jest, tá? Essa que é a nossa ideia. Então como
+
+36
+00:03:34.480 --> 00:03:41.800
+que a gente pode fazer? Vamos lá. Se nós pegarmos aqui o nosso package .json, tá?
+
+37
+00:03:41.800 --> 00:03:47.280
+Nós temos aqui a parte de teste, tá? Então, em tese, o que que eu poderia fazer? Eu poderia
+
+38
+00:03:47.280 --> 00:03:59.280
+dar um node modules aqui pra gente, .bin, barra TSC, menos, menos, no, emit, tá? E
+
+39
+00:03:59.280 --> 00:04:06.360
+rodar duas vezes aqui, né, o 2e comerciais aqui pra ele rodar isso e depois rodar o
+
+40
+00:04:06.360 --> 00:04:12.200
+jest aqui pra gente, legal? Porém, fica meio feião assim dessa forma. Pelo menos na minha
+
+41
+00:04:12.200 --> 00:04:16.560
+opinião, não é errado, entendeu? Mas eu não gosto muito dessa forma, tá? Então
+
+42
+00:04:16.560 --> 00:04:19.940
+o que que você pode fazer? Você pode fazer algo mais ou menos dessa forma. Você pode
+
+43
+00:04:19.940 --> 00:04:26.640
+chegar aqui e colocar TSC e aqui colocar TSC. O que que isso significa? Significa o seguinte,
+
+44
+00:04:26.640 --> 00:04:35.480
+que quando eu der um npm run TSC, ele vai chamar o TSC que tá na node modules, entendeu?
+
+45
+00:04:35.480 --> 00:04:43.320
+Então esse aí é o grande ponto. Então toda vez que eu der um npm run TSC, ele vai chamar
+
+46
+00:04:43.320 --> 00:04:50.480
+o TSC do node modules. E então, por conta disso, o que que a gente pode fazer simplesmente?
+
+47
+00:04:50.480 --> 00:05:01.160
+Eu posso chegar aqui e dar um npm run TSC, porque esse TSC aqui é o comando desse TSC
+
+48
+00:05:01.160 --> 00:05:05.960
+que tá chamando o TSC no node modules. Espero que eu tenha sido claro aqui pra você, tá?
+
+49
+00:05:05.960 --> 00:05:13.800
+Mas pensa que esse cara aqui poderia ser a abc. Aqui eu ia colocar abc. E quando eu rodasse
+
+50
+00:05:13.800 --> 00:05:18.840
+o abc, ele ia executar o TSC que tá no meu node modules. Só pra não ficar abc alguma
+
+51
+00:05:18.840 --> 00:05:25.640
+coisa estranha, eu chamei com o mesmo nome. É basicamente isso aqui. Porém, o npm run
+
+52
+00:05:25.640 --> 00:05:30.820
+TSC, ele vai precisar pegar esse parâmetro. Ele tem dificuldade pra pegar esse parâmetro.
+
+53
+00:05:30.820 --> 00:05:35.080
+Então pra isso você vai ter que colocar dois tracinhos aqui antes. Então vai ser essa
+
+54
+00:05:35.080 --> 00:05:43.240
+pegada aqui. E agora, o que que acontece? Quando eu rodar, vamos lá, quando eu rodar
+
+55
+00:05:43.240 --> 00:05:53.080
+aqui npm test, olha só o que que vai acontecer. Ele vai dar logo esse erro que a gente tava
+
+56
+00:05:53.080 --> 00:05:59.440
+esperando. Vamos voltar esse cara aqui, vamos dar um ctrl z aqui. E agora a gente tem que
+
+57
+00:05:59.440 --> 00:06:05.880
+rodar. Vamos ver se vai funcionar essa pegada aqui agora, galera. Olha só, npm test, ele
+
+58
+00:06:05.880 --> 00:06:11.680
+vai rodar o TSC, vai fazer a verificação e depois em seguida aqui ele já vai rodar
+
+59
+00:06:11.680 --> 00:06:18.800
+o meu teste. Então é basicamente isso que ele acaba fazendo. E agora passou e eu tenho
+
+60
+00:06:18.800 --> 00:06:26.240
+mais segurança em relação ao que eu tô fazendo. Porém, o mundo é uma caixinha
+
+61
+00:06:26.240 --> 00:06:30.800
+de surpresas. Por que que eu tô dizendo isso? Porque é o seguinte, se você perceber, eu
+
+62
+00:06:30.800 --> 00:06:40.080
+tô utilizando esse pluginzinho aqui que ele faz com que eu consiga rodar somente um teste.
+
+63
+00:06:40.080 --> 00:06:44.680
+Então se eu der um run aqui, eu rodo somente esse teste. E se você olhar esse cara que
+
+64
+00:06:44.680 --> 00:06:53.640
+eu tô rodando aqui, ele tá executando o jest. Ele não tá passando pra esse nosso
+
+65
+00:06:53.640 --> 00:07:02.160
+teste. E eu preciso mudar esse comportamento pra eu não correr o risco de quando eu clicar,
+
+66
+00:07:02.160 --> 00:07:09.040
+ele não fazer a nossa validação. Então é por conta disso que eu vou fazer o seguinte,
+
+67
+00:07:09.040 --> 00:07:14.640
+se você estiver usando Visual Studio Code. Se você não tiver, aí você pode pensar e utilizar
+
+68
+00:07:14.640 --> 00:07:19.280
+na sua ideia. Não sei nem se você tem esse pluginzinho aqui que nos ajuda. Então o que
+
+69
+00:07:19.280 --> 00:07:27.480
+que você pode fazer? No Mac você vai em Code Preference, e depois Settings, e quando é no
+
+70
+00:07:27.480 --> 00:07:34.960
+Windows, se eu não me engano, é no File Preference. Então você vai em Settings, e aqui no Settings eu
+
+71
+00:07:34.960 --> 00:07:40.520
+vou em Workspace pra que isso rode apenas nesse projeto. Então não é pra todo o meu
+
+72
+00:07:40.520 --> 00:07:48.840
+usuário, é pra esse projeto. E agora eu vou digitar aqui Jest. E no Jest ele vai aparecer
+
+73
+00:07:48.840 --> 00:07:53.840
+uma opção aqui, Jest Command. E qual que é o comando que eu vou colocar aqui? Eu vou
+
+74
+00:07:53.840 --> 00:08:01.720
+colocar um npm test aqui pra mim. E agora vamos ver se essa parada funciona. Então
+
+75
+00:08:01.720 --> 00:08:12.200
+eu vou dar um run aqui, e olha só, ele tá rodando somente nessa função, tá vendo?
+
+76
+00:08:12.200 --> 00:08:19.920
+E utilizando o nosso, usando o tsc da forma como a gente colocou. E dessa forma tudo funciona
+
+77
+00:08:19.920 --> 00:08:29.240
+bemzinho aqui pra gente. Por conta disso, você vai perceber que ele gera um arquivinho
+
+78
+00:08:29.240 --> 00:08:37.200
+.vscode, porque é a configuração do vscode nesse projeto. E aqui você vai ver o settings.json,
+
+79
+00:08:37.200 --> 00:08:43.400
+você vai ver aqui que o JestRunner, JestCommand é npm test. Então somente pra deixar você
+
+80
+00:08:43.400 --> 00:08:49.240
+ciente do que ele acabou gerando aqui no seu projeto. Esse dist aqui, que ele gera toda
+
+81
+00:08:49.240 --> 00:08:57.200
+hora, é o build-info, porque a gente tá trabalhando com TypeScript no formato incremental.
+
+82
+00:08:57.200 --> 00:09:04.320
+Então toda vez ele roda pra ele não ter que compilar tudo toda vez, etc. No nosso
+
+83
+00:09:04.320 --> 00:09:09.520
+caso galera, eu acho que se bobear a gente nem precisaria trabalhar de forma incremental
+
+84
+00:09:09.520 --> 00:09:17.320
+e tudo mais, mas tudo bem. Eu acho que a grande sacada é essa. Então agora a gente tá com
+
+85
+00:09:17.320 --> 00:09:23.720
+mais tranquilidade, que os nossos testes eles estão passando, que a sintaxe tá sendo feita,
+
+86
+00:09:23.720 --> 00:09:29.880
+então a gente pode confiar nos tipos do TypeScript. Algo que com JavaScript é muito
+
+87
+00:09:29.880 --> 00:09:34.760
+mais complicado. Esse tipo de coisa que a gente pegou agora aqui, seria muito, mas muito
+
+88
+00:09:34.760 --> 00:09:38.980
+mais difícil a gente pegar se a gente estivesse trabalhando com JavaScript puro. Legal? Então
+
+89
+00:09:38.980 --> 00:09:43.800
+essa era a dica que eu queria passar. Espero que você tenha aprendido. Eu aprendi bastante
+
+90
+00:09:43.800 --> 00:09:48.440
+nessa história aqui também. Um grande abraço pra você e até o nosso próximo vídeo.
+

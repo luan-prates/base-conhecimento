@@ -1,0 +1,606 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.920
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:05.780 --> 00:00:14.000
+E bom, na aula de hoje a gente vai implementar o handler dos eventos que chegam do Kafka.
+
+3
+00:00:16.940 --> 00:00:28.740
+Esses eventos a gente vai fazer um pouco uma junção de padrões por assim dizer, então a gente vai ter o handler e vamos implementar um
+
+4
+00:00:28.740 --> 00:00:35.660
+esquema de observer, tá bom? Então vamos lá, o que a gente vai fazer? Aqui a gente já tem um
+
+5
+00:00:35.660 --> 00:00:45.600
+signup mediator que é um mediator que faz a mediação entre alguns casos de uso e um gateway.
+
+6
+00:00:52.100 --> 00:00:52.240
+A gente vai fazer um esquema parecido só para facilitar a nossa lógica.
+
+7
+00:00:55.100 --> 00:00:56.520
+Então, a gente vai ter aqui um domain.
+
+8
+00:00:59.020 --> 00:01:06.040
+Na verdade, vamos ter um event mediator, que vai ser o manager, o gestor desses eventos que estão chegando.
+
+9
+00:01:07.780 --> 00:01:12.680
+Então, ele vai receber basicamente um public,
+
+10
+00:01:14.680 --> 00:01:18.420
+ele não tem retorno, ele é void,
+
+11
+00:01:19.000 --> 00:01:21.260
+ele que vai saber como tratar as coisas,
+
+12
+00:01:22.260 --> 00:01:39.800
+e ele recebe, vamos 20 meses ele vai precisar do paris final
+
+13
+00:01:39.800 --> 00:01:45.840
+event que event repository porque a gente vai precisar
+
+14
+00:01:45.840 --> 00:01:47.480
+gestionar esse cara
+
+15
+00:01:47.480 --> 00:01:52.080
+e ele vai injetar
+
+16
+00:01:52.080 --> 00:01:53.000
+também um outro
+
+17
+00:01:53.000 --> 00:01:55.460
+cara que a gente vai criar já já.
+
+18
+00:01:55.700 --> 00:01:58.100
+Então, basicamente o que ele faz?
+
+19
+00:01:58.260 --> 00:01:59.620
+Então ele recebe esse cara,
+
+20
+00:02:00.060 --> 00:02:02.360
+ele busca event repository
+
+21
+00:02:02.360 --> 00:02:02.960
+ponto
+
+22
+00:02:02.960 --> 00:02:10.800
+all events of aggregate ele busca event repository. allEventsOfAggregate
+
+23
+00:02:10.800 --> 00:02:20.560
+a gente nem tem esse cara né, event of id, então message.eventId
+
+24
+00:02:20.560 --> 00:02:27.120
+eu preciso criar esse cara create method
+
+25
+00:02:27.120 --> 00:02:37.120
+e também vamos precisar né, porque esse cara vai devolver um final var event
+
+26
+00:02:37.120 --> 00:02:42.120
+o que ele ta retomando?
+
+27
+00:02:42.120 --> 00:02:54.500
+ah ta, ele retorna um event e deixa eu ver se a gente tem public, tem o save, tem o all,
+
+28
+00:02:54.500 --> 00:03:06.000
+a gente não tem realmente esse cara né, então na verdade talvez, vamos trazer para cá.
+
+29
+00:03:09.980 --> 00:03:17.380
+Event of ID é Domain Event e ele é um Option. Então, Event of ID, Final Event ID.
+
+30
+00:03:18.400 --> 00:03:20.660
+Vamos copiar essa query que vai nos ajudar.
+
+31
+00:03:21.840 --> 00:04:05.840
+Então, Select Event Processed Aggregate ID, Aggregate Type, Aggregate Type, Aggregate Date, Aggregate Data. vai nos ajudar então select event processed aggregate id aggregate type event type event date event data aqui. Event ID, event ID, beleza, queryString, query1, rowMapper, e aí ele já deve... opa, a gente precisa do map ainda, né?
+
+32
+00:04:08.420 --> 00:04:10.020
+Ele retorna um outro? Ah, só não tem o string.
+
+33
+00:04:12.400 --> 00:04:12.840
+Beleza, então a gente tá pegando esse evento.
+
+34
+00:04:18.820 --> 00:04:25.800
+E tem um outro método que a gente vai precisar, que é o markAsProcessed. Então, public void mark as processed
+
+35
+00:04:25.800 --> 00:04:28.440
+e
+
+36
+00:04:28.440 --> 00:04:30.760
+novamente vamos ter esse
+
+37
+00:04:30.760 --> 00:04:32.620
+event id aqui também
+
+38
+00:04:32.620 --> 00:04:34.940
+então a diferença
+
+39
+00:04:34.940 --> 00:04:36.380
+é que vai ser um update
+
+40
+00:04:36.380 --> 00:04:37.080
+então
+
+41
+00:04:37.080 --> 00:04:40.700
+update
+
+42
+00:04:40.700 --> 00:04:42.580
+event
+
+43
+00:04:42.580 --> 00:04:44.960
+set processed
+
+44
+00:04:44.960 --> 00:04:50.000
+values update events set processed values
+
+45
+00:04:50.000 --> 00:04:57.000
+na verdade valores não né, igual a true
+
+46
+00:04:57.000 --> 00:05:27.000
+where event id igual a dois pontos id aqui. E aí basicamente if database update igual a zero event-id
+
+47
+00:05:27.000 --> 00:05:35.000
+deixa só eu ver o que a gente estava lançando de exception nos outros casos
+
+48
+00:05:35.000 --> 00:05:45.820
+update-illegal EventWithId
+
+49
+00:05:45.820 --> 00:05:48.600
+Was not found
+
+50
+00:05:48.600 --> 00:05:51.380
+EventWithId
+
+51
+00:05:51.380 --> 00:05:53.080
+Beleza, então
+
+52
+00:05:53.080 --> 00:05:56.260
+Esses dois métodos a gente não tinha
+
+53
+00:05:56.260 --> 00:05:57.200
+Mas
+
+54
+00:05:57.200 --> 00:05:59.940
+Vai ser necessário, tá bom
+
+55
+00:05:59.940 --> 00:06:02.060
+A gente vai precisar deles justamente
+
+56
+00:06:02.060 --> 00:06:02.720
+Pra
+
+57
+00:06:02.720 --> 00:06:07.580
+Pra isso que A gente está fazendo aqui agora,
+
+58
+00:06:07.580 --> 00:06:15.360
+que é conseguir processar esse evento e obter esse evento por identificador.
+
+59
+00:06:15.920 --> 00:06:21.760
+Porque o CDC vai ativar um update, ou melhor, o insert na tabela de eventos,
+
+60
+00:06:21.860 --> 00:06:27.360
+vai trigar o CDC, essec vai cair no nosso listener
+
+61
+00:06:27.360 --> 00:06:29.700
+e aí a gente vai precisar
+
+62
+00:06:29.700 --> 00:06:31.180
+basicamente
+
+63
+00:06:31.180 --> 00:06:34.800
+processar esse cara e depois marcar como updated
+
+64
+00:06:34.800 --> 00:06:36.160
+e é o que o mediator vai fazer
+
+65
+00:06:36.160 --> 00:06:37.140
+então aqui a gente tem
+
+66
+00:06:37.140 --> 00:06:40.360
+a gente tem esse cara
+
+67
+00:06:40.360 --> 00:06:43.320
+então if present
+
+68
+00:06:43.320 --> 00:06:53.600
+event event ponto então, if present event.this.eventRepository.markAsProcessed
+
+69
+00:06:53.600 --> 00:06:58.600
+e aí a gente vai botar isso aqui, ó.
+
+70
+00:07:01.900 --> 00:07:10.040
+FinalVar event id. E aí a gente vai basicamente processar tudo.
+
+71
+00:07:11.400 --> 00:07:13.460
+Então a gente vai processar esse cara aqui agora.
+
+72
+00:07:17.000 --> 00:07:17.640
+Beleza.
+
+73
+00:07:17.960 --> 00:07:19.460
+Esse cara aqui a gente não precisa.
+
+74
+00:07:19.660 --> 00:07:23.240
+A gente pode receber já o event id direto, na verdade.
+
+75
+00:07:24.600 --> 00:07:27.000
+O mediator não precisa conhecer da mensagem
+
+76
+00:07:27.680 --> 00:07:34.680
+que vem do Kafka. Então, lá no Kafka, agora a gente insere esse cara. Então, lá no nosso
+
+77
+00:07:38.040 --> 00:07:50.000
+Kafka event cvc listener, agora a gente tem que mocar, a gente vai precisar do nosso event mediator aqui
+
+78
+00:07:50.000 --> 00:08:06.280
+beleza, final, objects.requiresNoNull
+
+79
+00:08:09.120 --> 00:08:09.340
+mediate passando
+
+80
+00:08:12.440 --> 00:08:17.440
+o nosso message payload .after.eventid
+
+81
+00:08:17.440 --> 00:08:19.740
+e esse cara aqui a gente até pode colocar
+
+82
+00:08:20.600 --> 00:08:23.440
+finalvar, porque eu acho que a gente usa aqui
+
+83
+00:08:23.740 --> 00:08:33.000
+processing event finalvar, que eu acho que a gente usa aqui, processing events, e colocando ele aqui.
+
+84
+00:08:33.000 --> 00:08:38.000
+Beleza, então quando receber uma nova mensagem, a gente vai já chamar esse mediate direto,
+
+85
+00:08:38.000 --> 00:08:49.600
+mediate vai buscar ele no repositório, se for presente, ele vai... aqui tem até um where else, a gente pode até utilizar o where else
+
+86
+00:08:55.240 --> 00:09:10.140
+para adicionar algum log, por exemplo. A gente pode colocar aqui, privacy static final logger, opa, logger, log igual a logger factory ponto
+
+87
+00:09:10.140 --> 00:09:26.800
+get event mediator e a gente log aqui ó, log ponto warn event with id event not found
+
+88
+00:09:29.200 --> 00:09:31.200
+event id
+
+89
+00:09:32.400 --> 00:09:34.400
+event id
+
+90
+00:09:35.040 --> 00:09:40.160
+E aí a gente vai processar aqui, né? Beleza, e aqui a gente já importou, então lá no nosso Kafka
+
+91
+00:09:41.760 --> 00:09:44.160
+É event, como é que chama?
+
+92
+00:10:15.360 --> 00:10:38.000
+É event cdc listener test, agora a gente vai basicamente do nothing when event mediator.mediate actual event.event.id
+
+93
+00:10:38.000 --> 00:10:46.600
+então beleza, isso aqui eu já até posso rodar o teste para garantir que ele vai continuar funcionando e aqui
+
+94
+00:10:46.600 --> 00:10:54.880
+e agora a gente já tem o nosso mediator então o básico a gente já tem a nossa
+
+95
+00:10:54.880 --> 00:11:07.000
+estrutura tá bom então vamos fazer um vamos fazer um teste para o nosso Event Mediator.
+
+96
+00:11:07.000 --> 00:11:13.000
+Vamos colocar aqui ele.
+
+97
+00:11:13.000 --> 00:11:18.000
+Deixa eu ver.
+
+98
+00:11:18.000 --> 00:11:35.680
+Na verdade nem precisa ser, event mediator e o event autodbc repository, ele vai ser o
+
+99
+00:11:35.680 --> 00:11:47.000
+mock, vamos fazer um teste unitário mesmo, injectMocks, só para garantir que ele está funcionando, que é mais do que a gente precisa.
+
+100
+00:11:47.000 --> 00:12:16.160
+Overspond.requiresOnly e aí beleza
+
+101
+00:12:16.160 --> 00:12:26.660
+então expected event id igual a 123l
+
+102
+00:12:26.660 --> 00:12:29.240
+when
+
+103
+00:12:29.240 --> 00:12:31.400
+then
+
+104
+00:12:31.400 --> 00:12:37.140
+mediate expected event id
+
+105
+00:12:37.140 --> 00:12:40.800
+ele é void, né?
+
+106
+00:12:41.520 --> 00:12:42.980
+E aí aqui a gente também precisa
+
+107
+00:12:42.980 --> 00:12:44.400
+moquito.
+
+108
+00:12:44.400 --> 00:12:44.680
+moquito.
+
+109
+00:12:47.140 --> 00:12:50.160
+when event repository.
+
+110
+00:12:50.740 --> 00:12:52.320
+event of id
+
+111
+00:12:52.320 --> 00:12:55.060
+then return
+
+112
+00:12:55.060 --> 00:12:56.560
+optional
+
+113
+00:12:56.560 --> 00:12:59.380
+new create account
+
+114
+00:12:59.380 --> 00:13:02.680
+account created
+
+115
+00:13:02.680 --> 00:13:05.280
+que recebe um
+
+116
+00:13:05.280 --> 00:13:06.320
+Account, então
+
+117
+00:13:06.320 --> 00:13:07.600
+Fixture.
+
+118
+00:13:07.600 --> 00:13:07.820
+.
+
+119
+00:13:07.820 --> 00:13:11.260
+Accounts.john
+
+120
+00:13:11.260 --> 00:13:18.980
+Show de bola
+
+121
+00:13:18.980 --> 00:13:20.200
+E aí then
+
+122
+00:13:20.200 --> 00:13:23.480
+Também vamos precisar do
+
+123
+00:13:23.480 --> 00:13:24.880
+When
+
+124
+00:13:24.880 --> 00:13:28.220
+Mark as processes Ah, tá. Também vamos precisar do when markAsProcessed
+
+125
+00:13:28.220 --> 00:13:34.460
+Na verdade a gente precisa fazer diferente porque
+
+126
+00:13:34.460 --> 00:13:37.640
+do nothing
+
+127
+00:13:37.640 --> 00:13:42.480
+when eventRepository.mark
+
+128
+00:13:42.480 --> 00:14:07.000
+eventRepository.markAsProcessed repository ponto mark as processed beleza e aí then a gente só vai na verdade verify event repository times 1
+
+129
+00:14:07.000 --> 00:14:12.000
+mark as processes
+
+130
+00:14:12.000 --> 00:14:15.000
+então vamos dar o nosso testezinho
+
+131
+00:14:15.000 --> 00:14:19.000
+e o nosso mediator já está testado também
+
+132
+00:14:19.000 --> 00:14:22.000
+retorno aqui
+
+133
+00:14:22.000 --> 00:14:27.760
+ah claro retornou aqui, ó. Ah, claro.
+
+134
+00:14:28.240 --> 00:14:29.600
+Extends Unity Test.
+
+135
+00:14:31.520 --> 00:14:32.220
+Ele já
+
+136
+00:14:32.220 --> 00:14:33.160
+configura o Moquito.
+
+137
+00:14:34.800 --> 00:14:35.700
+Show de bola. Então, o nosso
+
+138
+00:14:35.700 --> 00:14:37.920
+Event Mediator já está testado.
+
+139
+00:14:38.780 --> 00:14:40.040
+Já implementamos
+
+140
+00:14:40.040 --> 00:14:41.920
+ele, já corrigimos o nosso Kafka.
+
+141
+00:14:42.080 --> 00:14:43.960
+Agora, a gente vai fazer, dentro
+
+142
+00:14:43.960 --> 00:14:45.440
+do Mediator, na verdade, o padrão Observer. Por quê? Porque a gente nosso Kafka agora a gente vai fazer dentro do mediator, na verdade
+
+143
+00:14:45.440 --> 00:14:47.340
+o padrão observer
+
+144
+00:14:47.340 --> 00:14:48.740
+porque a gente vai ter
+
+145
+00:14:48.740 --> 00:14:50.540
+a gente vai tratar um domain
+
+146
+00:14:50.540 --> 00:14:52.920
+a gente vai tratar um domain event
+
+147
+00:14:52.920 --> 00:14:55.600
+e a gente pode ter múltiplos handles para aqueles
+
+148
+00:14:55.600 --> 00:14:56.440
+domain events
+
+149
+00:14:56.440 --> 00:14:59.140
+então por isso que a gente vai implementar
+
+150
+00:14:59.140 --> 00:15:01.640
+os observers, o padrão observer
+
+151
+00:15:01.640 --> 00:15:03.440
+na próxima aula
+

@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Arquitetura baseada em microsserviços"
+modulo: "Microsserviço WalletCore"
+aula: 7
+titulo: "Testando caso de uso"
+duracao: "08:49"
+status: transcrita
+conteudo_id: 9646
+video_id: "ca71370f-0d50-4bf6-9d44-7ef404b049fc"
+temas: []
+---
+
+# Testando caso de uso
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Arquitetura baseada em microsserviços](../f324-arquitetura-baseada-em-microsservicos.md) › [Microsserviço WalletCore](f324-m08-microsservico-walletcore.md)
+
+← [Criando UseCase CreateClient](../m08-microsservico-walletcore/f324-m08-a06-criando-usecase-createclient.md) · [Criando CreateAccountUseCase](../m08-microsservico-walletcore/f324-m08-a08-criando-createaccountusecase.md) →
+
+## Transcrição
+
+**[00:00]** Bom, pessoal, a gente já criou o nosso caso de uso agora aqui, mas vamos testar essa parada porque a gente escreveu muito código e daí a gente começa a ficar um pouco mais inseguro. Então vou clicar aqui, ó, create client-test.go, legal, vamos criar o nosso pacote e agora a gente vai testar esse camarada. Vamos lá. Seguinte, a gente tem uma situação aqui, pessoal, que a gente tem que pensar bem. Como que a gente vai testar esse nosso client se a gente não vai conseguir salvar os dados no banco de dados? Porque esse save nosso aqui é simplesmente uma interface. Essa que é a grande pergunta. Nesse nosso caso, a gente vai testar esse nosso processo de forma de unidade. O que que é o teste de unidade aqui, galera? A gente quer testar esse cara. A gente não quer testar o save no banco de dados, tá? Porque salvar o banco de dados, no final das contas, é uma outra operação, entende? Ela só está sendo utilizada aqui, mas eu quero testar o comportamento desse meu execute, entendeu? Eu não quero testar o banco de dados, eu quero testar o comportamento, inclusive esse comportamento aqui de save, mas esse save não precisa ser
+
+**[01:40]** real, tá? Então eu posso, por exemplo, fingir que esse save funciona. E como que eu consigo fazer isso? Através de mocks, tá? Então o que que eu vou fazer? Eu vou criar um tipo aqui chamado client gateway mock, aqui pra mim, tá? E esse mock, o que que ele vai ter? Ele vai ser um mock.mock. O que que é isso, Wesley? Essa nossa biblioteca testify, ela tem um recurso pra nos ajudar com mocks, entendeu? Olha só o que eu vou fazer, eu vou dar a primeira coisa aqui, né? Um go mod tide pra ele baixar a biblioteca. Baixou, tá instalado agora aqui. Como que eu faço esse mock funcionar? Eu tenho que implementar esses dois métodos aqui nesse mock. E é ridiculamente simples, pessoal, é só retornar a ordem dos argumentos.
+
+**[02:35]** Olha só que interessante. Eu vou criar um mock getid, tá? Opa! E esse cara aqui, né? Client mock gateway aqui, o get simplesmente como é que eu tenho que fazer? Eu vou fazer assim, que eu tenho argumentos, e eu tenho que falar assim, olha, foi chamado o id, basicamente é isso. E eu tenho que retornar como um argumento 0, um client, e com o argumento 2, um erro, que vai poder ser manipulado. Você vai entender o que que é ser manipulado, tá? Manipular é que a gente escolhe o resultado que o get vai dar. A gente escolhe o resultado que o save vai dar, ok? E a gente vai poder fazer a mesma coisa com o save, olha só.
+
+**[03:24]** O que que o save faz? Ele salva algo, né? Recebendo um client. Então, ó, recebi como argumento um client. E ele retorna um objeto do tipo erro, como o primeiro parâmetro, só tem um parâmetro de erro, né? Esse 0 aqui é porque esse é o primeiro parâmetro, esse 1 aqui é porque é o segundo parâmetro, o parâmetro do tipo erro, um outro parâmetro do tipo client, tá? Com isso aqui, galera, a gente já criou o mock que a gente estava querendo. E agora a gente simplesmente pode fazer o teste que a gente queria. Olha só, func test create client use case execute, que eu quero testar esse cara, aqui para mim. Como que eu vou fazer para testar esse cara aqui? Primeiramente, eu tenho que ter o meu mock criado, né? Porque vai ser esse cara que eu vou injetar no meu use case, né? Então, esse objeto aqui, a gente vai fingir que é uma conexão com o banco, que vai gravar no banco, né? Que tem o método save. Então, eu vou fazer o seguinte, ó, o nosso mock, ele é um client gateway mock, aqui para gente em branco, legal? E agora a gente vai escolher o comportamento. Olha só, eu vou colocar mock.on, eu vou colocar o seguinte, on save, independente do valor que você passar aqui, ele vai retornar em branco. Por que que eu quero isso? Porque quando eu passar aqui um client, né? Eu poderia até colocar aqui, olha, pode passar um entity.client aqui, né? Alguma coisa desse tipo, mas o que que eu quero? Eu quero fazer o
+
+**[05:11]** seguinte, quando alguém passar um parâmetro para o nosso save, ele vai retornar new, tá? Basicamente é isso que vai acontecer. Então, quando eu dei um save, o erro vai ser em branco, é isso que eu quero fazer. Por quê? Porque essa parte agora, a gente tá fingindo que a gente tá entrando com banco de dados. Quando esse método for executado, aqui dentro, a gente vai retornar um new. Por quê? Porque esse cara é injetado na nossa classe. E por isso que quando a gente está trabalhando com solid, por exemplo, isso é tão importante, né? No último ponto que é o dependency inversion principal, né? Então, o que que acontece agora aqui? Agora que eu já criei o comportamento, eu vou criar um client use case, que é igual a new createClientUseCase, passando o meu mock aqui, né? Ou seja, eu tenho esse cara agora aqui, né? Ou seja, quando esse cara chamar o save, esse save vai ser falso, legal? Agora, o que que eu vou fazer? Eu vou criar uma variável chamada output e erro, porque pode ser um erro, execute e agora que eu escolho o dado de entrada, né? Que vai ser um nome e o e-mail aqui pra gente, legal? Com isso, eu tenho que, não, eu não posso, tá? O que que eu fiz aqui? Bom, com esse resultado, deixa eu só ver uma coisa, output, é isso. Com esse resultado, tá? Eu não posso ter
+
+**[06:51]** erro, tá? O nosso output, ele não pode ser em branco e agora eu vou ter aqui, ó, o ID desse cara também não é em branco e eu vou colocar até assim, ó, assert, pra ficar até mais realista, assert.equal, né? O John Doe é igual ao output.name e o e-mail é esse cara que a gente colocou. Mas, como que eu tenho certeza agora, como que eu consigo espiar que essa nossa função save foi chamada? Eu tenho que garantir que esse cara foi chamado, né? Porque se não, eu não tenho muita certeza que tudo que a minha função, que esse meu execute rodou, rodou de verdade. Então, o que que eu posso fazer?
+
+**[07:41]** Agora, no nosso mock, existe um camarada que é chamado assert expectations e eu passo o T aqui, né? O T do nosso testing e agora ele vai garantir pra gente que o save realmente foi chamado. E eu não sei quantas vezes ele foi chamado, só pode ter sido chamado uma vez, né? Porque a gente só executou ele uma vez. Então, eu vou colocar aqui m.assert number of calls e eu vou colocar que o save foi chamado apenas uma vez. Vou dar um run aqui. Passou o nosso teste, então quer dizer que esse nosso caso de uso já foi pro saco, galera. Já fizemos o nosso caso de uso funcionar, o que significa que se quando a gente for utilizar essa parada, vamos dizer assim, em produção, quando a gente passar realmente um repositório que vá falar com o banco de dados, a gente sabe que o caso de uso está funcionando. Se der algum erro, o problema é a chamada do banco e não o nosso caso de uso. Por isso que dá muito mais tranquilidade quando a gente trabalha com mock desse jeito. Beleza? Um grande abraço e até o nosso próximo vídeo.
+
+---
+
+← [Criando UseCase CreateClient](../m08-microsservico-walletcore/f324-m08-a06-criando-usecase-createclient.md) · [Criando CreateAccountUseCase](../m08-microsservico-walletcore/f324-m08-a08-criando-createaccountusecase.md) →

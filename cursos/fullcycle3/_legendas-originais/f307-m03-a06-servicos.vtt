@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.480
+Bom pessoal, a gente viu um pouco do Cong, o que o Cong pode ajudar a gente, agora é
+
+2
+00:00:07.480 --> 00:00:14.440
+hora de a gente entender os principais elementos de configuração do Cong, o API Gateway lá,
+
+3
+00:00:14.440 --> 00:00:20.280
+então a gente vai entender os principais entidades ali, as principais entidades do
+
+4
+00:00:20.280 --> 00:00:24.000
+Cong API Gateway e a gente vai começar pelos serviços.
+
+5
+00:00:24.000 --> 00:00:29.480
+E o que significa um service no Cong, ou em português serviço?
+
+6
+00:00:29.480 --> 00:00:36.120
+É uma entidade que representa uma API ou micro serviço upstream, um exemplo pode ser
+
+7
+00:00:36.120 --> 00:00:41.540
+um micro serviço de transformação de dados ou uma API de cobrança, no nosso caso aqui
+
+8
+00:00:41.540 --> 00:00:49.320
+a gente vai ter como exemplo de serviço, na verdade, o BEX, aquelas quatro aplicações
+
+9
+00:00:49.320 --> 00:00:57.160
+linhas lá que a gente mostrou no Docker Compose, então só para a gente entender o contexto
+
+10
+00:00:57.160 --> 00:01:02.120
+da execução do serviço, quando a gente fala de serviço do Cong, a gente está falando
+
+11
+00:01:02.120 --> 00:01:09.400
+especificamente do upstream, é o seu back-end, é onde você faz a exposição da sua API
+
+12
+00:01:09.400 --> 00:01:16.200
+lá, que vai ter por exemplo, barra API, barra BEX, então sempre lembre disso, é importante
+
+13
+00:01:16.200 --> 00:01:21.600
+você ter isso mapeado na sua cabeça, que o upstream é sempre o seu back-end, é o
+
+14
+00:01:21.600 --> 00:01:27.920
+seu micro serviço em Java, Go, Node ou qualquer outra linguagem, que tem uma API, que tem
+
+15
+00:01:27.920 --> 00:01:36.240
+um path de API exposto lá, então o Cong aqui é o proxy, então a gente vai configurar
+
+16
+00:01:36.240 --> 00:01:42.880
+o proxy para falar o caminho do upstream na rede, a gente precisa fazer essa configuração,
+
+17
+00:01:42.880 --> 00:01:48.720
+então a gente vai fazer isso usando o Cong, então lembra que a gente falou no nosso
+
+18
+00:01:48.800 --> 00:01:54.960
+Docker Compose que a gente tem alguns serviços lá, o Players, o Championships, o Match,
+
+19
+00:01:54.960 --> 00:02:03.440
+o Batch, o BEX, nesse caso aqui a gente vai fazer a exposição da API de BEX, isso é
+
+20
+00:02:03.440 --> 00:02:10.800
+importante, aqui tem uma API, um caminho de API que é API barra BEX, a gente vai fazer
+
+21
+00:02:10.880 --> 00:02:17.600
+essa configuração, beleza, então a gente vai usar, lembra, assim como usamos o Cong,
+
+22
+00:02:17.600 --> 00:02:24.560
+a gente vai usar o nome do container como hostname do upstream, então esse é o nosso
+
+23
+00:02:24.560 --> 00:02:33.200
+upstream, o serviço de BEX, que está na porta 9999, então vamos lá usar o Cong para fazer
+
+24
+00:02:33.440 --> 00:02:40.560
+essa configuração, então eu vou aqui no ícone da nuvem de serviços e vou colocar
+
+25
+00:02:40.560 --> 00:02:49.040
+um novo serviço, eu vou chamar esse cara de BEX, vou chamar ele de BEX, vou colocar
+
+26
+00:02:49.040 --> 00:02:59.680
+aqui o manifestão, serviço de apostas, vou colocar aqui, tags, eu vou colocar aqui,
+
+27
+00:02:59.760 --> 00:03:06.960
+team, o tag é uma maneira de você organizar os seus endpoints no Cong, então eu vou colocar
+
+28
+00:03:06.960 --> 00:03:14.560
+aqui, team BEX, o Walner, por exemplo, dessa API aqui, estou usando a tag para denotar
+
+29
+00:03:14.560 --> 00:03:24.640
+a ideia de team aqui, aqui a URL, o URL do upstream e eu vou colocar isso daqui, o que
+
+30
+00:03:24.640 --> 00:03:30.960
+eu vou colocar aqui, vou colocar o protocolo, vou usar HTTP, dois pontos barra barra, então
+
+31
+00:03:30.960 --> 00:03:38.320
+protocolo BEX, lembra lá do nome do nosso container, hostname, porta 9999, então isso
+
+32
+00:03:38.320 --> 00:03:44.080
+daqui, esse atributo URL é uma shorthand, para que você não precise fazer a configuração
+
+33
+00:03:44.080 --> 00:03:54.000
+de protocolo host port, então eu vou fazer essa configuração aqui para ficar mais simples
+
+34
+00:03:54.000 --> 00:04:03.680
+e a gente não tem que ficar informando esses atributos de maneira separada, eu quero usar
+
+35
+00:04:03.680 --> 00:04:11.200
+o shorthand, HTTP, meu protocolo, serviço e porta, eu quero fazer retry, aqui eu tenho
+
+36
+00:04:11.200 --> 00:04:16.720
+algumas configurações de timeout, lembra, a PNG é muito importante que você faça
+
+37
+00:04:16.720 --> 00:04:22.880
+a configuração de timeout, eu quero timeout no meu caso aqui, eu quero no máximo, no
+
+38
+00:04:22.880 --> 00:04:30.240
+máximo 2000 milissegundos, que seria dois segundos de timeout, tanto para connect, tempo
+
+39
+00:04:30.240 --> 00:04:38.880
+de conexão do proxy para o upstream, quanto timeout de leitura e de escrita, quando as
+
+40
+00:04:38.880 --> 00:04:45.600
+coisas são sucessivas, quando o tempo demora para fazer essas escritas e leituras, eu quero
+
+41
+00:04:45.600 --> 00:04:51.920
+2000 milissegundos ou dois segundos, eu quero controlar esses caras, então beleza, fiz
+
+42
+00:04:51.920 --> 00:04:57.200
+a configuração, vou fazer a configuração do meu serviço, nome, descrição, tag, URL,
+
+43
+00:04:57.200 --> 00:05:05.840
+porque eu estou me informando usando o shorthand, configurei o timeout e vou fazer a submissão
+
+44
+00:05:05.840 --> 00:05:12.720
+desse cara, pronto, meu serviço foi criado, então o que significa isso? Significa que
+
+45
+00:05:12.720 --> 00:05:22.320
+agora, eu fui usando o Kong API Gateway, eu fiz a informação do meu upstream, beleza,
+
+46
+00:05:22.320 --> 00:05:28.400
+então o meu upstream está configurado, que é o serviço, significa que a gente pode
+
+47
+00:05:28.400 --> 00:05:34.160
+fazer uma chamada lá? Ainda não, ainda não, a gente vai fazer daqui a pouco, porque no
+
+48
+00:05:34.160 --> 00:05:39.360
+próximo vídeo a gente vai entender um pouco sobre rotas, mas por agora é importante a
+
+49
+00:05:39.360 --> 00:05:45.120
+gente entender, quando a gente está falando de serviço, a gente está falando do objeto
+
+50
+00:05:45.120 --> 00:05:52.080
+que tem a implementação do endpoint, beleza, então com o serviço pronto, no próximo vídeo
+
+51
+00:05:52.080 --> 00:05:56.480
+a gente vai poder configurar a rota para ver tudo isso funcionando e a gente fazer a nossa
+
+52
+00:05:56.480 --> 00:06:00.400
+primeira chamada no Kong API Gateway, então até lá pessoal.
+

@@ -1,0 +1,282 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e na aula de hoje
+
+2
+00:00:07.000 --> 00:00:13.800
+a gente vai conectar a nossa aplicação ao Kafka, né? Então, para isso a gente precisa
+
+3
+00:00:13.800 --> 00:00:20.520
+basicamente subir o Kafka antes de mais nada, não é mesmo? Então, deixa eu ver, vou abrir
+
+4
+00:00:20.520 --> 00:00:30.440
+o meu Docker aqui. Eu já estou na pasta do projeto, dentro de sandbox e dentro de Kafka,
+
+5
+00:00:30.440 --> 00:00:38.680
+aonde eu iniciarei aqui o Kafka, né? Que a gente já tinha configurado o Docker Compose
+
+6
+00:00:38.680 --> 00:00:44.840
+aqui nas outras aulas, justamente para configurar junto do Kafka Connect, né? Então já estava
+
+7
+00:00:44.840 --> 00:00:52.920
+tudo pronto aqui. Então a gente vai dar um Docker Compose up-d, deixa eu só ver se
+
+8
+00:00:52.920 --> 00:00:59.600
+eu tenho alguma coisa aqui, deixa eu deletar essas coisas que eu já tinha. Vou deletar
+
+9
+00:00:59.600 --> 00:01:08.320
+três meses atrás. Bom, deixa eu deixar algumas coisas aí só para facilitar. Então vamos
+
+10
+00:01:08.320 --> 00:01:22.080
+dar um Docker Compose up-d, ele vai iniciar a stack aqui do Kafkazinha. Opa, exitou, vamos
+
+11
+00:01:22.080 --> 00:01:39.120
+ver. Shutting down, keeper exception, node exists. Vamos ver, acho que o slowkeeper estava
+
+12
+00:01:39.120 --> 00:02:01.000
+subindo. Vamos dar um restart nele. Bom, aparentemente, agora foi. All ports, beleza.
+
+13
+00:02:01.000 --> 00:02:07.680
+Então agora aqui já estamos tudo rodando bonito, né? Docker ps, tinha até um cara
+
+14
+00:02:07.680 --> 00:02:19.040
+aqui rodando, mas já está tudo funcionando bonito. Beleza. Então vamos lá, o que a
+
+15
+00:02:19.040 --> 00:02:26.560
+gente vai fazer aqui na nossa aplicação? Vamos primeiro mexer no properties. Aqui,
+
+16
+00:02:26.560 --> 00:02:36.720
+Application.yml. Beleza, a gente vai adicionar as configurações do Kafka aqui. Vamos lá,
+
+17
+00:02:36.720 --> 00:02:41.600
+como a gente já conhece, eu vou configurar o Kafka como uma propriedade raiz do YAML,
+
+18
+00:02:41.600 --> 00:02:48.280
+depois exportar para onde for necessário para configurar o Spring. Kafka, o que eu
+
+19
+00:02:48.280 --> 00:03:05.400
+vou colocar aqui? Autocreate topics, vou deixar como falso. Bootstrap servers, localhost 9092,
+
+20
+00:03:05.400 --> 00:03:16.640
+porta padrão. E aí, bootstrap, agora sim. E eu vou configurar os consumers aqui também.
+
+21
+00:03:16.640 --> 00:03:31.840
+Então, consumer número 1, categories. Ele vai ter auto offset, reset, qual é o tipo
+
+22
+00:03:31.840 --> 00:03:40.680
+que eu quero do offset toda vez que conectar esse meu consumidor ao tópico. Então, eu
+
+23
+00:03:40.680 --> 00:03:54.880
+vou colocar aqui, earliest. Eu quero sempre o mais recente. Concurrence, ou seja, quantos
+
+24
+00:03:54.880 --> 00:04:06.000
+consumidores eu quero em paralelo. 3. ID, qual é o identificador desse tipo de consumidor?
+
+25
+00:04:06.160 --> 00:04:17.800
+Consumer, Kafka, listener, categories. Quais os tópicos que eu quero escutar para esse consumidor
+
+26
+00:04:17.800 --> 00:04:30.800
+que eu estou declarando? ADM, underline videos, underline mySQL, ponto. Tem um ADM, underline
+
+27
+00:04:30.800 --> 00:04:40.640
+videos de novo, porque é a base, o esquema, e agora a tabela de categories. E para o último,
+
+28
+00:04:40.640 --> 00:04:52.160
+qual é o groupID desses meus consumidores que eu estou iniciando, dessa minha instância. Todos eles
+
+29
+00:04:52.160 --> 00:05:01.360
+vão no groupID catálogo service. E aí a gente vai copiar aqui, e eu vou colar aqui embaixo, e eu vou,
+
+30
+00:05:01.360 --> 00:05:08.960
+não, na verdade, por enquanto vamos deixar só esse, vamos configurar apenas esse, depois a gente
+
+31
+00:05:08.960 --> 00:05:17.600
+configura para as outras entidades. Então, beleza. Consumidor aqui semi-configurado, agora a gente
+
+32
+00:05:17.600 --> 00:05:25.600
+vai fazer uma parte dessas configurações lá para o Spring. Então, vamos lá. O que a gente vai fazer?
+
+33
+00:05:25.600 --> 00:05:40.400
+Vamos aqui dentro de configuration, e vamos alt-insert, javaclass, Kafka, config. Beleza, então esse cara é um
+
+34
+00:05:40.400 --> 00:05:48.400
+configuration, e não só ele, como a gente também vai precisar de um property aqui, vou adicionar um package,
+
+35
+00:05:48.400 --> 00:06:04.400
+properties, e a gente vai adicionar uma classe chamada KafkaProperties. Fechou. Vamos lá, vamos lá.
+
+36
+00:06:04.400 --> 00:06:16.400
+Vamos colocar aqui, então, para o property. Arroba configuration, para fazer uma alt-inserção deste bin,
+
+37
+00:06:16.400 --> 00:06:29.400
+e arroba configuration property, com o prefixo Kafka. Show de bola. Quem que a gente vai ler aqui então?
+
+38
+00:06:29.400 --> 00:06:53.400
+Spring Bootstrap Servers, e o private int pullTimeout, e o private boolean autocreateTopics.
+
+39
+00:06:53.400 --> 00:07:03.400
+O pullTimeout, inclusive, faltou aqui. Consumers, ele em teste seria ali embaixo, mas vamos colocar aqui,
+
+40
+00:07:03.400 --> 00:07:19.400
+pullTimeout. E aí, qual é o tempo de timeout que eu quero que o meu consumidor dê ao tentar buscar as novidades,
+
+41
+00:07:20.400 --> 00:07:34.400
+então, vamos deixar aqui, mil. Beleza. Alt-insert, getters, insetters, para esses três caras.
+
+42
+00:07:34.400 --> 00:07:55.400
+Agora a gente vai utilizar esse nosso property aqui. Final, props, igual a props. Beleza, inicializado.
+
+43
+00:07:55.400 --> 00:08:09.400
+E quem que a gente vai exportar de bin aqui, então? Vamos lá, vamos começar com o KafkaListenerContainerFactory,
+
+44
+00:08:09.400 --> 00:08:28.400
+do tipo ConcurrentKafkaListenerContainerFactory de string, string, string, string, string.
+
+45
+00:08:29.400 --> 00:08:46.400
+ConcurrentKafka, não. ConcurrentMessageListenerContainer. Beleza. Cujo nome é KafkaListenerFactory.
+
+46
+00:08:47.400 --> 00:09:03.400
+Beleza. E a gente vai exportar aqui, basicamente, então vamos lá. FinalVarFactory igual a new ConcurrentKafkaListenerContainerFactory de string, string,
+
+47
+00:09:03.400 --> 00:09:23.400
+Factory.setConsumerFactory, e a gente vai já já criar esse cara, e Factory.getContainerProperties.setPullTimeout,
+
+48
+00:09:23.400 --> 00:09:38.400
+e aí vamos pegar aqui, properties.getPullTimeout. Beleza. E aqui a gente vai instanciar, então,
+
+49
+00:09:38.400 --> 00:09:59.400
+o ConsumerFactory, vamos criar um método private que retorna esse cara, e aí, basicamente, vamos retornar new DefaultKafkaConsumerFactory,
+
+50
+00:09:59.400 --> 00:10:13.400
+e aí vamos passar aqui, consumer.configs, que vai retornar, basicamente, um mapa de string para object.
+
+51
+00:10:14.400 --> 00:10:30.400
+Mapa de string para object, e aqui, string object. O que ele está reclamando aqui? Maybe new, claro, né. Vamos fazer a mudança agora, então,
+
+52
+00:10:30.400 --> 00:10:58.400
+finalVar, props igual a new, hashMap, de string object, return props, e aí, props put ConsumerConfig.keyDeferralizerClass
+
+53
+00:10:58.400 --> 00:11:23.400
+config string Deferralizer do Kafka, props.put ConsumerConfig, bootstrapServersConfig, então, é basicamente, properties.bootstrapServers.
+
+54
+00:11:24.400 --> 00:11:35.400
+Agora, a gente vai precisar do value DeferralizerClassConfig, também é o string Deferralizer, e, por último, mas não menos importante,
+
+55
+00:11:35.400 --> 00:11:58.400
+consumer.allowAutocreatetopics, e é properties.autocreatetopics, e retorna esse cara, perfeito, e aqui retorna o Factory, e aqui em cima tem o arroba bem.
+
+56
+00:11:59.400 --> 00:12:14.400
+Perfeito, esse cara é um configuration, a gente vai adicionar aqui também o arroba EnableKafkaRetryTopics, para ele configurar os tópicos de retry, automaticamente,
+
+57
+00:12:14.400 --> 00:12:36.400
+e aqui a gente vai colocar o arroba Profile, para os profiles de Production, e Sandbox, e TestEndToEnd, perfeito galera, perfeito.
+
+58
+00:12:36.400 --> 00:12:52.400
+Vamos rodar a aplicação e ver se está consumindo corretamente, na verdade, eu acho que para a gente rodar a aplicação, vai precisar de algumas coisas aqui, deixa eu pensar, vai precisar do Elasticsearch de pé,
+
+59
+00:12:52.400 --> 00:13:18.400
+no perfil Sandbox, a gente pode rodar com o perfil Development, que daí ele faz a exclusão desses caras, vamos rodar aqui, e por tempo limitado, vamos rodar aqui e ver.
+
+60
+00:13:22.400 --> 00:13:49.400
+Porque daí a gente tira as outras dependências, e verifica só a parte do Kafka, que ele reclamou aqui, InternalKafkaTestScalerBeamIsRequired, ok, vamos desabilitar por enquanto, e já a gente habilita, para fazer a próxima configuração.
+
+61
+00:13:52.400 --> 00:14:10.400
+Beleza, vamos ver antes também, Control Center, 9021, vamos aqui, localhost, 9021,
+
+62
+00:14:10.400 --> 00:14:31.400
+beleza, vamos ver aqui, se já tem consumidores, ainda não tem consumidores, né, obviamente, então, vou dar um F9, vamos liberar o cracking, beleza, estartou,
+
+63
+00:14:31.400 --> 00:14:58.400
+restclient, acho que ele não, deixa eu ver se ele apareceu aqui, porque como não tem nenhum KafkaListener, acho que é por isso que ele já não iniciou o consumidor, não fez a conexão de fato,
+
+64
+00:14:58.400 --> 00:15:18.400
+vamos fazer só um teste aqui, vamos fazer o seguinte, PackageListeners, e aí vamos criar o CategoryListener,
+
+65
+00:15:18.400 --> 00:15:36.400
+Component, e vamos criar aqui um public void mock, e só colocar aqui um KafkaListener,
+
+66
+00:15:36.400 --> 00:15:57.400
+vamos colocar algumas configuraçõezinhas mais basiquinhas aqui, ID, e aí a gente pode já pegar daquele que a gente criou, então Kafka,
+
+67
+00:15:57.400 --> 00:16:23.400
+Consumers.categories.id, e tópicos aqui também, né, tópics, vamos ver se só assim já é suficiente,
+
+68
+00:16:27.400 --> 00:16:39.400
+olha lá, agora sim ele iniciou o consumidor, vamos ver aqui, já temos o consumidor do nosso Kafka aqui, então está conectando corretamente ao Kafka,
+
+69
+00:16:39.400 --> 00:16:52.400
+e muito bem feito, e aí nas próximas aulas a gente volta aqui para fazer isso corretamente, tá bom gente, vou deletar isso aqui, foi só para um pequeno teste, perfeito?
+
+70
+00:16:52.400 --> 00:17:01.400
+Então é isso, e mais pra frente também a gente volta para falar só especificamente do retry, então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.560
+Olá pessoal, tudo bem? Agora chegou a hora de a gente colocar a mão na massa e realmente
+
+2
+00:00:07.560 --> 00:00:13.160
+botar para quebrar. Então nós vamos fazer algumas simulações em relação aqui à
+
+3
+00:00:13.160 --> 00:00:18.080
+parte de Circuit Breaker. Uma coisa extremamente importante, tá? Para que a gente consiga
+
+4
+00:00:18.080 --> 00:00:22.840
+fazer essa simulação, eu tive que trazer algumas coisinhas meio que prontas para nos
+
+5
+00:00:22.840 --> 00:00:29.160
+ajudar a fazer todos esses testes e eu quero compartilhar isso com você agora. Então
+
+6
+00:00:29.160 --> 00:00:34.960
+vamos ver isso aqui. Se você olhar aqui para a tela do meu computador, eu criei aqui
+
+7
+00:00:34.960 --> 00:00:41.240
+para a gente uma pastinha chamada de Circuit Breaker. Nessa pastinha de Circuit Breaker,
+
+8
+00:00:41.240 --> 00:00:48.080
+eu criei aqui para a gente um serviço, que eu chamei de Serviço X. Então vamos abrir
+
+9
+00:00:48.080 --> 00:00:52.640
+esse Serviço X para você entender um pouco melhor o que esse cara faz. Ele é um programa
+
+10
+00:00:52.640 --> 00:01:00.040
+simples em Golang. Ele está rodando aqui na porta 8000, legal? E o que esse programa
+
+11
+00:01:00.040 --> 00:01:05.520
+faz? Ele é um servidor web. Todo mundo que acessar o servidor web na porta 8000, ele
+
+12
+00:01:05.520 --> 00:01:10.760
+vai fazer uma pergunta aqui. Ele vai verificar aqui nesse bloco o seguinte, se tiver uma
+
+13
+00:01:10.760 --> 00:01:19.560
+variável de ambiente chamada Error igual a Yes, ele vai aguardar em torno até 5 segundos,
+
+14
+00:01:19.560 --> 00:01:25.640
+ele vai dormir até 5 segundos e depois vai retornar um erro 504, legal? Obviamente que
+
+15
+00:01:25.640 --> 00:01:30.600
+se não tiver variável Erro configurado, o que vai acontecer? Ele vai retornar aqui
+
+16
+00:01:30.600 --> 00:01:38.080
+um status HTTP OK e vai escrever na tela lá como resultado um OK, legal? Então essa
+
+17
+00:01:38.080 --> 00:01:44.520
+é a nossa ideia. Com esse programa dessa forma aqui, a gente consegue simular um microserviço
+
+18
+00:01:44.520 --> 00:01:49.200
+que pode estar com erro e o outro que não pode, que não está com erro e a gente consegue
+
+19
+00:01:49.200 --> 00:01:54.440
+brincar com isso em relação a parte do Circuit Break. Só para você saber, tem um Docker
+
+20
+00:01:54.440 --> 00:02:01.040
+File. A partir desse Docker File que basicamente eu compilo esse arquivo e depois deixo ele
+
+21
+00:02:01.040 --> 00:02:06.680
+rodando como um comando, eu já gerei a imagem desse cara aqui para a gente. Então essa
+
+22
+00:02:06.680 --> 00:02:12.000
+é a ideia principal, é isso que o nosso programa está fazendo. Então para nos ajudar
+
+23
+00:02:12.000 --> 00:02:19.000
+com isso, eu criei uma pastinha aqui chamada de K8s, como Kubernetes, e abri e criei um
+
+24
+00:02:19.000 --> 00:02:24.240
+Deployment. Eu quero compartilhar com você o que eu fiz nesse Deployment. Esse Deployment
+
+25
+00:02:24.240 --> 00:02:30.960
+ele é extremamente simples, não tem nada de mais. Ele se chama aqui ServiceX, a Match
+
+26
+00:02:30.960 --> 00:02:37.200
+Label dele aqui é AppServiceX. A única coisa que eu estou fazendo aqui de diferente é
+
+27
+00:02:37.400 --> 00:02:43.400
+que além de ele ter AppServiceX, ele tem um version aqui que eu chamei de 200. Por
+
+28
+00:02:43.400 --> 00:02:48.960
+que eu chamei isso de 200 no final das contas? Para ficar mais fácil a gente saber qual
+
+29
+00:02:48.960 --> 00:02:55.960
+serviço retorna HTTP 200 e qual serviço vai retornar o HTTP 504 para a gente. Aqui
+
+30
+00:02:56.440 --> 00:03:03.120
+eu coloquei o container, que eu subi lá no meu Docker Hub, aqui a porta do container
+
+31
+00:03:03.120 --> 00:03:08.760
+é a porta 8000. Então é isso que esse meu Deployment fez. Aí o que eu fiz? Eu dupliquei
+
+32
+00:03:08.760 --> 00:03:14.760
+esse Deployment, mas a diferença desse cara está no seguinte, o nome dele é ServiceX
+
+33
+00:03:14.760 --> 00:03:21.760
+traço error, o Match Label normal como ServiceX, mas a diferença desse cara está na version
+
+34
+00:03:22.120 --> 00:03:29.120
+que é 504. Então o que significa? Toda vez que eu acessar esse cara, vai ter uma variável
+
+35
+00:03:29.440 --> 00:03:35.360
+de ambiente aqui, se você olhar, env name igual a error, o value é yes, e esse cara
+
+36
+00:03:35.360 --> 00:03:42.160
+vai esperar até 5 segundos e depois retornar em 504 para o usuário final. Então basicamente
+
+37
+00:03:42.160 --> 00:03:49.160
+ambos tem a mesma label e a diferença é que um retorna 504 e outro retorna 200. Agora
+
+38
+00:03:52.720 --> 00:03:58.720
+o que a gente vai fazer? Eu também criei um serviço, eu chamei esse serviço de ServiceX,
+
+39
+00:03:59.720 --> 00:04:04.320
+ele é um cluster IP normal, a gente não precisa ver de fora, o selector dele, se você
+
+40
+00:04:04.320 --> 00:04:10.800
+olhar, é ServiceX. Então o que significa? Que todas as vezes que eu chamar esse serviço,
+
+41
+00:04:10.800 --> 00:04:16.400
+ele vai pegar todos os pods cuja app é ServiceX. Então isso significa que ele vai pegar os
+
+42
+00:04:16.400 --> 00:04:22.760
+pods desse Deployment aqui, com ServiceError, e desse Deployment que não está dando erro
+
+43
+00:04:22.760 --> 00:04:28.200
+para a gente, porque ambos tem app ServiceX. Então uma hora ele vai caindo com erro, outra
+
+44
+00:04:28.200 --> 00:04:34.000
+hora ele vai cair sem erro aqui para a gente. Estou botando aqui que a porta que a gente
+
+45
+00:04:34.000 --> 00:04:40.600
+vai acessar esse serviço é 80, mas que a porta do container é a 8000 aqui para a gente.
+
+46
+00:04:40.600 --> 00:04:45.000
+Então o primeiro passo que eu quero fazer aqui com você é botar isso aqui para rodar.
+
+47
+00:04:45.000 --> 00:04:52.000
+Então eu vou dar um kubectl apply-f, CircuitBreaker, k8s deployment aqui para a gente. Vou criar
+
+48
+00:04:53.000 --> 00:05:00.000
+o nosso Deployment. Show de bola. Vamos ver se os nossos pods já estão no ar. Está subindo
+
+49
+00:05:04.640 --> 00:05:10.320
+aqui esses dois pods, vamos ver se eles foram agora. Está no ar. Então o que eu vou fazer,
+
+50
+00:05:10.320 --> 00:05:15.920
+você talvez já deva estar imaginando o que a gente vai fazer. A gente vai rodar essa
+
+51
+00:05:15.960 --> 00:05:22.680
+parada utilizando o nosso Fortio. O Fortio vai começar a mandar as requisições para
+
+52
+00:05:22.680 --> 00:05:26.840
+esse cara aqui. Eu já deixei até meu comando meio que preparado aqui para a gente não
+
+53
+00:05:26.840 --> 00:05:33.600
+perder tempo. Coloquei aqui Fortio, eu vou dar um load com duas acessos concorrentes
+
+54
+00:05:33.600 --> 00:05:39.440
+e a diferença aqui é que eu estou pedindo para ele executar 200 vezes esse cara. Vamos
+
+55
+00:05:39.440 --> 00:05:44.880
+botar aqui 20. Eu não estou fazendo mais por tempo, eu estou fazendo por quantidade
+
+56
+00:05:44.880 --> 00:05:49.520
+de tentativas, quantidade de requisições que ele vai fazer para a gente e ele vai
+
+57
+00:05:49.520 --> 00:05:55.720
+mandar a gente para o service x-service. Então vamos dar um enter, vamos ver o que acontece
+
+58
+00:05:55.720 --> 00:06:00.760
+agora aqui com a gente. Vou dar um enter e vamos ver. Ele vai começar a rodar, você
+
+59
+00:06:00.760 --> 00:06:07.640
+vai perceber que muitas vezes ele está retornando o erro 504. Em tese é para dar esse erro
+
+60
+00:06:07.640 --> 00:06:12.640
+umas 10 vezes, porque ele manda metade para lá e metade para cá. E aqui a gente tem
+
+61
+00:06:12.640 --> 00:06:22.880
+basicamente a nossa pegada. Então aqui, das 20 tentativas, 9 vezes ele retornou 200
+
+62
+00:06:22.880 --> 00:06:30.080
+e 11 vezes ele retornou 504. Nunca é tão exato assim o load balancer que o Kubernetes
+
+63
+00:06:30.080 --> 00:06:37.560
+faz, mas dá para perceber que deu quase que meio 50 a 50. Quanto maior a amostragem, mais
+
+64
+00:06:37.560 --> 00:06:43.320
+preciso essa parada vai ficar aqui para a gente. Então já dá para perceber que isso
+
+65
+00:06:43.320 --> 00:06:54.000
+aí funciona. O grande ponto é o seguinte, e se eu for colocar isso aqui 200 vezes? Significa
+
+66
+00:06:54.000 --> 00:07:02.040
+que por 100 vezes aproximadamente, eu vou ter que aguardar quase 5 segundos para retornar
+
+67
+00:07:02.040 --> 00:07:13.020
+um erro 504. Isso significa 50 conexões, 100 conexões paradas, pelo menos em torno
+
+68
+00:07:13.020 --> 00:07:20.440
+de 5 segundos, para falar para a gente que aquele microserviço está lento ou que está
+
+69
+00:07:20.440 --> 00:07:26.560
+dando fora do ar, está dando um gateway timeout. Isso porque são perto de 5 segundos. Imagina
+
+70
+00:07:26.560 --> 00:07:35.640
+que fosse 30 segundos um timeout desse tipo de coisa. Então olha só quanto tempo esses
+
+71
+00:07:35.640 --> 00:07:44.800
+microserviços não ficam esperando para ter uma resposta dessa. É muito complexo galera,
+
+72
+00:07:44.800 --> 00:07:50.800
+é muito complicado. Realmente pode gerar aquele efeito catastrófico aqui para a gente.
+
+73
+00:07:50.800 --> 00:07:58.240
+Agora eu vou pegar aqui, inclusive, o nosso que ali, vamos ver se ele está atualizando
+
+74
+00:07:58.240 --> 00:08:17.920
+esse camarada, eu acho que está aqui. Vamos lá, deixa eu aumentar mais esse cara aqui.
+
+75
+00:08:18.040 --> 00:08:23.760
+Olha só o que está acontecendo aqui, deixa eu diminuir. Ele está mandando para mim, se você
+
+76
+00:08:23.760 --> 00:08:32.280
+olhar está meio que 50 a 50 esse problema aqui que está acontecendo. Então esse é o tipo de coisa
+
+77
+00:08:32.280 --> 00:08:39.160
+que eu quero evitar. Eu quero perceber o seguinte, quando eu percebo que esse cara está dando zica,
+
+78
+00:08:39.160 --> 00:08:44.080
+eu quero parar de mandar tráfego para ele imediatamente, esperar esse cara se curar,
+
+79
+00:08:44.080 --> 00:08:49.360
+até que ele vai se curar. Enquanto eu não mando tráfego para esse cara, eu mando tráfego só para
+
+80
+00:08:49.360 --> 00:08:54.320
+o cara que está me retornando, que está tudo ok. É isso que eu quero fazer no final das contas. No
+
+81
+00:08:54.320 --> 00:09:00.480
+próximo vídeo, o que nós vamos fazer? A gente vai entender como que isso é capaz, como que o Istio
+
+82
+00:09:00.480 --> 00:09:06.880
+trabalha para trabalhar com a gente com essa parte de Circuit Breaker. Beleza? Então até o nosso
+
+83
+00:09:06.880 --> 00:09:08.320
+próximo vídeo.
+

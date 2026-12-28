@@ -1,0 +1,370 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.680
+Olá pessoal, tudo bem? Agora que a gente entendeu que a gente consegue trabalhar
+
+2
+00:00:05.680 --> 00:00:09.920
+com prefixos e tem muitas mais variações, depois que dá uma olhada ali na
+
+3
+00:00:09.920 --> 00:00:13.920
+documentação do Istio, a gente tem um ponto bem interessante, que é o seguinte,
+
+4
+00:00:13.920 --> 00:00:18.960
+como que eu consigo trabalhar com domínios, com subdomínios e tudo mais, tá? E eu
+
+5
+00:00:18.960 --> 00:00:23.600
+lembro de eu ter falado pra vocês que na hora que a gente vai setar os hosts, né,
+
+6
+00:00:23.600 --> 00:00:27.720
+lá no Ingress Gateway e também no Virtual Service, a gente poderia colocar um
+
+7
+00:00:27.720 --> 00:00:33.640
+asterisco para ele receber todo o tráfego. Agora, a gente vai fazer algo um
+
+8
+00:00:33.640 --> 00:00:36.960
+pouquinho diferente, tá? O que a gente vai fazer?
+
+9
+00:00:36.960 --> 00:00:42.000
+Nós vamos trabalhar com subdomínios e botar essa parada pra funcionar,
+
+10
+00:00:42.000 --> 00:00:47.880
+legal? Então, vamos fazer isso agora. Aqui no meu computador, a primeira coisa que eu
+
+11
+00:00:47.880 --> 00:00:52.560
+quero mostrar aqui pra vocês, inclusive já deixei feita, mas eu quero mostrar, é o
+
+12
+00:00:52.560 --> 00:00:57.200
+seguinte, eu quero trabalhar com o seguinte padrão, quando eu acessar no meu
+
+13
+00:00:57.200 --> 00:01:03.440
+browser a.fullcycle, eu quero que ele caia ali na versão fullcycle A, né, a V1.
+
+14
+00:01:03.440 --> 00:01:10.400
+Quando eu colocar b.fullcycle, eu quero que ele caia na versão B. Então, a primeira
+
+15
+00:01:10.400 --> 00:01:14.320
+coisa que eu tenho que fazer, porque a gente não está trabalhando com domínio
+
+16
+00:01:14.320 --> 00:01:19.080
+lá na internet, a gente está rodando aí basicamente na minha máquina, a gente tem
+
+17
+00:01:19.080 --> 00:01:23.600
+que fazer uma configuração do nosso etc.hosts, tá? Eu não sei se você já
+
+18
+00:01:23.600 --> 00:01:29.160
+conhece, eu acredito que sim, mas o etc.hosts, basicamente, a gente consegue
+
+19
+00:01:29.160 --> 00:01:35.680
+sacanear, né, mudar o padrão do DNS de como que a resolução é feita. Então, eu
+
+20
+00:01:35.680 --> 00:01:40.320
+consigo, por exemplo, falar que toda vez que eu acessar a.fullcycle, ele aponta
+
+21
+00:01:40.320 --> 00:01:44.400
+para a minha própria máquina, legal? Então, isso aí é um ponto importante.
+
+22
+00:01:44.520 --> 00:01:56.920
+Se você está usando o Windows, a URL do etc.hosts é c2./.windows/.system32/.drivers/.etc.hosts, tá?
+
+23
+00:01:56.920 --> 00:02:04.800
+Se você está usando o Linux ou o Mac, isso aí vai ser no etc.hosts/.etc.hosts.
+
+24
+00:02:04.800 --> 00:02:08.400
+Somente para você ver, olha como é que o meu ficou aqui, tá? Vou dar um cat.
+
+25
+00:02:09.400 --> 00:02:18.360
+Você vai ver que eu adicionei aqui, no final do meu etc.hosts, o seguinte, ó, 127.0.0.1, né,
+
+26
+00:02:18.360 --> 00:02:24.720
+apontando para a.fullcycle e b.fullcycle. Então, se eu acessar no meu
+
+27
+00:02:24.720 --> 00:02:28.880
+computador a.fullcycle, ele vai mandar para o meu próprio computador, ele não vai
+
+28
+00:02:28.880 --> 00:02:32.880
+tentar procurar algum domínio na internet que termina como fullcycle ou
+
+29
+00:02:32.880 --> 00:02:37.920
+qualquer coisa desse tipo, legal? Tendo isso configurado, isso você tem que
+
+30
+00:02:37.920 --> 00:02:41.720
+fazer no seu computador, um bom teste para ver se está funcionando, é você
+
+31
+00:02:41.720 --> 00:02:46.880
+dar um ping. Se você dar um ping a.fullcycle, ele tem que apontar para a minha própria máquina.
+
+32
+00:02:46.880 --> 00:02:53.360
+E se eu colocar b.fullcycle, ele tem que apontar também para a minha própria máquina, legal?
+
+33
+00:02:53.360 --> 00:02:57.840
+Agora, tendo isso claro, o que eu vou fazer? Eu vou duplicar esse arquivo
+
+34
+00:02:57.840 --> 00:03:10.960
+gateway.yml, legal? E eu vou mudar esse arquivo aqui para gateway-domain, aqui para a gente, legal?
+
+35
+00:03:10.960 --> 00:03:15.360
+Gateway-domain. E agora, a gente vai fazer uma coisa bem interessante.
+
+36
+00:03:15.360 --> 00:03:20.560
+Como a gente está utilizando o domínio, né, o site fullcycle, por exemplo,
+
+37
+00:03:20.560 --> 00:03:26.480
+aqui em hosts, eu não vou colocar apenas mais asterisco, eu posso colocar asterisco.fullcycle.
+
+38
+00:03:26.480 --> 00:03:33.280
+Qualquer coisa que vier diferente disso, não vai ser ignorado aqui pelo meu gateway, legal?
+
+39
+00:03:33.280 --> 00:03:36.720
+Então, isso aí é um ponto importante para a gente se ligar.
+
+40
+00:03:36.720 --> 00:03:43.760
+Segunda coisa que a gente vai ter que fazer aqui, mudar o nosso virtual service.
+
+41
+00:03:43.760 --> 00:03:50.080
+Esse virtual service aqui, eu vou colocar o host da seguinte forma, a.fullcycle.
+
+42
+00:03:50.080 --> 00:03:55.600
+Então, toda vez que alguém acessar qualquer coisa asterisco.fullcycle,
+
+43
+00:03:55.760 --> 00:04:01.360
+vai cair nesse ingress gateway. E se for a.fullcycle, esse virtual service vai falar,
+
+44
+00:04:01.360 --> 00:04:08.160
+op, está falando comigo. E agora aqui, eu vou colocar, em vez de match, eu vou colocar route.
+
+45
+00:04:11.280 --> 00:04:16.560
+Vou botar destination aqui dentro mesmo, da forma como sempre foi, ok?
+
+46
+00:04:17.440 --> 00:04:20.960
+E agora, eu vou fazer o seguinte, e o subset v1.
+
+47
+00:04:20.960 --> 00:04:25.280
+Então, todo mundo que acessar a.fullcycle, vai cair no subset v1, legal?
+
+48
+00:04:26.000 --> 00:04:31.680
+Lembrando, tá? Se eu quisesse, eu poderia fazer load balance, fazer todos os esquemas aqui,
+
+49
+00:04:31.680 --> 00:04:35.600
+usando todas aquelas possibilidades que a gente já trabalhou antes, tá?
+
+50
+00:04:35.600 --> 00:04:39.920
+Eu estou simplificando mais aqui para mostrar que vai cair na versão 1, tá?
+
+51
+00:04:39.920 --> 00:04:44.960
+Agora, o que eu vou fazer? Eu vou duplicar, vou criar um outro virtual service,
+
+52
+00:04:44.960 --> 00:04:48.160
+que não tem nada de errado, algo super comum.
+
+53
+00:04:48.160 --> 00:04:54.640
+E esse virtual service faz o seguinte, quem acessar b.fullcycle, vai acessar o subset v2,
+
+54
+00:04:55.200 --> 00:04:58.320
+legal? E o destination route, eu não preciso nem mexer nele,
+
+55
+00:04:58.320 --> 00:05:01.360
+eu vou até apagar para não gerar nenhuma confusão, tá?
+
+56
+00:05:02.160 --> 00:05:07.600
+Então, basicamente, essa é a pegada. Então, quando o cara acessar b.fullcycle,
+
+57
+00:05:07.600 --> 00:05:14.320
+cai nesse cara, a.fullcycle cai aqui, e o meu gateway só vai responder para qualquer coisa,
+
+58
+00:05:14.320 --> 00:05:20.000
+a.fullcycle, c.fullcycle. Vamos botar essa parada para funcionar.
+
+59
+00:05:21.120 --> 00:05:27.680
+kubectl, caramba, toda hora eu tenho problema com isso, kubectl, apply-f, gateway,
+
+60
+00:05:29.440 --> 00:05:38.480
+domains.yml, ele configurou o meu gateway. Ah, fiz uma besteira, galera, tem que falar.
+
+61
+00:05:39.440 --> 00:05:48.880
+Esse virtual service é nginx-vs, e eu vou chamar esse cara aqui de vs-b, virtual service b,
+
+62
+00:05:48.880 --> 00:05:53.760
+porque os virtual services tem que ter nome diferente. O que eu fiz aqui é, ele aplicou
+
+63
+00:05:53.760 --> 00:06:01.040
+esse, depois reaplicou as configurações desse por cima. Então, eu tenho que mudar o nome dos
+
+64
+00:06:01.040 --> 00:06:05.760
+virtual services, foi falha minha aqui. Então, agora, eu vou rodar isso aqui novamente.
+
+65
+00:06:06.240 --> 00:06:11.840
+Então, agora sim, ele reconfigurou o virtual service normal, e o virtual service b, ele criou
+
+66
+00:06:11.840 --> 00:06:16.800
+agora aqui para mim. Então, vamos ver se essa parada funciona mesmo, ou se eu só estou de
+
+67
+00:06:16.800 --> 00:06:24.640
+conversinha para o celular. Então, eu vou acessar a.fullcycle 2.8000, e trouxe aqui para mim,
+
+68
+00:06:26.400 --> 00:06:34.800
+fullcycle a. E agora, b.fullcycle 2.8000, fullcycle b. Perceba que em ambos os casos,
+
+69
+00:06:34.800 --> 00:06:41.920
+eu estou usando a porta 8.000, porque a gente sabe, a porta 8.000 está bindada para o meu
+
+70
+00:06:41.920 --> 00:06:48.640
+container. Quando eu acesso a 8.000 daqui, eu bato na 30.000 do nosso node, e o 30.000 do nosso
+
+71
+00:06:48.640 --> 00:06:55.360
+node aponta para 80 do nosso gateway. Então, isso é um ponto importante. Wesley, e se eu tentar
+
+72
+00:06:55.440 --> 00:07:08.320
+fazer assim, localhost 2.8000. Deixa eu atualizar, estava no cache, 404. Por que está dando 404?
+
+73
+00:07:08.800 --> 00:07:17.120
+Porque ele não identificou nada aqui no nosso gateway, que seja, sei lá, localhost, por exemplo.
+
+74
+00:07:17.920 --> 00:07:25.280
+Ele não achou nada que é só asterisco. Então, quando a gente acessou, ele caiu nesse gateway e
+
+75
+00:07:25.280 --> 00:07:30.160
+falou assim, nesse gateway tem aquele localhost ou alguma coisa assim? Não. Então, não é comigo que
+
+76
+00:07:30.160 --> 00:07:34.000
+está falando. E se não está falando comigo, não está falando com o virtual service, se não está
+
+77
+00:07:34.000 --> 00:07:38.000
+falando com o virtual service, não está falando com destination rule, então não tem nada a ver
+
+78
+00:07:38.000 --> 00:07:46.720
+comigo, retorna aí um 404. Já no caso de rodar esse cara aqui, não tem essa. Acessou b, ele
+
+79
+00:07:46.720 --> 00:07:53.920
+conta, ele consta aqui no host. Então, esse gateway vai funcionar. Como esse gateway funcionou, ele vê
+
+80
+00:07:53.920 --> 00:08:00.240
+os hosts e acaba trabalhando aqui para a gente. Então, essa é uma forma assim, absurdamente
+
+81
+00:08:00.240 --> 00:08:06.560
+tranquila, fácil e que você pode utilizar e que definitivamente você vai usar no dia a dia quando
+
+82
+00:08:06.560 --> 00:08:11.440
+você for trabalhar com isso, principalmente porque quando você está com o Kubernetes, com várias
+
+83
+00:08:11.440 --> 00:08:17.440
+máquinas, você tem vários domínios, inclusive. Então, você consegue utilizar diversos
+
+84
+00:08:17.440 --> 00:08:23.680
+domínios com um único ingress gateway, por exemplo. Ou, se você quiser, você pode criar vários
+
+85
+00:08:23.680 --> 00:08:30.320
+gateways com vários hosts diferentes apontando para outros virtual services. Dá para fazer assim
+
+86
+00:08:30.320 --> 00:08:36.640
+também, não tem problema. Mas, de forma geral, normalmente um gateway já resolve tudo porque ele
+
+87
+00:08:36.640 --> 00:08:43.600
+recebe todo o tráfego e daí, de acordo com o virtual service, o virtual service fala é comigo e
+
+88
+00:08:43.600 --> 00:08:51.920
+aí ele começa o processo de roteamento. Maravilha? Pessoal, espero que você tenha gostado realmente do
+
+89
+00:08:51.920 --> 00:08:57.800
+que você aprendeu aqui até agora com a gente de início. Saiba que pra mim está sendo um mega,
+
+90
+00:08:57.800 --> 00:09:04.760
+um mega prazer dar todo esse curso aí pra você, porque sem dúvidas tem muita coisa útil aí pra
+
+91
+00:09:04.760 --> 00:09:10.440
+gente, quando a gente está falando de todo esse ecossistema que envolve containers, docker,
+
+92
+00:09:10.440 --> 00:09:14.600
+kubernetes e também isso. Um grande abraço e é isso aí!
+

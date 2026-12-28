@@ -1,0 +1,918 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Salve, Daz, beleza? Continua a nossa saga no Kikloke.
+
+2
+00:00:03.040 --> 00:00:07.640
+Agora, nós vamos implementar aquele processo do callback
+
+3
+00:00:07.680 --> 00:00:10.540
+que o Kikloke vai redirecionar para a gente,
+
+4
+00:00:10.580 --> 00:00:16.540
+mas nós não vamos ainda terminar totalmente o processo no React.
+
+5
+00:00:16.580 --> 00:00:19.340
+Então, aqui dentro do arquivo utils,
+
+6
+00:00:19.380 --> 00:00:23.840
+eu tenho a lógica independente de React
+
+7
+00:00:23.880 --> 00:00:27.440
+você poder implementar em qualquer outro front-end SPA
+
+8
+00:00:28.440 --> 00:00:34.240
+que você tenha, ou qualquer outro front-end que não seja um SPA também.
+
+9
+00:00:34.280 --> 00:00:37.440
+Então, nós vamos ter uma função de login,
+
+10
+00:00:37.480 --> 00:00:40.140
+nós vamos precisar de três parâmetros,
+
+11
+00:00:40.180 --> 00:00:44.280
+o accessToken, idToken e o stateParam.
+
+12
+00:00:44.320 --> 00:00:48.040
+A lógica aqui é bem parecida com o que a gente fez lá no Express.
+
+13
+00:00:48.080 --> 00:00:51.180
+Então, primeira coisa, peguei o state,
+
+14
+00:00:51.220 --> 00:00:56.480
+verifiquei se o state é igual ao state que eu tinha no meu cookie,
+
+15
+00:00:56.580 --> 00:01:02.380
+porque quando eu fiz a geração do endereço de login
+
+16
+00:01:02.420 --> 00:01:06.120
+que redirecionou lá para o Kikloke, nós chamamos o makeLogin.
+
+17
+00:01:07.120 --> 00:01:09.820
+Então, foi estabelecido o valor do stateParam.
+
+18
+00:01:09.860 --> 00:01:11.380
+Então, se o valor é diferente,
+
+19
+00:01:13.820 --> 00:01:15.820
+se retorna um erro.
+
+20
+00:01:15.860 --> 00:01:18.360
+A gente faz alguma coisa para não continuar o processo.
+
+21
+00:01:18.380 --> 00:01:19.380
+Beleza.
+
+22
+00:01:20.020 --> 00:01:22.460
+Agora, uma vez que isso está ok,
+
+23
+00:01:22.460 --> 00:01:27.060
+nós vamos fazer a verificação dos dois tokens.
+
+24
+00:01:27.100 --> 00:01:31.160
+Eu posso receber aqui dois tokens inválidos.
+
+25
+00:01:31.200 --> 00:01:34.660
+Então, essa funçãozinha decodeJWT,
+
+26
+00:01:34.700 --> 00:01:38.760
+ela está utilizando aqui da biblioteca que eu vou colocar aqui em cima,
+
+27
+00:01:38.800 --> 00:01:39.800
+que é o Roce.
+
+28
+00:01:44.200 --> 00:01:46.300
+Eu não estou utilizando o JSON Web Tokens,
+
+29
+00:01:46.340 --> 00:01:49.960
+porque o JSON Web Tokens funciona lá no ambiente do Node,
+
+30
+00:01:49.960 --> 00:01:52.260
+e aqui a gente está no front-end.
+
+31
+00:01:52.300 --> 00:01:53.700
+Então, essa lib...
+
+32
+00:01:55.560 --> 00:01:59.960
+Aqui, Roce, é uma nomenclatura para tokens também,
+
+33
+00:02:00.000 --> 00:02:02.300
+não é algo arbitrário.
+
+34
+00:02:03.460 --> 00:02:05.400
+Então, vamos fazer a instalação dela aqui.
+
+35
+00:02:05.440 --> 00:02:08.400
+Eu vou até pegar um install que eu tinha feito antes aqui.
+
+36
+00:02:10.240 --> 00:02:11.960
+Então, aqui vai ser o Roce.
+
+37
+00:02:14.000 --> 00:02:15.800
+O save não precisa.
+
+38
+00:02:17.500 --> 00:02:19.360
+Ele vai instalar ali, beleza.
+
+39
+00:02:19.960 --> 00:02:21.060
+Eu acho que ele vai...
+
+40
+00:02:24.640 --> 00:02:27.740
+Que a tipagem do TypeScript...
+
+41
+00:02:29.540 --> 00:02:30.960
+Acho que não está separado.
+
+42
+00:02:31.000 --> 00:02:35.900
+Então, temos aqui, na verdade, o decodeJWT.
+
+43
+00:02:44.100 --> 00:02:46.140
+Na verdade, não é um import default.
+
+44
+00:02:46.440 --> 00:02:50.140
+Está importando apenas uma função.
+
+45
+00:02:50.180 --> 00:02:51.740
+Está sendo reconhecido ali e tudo mais.
+
+46
+00:02:51.780 --> 00:02:55.080
+Então, que se faça um valor inválido, ele vai lançar um erro também.
+
+47
+00:02:55.120 --> 00:02:58.120
+A gente lança uma exceção ali de token inválido.
+
+48
+00:02:59.020 --> 00:03:01.320
+Aí, resta fazer aquela verificação do nonce.
+
+49
+00:03:01.340 --> 00:03:04.640
+Então, eu quero verificar se o nonce no access token
+
+50
+00:03:04.680 --> 00:03:06.920
+é o mesmo que estava no meu cookie,
+
+51
+00:03:06.940 --> 00:03:10.680
+e também se o nonce que está no ID token
+
+52
+00:03:10.720 --> 00:03:12.540
+é o mesmo que está no meu cookie.
+
+53
+00:03:12.580 --> 00:03:15.020
+Caso contrário, eu vou ter que verificar.
+
+54
+00:03:15.020 --> 00:03:17.300
+Caso contrário, inválido nonce.
+
+55
+00:03:18.760 --> 00:03:20.320
+Passou tudo isso aqui?
+
+56
+00:03:21.100 --> 00:03:24.620
+Beleza. Então, a gente tem aqui o mínimo feito
+
+57
+00:03:24.660 --> 00:03:27.720
+para poder garantir que está autenticado.
+
+58
+00:03:27.760 --> 00:03:31.220
+Então, eu coloco ali o access token no cookie
+
+59
+00:03:31.260 --> 00:03:32.700
+e a mesma coisa para o ID token.
+
+60
+00:03:32.720 --> 00:03:35.720
+Se eu não precisar de ID token, não precisa colocar
+
+61
+00:03:35.760 --> 00:03:38.200
+e a gente nem precisaria de ter esse parâmetro
+
+62
+00:03:38.220 --> 00:03:40.120
+que eu estou colocando apenas
+
+63
+00:03:40.160 --> 00:03:43.720
+para a gente poder formalizar essa nossa autenticação.
+
+64
+00:03:43.760 --> 00:03:47.900
+E aí, de praxe, estou retornando aqui o token decodificado,
+
+65
+00:03:47.920 --> 00:03:51.960
+que é o decode JWT, ele vai pegar lá o segundo pedaço do token,
+
+66
+00:03:52.000 --> 00:03:54.720
+que é o payload. Tem todas as informações.
+
+67
+00:03:54.760 --> 00:03:57.500
+Então, se eu já precisar utilizar, beleza.
+
+68
+00:03:57.520 --> 00:03:59.100
+Então, está aqui a nossa função.
+
+69
+00:03:59.120 --> 00:04:04.660
+No callback, nós vamos fazer a seguinte questão.
+
+70
+00:04:04.700 --> 00:04:11.320
+O callback vai ser montado
+
+71
+00:04:11.360 --> 00:04:15.020
+e a gente vai precisar extrair essa lógica
+
+72
+00:04:16.700 --> 00:04:20.320
+aqui do hash que eu tenho ali, por exemplo,
+
+73
+00:04:23.600 --> 00:04:26.220
+3.000 com o state.
+
+74
+00:04:26.260 --> 00:04:29.100
+Aí começa, tem o hashtag, tem o state, etc.
+
+75
+00:04:32.360 --> 00:04:38.420
+Logo de cara, aqui seria muito ruim a gente tentar fazer alguma coisa,
+
+76
+00:04:38.460 --> 00:04:41.760
+porque, às vezes, esse hash pode não vir logo de cara.
+
+77
+00:04:42.600 --> 00:04:46.520
+Ele pode vir na segunda renderização do componente.
+
+78
+00:04:46.560 --> 00:04:49.400
+Então, aqui eu vou retornar um loading,
+
+79
+00:04:50.160 --> 00:04:54.900
+por isso que é bom ter um loading para esse tipo de situação.
+
+80
+00:04:54.920 --> 00:04:57.820
+A gente vai precisar de loading várias vezes a nossa aplicação
+
+81
+00:04:59.500 --> 00:05:01.720
+para poder fazer o carregamento aqui.
+
+82
+00:05:01.760 --> 00:05:06.620
+Então, eu vou utilizar o useEffect para poder lidar com o meu hash.
+
+83
+00:05:09.260 --> 00:05:12.120
+Então, eu passo aqui, que toda vez que esse hash mudar,
+
+84
+00:05:16.660 --> 00:05:18.160
+nós vamos fazer alguma coisa.
+
+85
+00:05:20.300 --> 00:05:21.720
+Aqui vai ter o caso também,
+
+86
+00:05:21.760 --> 00:05:25.120
+se eu tiver auto-indicado e tentar acessar o callback,
+
+87
+00:05:25.160 --> 00:05:27.900
+então, já poderei redirecionar para o admin,
+
+88
+00:05:27.920 --> 00:05:30.620
+mas eu não vou fazer isso nessa aula ainda.
+
+89
+00:05:32.320 --> 00:05:35.460
+Aí, como a gente vai ter aqui esse hash que vai começar?
+
+90
+00:05:35.500 --> 00:05:39.340
+O valor vai ser, justamente, da hashtag para frente.
+
+91
+00:05:40.440 --> 00:05:46.660
+Se eu passar esse valor para um URLSearchPatterns,
+
+92
+00:05:46.700 --> 00:05:50.160
+sem o hash, eu consigo extrair os valores dali facilmente.
+
+93
+00:05:50.200 --> 00:05:54.200
+Então, a gente vai pegar aqui o hash,
+
+94
+00:05:54.240 --> 00:06:02.200
+replace, faço o replace do hashtag por vazio,
+
+95
+00:06:02.240 --> 00:06:03.800
+e passo para esse cara.
+
+96
+00:06:03.840 --> 00:06:06.000
+Então, eu tenho o SearchPatterns,
+
+97
+00:06:06.040 --> 00:06:09.280
+eu consigo extrair as informações que eu preciso.
+
+98
+00:06:09.300 --> 00:06:10.780
+O que eu quero extrair?
+
+99
+00:06:10.800 --> 00:06:17.600
+Access token, id token, e quase que ele fechou, e o state.
+
+100
+00:06:19.480 --> 00:06:20.480
+Beleza.
+
+101
+00:06:21.180 --> 00:06:23.680
+Então, aqui eu já posso fazer a verificação,
+
+102
+00:06:23.700 --> 00:06:27.240
+porque se esses valores não existirem,
+
+103
+00:06:27.280 --> 00:06:30.280
+esse get aqui vai tentar pegar o valor.
+
+104
+00:06:30.280 --> 00:06:35.020
+Se o valor não existir ali, eu posso ter um monte de parâmetros,
+
+105
+00:06:35.060 --> 00:06:36.480
+ele retorna nulo.
+
+106
+00:06:38.160 --> 00:06:40.280
+Então, logo aqui de cara,
+
+107
+00:06:40.320 --> 00:06:42.920
+se eu não tenho algum desses três,
+
+108
+00:06:43.960 --> 00:06:46.420
+então, sim, eu não tenho o access token,
+
+109
+00:06:46.460 --> 00:06:50.760
+ou se eu não tenho id token, ou se eu não tenho o state,
+
+110
+00:06:52.620 --> 00:06:55.160
+então, aqui eu poderia navegar,
+
+111
+00:06:56.160 --> 00:07:00.440
+depois a gente faz esse ajuste de navegar para o login novamente,
+
+112
+00:07:00.460 --> 00:07:05.040
+porque aí nós mandamos para a página de login,
+
+113
+00:07:05.060 --> 00:07:08.360
+que vai redirecionar de volta para o QCloak.
+
+114
+00:07:08.400 --> 00:07:10.640
+Mas, beleza, passou desse if,
+
+115
+00:07:10.660 --> 00:07:13.440
+então, chama aquele login lá do útil,
+
+116
+00:07:13.460 --> 00:07:18.400
+passando o access token, o id token, e o state pattern.
+
+117
+00:07:19.340 --> 00:07:27.280
+Ele está falando aqui que eu não posso passar,
+
+118
+00:07:27.300 --> 00:07:29.400
+porque tem possibilidade de ser nulo.
+
+119
+00:07:30.980 --> 00:07:35.400
+Na verdade, aqui eu já passei esse if,
+
+120
+00:07:35.440 --> 00:07:37.200
+ele não deveria mostrar isso.
+
+121
+00:07:40.740 --> 00:07:42.280
+String ou nulo.
+
+122
+00:07:42.780 --> 00:07:50.280
+Aqui a gente pode colocar o assertion nulo do TypeScript,
+
+123
+00:07:50.320 --> 00:07:52.280
+para forçar assim, olha,
+
+124
+00:07:56.660 --> 00:08:02.660
+ou poderia, na verdade, o assertion nulo não é o melhor caso.
+
+125
+00:08:02.680 --> 00:08:05.960
+Se eu forçar aqui a conversão para string,
+
+126
+00:08:07.520 --> 00:08:08.660
+então, ele não vai chamar.
+
+127
+00:08:08.680 --> 00:08:10.060
+Então, aqui, pronto, eu fiz o login,
+
+128
+00:08:10.060 --> 00:08:14.540
+ou seja, eu estou colocando os dois tokens nos meus cookies.
+
+129
+00:08:14.560 --> 00:08:19.540
+Após fazer isso aqui, eu posso fazer o redirect lá para o...
+
+130
+00:08:19.560 --> 00:08:22.040
+Poderia fazer o redirect para o próprio login,
+
+131
+00:08:22.060 --> 00:08:24.040
+porque ele faz lá para o admin.
+
+132
+00:08:24.060 --> 00:08:27.040
+O callback aqui poderia ficar livre de saber
+
+133
+00:08:27.060 --> 00:08:30.540
+para onde que tem que redirecionar no final das contas.
+
+134
+00:08:30.560 --> 00:08:36.040
+Então, por enquanto, vamos deixar aqui um console.log.
+
+135
+00:08:37.540 --> 00:08:38.540
+Deu certo.
+
+136
+00:08:39.520 --> 00:08:40.520
+Deu certo.
+
+137
+00:08:40.540 --> 00:08:45.520
+E a gente olha o cookie para ver se está lá com as duas informações.
+
+138
+00:08:45.540 --> 00:08:46.520
+Beleza.
+
+139
+00:08:46.540 --> 00:08:49.520
+Agora, vamos fazer aqui o seguinte.
+
+140
+00:08:49.540 --> 00:08:54.520
+Acho que eu estou com tudo rodando ali e não vai dar zico, vai.
+
+141
+00:08:54.540 --> 00:08:57.520
+Na verdade, eu não estou com tudo rodando, não.
+
+142
+00:08:58.520 --> 00:09:05.520
+Porque a minha aplicação não estava rodando.
+
+143
+00:09:05.540 --> 00:09:07.520
+Então, vamos lá.
+
+144
+00:09:07.520 --> 00:09:09.500
+Recarregando aqui, beleza.
+
+145
+00:09:09.520 --> 00:09:16.500
+User, arroba user.com, mais a senha.
+
+146
+00:09:16.520 --> 00:09:17.500
+Beleza.
+
+147
+00:09:17.520 --> 00:09:20.500
+Olha, mostrou duas vezes, deu certo, né?
+
+148
+00:09:20.520 --> 00:09:25.500
+Então, essa questão das múltiplas renderizações ali,
+
+149
+00:09:25.520 --> 00:09:28.500
+elas podem acontecer e, no caso, um detalhe importante
+
+150
+00:09:28.520 --> 00:09:31.500
+quando você está desenvolvendo com React
+
+151
+00:09:32.500 --> 00:09:40.480
+e no arquivo principal ou trailindex.tsx ou main.tsx,
+
+152
+00:09:40.500 --> 00:09:46.480
+quando tem ali o strict node envolvendo o componente root,
+
+153
+00:09:46.500 --> 00:09:50.480
+vai fazer com que ele force uma renderização novamente
+
+154
+00:09:50.500 --> 00:09:54.480
+porque aí ele fica analisando ali coisas que você pode ter errado,
+
+155
+00:09:54.500 --> 00:09:59.480
+inclusive até no useEffect, dependências que não estão aqui
+
+156
+00:09:59.480 --> 00:10:01.460
+como array de dependências, por exemplo.
+
+157
+00:10:01.480 --> 00:10:04.460
+A gente tem aqui o slint que poderia mostrar uma série de coisas,
+
+158
+00:10:04.480 --> 00:10:07.460
+então, ele faz essa força novamente.
+
+159
+00:10:07.480 --> 00:10:13.460
+Foi por isso exatamente que aconteceu mais de uma renderização.
+
+160
+00:10:13.480 --> 00:10:15.460
+Mas, no final das contas aqui,
+
+161
+00:10:15.480 --> 00:10:21.460
+a gente colocando dentro do useEffect é mais conveniente
+
+162
+00:10:21.480 --> 00:10:26.460
+para deixar um loading,
+
+163
+00:10:26.460 --> 00:10:29.440
+porque isso aqui pode ter um tempo de processamento e etc.
+
+164
+00:10:29.460 --> 00:10:31.440
+Então, vai mostrando ali em quanto aqui acontece
+
+165
+00:10:31.460 --> 00:10:33.440
+e redireciona de volta.
+
+166
+00:10:33.460 --> 00:10:37.440
+Se dá uma comunicação mais assertiva para o usuário,
+
+167
+00:10:37.460 --> 00:10:41.440
+ele não fica com a tela esperando o que vai acontecer
+
+168
+00:10:41.460 --> 00:10:43.440
+se eu colocasse ele direto, né?
+
+169
+00:10:43.460 --> 00:10:46.440
+Aquela mesma situação lá do login.
+
+170
+00:10:46.460 --> 00:10:50.440
+Daria para poder fazer um engancho ali e fazer o redirecionamento,
+
+171
+00:10:50.460 --> 00:10:53.440
+mas é bom que a gente melhore essa comunicação.
+
+172
+00:10:53.460 --> 00:10:55.440
+Então, estou deixando essas dicas também
+
+173
+00:10:55.440 --> 00:10:56.420
+no meio do projeto.
+
+174
+00:10:56.440 --> 00:11:00.420
+Agora, a gente confirma se tudo aconteceu
+
+175
+00:11:00.440 --> 00:11:01.420
+ao olhar aqui os cookies.
+
+176
+00:11:01.440 --> 00:11:04.420
+Então, olha só, a gente tem o state e o nonce
+
+177
+00:11:04.440 --> 00:11:06.420
+que estão armazenados.
+
+178
+00:11:06.440 --> 00:11:07.420
+E o editToken e o accessToken,
+
+179
+00:11:07.440 --> 00:11:10.420
+que são todos os dois tokens JWT.
+
+180
+00:11:10.440 --> 00:11:14.420
+Então, isso aqui garante que eu estou autenticado.
+
+181
+00:11:14.440 --> 00:11:16.420
+É assim que a gente vai se pautar.
+
+182
+00:11:16.440 --> 00:11:18.420
+Lembrando que eu já falei aqui também
+
+183
+00:11:18.440 --> 00:11:20.420
+nesse capítulo de implicit node,
+
+184
+00:11:20.440 --> 00:11:22.420
+quando eu trabalho,
+
+185
+00:11:23.420 --> 00:11:26.400
+eu poderia estar implementando o authorization code
+
+186
+00:11:26.420 --> 00:11:29.400
+do front-end, espero que isso tenha ficado claro,
+
+187
+00:11:29.420 --> 00:11:32.400
+que é muito mais seguro.
+
+188
+00:11:32.420 --> 00:11:35.400
+A gente viu desvantagens e desvantagens,
+
+189
+00:11:35.420 --> 00:11:38.400
+mas eu poderia ter várias análises
+
+190
+00:11:38.420 --> 00:11:40.400
+para ver se eu estou autenticado ou não.
+
+191
+00:11:40.420 --> 00:11:46.400
+Ter apenas no cookie não seria somente a forma de fazer.
+
+192
+00:11:46.420 --> 00:11:48.400
+Verifico se o token está válido,
+
+193
+00:11:48.420 --> 00:11:51.400
+poderia verificar outras informações também,
+
+194
+00:11:51.400 --> 00:11:54.380
+inclusive até validar o token.
+
+195
+00:11:54.400 --> 00:11:57.380
+A gente não viu aqui ainda no curso,
+
+196
+00:11:57.400 --> 00:12:02.380
+mas tem uma rota do cookie cloak,
+
+197
+00:12:02.400 --> 00:12:09.380
+que é barra realms, barra o cycle.
+
+198
+00:12:09.400 --> 00:12:15.380
+Eu não lembro o nome, eu sempre esqueço.
+
+199
+00:12:21.400 --> 00:12:23.380
+Vou pedir para o Copilot gerar aqui para mim,
+
+200
+00:12:23.400 --> 00:12:25.380
+justamente esse endereço aqui,
+
+201
+00:12:25.400 --> 00:12:28.380
+tem o well-known OpenID configuration.
+
+202
+00:12:28.400 --> 00:12:31.380
+A gente conseguiria extrair esse endereço público
+
+203
+00:12:31.400 --> 00:12:35.380
+para todo o realm que a gente tem,
+
+204
+00:12:35.400 --> 00:12:39.380
+mas não tem alpha aqui, ele colocou alpha, não tem.
+
+205
+00:12:39.400 --> 00:12:44.380
+Aqui nós temos todo o manifesto do servidor OpenID Connect
+
+206
+00:12:44.400 --> 00:12:49.380
+e tem aqui o JKWKS,
+
+207
+00:12:49.380 --> 00:12:52.360
+que é justamente esse endereço aqui,
+
+208
+00:12:52.380 --> 00:12:56.360
+que são os certificados do nosso servidor.
+
+209
+00:12:56.380 --> 00:12:59.360
+Aqui eu tenho os certificados públicos,
+
+210
+00:12:59.380 --> 00:13:03.360
+que quando a gente trabalha com a chave de validação do JWT,
+
+211
+00:13:03.380 --> 00:13:06.360
+não vai ser apenas um hash, vai ser um certificado privado
+
+212
+00:13:06.380 --> 00:13:09.360
+que eu consigo emitir os tokens e o público.
+
+213
+00:13:09.380 --> 00:13:15.360
+Eu conseguiria até mesmo sem ter que colocar diretamente ali
+
+214
+00:13:15.380 --> 00:13:17.360
+na aplicação a hardcoded,
+
+215
+00:13:17.360 --> 00:13:21.340
+eu conseguiria acessar esse endereço e puxar esse certificado
+
+216
+00:13:21.360 --> 00:13:23.340
+ou já poderia colocar lá, enfim.
+
+217
+00:13:23.360 --> 00:13:26.340
+A gente poderia ter várias verificações,
+
+218
+00:13:26.360 --> 00:13:30.340
+mas essa aqui que a gente está fazendo é a mais básica,
+
+219
+00:13:30.360 --> 00:13:34.340
+mas a gente tem que estar ciente de entender o contexto
+
+220
+00:13:34.360 --> 00:13:39.340
+e saber se seria interessante acrescentar outras verificações.
+
+221
+00:13:39.360 --> 00:13:42.340
+Uma vez que eu tenho aqui o token armazenado,
+
+222
+00:13:42.360 --> 00:13:45.340
+se esse token não for válido também,
+
+223
+00:13:45.340 --> 00:13:47.320
+se for alguém injetando alguma coisa aqui,
+
+224
+00:13:47.340 --> 00:13:49.320
+quando bater na nossa API não vai funcionar,
+
+225
+00:13:49.340 --> 00:13:52.320
+porque o token não foi emitido pelo QCLO,
+
+226
+00:13:52.340 --> 00:13:54.320
+que foi gerado pelo atacante.
+
+227
+00:13:54.340 --> 00:13:55.320
+Maravilha, pessoal.
+
+228
+00:13:55.340 --> 00:13:57.320
+Vamos continuar na nossa saga.
+
+229
+00:13:57.340 --> 00:14:00.320
+É isso aí e até a próxima.
+

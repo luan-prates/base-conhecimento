@@ -1,0 +1,550 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Salve, Dez, beleza? Continuando essa saga aqui no KeyCloak,
+
+2
+00:00:04.000 --> 00:00:09.000
+agora nós vamos conhecer os tokens que o KeyCloak trabalha,
+
+3
+00:00:09.000 --> 00:00:12.000
+porque sem esses tokens, a gente não consegue garantir,
+
+4
+00:00:12.000 --> 00:00:15.000
+não consigo informar para outras aplicações,
+
+5
+00:00:15.000 --> 00:00:18.000
+e nem mesmo se eu quiser acessar a API do KeyCloak,
+
+6
+00:00:18.000 --> 00:00:20.000
+que eu estou autenticado.
+
+7
+00:00:20.000 --> 00:00:23.000
+Então, nós temos aqueles dois tokens que nós vamos vendo
+
+8
+00:00:23.000 --> 00:00:26.000
+nas próximas aulas, que é o ID token e o Access token,
+
+9
+00:00:26.000 --> 00:00:29.000
+mas nessa aula aqui eu não quero falar muito sobre esses tokens.
+
+10
+00:00:29.000 --> 00:00:34.000
+Eu quero falar sobre qual é o formato desses tokens.
+
+11
+00:00:34.000 --> 00:00:38.000
+Os dois são baseados no nosso tão famoso JWT,
+
+12
+00:00:38.000 --> 00:00:41.000
+os JSON Web Tokens.
+
+13
+00:00:41.000 --> 00:00:45.000
+E aqui no site da Auth0,
+
+14
+00:00:45.000 --> 00:00:48.000
+um site que acho que a internet inteira deve utilizar
+
+15
+00:00:48.000 --> 00:00:50.000
+para poder inspecionar um token facilmente,
+
+16
+00:00:50.000 --> 00:00:52.000
+que é o JWT.io,
+
+17
+00:00:52.000 --> 00:00:55.000
+nós temos um cenário de como que é um JWT.
+
+18
+00:00:55.000 --> 00:00:57.000
+Talvez você esteja aqui nessa aula,
+
+19
+00:00:57.000 --> 00:00:59.000
+você já trabalha com o JWT,
+
+20
+00:00:59.000 --> 00:01:01.000
+já seja chuveiro molhado,
+
+21
+00:01:01.000 --> 00:01:07.000
+mas algumas pessoas não têm esse conhecimento sólido,
+
+22
+00:01:07.000 --> 00:01:10.000
+e também eu tenho certeza que essa aula vai agregar
+
+23
+00:01:10.000 --> 00:01:14.000
+muitas coisas para você que já trabalha com o JWT.
+
+24
+00:01:14.000 --> 00:01:18.000
+Por que o JWT é escolhido, na verdade, para o OpenID Connect?
+
+25
+00:01:18.000 --> 00:01:20.000
+Essa é a questão.
+
+26
+00:01:20.000 --> 00:01:23.000
+Se você for trabalhar com o OpenID Connect
+
+27
+00:01:23.000 --> 00:01:26.000
+em outra ferramenta que não é o KeyCloak,
+
+28
+00:01:26.000 --> 00:01:29.000
+também você vai encontrar ID Token e Access Token
+
+29
+00:01:29.000 --> 00:01:31.000
+no formato de JWT.
+
+30
+00:01:31.000 --> 00:01:35.000
+Então, o formato que deu muito certo para a web
+
+31
+00:01:35.000 --> 00:01:38.000
+e uma das principais características
+
+32
+00:01:38.000 --> 00:01:42.000
+que permite que um token JWT seja muito útil
+
+33
+00:01:42.000 --> 00:01:46.000
+é o que a gente fala da característica de ser autocontido.
+
+34
+00:01:46.000 --> 00:01:50.000
+É porque quando nós pegamos o token,
+
+35
+00:01:50.000 --> 00:01:52.000
+que é dividido em três partes,
+
+36
+00:01:52.000 --> 00:01:54.000
+a gente tem header, o payload,
+
+37
+00:01:54.000 --> 00:01:57.000
+que são os dados do próprio token,
+
+38
+00:01:57.000 --> 00:01:59.000
+e a assinatura,
+
+39
+00:01:59.000 --> 00:02:02.000
+as informações que nós precisamos
+
+40
+00:02:02.000 --> 00:02:05.000
+referente àquela autenticação
+
+41
+00:02:05.000 --> 00:02:07.000
+e até algumas coisas de autorização,
+
+42
+00:02:07.000 --> 00:02:10.000
+elas já estão presentes no próprio token.
+
+43
+00:02:10.000 --> 00:02:13.000
+Porque esses três pedaços aqui,
+
+44
+00:02:13.000 --> 00:02:16.000
+exceto o último que é a assinatura,
+
+45
+00:02:16.000 --> 00:02:18.000
+mas os dois pedaços,
+
+46
+00:02:18.000 --> 00:02:21.000
+eles condensam via Base64,
+
+47
+00:02:21.000 --> 00:02:23.000
+que a gente pega um JSON,
+
+48
+00:02:23.000 --> 00:02:26.000
+pega o header em JSON,
+
+49
+00:02:26.000 --> 00:02:29.000
+converto para um Base64.
+
+50
+00:02:29.000 --> 00:02:32.000
+Pega o payload, que é um JSON,
+
+51
+00:02:32.000 --> 00:02:33.000
+converto para um Base64.
+
+52
+00:02:33.000 --> 00:02:34.000
+As informações estão ali,
+
+53
+00:02:34.000 --> 00:02:37.000
+as informações não são privadas.
+
+54
+00:02:37.000 --> 00:02:39.000
+Claro que a gente não vai chegar a colocar
+
+55
+00:02:39.000 --> 00:02:41.000
+nenhuma informação sensível,
+
+56
+00:02:41.000 --> 00:02:42.000
+não é nem um pouco recomendado,
+
+57
+00:02:42.000 --> 00:02:45.000
+isso representa um risco enorme de segurança,
+
+58
+00:02:45.000 --> 00:02:47.000
+porque qualquer pessoa que pegar esse token,
+
+59
+00:02:47.000 --> 00:02:51.000
+ela pode acessar essas informações.
+
+60
+00:02:51.000 --> 00:02:53.000
+Mas o ser autocontido,
+
+61
+00:02:53.000 --> 00:02:55.000
+você já coloca todas as informações ali,
+
+62
+00:02:55.000 --> 00:02:58.000
+eu posso buscar essas informações
+
+63
+00:02:58.000 --> 00:03:00.000
+no servidor de autenticação,
+
+64
+00:03:00.000 --> 00:03:02.000
+alguma questão mais específica,
+
+65
+00:03:02.000 --> 00:03:06.000
+mas elas já estão presentes no próprio token.
+
+66
+00:03:06.000 --> 00:03:08.000
+Então, outros formatos de token,
+
+67
+00:03:08.000 --> 00:03:11.000
+quando se usava o alt.to lá atrás,
+
+68
+00:03:11.000 --> 00:03:13.000
+você tinha ali o access token,
+
+69
+00:03:13.000 --> 00:03:15.000
+que era um hash,
+
+70
+00:03:15.000 --> 00:03:18.000
+aquele hash era apenas para poder representar
+
+71
+00:03:18.000 --> 00:03:20.000
+a informação da autenticação,
+
+72
+00:03:20.000 --> 00:03:23.000
+mas você não conseguia extrair nada daquilo.
+
+73
+00:03:23.000 --> 00:03:26.000
+Então, o JSON, o WebToken,
+
+74
+00:03:26.000 --> 00:03:28.000
+se difere dos outros por causa disso.
+
+75
+00:03:28.000 --> 00:03:32.000
+Além disso, ele é um formato de token
+
+76
+00:03:32.000 --> 00:03:35.000
+que não necessariamente,
+
+77
+00:03:35.000 --> 00:03:38.000
+somente o servidor de autenticação
+
+78
+00:03:38.000 --> 00:03:42.000
+consegue verificar a autenticidade desse token.
+
+79
+00:03:43.000 --> 00:03:48.000
+Porque uma vez que eu tenho um JSON WebToken,
+
+80
+00:03:48.000 --> 00:03:50.000
+essa parte aqui da assinatura,
+
+81
+00:03:50.000 --> 00:03:52.000
+a gente fala como se fosse o carimbo ali
+
+82
+00:03:52.000 --> 00:03:56.000
+de firma do cartório reconhecendo a assinatura.
+
+83
+00:03:56.000 --> 00:04:01.000
+Se eu trabalhar com um formato de um certificado,
+
+84
+00:04:01.000 --> 00:04:03.000
+a gente tem chave pública e chave privada,
+
+85
+00:04:03.000 --> 00:04:06.000
+alguém com acesso à chave pública,
+
+86
+00:04:06.000 --> 00:04:08.000
+que não tem problema,
+
+87
+00:04:08.000 --> 00:04:12.000
+todo mundo pode pegar uma chave pública de um certificado,
+
+88
+00:04:12.000 --> 00:04:15.000
+eu consigo verificar se de fato
+
+89
+00:04:15.000 --> 00:04:20.000
+esse token aqui foi gerado através daquele certificado.
+
+90
+00:04:20.000 --> 00:04:24.000
+Então, eu consigo verificar a autenticidade desse token
+
+91
+00:04:24.000 --> 00:04:27.000
+sem ter a necessidade necessariamente
+
+92
+00:04:27.000 --> 00:04:30.000
+de bater lá no meu servidor de autenticação.
+
+93
+00:04:30.000 --> 00:04:37.000
+Então, de modo geral, o JWT fez sucesso na web,
+
+94
+00:04:37.000 --> 00:04:42.000
+é mais do que consolidado para usar em APIs REST e tudo mais.
+
+95
+00:04:42.000 --> 00:04:45.000
+Então, é o formato dos tokens que a gente trabalha
+
+96
+00:04:45.000 --> 00:04:47.000
+ali no Keycloak.
+
+97
+00:04:47.000 --> 00:04:50.000
+Então, eu não vou mostrar aqui na aula
+
+98
+00:04:50.000 --> 00:04:52.000
+como a gente gera um novo token JWT,
+
+99
+00:04:52.000 --> 00:04:53.000
+que a gente consegue fazer isso
+
+100
+00:04:53.000 --> 00:04:55.000
+em qualquer linguagem de programação,
+
+101
+00:04:55.000 --> 00:04:57.000
+mas se você chegou aqui na aula
+
+102
+00:04:57.000 --> 00:04:59.000
+e você não sabe o que é o JWT,
+
+103
+00:04:59.000 --> 00:05:02.000
+são os três pedaços,
+
+104
+00:05:02.000 --> 00:05:04.000
+os dois primeiros com base64
+
+105
+00:05:04.000 --> 00:05:07.000
+e depois a assinatura que também é aplicado base64,
+
+106
+00:05:07.000 --> 00:05:10.000
+mas a gente tem aqui um algoritmo criptográfico.
+
+107
+00:05:10.000 --> 00:05:13.000
+Através do header do token,
+
+108
+00:05:13.000 --> 00:05:16.000
+eu sei exatamente qual é o tipo de criptografia.
+
+109
+00:05:16.000 --> 00:05:19.000
+Eu posso usar uma chave que pode ser uma string,
+
+110
+00:05:19.000 --> 00:05:24.000
+que somente eu sei que eu consigo emitir novos tokens
+
+111
+00:05:24.000 --> 00:05:26.000
+e se eu quiser mais segurança,
+
+112
+00:05:26.000 --> 00:05:29.000
+eu gero um certificado.
+
+113
+00:05:29.000 --> 00:05:32.000
+E através desses certificados convencionais,
+
+114
+00:05:32.000 --> 00:05:35.000
+a gente tem a chave privada, a chave pública.
+
+115
+00:05:35.000 --> 00:05:38.000
+Com a privada, eu consigo emitir novos tokens
+
+116
+00:05:38.000 --> 00:05:41.000
+e com a pública, eu consigo verificar
+
+117
+00:05:41.000 --> 00:05:44.000
+se esse token foi gerado pela chave privada.
+
+118
+00:05:44.000 --> 00:05:46.000
+E esse certificado público,
+
+119
+00:05:46.000 --> 00:05:49.000
+ele pode ficar disponível para toda a web.
+
+120
+00:05:49.000 --> 00:05:51.000
+Inclusive, isso é interessante,
+
+121
+00:05:51.000 --> 00:05:54.000
+porque quando a gente quiser trabalhar
+
+122
+00:05:54.000 --> 00:05:56.000
+com uma API Gateway
+
+123
+00:05:56.000 --> 00:05:58.000
+ali no nosso sistema de microserviços,
+
+124
+00:05:58.000 --> 00:06:00.000
+ela pode se conectar no Keycloak
+
+125
+00:06:00.000 --> 00:06:02.000
+ou na ferramenta de OpenEDConnect,
+
+126
+00:06:02.000 --> 00:06:05.000
+porque vai ter o manifesto ali da chave pública.
+
+127
+00:06:05.000 --> 00:06:09.000
+Então, a API Gateway já consegue validar os tokens
+
+128
+00:06:09.000 --> 00:06:12.000
+sem nem mesmo ficar batendo toda hora no Keycloak.
+
+129
+00:06:12.000 --> 00:06:14.000
+Então, isso é muito efetivo.
+
+130
+00:06:14.000 --> 00:06:16.000
+Então, toda essa questão do OpenEDConnect
+
+131
+00:06:16.000 --> 00:06:21.000
+foi criado para ser um padrão intercambiável
+
+132
+00:06:21.000 --> 00:06:25.000
+para eu conseguir comunicar entre as aplicações
+
+133
+00:06:25.000 --> 00:06:27.000
+independente da linguagem de programação.
+
+134
+00:06:27.000 --> 00:06:29.000
+Maravilha, pessoal!
+
+135
+00:06:29.000 --> 00:06:33.000
+Então, nas próximas aulas, nós vamos ver na prática
+
+136
+00:06:33.000 --> 00:06:36.000
+como que a gente obtém esses tokens ali do Keycloak.
+
+137
+00:06:36.000 --> 00:06:38.000
+Então, é isso aí e até a próxima.
+

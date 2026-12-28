@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.400
+Bom pessoal, agora o que eu vou falar com vocês tem a ver com o network, mas não
+
+2
+00:00:04.400 --> 00:00:10.400
+com aquelas networks do tipo bridge, host e etc necessariamente. A parada é o
+
+3
+00:00:10.400 --> 00:00:16.840
+seguinte, às vezes você vai estar utilizando o seu container docker, mas
+
+4
+00:00:16.840 --> 00:00:26.120
+você lá do seu container, você precisa acessar alguma porta, algum recurso do
+
+5
+00:00:26.120 --> 00:00:31.560
+docker host, e você precisa fazer isso. Como que você faz?
+
+6
+00:00:31.560 --> 00:00:36.160
+Então eu vou dar um exemplo muito simples aqui pra você.
+
+7
+00:00:36.160 --> 00:00:43.880
+Olha só o que eu vou fazer, aqui dentro dessa minha pasta html, onde a gente
+
+8
+00:00:43.880 --> 00:00:50.000
+tinha o index full cycle aqui, eu vou subir um servidor php na
+
+9
+00:00:50.000 --> 00:00:55.120
+porta 8000, mas sem entrar no docker, está na minha máquina.
+
+10
+00:00:55.120 --> 00:00:58.800
+Eu tenho o php instalado, por isso que eu vou conseguir dar esse
+
+11
+00:00:58.800 --> 00:01:10.000
+exemplo pra você. Vou dar um php-s 0.0.0.0 2.8000
+
+12
+00:01:10.000 --> 00:01:20.000
+E agora ele subiu aqui pra mim, o php rodando. Então quando eu
+
+13
+00:01:20.000 --> 00:01:27.040
+chegar agora aqui e colocar localhost 2.8000, eu vou ter full cycle, mas
+
+14
+00:01:27.040 --> 00:01:33.680
+lembre-se, isso aqui não é docker, é da minha máquina, é o php que está rodando
+
+15
+00:01:33.680 --> 00:01:41.240
+local na minha máquina. Agora, e se eu precisasse fazer com que o meu container
+
+16
+00:01:41.240 --> 00:01:47.680
+docker acessasse essa porta 8000 da minha máquina pra pegar esse hello
+
+17
+00:01:47.680 --> 00:01:54.280
+aqui full cycle? Então perceba que a gente está invertendo agora. Naquele
+
+18
+00:01:54.280 --> 00:01:59.400
+network host a gente juntava tudo. Aqui é um pouco diferente, o meu container
+
+19
+00:01:59.400 --> 00:02:05.600
+precisa acessar o docker host, na realidade precisa acessar a minha
+
+20
+00:02:05.600 --> 00:02:11.760
+máquina. Então isso aí é uma parada um pouco diferente e tem como a gente fazer
+
+21
+00:02:11.760 --> 00:02:17.880
+sim. Eventualmente acredite, você pode precisar um dia desse recurso, eu
+
+22
+00:02:17.880 --> 00:02:22.680
+já utilizei, inclusive a gente já teve algumas maratonas que a gente fez, nós
+
+23
+00:02:22.680 --> 00:02:27.680
+utilizamos também. Então o que eu vou fazer? Eu vou dar um docker run
+
+24
+00:02:27.680 --> 00:02:36.960
+--rm --name ubuntu e eu vou rodar um ubuntu aqui pra mim, legal?
+
+25
+00:02:38.320 --> 00:02:49.920
+docker run --rm name ubuntu, ah, "-it", aqui estou dentro de um ubuntu.
+
+26
+00:02:49.920 --> 00:02:56.560
+Agora, e se eu quisesse acessar aquela página aqui que eu fiz nessa porta 8000?
+
+27
+00:02:56.760 --> 00:03:02.320
+Então essa aqui que é a nossa grande pegada. Então nesse caso, olha só que
+
+28
+00:03:02.320 --> 00:03:09.800
+interessante, deixa eu ver se ele tem um curl aqui, ele não tem o curl, eu vou fazer o
+
+29
+00:03:09.800 --> 00:03:16.160
+seguinte, na realidade, apt-get update
+
+30
+00:03:16.160 --> 00:03:34.840
+apt-get install curl "-y", beleza. Primeira coisa que você tem que descartar é
+
+31
+00:03:34.840 --> 00:03:40.400
+utilizar o localhost, porque o localhost nesse caso aqui é o meu próprio
+
+32
+00:03:40.400 --> 00:03:44.640
+container, legal? Então nesse caso aqui, se você dá um
+
+33
+00:03:44.640 --> 00:03:48.440
+ping, deixa eu ver se eu tenho o ping, eu não tenho ping também, dane-se. Então o que eu vou
+
+34
+00:03:48.440 --> 00:03:58.840
+fazer? Eu vou dar um curl no camarada chamado de host.docker.internal
+
+35
+00:03:58.840 --> 00:04:10.480
+2.8080, e quando eu acessar agora esse cara, deixa eu ver, é 8000 mesmo,
+
+36
+00:04:10.480 --> 00:04:17.520
+e quando eu acessar aqui, eu consigo acessar o meu full cycle, legal? Então
+
+37
+00:04:17.520 --> 00:04:25.320
+aqui é o meu container acessando a minha máquina aonde eu tenho o php rodando.
+
+38
+00:04:25.320 --> 00:04:30.880
+Às vezes, galera, isso é importante, às vezes você tem um recurso da sua máquina
+
+39
+00:04:30.880 --> 00:04:36.160
+que não está usando o docker, mas você precisa que o seu ambiente docker
+
+40
+00:04:36.160 --> 00:04:41.160
+acesse esse recurso para qualquer tipo de motivo, legal? Vamos imaginar que eu
+
+41
+00:04:41.160 --> 00:04:45.280
+tenho uma aplicação php aqui, e essa aplicação a php não está rodando no
+
+42
+00:04:45.280 --> 00:04:49.400
+docker, não interessa o motivo, e eu preciso que os meus containers docker
+
+43
+00:04:49.400 --> 00:04:53.680
+acessem essa aplicação php para qualquer motivo, autenticação ou qualquer coisa
+
+44
+00:04:53.680 --> 00:04:57.880
+assim. Então se você utilizar esse camarada
+
+45
+00:04:57.880 --> 00:05:04.120
+aqui, host.internal.docker aqui, você consegue, e se eu não me
+
+46
+00:05:04.120 --> 00:05:11.600
+engano, eu não tenho certeza, se eu não me engano o gateway também rola, ah, não rola.
+
+47
+00:05:11.600 --> 00:05:17.960
+Então é somente host.docker.internal você vai conseguir ter esse efeito.
+
+48
+00:05:17.960 --> 00:05:22.120
+Então você consegue acessar da sua máquina o seu container quando você
+
+49
+00:05:22.120 --> 00:05:26.960
+expõe as portas, e você consegue acessar do container para a sua máquina quando
+
+50
+00:05:26.960 --> 00:05:32.880
+você coloca host.docker.internal aí pra você, beleza? Essa aqui é uma
+
+51
+00:05:32.880 --> 00:05:39.480
+dica interessante, é uma, entre aspas, malandragem, mas que ajuda demais, galera.
+
+52
+00:05:39.480 --> 00:05:46.960
+Ajuda demais, fechou? Então vamos que vamos, porque a gente sempre vai ter mais
+
+53
+00:05:46.960 --> 00:05:50.560
+coisa para aprender sobre docker.
+

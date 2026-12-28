@@ -1,0 +1,35 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: Assinaturas com Java (Back-end)"
+modulo: "Agregado Account"
+aula: 1
+titulo: "Revisitando conceitos do DDD"
+duracao: "08:19"
+status: transcrita
+conteudo_id: 12832
+video_id: "5a2b6576-5a09-41cb-8ee6-eeb1cbae6b90"
+temas: []
+---
+
+# Revisitando conceitos do DDD
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: Assinaturas com Java (Back-end)](../f335-microsservico-assinaturas-com-java-back-end.md) › [Agregado Account](f335-m03-agregado-account.md)
+
+← [Configurando o workflow de CI/CD](../m02-scaffolding-do-projeto/f335-m02-a02-configurando-o-workflow-de-ci-cd.md) · [Testes da entidade account](../m03-agregado-account/f335-m03-a02-testes-da-entidade-account.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e bem-vindos a mais um módulo, não é mesmo? Neste módulo nós vamos construir o agregado de account. O subscription service vamos ter três agregados principais, o account, que são as contas dos usuários, o plan, que são os planos que cada usuário pode utilizar, e o subscription, que são todas as subscrições que cada um dos usuários vai poder ter, e a subscription tem o pagamento, e aí quando a subscription depende do status dela, a gente toma ações como adiciona o usuário dentro do grupo de subscribers ou remove esse usuário do grupo de subscribers, então a gente vai ter basicamente esses três grandes agregados aí, e o primeiro deles é o de account, que é o que a gente vai construir, mas antes de entrar no de account, a gente precisa trazer algumas coisinhas aqui para o nosso projeto que foram retiradas do catálogo, porque não fazia muito sentido, que são basicamente a parte do ddd, então eu vou trazer isso aqui, aggregate-root, entity-identifier e valley-object, eu vou trazer esses caras aqui para o nosso domém, subscription, beleza, e vai ter algumas alterações aí, então vamos ver o aggregate-root, ele tem o
+
+**[01:40]** acompanhamento ao domém event, então acabei não trazendo, vamos trazer também a parte de event, mas vamos trazer o domém event para fora, a gente vai deixar o domém event para fora, o nosso domém event, ele tem basicamente essa propriedade occurred-on, ele vai continuar tendo, mas a gente vai adicionar uma nova que é o string-aggregate-id e o string-aggregate-type, e a gente vai trazer um cara novo também, que por enquanto ele vai ficar vazio, mas é justamente o assertion-concern, ele é uma interface, ele é um cara, digamos, facilitador, ele é um cara helper-stand de assertion-concern, ele é um cara helperzinho aonde ele vai ter métodos de verificação, tipo assert-not-null, assert-ncg, ele vai ser só um facilitador mesmo, justamente para ser utilizado tanto em interfaces quanto em classes, não tem muito segredo aí. Beleza, esse cara aqui então ele vai apontar para o domém event agora aqui do lugar correto, show de bola, e vamos ver os outros, aggregate-root, então revisitando também um pouquinho dos conceitos do DDD, o aggregate-root aqui, na verdade, ele só é uma classe abstrata para indicar que aquele certo, aquela certa classe que estende desse aggregate-root, ele é na
+
+**[03:28]** verdade uma raiz de agregação, ou seja, ele é um agregado de primeiro nível, que o agregado nada mais é que uma entidade, ou seja, ele também é uma entidade, mas a diferença é que o agregado é quem recebem e quem expõe acessos a repositórios, acessos a gateway, os gateways são dos agregados, o agregado ele é um, o termo da literatura é um cluster de entidades e value objects, ou seja, ele é um aglomerado de entidades e value objects, cuja razão especial é ser a fronteira de um, de um, como é que chama? Na literatura é chamado de uma fronteira, de um boundary de persistência, um limite de consistência entre a persistência, o que isso significa no básico nível? Tudo que está dentro do agregado precisa ser armazenado junto, ele é justamente esse limite, essa fronteira entre tudo que é persistência e que vai ser persistido junto, que precisa ter consistência nesses caras, se ele não precisa ser persistido junto, não precisa ser recuperado junto, ele pertence a um, aqueles atributos pertencem a outros agregados, por exemplo, relacionamentos entre dois agregados, lembra lá do vídeo e da categoria? A categoria é um agregado, porque eu consigo alterar a categoria independente se eu precisar alterar o vídeo, o limite de persistência dela, de consistência, é somente ela, não tem a ver
+
+**[05:14]** com o vídeo, e o vídeo ao se relacionar com uma categoria, ele se relaciona apenas pelo ID, porque ele armazena apenas referências de identificadores daquele outro agregado, então é basicamente isso o que é um agregado e essa é a diferença principal de uma entidade, o agregado pode ter várias entidades embaixo dele, e o agregado também é uma entidade, a principal diferença é o escopo, o termo entidade, ele é utilizado apenas para dizer que aquela classe, o que diz ela ser igualitária a outra, é na verdade pelo seu atributo ID, apenas isso, uma entidade, o seu atributo principal, forte e mutável é o ID, enquanto o Value Object são os próprios, são as próprias, os próprios atributos, basicamente essa é a principal diferença, e o nosso Value Object aqui, a gente estava usando como Abstract Class, mas na verdade eu vou mudar para Interface, e vou também falar que ele estende de Assertion Concerns, então o nosso Value Object passa a ser Interfaces, o Identifier, ele também vira uma Interface, nessa minha leitura de DDD, mais para DDD né, então eu converti ele em uma Interface, acho que ele ficou mais bacana como sendo uma Interface, que ele estende Value Object, e ele justamente, ele justamente também
+
+**[06:54]** é os Assertion Concerns da vida. A Entity, vamos ver a Entity, ela mudou, quase não mudou nada né, só que a gente não tem mais essa parada de Event Publisher, nem de Domain Validation, tá, isso aqui tudo eu simplifiquei nessa minha atualização de atualização conceitual, então vamos deixar só o Register ali, e o Get Domain Events, o Domain Events também eu coloquei, estou usando essa nova sintaxe né, sem o Get, só Domain Events, para se relacionar com ele, o Register Event, não mudou nada, beleza, Evento, Registro esse cara, isso aqui também não mudou nada, e isso aqui também não mudou nada na leitura, então beleza, deixa eu pensar o que mais que a gente precisa, acho que não precisamos de nada né, então isso aqui é o básico da nossa utilização de DDD aqui né, o Domain Event, Event na verdade são os eventos de domínio que após modificações dos agregados, eles geram esses eventos de domínio que a gente precisa depois dar um jeito de publicar e a gente vai fazer isso através do Outbox Pattern. Então é isso, panorama geral de DDD, e vejo vocês na próxima aula.
+
+---
+
+← [Configurando o workflow de CI/CD](../m02-scaffolding-do-projeto/f335-m02-a02-configurando-o-workflow-de-ci-cd.md) · [Testes da entidade account](../m03-agregado-account/f335-m03-a02-testes-da-entidade-account.md) →

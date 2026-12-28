@@ -1,0 +1,322 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.880
+Bom pessoal, no vídeo anterior a gente falou um pouquinho sobre a separação física de
+
+2
+00:00:06.880 --> 00:00:16.000
+dados quando nós estamos trabalhando com CQRS, mas uma coisa que normalmente o Greg
+
+3
+00:00:16.000 --> 00:00:24.480
+Young fala quando a gente está conversando sobre CQRS é o que?
+
+4
+00:00:24.480 --> 00:00:38.000
+Ele junta esse cara aqui com, vou aumentar bem a fonte aqui, ele junta muito isso aqui
+
+5
+00:00:38.000 --> 00:00:50.980
+com event sourcing, isso aqui galera é um pouco controvérsio, porque tem muitas pessoas
+
+6
+00:00:50.980 --> 00:01:01.580
+que dizem eu posso trabalhar com CQRS e não trabalhar com event sourcing, já pelo que
+
+7
+00:01:01.580 --> 00:01:10.140
+você pode perceber no posicionamento do Greg Young, esses caras eles andam de forma conjunta
+
+8
+00:01:10.140 --> 00:01:20.620
+e eu quero destrinchar um pouco esse assunto aqui com você, vamos pensar o seguinte pessoal,
+
+9
+00:01:20.620 --> 00:01:26.860
+quando nós estamos falando de CQRS, a gente está falando dessa separação, muitas vezes
+
+10
+00:01:26.860 --> 00:01:33.580
+aqui essa leitura ela vai estar numa estrutura diferente na estrutura de gravação, agora
+
+11
+00:01:33.580 --> 00:01:38.580
+a minha pergunta aqui que eu tenho para você é, como?
+
+12
+00:01:38.580 --> 00:01:42.260
+Na hora da gravação eu vou ter que escrever em vários bancos de dados só para eu ter
+
+13
+00:01:42.260 --> 00:01:44.980
+uma view materializada?
+
+14
+00:01:44.980 --> 00:01:51.620
+Eu vou ter que ter um outro sistema fazendo essa materialização o tempo inteiro?
+
+15
+00:01:51.620 --> 00:01:56.260
+Como é que funciona essas coisas?
+
+16
+00:01:56.260 --> 00:02:03.060
+Então o que acontece, se você pensar que todos os comandos que acontecem aqui geram
+
+17
+00:02:03.060 --> 00:02:13.020
+efeitos colaterais e a gente recebe aqui em cima todos os eventos, o que eu posso fazer
+
+18
+00:02:13.020 --> 00:02:16.420
+aqui com esses todos os meus eventos?
+
+19
+00:02:16.420 --> 00:02:20.060
+Eu posso fazer o que?
+
+20
+00:02:20.060 --> 00:02:27.780
+Um playback dos meus eventos e na hora que eu faço o playback dos meus eventos, eu posso
+
+21
+00:02:27.780 --> 00:02:37.020
+pegar um outro tipo de banco de dados, sei lá, um NoSQL por exemplo, e pegar os dados
+
+22
+00:02:37.020 --> 00:02:45.340
+que estão aqui e jogar no formato que eu estou querendo aqui, da forma que eu quiser.
+
+23
+00:02:45.340 --> 00:02:56.780
+Eu posso pegar os dados que estão aqui e eu posso colocar num banco de dados com grafo,
+
+24
+00:02:56.780 --> 00:02:57.780
+entende?
+
+25
+00:02:57.780 --> 00:03:06.900
+Então se você pensar bem, materializar essas views muitas vezes vai ser mais do que necessário
+
+26
+00:03:06.900 --> 00:03:12.380
+e uma das formas para você materializar é pegando tudo que está acontecendo aqui
+
+27
+00:03:12.380 --> 00:03:17.740
+e materializando as views para que esse lado do sistema aconteça.
+
+28
+00:03:17.740 --> 00:03:24.740
+Então se você olhar por esse ponto, o event sourcing é mais do que necessário para que
+
+29
+00:03:24.740 --> 00:03:32.900
+você consiga trabalhar com CQRS, porque se você tiver apenas comandos e na hora que
+
+30
+00:03:32.900 --> 00:03:37.460
+você for fazer consulta, você for usar o mesmo banco de dados de gravação sem nenhuma
+
+31
+00:03:37.460 --> 00:03:45.060
+view materializada, você pode, não está errado inclusive, mas essa consulta aqui às
+
+32
+00:03:45.060 --> 00:03:50.780
+vezes pode ser um pouco mais hard de se fazer, não pode ser tão performático dependendo
+
+33
+00:03:50.780 --> 00:03:53.300
+da situação, entendeu?
+
+34
+00:03:53.300 --> 00:04:00.780
+Então assim, é muito comum onde você chegar e ouvir falar sobre CQRS, você vai ver também
+
+35
+00:04:00.780 --> 00:04:04.740
+as pessoas falando sobre event sourcing.
+
+36
+00:04:04.740 --> 00:04:12.580
+Eu estava assistindo uma entrevista do Greg Young e ele falou uma coisa até um pouco
+
+37
+00:04:12.580 --> 00:04:20.860
+curiosa aqui, que é o seguinte, olha só que louco que ele falou, e isso eu nunca tinha
+
+38
+00:04:20.860 --> 00:04:24.700
+nem pensado em falar.
+
+39
+00:04:24.700 --> 00:04:34.100
+Ele chamou isso aqui de command sourcing, olha só que loucura galera, o que isso significa?
+
+40
+00:04:34.100 --> 00:04:44.980
+Você pode ter todos os comandos e você pode fazer o playback dos seus comandos na sua
+
+41
+00:04:44.980 --> 00:04:52.060
+aplicação e daí você deve estar pensando, como assim Wesley?
+
+42
+00:04:52.060 --> 00:04:55.900
+Como assim fazer playback dos comandos?
+
+43
+00:04:55.900 --> 00:05:03.700
+Olha só que interessante galera, você concorda comigo que o event sourcing, ele no final
+
+44
+00:05:03.700 --> 00:05:11.460
+das contas, ele é o resultado de um evento que foi gerado?
+
+45
+00:05:11.460 --> 00:05:20.940
+Sim, esse resultado é o processamento de algo que aconteceu, legal?
+
+46
+00:05:20.940 --> 00:05:28.860
+E esse processamento de algo que aconteceu, aconteceu em um momento do tempo, numa linha
+
+47
+00:05:28.860 --> 00:05:31.100
+do tempo.
+
+48
+00:05:31.100 --> 00:05:40.340
+Vamos imaginar que eu executo um comando, sei lá, em 1998, onde se eu fizer essa compra
+
+49
+00:05:40.340 --> 00:05:45.900
+vai ter uma determinada taxa de juros e uma forma de calcular imposto, e aí eu tive um
+
+50
+00:05:45.900 --> 00:05:47.980
+resultado de um evento.
+
+51
+00:05:48.020 --> 00:05:54.660
+Com esse event sourcing aqui, os eventos daqui, eles têm o resultado de algo que foi processado
+
+52
+00:05:54.660 --> 00:05:58.180
+naquele período, ok?
+
+53
+00:05:58.180 --> 00:06:07.420
+Mas eu não tenho aqui, no event sourcing, quais foram os comandos executados para eu
+
+54
+00:06:07.420 --> 00:06:10.140
+ter esse resultado, você concorda comigo?
+
+55
+00:06:10.140 --> 00:06:17.740
+Eu não tenho essa informação, eu só tenho o resultado do que aconteceu.
+
+56
+00:06:18.500 --> 00:06:30.660
+Agora, olha que interessante, já pensou se eu pudesse ter o armazenamento dos comandos
+
+57
+00:06:30.660 --> 00:06:43.020
+que eu executei e pudesse fazer o playback, ou seja, todas as minhas requests, não seria
+
+58
+00:06:43.020 --> 00:06:44.700
+muito interessante?
+
+59
+00:06:44.700 --> 00:06:53.340
+Se eu pegar todas as requests que eu tenho agora e dar um playback, fazer um playback,
+
+60
+00:06:53.340 --> 00:07:04.820
+e dessas requests que aconteceram, sei lá, em 1998, e ver qual seria a diferença agora
+
+61
+00:07:04.820 --> 00:07:11.580
+dos dados dessas duas aplicações, vamos imaginar uma coisa, eu estou pensando alto
+
+62
+00:07:11.580 --> 00:07:15.340
+aqui junto com você na hora de explicar, mas o que acontece?
+
+63
+00:07:15.340 --> 00:07:21.220
+Eu não sei se você manja, mas quando você está trabalhando com bolsa de valores e coisas
+
+64
+00:07:21.220 --> 00:07:26.420
+desse tipo, você vai ver a sua ação, você tem um histórico dos últimos cinco anos
+
+65
+00:07:26.420 --> 00:07:33.780
+do que aconteceu com aquela ação, você pode olhar e ver, para tentar pensar numa
+
+66
+00:07:33.780 --> 00:07:37.980
+posição se você vai comprar mais, se você vai vender, se vale a pena você investir
+
+67
+00:07:37.980 --> 00:07:42.460
+naquele ativo ou qualquer coisa desse tipo, dos cinco anos atrás.
+
+68
+00:07:42.460 --> 00:07:48.140
+Agora já pensou que interessante, hoje, você executar todos os comandos que foram executados
+
+69
+00:07:48.140 --> 00:07:54.540
+nos cinco anos atrás, para ver qual o resultado que daria, não sei, podem ter diversas situações
+
+70
+00:07:54.540 --> 00:07:59.180
+que isso faça sentido, eu não estou dizendo, a partir de agora, que você tem que usar
+
+71
+00:07:59.180 --> 00:08:04.400
+comand sourcing, olha só, a gente estava falando sobre CQRS e event sourcing, mas isso
+
+72
+00:08:04.400 --> 00:08:12.760
+aqui foi algo bem interessante, bem curioso, que eu acabei achando, do que o próprio Greg
+
+73
+00:08:12.760 --> 00:08:13.760
+Young falou.
+
+74
+00:08:13.760 --> 00:08:22.080
+Mas de uma forma geral, pessoal, é super importante você conseguir entender esse desmembramento
+
+75
+00:08:22.080 --> 00:08:32.160
+e saber que essa consulta, ela não precisa estar alinhada aos agregados do seu domínio,
+
+76
+00:08:32.320 --> 00:08:38.680
+porque elas só querem retornar informações, o event sourcing, ele vai te ajudar a mudar
+
+77
+00:08:38.680 --> 00:08:43.920
+os formatos do banco de dados, vai te ajudar com a parte de auditoria, vai te ajudar com
+
+78
+00:08:43.920 --> 00:08:52.880
+uma pancada de coisa e pode ser uma ótima opção para você utilizar em conjunto com
+
+79
+00:08:52.880 --> 00:09:01.880
+o CQRS, agora, uma coisa que você deve estar pensando é, como que eu implemento o CQRS?
+
+80
+00:09:01.880 --> 00:09:03.760
+Vamos falar disso no próximo vídeo.
+

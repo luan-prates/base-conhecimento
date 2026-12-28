@@ -1,0 +1,590 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.480
+Olá pessoal, tudo bem? Agora eu quero falar de alguns assuntos que são
+
+2
+00:00:05.480 --> 00:00:09.480
+extremamente importantes para você entender como tudo isso funciona, porque
+
+3
+00:00:09.480 --> 00:00:13.720
+é uma maravilha falar, tem os workers, os conectores, eles pegam as
+
+4
+00:00:13.720 --> 00:00:18.800
+informações, mas a gente sabe que trabalhar com dados não é algo fácil,
+
+5
+00:00:18.800 --> 00:00:25.000
+trabalhar com dados tem muito esforço, os dados tem diversos formatos, as
+
+6
+00:00:25.000 --> 00:00:31.000
+informações estão organizadas em diversas formas e como que o Kafka e o
+
+7
+00:00:31.000 --> 00:00:36.480
+Kafka Connect, eles conseguem trabalhar em relação a tudo isso. E é por conta
+
+8
+00:00:36.480 --> 00:00:41.160
+disso que agora a gente vai falar um pouquinho sobre converters, como é que
+
+9
+00:00:41.160 --> 00:00:45.880
+funciona essa história, o que é esse conceito de converters e por que esse
+
+10
+00:00:45.880 --> 00:00:51.640
+cara é tão importante. O que o converter é? Vamos imaginar o
+
+11
+00:00:51.640 --> 00:00:58.960
+seguinte, as tasks utilizam os converters para mudar o formato dos dados, tanto
+
+12
+00:00:58.960 --> 00:01:04.480
+para leitura ou escrita no Kafka. Então vamos imaginar o seguinte pessoal, eu
+
+13
+00:01:04.480 --> 00:01:09.160
+tenho uma informação no formato e essa informação ela tem que ser gravada no
+
+14
+00:01:09.160 --> 00:01:13.880
+Kafka e para isso o que o Kafka Connect vai precisar? Ele vai
+
+15
+00:01:13.880 --> 00:01:18.520
+precisar pegar aquele formato, entender aquele formato para ele conseguir gravar
+
+16
+00:01:18.520 --> 00:01:23.880
+ou mesmo quando esse formato, quando o Kafka, eu tenho um conector que vai ler
+
+17
+00:01:23.880 --> 00:01:28.680
+do Kafka para gravar em outro lugar, ele precisa pegar aquele dado, serializar
+
+18
+00:01:28.680 --> 00:01:33.120
+aquele dado, entender o formato em que aquele dado vai ser gravado.
+
+19
+00:01:33.120 --> 00:01:37.840
+Então vamos imaginar que eu tenho um formato ali JSON, eu tenho um
+
+20
+00:01:37.840 --> 00:01:41.760
+protobuf, eu tenho diversos tipos de formato que eu posso trabalhar, então é
+
+21
+00:01:41.760 --> 00:01:46.560
+por conta disso que o converter ele entra no meio da história, ele entra no meio da
+
+22
+00:01:46.560 --> 00:01:51.900
+história para conseguir mostrar e informar qual é o tipo do dado que a
+
+23
+00:01:51.900 --> 00:01:56.760
+gente vai trabalhar e por conta disso a gente tem diversos formatos de dados
+
+24
+00:01:56.760 --> 00:02:01.760
+como o Avro, que é um dos formatos mais utilizados hoje em dia, principalmente se
+
+25
+00:02:01.760 --> 00:02:07.280
+você está trabalhando com o Kafka, porque ele consegue definir ali baseado em um
+
+26
+00:02:07.280 --> 00:02:12.920
+formato de JSON, os tipos de cada campo, você consegue evitar qualquer tipo de
+
+27
+00:02:12.960 --> 00:02:18.920
+conflito, não tem aquele problema de um inteiro ser colocado entre aspas e virar
+
+28
+00:02:18.920 --> 00:02:22.880
+uma string, então o Avro ele trabalha de uma forma muito bacana,
+
+29
+00:02:22.880 --> 00:02:27.560
+então eu posso ter um converter e falar, olha essas informações aqui vão
+
+30
+00:02:27.560 --> 00:02:33.840
+trabalhar com o Avro, por exemplo, eu tenho o protobuf, protocol buffers,
+
+31
+00:02:33.840 --> 00:02:38.720
+o gRPC é um caso muito claro quando a gente trabalha com protobuf, a gente
+
+32
+00:02:38.720 --> 00:02:43.760
+trabalha com dados binários, então a gente consegue entender essa informação
+
+33
+00:02:43.760 --> 00:02:50.480
+para que ela seja armazenada ou lida ali pra gente, a gente tem o JSON esquema, ou
+
+34
+00:02:50.480 --> 00:02:55.440
+seja, quando a gente seta exatamente o esquema como o JSON ele vai ter que
+
+35
+00:02:55.440 --> 00:03:01.280
+funcionar, mas como assim esquema? O Kafka e a Confluent, eles têm um
+
+36
+00:03:01.280 --> 00:03:07.120
+projeto chamado de schema registry, como assim esquema registry? Eu posso setar
+
+37
+00:03:07.120 --> 00:03:13.040
+um registro de schemas e falar assim, olha, todo o JSON ele tem que ser naquele
+
+38
+00:03:13.040 --> 00:03:18.000
+formato, se não for nesse formato ele não consegue nem publicar a mensagem ou nem
+
+39
+00:03:18.000 --> 00:03:20.840
+ler a mensagem, então toda vez quando você vai
+
+40
+00:03:20.840 --> 00:03:26.280
+mandar mensagem para o Kafka, ele vai analisar o padrão da sua
+
+41
+00:03:26.280 --> 00:03:31.760
+mensagem, baseado no schema registry que você está utilizando, e aquele schema
+
+42
+00:03:31.760 --> 00:03:35.680
+registry vai falar se está ok, se estiver ok, maravilha, então o JSON schema
+
+43
+00:03:35.840 --> 00:03:42.560
+ele consegue se basear ali no schema registry, e eu tenho um JSON puro, que é um
+
+44
+00:03:42.560 --> 00:03:47.040
+JSON, eu falo assim, tem que converter essa parada para JSON, tem problema, e eu
+
+45
+00:03:47.040 --> 00:03:54.400
+tenho ali dados que são trabalhados ali com uma string e acabou, e o byte
+
+46
+00:03:54.400 --> 00:04:00.360
+array basicamente é como que o Kafka vai armazenar essas informações, então ele
+
+47
+00:04:00.360 --> 00:04:03.720
+tem que pegar aquela informação, converter normalmente as informações
+
+48
+00:04:03.720 --> 00:04:08.520
+para byte array, para ele gravar, mas ele tem que conseguir ter essa, toda essa
+
+49
+00:04:08.520 --> 00:04:12.200
+flexibilidade para a gente pegar a informação de um jeito, jogar a informação
+
+50
+00:04:12.200 --> 00:04:16.920
+para o outro lado, e isso aí o que vai nos ajudar bastante são esses converters,
+
+51
+00:04:16.920 --> 00:04:20.960
+então esses converters no final das contas, eles são como se fosse uma classe
+
+52
+00:04:20.960 --> 00:04:25.960
+Java, ele tem todo um caminho que você especifica qual é a classe do converter
+
+53
+00:04:25.960 --> 00:04:31.160
+e daí ele vai trabalhar baseado nessas informações para se realizar, maravilha?
+
+54
+00:04:31.480 --> 00:04:35.800
+Então essa que é a ideia básica quando a gente está falando dos converters,
+
+55
+00:04:35.800 --> 00:04:42.080
+porém, olha só como é que é a ideia interessante aqui, eu peguei essa
+
+56
+00:04:42.080 --> 00:04:47.960
+imagem inclusive lá do próprio site do Kafka, então o que acontece, vamos imaginar que
+
+57
+00:04:47.960 --> 00:04:52.760
+eu tenho uma FQL, eu pego o resultado dessa informação, e essa informação eu
+
+58
+00:04:52.760 --> 00:05:00.240
+quero jogar para o conector do JDBC, legal? E essa informação eu preciso
+
+59
+00:05:00.240 --> 00:05:07.880
+pegar e trabalhar com o formato do Avro, então ele vai pegar essa informação
+
+60
+00:05:07.880 --> 00:05:13.680
+daquela forma, converter em Avro e guardar ali no Kafka, por outro lado ele vai
+
+61
+00:05:13.680 --> 00:05:18.160
+pegar essa informação, esse byte que ele gravou, esse slide de byte
+
+62
+00:05:18.160 --> 00:05:25.360
+gravado ali em Avro, ele vai reconverter essa informação e jogar isso aí num
+
+63
+00:05:25.360 --> 00:05:32.640
+outro tipo de disco e fonte de dados, numa sink, então essa que é a ideia
+
+64
+00:05:32.640 --> 00:05:40.640
+principal aí pra gente, legal? Então o converter ele faz isso, ele grava e ele lê, show?
+
+65
+00:05:40.640 --> 00:05:48.280
+E agora também a gente tem um outro cara aqui que você precisa entender, que é o
+
+66
+00:05:48.280 --> 00:05:54.320
+famoso dead letter queue, Wesley, como assim o Kafka tem dead letter queue?
+
+67
+00:05:54.320 --> 00:06:00.880
+Vamos lá, eu preciso que você entenda o conceito básico sobre dead letter queue,
+
+68
+00:06:00.880 --> 00:06:05.840
+porque vai fazer bastante diferença quando a gente está trabalhando ali com
+
+69
+00:06:05.840 --> 00:06:09.440
+Kafka Connect. O grande ponto é que como a gente tem
+
+70
+00:06:09.440 --> 00:06:14.720
+converters, como a gente tem diversos passos até o dado chegar para ser
+
+71
+00:06:14.720 --> 00:06:19.400
+gravado no Kafka, ou para esse dado ser lido no Kafka ou gravado em outro lugar,
+
+72
+00:06:19.400 --> 00:06:25.320
+muitas vezes esse dado ele não está no formato como você gostaria,
+
+73
+00:06:25.320 --> 00:06:29.800
+então na hora que o conector vai ler, vai bater no converter e está errado aquele
+
+74
+00:06:29.800 --> 00:06:33.800
+formato, ou acontece qualquer erro de processamento para gravar ou qualquer
+
+75
+00:06:33.800 --> 00:06:39.240
+coisa desse tipo. O grande ponto é que a gente precisa saber o que a gente faz
+
+76
+00:06:39.240 --> 00:06:45.880
+quando esse erro ocorre, legal? E é por causa disso que a gente tem aqui nesse
+
+77
+00:06:45.920 --> 00:06:51.080
+caso o conceito de dead letter queue. Vamos entender um pouco melhor sobre isso,
+
+78
+00:06:51.080 --> 00:06:55.760
+dead letter queue normalmente é um local onde você joga essas informações que
+
+79
+00:06:55.760 --> 00:06:58.560
+deram erro para a gente conseguir analisar depois.
+
+80
+00:06:58.560 --> 00:07:03.120
+Então vamos imaginar o seguinte, quando há um registro inválido, independente da
+
+81
+00:07:03.120 --> 00:07:08.480
+razão, o erro pode ser tratado nas configurações do conector através da
+
+82
+00:07:08.480 --> 00:07:15.080
+propriedade errors.tolerance, legal? Esse tipo de configuração pode ser
+
+83
+00:07:15.080 --> 00:07:23.360
+realizado apenas para conectores do tipo SYNC, ou seja, os dados já estão no
+
+84
+00:07:23.360 --> 00:07:27.520
+Kafka e eu quero pegar esses dados e jogar para um lugar.
+
+85
+00:07:27.520 --> 00:07:33.840
+Então quando eu quero pegar a informação do Kafka e jogar no Kafka, isso não
+
+86
+00:07:33.840 --> 00:07:37.840
+acontece com o connector source, mas quando eu quero pegar essa informação e
+
+87
+00:07:37.840 --> 00:07:42.720
+fazer com que o Kafka grave em outro lugar, a gente tem aí esse conceito de
+
+88
+00:07:42.720 --> 00:07:48.160
+tolerância de erros. E você vai entender agora que a gente tem alguns tipos de
+
+89
+00:07:48.160 --> 00:07:53.320
+tolerância. Então quando a gente vai setar errors.tolerance, eu posso falar
+
+90
+00:07:53.320 --> 00:07:58.400
+que o resultado desse parâmetro, errors.tolerance é igual a none.
+
+91
+00:07:58.400 --> 00:08:04.800
+O que isso significa? Isso faz com que a tarefa falhe. E tem um problema
+
+92
+00:08:04.800 --> 00:08:10.920
+muito grande quando você coloca nesse caso, porque quando a tarefa falha
+
+93
+00:08:11.000 --> 00:08:18.320
+nesse caso, ela para a task, entendeu? Ou seja, sabe aquela tarefa que a gente roda
+
+94
+00:08:18.320 --> 00:08:24.280
+dentro do worker? Quando a gente tiver um erro e sem tolerância, simplesmente aquela
+
+95
+00:08:24.280 --> 00:08:31.840
+tarefa vai parar, você vai ter que olhar lá no log e ver o que aconteceu, entender
+
+96
+00:08:31.840 --> 00:08:37.920
+o erro, para daí você botar aquela tarefa para voltar a funcionar, legal?
+
+97
+00:08:37.920 --> 00:08:42.240
+Então isso aí é um ponto importantíssimo para você se ligar quando a gente está
+
+98
+00:08:42.240 --> 00:08:47.920
+trabalhando com o Bad Letter Tool, legal? Então quando você quer ser extremamente
+
+99
+00:08:47.920 --> 00:08:53.080
+preciosista, para evitar qualquer tipo de problema, você fala que você não vai
+
+100
+00:08:53.080 --> 00:08:57.720
+colocar nenhuma tolerância e se der algum erro, para tudo, você vai olhar lá nos
+
+101
+00:08:57.720 --> 00:09:03.000
+logs, vai entender o que aconteceu, vai ajustar o que você precisa ajustar e
+
+102
+00:09:03.000 --> 00:09:06.960
+voltar novamente. Já dá pra perceber que isso aí é um pouco cabeludo esse
+
+103
+00:09:07.000 --> 00:09:11.920
+problema, já pensou em tempos em tempos, ficar parando a sua tarefa e etc, e
+
+104
+00:09:11.920 --> 00:09:15.600
+ajustando e tudo mais, é um pouco complicado.
+
+105
+00:09:15.600 --> 00:09:21.480
+A gente tem um outro tipo aqui de errors.tolerance, que é igual a all. O que
+
+106
+00:09:21.480 --> 00:09:27.440
+isso significa? Que quando tiver erro, esses erros vão ser ignorados e o
+
+107
+00:09:27.440 --> 00:09:33.200
+processo continua normalmente. Então esse aí é aquele ponto, passa tudo,
+
+108
+00:09:33.440 --> 00:09:38.760
+deu erro, ignora o erro e continua gravando. Porém o grande problema é que eu não
+
+109
+00:09:38.760 --> 00:09:46.200
+vou saber que esse erro aconteceu. Se eu olhar lá no log do Kafka Connect,
+
+110
+00:09:46.200 --> 00:09:52.280
+do meu worker, não vai aparecer esse erro lá. E daí Wesley, como que eu sei que
+
+111
+00:09:52.280 --> 00:09:59.320
+aconteceu um erro? Bom, eu posso fazer o seguinte, tinha tantos
+
+112
+00:09:59.320 --> 00:10:05.040
+registros de um lado e na hora que eu gravei, tinha tantos registros menos dois.
+
+113
+00:10:05.040 --> 00:10:10.280
+Eu sei que tive dois erros. Quais foram esses registros? Aí eu já não sei.
+
+114
+00:10:10.280 --> 00:10:15.560
+Então já dá pra perceber que dependendo dos dados que você tem, dependendo da
+
+115
+00:10:15.560 --> 00:10:19.600
+integridade do que você precisa, às vezes pode ser um log,
+
+116
+00:10:19.600 --> 00:10:23.760
+então você fala assim, não tem problema, pode ignorar. Às vezes pode ser algo que
+
+117
+00:10:23.760 --> 00:10:27.960
+não tem tanto problema, mas quando é algo muito sério, imagina novamente uma
+
+118
+00:10:27.960 --> 00:10:32.000
+transição de um milhão de dólares, você quer saber o que está acontecendo com
+
+119
+00:10:32.000 --> 00:10:38.480
+essa parada. Então é por conta disso que a gente tem uma terceira opção, que a
+
+120
+00:10:38.480 --> 00:10:46.160
+gente chama de errors.deadletterqueuetopic.name e daí você vai
+
+121
+00:10:46.160 --> 00:10:53.720
+colocar o nome do tópico. Para que essa opção possa ser ativada,
+
+122
+00:10:53.720 --> 00:10:58.040
+você vai ter que colocar que a tolerância de erros vai ser igual a
+
+123
+00:10:58.040 --> 00:11:01.320
+all. Então quando você usa a tolerância de
+
+124
+00:11:01.320 --> 00:11:06.720
+erros igual a all e você fala de uma deadletterqueuetopic.name, o que vai
+
+125
+00:11:06.720 --> 00:11:14.600
+acontecer aí nesse nosso caso? Simplesmente ele vai falar que toda vez
+
+126
+00:11:14.600 --> 00:11:20.720
+que der um erro, você vai pegar esse erro e vai jogar, esse erro não, essa
+
+127
+00:11:20.720 --> 00:11:27.320
+mensagem e você vai jogar essa mensagem em um tópico. E daí eu consigo olhar
+
+128
+00:11:27.320 --> 00:11:33.920
+nesse tópico todas as mensagens que deram erro. Wesley, mas como que eu sei o
+
+129
+00:11:33.920 --> 00:11:40.680
+porquê que aquela mensagem que deu erro? Eu tenho um tópico ali que está cheio de
+
+130
+00:11:40.680 --> 00:11:46.240
+mensagens que eu tive algum tipo de problema, mas como que eu sei qual foi o
+
+131
+00:11:46.240 --> 00:11:51.520
+problema? Então quando você olhar no cabeçalho dessa mensagem, ali nos headers,
+
+132
+00:11:51.520 --> 00:11:59.080
+lá vai ter o erro que o Kafka Connect encontrou e por isso que essa
+
+133
+00:11:59.080 --> 00:12:04.480
+mensagem foi para uma deadletterqueue. Então essa deadletterqueue
+
+134
+00:12:04.480 --> 00:12:08.840
+ajuda a te dar vazão para as mensagens com erro, os erros ficam gravados no
+
+135
+00:12:08.840 --> 00:12:14.120
+cabeçalho e a gente consegue o melhor dos mundos, na minha opinião, porque você
+
+136
+00:12:14.120 --> 00:12:20.400
+não para a tarefa, mas ao mesmo tempo você sabe e tem ainda de volta com você
+
+137
+00:12:20.400 --> 00:12:23.960
+quais são as mensagens com o problema e qual é o problema.
+
+138
+00:12:23.960 --> 00:12:28.240
+Você não precisa ficar parando todo o tempo, olhar o erro e tudo mais.
+
+139
+00:12:28.240 --> 00:12:35.360
+Então isso aí eu acho que é uma ótima estratégia, dependendo da situação que
+
+140
+00:12:35.360 --> 00:12:41.400
+você está trabalhando. Maravilha, meu povo! Então converters e deadletterqueue
+
+141
+00:12:41.400 --> 00:12:47.160
+são pontos super importantes que você tem que saber que esses caras existem,
+
+142
+00:12:47.160 --> 00:12:52.440
+você vai precisar usar converter, você vai precisar eventualmente a trabalhar
+
+143
+00:12:52.440 --> 00:12:58.320
+com deadletterqueue e somente para você saber, se você não falar nada de
+
+144
+00:12:58.320 --> 00:13:04.680
+erros.tolerance, a tolerância vai ser igual a none, ou seja, vai parar tudo e daí
+
+145
+00:13:04.680 --> 00:13:08.920
+você vai ter que olhar lá nos logs e ver o que aconteceu. Então por padrão é none
+
+146
+00:13:08.920 --> 00:13:14.480
+ali pra você. Show de bola? Então é isso aí galera, um grande abraço pra vocês e até o
+
+147
+00:13:14.480 --> 00:13:17.600
+nosso próximo vídeo!
+

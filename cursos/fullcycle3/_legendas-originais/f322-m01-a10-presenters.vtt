@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.320
+Bom pessoal, seguinte, agora, por último, e não menos importante, a gente vai falar
+
+2
+00:00:11.320 --> 00:00:18.200
+sobre Presenters, Presenters é eventualmente algo que dá um nó na cabeça, o Uncle Bob
+
+3
+00:00:18.200 --> 00:00:27.360
+ele fala no livro, ele mostra aquele fluxo falando de Presenters e tudo mais, mas no
+
+4
+00:00:27.360 --> 00:00:32.680
+final das contas a gente não tem algo tão explícito pra gente entender o que esse cara
+
+5
+00:00:32.680 --> 00:00:37.120
+faz, a gente até entende o que ele faz, mas a gente não entende como, então eventualmente
+
+6
+00:00:37.120 --> 00:00:41.440
+você vai ver diversas implementações e etc, mas o importante não é a implementação
+
+7
+00:00:41.440 --> 00:00:46.680
+é a ideia de como que esse cara funciona, pra que ele serve o propósito dele, legal?
+
+8
+00:00:46.680 --> 00:00:52.080
+Então vamos tentar entender o que são os nossos Presenters, seguinte, os Presenters
+
+9
+00:00:52.080 --> 00:00:57.240
+são objetos de transformação, como assim?
+
+10
+00:00:57.240 --> 00:01:02.440
+Eles são caras que recebem dados, então o que ele faz?
+
+11
+00:01:02.440 --> 00:01:13.720
+Ele adequa o DTO de input, ou seja, um DTO que está sendo inputado nele no formato correto
+
+12
+00:01:13.720 --> 00:01:20.120
+pra entregar o resultado, basicamente é isso que esse cara faz, por exemplo, vamos lembrar
+
+13
+00:01:20.120 --> 00:01:29.400
+aqui, um sistema ele pode ter diversos formatos pra ele entregar os dados, então por exemplo,
+
+14
+00:01:29.400 --> 00:01:35.480
+eu não sei se você já percebeu, mas quando você está trabalhando por exemplo com REST,
+
+15
+00:01:35.480 --> 00:01:41.440
+você tem ali por exemplo uma opção onde você tem ali Content Type, aí você coloca
+
+16
+00:01:41.440 --> 00:01:46.600
+ali no cabeçalho Application barra JSON, quem nunca fez isso?
+
+17
+00:01:46.920 --> 00:01:54.480
+Acho que é isso que você faz todo dia, mas na hora que você está mandando essa requisição,
+
+18
+00:01:54.480 --> 00:01:57.200
+o que você pode fazer também?
+
+19
+00:01:57.200 --> 00:02:09.000
+Você pode colocar ali, Accept, e você coloca assim, Type, Object barra XML, então o que
+
+20
+00:02:09.000 --> 00:02:10.560
+eu estou dizendo ali?
+
+21
+00:02:10.560 --> 00:02:16.040
+Eu estou dizendo que eu estou mandando o dado via JSON, mas o que eu quero, o resultado
+
+22
+00:02:16.040 --> 00:02:23.720
+dele é via XML, olha que muito louco, como que eu converto, como que eu faço pra receber
+
+23
+00:02:23.720 --> 00:02:26.120
+esse dado via XML?
+
+24
+00:02:26.120 --> 00:02:31.720
+Ou se eu não consigo converter esse dado via XML, eu vou retornar um outro erro ali
+
+25
+00:02:31.720 --> 00:02:34.080
+falando que não dá, entendeu?
+
+26
+00:02:34.080 --> 00:02:40.760
+Pra eu conseguir entregar nesse formato, então nesse caso, o que o DTO faz?
+
+27
+00:02:40.760 --> 00:02:50.520
+Ele é o cara que vai transformar uma output no formato que está sendo exigido, por exemplo,
+
+28
+00:02:50.520 --> 00:02:55.760
+eu posso ter que entregar o resultado com o protobuf, eu posso entregar o resultado
+
+29
+00:02:55.760 --> 00:03:04.560
+em JSON, XML, em GraphQL, eu posso entregar esse cara aí com CLI, um Command Line Interface,
+
+30
+00:03:04.560 --> 00:03:11.800
+perceba que a operação é a mesma, o use case é mesmo, as regras de negócio são as mesmas,
+
+31
+00:03:11.800 --> 00:03:21.760
+mas pra quem, e o formato de como eu vou entregar, eles têm diferença, apesar dos dados serem
+
+32
+00:03:21.760 --> 00:03:22.760
+os mesmos.
+
+33
+00:03:22.760 --> 00:03:28.520
+E quem vai fazer essa transformação no final do dia são os nossos presenters, então eu
+
+34
+00:03:28.520 --> 00:03:35.640
+vou dar um exemplo aqui pra você, só pra tangibilizar, é um exemplo meio grosseiro,
+
+35
+00:03:35.640 --> 00:03:42.880
+mas só pra tangibilizar a ideia, pra fazer mais sentido na sua cabeça os presenters.
+
+36
+00:03:42.880 --> 00:03:49.120
+Então olha só, seguinte, vou imaginar que eu tenho um input aqui, input new category,
+
+37
+00:03:49.120 --> 00:03:59.720
+input DTO, e eu vou passar um nome, ou seja, eu estou criando um DTO, e nesse DTO dessa
+
+38
+00:03:59.720 --> 00:04:04.600
+minha categoria, eu estou passando o nome da minha categoria, ou seja, eu tenho uma
+
+39
+00:04:04.600 --> 00:04:12.160
+input agora, eu tenho meu objeto que contém o nome da categoria, e é esse objeto que
+
+40
+00:04:12.160 --> 00:04:14.920
+eu quero trafegar ele, legal?
+
+41
+00:04:14.920 --> 00:04:16.600
+Então o que eu vou fazer?
+
+42
+00:04:16.600 --> 00:04:21.000
+Pra eu conseguir trafegar esses dados, eu vou precisar mandar esse dado pra quem?
+
+43
+00:04:21.000 --> 00:04:26.560
+Eu vou precisar mandar esse dado para um use case, legal?
+
+44
+00:04:26.560 --> 00:04:33.520
+Então vamos lá, eu vou fazer o seguinte, o meu output é igual a create category use
+
+45
+00:04:33.520 --> 00:04:42.240
+case, passando o meu input, então perceba, é nesse momento que eu estou trafegando dados
+
+46
+00:04:42.280 --> 00:04:46.920
+de uma camada pra outra, porque aí o nome que eu estou nessa camada que eu estou aí
+
+47
+00:04:46.920 --> 00:04:52.320
+provavelmente é um controller, provavelmente aí a gente está num controller, então como
+
+48
+00:04:52.320 --> 00:04:55.680
+que eu passo o dado do controller pro use case?
+
+49
+00:04:55.680 --> 00:05:01.680
+Eu vou criar meu input, vou colocar o dado no formato de um meu objeto bonitinho, empacotando
+
+50
+00:05:01.680 --> 00:05:08.760
+que nem um envelope, e quando eu der um create category use case, passo o meu input, eu poderia
+
+51
+00:05:08.800 --> 00:05:15.800
+dar um .execute por exemplo, obviamente, o resultado desse input dessa categoria, poderia
+
+52
+00:05:15.800 --> 00:05:23.880
+ser o id da categoria por exemplo, eu guardo ele no meu output, ok?
+
+53
+00:05:23.880 --> 00:05:29.320
+E esse meu output, ele já é um DTO, por quê?
+
+54
+00:05:29.320 --> 00:05:37.080
+Porque o meu use case, ele retorna pra mim um DTO também, então eu tenho um DTO de input,
+
+55
+00:05:37.080 --> 00:05:41.920
+eu tenho um DTO de output, então esse meu output que eu tenho agora é um DTO que foi
+
+56
+00:05:41.920 --> 00:05:51.320
+criado e retornado pelo meu use case, mas nesse momento eu tenho que retornar os dados,
+
+57
+00:05:51.320 --> 00:05:59.800
+eu tenho que verificar inclusive qual tipo de dado, qual formato de dado que eu vou retornar,
+
+58
+00:05:59.800 --> 00:06:04.800
+então eventualmente se eu tiver que retornar essa parada via JSON, o que eu vou fazer?
+
+59
+00:06:04.800 --> 00:06:12.960
+Eu vou fazer assim, um JSON result, category presenter, eu passo o meu output aí e dou
+
+60
+00:06:12.960 --> 00:06:24.160
+um toJSON, e ele vai configurar o formato dessa minha resposta exatamente num JSON
+
+61
+00:06:24.160 --> 00:06:30.600
+com uma assinatura pré-determinada como a gente precisava entregar esse objeto.
+
+62
+00:06:31.600 --> 00:06:44.240
+Ah Wesley, mas eu preciso de XML, então XML result, category presenter, output.xml,
+
+63
+00:06:44.240 --> 00:06:48.120
+e aí ele retorna pra mim o XML, entende?
+
+64
+00:06:48.120 --> 00:06:56.960
+Então o presenter, ele vem um pouquinho depois que a gente tem na nossa mão o nosso output
+
+65
+00:06:57.000 --> 00:07:03.920
+que é um DTO, e a gente com esse DTO, com esse output, eu consigo serializar esse dado,
+
+66
+00:07:03.920 --> 00:07:10.000
+no final das contas é isso que eu tô fazendo, no formato que eu preciso entregar.
+
+67
+00:07:10.000 --> 00:07:16.920
+Agora com esse meu JSON ou com o meu XML na mão, eu consigo pegar isso e empacotar numa
+
+68
+00:07:16.920 --> 00:07:25.440
+response de forma adequada e retornar o meu controller, ele pode retornar isso aí pra
+
+69
+00:07:25.440 --> 00:07:30.680
+minha API, ele pode retornar pro command-line interface, não interessa pra mim, o grande
+
+70
+00:07:30.680 --> 00:07:35.000
+ponto é que eu consegui transformar esse objeto.
+
+71
+00:07:35.000 --> 00:07:36.520
+Maravilha?
+
+72
+00:07:36.520 --> 00:07:43.360
+Então essa que é a grande pegada aqui pessoal, espero que você, de forma geral, tenha entendido
+
+73
+00:07:43.360 --> 00:07:44.360
+essa ideia.
+
+74
+00:07:44.360 --> 00:07:45.560
+Maravilha?
+
+75
+00:07:45.560 --> 00:07:48.760
+Então é isso aí, um grande abraço e até o nosso próximo vídeo.
+

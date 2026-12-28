@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Encoder de Vídeo com Go Lang - Codeflix"
+modulo: "Iniciando Microsserviço"
+aula: 4
+titulo: "Criando entidades"
+duracao: "10:16"
+status: transcrita
+conteudo_id: 6204
+video_id: "bb686aca-2156-410d-9363-0ce6fdebf760"
+temas: []
+---
+
+# Criando entidades
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Encoder de Vídeo com Go Lang - Codeflix](../f333-encoder-de-video-com-go-lang-codeflix.md) › [Iniciando Microsserviço](f333-m04-iniciando-microsservico.md)
+
+← [Entendendo Go Mod](../m04-iniciando-microsservico/f333-m04-a03-entendendo-go-mod.md) · [Validando vídeo e criando testes](../m04-iniciando-microsservico/f333-m04-a05-validando-video-e-criando-testes.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, tudo bem? Seja muito bem-vindo a mais um vídeo aqui. E agora a gente vai começar realmente a colocar a mão na massa e fazer esse nosso micro serviço gerar toda aquela mágica de conversão de vídeos, tá? Até o momento a gente já tem o ambiente que a gente precisa trabalhar. Por outro lado, a gente só precisa de uma coisa. Código fonte. Muitas linhas de código digitadas pra gente conseguir o nosso resultado. E pra gente fazer isso, o que a gente vai começar? A gente vai começar pelo domínio da aplicação. O domínio da aplicação, basicamente, é o coração. É a razão da aplicação existir. Vamos imaginar, por exemplo, a Netflix.
+
+**[00:45]** O que seria da Netflix sem os vídeos, por exemplo? Não adianta sistema de assinatura, não adianta inteligência artificial, não adianta um monte de coisa. Sem os vídeos, não tem razão de existir. E nesse nosso caso, esse microserviço tem um objetivo muito claro. Pegar um vídeo de um lado e converter esse vídeo no formato mais adequado para a internet então provavelmente um dos pontos principais aqui desse nosso micro serviço é o próprio vídeo tá sem o vídeo esse nosso micro serviço praticamente não existe porém por outro lado o que acontece esse vídeo ele precisa de algo que vai fazer o processo de conversão. Ele tem um trabalho de conversão, um job que vai fazer o que a gente está precisando. Então a gente tem uma outra entidade, tá?
+
+**[01:38]** A gente tem um outro ponto que também faz parte do coração do nosso domínio, que é a parte de job, tá? Eu escolhi esse nome, tá? E eu quero alinhar com você como isso vai funcionar e isso vai nos guiar durante todo o processo. O que que acontece? A gente vai ter um vídeo, tá? E esse vídeo é o camarada que a gente quer converter. Essa conversão vai acontecer através de jobs, tá? Então, o que que o job vai fazer ele vai ter basicamente um nome tá ou seja um id dele ele vai ter ali praticamente o nome que de identificação que veio de fora ou seja pra pessoa que está querendo converter e ele vai ter também um local aonde ele vai colocar um vídeo convertido no momento que ele terminar todo o processo legal então essa é a ideia principal como que a gente consegue trabalhar com esse domínio para ter um mínimo de garantia que tudo isso vai funcionar basicamente a palavra chave é validação se o nosso domínio não tiver validado as relações de nossos domínios dessas duas entidades não tiverem ok a gente definitivamente a gente vai ter problema não estiverem ok, a gente definitivamente vai ter problema.
+
+**[02:46]** Então a gente precisa validar. A gente precisa também colocar um mínimo de testes e a gente vai fazer tudo isso durante o processo de desenvolvimento. Agora chega de delongas e vamos começar a trabalhar com todo esse processo agora aqui. Bora para o meu computador aqui. para o meu computador aqui. Então vamos lá. Bom pessoal, o que a gente vai fazer agora na realidade é criar então o coração da nossa aplicação. Eu vou criar uma pastinha aqui chamada Domain e é aqui onde a gente vai manter as nossas entidades que a gente vai criar rapidamente exatamente para conseguir construir o nosso sistema de dentro pra fora legal lembrando que a gente vai ter essa camada de domínio a camada de aplicação e daí o nosso framework legal então o que eu vou fazer agora eu vou criar nossa primeira entidade aqui que a gente vai chamar ela de vídeo, legal?
+
+**[03:47]** Então isso aqui vai ser a nossa primeira entidade. Essa nossa entidade vídeo, a gente vai criar no final das contas um tipo, tá? Na parte de orientação a objetos, é muito comum a gente criar uma classe, legal? E essa classe internamenteamente ela vira um tipo quando você instancia e gera um objeto na goleng é muito parecido com isso mas a gente trabalha com um conceito chamado de struct tá e basicamente a struct é a criação de um novo tipo dentro do sistema então pra gente fazer isso vou escrever aqui type struct, e aqui eu tenho a minha estrutura pronta. E agora eu vou colocar aqui os principais itens, as propriedades que a gente vai utilizar do nosso vídeo durante todo o nosso processo.
+
+**[04:38]** Então, eu vou colocar aqui id string, eu vou colocar o resource id como string. O que que esse... Opa, string, né? O que que é esse resource ID no final das contas? Pessoal, é o seguinte, o ID do nosso vídeo vai ser o ID, a identificação do nosso vídeo, do nosso sistema, do nosso microserviço. Mas quem for enviar uma solicitação pra gente converter esse vídeo esse vídeo, no final das contas, esse cara tem um identificador dele lá no sistema dele. E esse identificador é o resource ID. Por isso, principalmente, que eu estou trabalhando com esse cara aqui também como string, porque esse cara pode vir Maria, João, 1, 2, 3, pode ser um UUID. Aí vai depender do sistema que está mandando essa solicitação para a gente.
+
+**[05:26]** Uma outra coisa que a gente vai precisar também é o caminho do arquivo, de onde esse arquivo está dentro lá do bucket para a gente conseguir fazer o processo de conversão, e eu quero também guardar aqui para mim que é o created at, que é um time.time, perceba que ele importou aqui para a gente, para a gente conseguir trabalhar. Então isso aqui é o mínimo que a gente precisa fazer para a parte do nosso vídeo. E a gente tem uma outra entidade aqui também, que ela é chamada de job, legal? O que esse job vai fazer? Esse job é o camarada que vai executar, fazer o processamento do vídeo que a gente tem. Legal? E no caso do job, eu vou fazer o mesmo processo.
+
+**[06:12]** Eu vou criar uma struct aqui para mim. E nessa struct, esse meu job vai ser uma string. O id vai ter uma string. E aqui a gente vai ter que ter um campo que é muito importante, que é um chamado de output. Output, tá? Output Bucket Path, tá? Basicamente, esse camarada aqui vai ser a saída, legal? É... vamos dizer assim, o caminho de saída quando a gente tiver o nosso vídeo convertido tá ou seja o nosso output que a gente vai trabalhar então quem é depois que a gente realizar esse job e quem for pegar esse resultado vamos dizer assim vai pegar esse output bucket path e vai procurar esse camarada lá legal a gente vai ter o status do processamento do vídeo.
+
+**[07:11]** E a gente vai ter, adivinha o que, aqui nesse momento. A gente vai ter um camarada que a gente vai chamar de vídeo. E esse vídeo aqui, no final das contas, ele é o quê? É um vídeo. Então a gente está fazendo aqui essa referência para esse cara aqui e agora acendeu uma luzinha aqui pra você o Wesley o que é esse asterisco aqui na frente esse asterisco basicamente é um ponteiro ou seja eu estou fazendo um apontamento é pra dizer que todas as vezes que eu mexer na estrutura desse vídeo estando dentro do job eu vou estar mexendo com vídeo ou seja se eu passar vamos dizer se eu criar um tipo aqui se eu queria isso dá um exemplo aqui muito simples legal aí o que que acontece eu crio um job também tá eu vou criar aqui um job aqui também dentro desse job e eu vou passar um vídeo e vou passar aqui é esse vídeo aqui por exemplo tá bom então o que que acontece se eu tiver sem o ponteiro, todas as vezes que eu alterar esse vídeo aqui, esse job.video, o que que vai acontecer? Vai ser mudado apenas dentro do job e essa variável vai se manter da mesma forma, tá? Agora quando eu faço aqui, eu tô apontando, tá? Dentro dessa minha struct de job, esse vídeo, o que que isso significa? que uma vez que eu conseguir fazer um apontamento, aqui eu estou dizendo que eu estou passando a referência todas as vezes que eu mexer
+
+**[08:51]** com esse j.video, eu vou estar alterando esse vídeo aqui também, legal? ou seja aonde eu alterar o j.video esse vídeo vai ser alterado e se eu alterar esse vídeo o j.video também vai ser alterado. E se eu alterar esse vídeo, o j.video também vai ser alterado, porque a gente está usando um apontamento. Ou seja, esses dois caras estão apontando para o mesmo local da memória aqui para mim. Então, essa que é a ideia que a gente está utilizando. Legal? Depois disso, eu vou ter error. Caso a gente tenha algum erro, a gente pode dar o report de erro, vamos dizer assim. Vou ter o created at, que é um time, ponto time. E tenho o updated at, que também é um time, ponto time.
+
+**[09:41]** Legal? Baseado nisso, agora meu povo, a gente vai começar a brincar. As duas entidades foram criadas e a partir de agora, a gente vai iniciar o processo de fazer validação. A gente vai começar a validar o vídeo pra ele ter a mínima consistência possível pra gente trabalhar e depois a gente também vai validar o job. Beleza? Um grande abraço e até o nosso próximo vídeo.
+
+---
+
+← [Entendendo Go Mod](../m04-iniciando-microsservico/f333-m04-a03-entendendo-go-mod.md) · [Validando vídeo e criando testes](../m04-iniciando-microsservico/f333-m04-a05-validando-video-e-criando-testes.md) →

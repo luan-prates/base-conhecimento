@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.440
+Olá pessoal, tudo bem?
+
+2
+00:00:01.440 --> 00:00:07.480
+No nosso vídeo anterior, eu falei o problemão que a gente acaba tendo em relação aos replica
+
+3
+00:00:07.480 --> 00:00:08.840
+sets.
+
+4
+00:00:08.840 --> 00:00:14.520
+Esse cara funciona muito bem, mas se a gente mudar alguma configuração, essa configuração
+
+5
+00:00:14.520 --> 00:00:19.080
+só vai ser aplicada quando um novo pode for criado.
+
+6
+00:00:19.080 --> 00:00:23.120
+Os antigos ficam lá da mesma forma.
+
+7
+00:00:23.120 --> 00:00:29.080
+Mas aquela parada é o seguinte, tudo tem uma forma de a gente resolver a nossa vida.
+
+8
+00:00:29.080 --> 00:00:35.200
+Já dá pra perceber que uma das formas é matar todos os pods e esses pods saem recriando
+
+9
+00:00:35.200 --> 00:00:36.600
+automaticamente.
+
+10
+00:00:36.600 --> 00:00:43.520
+E se eu falar pra você que o Kubernetes tem um objeto que faz exatamente isso?
+
+11
+00:00:43.520 --> 00:00:47.320
+Esse cara é chamado de deployment.
+
+12
+00:00:47.320 --> 00:00:52.440
+Então basicamente a hierarquia de grandeza do Kubernetes funciona mais ou menos dessa
+
+13
+00:00:52.440 --> 00:00:53.440
+forma.
+
+14
+00:00:53.440 --> 00:01:06.080
+Eu tenho um deployment, aí eu tenho um replica set, aí eu tenho o meu pod.
+
+15
+00:01:06.080 --> 00:01:13.800
+O que acontece se eu criar um deployment?
+
+16
+00:01:13.800 --> 00:01:17.360
+Esse deployment vai criar um replica set.
+
+17
+00:01:17.360 --> 00:01:20.120
+Esse replica set vai gerar meus pods.
+
+18
+00:01:20.120 --> 00:01:25.920
+Se eu mudar a versão do meu deployment, esse meu deployment vai ver que a versão
+
+19
+00:01:25.920 --> 00:01:31.240
+foi mudada e o que ele vai fazer, baseado nisso ele vai criar um outro replica set,
+
+20
+00:01:31.240 --> 00:01:38.160
+vai matar todas as réplicas anteriores e vai subir as réplicas novas automaticamente.
+
+21
+00:01:38.160 --> 00:01:40.800
+É isso que o deployment faz.
+
+22
+00:01:40.800 --> 00:01:45.440
+Mas eu vou mostrar pra você como é complexo você criar um deployment.
+
+23
+00:01:45.440 --> 00:01:55.440
+Então, se prepara, eu vou duplicar esse arquivo do replica set e eu vou chamar ele
+
+24
+00:01:55.440 --> 00:01:59.520
+aqui de deployment, porque é muita coisa que a gente vai ter que mudar.
+
+25
+00:01:59.520 --> 00:02:09.240
+Prepare-se, a gente vai fazer o seguinte, a gente vai mudar esse kind pra deployment
+
+26
+00:02:09.240 --> 00:02:13.000
+e tá tudo certo galera, é só disso que a gente precisa fazer.
+
+27
+00:02:13.000 --> 00:02:18.480
+Eu sei que pode parecer uma mudança boba, mas eu preciso que você entenda que deployment
+
+28
+00:02:18.480 --> 00:02:24.200
+é diferente de replica set, que o deployment utiliza sim um replica set.
+
+29
+00:02:24.200 --> 00:02:28.320
+Antes de eu aplicar esse deployment aqui, o que eu vou fazer?
+
+30
+00:02:28.320 --> 00:02:37.240
+Eu vou dar um kubectl get a replica set, ele vai mostrar esse replica set aqui, eu vou
+
+31
+00:02:37.240 --> 00:02:45.560
+dar um kubectl delete replica set e eu vou passar esse meu replica set agora aqui, vou
+
+32
+00:02:45.560 --> 00:02:54.680
+dar um kubectl get pods, matou, não tem mais nenhum pod rodando.
+
+33
+00:02:54.680 --> 00:02:56.320
+Agora o que eu vou fazer?
+
+34
+00:02:56.320 --> 00:03:01.200
+Eu vou fazer o seguinte, até esqueci de mostrar aqui pra vocês, eu vou colocar a versão
+
+35
+00:03:01.200 --> 00:03:08.320
+aqui do Hello Go, o latest, que era aquela versão que a gente estava mexendo, imagina
+
+36
+00:03:08.320 --> 00:03:10.880
+que é a versão 1.
+
+37
+00:03:10.880 --> 00:03:12.760
+Agora o que eu vou fazer?
+
+38
+00:03:12.760 --> 00:03:26.640
+Vou fazer o seguinte, kubectl apply-f k8s deployment, prontinho, ele acabou de criar
+
+39
+00:03:26.640 --> 00:03:27.640
+meu deployment.
+
+40
+00:03:27.640 --> 00:03:35.480
+Vamos ver agora, kubectl get pods, e você vai ver aqui que eu tenho todos os meus pods
+
+41
+00:03:35.480 --> 00:03:42.400
+rodando bonitão aqui pra mim, tudo bonito, mas você vai perceber que a gente tem um
+
+42
+00:03:42.400 --> 00:03:46.520
+nome um pouco diferente agora no nome dos nossos pods.
+
+43
+00:03:46.520 --> 00:03:52.700
+Eu tenho aqui go-server, aí eu tenho um número que é repetido em todos eles, e daí eu tenho
+
+44
+00:03:52.700 --> 00:03:55.520
+uma identificação diferente para cada pod.
+
+45
+00:03:55.600 --> 00:03:58.480
+O que isso aí significa?
+
+46
+00:03:58.480 --> 00:04:04.160
+Vamos lá, eu vou fazer o seguinte, olha só que interessante, eu vou dar um kubectl get
+
+47
+00:04:04.160 --> 00:04:08.960
+deployments, você vai ver que eu tenho um deployment chamado go-server.
+
+48
+00:04:08.960 --> 00:04:17.360
+Agora eu vou dar um kubectl get replica-set, e olha só que interessante, o replica-set
+
+49
+00:04:17.360 --> 00:04:25.320
+ele é criado baseado no nome do deployment, mas um nome randômico pro replica-set.
+
+50
+00:04:26.120 --> 00:04:33.860
+Quando eu pego os meus pods aqui, você vai perceber que o nome do meu pod é dado baseado
+
+51
+00:04:33.860 --> 00:04:39.880
+no nome do meu deployment, tracinho, o do meu replica-set.
+
+52
+00:04:39.880 --> 00:04:44.920
+Então esse número aqui é o número do meu replica-set, e esse número aqui é um número
+
+53
+00:04:44.920 --> 00:04:51.680
+randômico que ele gera pra não conflitar nomes de pods iguais, porque não pode acontecer.
+
+54
+00:04:51.680 --> 00:04:56.640
+Então agora tá claro aqui pra você que a gente tem deployment, dentro do deployment
+
+55
+00:04:56.640 --> 00:05:02.760
+tem replica-set, no replica-set ele gerencia um bocado aqui de pods.
+
+56
+00:05:02.760 --> 00:05:07.400
+Agora eu vou fazer aquilo que a gente estava querendo fazer com o replica-set e não funcionou,
+
+57
+00:05:07.400 --> 00:05:12.920
+mas nós vamos fazer com o deployment, e você vai ver que vai funcionar bem bonitão.
+
+58
+00:05:12.920 --> 00:05:21.640
+Olha só, vou chegar aqui no deployment, vou mudar essa parada pra v2 agora, e eu vou aplicar
+
+59
+00:05:22.600 --> 00:05:26.400
+agora mesmo o nosso deployment.
+
+60
+00:05:26.400 --> 00:05:35.480
+Então vou aqui, apply-f deployment, eu vou tentar ser rápido, get pods, e olha só o
+
+61
+00:05:35.480 --> 00:05:39.040
+que aconteceu agora aqui, quando eu estou dando um get pod.
+
+62
+00:05:39.040 --> 00:05:44.080
+Ele tá terminando alguns pods e criando outros pods pra mim automaticamente.
+
+63
+00:05:44.080 --> 00:05:45.440
+Então o que ele tá fazendo?
+
+64
+00:05:45.440 --> 00:05:52.640
+Ele tá matando os pods antigos que estavam com as versões antigas, e está criando pods
+
+65
+00:05:52.640 --> 00:05:56.400
+novos com as versões mais novas.
+
+66
+00:05:56.400 --> 00:06:02.760
+O mais legal de tudo isso é que por padrão acaba tendo zero downtime, porque ele primeiro
+
+67
+00:06:02.760 --> 00:06:10.040
+vai matar um pouco de pods, mas tem pods antigos ainda rodando, aí ele vai subir novos pods
+
+68
+00:06:10.040 --> 00:06:11.040
+aqui.
+
+69
+00:06:11.040 --> 00:06:14.720
+Aí quando esses pods subirem, ele vai matando os outros e vai subindo os outros, então
+
+70
+00:06:14.720 --> 00:06:20.920
+ele vai fazendo uma troca progressiva, pra você não ficar fora do ar nem um segundinho
+
+71
+00:06:20.920 --> 00:06:23.200
+conforme você tá terminando.
+
+72
+00:06:23.200 --> 00:06:29.520
+Então agora que a gente já tem provavelmente os 10 pods novos rodando, a gente pode tirar
+
+73
+00:06:29.520 --> 00:06:33.480
+a prova dos 10, a prova dos 10 que fala?
+
+74
+00:06:33.480 --> 00:06:35.480
+Prova real, minha mãe falava prova real.
+
+75
+00:06:35.480 --> 00:06:42.200
+A gente pode dar um kubectl describe pod, vou passar o nome do nosso pod e vamos ver
+
+76
+00:06:42.200 --> 00:06:44.560
+qual imagem esse cara tá usando.
+
+77
+00:06:44.560 --> 00:06:47.080
+Vamos lá, cadê meu segredo?
+
+78
+00:06:47.080 --> 00:06:50.160
+Aqui ó, V2, legal?
+
+79
+00:06:50.160 --> 00:06:56.400
+Ou seja, ele matou todos os pods lá com a tag latest e subiu novos pods com a versão
+
+80
+00:06:56.400 --> 00:06:57.400
+2.
+
+81
+00:06:57.400 --> 00:07:03.240
+Então já dá pra você perceber que no dia a dia, quando você for subir a sua aplicação,
+
+82
+00:07:03.240 --> 00:07:08.880
+você não vai subir replica 7 na mão, você vai subir deployments, porque os deployments
+
+83
+00:07:09.040 --> 00:07:16.080
+eles ficam um nível acima do replica 7 e daí ele vai conseguir trabalhar, legal?
+
+84
+00:07:16.080 --> 00:07:25.440
+Agora olha só que interessante, vou dar um kubectl get replica 7 e olha só que maneiro,
+
+85
+00:07:25.440 --> 00:07:33.520
+você vai perceber agora que eu tenho dois replica 7 criados, esse replica 7 aqui é
+
+86
+00:07:33.520 --> 00:07:39.360
+o replica 7 antigo, lembra?
+
+87
+00:07:39.360 --> 00:07:43.720
+Esse era o replica 7 antigo, que fazia o que?
+
+88
+00:07:43.720 --> 00:07:50.720
+Que a gente tinha a versão latest aqui, e esse aqui é o replica 7 novo, que eu tenho
+
+89
+00:07:50.720 --> 00:07:52.840
+a versão que tá rodando agora.
+
+90
+00:07:52.840 --> 00:08:01.480
+Então você vai perceber que o kubernetes nesse caso, ele não mata o replica 7, ele
+
+91
+00:08:01.480 --> 00:08:07.920
+mantém o replica 7 lá, mas a única coisa que vai acontecer é que ele não vai estar
+
+92
+00:08:07.920 --> 00:08:15.560
+utilizando o replica 7, pode ver que tá zerado, porque ele tá usando o novo replica 7.
+
+93
+00:08:15.560 --> 00:08:19.440
+Isso aí é um ponto extremamente importante.
+
+94
+00:08:19.440 --> 00:08:25.640
+Então fica ligado, porque esses conceitos são os conceitos que fazem a diferença,
+
+95
+00:08:25.640 --> 00:08:30.960
+porque muitas vezes a gente pega, dá um kubectl apply-f e bota lá e nem sabe o que tá acontecendo
+
+96
+00:08:30.960 --> 00:08:31.960
+por trás.
+
+97
+00:08:31.960 --> 00:08:38.360
+Então a ideia é sempre você se ligar, você mudou a versão, o kubernetes vai criar um
+
+98
+00:08:38.360 --> 00:08:46.120
+novo replica 7, gerar uma replica 7 e o replica 7 antigo ele vai ser drenado pra não ter
+
+99
+00:08:46.120 --> 00:08:49.600
+nenhum pod rodando naquele momento.
+
+100
+00:08:49.600 --> 00:08:50.920
+Maravilha?
+
+101
+00:08:50.920 --> 00:08:56.520
+Então espero que você tenha curtido o que eu falei aqui e até o nosso próximo vídeo.
+
+102
+00:09:00.960 --> 00:09:01.620
+Tchau.
+

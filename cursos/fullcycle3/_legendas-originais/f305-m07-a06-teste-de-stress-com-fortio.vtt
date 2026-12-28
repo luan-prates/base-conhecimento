@@ -1,0 +1,698 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.520
+Olá pessoal, tudo bem? Agora chegou a hora da verdade, agora chegou a hora da gente
+
+2
+00:00:05.520 --> 00:00:10.880
+ver se essa parada de HPA funciona de verdade, então eu quero que você preste bem
+
+3
+00:00:10.880 --> 00:00:16.160
+atenção porque nós vamos utilizar uma ferramenta que eu gosto bastante também
+
+4
+00:00:16.160 --> 00:00:22.240
+para fazer esses tipos de testes, que ela é chamada de Fortune, Fortune, não sei
+
+5
+00:00:22.240 --> 00:00:28.600
+como é que se pronuncia na realidade, esse cara aqui, esse é o GitHub, é Fortune
+
+6
+00:00:29.600 --> 00:00:35.520
+Essa ferramenta é uma ferramenta desenvolvida em Go e ela te ajuda a
+
+7
+00:00:35.520 --> 00:00:43.080
+passar alguns parâmetros e aí ela vai criar mais threads para fazer o
+
+8
+00:00:43.080 --> 00:00:47.200
+acesso, a gente escolhe a quantidade de queries por segundo, a gente escolhe a
+
+9
+00:00:47.200 --> 00:00:51.520
+quantidade de tempo que você quer que ele fique rodando e você fala qual é o
+
+10
+00:00:51.520 --> 00:00:56.320
+URL que você quer trabalhar e daí ele vai ficar acessando isso aí e na hora
+
+11
+00:00:56.320 --> 00:01:01.560
+que ele acessar a gente vai conseguir ver o HPA funcionando, legal?
+
+12
+00:01:01.560 --> 00:01:05.640
+Agora tem uma parada muito legal que eu quero mostrar para você, você sabe que
+
+13
+00:01:05.640 --> 00:01:11.840
+eu poderia ligar aquele endpoint, aquele proxy e instalar o Fortune na
+
+14
+00:01:11.840 --> 00:01:17.320
+minha máquina e fazer ele ficar trabalhando, a gente ia ver o mesmo
+
+15
+00:01:17.320 --> 00:01:21.320
+resultado, mas eu quero fazer uma parada um pouco diferente com você hoje
+
+16
+00:01:21.320 --> 00:01:28.120
+O Fortune, ele também tem uma imagem docker e pelo fato dele ter uma imagem docker
+
+17
+00:01:28.120 --> 00:01:34.720
+eu quero fazer o seguinte, eu quero criar um pod do Fortune e na hora que eu
+
+18
+00:01:34.720 --> 00:01:39.880
+criar esse pod eu vou pedir para ele começar a rodar o teste de estresse e eu
+
+19
+00:01:39.880 --> 00:01:44.360
+vou fazer tudo isso via comando para você ver como que eu consigo executar
+
+20
+00:01:44.360 --> 00:01:50.400
+uma operação criando um pod e quando a gente termina essa operação ele mata o
+
+21
+00:01:50.400 --> 00:01:55.360
+pod automaticamente, legal? Então é bem bacana, eu quero que você tenha e passe
+
+22
+00:01:55.360 --> 00:01:59.040
+por essa experiência porque eu não tenho dúvidas que uma hora ou outra você vai
+
+23
+00:01:59.040 --> 00:02:05.600
+ter que fazer alguma coisa parecida, legal? Então como que a gente consegue fazer
+
+24
+00:02:05.600 --> 00:02:14.520
+esse camarada aí funcionar com o Fortune e etc e etc aqui pra gente? Então vamos lá
+
+25
+00:02:14.520 --> 00:02:18.840
+Preste bem atenção, vai ser bastante comando, mas vai ser legal
+
+26
+00:02:18.840 --> 00:02:22.520
+Primeira coisa que a gente vai fazer aqui vai ser o seguinte, eu vou dar um
+
+27
+00:02:22.520 --> 00:02:29.840
+kubectl run igualzinho o docker no final das contas, igualzinho o docker
+
+28
+00:02:29.840 --> 00:02:35.880
+vou dar um kubectl run menos it para funcionar de forma interativa com tty
+
+29
+00:02:35.880 --> 00:02:43.920
+que mais? E agora eu vou colocar menos menos generator e aqui eu vou falar o
+
+30
+00:02:43.920 --> 00:02:48.120
+que que você quer gerar nesse caso, eu quero falar nesse caso, eu quero que ele
+
+31
+00:02:48.120 --> 00:02:56.040
+rode um pod barra v1, então ele vai usar essa API, então essa que a grande
+
+32
+00:02:56.040 --> 00:02:59.240
+sacada, então ele vai rodar um pod aqui pra gente
+
+33
+00:02:59.240 --> 00:03:05.360
+como que vai ser o nome desse pod? Eu vou chamar ele de Fortune, e também o que
+
+34
+00:03:05.360 --> 00:03:10.160
+que você quer que aconteça caso você acabe esse comando, vou dar um menos
+
+35
+00:03:10.160 --> 00:03:15.040
+menos rm, igualzinho o docker se você perceber, ele vai remover o pod quando o
+
+36
+00:03:15.040 --> 00:03:20.920
+processo morrer, é basicamente isso que eu tô falando, e agora eu vou falar qual
+
+37
+00:03:20.920 --> 00:03:25.000
+é a imagem que você quer que esse cara trabalhe, então vou colocar menos menos
+
+38
+00:03:25.000 --> 00:03:31.600
+imagem, igual a Fortune barra Fortune, legal? Então com isso o que que eu tô
+
+39
+00:03:31.600 --> 00:03:37.760
+falando, olha, a parada é o seguinte, você vai rodar criando um novo pod, o nome
+
+40
+00:03:37.760 --> 00:03:42.180
+desse pod vai ser Fortune, você vai remover esse pod assim que esse
+
+41
+00:03:42.180 --> 00:03:47.740
+processo acabar, e a imagem desse pod ele vai vir ali do docker hub Fortune
+
+42
+00:03:47.740 --> 00:03:53.820
+barra Fortune, legal? Então começa por aí, e agora eu vou colocar dois tracinhos, e a
+
+43
+00:03:53.820 --> 00:03:59.860
+partir desses dois tracinhos, eu vou executar o comando dentro do pod,
+
+44
+00:03:59.860 --> 00:04:04.620
+qual é o comando galera? Eu vou mostrar até na documentação aqui pra você pra
+
+45
+00:04:04.620 --> 00:04:09.140
+ficar mais fácil, mas basicamente é load, então se você chegar aqui na
+
+46
+00:04:09.140 --> 00:04:14.580
+documentação do Fortune, a gente tem uma tabelinha, cadê a tabela, cadê, tem uma
+
+47
+00:04:14.580 --> 00:04:34.300
+tabela aqui, cadê a bendita tabela? Vamos lá, deixa eu buscar por qps, vamos ver, qps, aqui,
+
+48
+00:04:34.300 --> 00:04:38.860
+então é o seguinte, essa tabela são com os parâmetros que a gente consegue
+
+49
+00:04:38.860 --> 00:04:43.900
+trabalhar, legal? Então o que a gente vai trabalhar, quais são os parâmetros? Um é
+
+50
+00:04:43.900 --> 00:04:51.260
+o qps, o que significa? Queries per second, quantas queries você quer que ele
+
+51
+00:04:51.260 --> 00:04:57.340
+execute por segundo ali pra gente? Então nesse meu caso, o que eu vou fazer?
+
+52
+00:04:57.340 --> 00:05:03.020
+Esse load é o comando do Fortune, load, e na hora que eu der esse load aqui pra mim,
+
+53
+00:05:03.020 --> 00:05:13.500
+eu vou falar o seguinte, eu quero que ele download menos qps 800, então vou
+
+54
+00:05:13.500 --> 00:05:19.300
+pedir pra ele fazer 800 queries por segundo no nosso sistema, show de bola?
+
+55
+00:05:19.300 --> 00:05:26.140
+Por quanto tempo essa parada vai rodar? Vou colocar menos T, 120 segundos, legal?
+
+56
+00:05:26.140 --> 00:05:31.220
+E quantas conexões simultâneas, quantas threads simultâneas vão acessar pra
+
+57
+00:05:31.220 --> 00:05:39.140
+gerar essas 800 queries por segundo aí pra você? Eu vou colocar menos C, tá? Se você
+
+58
+00:05:39.140 --> 00:05:47.580
+olhar aqui o menos C, ele vai mostrar aqui, connection, número de conexões
+
+59
+00:05:47.580 --> 00:05:53.620
+simultâneas que vai fazer ali pra gente, legal? Então nesse caso aqui, eu vou pedir
+
+60
+00:05:53.620 --> 00:06:03.620
+para o nosso C, por exemplo, para o nosso C ser 70 conexões, por exemplo, e
+
+61
+00:06:03.620 --> 00:06:08.540
+agora eu vou passar a URL que eu quero que ele faça o acesso, eu vou colocar
+
+62
+00:06:08.540 --> 00:06:16.060
+isso aqui entre aspas, vou colocar http://go-server-service,
+
+63
+00:06:16.060 --> 00:06:21.060
+ou seja, eu tô passando qual é o service, eu tô acessando o service, tem que ser o
+
+64
+00:06:21.060 --> 00:06:26.860
+service, porque o service que faz o processo de load balancing quando o
+
+65
+00:06:26.860 --> 00:06:33.580
+kubernetes está rodando, legal? Eu vou colocar aquela URL, health, aqui pra gente.
+
+66
+00:06:33.580 --> 00:06:41.140
+Então quando eu rodar esse camarada, ele vai fazer a 800 requisições por segundo
+
+67
+00:06:41.140 --> 00:06:49.140
+durante dois minutos, com 70 conexões simultâneas nessa URL, legal? Então esse
+
+68
+00:06:49.140 --> 00:06:53.140
+que é o comando, eu sei que é um comandão, vamos ver se essa parada funciona, vou dar um
+
+69
+00:06:53.140 --> 00:06:59.460
+enter aqui, vamos ver se eu não digitei nada errado,
+
+70
+00:06:59.460 --> 00:07:03.500
+eu acredito que deve estar rodando, o que que eu vou fazer aqui? Eu vou criar uma
+
+71
+00:07:03.500 --> 00:07:08.900
+nova aba e eu vou dar um watch-n1
+
+72
+00:07:09.020 --> 00:07:16.900
+kubectl get hpa, então agora eu vou ficar sendo atualizado a cada um segundo
+
+73
+00:07:16.900 --> 00:07:23.020
+para ver como é que está a nossa carga aqui no nosso sistema,
+
+74
+00:07:23.020 --> 00:07:28.020
+legal? Vamos ver se ele está rodando mesmo, se eu não fiz nenhum problema, acho que
+
+75
+00:07:28.020 --> 00:07:33.860
+deve, ele vai começar a rodar e já vai começar a capturar as métricas aqui pra
+
+76
+00:07:33.860 --> 00:07:39.740
+gente, legal? Então chegou o momento da verdade, meu povo, chegou o momento que a
+
+77
+00:07:39.740 --> 00:07:44.220
+gente quer ver se essa parada de hpa funciona mesmo,
+
+78
+00:07:44.220 --> 00:07:51.220
+então vamos lá, vamos ver se esse hpa nosso está funcionando,
+
+79
+00:07:51.980 --> 00:08:02.380
+bool server traço service helpz, acho que é essa URL mesmo, olha aqui, começou, está com
+
+80
+00:08:02.380 --> 00:08:10.140
+18% utilizando de cpu no momento, vamos deixar ele rodando, vamos ver se esse
+
+81
+00:08:10.140 --> 00:08:14.940
+cara aqui consegue, se não der certo, se ele não conseguir bater o número que a
+
+82
+00:08:14.940 --> 00:08:19.900
+gente quer, eu vou reduzir o número de recursos que ele tem para a gente
+
+83
+00:08:19.900 --> 00:08:23.420
+conseguir fazer o processo de escala, mais uma coisa, já vou fazer isso agora
+
+84
+00:08:23.420 --> 00:08:27.500
+pra gente não ficar perdendo tempo, do que você está falando Wesley? Eu vou
+
+85
+00:08:27.500 --> 00:08:35.380
+chegar aqui e ao invés de falar que ele tem 0.3 cpus, eu vou falar que esse
+
+86
+00:08:35.380 --> 00:08:50.180
+cara, ele tem 0.05 de cpu, porque daí, quando vai ser mais fácil ele utilizar
+
+87
+00:08:50.180 --> 00:08:54.860
+essa quantidade de cpu, eu quero diminuir o número de cpu para ficar
+
+88
+00:08:54.860 --> 00:08:59.020
+melhor, porque aqui ele está em 17% para a gente, então vai ficar melhor para a
+
+89
+00:08:59.020 --> 00:09:07.660
+gente trabalhar, vamos lá, com o ctl, apply-f k8s deployment, vou pedir pra
+
+90
+00:09:07.660 --> 00:09:13.060
+ele deployar aqui pra gente, mas com os recursos aqui pra gente menor, quanto
+
+91
+00:09:13.060 --> 00:09:19.260
+menor o recurso, o que vai acontecer, mais pods ele vai precisar, então
+
+92
+00:09:19.260 --> 00:09:25.460
+isso aqui só foi um jeitinho para a gente fazer uma forma com que o
+
+93
+00:09:25.460 --> 00:09:29.220
+nosso forte consiga estressar, porque a gente não tem conexão com banco, não
+
+94
+00:09:29.220 --> 00:09:34.860
+tem coisa, a gente está fazendo acesso a uma aplicação local, o Go é muito rápido,
+
+95
+00:09:34.860 --> 00:09:38.540
+ele usa pouco cpu, então eu estou querendo diminuir o recurso para a gente
+
+96
+00:09:38.540 --> 00:09:44.340
+poder fazer esses testes, legal? Vamos voltar para esse cara aqui, ele já
+
+97
+00:09:44.340 --> 00:09:50.220
+deletou, perceba galera, ele deletou já o pod, inclusive, por que ele deletou?
+
+98
+00:09:50.220 --> 00:09:54.460
+Lembra que eu falei, eu passei o "--rm", quando ele acabar o processo,
+
+99
+00:09:54.460 --> 00:09:59.220
+ele já remove esse cara aqui pra gente, eu vou botar esse cara pra rodar
+
+100
+00:09:59.220 --> 00:10:08.940
+novamente, agora aqui, e também vou botar o watch pra ele, pra gente começar a ver
+
+101
+00:10:08.940 --> 00:10:16.540
+o hpa funcionar, deixa eu dar um aqui, então vamos lá, ele está em 17% nesse momento, e vai
+
+102
+00:10:16.540 --> 00:10:22.220
+começar a rodar, agora a gente tem menos cpu de recurso, logo a porcentagem vai ser
+
+103
+00:10:22.260 --> 00:10:27.300
+maior conforme ele vai recebendo as nossas requisições, legal? Então vamos
+
+104
+00:10:27.300 --> 00:10:37.140
+aguardar, vamos fazer com que o Fortune consiga detonar essa nossa aplicação em
+
+105
+00:10:37.140 --> 00:10:46.380
+Go, aí, bateu 92% de cpu nesse nosso pod, então como bateu esse número muito
+
+106
+00:10:46.380 --> 00:10:54.060
+grande, o que vai acontecer? O HPA vai começar a adicionar mais réplicas
+
+107
+00:10:54.060 --> 00:10:59.020
+ali pra gente, então perceba que ele já subiu quatro réplicas para conseguir dar
+
+108
+00:10:59.020 --> 00:11:05.420
+conta desses 92% aqui pra gente, então olha só, se eu chegar aqui, dar um
+
+109
+00:11:05.420 --> 00:11:12.900
+kubectl get pods, agora eu tenho quatro pods aqui rodando pra segurar aquilo, e eu
+
+110
+00:11:12.900 --> 00:11:18.660
+tenho o Fortune, obviamente, rodando aqui também, então com esses quatro pods aqui,
+
+111
+00:11:18.660 --> 00:11:23.780
+mesmo assim, vamos ver se daqui a pouco ele abaixa, tem um delay, por caso do
+
+112
+00:11:23.780 --> 00:11:27.980
+metric server que está rodando, então vamos ver, se ele não conseguir abaixar um
+
+113
+00:11:27.980 --> 00:11:32.820
+pouco esse número, o que vai acontecer? Ele vai subir, provavelmente, a nossa
+
+114
+00:11:32.820 --> 00:11:37.500
+quinta réplica que a gente pode ter, então ele só está vendo se o número
+
+115
+00:11:37.500 --> 00:11:41.900
+estabiliza, porque agora ele está fazendo o processo automático de load
+
+116
+00:11:41.900 --> 00:11:47.700
+balancing, perceba que agora caiu para 25%, por quê? Porque estava,
+
+117
+00:11:47.700 --> 00:11:54.580
+provavelmente, 92, entrou quatro réplicas, dividiu a carga, e agora caiu o número
+
+118
+00:11:54.580 --> 00:11:59.820
+desses caras aqui, legal? Então isso aí, galera, é bem interessante, porque ele
+
+119
+00:11:59.820 --> 00:12:05.900
+faz esse processo totalmente automático, e a gente não tem que se preocupar, legal?
+
+120
+00:12:06.020 --> 00:12:10.980
+Ele já matou, já acabou o processo, agora não vai mais acontecer, o que eu quero
+
+121
+00:12:10.980 --> 00:12:18.420
+fazer agora vai ser o seguinte, eu vou aumentar o tempo que isso aqui fica
+
+122
+00:12:18.420 --> 00:12:22.700
+rodando, pra gente fazer mais experiências, então eu vou colocar 220
+
+123
+00:12:22.700 --> 00:12:27.660
+segundos, vou botar esse cara aqui pra funcionar,
+
+124
+00:12:27.660 --> 00:12:34.100
+tá? Vamos deixar esse cara mais tempo rodando pra ver se ele vai precisar subir
+
+125
+00:12:34.140 --> 00:12:39.500
+uma nova réplica, porque até agora ele está rodando com quatro réplicas aqui pra
+
+126
+00:12:39.500 --> 00:12:44.300
+gente, quando ele percebe que esse número baixou, ele vai começar matando as
+
+127
+00:12:44.300 --> 00:12:48.980
+máquinas, mas ele espera um tempo pra ele não matar precipitadamente,
+
+128
+00:12:48.980 --> 00:12:52.980
+então isso é um ponto importante, então caiu pra 17, mas agora a gente vai
+
+129
+00:12:52.980 --> 00:12:58.700
+começar a bombardear a aplicação novamente, e daí esse cara vai voltar a
+
+130
+00:12:58.820 --> 00:13:04.020
+subir réplica ou fazer qualquer coisa desse tipo aí, maravilha?
+
+131
+00:13:04.020 --> 00:13:10.460
+Então vamos aguardar mais um pouquinho aqui, porque não tem jeito, é teste de
+
+132
+00:13:10.460 --> 00:13:15.140
+estresse, e eu recomendo que você faça sempre algo parecido, também utilize uma
+
+133
+00:13:15.140 --> 00:13:21.700
+ferramenta chamada K6, k6.io, ela é muito boa também pra fazer
+
+134
+00:13:21.700 --> 00:13:26.140
+testes de estresse, é o que eu uso no meu dia a dia, porque você consegue fazer ele
+
+135
+00:13:26.140 --> 00:13:31.500
+visitar várias páginas, pausar e tudo mais, então é muito bom esse tipo de
+
+136
+00:13:31.500 --> 00:13:39.580
+ferramenta. Vamos ver aqui, ele está mandando ver e ele está conseguindo
+
+137
+00:13:39.580 --> 00:13:46.180
+segurar a 17% quatro réplicas, ah não, foi pra 40%, estava com delay,
+
+138
+00:13:46.180 --> 00:13:49.500
+então provavelmente o Kubernetes agora, o que ele vai fazer?
+
+139
+00:13:49.500 --> 00:13:54.220
+Ele vai subir mais réplicas agora, daqui a pouquinho pode ver que ele vai subir
+
+140
+00:13:54.220 --> 00:14:01.500
+isso aqui para cinco réplicas, porque 40% está acima dos 25, então já subiu
+
+141
+00:14:01.500 --> 00:14:07.220
+aqui para cinco réplicas, para tentar diminuir essa carga aí que ele está
+
+142
+00:14:07.220 --> 00:14:12.700
+trabalhando, legal? Vamos tentar fazer inclusive o seguinte, eu vou chegar aqui
+
+143
+00:14:12.700 --> 00:14:22.780
+no meu HPA e vou colocar aqui até máximo de réplicas 30 pods, vou dar um
+
+144
+00:14:22.780 --> 00:14:34.300
+kubectl apply-f k8s hpa, configurei essa parada aqui, vou aqui no meu watch,
+
+145
+00:14:34.300 --> 00:14:43.020
+agora aqui está 30 pods e vamos ver se ele vai subir mais réplicas agora, ele
+
+146
+00:14:43.020 --> 00:14:47.980
+sobe, espera um pouquinho, coleta mais métricas, sobe ou desce, isso aí, então
+
+147
+00:14:47.980 --> 00:14:54.660
+sempre tem esse delay aí das nossas métricas, beleza? Ainda está aqui em 45%,
+
+148
+00:14:54.660 --> 00:15:04.020
+deixa eu ver se esse cara está rodando ainda, ainda está rodando, já foi pra oito
+
+149
+00:15:04.020 --> 00:15:13.180
+réplicas, então se eu chegar agora aqui na get pods,
+
+150
+00:15:13.180 --> 00:15:21.020
+já estou com oito pods escalados aqui pra mim, lembrando que eu tenho aqueles
+
+151
+00:15:21.020 --> 00:15:28.140
+10 segundos iniciais para os pods entrarem em ação, então isso também pode ser fazer
+
+152
+00:15:28.140 --> 00:15:33.180
+parte desse delay aqui que o HPA tem também, também tem esses segundos
+
+153
+00:15:33.180 --> 00:15:37.620
+iniciais, que são 10 segundos que a gente demora para o pod ficar pronto,
+
+154
+00:15:38.260 --> 00:15:43.980
+então vamos aguardar mais um pouco, vamos ver se ele vai aumentar mais caras aí,
+
+155
+00:15:43.980 --> 00:15:50.020
+provavelmente vai, opa, caiu agora aqui para 22%, deve ter acabado o tempo aqui
+
+156
+00:15:50.020 --> 00:15:54.660
+também, não acabou ainda não, os oito pods provavelmente já estão dando conta
+
+157
+00:15:54.660 --> 00:16:00.460
+aqui dessa carga que ele está jogando aqui pra gente, então olha só que
+
+158
+00:16:00.460 --> 00:16:07.380
+interessante, é isso mesmo galera, então quer dizer que essa nossa aplicação com
+
+159
+00:16:07.980 --> 00:16:16.180
+800 requisições por segundo, ele está precisando de oito pods para
+
+160
+00:16:16.180 --> 00:16:27.460
+manter, oito pods com 0.03 milicores, ou seja, 30 milicores, então dá pra
+
+161
+00:16:27.460 --> 00:16:31.460
+perceber galera quanto que o Go é rápido para ele aguentar uma quantidade
+
+162
+00:16:31.460 --> 00:16:36.500
+enorme de requisições, obviamente que é só um webserver ali no final das contas
+
+163
+00:16:36.500 --> 00:16:39.820
+que não está processando nada, então também não adianta ficar elogiando
+
+164
+00:16:39.820 --> 00:16:44.300
+porque nesse caso também não tem nem muito o que elogiar, então ele está
+
+165
+00:16:44.300 --> 00:16:48.740
+segurando aqui essa carga, esse cara aqui já deve ter acabado, vou botar ele para
+
+166
+00:16:48.740 --> 00:16:53.580
+subir de novo, mas de uma forma ou de outra galera, essa era a ideia, era isso que eu
+
+167
+00:16:53.580 --> 00:16:59.340
+queria mostrar para vocês em relação à parte do HPA utilizando o Kubernetes, é um
+
+168
+00:16:59.340 --> 00:17:03.220
+recurso muito útil, é muito legal, eu recomendo que você faça esses testes
+
+169
+00:17:03.220 --> 00:17:09.260
+brinque aí também, para você conseguir sentir como que é trabalhar com esse
+
+170
+00:17:09.260 --> 00:17:14.500
+cara. Maravilha? Galera, espero que você tenha gostado aqui desse capítulo, onde
+
+171
+00:17:14.500 --> 00:17:18.860
+a gente falou sobre o resource, a gente falou sobre HPA, a gente fez um teste de
+
+172
+00:17:18.860 --> 00:17:24.540
+estresse aí utilizando o Fortune e que cada hora, que cada dia e fique mais claro
+
+173
+00:17:24.540 --> 00:17:30.660
+que você tenha mais clareza do poder que o Kubernetes tem, então um
+
+174
+00:17:30.660 --> 00:17:42.420
+grande abraço para você, tudo de bom e até o nosso próximo vídeo.
+

@@ -1,0 +1,1370 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.440
+Olá pessoal, tudo bem? Agora vai chegar a hora de a gente começar a codificar.
+
+2
+00:00:06.000 --> 00:00:10.260
+E antes eu quero passar rapidamente alguns conceitos interessantes pra você.
+
+3
+00:00:15.960 --> 00:00:23.320
+Se você olhar aqui, a gente tá aqui na nossa pasta de Application e Repositories, legal?
+
+4
+00:00:23.720 --> 00:00:28.000
+Então essa parte da camada de aplicação é uma parte que a gente vai falar com o banco de dados.
+
+5
+00:00:28.460 --> 00:00:34.200
+Porém, a gente normalmente tem uma outra parte que a gente vai desenvolver agora,
+
+6
+00:00:34.300 --> 00:00:36.260
+que faz parte da camada de aplicação.
+
+7
+00:00:36.480 --> 00:00:38.340
+Que é o quê, no final das contas?
+
+8
+00:00:39.040 --> 00:00:41.320
+É a parte de serviços, tá?
+
+9
+00:00:41.560 --> 00:00:42.680
+Ou casos de uso.
+
+10
+00:00:43.100 --> 00:00:46.660
+Basicamente, é o fluxo de como que a gente quer que algo
+
+11
+00:00:46.660 --> 00:00:48.660
+seja realizado. No nosso
+
+12
+00:00:48.660 --> 00:00:50.520
+caso, a gente vai trabalhar
+
+13
+00:00:50.520 --> 00:00:52.480
+com serviço de vídeo no momento.
+
+14
+00:00:52.640 --> 00:00:54.640
+Depois a gente vai trabalhar com serviço de
+
+15
+00:00:54.640 --> 00:00:56.360
+job. E depois a gente vai
+
+16
+00:00:56.360 --> 00:00:58.500
+ver como que o job vai conseguir ser
+
+17
+00:00:58.500 --> 00:01:00.480
+gerenciado para trabalhar
+
+18
+00:01:00.480 --> 00:01:02.440
+com serviço junto. Então vamos focar
+
+19
+00:01:02.440 --> 00:01:03.960
+nesse momento aqui
+
+20
+00:01:03.960 --> 00:01:05.540
+na parte de
+
+21
+00:01:05.540 --> 00:01:08.220
+serviços.
+
+22
+00:01:08.620 --> 00:01:10.140
+Beleza? Então como é que
+
+23
+00:01:10.140 --> 00:01:12.180
+vai funcionar? Esse nosso serviço
+
+24
+00:01:12.180 --> 00:01:14.280
+de vídeo, ele vai ficar responsável
+
+25
+00:01:14.280 --> 00:01:15.700
+pra fazer todo o processo.
+
+26
+00:01:16.120 --> 00:01:17.720
+Basicamente ele vai baixar o vídeo
+
+27
+00:01:17.720 --> 00:01:19.760
+e vai fazer todo o processo
+
+28
+00:01:19.760 --> 00:01:22.120
+de conversão aqui do
+
+29
+00:01:22.120 --> 00:01:24.000
+vídeo pra gente conseguir trabalhar.
+
+30
+00:01:24.540 --> 00:01:26.880
+Então isso aí é um ponto bem importante.
+
+31
+00:01:27.200 --> 00:01:27.400
+Legal?
+
+32
+00:01:27.760 --> 00:01:30.800
+Agora uma coisa que o vídeo não vai ser responsável, tá?
+
+33
+00:01:30.860 --> 00:01:33.760
+Nessa entidade de vídeo, principalmente esse serviço de vídeo,
+
+34
+00:01:34.180 --> 00:01:36.260
+é de fazer o upload, tá?
+
+35
+00:01:36.340 --> 00:01:38.840
+Porque o processo de upload é um pouco mais complexo.
+
+36
+00:01:39.040 --> 00:01:42.620
+Então a gente vai ter um gerenciador próprio de upload que a gente vai trabalhar.
+
+37
+00:01:42.620 --> 00:01:48.280
+Mas nesse momento vamos focar necessariamente na parte de vídeo,
+
+38
+00:01:48.580 --> 00:01:52.560
+de como que isso vai funcionar, e um dos primeiros passos que a gente tem que realizar
+
+39
+00:01:52.560 --> 00:01:56.160
+nesse serviço, tá? É fazer o processo de download.
+
+40
+00:01:56.380 --> 00:02:00.460
+Por isso que anteriormente eu pedi pra você baixar as credenciais,
+
+41
+00:02:00.460 --> 00:02:05.400
+porque a gente vai precisar se conectar a um bucket, tá? Lá do GCP.
+
+42
+00:02:06.320 --> 00:02:08.400
+E daí a gente se conectando a esse bucket,
+
+43
+00:02:08.540 --> 00:02:12.400
+a gente vai baixar um arquivo pra gente fazer os nossos testes.
+
+44
+00:02:12.680 --> 00:02:13.200
+Beleza?
+
+45
+00:02:13.520 --> 00:02:18.800
+Então, a partir de agora, vamos relaxar e vamos começar a meter a mão na massa
+
+46
+00:02:18.800 --> 00:02:20.400
+pra trabalhar com esses vídeos.
+
+47
+00:02:20.760 --> 00:02:21.640
+Bora lá, meu povo!
+
+48
+00:02:21.960 --> 00:02:25.920
+Então, dentro dessa pasta Application, eu vou criar uma pasta chamada Services,
+
+49
+00:02:26.740 --> 00:02:27.720
+poderia se chamar
+
+50
+00:02:27.720 --> 00:02:29.960
+Use Case, poderia chamar o nome que você quiser
+
+51
+00:02:29.960 --> 00:02:31.860
+no final das contas. O importante é você
+
+52
+00:02:31.860 --> 00:02:33.720
+saber o que tem
+
+53
+00:02:33.720 --> 00:02:35.840
+ali dentro. Nesse nosso caso aqui,
+
+54
+00:02:36.140 --> 00:02:37.660
+a gente vai ter, basicamente,
+
+55
+00:02:37.780 --> 00:02:39.900
+fluxos que a gente vai executar no nosso
+
+56
+00:02:39.900 --> 00:02:41.920
+vídeo, beleza? Então,
+
+57
+00:02:41.960 --> 00:02:46.100
+eu vou criar aqui um novo arquivo e nesse arquivo aqui eu vou chamar ele de
+
+58
+00:02:46.100 --> 00:02:53.720
+vídeo service, tá? Pra ficar cada vez mais claro aqui pra gente. Nesse vídeo service eu vou criar
+
+59
+00:02:53.720 --> 00:03:06.260
+uma struct, tá? Então vai type, tá? Video service e eu vou chamar esse camarada de AlmaStruct, ele vai precisar ter um vídeo, tá? Então aqui é
+
+60
+00:03:06.260 --> 00:03:13.800
+o nosso vídeo aqui, legal? E ele vai precisar também ter o vídeo repository. Sem esse
+
+61
+00:03:13.800 --> 00:03:22.180
+repository aqui, tá? Deixa eu colocar aqui, vídeo repository. Agora que vem a grande
+
+62
+00:03:22.180 --> 00:03:25.280
+questão e eu queria que você prestasse muita atenção nisso.
+
+63
+00:03:25.920 --> 00:03:31.340
+Se você perceber, olha aqui, eu estou chamando um vídeo repository,
+
+64
+00:03:32.100 --> 00:03:37.020
+mas o vídeo repository aqui, ele é uma interface.
+
+65
+00:03:38.120 --> 00:03:47.920
+E pelo fato de o vídeo repository DB implementar essa interface eu vou poder na hora que eu criar
+
+66
+00:03:47.920 --> 00:03:53.860
+um novo objeto vamos dizer assim uma nova é instância essa estrutura aqui eu vou passar
+
+67
+00:03:53.860 --> 00:04:02.320
+eu vou poder passar o vídeo repositório DB simplesmente porque tá eu tô implementando
+
+68
+00:04:02.320 --> 00:04:07.220
+essa interface então aqui eu não tô colocando o vídeo repositório DB eu tô implementando essa interface então aqui eu não tô colocando vídeo repositório e db eu tô colocando vídeo
+
+69
+00:04:07.500 --> 00:04:11.320
+repositório e aí eu poderia passar o repositório que eu quisesse legal
+
+70
+00:04:12.900 --> 00:04:17.320
+e agora eu vou achar esse camarada primeiramente eu vou dar aqui um
+
+71
+00:04:18.060 --> 00:04:20.120
+é um vídeo vídeo serve se
+
+72
+00:04:21.300 --> 00:04:30.760
+tá esse camarada que vai retornar pra gente aqui um video service, eu vou dar um return video service aqui pra gente, beleza?
+
+73
+00:04:31.000 --> 00:04:37.620
+Eu não quero passar o ponteiro aqui, porque eu vou poder criar esses em vários lugares, você vai entender um pouquinho mais pra frente de como que eu vou trabalhar.
+
+74
+00:04:38.000 --> 00:04:47.780
+Agora, o que que acontece aqui, importantemente, vamos dizer, a gente vai iniciar o nosso processo de trabalhar com o GCP
+
+75
+00:04:47.780 --> 00:04:55.340
+e a gente vai utilizar uma biblioteca chamada Storage do Google.
+
+76
+00:04:55.480 --> 00:04:55.740
+Está vendo?
+
+77
+00:04:55.940 --> 00:04:59.680
+cloud.google.com.go.storage
+
+78
+00:04:59.680 --> 00:05:05.760
+É essa biblioteca que a gente vai utilizar para a gente poder se conectar ao Cloud Storage.
+
+79
+00:05:05.900 --> 00:05:08.620
+Então, basicamente, o que eu vou fazer aqui vai ser o seguinte.
+
+80
+00:05:09.100 --> 00:05:14.940
+Eu vou dar aqui um func, vou colocar v de vídeo, vídeo service.
+
+81
+00:05:22.640 --> 00:05:25.400
+E vou colocar aqui que é um download,
+
+82
+00:05:26.780 --> 00:05:28.840
+eu tenho que saber o bucket name,
+
+83
+00:05:34.840 --> 00:05:35.940
+aqui para a gente,
+
+84
+00:05:36.500 --> 00:05:38.900
+tem algo estranho aqui,
+
+85
+00:05:40.400 --> 00:05:42.380
+tá certo, a minha ideia que estava meio lenta,
+
+86
+00:05:42.880 --> 00:05:51.160
+video service, eu vou passar o bucket, a name, o nome do bucket que a gente vai precisar para fazer o download, tá?
+
+87
+00:05:51.340 --> 00:05:54.540
+Então essa que é a ideia aqui que a gente vai trabalhar, tá?
+
+88
+00:05:55.020 --> 00:05:59.300
+Então olha só o que a gente vai ter que fazer aqui para rodar o nosso processo de download.
+
+89
+00:05:59.780 --> 00:06:05.480
+Isso aqui é bem específico dessa lib aqui do Google Cloud Storage, tá?
+
+90
+00:06:05.680 --> 00:06:12.500
+Então não tem muita mágica, é utilizar esse camarada e seguir em frente, tá?
+
+91
+00:06:12.740 --> 00:06:17.320
+Então primeiramente a gente vai ter que criar um client pra gente poder trabalhar com o
+
+92
+00:06:17.320 --> 00:06:18.460
+Google Cloud Storage, tá?
+
+93
+00:06:18.520 --> 00:06:24.180
+Então eu vou colocar storage barra aqui new client e aqui eu vou passar algo que a gente
+
+94
+00:06:24.180 --> 00:06:25.380
+chama de contexto, tá?
+
+95
+00:06:25.700 --> 00:06:28.840
+O contexto, tá? Ele é um pacote muito importante do Golang,
+
+96
+00:06:28.840 --> 00:06:31.840
+que basicamente ele faz com que...
+
+97
+00:06:32.640 --> 00:06:38.500
+Imagina que eu mando você comprar um chocolate pra mim na esquina,
+
+98
+00:06:39.180 --> 00:06:41.620
+e na hora que você tá indo no meio do caminho eu falo,
+
+99
+00:06:41.680 --> 00:06:45.140
+ah Wesley, esquece, não compra esse chocolate não,
+
+100
+00:06:45.280 --> 00:06:51.340
+para no meio do caminho, tá? Então o contexto, ele faz exatamente isso. Dependendo do contexto
+
+101
+00:06:51.340 --> 00:06:55.700
+que eu utilizar, eu posso pedir pra ele parar no meio do caminho em alguns pontos. Então
+
+102
+00:06:55.700 --> 00:07:01.980
+muitos pacotes usam esse contexto pra trabalhar dessa forma. No nosso caso, a gente não vai
+
+103
+00:07:01.980 --> 00:07:05.320
+trabalhar assim, então a gente vai criar um contexto em background que ele chama.
+
+104
+00:07:05.420 --> 00:07:08.820
+A gente não vai utilizar esses recursos, mas o storage precisa.
+
+105
+00:07:09.220 --> 00:07:10.200
+Então o que eu vou fazer?
+
+106
+00:07:10.780 --> 00:07:14.100
+É bem comum você encontrar com esse nome os contextos, tá?
+
+107
+00:07:14.660 --> 00:07:16.240
+CTX, que é de context, tá?
+
+108
+00:07:16.240 --> 00:07:19.460
+Então vou dar um context.background aqui pra mim.
+
+109
+00:07:19.800 --> 00:07:23.340
+Perceba que ele já importou esse pacote aqui todo bonitão.
+
+110
+00:07:23.620 --> 00:07:23.800
+Legal?
+
+111
+00:07:26.820 --> 00:07:27.340
+E aqui eu vou passar o contexto que ele está pedindo.
+
+112
+00:07:27.560 --> 00:07:28.300
+Legal?
+
+113
+00:07:29.400 --> 00:07:29.680
+Agora, o que acontece?
+
+114
+00:07:31.200 --> 00:07:32.220
+Eu vou fazer aquela parada.
+
+115
+00:07:33.780 --> 00:07:37.320
+A gente está falando em Golang, né? Então, esse if error diferente de new,
+
+116
+00:07:37.600 --> 00:07:40.740
+você pode se acostumar porque vai acontecer o tempo inteiro.
+
+117
+00:07:41.160 --> 00:07:45.740
+Tem muita gente que automatiza, cria uma função e apenas coloca e
+
+118
+00:07:45.740 --> 00:07:47.900
+chama e etc, mas eu
+
+119
+00:07:47.900 --> 00:07:49.840
+prefiro trabalhar de forma mais explícita,
+
+120
+00:07:49.960 --> 00:07:51.840
+acho que todo mundo que eu vejo também
+
+121
+00:07:51.840 --> 00:07:53.440
+trabalha dessa forma, legal?
+
+122
+00:07:53.780 --> 00:07:56.020
+Então agora eu tenho o client, se nada deu errado
+
+123
+00:07:56.020 --> 00:07:58.140
+aqui pra mim, e agora eu tenho o meu bucket,
+
+124
+00:07:58.380 --> 00:07:59.720
+tá? O meu bucket
+
+125
+00:07:59.720 --> 00:08:01.860
+vai ser client.bucket,
+
+126
+00:08:02.680 --> 00:08:03.940
+legal? E aqui
+
+127
+00:08:03.940 --> 00:08:07.580
+eu vou passar meu bucket name, que eu passei aqui, ó.
+
+128
+00:08:08.580 --> 00:08:08.860
+Legal?
+
+129
+00:08:09.380 --> 00:08:33.000
+E agora eu vou falar e é isso mesmo o objeto
+
+130
+00:08:33.000 --> 00:08:39.080
+a object e aqui eu tenho que passar qual o objeto que eu quero fazer download e
+
+131
+00:08:39.080 --> 00:08:43.160
+qual é o cara que eu quero fazer download é o cara do meu vídeo legal
+
+132
+00:08:43.160 --> 00:08:46.000
+aqui eu falo o bucket e aqui eu vou falar qual é o objeto que eu quero fazer download? É o cara do meu vídeo, legal? Aqui eu falo o bucket e aqui eu vou falar qual é
+
+133
+00:08:46.000 --> 00:08:47.660
+o objeto que eu quero fazer o download.
+
+134
+00:08:47.820 --> 00:08:49.220
+Como eu já tenho o vídeo aqui,
+
+135
+00:08:49.840 --> 00:08:51.860
+basicamente eu vou falar que é o
+
+136
+00:08:51.860 --> 00:08:53.880
+vídeo, tá?
+
+137
+00:08:54.580 --> 00:08:55.340
+Então, nosso aqui,
+
+138
+00:08:55.420 --> 00:08:57.440
+.video.
+
+139
+00:08:58.300 --> 00:09:00.140
+.filepath. Então, aqui eu tô passando
+
+140
+00:09:00.140 --> 00:09:01.800
+o caminho do vídeo que eu quero
+
+141
+00:09:01.800 --> 00:09:03.760
+baixar. Então, eu tô falando que o
+
+142
+00:09:03.760 --> 00:09:06.180
+objeto que eu quero trabalhar é esse cara aqui, ó.
+
+143
+00:09:06.500 --> 00:09:08.100
+Tá? Lembra que eu tenho o FirePath
+
+144
+00:09:08.100 --> 00:09:09.960
+aqui dentro do meu vídeo? Tá?
+
+145
+00:09:10.440 --> 00:09:12.300
+Lembra? Se eu for aqui dentro do meu vídeo,
+
+146
+00:09:13.100 --> 00:09:15.400
+eu tenho aqui o FirePath.
+
+147
+00:09:16.460 --> 00:09:18.220
+Fechou? Então vamos lá.
+
+148
+00:09:18.220 --> 00:09:19.600
+Então eu tenho o meu objeto
+
+149
+00:09:19.600 --> 00:09:22.320
+e agora que eu tenho o meu objeto, eu vou
+
+150
+00:09:22.320 --> 00:09:26.140
+fazer algo que o Go tem que é chamado de Reader, tá?
+
+151
+00:09:26.380 --> 00:09:27.180
+O que é o Reader?
+
+152
+00:09:27.460 --> 00:09:34.240
+É para eu conseguir trabalhar para abrir um arquivo, para abrir um arquivo não, vamos dizer,
+
+153
+00:09:34.800 --> 00:09:37.700
+é para ele começar a fazer o processo de leitura de um arquivo.
+
+154
+00:09:37.700 --> 00:09:43.980
+E eu vou fazer a leitura desse arquivo baseado no client que a gente trabalhou, tá?
+
+155
+00:09:43.600 --> 00:09:43.940
+baseado no client que a gente trabalhou.
+
+156
+00:09:47.040 --> 00:09:48.200
+Então eu vou colocar r,error, que é o nosso reader,
+
+157
+00:09:50.000 --> 00:09:50.800
+ponto new reader,
+
+158
+00:09:52.720 --> 00:09:53.180
+e eu vou passar o mesmo contexto.
+
+159
+00:09:55.740 --> 00:09:59.740
+Então baseado nesse reader aqui, é aonde que a gente vai pegar esse objeto.
+
+160
+00:10:01.900 --> 00:10:07.720
+E para variar, a gente vai verificar se a gente tem algum erro aqui para a gente.
+
+161
+00:10:08.020 --> 00:10:08.200
+Legal?
+
+162
+00:10:09.140 --> 00:10:14.140
+Um ponto importante é que, uma vez que você começa a ler esse arquivo,
+
+163
+00:10:14.240 --> 00:10:18.400
+esse arquivo eventualmente precisa ser fechado, você tem que parar de ler essa parada.
+
+164
+00:10:18.780 --> 00:10:25.120
+Então você pode utilizar aqui também o defer, que é o nosso r.close.
+
+165
+00:10:25.320 --> 00:10:26.000
+O que acontece?
+
+166
+00:10:26.140 --> 00:10:28.900
+Quando ele perceber que ele não precisa mais desse cara,
+
+167
+00:10:28.960 --> 00:10:30.920
+ele simplesmente fecha essa conexão.
+
+168
+00:10:31.300 --> 00:10:31.480
+Legal?
+
+169
+00:10:31.840 --> 00:10:34.720
+Então tudo isso aqui que a gente fez até agora, que não é muito, né?
+
+170
+00:10:34.980 --> 00:10:37.660
+A gente cria um novo client, verifica se tem erro,
+
+171
+00:10:38.180 --> 00:10:41.240
+aí a gente fala qual é o bucket, a gente fala qual é o arquivo,
+
+172
+00:10:41.640 --> 00:10:45.400
+e eu falo que eu quero criar um reader para esse arquivo.
+
+173
+00:10:45.560 --> 00:10:47.920
+Basicamente é isso que a gente acabou de fazer.
+
+174
+00:10:49.100 --> 00:10:51.600
+Agora que a gente fez isso, o que eu quero fazer?
+
+175
+00:10:51.740 --> 00:10:54.460
+Eu quero ler de fato esse arquivo.
+
+176
+00:10:54.880 --> 00:10:59.220
+Eu quero ler o arquivo que está lá, e aí eu vou, lendo esse arquivo,
+
+177
+00:10:59.300 --> 00:11:01.620
+eu vou fazer uma cópia para o meu disco.
+
+178
+00:11:01.880 --> 00:11:02.780
+É isso que eu quero fazer.
+
+179
+00:11:03.180 --> 00:11:04.420
+Então olha só que interessante.
+
+180
+00:11:05.540 --> 00:11:06.700
+Eu vou falar que o body,
+
+181
+00:11:07.160 --> 00:11:08.400
+que é o conteúdo meu aqui,
+
+182
+00:11:08.400 --> 00:11:13.740
+é igual a io.readall,
+
+183
+00:11:13.860 --> 00:11:16.580
+que é para eu fazer uma leitura, tá?
+
+184
+00:11:17.140 --> 00:11:17.580
+Readall.
+
+185
+00:11:17.840 --> 00:11:19.260
+E eu estou colocando o R aqui,
+
+186
+00:11:19.380 --> 00:11:20.120
+que é o meu reader,
+
+187
+00:11:20.540 --> 00:11:22.720
+que está lendo lá do meu client lá no GCP.
+
+188
+00:11:23.180 --> 00:11:23.400
+Legal?
+
+189
+00:11:27.360 --> 00:11:28.160
+E aqui, novamente, a gente vê se esse camarada rola.
+
+190
+00:11:29.260 --> 00:11:29.380
+Golang é isso, galera.
+
+191
+00:11:32.420 --> 00:11:32.840
+Você tem que se acostumar com essa parada de erro.
+
+192
+00:11:34.540 --> 00:11:35.040
+A gente trata erro dessa forma e assim.
+
+193
+00:11:37.260 --> 00:11:38.720
+Agora que a gente conseguiu perceber que a gente consegue ler esse cara,
+
+194
+00:11:39.520 --> 00:11:41.400
+a gente vai criar um arquivo
+
+195
+00:11:41.400 --> 00:11:44.180
+pra gente copiar o conteúdo que tem nesse arquivo.
+
+196
+00:11:46.120 --> 00:11:48.160
+Pra copiar o conteúdo que a gente está lendo lá do reader
+
+197
+00:11:48.160 --> 00:11:49.960
+dentro desse arquivo.
+
+198
+00:11:50.340 --> 00:11:52.020
+Então eu vou criar um arquivo que é F
+
+199
+00:11:52.020 --> 00:11:54.020
+eu estou usando esses nomes, pessoal,
+
+200
+00:11:54.160 --> 00:11:56.120
+sinceramente eu não gosto muito de trabalhar
+
+201
+00:11:56.120 --> 00:11:57.820
+assim, mas é um padrão
+
+202
+00:11:57.820 --> 00:11:59.740
+muito comum que o próprio
+
+203
+00:11:59.740 --> 00:12:01.860
+galera do Google que eu uso, a própria
+
+204
+00:12:01.860 --> 00:12:03.680
+comunidade Google usa muito, então eu estou
+
+205
+00:12:03.680 --> 00:12:04.980
+trabalhando dessa forma, tá?
+
+206
+00:12:14.700 --> 00:12:25.340
+Então aqui eu vou colocar o s com um pacote tá que já vem com gol cliente legal e agora que esse cliente eu vou pedir para ele criar um arquivo no caminho que eu estou precisando tá eu vou colocar criar um um vídeo, um v.video.id tá?
+
+207
+00:12:26.600 --> 00:12:28.300
+mais, eu vou concatenar
+
+208
+00:12:28.300 --> 00:12:29.560
+aqui, .mp4
+
+209
+00:12:29.560 --> 00:12:32.020
+então basicamente eu estou pedindo para ele criar
+
+210
+00:12:32.020 --> 00:12:33.960
+um arquivo no meu
+
+211
+00:12:33.960 --> 00:12:36.100
+computador, .mp4
+
+212
+00:12:36.100 --> 00:12:37.980
+e o nome do arquivo vai ser o id
+
+213
+00:12:37.980 --> 00:12:40.160
+do vídeo, tá? eu nunca me perdi
+
+214
+00:12:40.160 --> 00:12:42.000
+eu uso a referência aqui
+
+215
+00:12:42.000 --> 00:12:43.880
+para mim e verifico
+
+216
+00:12:43.880 --> 00:12:45.380
+obviamente se eu não tive erro.
+
+217
+00:12:46.120 --> 00:12:46.360
+Legal?
+
+218
+00:12:47.200 --> 00:12:49.680
+Agora, a parada é a muito louca, tá?
+
+219
+00:12:49.760 --> 00:12:51.800
+Que é a parte mais fácil, no final das contas.
+
+220
+00:12:52.220 --> 00:12:53.540
+Eu vou falar o seguinte, tá?
+
+221
+00:12:55.200 --> 00:12:57.140
+Aqui é somente pra ver se deu certo.
+
+222
+00:12:57.460 --> 00:12:58.180
+Depois você vai ver, ó.
+
+223
+00:12:58.340 --> 00:13:00.060
+Vou colocar assim, você vai entender o que eu tô fazendo.
+
+224
+00:13:00.140 --> 00:13:01.000
+Deu certo e erro.
+
+225
+00:13:01.680 --> 00:13:04.900
+É igual a f.write.
+
+226
+00:13:05.720 --> 00:13:06.200
+Legal?
+
+227
+00:13:06.820 --> 00:13:07.300
+E o body?
+
+228
+00:13:07.440 --> 00:13:10.120
+Lembra que a gente leu o conteúdo do arquivo,
+
+229
+00:13:10.940 --> 00:13:12.540
+a gente criou um artigo na máquina
+
+230
+00:13:12.540 --> 00:13:16.600
+e agora, baseado no conteúdo que a gente leu lá em cima no GCP,
+
+231
+00:13:17.100 --> 00:13:20.020
+eu vou criar aqui no meu computador um conteúdo igualzinho.
+
+232
+00:13:20.400 --> 00:13:23.220
+É dessa forma como a gente está trabalhando para fazer o download.
+
+233
+00:13:24.020 --> 00:13:26.060
+Basicamente, eu leio os dados lá de cima,
+
+234
+00:13:26.440 --> 00:13:29.640
+crio um arquivo na minha máquina e copio esses dados, tá?
+
+235
+00:13:29.860 --> 00:13:33.340
+É assim que o Google trabalha, eu acho uma forma fantástica de a gente trabalhar.
+
+236
+00:13:33.860 --> 00:13:39.320
+E depois a gente verifica se a gente conseguiu gravar o conteúdo desse arquivo aqui, tá?
+
+237
+00:13:39.680 --> 00:13:42.880
+Agora, se você olhar aqui, esse f.write,
+
+238
+00:13:43.360 --> 00:13:46.120
+ele primeiro, ele retorna para a gente aqui.
+
+239
+00:13:46.840 --> 00:13:52.060
+O número de bytes, se eu não me engano, o número de bytes que foi gravado e se deu erro.
+
+240
+00:13:52.980 --> 00:13:56.900
+No meu caso, eu não quero saber o número de bytes aqui.
+
+241
+00:13:57.000 --> 00:13:59.960
+Eu poderia ter aqui bytes, mas não importa nesse momento.
+
+242
+00:14:00.080 --> 00:14:01.180
+Eu quero saber se ele deu erro.
+
+243
+00:14:01.300 --> 00:14:04.300
+Então eu vou ignorar esse byte, eu vou colocar aqui um blank identifier.
+
+244
+00:14:04.680 --> 00:14:05.580
+Eu quero ver se deu erro. Se Então eu vou ignorar esse byte. Eu vou colocar aqui um blank identifier. Eu quero ver se deu erro.
+
+245
+00:14:05.800 --> 00:14:07.140
+Se deu erro, aí tem uma coisa.
+
+246
+00:14:07.220 --> 00:14:09.260
+Se não deu erro, tá tudo ok aqui pra mim.
+
+247
+00:14:10.000 --> 00:14:17.020
+E depois que ele conseguiu baixar o próprio Go, ele vai fechar essa conexão aqui pra mim.
+
+248
+00:14:17.420 --> 00:14:17.680
+Legal?
+
+249
+00:14:18.320 --> 00:14:21.660
+E agora eu vou colocar apenas um log somente pra eu saber.
+
+250
+00:14:23.420 --> 00:14:25.440
+Vou colocar aqui um log printf.
+
+251
+00:14:25.880 --> 00:14:27.560
+Eu vou falar o vídeo.
+
+252
+00:14:28.460 --> 00:14:30.300
+E eu vou colocar o id do vídeo.
+
+253
+00:14:30.880 --> 00:14:33.500
+Has been stored.
+
+254
+00:14:34.140 --> 00:14:34.440
+Legal?
+
+255
+00:14:35.000 --> 00:14:37.960
+E aqui eu vou colocar v.video.id.
+
+256
+00:14:38.800 --> 00:14:39.100
+Legal?
+
+257
+00:14:39.680 --> 00:14:42.800
+E aqui eu vou dar um return new.
+
+258
+00:14:43.640 --> 00:14:45.100
+Por que eu estou retornando new?
+
+259
+00:14:45.500 --> 00:14:47.820
+Porque se ele tivesse um erro, ele ia retornar o erro.
+
+260
+00:14:47.940 --> 00:14:51.180
+Como não encontrou erro, ele vai retornar em branco para o nosso erro,
+
+261
+00:14:51.260 --> 00:14:52.600
+então a gente sabe que está tudo certo.
+
+262
+00:14:53.080 --> 00:14:57.120
+Então aqui está a implementação de como a gente faz o download lá de cima.
+
+263
+00:14:57.440 --> 00:15:00.880
+Mas tem alguns pontos que você tem que se ligar, tá?
+
+264
+00:15:00.880 --> 00:15:04.860
+E isso aí é um ponto, assim vamos dizer, mega importante.
+
+265
+00:15:06.000 --> 00:15:06.320
+Que é o seguinte,
+
+266
+00:15:06.480 --> 00:15:08.400
+tá?
+
+267
+00:15:10.340 --> 00:15:11.920
+Uma coisa que é interessante aqui, se você
+
+268
+00:15:11.920 --> 00:15:14.080
+perceber, é que
+
+269
+00:15:14.080 --> 00:15:15.980
+a gente não fala
+
+270
+00:15:15.980 --> 00:15:18.020
+em qual local que esse camarada
+
+271
+00:15:18.020 --> 00:15:20.060
+ele vai baixar o vídeo,
+
+272
+00:15:20.440 --> 00:15:21.940
+tá? Então, por
+
+273
+00:15:21.940 --> 00:15:23.800
+conta disso, o que que eu vou fazer?
+
+274
+00:15:24.260 --> 00:15:25.380
+Olha só que interessante. Eu vou fazer assim, o que que eu vou fazer? Olha só que interessante
+
+275
+00:15:25.380 --> 00:15:28.020
+eu vou fazer assim
+
+276
+00:15:28.020 --> 00:15:29.800
+os.getenvy
+
+277
+00:15:29.800 --> 00:15:31.780
+e eu vou chamar isso aqui de
+
+278
+00:15:31.780 --> 00:15:34.460
+local storage path
+
+279
+00:15:34.460 --> 00:15:35.420
+legal?
+
+280
+00:15:37.420 --> 00:15:38.240
+Aí eu vou
+
+281
+00:15:38.240 --> 00:15:40.200
+colocar um mais, vou colocar um barra
+
+282
+00:15:40.200 --> 00:15:42.060
+vou colocar um mais aqui
+
+283
+00:15:42.060 --> 00:15:43.820
+o que que isso significa?
+
+284
+00:15:43.820 --> 00:15:46.540
+Que eu vou na minha variável de ambiente,
+
+285
+00:15:46.660 --> 00:15:48.080
+eu vou criar uma variável de ambiente
+
+286
+00:15:48.080 --> 00:15:49.760
+chamado localStoragePath
+
+287
+00:15:49.760 --> 00:15:52.620
+e vou falar qual é o caminho que é pra ele gravar o vídeo.
+
+288
+00:15:52.760 --> 00:15:54.880
+Então fica mais...
+
+289
+00:15:54.880 --> 00:15:56.700
+Como dizem os antigos,
+
+290
+00:15:56.940 --> 00:15:58.700
+fica mais melhor dessa forma.
+
+291
+00:16:00.260 --> 00:16:03.520
+Porque no .env eu escolho aonde que eu vou gravar.
+
+292
+00:16:03.820 --> 00:16:07.380
+Fica tudo muito mais melhor, vamos dizer assim.
+
+293
+00:16:07.900 --> 00:16:09.060
+Então, vou colocar assim, ó.
+
+294
+00:16:10.500 --> 00:16:12.780
+Deixa eu até copiar para garantir que não vou ter erro.
+
+295
+00:16:12.780 --> 00:16:17.460
+Então, localStoragePath, eu vou colar aqui na minha variável de ambiente.
+
+296
+00:16:18.100 --> 00:16:22.740
+E aqui no localStoragePath eu vou colocar o caminho onde eu quero gravar, tá?
+
+297
+00:16:23.080 --> 00:16:25.760
+Nesse meu caso, eu vou fazer da seguinte
+
+298
+00:16:25.760 --> 00:16:34.760
+forma eu posso criar uma pasta barra tmp porque eu tô dentro do meu contêiner
+
+299
+00:16:34.760 --> 00:16:49.960
+deixa eu ver uma coisa aqui ls barra tmp tem um tmp? tem tem beleza então vou colocar um ls barra tmp então dessa forma eu sei que ele
+
+300
+00:16:49.960 --> 00:16:57.880
+sempre vai guardar os arquivos aqui que ele vai fazer o download legal então com isso aqui a gente
+
+301
+00:16:57.880 --> 00:17:05.960
+já tem essa implementação aqui bonitona para a gente fazer o download dessa parada. Daqui a pouco a gente vai testar
+
+302
+00:17:05.960 --> 00:17:08.460
+isso aqui pra ver se ele tá realmente conseguindo
+
+303
+00:17:08.460 --> 00:17:10.240
+fazer o download bonitão.
+
+304
+00:17:10.660 --> 00:17:12.720
+Uma outra coisa que eu quero fazer
+
+305
+00:17:12.720 --> 00:17:14.520
+aqui também em relação a parte
+
+306
+00:17:14.520 --> 00:17:16.260
+de variáveis de
+
+307
+00:17:16.260 --> 00:17:18.400
+ambiente, tá? É que o Google
+
+308
+00:17:18.400 --> 00:17:20.900
+ele vai pedir pra gente exportar uma variável,
+
+309
+00:17:20.960 --> 00:17:22.360
+tá? E o nome dessa
+
+310
+00:17:22.360 --> 00:17:24.180
+variável é isso aqui, ó, tá?
+
+311
+00:17:24.280 --> 00:17:25.960
+Não sou eu que escolhi, tá? E o nome dessa variável é isso aqui, ó, não sou eu que escolhi, tá?
+
+312
+00:17:26.740 --> 00:17:27.840
+É isso aqui, ó, Google
+
+313
+00:17:27.840 --> 00:17:29.960
+Application Credentials, tá?
+
+314
+00:17:30.220 --> 00:17:31.820
+E ele pede pra saber
+
+315
+00:17:31.820 --> 00:17:33.660
+aonde que tá
+
+316
+00:17:33.660 --> 00:17:35.940
+esse arquivo, tá?
+
+317
+00:17:36.220 --> 00:17:37.980
+Então se eu chegar aqui, por exemplo,
+
+318
+00:17:38.440 --> 00:17:38.940
+eu sei
+
+319
+00:17:38.940 --> 00:17:41.760
+que eu tô na pasta barra go, barra
+
+320
+00:17:41.760 --> 00:17:44.000
+src. Então aqui eu posso
+
+321
+00:17:44.000 --> 00:17:45.780
+dar um export, por exemplo.
+
+322
+00:17:47.220 --> 00:17:49.520
+Google Application Credentials.
+
+323
+00:17:49.520 --> 00:17:57.800
+E aqui eu posso colocar barra go barra src barra o nome desse meu arquivinho aqui.
+
+324
+00:17:59.040 --> 00:18:03.540
+Porque na hora que eu for rodar o meu código, ele vai pegar o caminho dessa variável
+
+325
+00:18:03.540 --> 00:18:06.220
+e ele vai saber aonde que ele vai trabalhar.
+
+326
+00:18:06.640 --> 00:18:08.060
+Legal? Então isso aí é um ponto
+
+327
+00:18:08.060 --> 00:18:09.620
+importante. Obviamente
+
+328
+00:18:09.620 --> 00:18:11.960
+a gente não vai ficar trabalhando de forma
+
+329
+00:18:11.960 --> 00:18:14.080
+manual, assim existe um pacote chamado
+
+330
+00:18:14.080 --> 00:18:16.140
+.end.go, onde a gente
+
+331
+00:18:16.140 --> 00:18:17.920
+consegue brincar e
+
+332
+00:18:17.920 --> 00:18:19.860
+trabalhar dessa forma. Legal?
+
+333
+00:18:21.000 --> 00:18:22.060
+Somente pra gente
+
+334
+00:18:22.060 --> 00:18:24.040
+conseguir fazer
+
+335
+00:18:24.040 --> 00:18:26.260
+esse processo de teste aqui
+
+336
+00:18:26.260 --> 00:18:28.580
+depois a gente vê como que a gente guarda
+
+337
+00:18:28.580 --> 00:18:29.420
+essas instruções
+
+338
+00:18:29.420 --> 00:18:32.600
+eu vou criar um arquivinho somente pra ver se a gente
+
+339
+00:18:32.600 --> 00:18:34.780
+consegue downloadar, vamos fazer isso
+
+340
+00:18:34.780 --> 00:18:36.520
+no próximo vídeo, porque esse vídeo
+
+341
+00:18:36.520 --> 00:18:38.100
+já ficou longo pra caramba
+
+342
+00:18:38.100 --> 00:18:38.900
+até mais
+

@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.240
+Olá pessoal, tudo bem? Agora que a gente entendeu esse fluxo, de quando a
+
+2
+00:00:06.240 --> 00:00:11.920
+gente tem o tráfego entrando pelo Grass Gate, caindo no Virtual Service,
+
+3
+00:00:11.920 --> 00:00:16.520
+você vai perceber que o Virtual Service, ele consegue fazer muito mais coisa do
+
+4
+00:00:16.520 --> 00:00:22.320
+que apenas ficar necessariamente trabalhando em destinos, quando nós
+
+5
+00:00:22.320 --> 00:00:28.400
+vamos a fazer a configuração. Muitas vezes a gente tem necessidade de, por
+
+6
+00:00:28.400 --> 00:00:33.480
+exemplo, vamos imaginar o seguinte, eu tenho uma loja virtual, quando eu quero acessar a loja,
+
+7
+00:00:33.480 --> 00:00:37.800
+eu quero cair no catálogo de produtos, quando eu quero colocar a barra
+
+8
+00:00:37.800 --> 00:00:42.560
+check-out, eu quero mandar isso para o micro serviço de check-out, quando eu quero
+
+9
+00:00:42.560 --> 00:00:47.000
+colocar a barra suporte, eu quero fazer com que ele caia no micro serviço de
+
+10
+00:00:47.000 --> 00:00:52.000
+suporte, quando ele colocar a barra ajuda, para ele cair lá para falar com a
+
+11
+00:00:52.000 --> 00:00:57.120
+atendente, você consegue perceber que o domínio que a gente tem,
+
+12
+00:00:57.120 --> 00:01:01.760
+normalmente a gente fica acostumado com esses prefixos, inclusive, porque a
+
+13
+00:01:01.760 --> 00:01:08.340
+gente está normalmente em sistemas monolíticos, mas já pensou se eu
+
+14
+00:01:08.340 --> 00:01:13.600
+pudesse, para cada prefixo, eu jogar ele para um serviço diferente aqui do
+
+15
+00:01:13.600 --> 00:01:17.960
+Kubernetes e quem está acessando nem se toca, que eu estou trabalhando com um
+
+16
+00:01:17.960 --> 00:01:22.520
+monte de micro serviço, mas no final das contas a gente só está fazendo essas
+
+17
+00:01:22.560 --> 00:01:28.160
+regras de roteamento, então é por conta disso que a gente consegue utilizar esses
+
+18
+00:01:28.160 --> 00:01:32.000
+recursos, quando a gente está trabalhando com o Kubernetes e com o Istio também,
+
+19
+00:01:32.000 --> 00:01:34.760
+com o Kubernetes dá para trabalhar bastante também com o ingresso
+
+20
+00:01:34.760 --> 00:01:41.880
+controller normal, mas com o Istio, isso aí gera um poder muito a mais, então
+
+21
+00:01:41.880 --> 00:01:44.560
+vamos ver como é que essa parada funciona.
+
+22
+00:01:44.560 --> 00:01:48.480
+Bom, eu estou aqui no meu virtual service e eu estou acostumado com a minha rota,
+
+23
+00:01:48.480 --> 00:01:58.640
+legal, deixa eu até dar uma atualizada aqui, somente para ver se eu não mexi em nada,
+
+24
+00:01:58.640 --> 00:02:04.760
+está certinho, então vamos lá. Então, é o seguinte, eu tenho a rota,
+
+25
+00:02:04.760 --> 00:02:10.040
+então quando eu chegar aqui por HTTP, ele vai fazer o roteamento, meu virtual
+
+26
+00:02:10.040 --> 00:02:15.880
+serviço, e ele vai falar, olha, dentro dessa condição de zero, manda para esse
+
+27
+00:02:15.880 --> 00:02:20.440
+subset, para essa outra decisão vai para cá, ele faz o split automático para a gente,
+
+28
+00:02:20.440 --> 00:02:25.400
+mas eu não tenho apenas a opção de trabalhar com rotas aqui, eu posso
+
+29
+00:02:25.400 --> 00:02:30.080
+trabalhar com algo que a gente chama de match, o match basicamente, ele faz o
+
+30
+00:02:30.080 --> 00:02:34.520
+match de alguns pontos que a gente queira, nesse caso eu quero mostrar para
+
+31
+00:02:34.520 --> 00:02:38.840
+vocês como que a gente pode dar um match por prefixo, então tem um teste, quando eu
+
+32
+00:02:38.840 --> 00:02:44.440
+quero dar um match, eu vou falar, eu quero dar um match usando aqui a URL, a URI, e
+
+33
+00:02:44.480 --> 00:02:48.840
+aqui dentro, basicamente, eu vou trabalhar com o prefixo, e qual o prefixo aqui que
+
+34
+00:02:48.840 --> 00:02:55.640
+eu vou trabalhar? Eu vou fazer algo desse tipo, quando eu acessar barra B, eu quero
+
+35
+00:02:55.640 --> 00:03:00.440
+que ele caia no meu serviço versão B, legal, basicamente é isso que eu estou
+
+36
+00:03:00.440 --> 00:03:05.400
+querendo fazer, então quando tiver com o prefixo na versão B, eu quero que o
+
+37
+00:03:05.400 --> 00:03:12.040
+roteamento, e é isso que você tem que ficar esperto agora, o roteamento,
+
+38
+00:03:12.040 --> 00:03:22.040
+vou colocar route, vai seguir esse destino aqui, vai seguir esse destino,
+
+39
+00:03:22.040 --> 00:03:30.120
+então galera, perceba, esse route aqui, que a gente estava trabalhando, ele é na
+
+40
+00:03:30.120 --> 00:03:37.200
+mesma linha do match, agora esse route que a gente acabou de colocar, ele está na
+
+41
+00:03:37.200 --> 00:03:42.400
+linha da URI, por quê? Porque esse roteamento é feito dentro do match, esse
+
+42
+00:03:42.400 --> 00:03:46.720
+roteamento é fora das regras do match, legal, então o que eu vou fazer é o
+
+43
+00:03:46.720 --> 00:03:50.960
+seguinte, eu vou fazer o seguinte, toda vez que o cara acessar barra B, ele vai
+
+44
+00:03:50.960 --> 00:03:58.480
+cair na versão 2 do nosso sistema, e toda vez que ele acessar ali, sem o barra B,
+
+45
+00:03:58.480 --> 00:04:11.320
+ou seja, o normal aqui, somente com o prefixo barra, ele vai cair no subset 1, e
+
+46
+00:04:11.320 --> 00:04:16.680
+maravilha, está tudo feito, estou feliz e contente, em tese essa parada para
+
+47
+00:04:16.680 --> 00:04:21.440
+funcionar, então o que vai acontecer? Toda vez que eu acessar a barra B, ele vai
+
+48
+00:04:21.440 --> 00:04:26.320
+cair aqui no meu indirect service, na versão 2, legal, e toda vez que eu a
+
+49
+00:04:26.320 --> 00:04:31.280
+colocar barra A, ele vai cair nessa versão. A gente tem um probleminha, tá
+
+50
+00:04:31.280 --> 00:04:38.000
+galera? Como o nosso servidor web, da forma como ele está configurado no
+
+51
+00:04:38.000 --> 00:04:43.880
+Nginx, se a gente colocar qualquer coisa barra B, ele vai dar um 404, porque ele
+
+52
+00:04:43.880 --> 00:04:49.680
+não vai encontrar uma pasta barra B lá dentro, mesmo ele receber a requisição.
+
+53
+00:04:49.680 --> 00:04:53.920
+Então, qual que é o nosso resultado esperado aqui? Quando a gente acessar a
+
+54
+00:04:53.920 --> 00:05:00.840
+barra, a gente vai cair no full cycle A. Quando a gente acessar a barra B, a gente vai
+
+55
+00:05:00.840 --> 00:05:07.760
+cair numa página 404, mas é uma página 404 do Nginx, porque a gente está
+
+56
+00:05:07.760 --> 00:05:14.320
+chamando o serviço do Nginx. Então, isso aí é muito, mas muito mesmo
+
+57
+00:05:14.320 --> 00:05:19.120
+importante para você se ligar, legal? Então, vamos ver se eu não errei nada
+
+58
+00:05:19.120 --> 00:05:22.600
+também, essas paradas são bem sensíveis, então essa é a ideia, coloca o
+
+59
+00:05:22.600 --> 00:05:27.640
+match ao RR, escolhe o prefixo, escolhe o destino com a rota, e vou fazendo isso
+
+60
+00:05:27.640 --> 00:05:30.840
+conforme eu preciso. Então, deixa eu botar aqui para dar um
+
+61
+00:05:30.840 --> 00:05:36.480
+aplicar, e só porque eu estava me achando aqui, ele encontrou um erro. Vamos ver
+
+62
+00:05:36.480 --> 00:05:44.260
+qual que é o erro aqui que ele encontrou? Validação match 0 no field prefix, eu vou
+
+63
+00:05:44.260 --> 00:05:49.040
+ter feito alguma besteira aqui, então vamos lá. O RI, prefixo é para estar aqui
+
+64
+00:05:49.040 --> 00:05:59.440
+dentro. Provavelmente é isso, vamos lá. Prontinho, agora foi. Então, vamos lá meu povo,
+
+65
+00:05:59.440 --> 00:06:06.320
+hora da verdade. Quando eu acessar normal, vai cair no full cycle A. Quando eu colocar aqui
+
+66
+00:06:06.320 --> 00:06:11.880
+barra B, ele tem que cair numa página 404 branca do Nginx. Então, vou dar um enter,
+
+67
+00:06:11.880 --> 00:06:18.480
+barra B, 404 do Nginx. Por quê? Porque o meu Nginx não tem uma rotinha lá, barra B, que
+
+68
+00:06:18.480 --> 00:06:23.680
+teria que deixar configurado. Mas o mais importante de tudo é saber que está
+
+69
+00:06:23.680 --> 00:06:29.200
+funcionando esse direcionamento. E agora, basicamente, o céu é o limite, porque eu
+
+70
+00:06:29.200 --> 00:06:35.040
+consigo num único domínio, baseado nos prefixos, mandar o cara para tudo que é
+
+71
+00:06:35.040 --> 00:06:39.960
+microserviços, e o usuário final, se está acessando aquela página, ele não faz
+
+72
+00:06:39.960 --> 00:06:44.560
+ideia que ele está caindo num cluster Kubernetes, que tem um monte de
+
+73
+00:06:44.600 --> 00:06:49.360
+microserviços por trás, e dependendo do prefixo que ele acessar, ele acessa um
+
+74
+00:06:49.360 --> 00:06:55.160
+microserviço. Para quem olha de fora, pensa que é apenas um único sistema, pensa
+
+75
+00:06:55.160 --> 00:06:59.000
+que é um monolitão. Inclusive, muitos desenvolvedores diriam que é um sistema
+
+76
+00:06:59.000 --> 00:07:06.720
+monolítico, mas somente quem fez essas configurações aqui, acaba se ligando que
+
+77
+00:07:06.720 --> 00:07:13.600
+a coisa não é por aí. Legal? Agora, de uma forma ou de outra, dá também para a
+
+78
+00:07:13.600 --> 00:07:19.240
+gente fazer essas configurações utilizando o que? Subdomínios, por
+
+79
+00:07:19.240 --> 00:07:23.040
+exemplo. Eu posso botar, dependendo do subdomínio, mando para o lugar,
+
+80
+00:07:23.040 --> 00:07:26.720
+dependendo do subdomínio, mando para o lugar, e dá pra gente fazer isso. Vamos ver
+
+81
+00:07:26.720 --> 00:07:30.920
+isso no próximo vídeo. Maravilha?
+

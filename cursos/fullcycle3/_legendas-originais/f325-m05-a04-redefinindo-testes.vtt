@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.600
+Bom pessoal, no nosso vídeo anterior, o que a gente fez? Nós implementamos aqui a
+
+2
+00:00:06.600 --> 00:00:11.520
+utilização de unit of work dentro da nossa transação.
+
+3
+00:00:11.520 --> 00:00:16.560
+Porém, tudo que a gente está fazendo, a gente está usando testes, né? Então, olha só
+
+4
+00:00:16.560 --> 00:00:24.560
+que interessante. Go test, ponto, e agora está quebrando geral. E o porquê que está
+
+5
+00:00:24.560 --> 00:00:28.520
+quebrando geral? Porque a gente mudou realmente a assinatura do nosso teste.
+
+6
+00:00:28.520 --> 00:00:35.360
+Então, agora o que a gente vai fazer? Nós vamos simplesmente chegar aqui nesse
+
+7
+00:00:35.360 --> 00:00:40.160
+nosso create transaction e a gente já vai fazer algumas mudanças.
+
+8
+00:00:40.160 --> 00:00:46.400
+Create transaction test aqui pra gente. Quais vão ser essas mudanças aqui
+
+9
+00:00:46.400 --> 00:00:51.520
+desse cara? Na realidade, o principal ponto que a gente tem que fazer é
+
+10
+00:00:51.520 --> 00:00:58.280
+adicionar o nosso unit of work, legal? E pra fazer essa mudança, a gente vai ter
+
+11
+00:00:58.280 --> 00:01:03.640
+que adicionar um mock do unit of work pra facilitar a nossa vida, legal?
+
+12
+00:01:03.640 --> 00:01:10.360
+Então, aqui dentro da pasta de mocks, a gente vai implementar todos os métodos,
+
+13
+00:01:10.360 --> 00:01:14.960
+não tem muito como fazer, não tem muito como coisar, a gente vai implementar
+
+14
+00:01:14.960 --> 00:01:20.760
+todos os métodos do unit of work que a gente precisa pra fazer esse cara
+
+15
+00:01:20.760 --> 00:01:24.760
+funcionar. Como é que vai funcionar então aqui? Vou
+
+16
+00:01:24.760 --> 00:01:32.280
+colocar aqui package mocks, eu vou colocar um type unit of work mock que
+
+17
+00:01:32.280 --> 00:01:40.000
+vai ser uma struct que vai ter o nosso mock ponto, quer dizer, mock ponto mock
+
+18
+00:01:40.000 --> 00:01:45.480
+aqui pra gente, legal? E agora a gente vai ter que implementar aqueles métodos
+
+19
+00:01:45.480 --> 00:01:50.040
+aqui que a gente tem. Se você olhar aqui no unit of work, a gente tem todos
+
+20
+00:01:50.040 --> 00:01:55.720
+esses caras aqui que a gente vai precisar implementar pra ele conseguir
+
+21
+00:01:55.720 --> 00:01:59.920
+fazer parte da nossa interface, vamos dizer assim.
+
+22
+00:01:59.920 --> 00:02:09.840
+Então, vamos lá galera! Então, register. Então, eu vou colocar func, func, m,
+
+23
+00:02:09.840 --> 00:02:21.720
+uou, mock, register, recebe o name, uma string, e aqui o repositório. Então, vou
+
+24
+00:02:21.720 --> 00:02:32.120
+colocar fc uou.repositoryFactory pra ele gerar esse cara aqui, e aqui ele
+
+25
+00:02:32.120 --> 00:02:44.160
+só retorna aqui pra mim o que? O m.cold, ela e a scopilot tem hora que atrapalha a
+
+26
+00:02:44.160 --> 00:02:51.840
+gente, né? E o name e o full cycle aqui, o cycle não, o nosso, a nossa factory que
+
+27
+00:02:51.840 --> 00:02:55.280
+a gente tem aqui. Agora o getRepository, vamos ver se ele
+
+28
+00:02:55.280 --> 00:03:01.000
+aprendeu e consegue nos ajudar agora aqui. O getRepository, ele recebe um
+
+29
+00:03:01.000 --> 00:03:07.840
+context.context aqui pra gente, o name, e a gente vai retornar uma
+
+30
+00:03:07.840 --> 00:03:15.880
+interface vazia, né? Pra gente conseguir retornar o que a gente quiser. E agora, a
+
+31
+00:03:15.880 --> 00:03:23.360
+gente recebe aqui, chamou o name, e aqui a gente dá um getError caso ele
+
+32
+00:03:23.360 --> 00:03:28.560
+retorne um erro aqui pra gente. E agora, a gente vai fazer um outro passo
+
+33
+00:03:28.560 --> 00:03:35.400
+nosso, que é com o método do, aqui pra gente, legal? Ou seja, recebe esse cara e
+
+34
+00:03:35.400 --> 00:03:42.560
+faz essa chamada. A gente vai fazer com o rollback, o commit ou o rollback que a
+
+35
+00:03:42.560 --> 00:03:47.480
+gente precisa, mesmo esquema. A gente tem que fazer somente com o rollback, agora
+
+36
+00:03:47.480 --> 00:03:54.840
+aqui também. Qual mais? E o unregister, né? Que ele vai fazer essa chamada aqui. Com
+
+37
+00:03:54.840 --> 00:04:00.480
+esses caras aqui, meu povo, a gente consegue utilizar esse cara como mock
+
+38
+00:04:00.480 --> 00:04:06.520
+aqui pra gente, tá? Como que eu faço esse cara ser utilizado no final das contas
+
+39
+00:04:06.520 --> 00:04:14.680
+como mock? Aqui, na hora que eu for trabalhar, eu vou criar um mock.uow
+
+40
+00:04:14.680 --> 00:04:25.080
+2 pontos igual a mocks.uowMock, aqui pra mim. E agora, o único método que a gente vai
+
+41
+00:04:25.080 --> 00:04:31.240
+precisar, que a gente vai utilizar, é o do, legal? E o do aqui, eu vou colocar assim, o nome
+
+42
+00:04:31.240 --> 00:04:37.000
+do método do, pode passar qualquer coisa,
+
+43
+00:04:37.480 --> 00:04:47.440
+o outro dado também pode ser qualquer coisa, e ele vai retornar new, ou seja, ele
+
+44
+00:04:47.440 --> 00:04:51.520
+não vai dar erro pra gente, tá? É basicamente isso que a gente vai fazer
+
+45
+00:04:51.520 --> 00:04:58.520
+aqui no do. Uma vez que eu tenho esse cara aqui, agora as coisas vão começar a
+
+46
+00:04:58.520 --> 00:05:04.960
+ficar um pouco mais simples aqui pra gente. Por quê? Porque eu não vou precisar
+
+47
+00:05:04.960 --> 00:05:09.400
+dar mais um mock account, e nem no mock transaction, porque eu não vou chamar
+
+48
+00:05:09.400 --> 00:05:15.560
+esses caras mais diretamente, legal? Então, isso aí é um ponto que a gente tem que
+
+49
+00:05:15.560 --> 00:05:21.440
+se ligar. E o nosso createTransactionInput mantém o mesmo, o dispatcher
+
+50
+00:05:21.440 --> 00:05:26.800
+mantém o mesmo, o evento mantém o mesmo, e eu vou precisar de um contexto agora, né?
+
+51
+00:05:26.800 --> 00:05:32.560
+Então, contexto.background, e agora, na hora de eu chamar o newTransactionUseCase,
+
+52
+00:05:33.280 --> 00:05:42.400
+eu vou mudar o nosso o nosso cara, né? Eu vou passar, vamos ver como é que tá a
+
+53
+00:05:42.400 --> 00:05:48.600
+ordem aqui, eu vou passar o UnitOfWork, o EventDispatcher e o TransactionCreated.
+
+54
+00:05:48.600 --> 00:05:58.080
+Então, eu vou passar aqui, UnitOfWork, quer dizer, é mock, que a gente vai
+
+55
+00:05:58.080 --> 00:06:06.240
+passar, o dispatch e o event aqui pra mim. E agora, o output aqui pra gente vai
+
+56
+00:06:06.240 --> 00:06:12.840
+ser o quê? OutputError, executar, vou precisar passar o meu contexto aqui pra
+
+57
+00:06:12.840 --> 00:06:18.280
+dentro. E agora, meu povo, o que que a gente vai fazer? Eu não vou ter mais um
+
+58
+00:06:18.280 --> 00:06:23.640
+mock account, nem um mock transaction, e a única coisa, um mock que eu vou ter, é o
+
+59
+00:06:23.720 --> 00:06:30.920
+do meu UnitOfWork. mockUo, assertExpectations, e eu quero ver se o mockUo também
+
+60
+00:06:30.920 --> 00:06:41.080
+chamou o método do, né? AssertNumberOfCalls, o do, e ele chamou uma vez esse do aqui
+
+61
+00:06:41.080 --> 00:06:47.560
+pra gente. Legal? Com isso aqui, em tese, essa parada é pra funcionar aqui os
+
+62
+00:06:47.560 --> 00:06:52.560
+nossos testes. Vamos ver se vai rolar. Passou! Então, quer dizer que nós já
+
+63
+00:06:52.560 --> 00:06:58.640
+estamos, né, meio que resolvidos com esse ponto aqui da nossa transação agora, né?
+
+64
+00:06:58.640 --> 00:07:04.160
+A gente está trabalhando com o UnitOfWork e a gente está conseguindo botar as
+
+65
+00:07:04.160 --> 00:07:08.480
+coisas pra rodar. Agora, o que que a gente vai ter que fazer? A gente vai ter que
+
+66
+00:07:08.480 --> 00:07:12.880
+fazer alguns ajustezinhos no createAccount que quebrou, a gente vai
+
+67
+00:07:12.880 --> 00:07:17.680
+ajustar, mas depois disso, a gente vai botar tudo pra rodar.
+
+68
+00:07:17.680 --> 00:07:21.480
+Beleza? Então, vamos nessa!
+

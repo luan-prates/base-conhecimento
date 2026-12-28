@@ -1,0 +1,158 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.800
+Pô Fabrício, legal, mas como é que eu faço para acessar essa máquina que é a EC2 que está na subnet privada?
+
+2
+00:00:06.800 --> 00:00:16.500
+Você vai ter que acessar a máquina que está na subnet pública e fazer a partir dela o acesso à máquina privada.
+
+3
+00:00:16.500 --> 00:00:23.700
+Nós vamos utilizar aqui o conceito de jump server ou também chamado de bastion host.
+
+4
+00:00:23.700 --> 00:00:30.200
+Dessa forma a gente consegue acessar a EC2 para fazer qualquer tipo de configuração.
+
+5
+00:00:30.200 --> 00:00:43.200
+Primeiro eu vou ter que pegar essa chave, essa chave FC key pair e colocar na máquina EC2 que está lá pública.
+
+6
+00:00:43.200 --> 00:00:49.700
+Nessa máquina que está aqui, essa máquina aqui, senão não consigo acessar.
+
+7
+00:00:49.700 --> 00:00:59.200
+Então para isso eu vou utilizar o SCOP, onde eu faço uma cópia segura para a máquina virtual.
+
+8
+00:00:59.200 --> 00:01:14.200
+Essa máquina, ou melhor, esse arquivo vai ser o FC key pair que vai para o Ubuntu, o usuário Ubuntu, o IP.
+
+9
+00:01:14.200 --> 00:01:25.200
+E aí eu vou copiar esse cara para o barra home, barra ubuntu, barra .ssh, barra...
+
+10
+00:01:25.200 --> 00:01:28.700
+Deixa eu colocar aqui o mesmo nome para não fazer besteira.
+
+11
+00:01:28.700 --> 00:01:30.200
+Esse carinha aqui.
+
+12
+00:01:30.200 --> 00:01:37.200
+Faço aqui a cópia, faço o SCOP, beleza, fiz a cópia, dou um clear.
+
+13
+00:01:37.200 --> 00:01:46.200
+E agora se eu acessar esse carinha, essa máquina que está exposta publicamente, se eu acessar esse cara,
+
+14
+00:01:46.200 --> 00:01:48.200
+está lá, consegui acessar.
+
+15
+00:01:48.200 --> 00:02:00.200
+Se eu der um ls, eu estou na minha pasta home, eu tenho que entrar no .ssh, se eu der um ls, está lá a minha chave.
+
+16
+00:02:00.200 --> 00:02:06.700
+E agora eu posso acessar a minha máquina privada, a minha EC2 privada.
+
+17
+00:02:06.700 --> 00:02:13.700
+Mas é importante o seguinte, lembrando, vamos recapitular aqui, eu tenho o IP público e eu tenho o IP privado.
+
+18
+00:02:13.700 --> 00:02:20.200
+Aqui para poder acessar a minha máquina privada, eu vou utilizar o IP privado.
+
+19
+00:02:20.200 --> 00:02:32.200
+Então eu vou pegar aqui e vou utilizar o comando ssh-i sc, vou botar aqui o usuário Ubuntu, vamos executar.
+
+20
+00:02:32.200 --> 00:02:35.200
+Olha lá, eu consigo acessar esse cara.
+
+21
+00:02:35.200 --> 00:02:38.700
+E aí eu posso fazer todas as operações.
+
+22
+00:02:38.700 --> 00:02:46.700
+Inclusive eu posso executar aqui o app update, para executar aqui o update.
+
+23
+00:02:46.700 --> 00:02:52.700
+E olha só, ele vai dar erro aqui, ele está dando erro.
+
+24
+00:02:52.700 --> 00:02:56.200
+Por quê? Ele não está conseguindo conectar aqui. Por quê?
+
+25
+00:02:56.200 --> 00:02:58.200
+O que acontece?
+
+26
+00:02:58.200 --> 00:03:07.700
+Aqui eu tenho a minha subnet pública com acesso à internet, lindo, belo, maravilhoso, mas eu tenho um problema.
+
+27
+00:03:07.700 --> 00:03:12.700
+A minha subnet privada, ela está sem acesso à internet total.
+
+28
+00:03:12.700 --> 00:03:17.700
+Eu não consigo expor ela à internet e eu também não consigo acessar a internet.
+
+29
+00:03:17.700 --> 00:03:24.700
+Mas, muitas vezes, você vai precisar da internet nas máquinas para fazer o processo de manutenção.
+
+30
+00:03:24.700 --> 00:03:33.700
+Se você quiser instalar um pacote, quiser fazer uma instalação ou acessar uma atualização, você não consegue.
+
+31
+00:03:33.700 --> 00:03:42.700
+Então, eu preciso fazer com que esse cara, ele tenha acesso à internet, mas um acesso diferenciado.
+
+32
+00:03:42.700 --> 00:03:50.700
+Que ele tenha um acesso, acabei mudando a cor aqui da subnet, mas que ele tenha um acesso somente de saída.
+
+33
+00:03:50.700 --> 00:03:53.700
+Onde apenas ele consegue acessar a internet.
+
+34
+00:03:53.700 --> 00:04:01.700
+Um processo de outbound, onde ele sai para a internet e não a internet acessa ele.
+
+35
+00:04:01.700 --> 00:04:08.700
+Um processo de inbound, de entrada para a minha máquina virtual.
+
+36
+00:04:08.700 --> 00:04:15.700
+Então, o Internet Gateway não vai atender a minha necessidade aqui.
+
+37
+00:04:15.700 --> 00:04:19.700
+Porque ele vai criar entrada e saída, inbound e outbound.
+
+38
+00:04:19.700 --> 00:04:24.700
+Eu preciso de um cara que faça só o processo de outbound.
+
+39
+00:04:24.700 --> 00:04:29.700
+Então, agora a gente vai conhecer o elemento que vai fazer isso, que é o NAT Gateway.
+

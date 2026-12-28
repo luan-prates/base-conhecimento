@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.180
+E aí pessoal, tudo bem?
+
+2
+00:00:01.720 --> 00:00:05.180
+Bom, vocês podem observar aqui pelo meu terminal que o deployment já foi concluído
+
+3
+00:00:05.180 --> 00:00:09.460
+e eu já tenho o meu AWS Load Balancer Controller disponível no meu cluster.
+
+4
+00:00:10.380 --> 00:00:13.960
+Isso significa então que eu posso dar um apply no arquivo service.eml
+
+5
+00:00:13.960 --> 00:00:17.000
+e então eu terei um Network Load Balancer disponível?
+
+6
+00:00:17.620 --> 00:00:18.180
+Bom, quase.
+
+7
+00:00:18.700 --> 00:00:24.580
+Na verdade, se você executar aqui este apply com o arquivo service.eml dessa forma,
+
+8
+00:00:25.140 --> 00:00:27.720
+um Network Load Balancer de fato será criado,
+
+9
+00:00:28.320 --> 00:00:30.720
+será um network load balancer válido,
+
+10
+00:00:30.900 --> 00:00:33.440
+funcionará, porém, somente dentro da sua VPC, tá?
+
+11
+00:00:33.880 --> 00:00:37.000
+Então, ele cria esse network load balancer por default,
+
+12
+00:00:37.620 --> 00:00:39.980
+privado, interno, com esquema interno.
+
+13
+00:00:40.500 --> 00:00:42.180
+Bom, para que a gente altere isso,
+
+14
+00:00:42.240 --> 00:00:43.460
+para que a gente mude esse comportamento,
+
+15
+00:00:43.460 --> 00:00:45.900
+nós precisamos utilizar as annotations.
+
+16
+00:00:46.300 --> 00:00:51.880
+Nós temos algumas annotations aqui que vão permitir o acesso público a esse Network Load Balancer.
+
+17
+00:00:52.440 --> 00:00:56.820
+Nós podemos então colocar as seguintes annotations que eu já tenho aqui.
+
+18
+00:00:57.140 --> 00:00:59.300
+Então são essas três annotations aqui.
+
+19
+00:00:59.440 --> 00:01:08.160
+Nós temos o type external, nós temos o nlb target type ip e nós temos que o esquema agora será internet facing ao
+
+20
+00:01:08.160 --> 00:01:14.760
+invés de internal é isso e agora de fato era a última coisa que nós precisávamos aqui alterar
+
+21
+00:01:14.760 --> 00:01:20.520
+para nós termos o nosso load balancer e conseguir conseguirmos acessar a nossa aplicação tá no nosso
+
+22
+00:01:20.520 --> 00:01:26.120
+caso o endnex por enquanto então vamos voltar aqui para a pasta AWS e eu vou rodar o
+
+23
+00:01:26.120 --> 00:01:27.940
+kubectl
+
+24
+00:01:27.940 --> 00:01:28.700
+apply
+
+25
+00:01:28.700 --> 00:01:32.000
+menos f e vou passar aqui o nosso
+
+26
+00:01:32.000 --> 00:01:33.760
+service.eml
+
+27
+00:01:33.760 --> 00:01:35.640
+e nós vamos aguardar aqui que esse
+
+28
+00:01:35.640 --> 00:01:37.760
+service esteja disponível
+
+29
+00:01:37.760 --> 00:01:39.240
+nós podemos então executar aqui
+
+30
+00:01:39.240 --> 00:01:41.000
+o kubectl
+
+31
+00:01:41.000 --> 00:01:44.040
+get services
+
+32
+00:01:44.040 --> 00:01:48.180
+na nossa namespace que no caso é codeFlex.
+
+33
+00:01:48.780 --> 00:01:50.400
+Beleza? Vamos aguardar aqui a execução.
+
+34
+00:01:51.040 --> 00:01:57.080
+E nós temos agora aqui o provisionamento deste service do tipo load balancer.
+
+35
+00:01:57.520 --> 00:01:59.740
+E olha aqui, nós já temos um external IP, tá?
+
+36
+00:01:59.740 --> 00:02:04.960
+Nós podemos acompanhar o provisionamento desse recurso através do próprio console da AWS.
+
+37
+00:02:04.960 --> 00:02:05.280
+podemos acompanhar o provisionamento desse recurso através do próprio console da AWS.
+
+38
+00:02:11.120 --> 00:02:11.880
+Então, nós podemos vir aqui no console, acessar o serviço EC2, beleza?
+
+39
+00:02:16.080 --> 00:02:22.960
+E a partir aqui desse serviço EC2, nós conseguimos acessar o nosso Load Balancer. Nós vamos até Load Balancers, e aqui nós temos o nosso Load Balancer sendo provisionado.
+
+40
+00:02:23.780 --> 00:02:27.200
+Você pode observar aqui que o type desse Load Balancer é Network
+
+41
+00:02:27.200 --> 00:02:29.700
+e que ele está no status de Provisioning.
+
+42
+00:02:30.320 --> 00:02:34.120
+Beleza? Ele é Internet Face, então nós vamos conseguir acessar publicamente
+
+43
+00:02:34.120 --> 00:02:36.260
+sem problema algum.
+
+44
+00:02:36.400 --> 00:02:39.320
+Nós temos, inclusive, aqui Network Mapping, tá?
+
+45
+00:02:39.840 --> 00:02:40.320
+Beleza?
+
+46
+00:02:40.600 --> 00:02:44.480
+Tudo isso daqui é configurado pela própria AWS, nós não precisamos fazer isso
+
+47
+00:02:44.480 --> 00:02:45.960
+de forma explícita,
+
+48
+00:02:46.040 --> 00:02:52.880
+e nós temos o nosso listener na porta 80, porque nós definimos ali a porta do nosso service como sendo a porta 80,
+
+49
+00:02:53.320 --> 00:03:00.060
+e ele está fazendo forward para os nossos pods de acordo com os selectors que nós definimos.
+
+50
+00:03:00.640 --> 00:03:05.060
+Esse provisionamento aqui costuma demorar um pouquinho Ainda está como provisioning
+
+51
+00:03:05.060 --> 00:03:08.040
+Assim que ele mudar o state para ativo
+
+52
+00:03:08.040 --> 00:03:10.300
+Nós vamos conseguir aqui fazer um teste
+
+53
+00:03:10.300 --> 00:03:11.520
+E verificar se de fato
+
+54
+00:03:11.520 --> 00:03:14.100
+O nosso load balancer vai funcionar
+
+55
+00:03:14.100 --> 00:03:15.820
+E aqui está
+
+56
+00:03:15.820 --> 00:03:18.040
+O nosso network load balancer agora está com
+
+57
+00:03:18.040 --> 00:03:19.240
+O state de active
+
+58
+00:03:19.240 --> 00:03:22.420
+Nós podemos descer aqui e pegar o nosso
+
+59
+00:03:22.420 --> 00:03:23.900
+O nosso DNS
+
+60
+00:03:23.900 --> 00:03:25.140
+O nosso DNS name.
+
+61
+00:03:25.280 --> 00:03:26.220
+Beleza, copiei aqui.
+
+62
+00:03:26.680 --> 00:03:27.640
+E agora nós vamos testar.
+
+63
+00:03:27.880 --> 00:03:30.360
+Nós precisamos utilizar aqui o protocolo HTTP.
+
+64
+00:03:30.760 --> 00:03:34.940
+Não pode ser o HTTPS, porque nós habilitamos somente a porta 80
+
+65
+00:03:34.940 --> 00:03:37.080
+e nós estamos trabalhando ainda com SSL.
+
+66
+00:03:38.080 --> 00:03:41.460
+E perfeito, nós temos aqui o nosso Welcome to Indynex,
+
+67
+00:03:41.460 --> 00:03:44.760
+ou seja, o nosso roteamento está funcionando perfeitamente.
+
+68
+00:03:44.860 --> 00:03:46.440
+Podemos dar vários refresh aqui.
+
+69
+00:03:47.100 --> 00:03:50.240
+E agora sim, nós temos um template para a nossa aplicação.
+
+70
+00:03:50.440 --> 00:04:00.500
+Todos os micro serviços agora que precisarem de acesso externo, nós temos aqui como fazer isso utilizando o nosso service do tipo Load Balancer,
+
+71
+00:04:00.500 --> 00:04:02.520
+que provisiona um network Load Balancer.
+
+72
+00:04:03.060 --> 00:04:06.200
+Porém, como eu expliquei anteriormente nas estratégias de Load Balancing,
+
+73
+00:04:06.800 --> 00:04:13.360
+essa não é a única forma, nós temos uma forma que eu acho melhor, vai depender aí da situação para o nosso cenário,
+
+74
+00:04:13.360 --> 00:04:19.620
+eu recomendo que a utilização de um Application Load Balancer e para isso nós iremos também criar um REST,
+
+75
+00:04:19.720 --> 00:04:22.280
+porém nós faremos isso a partir da próxima aula, vejo você lá!
+

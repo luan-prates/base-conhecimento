@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.520
+Fala pessoal! Beleza? Como é que vocês estão? Eu espero que vocês estejam muito bem.
+
+2
+00:00:04.520 --> 00:00:09.000
+Eu estou muito bem, sejam muito bem-vindos, sejam muito bem-vindas a mais uma das nossas aulas.
+
+3
+00:00:09.000 --> 00:00:12.000
+Então galera, agora que a gente sabe o que é um midware,
+
+4
+00:00:12.000 --> 00:00:15.000
+a gente sabe como é que funciona a estrutura de um midware,
+
+5
+00:00:15.000 --> 00:00:19.000
+o que a gente falta fazer aqui é entender como é que ele funciona dentro do Redux Toolkit,
+
+6
+00:00:19.000 --> 00:00:23.000
+porque tem algumas pequenas diferenças, então a gente vai aprender um pouquinho sobre essas diferenças
+
+7
+00:00:23.000 --> 00:00:27.000
+e como implementar esse midware, que na verdade é a parte mais fácil.
+
+8
+00:00:27.000 --> 00:00:31.000
+E aí, com isso, a gente vai deixar a nossa aplicação mais fácil de testar,
+
+9
+00:00:31.000 --> 00:00:35.000
+a gente vai deixar a nossa aplicação limpa e a gente vai conseguir, de fato, finalizar essa conexão
+
+10
+00:00:35.000 --> 00:00:40.000
+entre a nossa página, nosso formulário e a chamada da nossa API, beleza?
+
+11
+00:00:40.000 --> 00:00:45.000
+Então vem aqui comigo, deixa eu mudar aqui minha tela pra vocês verem o que eu quero mostrar
+
+12
+00:00:45.000 --> 00:00:47.000
+e aí a gente pode começar, beleza?
+
+13
+00:00:47.000 --> 00:00:49.000
+Então olha só.
+
+14
+00:00:50.000 --> 00:00:54.000
+Muito bom. Então aqui está o nosso querido projeto,
+
+15
+00:00:54.000 --> 00:00:58.000
+onde a gente vai performar as ações.
+
+16
+00:00:58.000 --> 00:01:03.000
+Antes de escrever o nosso midware, eu queria explicar pra vocês algumas das diferenças.
+
+17
+00:01:03.000 --> 00:01:07.000
+Então aqui dentro da página do Redux Toolkit, a gente tem aqui,
+
+18
+00:01:07.000 --> 00:01:10.000
+por sinal, diga-se de passagem, é uma documentação muito boa,
+
+19
+00:01:10.000 --> 00:01:18.000
+a gente tem aqui na área de API Reference, a gente tem o CreateListenerMidware
+
+20
+00:01:18.000 --> 00:01:24.000
+e a diferença desse midware, o midware normal, que a gente utilizaria só com o Redux,
+
+21
+00:01:24.000 --> 00:01:29.000
+sem o Redux Toolkit, é que ele já, como eu mostrei pra vocês,
+
+22
+00:01:29.000 --> 00:01:37.000
+ele aqui, na descrição dele, ele fala que ele vai escutar alguma lógica
+
+23
+00:01:37.000 --> 00:01:42.000
+e ele vai funcionar meio que como, ele vai performar um efeito colateral.
+
+24
+00:01:42.000 --> 00:01:45.000
+Olha só que legal. Então ele funciona ali entre um midware,
+
+25
+00:01:45.000 --> 00:01:50.000
+que é meio que o TANK, então a gente pode fazer chamadas da API direto dele e tal,
+
+26
+00:01:50.000 --> 00:01:57.000
+e a razão de ele ser assim é justamente pra suprir a necessidade de fazer
+
+27
+00:01:57.000 --> 00:02:02.000
+sincronização assíncrona com os midwares, tipo o Sagas e o Observable.
+
+28
+00:02:02.000 --> 00:02:11.000
+Então ele é muito similar com o TANK e ele pode simplesmente replicar essa utilização.
+
+29
+00:02:11.000 --> 00:02:16.000
+E como ele funciona é super simples, a diferença é que a gente tem a opção de usar
+
+30
+00:02:16.000 --> 00:02:23.000
+algumas condições, por exemplo, a gente tem o Take, a gente tem o Pause, tem o Fork, tem o Subscribe.
+
+31
+00:02:23.000 --> 00:02:27.000
+Então, como a gente vai fazer isso, é basicamente o seguinte,
+
+32
+00:02:27.000 --> 00:02:31.000
+a gente quer criar um ListenerMidware, a gente cria uma instância dele,
+
+33
+00:02:31.000 --> 00:02:34.000
+a gente declara ele, então a gente dá um StartListening,
+
+34
+00:02:34.000 --> 00:02:38.000
+então ele vai ficar escutando uma ação, e aqui a gente define essa ação,
+
+35
+00:02:38.000 --> 00:02:43.000
+esse ActionCreator aqui é uma ação chamado ToDoEdit, por exemplo,
+
+36
+00:02:43.000 --> 00:02:45.000
+isso aqui tá dentro da documentação, tá bom?
+
+37
+00:02:45.000 --> 00:02:49.000
+E aqui a gente diz qual é o efeito que ele vai performar.
+
+38
+00:02:49.000 --> 00:02:53.000
+Isso aqui pode ser um efeito colateral, por exemplo, a chamada assíncrona no produto de dados,
+
+39
+00:02:53.000 --> 00:02:57.000
+a gente pode salvar dados dentro do localStorage, a gente pode fazer muita coisa.
+
+40
+00:02:57.000 --> 00:03:03.000
+A gente pode até cancelar outras instâncias ou simplesmente chamar a API diretamente, tá?
+
+41
+00:03:03.000 --> 00:03:08.000
+E aqui a gente pode já criar outros que eles chamam de Tasks,
+
+42
+00:03:08.000 --> 00:03:10.000
+outras tarefas aqui, filhas.
+
+43
+00:03:10.000 --> 00:03:18.000
+Então, por exemplo, a gente pode simplesmente chamar uma Task ali para fazer esse Fork que eles chamam,
+
+44
+00:03:18.000 --> 00:03:23.000
+na nossa API, pausar por 5 segundos e depois retornar aqui o resultado
+
+45
+00:03:23.000 --> 00:03:27.000
+enquanto eu estou esperando o resultado da minha API.
+
+46
+00:03:27.000 --> 00:03:32.000
+E no final das contas, a única coisa que eu preciso fazer é dar um Pretend nos meus Midwares.
+
+47
+00:03:32.000 --> 00:03:35.000
+Os meus Midwares padrões aqui, tá?
+
+48
+00:03:35.000 --> 00:03:38.000
+Dentro do meu Store.
+
+49
+00:03:38.000 --> 00:03:41.000
+Então, vamos lá, vamos criar, tá?
+
+50
+00:03:41.000 --> 00:03:44.000
+E vocês vão ver que, na verdade, é super simples.
+
+51
+00:03:44.000 --> 00:03:48.000
+Porque no final das contas a gente já criou um Tank, então a gente poderia, assim,
+
+52
+00:03:48.000 --> 00:03:52.000
+só fazer a referência dele ou chamar direto no Midware.
+
+53
+00:03:52.000 --> 00:03:55.000
+Mas para exemplificar, para dar mais opções para vocês,
+
+54
+00:03:55.000 --> 00:04:00.000
+eu queria mostrar também a utilização de um Midware para a gente poder utilizar.
+
+55
+00:04:00.000 --> 00:04:03.000
+Lembrando que essa não é a única forma de fazer,
+
+56
+00:04:03.000 --> 00:04:07.000
+é simplesmente mais uma forma de fazer que vai te trazer o mesmo resultado, tá bom?
+
+57
+00:04:07.000 --> 00:04:12.000
+Então, olha só, aqui dentro do nosso projeto,
+
+58
+00:04:12.000 --> 00:04:17.000
+eu criei aqui dentro de src uma pasta chamada Midwares
+
+59
+00:04:17.000 --> 00:04:20.000
+e aqui eu criei um chamado Upload Queue.
+
+60
+00:04:20.000 --> 00:04:22.000
+Basicamente, o que eu quero que esse Midware faça?
+
+61
+00:04:22.000 --> 00:04:27.000
+É super simples, eu quero só que ele controle a minha fila de Upload.
+
+62
+00:04:27.000 --> 00:04:36.000
+Então, a primeira coisa que eu vou fazer é importar o nosso CreateListener do Redux Toolkit.
+
+63
+00:04:36.000 --> 00:04:42.000
+E a primeira coisa que a gente tem que fazer é criar uma instância desse Midware.
+
+64
+00:04:42.000 --> 00:04:44.000
+Então, eu vou fazer isso aqui.
+
+65
+00:04:44.000 --> 00:04:46.000
+Olha só, a gente tem o nosso Upload Queue
+
+66
+00:04:46.000 --> 00:04:49.000
+e aqui eu vou chamar essa função CreateListenerMidware.
+
+67
+00:04:49.000 --> 00:04:55.000
+Depois, a gente tem que fazer esse Midware começar a escutar alguma ação.
+
+68
+00:04:55.000 --> 00:05:02.000
+Então, aqui a gente vai fazer UploadQueue.StartListener
+
+69
+00:05:02.000 --> 00:05:06.000
+e aqui dentro desse StartListener a gente passa aqui um objeto
+
+70
+00:05:06.000 --> 00:05:10.000
+que a gente vai ter o nosso ActionCreator.
+
+71
+00:05:10.000 --> 00:05:15.000
+Então, aqui a gente tem o nosso ActionCreator, é a ação que vai originar,
+
+72
+00:05:15.000 --> 00:05:20.000
+que vai ser filtrada por esse Midware.
+
+73
+00:05:20.000 --> 00:05:24.000
+No nosso caso aqui, a gente vai ter a nossa ação de AddUpload,
+
+74
+00:05:24.000 --> 00:05:29.000
+então eu vou importar ela aqui, direto do meu Upload Slice.
+
+75
+00:05:29.000 --> 00:05:32.000
+Então, toda vez que eu adicionar meus uploads dentro da fila,
+
+76
+00:05:32.000 --> 00:05:38.000
+eu quero que o meu Midware seja ativado.
+
+77
+00:05:38.000 --> 00:05:41.000
+E aí, aqui a gente vai ter o nosso Effect,
+
+78
+00:05:41.000 --> 00:05:47.000
+que é o que vai ser de fato executado ali quando eu performar essa ação.
+
+79
+00:05:47.000 --> 00:05:53.000
+No nosso caso, está super simples e foi bem intencional, na verdade.
+
+80
+00:05:53.000 --> 00:05:58.000
+Onde a gente vai ter, vou até exportar logo ele aqui,
+
+81
+00:05:58.000 --> 00:06:01.000
+se a gente continuar eu faço assim.
+
+82
+00:06:01.000 --> 00:06:04.000
+Como eu falei pra vocês, é mais pra mostrar essa funcionalidade.
+
+83
+00:06:04.000 --> 00:06:07.000
+Então, aqui a gente vai ter o nosso Await,
+
+84
+00:06:07.000 --> 00:06:11.000
+como essa função aqui pode ser Async, eu não vou colocar o Async,
+
+85
+00:06:11.000 --> 00:06:22.000
+aqui eu vou botar Await, e aí eu vou chamar o meu Store.Dispatch
+
+86
+00:06:22.000 --> 00:06:28.000
+E eu vou ter uma Action aqui, vai ser UpdateVideo,
+
+87
+00:06:28.000 --> 00:06:31.000
+e aqui a gente vai ter o nosso Action.Payload.
+
+88
+00:06:31.000 --> 00:06:37.000
+Então, dentro desse Await, eu vou colocar a ação,
+
+89
+00:06:37.000 --> 00:06:43.000
+e eu tenho que exportar aqui o UpdateVideo.
+
+90
+00:06:43.000 --> 00:06:45.000
+E o que vai acontecer? Toda vez que eu der um AddUpload,
+
+91
+00:06:45.000 --> 00:06:49.000
+ou seja, pra adicionar elementos na minha fila,
+
+92
+00:06:49.000 --> 00:06:53.000
+o meu middleware vai dar um foco, ele vai criar um autotest,
+
+93
+00:06:53.000 --> 00:06:58.000
+que vai ser a de pegar todo mundo que tá na fila e jogar eles pro meu servidor,
+
+94
+00:06:58.000 --> 00:07:00.000
+passando eles aqui com o meu payload.
+
+95
+00:07:00.000 --> 00:07:02.000
+E aí, uma vez que a gente já adiciona ele aqui,
+
+96
+00:07:02.000 --> 00:07:06.000
+o próximo passo que estiver faltando é só a gente vir aqui no nosso app,
+
+97
+00:07:06.000 --> 00:07:10.000
+e aí como eu falei pra vocês, a gente vai dar um prepend aqui.
+
+98
+00:07:10.000 --> 00:07:16.000
+Então, aqui dentro do... antes do meu concat,
+
+99
+00:07:16.000 --> 00:07:18.000
+eu vou vir aqui, eu vou dar um prepend,
+
+100
+00:07:18.000 --> 00:07:22.000
+e aí eu vou pegar esse meu UploadQueue, primeiro eu tenho que importar ele,
+
+101
+00:07:22.000 --> 00:07:26.000
+e aí com esse import a gente consegue, tá aqui o import, o UploadQueue,
+
+102
+00:07:26.000 --> 00:07:32.000
+vindo de middlewares, escutar isso funcionando.
+
+103
+00:07:32.000 --> 00:07:34.000
+Pra testar, vamos fazer um teste aqui juntos, tá bom?
+
+104
+00:07:34.000 --> 00:07:37.000
+Que é a melhor coisa que a gente pode fazer agora.
+
+105
+00:07:37.000 --> 00:07:40.000
+Então eu vou abrir aqui a nossa aplicação, olha só,
+
+106
+00:07:40.000 --> 00:07:42.000
+nossa aqui aplicação de vídeos.
+
+107
+00:07:42.000 --> 00:07:45.000
+Vou criar um novo vídeo, 1, 2, 3, 1, 2, 3.
+
+108
+00:07:48.000 --> 00:07:51.000
+Olha como tá rápido essas nossas chamadas aqui.
+
+109
+00:07:51.000 --> 00:07:54.000
+Vou adicionar algumas... vou começar pelos vídeos, inclusive,
+
+110
+00:07:54.000 --> 00:07:56.000
+que são os que estão demorando mais, tá?
+
+111
+00:07:56.000 --> 00:07:59.000
+E eu vou colocar aqui alguns vídeos de exemplo, tá?
+
+112
+00:07:59.000 --> 00:08:02.000
+E aqui a gente vai colocar algumas imagens,
+
+113
+00:08:02.000 --> 00:08:07.000
+então eu posso vir aqui e selecionar algumas imagens, tá?
+
+114
+00:08:07.000 --> 00:08:09.000
+Então, vou fazer isso aqui de novo.
+
+115
+00:08:09.000 --> 00:08:12.000
+E olha só, eu quando eu clicar em salvar,
+
+116
+00:08:12.000 --> 00:08:18.000
+eu vou abrir aqui até o nosso Redux DevTools.
+
+117
+00:08:18.000 --> 00:08:22.000
+Vocês vão ver como as ações elas estão sendo chamadas, tá bom?
+
+118
+00:08:22.000 --> 00:08:24.000
+Então presta atenção aqui nessa lista,
+
+119
+00:08:24.000 --> 00:08:26.000
+porque a gente vai disparar ela agora.
+
+120
+00:08:26.000 --> 00:08:31.000
+Então, primeira coisa, a gente executa aqui o nosso AddUpload para todo mundo.
+
+121
+00:08:31.000 --> 00:08:36.000
+Olha só, e agora, foi tão rápido aqui,
+
+122
+00:08:37.000 --> 00:08:41.000
+mas a gente pode dar o TimeTram, tá? Então não se preocupe.
+
+123
+00:08:41.000 --> 00:08:47.000
+Então, aqui a gente tem várias ações aqui com o SetUploadProgress, tá?
+
+124
+00:08:47.000 --> 00:08:52.000
+Eu vou fazer o seguinte, eu vou forçar aqui uma outra atualização,
+
+125
+00:08:52.000 --> 00:08:54.000
+só pra gente ver, tá bom?
+
+126
+00:08:54.000 --> 00:08:58.000
+E olha só, então a gente manda esse AddUpload,
+
+127
+00:08:58.000 --> 00:09:03.000
+e aí, com isso, o nosso UploadProgress, ele é chamado,
+
+128
+00:09:03.000 --> 00:09:07.000
+mas a ação que nós estamos disparando é justamente essa
+
+129
+00:09:07.000 --> 00:09:10.000
+que a gente colocou aqui dentro do código,
+
+130
+00:09:11.000 --> 00:09:16.000
+que é a ação do nosso tanque que está dentro do nosso Slice.
+
+131
+00:09:16.000 --> 00:09:19.000
+Então, olha só, eu tenho aqui o meu UpdateVideo,
+
+132
+00:09:19.000 --> 00:09:21.000
+ele vai chamar ali a nossa API,
+
+133
+00:09:21.000 --> 00:09:24.000
+então ele vai fazer uma chamada na API,
+
+134
+00:09:24.000 --> 00:09:27.000
+e aqui eu consigo, sim, fazer aqui um dispatch, né?
+
+135
+00:09:27.000 --> 00:09:30.000
+Tanto atualizar o progresso do vídeo,
+
+136
+00:09:30.000 --> 00:09:35.000
+quanto também dizer se a resposta foi positiva ou não, beleza?
+
+137
+00:09:35.000 --> 00:09:40.000
+Então, com isso, a nossa conexão com a API, ela está feita, né?
+
+138
+00:09:40.000 --> 00:09:43.000
+Já está completa, e agora a gente vai melhorar essa UI aqui
+
+139
+00:09:43.000 --> 00:09:45.000
+pra contar com casos, né?
+
+140
+00:09:45.000 --> 00:09:47.000
+Como esse daqui que a gente já finalizou todos os uploads,
+
+141
+00:09:47.000 --> 00:09:49.000
+eu posso limpar, eu posso fazer outras coisas,
+
+142
+00:09:49.000 --> 00:09:52.000
+então a gente vai trazer esse aspecto também, beleza?
+
+143
+00:09:53.000 --> 00:09:55.000
+Então é isso, galera, eu espero que você tenha curtido a aula,
+
+144
+00:09:55.000 --> 00:09:57.000
+se ficou alguma dúvida, não esquece de mandar,
+
+145
+00:09:57.000 --> 00:09:58.000
+é muito importante o seu feedback,
+
+146
+00:09:58.000 --> 00:10:00.000
+então fala aí se você está gostando dos vídeos,
+
+147
+00:10:00.000 --> 00:10:03.000
+manda um alô pra gente, me segue em todas as redes sociais,
+
+148
+00:10:03.000 --> 00:10:06.000
+vocês não sabem o quanto isso ajuda pra caramba,
+
+149
+00:10:06.000 --> 00:10:07.000
+que os vídeos continuem, né?
+
+150
+00:10:07.000 --> 00:10:09.000
+Que a gente continue tendo essas aulas,
+
+151
+00:10:09.000 --> 00:10:11.000
+trazendo esse conteúdo bacana pra vocês,
+
+152
+00:10:11.000 --> 00:10:13.000
+então me adiciona lá, é VictorMLK,
+
+153
+00:10:13.000 --> 00:10:14.000
+em todas as redes sociais,
+
+154
+00:10:14.000 --> 00:10:16.000
+eu vou ficar muito feliz de interagir com vocês,
+
+155
+00:10:16.000 --> 00:10:18.000
+manda lá, assim que eu puder eu respondo, tá bom?
+
+156
+00:10:18.000 --> 00:10:21.000
+Eu vou ficando por aqui, mas eu vejo você na próxima aula.
+
+157
+00:10:21.000 --> 00:10:22.000
+Até mais.
+

@@ -1,0 +1,1302 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.200
+Bom, vamos aqui então começar os testes desse nosso caso de uso de cobrar, né, de cobrar
+
+2
+00:00:07.200 --> 00:00:08.200
+subscription.
+
+3
+00:00:08.200 --> 00:00:14.600
+Nele é importante a gente fazer os testes com mais calma.
+
+4
+00:00:14.600 --> 00:00:15.600
+Então vamos lá.
+
+5
+00:00:15.600 --> 00:00:23.520
+Vou criar o teste aqui, stands de UnitTest, vamos colocar aqui todas as dependências,
+
+6
+00:00:23.520 --> 00:00:38.920
+então Account Gateway, Subscription Gateway, Private Plan Gateway, a gente vai ter também
+
+7
+00:00:38.920 --> 00:00:54.360
+Account, Plan Gateway, Subscription Gateway, deixa eu lá colar, Clock e o Payment, beleza.
+
+8
+00:00:55.360 --> 00:01:12.600
+Opa, Private Payment Gateway e o Private Clock, então coloca aqui, aqui, aqui, aqui,
+
+9
+00:01:12.600 --> 00:01:22.360
+e o Private Default Charge Subscription como nosso Target e com o InjectMox, beleza.
+
+10
+00:01:23.360 --> 00:01:29.360
+Então vamos lá, Public, Void, Given, vamos ver a primeira validação que a gente faz.
+
+11
+00:01:30.360 --> 00:01:52.360
+Given Subscription, Given Subscription, with, Given Subscription, Ouch, não realize,
+
+12
+00:01:52.360 --> 00:02:10.360
+ChargeOfChargePeriod, when false, Charge Subscription should skip charge.
+
+13
+00:02:10.360 --> 00:02:18.360
+Ou seja, se não estiver no período ainda de cobrar, a gente não deveria fazer nada,
+
+14
+00:02:18.360 --> 00:02:21.360
+é a primeira verificação lá.
+
+15
+00:02:21.360 --> 00:02:24.360
+Então, Given, When, Then.
+
+16
+00:02:24.360 --> 00:02:27.360
+Vamos ver o que a gente precisa aqui.
+
+17
+00:02:27.360 --> 00:02:33.360
+A gente vai precisar de bastante coisa, deixa eu splitar para a direita, para a gente conseguir
+
+18
+00:02:33.360 --> 00:02:35.360
+ver aqui as duas coisas.
+
+19
+00:02:35.360 --> 00:02:41.360
+Então, Account ID e Subscription ID, então a gente sabe que a gente vai ter que ter um
+
+20
+00:02:41.360 --> 00:02:50.360
+Input aqui, deixa eu já criar esse nosso Input, então Record, Charge, Subscription,
+
+21
+00:02:50.360 --> 00:03:03.360
+Test Input, Implement, e aí ele tem aqui o String Account ID, String Subscription ID.
+
+22
+00:03:03.360 --> 00:03:05.360
+O que mais que tem?
+
+23
+00:03:05.360 --> 00:03:07.360
+Tem mais coisa.
+
+24
+00:03:07.360 --> 00:03:11.360
+Payment Type e Credit Card Token, tá bom.
+
+25
+00:03:11.360 --> 00:03:24.360
+Então, String Payment Type e String Credit Card Token.
+
+26
+00:03:24.360 --> 00:03:27.360
+Beleza, o Input está correto agora.
+
+27
+00:03:27.360 --> 00:03:31.360
+Primeiro de tudo, a gente busca a Subscription.
+
+28
+00:03:31.360 --> 00:03:43.360
+A gente vai precisar de um fixture.subscriptions.join.
+
+29
+00:03:43.360 --> 00:03:51.360
+Como a gente vai mexer bastante com a manipulação do Subscription, vai ser mais interessante
+
+30
+00:03:51.360 --> 00:03:57.360
+a gente fazer a mesma coisa do Cancel ali, que a gente tem esse New Subscription With.
+
+31
+00:03:57.360 --> 00:04:00.360
+Isso aqui vai ajudar bastante a gente, beleza.
+
+32
+00:04:00.360 --> 00:04:11.360
+Mas a gente vai precisar do fixture.accounts.join, fixtureplans.plus.
+
+33
+00:04:12.360 --> 00:04:30.360
+var expectedPlan, var expectedAccount, var expectedSubscription igual a New Subscription With
+
+34
+00:04:30.360 --> 00:04:35.360
+expectedAccount.id, expectedPlan.
+
+35
+00:04:35.360 --> 00:04:52.360
+Ela vai estar no status active, então, subscription status.active e localDate, time.
+
+36
+00:04:52.360 --> 00:04:58.360
+Esse aqui vai ser a data do doidate, deixa eu lembrar qual que era a regra aqui,
+
+37
+00:04:58.360 --> 00:05:01.360
+data to localDate.
+
+38
+00:05:01.360 --> 00:05:04.360
+Perfeito, esse é o doidate basicamente.
+
+39
+00:05:04.360 --> 00:05:08.360
+Então se a gente falar que o doidate é hoje, não é o que a gente quer, porque a gente
+
+40
+00:05:08.360 --> 00:05:17.360
+quer que o doidate seja pra frente, ou seja, ele está fora ainda do período de cobrança.
+
+41
+00:05:17.360 --> 00:05:22.360
+Então, plus 2.
+
+42
+00:05:22.360 --> 00:05:28.360
+Beleza, deixa eu fechar aqui pra vocês poderem enxergar.
+
+43
+00:05:28.360 --> 00:05:30.360
+Então o que eu fiz?
+
+44
+00:05:30.360 --> 00:05:34.360
+Criei uma subscription com esse plan, com esse account, e o doidate dele está daqui
+
+45
+00:05:34.360 --> 00:05:36.360
+dois dias, então plus 10.
+
+46
+00:05:36.360 --> 00:05:38.360
+Então ele vai estar fora desse período.
+
+47
+00:05:38.360 --> 00:05:42.360
+Agora a gente precisa mocar as coisas.
+
+48
+00:05:43.360 --> 00:05:47.360
+Deixa eu já importar a estática aqui, porque a gente vai precisar de bastante.
+
+49
+00:05:47.360 --> 00:05:49.360
+Deixa eu explicar de novo.
+
+50
+00:05:49.360 --> 00:05:52.360
+O primeiro é o clock, na verdade.
+
+51
+00:05:52.360 --> 00:06:00.360
+Clock.instant, then return instantUtils.now.
+
+52
+00:06:00.360 --> 00:06:04.360
+Então ele vai retornar a data de hoje mesmo.
+
+53
+00:06:04.360 --> 00:06:05.360
+Próximo.
+
+54
+00:06:06.360 --> 00:06:16.360
+SubscriptionGateway, subscription.id.m, vai retornar, optional.off.expectedSubscription.
+
+55
+00:06:16.360 --> 00:06:18.360
+Beleza.
+
+56
+00:06:18.360 --> 00:06:20.360
+E por enquanto é só isso que a gente precisa mocar.
+
+57
+00:06:20.360 --> 00:06:26.360
+Dis.target.execute.new aquele cara.
+
+58
+00:06:26.360 --> 00:06:41.360
+A gente vai devolver, então, expectedAccountId.value, expectedSubscriptionId.value, payment.px e nulo.
+
+59
+00:06:41.360 --> 00:06:51.360
+E aí aqui é var actualOutput, ou seja, passando tudo aquilo ali.
+
+60
+00:06:52.360 --> 00:06:54.360
+Beleza, então.
+
+61
+00:06:54.360 --> 00:06:57.360
+Assertions, assertEquals.
+
+62
+00:06:57.360 --> 00:06:59.360
+O que a gente espera? Vamos lá ver.
+
+63
+00:06:59.360 --> 00:07:09.360
+A gente espera que o subscriptionId volte ativo, o status volte ativo, o dueDate volte a mesma data que tinha.
+
+64
+00:07:09.360 --> 00:07:20.360
+Então, o dueDate, deixa eu colocar esse cara aqui, é dueDate.var.
+
+65
+00:07:20.360 --> 00:07:25.360
+Então, é o melhor.
+
+66
+00:07:25.360 --> 00:07:31.360
+Vamos colocar aqui como referenceDate, a data de referência.
+
+67
+00:07:31.360 --> 00:07:43.360
+var expectedDueDate é igual a referenceDate.toLocalDate.
+
+68
+00:07:43.360 --> 00:07:45.360
+Agora a gente consegue dar esse cara.
+
+69
+00:07:45.360 --> 00:07:49.360
+Então, expectedDueDate, actualOutput.dueDate.
+
+70
+00:07:49.360 --> 00:08:04.360
+expectedStatus é igual a esse aqui, expectedStatus.var.
+
+71
+00:08:04.360 --> 00:08:10.360
+expectedStatus.subscriptionStatus.
+
+72
+00:08:10.360 --> 00:08:19.360
+expectedId, que é basicamente expectedSubscription.id é igual a SubscriptionId.
+
+73
+00:08:19.360 --> 00:08:31.360
+E assertEquals, vamos colocar aqui um assertNull mesmo, actualOutput.paymentTransactions.
+
+74
+00:08:31.360 --> 00:08:36.360
+Beleza, vamos rodar esse nosso primeiro teste.
+
+75
+00:08:36.360 --> 00:08:39.360
+E ele passou, show de bola, bastante simples.
+
+76
+00:08:39.360 --> 00:08:41.360
+Tá vendo aqui como a gente usou o clock?
+
+77
+00:08:41.360 --> 00:08:45.360
+É como se fosse, de fato, uma factory para relógio.
+
+78
+00:08:45.360 --> 00:08:50.360
+E aí você consegue mocar a data que você quer, sem você ter que, de fato, adicionar complexidade,
+
+79
+00:08:50.360 --> 00:08:54.360
+como mocar, método estático do instant.null, sabe?
+
+80
+00:08:54.360 --> 00:08:57.360
+Então, fica bem mais fácil.
+
+81
+00:08:57.360 --> 00:09:01.360
+É que a gente acabou não precisando, não tinha nenhuma complexidade do tipo,
+
+82
+00:09:01.360 --> 00:09:05.360
+mas tá aí uma forma de fazer.
+
+83
+00:09:06.360 --> 00:09:09.360
+Beleza, fizemos o primeiro teste, vamos para o segundo.
+
+84
+00:09:10.360 --> 00:09:27.360
+O segundo teste é givenSubscriptionNeeding, melhor, SubscriptionWithPastDate
+
+85
+00:09:28.360 --> 00:09:42.360
+when callChargeSubscription should charge successfully.
+
+86
+00:09:42.360 --> 00:09:44.360
+Vamos fazer esse caso de sucesso.
+
+87
+00:09:44.360 --> 00:09:53.360
+Beleza, na verdade é assim,
+
+88
+00:09:53.360 --> 00:10:07.360
+givenSubscription when callChargeSuccessfully should save as active.
+
+89
+00:10:07.360 --> 00:10:10.360
+Beleza, agora sim, tá um given andando correto.
+
+90
+00:10:11.360 --> 00:10:13.360
+Então, já temos tudo aqui.
+
+91
+00:10:13.360 --> 00:10:18.360
+O que a gente precisa agora é referenceDate, vamos diminuir,
+
+92
+00:10:18.360 --> 00:10:21.360
+ou seja, está um dia atrás.
+
+93
+00:10:25.360 --> 00:10:30.360
+A gente vai buscar esse cara, vai passar daqui,
+
+94
+00:10:30.360 --> 00:10:32.360
+então vamos ter que buscar o plan e o account.
+
+95
+00:10:32.360 --> 00:10:35.360
+Vamos lá, vamos mocar o plan.
+
+96
+00:10:41.360 --> 00:10:43.360
+E o account.
+
+97
+00:10:48.360 --> 00:10:51.360
+Beleza, mocamos o plan e o account.
+
+98
+00:10:51.360 --> 00:10:54.360
+Vai gerar, vamos mocar o payment agora.
+
+99
+00:10:54.360 --> 00:11:08.360
+Então, payment, processPayment, then return, transactionalSuccessTR123.
+
+100
+00:11:09.360 --> 00:11:15.360
+Esse aqui, na verdade, é o expectedTransaction.
+
+101
+00:11:20.360 --> 00:11:22.360
+Então, esse aqui cobrou com sucesso.
+
+102
+00:11:22.360 --> 00:11:26.360
+E aí, se cobrar com sucesso, ele vai cair aqui,
+
+103
+00:11:26.360 --> 00:11:31.360
+vai pôr a subscription como active e vai salvar.
+
+104
+00:11:32.360 --> 00:11:37.360
+Beleza, então, o que a gente deve fazer aqui agora?
+
+105
+00:11:37.360 --> 00:11:42.360
+Vamos mudar essa subscription aqui.
+
+106
+00:11:42.360 --> 00:11:47.360
+Bom, a gente pode mudar ela para incomplete,
+
+107
+00:11:47.360 --> 00:11:50.360
+para garantir que ela foi para active,
+
+108
+00:11:50.360 --> 00:11:53.360
+já que o do Idate está passado, na verdade.
+
+109
+00:11:53.360 --> 00:11:56.360
+Então, expectedStatus incomplete,
+
+110
+00:11:56.360 --> 00:11:59.360
+mas ela está em, expectedStatus active,
+
+111
+00:11:59.360 --> 00:12:01.360
+mas ela está em incomplete.
+
+112
+00:12:01.360 --> 00:12:02.360
+Por quê?
+
+113
+00:12:02.360 --> 00:12:05.360
+Porque o do Idate, o referenceDate está menos 1,
+
+114
+00:12:05.360 --> 00:12:07.360
+ou seja, ele já deve ter tentado ter cobrado,
+
+115
+00:12:07.360 --> 00:12:08.360
+mas não conseguiu.
+
+116
+00:12:08.360 --> 00:12:12.360
+Então, agora a gente vai esperar que ela saia do incomplete
+
+117
+00:12:12.360 --> 00:12:19.360
+e que vá para o active e que seja retornado esse status.
+
+118
+00:12:19.360 --> 00:12:22.360
+Então, vamos até rodar com o debug aqui para a gente ver.
+
+119
+00:12:23.360 --> 00:12:24.360
+Então...
+
+120
+00:12:24.360 --> 00:12:25.360
+Opa!
+
+121
+00:12:25.360 --> 00:12:26.360
+Alguma coisa...
+
+122
+00:12:26.360 --> 00:12:27.360
+Cannot invoke zip code...
+
+123
+00:12:27.360 --> 00:12:30.360
+Ah, o zip code, claro!
+
+124
+00:12:30.360 --> 00:12:38.360
+Isso é uma parada que possivelmente pode ter uma validação depois,
+
+125
+00:12:38.360 --> 00:12:40.360
+mas o que acontece?
+
+126
+00:12:40.360 --> 00:12:48.360
+Aqui no fixture, a gente não está colocando o endereço para o John,
+
+127
+00:12:48.360 --> 00:12:52.360
+vamos colocar o endereço para o John.
+
+128
+00:12:52.360 --> 00:12:56.360
+Na verdade, a gente pode chamar, ao invés de ser isso,
+
+129
+00:12:56.360 --> 00:12:57.360
+a gente pode chamar com o if,
+
+130
+00:12:57.360 --> 00:12:59.360
+version e o address.
+
+131
+00:12:59.360 --> 00:13:08.360
+Então, 0 e aqui é new address.
+
+132
+00:13:08.360 --> 00:13:16.360
+Passando o zip code 1, 2, 3, 1, 2, 3, 1, 2, 1, 2, 3.
+
+133
+00:13:16.360 --> 00:13:19.360
+1, 2, 3, acho que é isso.
+
+134
+00:13:19.360 --> 00:13:29.360
+Zip code number 1, 2, 3, complemento vazio e country Brasil.
+
+135
+00:13:29.360 --> 00:13:31.360
+Beleza!
+
+136
+00:13:31.360 --> 00:13:33.360
+E a gente vai retornar esse cara.
+
+137
+00:13:33.360 --> 00:13:34.360
+Show de bota!
+
+138
+00:13:34.360 --> 00:13:37.360
+Vou rodar com o debug de novo.
+
+139
+00:13:37.360 --> 00:13:42.360
+Caiu aqui, cobrou, cobrou com sucesso.
+
+140
+00:13:42.360 --> 00:13:43.360
+Opa!
+
+141
+00:13:43.360 --> 00:13:45.360
+Não cobrou com sucesso.
+
+142
+00:13:45.360 --> 00:13:46.360
+Pera aí!
+
+143
+00:13:51.360 --> 00:13:52.360
+Opa!
+
+144
+00:13:52.360 --> 00:13:55.360
+Deu algum erro, deixa eu só ver.
+
+145
+00:13:56.360 --> 00:13:59.360
+Unable to obtain local date from of type.
+
+146
+00:13:59.360 --> 00:14:04.360
+Unable to obtain local date.
+
+147
+00:14:04.360 --> 00:14:07.360
+Days between.
+
+148
+00:14:11.360 --> 00:14:13.360
+Unable to obtain local date.
+
+149
+00:14:13.360 --> 00:14:15.360
+Ah, tá!
+
+150
+00:14:15.360 --> 00:14:16.360
+Pera aí!
+
+151
+00:14:16.360 --> 00:14:21.360
+Deixa eu fazer o seguinte.
+
+152
+00:14:21.360 --> 00:14:35.360
+localDate.ofInstanceZoneOfSet.utc
+
+153
+00:14:35.360 --> 00:14:37.360
+Beleza!
+
+154
+00:14:39.360 --> 00:14:43.360
+Então, cobrou com sucesso.
+
+155
+00:14:43.360 --> 00:14:49.360
+Esse tá duvidoso, porque ele não tá retornando o que tá cobrando com sucesso.
+
+156
+00:14:49.360 --> 00:14:50.360
+Deixa eu ver aqui.
+
+157
+00:14:50.360 --> 00:14:51.360
+Evaluate.
+
+158
+00:14:51.360 --> 00:14:52.360
+IsSuccess?
+
+159
+00:14:52.360 --> 00:14:53.360
+Falso?
+
+160
+00:14:53.360 --> 00:14:54.360
+Por que falso?
+
+161
+00:14:55.360 --> 00:14:57.360
+ErrorMessage?
+
+162
+00:14:57.360 --> 00:14:58.360
+Ah!
+
+163
+00:15:00.360 --> 00:15:02.360
+ErrorMessage igual a nudo, né?
+
+164
+00:15:02.360 --> 00:15:03.360
+Claro!
+
+165
+00:15:03.360 --> 00:15:04.360
+Não é diferente.
+
+166
+00:15:04.360 --> 00:15:05.360
+Agora sim!
+
+167
+00:15:06.360 --> 00:15:10.360
+Cobrou com sucesso, vai aplicar o newRenewSubscription, salvou, retornou.
+
+168
+00:15:10.360 --> 00:15:12.360
+E bum!
+
+169
+00:15:12.360 --> 00:15:14.360
+Deixa eu só ver aqui.
+
+170
+00:15:14.360 --> 00:15:15.360
+Opa!
+
+171
+00:15:15.360 --> 00:15:16.360
+SubscriptionDueDate.
+
+172
+00:15:16.360 --> 00:15:17.360
+Claro!
+
+173
+00:15:17.360 --> 00:15:18.360
+Claro!
+
+174
+00:15:18.360 --> 00:15:19.360
+Como cobrou com sucesso?
+
+175
+00:15:19.360 --> 00:15:21.360
+O DueDate.
+
+176
+00:15:21.360 --> 00:15:25.360
+Na verdade, expectedDueDate.
+
+177
+00:15:25.360 --> 00:15:28.360
+Plus um mês.
+
+178
+00:15:28.360 --> 00:15:30.360
+Tá esperando daqui um mês.
+
+179
+00:15:30.360 --> 00:15:33.360
+Que é quando vai cobrar de novo.
+
+180
+00:15:35.360 --> 00:15:39.360
+E expectedNull, mas retornou um transactionId.
+
+181
+00:15:39.360 --> 00:15:40.360
+Ah!
+
+182
+00:15:40.360 --> 00:15:41.360
+Óbvio!
+
+183
+00:15:41.360 --> 00:15:43.360
+assertEquals expectedTransaction.
+
+184
+00:15:44.360 --> 00:15:45.360
+Aí!
+
+185
+00:15:45.360 --> 00:15:46.360
+Agora sim, hein!
+
+186
+00:15:48.360 --> 00:15:49.360
+Show de bola!
+
+187
+00:15:49.360 --> 00:15:50.360
+Então, passou!
+
+188
+00:15:50.360 --> 00:15:51.360
+Vamos lá!
+
+189
+00:15:51.360 --> 00:15:52.360
+Vamos continuar!
+
+190
+00:15:52.360 --> 00:15:57.360
+Agora, GivenSubscriptionWith...
+
+191
+00:15:59.360 --> 00:16:10.360
+Ao invés de ser um PassDueDate, vai ser WithDueDateNull.
+
+192
+00:16:11.360 --> 00:16:13.360
+É que null é standard também, né?
+
+193
+00:16:13.360 --> 00:16:20.360
+WithDueDate...
+
+194
+00:16:26.360 --> 00:16:27.360
+Vamos deixar null, né?
+
+195
+00:16:27.360 --> 00:16:28.360
+Como se fosse o último dia de cobrança.
+
+196
+00:16:28.360 --> 00:16:29.360
+Beleza!
+
+197
+00:16:29.360 --> 00:16:33.360
+OneChargeSuccessful should save as active.
+
+198
+00:16:36.360 --> 00:16:41.360
+Ou seja, a única diferença mesmo é que ela vai estar ativa e ela vai retornar ativa.
+
+199
+00:16:41.360 --> 00:16:42.360
+Então...
+
+200
+00:16:43.360 --> 00:16:44.360
+Ah tá!
+
+201
+00:16:44.360 --> 00:16:45.360
+E aqui, ó!
+
+202
+00:16:45.360 --> 00:16:51.360
+ReferenceDate é null.
+
+203
+00:16:51.360 --> 00:16:55.360
+Ou seja, o WithDueDate vai ser agora, não vai estar...
+
+204
+00:16:55.360 --> 00:16:56.360
+Beleza!
+
+205
+00:16:56.360 --> 00:16:58.360
+Tá certinho!
+
+206
+00:16:58.360 --> 00:16:59.360
+Agora, vamos lá!
+
+207
+00:16:59.360 --> 00:17:01.360
+Vamos usar esse cara pra fazer o próximo.
+
+208
+00:17:01.360 --> 00:17:12.360
+GivenSubscriptionWithDueDateNull, OneChargeFailure should save as incomplete.
+
+209
+00:17:12.360 --> 00:17:20.360
+Ou seja, o reference é null, expected status incomplete, a gente vai passar como active,
+
+210
+00:17:20.360 --> 00:17:29.360
+e o próximo, o DueDate, na verdade, vai ser o mesmo que o referenceDate.
+
+211
+00:17:29.360 --> 00:17:32.360
+Não vai ter alterado, não vai ser alterado.
+
+212
+00:17:32.360 --> 00:17:42.360
+E o transaction vai ser paler com esse aí de transação e uma mensagem not funds, no funds.
+
+213
+00:17:42.360 --> 00:17:45.360
+Ou seja, não tem fundos no cartão de crédito.
+
+214
+00:17:48.360 --> 00:17:49.360
+É isso?
+
+215
+00:17:49.360 --> 00:17:50.360
+Deixa eu pensar.
+
+216
+00:17:51.360 --> 00:17:58.360
+Os dias de lambuja vai estar ok, então ele vai marcar como incomplete.
+
+217
+00:17:58.360 --> 00:17:59.360
+E beleza!
+
+218
+00:17:59.360 --> 00:18:01.360
+Vamos rodar o nosso teste.
+
+219
+00:18:03.360 --> 00:18:04.360
+Show de bola!
+
+220
+00:18:04.360 --> 00:18:05.360
+Passou!
+
+221
+00:18:05.360 --> 00:18:09.360
+E por fim, o último if lá, que é quando vai cancelar direto.
+
+222
+00:18:09.360 --> 00:18:19.360
+Então, SubscriptionWithPastDueDate, ou DueDatePast, como é que eu coloco ali em cima?
+
+223
+00:18:19.360 --> 00:18:34.360
+PassedDueDate, OneChargeFailure should save as CanceledPastDueDate, OneChargeFailure,
+
+224
+00:18:34.360 --> 00:18:58.360
+and MaxIncompleteDays should save as Canceled.
+
+225
+00:18:59.360 --> 00:19:05.360
+Ou seja, o dia de referência vamos colocar como menos 4 dias.
+
+226
+00:19:07.360 --> 00:19:10.360
+Ele vai esperar que finalizou com Canceled.
+
+227
+00:19:10.360 --> 00:19:12.360
+Ele já estava em Incomplete.
+
+228
+00:19:13.360 --> 00:19:18.360
+Ele continuou com essa transação aqui falhando.
+
+229
+00:19:18.360 --> 00:19:23.360
+E o referenceDate não deve alterar.
+
+230
+00:19:23.360 --> 00:19:24.360
+Beleza!
+
+231
+00:19:24.360 --> 00:19:28.360
+Ou seja, vamos dar uma olhadinha aqui como é que vai ficar.
+
+232
+00:19:29.360 --> 00:19:30.360
+Ele deu falha.
+
+233
+00:19:30.360 --> 00:19:32.360
+Ele tem dias toleráveis?
+
+234
+00:19:32.360 --> 00:19:35.360
+Não tem, então vai cancelar.
+
+235
+00:19:35.360 --> 00:19:36.360
+Show de bola!
+
+236
+00:19:38.360 --> 00:19:39.360
+Bacana, hein?
+
+237
+00:19:39.360 --> 00:19:42.360
+Fizemos uma cobertura bem interessante aqui.
+
+238
+00:19:42.360 --> 00:19:48.360
+Ah, e uma coisa que a gente pode verificar, claro, é verify, por exemplo, aqui a gente pode já ler.
+
+239
+00:19:49.360 --> 00:19:58.360
+SubscriptionGateway times 1.SaveN
+
+240
+00:19:59.360 --> 00:20:06.360
+Ou então a gente pode capturar esse cara e garantir que ele salvou.
+
+241
+00:20:06.360 --> 00:20:08.360
+Não vai fazer muita diferença verificar o que está lá dentro.
+
+242
+00:20:08.360 --> 00:20:16.360
+Mas a gente pode garantir que de fato caiu uma única vez no método save aqui que a gente não faltou chamar save.
+
+243
+00:20:19.360 --> 00:20:23.360
+Ah não, esse cara aqui não tem save.
+
+244
+00:20:25.360 --> 00:20:26.360
+Beleza!
+
+245
+00:20:27.360 --> 00:20:28.360
+Show de bola!
+
+246
+00:20:28.360 --> 00:20:31.360
+Inclusive aqui nos verifies a gente pode já ler.
+
+247
+00:20:31.360 --> 00:20:34.360
+A gente pode colocar o verify de tudo.
+
+248
+00:20:34.360 --> 00:20:38.360
+Então, time is 1.
+
+249
+00:20:38.360 --> 00:20:39.360
+Subscription.
+
+250
+00:20:40.360 --> 00:20:41.360
+EQ.
+
+251
+00:20:41.360 --> 00:20:42.360
+Expected.
+
+252
+00:20:43.360 --> 00:20:44.360
+Subscription.id.
+
+253
+00:20:46.360 --> 00:20:47.360
+Plan.
+
+254
+00:20:48.360 --> 00:20:50.360
+PlanGateway times 1.
+
+255
+00:20:50.360 --> 00:20:51.360
+PlanOfID.
+
+256
+00:20:51.360 --> 00:20:52.360
+Expected.
+
+257
+00:20:53.360 --> 00:20:54.360
+PlanID.
+
+258
+00:20:55.360 --> 00:20:58.360
+AccountGateway times 1.
+
+259
+00:20:58.360 --> 00:20:59.360
+AccountOfID.
+
+260
+00:20:59.360 --> 00:21:00.360
+Expected.
+
+261
+00:21:01.360 --> 00:21:02.360
+AccountID.
+
+262
+00:21:04.360 --> 00:21:07.360
+E o ProcessPayment.
+
+263
+00:21:07.360 --> 00:21:11.360
+O ProcessPayment é interessante a gente validar.
+
+264
+00:21:13.360 --> 00:21:19.360
+O ProcessPayment pode ser interessante a gente verificar.
+
+265
+00:21:19.360 --> 00:21:21.360
+Então vamos colocar uma captura pra ele.
+
+266
+00:21:23.360 --> 00:21:24.360
+ArgumentCapture.
+
+267
+00:21:26.360 --> 00:21:27.360
+Payment.
+
+268
+00:21:30.360 --> 00:21:33.360
+PaymentCapture.
+
+269
+00:21:34.360 --> 00:21:35.360
+Capture.
+
+270
+00:21:37.360 --> 00:21:38.360
+Então aqui por exemplo.
+
+271
+00:21:39.360 --> 00:21:40.360
+Verify.
+
+272
+00:21:41.360 --> 00:21:44.360
+PaymentGateway times 1.
+
+273
+00:21:45.360 --> 00:21:46.360
+ProcessPayment.
+
+274
+00:21:48.360 --> 00:21:49.360
+Capture.
+
+275
+00:21:52.360 --> 00:21:53.360
+GetValue.
+
+276
+00:21:54.360 --> 00:21:57.360
+Var ActualPayment.
+
+277
+00:21:58.360 --> 00:21:59.360
+E aí.
+
+278
+00:22:00.360 --> 00:22:01.360
+Assertions.
+
+279
+00:22:01.360 --> 00:22:03.360
+AssertEquals por exemplo.
+
+280
+00:22:07.360 --> 00:22:08.360
+Actual.
+
+281
+00:22:10.360 --> 00:22:11.360
+Melhor.
+
+282
+00:22:11.360 --> 00:22:13.360
+AssertInstanceOf.
+
+283
+00:22:14.360 --> 00:22:17.360
+A gente vai esperar que o Payment que a gente está passando aqui.
+
+284
+00:22:17.360 --> 00:22:18.360
+É PIX.
+
+285
+00:22:18.360 --> 00:22:19.360
+Então.
+
+286
+00:22:19.360 --> 00:22:20.360
+PIX.
+
+287
+00:22:20.360 --> 00:22:21.360
+Payment.
+
+288
+00:22:22.360 --> 00:22:24.360
+ActualPayment.
+
+289
+00:22:25.360 --> 00:22:27.360
+A gente pode verificar aqui.
+
+290
+00:22:29.360 --> 00:22:30.360
+O que mais.
+
+291
+00:22:31.360 --> 00:22:33.360
+O Amount e o OrderID.
+
+292
+00:22:33.360 --> 00:22:34.360
+Beleza.
+
+293
+00:22:34.360 --> 00:22:37.360
+AssertNotNull.
+
+294
+00:22:38.360 --> 00:22:39.360
+ActualPayment.
+
+295
+00:22:40.360 --> 00:22:41.360
+OrderID.
+
+296
+00:22:42.360 --> 00:22:43.360
+AssertEquals.
+
+297
+00:22:44.360 --> 00:22:45.360
+Amount.
+
+298
+00:22:45.360 --> 00:22:47.360
+Que é igual ao do Expected.
+
+299
+00:22:49.360 --> 00:22:50.360
+Plan.
+
+300
+00:22:50.360 --> 00:22:51.360
+Price.
+
+301
+00:22:52.360 --> 00:22:53.360
+Amount.
+
+302
+00:22:54.360 --> 00:22:55.360
+Show de bola.
+
+303
+00:22:55.360 --> 00:22:57.360
+Vamos rodar ele aqui.
+
+304
+00:22:58.360 --> 00:22:59.360
+E aí.
+
+305
+00:22:59.360 --> 00:23:00.360
+Esses.
+
+306
+00:23:00.360 --> 00:23:03.360
+Isso aqui tudo a gente pode colocar aqui.
+
+307
+00:23:04.360 --> 00:23:05.360
+É.
+
+308
+00:23:07.360 --> 00:23:08.360
+Colocar aqui.
+
+309
+00:23:08.360 --> 00:23:10.360
+Depois a gente vê se algum deles vai quebrar.
+
+310
+00:23:10.360 --> 00:23:12.360
+Mas eu acho que todos eles.
+
+311
+00:23:12.360 --> 00:23:14.360
+Daria certo.
+
+312
+00:23:16.360 --> 00:23:18.360
+Vamos rodar todos os testes então.
+
+313
+00:23:18.360 --> 00:23:20.360
+E aí agora a gente já garante.
+
+314
+00:23:20.360 --> 00:23:23.360
+Já tem uma boa cobertura aqui no nosso ChargeSubscription.
+
+315
+00:23:23.360 --> 00:23:26.360
+Que é uma classe bem importante.
+
+316
+00:23:26.360 --> 00:23:28.360
+Tem que ter uma boa cobertura de testes.
+
+317
+00:23:28.360 --> 00:23:29.360
+E.
+
+318
+00:23:30.360 --> 00:23:31.360
+Recomendo que execute coverage.
+
+319
+00:23:31.360 --> 00:23:33.360
+E veja tudo que não está coberto.
+
+320
+00:23:33.360 --> 00:23:35.360
+E faça testes recentes para isso.
+
+321
+00:23:35.360 --> 00:23:37.360
+Mas eu acho que já deu para dar uma ajuda.
+
+322
+00:23:37.360 --> 00:23:39.360
+Aí sobre como cobrir com qualidade.
+
+323
+00:23:39.360 --> 00:23:40.360
+Então é isso.
+
+324
+00:23:40.360 --> 00:23:41.360
+Espero que vocês tenham gostado.
+
+325
+00:23:41.360 --> 00:23:43.360
+Vejo vocês na próxima aula.
+

@@ -1,0 +1,566 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.640
+Olá pessoal, tudo bem?
+
+2
+00:00:03.640 --> 00:00:10.760
+Agora nesse capítulo nós vamos falar de um assunto muito interessante, mas que muitas
+
+3
+00:00:10.760 --> 00:00:19.240
+vezes pode dar uma espécie de um nó na cabeça de nós desenvolvedores e desenvolvedoras.
+
+4
+00:00:19.240 --> 00:00:28.520
+E nós vamos falar agora sobre Domain Services e como esses camaradas conseguem nos ajudar
+
+5
+00:00:28.520 --> 00:00:32.840
+aí no dia a dia, principalmente quando a gente está trabalhando com Domain Driven
+
+6
+00:00:32.840 --> 00:00:35.720
+Design, falando aí mais desse lado tático.
+
+7
+00:00:35.720 --> 00:00:44.920
+Um ponto que eu já gostaria de adiantar aqui para você é o seguinte, não confunda Domain
+
+8
+00:00:44.920 --> 00:00:52.360
+Services com a palavra Service, que normalmente a gente utiliza para tudo no mundo do desenvolvimento.
+
+9
+00:00:52.360 --> 00:00:59.120
+Então a gente fala que a gente tem Web Services, a gente fala que a gente tem SOAP, a gente
+
+10
+00:00:59.120 --> 00:01:08.840
+fala que a gente tem comunicações via REST, que vai ser um serviço, a gente fala na arquitetura
+
+11
+00:01:08.840 --> 00:01:16.480
+baseada em camadas sobre a camada de Service, a gente começa a definir muita coisa, inclusive
+
+12
+00:01:16.480 --> 00:01:18.600
+na área de infraestrutura.
+
+13
+00:01:18.600 --> 00:01:23.960
+Eu preciso enviar um e-mail, então isso é um Service que envia um e-mail.
+
+14
+00:01:23.960 --> 00:01:30.040
+Então esse tipo de coisa acaba gerando um conflito muito grande quando nós vamos falar
+
+15
+00:01:30.040 --> 00:01:32.360
+em Domain Services.
+
+16
+00:01:32.360 --> 00:01:38.840
+Então nesse momento eu gostaria muito, mas muito mesmo, de pedir para você resetar,
+
+17
+00:01:38.840 --> 00:01:44.400
+pelo menos por agora, na sua cabeça, tudo que você já ouviu falar sobre Services,
+
+18
+00:01:44.400 --> 00:01:52.120
+para que não haja nenhuma confusão sobre os Domain Services que nós vamos falar agora.
+
+19
+00:01:52.120 --> 00:01:53.120
+Maravilha?
+
+20
+00:01:53.120 --> 00:01:57.160
+Então, vamos lá galera, o que é esse tal de Domain Services?
+
+21
+00:01:57.160 --> 00:02:04.120
+Eu vou trazer aqui para você uma espécie, uma definição que vem no livro vermelho
+
+22
+00:02:04.120 --> 00:02:08.080
+lá do Vernon, falando sobre Domain Services.
+
+23
+00:02:08.080 --> 00:02:12.400
+Eu traduzi, mas está aí a referência do que está colocando.
+
+24
+00:02:12.400 --> 00:02:18.200
+A minha versão, que eu li do livro, é em inglês, então eu dei uma traduzidinha aqui
+
+25
+00:02:18.200 --> 00:02:19.200
+para vocês.
+
+26
+00:02:19.200 --> 00:02:20.200
+Legal?
+
+27
+00:02:20.200 --> 00:02:29.600
+Então essa é a versão e aqui temos a mudança em português, que é o seguinte, um serviço
+
+28
+00:02:29.600 --> 00:02:36.560
+de domínio é uma operação sem estado que cumpre uma tarefa específica do domínio.
+
+29
+00:02:36.560 --> 00:02:43.040
+Muitas vezes a melhor indicação de que você deve criar um serviço no modelo de domínio
+
+30
+00:02:43.040 --> 00:02:50.520
+é quando a operação que você precisa executar parece não se encaixar como um método,
+
+31
+00:02:50.520 --> 00:02:54.560
+em um agregado ou em um objeto de valor.
+
+32
+00:02:54.560 --> 00:02:55.560
+Legal?
+
+33
+00:02:55.560 --> 00:02:58.160
+Então, olha que coisa bem bacana, né?
+
+34
+00:02:58.160 --> 00:03:03.320
+Então muitas vezes a gente precisa realizar alguma operação ali no nosso modelo de domínio,
+
+35
+00:03:03.320 --> 00:03:08.160
+mas às vezes, realmente, você, conforme você vai ganhando experiência em trabalhar
+
+36
+00:03:08.160 --> 00:03:14.680
+com o Domain Driven Design, você vai começar a perceber que simplesmente, às vezes, colocando
+
+37
+00:03:14.680 --> 00:03:20.880
+um método ali na sua entidade, no seu agregado, no seu objeto de valor, o que seja, você
+
+38
+00:03:20.880 --> 00:03:27.920
+vai perceber que a operação que você quer fazer, o método que você quer executar,
+
+39
+00:03:28.320 --> 00:03:34.520
+acaba não fazendo sentido de estar dentro de um agregado, ou até mesmo, pode até fazer
+
+40
+00:03:34.520 --> 00:03:41.520
+sentido, mas ele precisa de um outro agregado para conseguir realizar esse tipo de operação.
+
+41
+00:03:41.520 --> 00:03:48.520
+Então esse aí é um indicativo que a gente precisa de um serviço de domínio, legal?
+
+42
+00:03:48.520 --> 00:03:55.520
+E a gente tem aqui uma outra definição também, que é do livro do Eric Evans, que é a seguinte,
+
+43
+00:03:55.520 --> 00:03:56.520
+tá?
+
+44
+00:03:56.520 --> 00:04:03.320
+Se o processo ou transformação significativa no domínio não for uma responsabilidade
+
+45
+00:04:03.320 --> 00:04:11.600
+natural de uma entidade ou de um objeto de valor, adicione uma operação ao modelo com
+
+46
+00:04:11.600 --> 00:04:15.820
+uma interface autônoma declarada como um serviço.
+
+47
+00:04:15.820 --> 00:04:21.040
+Defina a interface baseada na linguagem no modelo de domínio e certifique-se que o nome
+
+48
+00:04:21.040 --> 00:04:26.840
+da operação faz parte da ubiquitous language, com a linguagem universal, a linguagem ubíqua,
+
+49
+00:04:26.840 --> 00:04:29.360
+e torne o serviço sem estado.
+
+50
+00:04:29.360 --> 00:04:36.160
+Então uma coisa aqui que a gente já pode perceber é tanto que o Evans quanto o Vernon,
+
+51
+00:04:36.160 --> 00:04:43.040
+eles falam uma coisa importante, o serviço é sem estado, ele é stateless, a gente vai
+
+52
+00:04:43.040 --> 00:04:46.320
+falar um pouco mais, mas guarde bem isso na cabeça.
+
+53
+00:04:46.320 --> 00:04:53.480
+E novamente, aqui fica muito claro, se eu quero fazer uma transação, uma transformação,
+
+54
+00:04:53.480 --> 00:05:00.680
+qualquer coisa ali que mexa no domínio e eu não consiga realizar dentro da nossa própria
+
+55
+00:05:00.680 --> 00:05:08.180
+entidade, porque ele precisa de outras entidades, de outras operações, ou ter um acesso externo
+
+56
+00:05:08.180 --> 00:05:15.120
+para que essa operação aconteça, a gente provavelmente precisa utilizar um serviço
+
+57
+00:05:15.120 --> 00:05:16.120
+de domínio.
+
+58
+00:05:16.920 --> 00:05:23.720
+Agora lembrando galera, isso é um ponto muito, mas muito importante mesmo, um serviço de
+
+59
+00:05:23.720 --> 00:05:31.400
+domínio, ele é um serviço que ele roda na camada de domínio, nas regras de negócio,
+
+60
+00:05:31.400 --> 00:05:38.320
+a gente não está falando em infraestrutura, a gente não está falando necessariamente
+
+61
+00:05:38.320 --> 00:05:44.760
+de fazer o envio de um e-mail, por exemplo, a gente está falando em regras de negócio,
+
+62
+00:05:44.760 --> 00:05:50.640
+exatamente como a gente está vendo até agora, então isso é um ponto importante.
+
+63
+00:05:50.640 --> 00:05:57.600
+Agora, quais são essas operações, como que eu consigo perceber, por exemplo, que algo
+
+64
+00:05:57.600 --> 00:06:02.840
+possa estar fora do lugar e que não se enquadre em nenhuma entidade?
+
+65
+00:06:02.840 --> 00:06:09.840
+Então olha só que interessante, uma entidade, ela pode realizar, por exemplo, uma ação
+
+66
+00:06:09.840 --> 00:06:16.360
+que vai afetar todas as entidades, então vamos imaginar ali comigo, eu tenho a minha
+
+67
+00:06:16.360 --> 00:06:24.680
+entidade e no método dessa entidade, eu quero realizar uma operação que vai afetar essa
+
+68
+00:06:24.680 --> 00:06:30.920
+entidade e outras entidades ao mesmo tempo, eu acho que não dá, é meio esquisito você
+
+69
+00:06:30.920 --> 00:06:37.440
+criar um método desse jeito, até você poderia, mas pode perceber que é algo um pouco estranho.
+
+70
+00:06:37.440 --> 00:06:42.320
+Uma outra coisa, como que eu consigo realizar uma operação em lote?
+
+71
+00:06:42.320 --> 00:06:47.560
+Então vamos imaginar o seguinte, aqui nós temos no nosso caso, no nosso código que
+
+72
+00:06:47.560 --> 00:06:51.760
+a gente está realizando, nós temos ali produtos, correto?
+
+73
+00:06:51.760 --> 00:07:00.040
+E se aparecer uma situação que eu preciso fazer uma mudança no preço de todos os produtos,
+
+74
+00:07:00.040 --> 00:07:01.600
+como que eu consigo fazer?
+
+75
+00:07:02.560 --> 00:07:08.800
+É estranho, porque se eu tenho um produto, cada produto meu é um objeto baseado no
+
+76
+00:07:08.800 --> 00:07:13.420
+meu agregado de produto, como que eu consigo realizar um método dentro de um objeto que
+
+77
+00:07:13.420 --> 00:07:15.400
+afeta todos os outros objetos?
+
+78
+00:07:15.400 --> 00:07:21.440
+Não dá, essa ideia é algo muito estranho, acaba virando muito bizarro realmente.
+
+79
+00:07:21.440 --> 00:07:28.400
+Outra coisa interessante, imagina que você quer fazer um cálculo cujas informações
+
+80
+00:07:28.400 --> 00:07:33.040
+constam em mais uma entidade, então vamos imaginar o seguinte, vamos imaginar que eu
+
+81
+00:07:33.040 --> 00:07:36.360
+tenho as minhas ordens de serviço, legal?
+
+82
+00:07:36.360 --> 00:07:42.360
+E eu quero fazer um cálculo e falar assim, olha, qual que é a média, qual que é o
+
+83
+00:07:42.360 --> 00:07:44.680
+meu ticket médio?
+
+84
+00:07:44.680 --> 00:07:49.280
+Como que eu consigo calcular o ticket médio que eu estou trabalhando?
+
+85
+00:07:49.280 --> 00:07:53.960
+Como que eu consigo calcular o total que eu faturei até agora?
+
+86
+00:07:53.960 --> 00:08:00.080
+Então se você perceber, esses dados acabam não fazendo sentido, porque como que eu vou
+
+87
+00:08:00.080 --> 00:08:06.960
+de dentro de uma entidade conseguir calcular os dados de outras entidades?
+
+88
+00:08:06.960 --> 00:08:12.080
+Consegue perceber que são dados algo um pouco estranho também?
+
+89
+00:08:12.080 --> 00:08:20.720
+Então quando a gente está falando ali em domain services, normalmente você vai criar
+
+90
+00:08:20.720 --> 00:08:25.960
+um serviço, vamos dizer, um serviço de domínio, que ele vai ser responsável por
+
+91
+00:08:25.960 --> 00:08:28.760
+rodar essas operações.
+
+92
+00:08:28.760 --> 00:08:33.880
+Agora tem alguns cuidados que eu gostaria muito que você prestasse atenção antes
+
+93
+00:08:33.880 --> 00:08:37.640
+de a gente sair, colocar a mão no código e etc.
+
+94
+00:08:37.640 --> 00:08:48.000
+Que é o seguinte, quando houver muitos domain services no seu projeto, talvez, talvez, talvez
+
+95
+00:08:48.240 --> 00:08:52.360
+isso pode indicar que os seus agregados estão anêmicos.
+
+96
+00:08:52.360 --> 00:08:53.360
+Como assim Wesley?
+
+97
+00:08:53.360 --> 00:08:59.880
+O que acontece é o seguinte, uma vez que a gente começa a criar serviços de domínio,
+
+98
+00:08:59.880 --> 00:09:02.240
+a gente fica viciado nessa parada.
+
+99
+00:09:02.240 --> 00:09:06.560
+Então qualquer coisa a gente já começa a indicar que isso é um serviço.
+
+100
+00:09:06.560 --> 00:09:13.640
+E daí de repente, quando você vai ver os nossos agregados, as nossas entidades, os
+
+101
+00:09:13.640 --> 00:09:18.080
+nossos objetos de valor, você vai perceber que ali só tem getter e setter.
+
+102
+00:09:18.080 --> 00:09:23.240
+Você vai começar a perceber que muitas das lógicas que você está colocando ali no serviço
+
+103
+00:09:23.240 --> 00:09:27.200
+de domínio deveriam, na realidade, estar na sua entidade.
+
+104
+00:09:27.200 --> 00:09:30.000
+Então tome muito cuidado, é um super bad smell.
+
+105
+00:09:30.000 --> 00:09:38.720
+Se você tem um serviço de domínio com muito método, tem uma grande chance de você estar
+
+106
+00:09:38.720 --> 00:09:43.760
+extraindo esses métodos totalmente das suas entidades e deixando tudo no serviço de domínio,
+
+107
+00:09:43.760 --> 00:09:46.800
+o que não é legal.
+
+108
+00:09:46.800 --> 00:09:47.800
+Beleza?
+
+109
+00:09:47.800 --> 00:09:54.720
+E um outro ponto aqui, extremamente importante, que a gente não pode deixar de falar, que
+
+110
+00:09:54.720 --> 00:10:02.480
+é o seguinte, domain services, eles são stateless, ou seja, eles não guardam o estado.
+
+111
+00:10:02.480 --> 00:10:04.440
+Então o que acontece?
+
+112
+00:10:04.440 --> 00:10:12.560
+Imagina que você tem uma função e que todas as vezes que você rodar essa função,
+
+113
+00:10:12.560 --> 00:10:18.280
+ela apenas pega os dados de entrada e retorna o valor final e acabou.
+
+114
+00:10:18.280 --> 00:10:22.720
+Nenhum dado fica armazenado no serviço de domínio.
+
+115
+00:10:22.720 --> 00:10:31.240
+Inclusive, muitas vezes, os métodos do serviço de domínio são estáticos, porque você não
+
+116
+00:10:31.240 --> 00:10:37.520
+precisa guardar atributos e os dados desses atributos ficarem armazenados no serviço
+
+117
+00:10:37.520 --> 00:10:40.720
+de domínio para uma próxima utilização.
+
+118
+00:10:40.720 --> 00:10:47.560
+E a gente não precisa disso, porque a ideia é que os dados realmente da nossa aplicação,
+
+119
+00:10:47.560 --> 00:10:51.720
+dos dados de domínio, estejam nos nossos agregados.
+
+120
+00:10:51.720 --> 00:10:57.040
+O serviço de domínio só vai executar uma operação e acabou, beleza?
+
+121
+00:10:57.040 --> 00:10:59.960
+Então toma muito cuidado com isso.
+
+122
+00:10:59.960 --> 00:11:05.480
+Você não vai tornar esses camaradas ali com o estado, você não vai criar.
+
+123
+00:11:05.480 --> 00:11:12.720
+Se você criar qualquer dado no serviço de domínio que não seja stateless, ou seja,
+
+124
+00:11:12.720 --> 00:11:17.720
+que você comece a armazenar informações no serviço de domínio, você corre muito
+
+125
+00:11:17.720 --> 00:11:19.640
+risco do quê?
+
+126
+00:11:19.640 --> 00:11:24.800
+De fazer com que essas informações que estão no seu serviço de domínio, elas deveriam
+
+127
+00:11:24.800 --> 00:11:27.000
+não estar muitas vezes na onde?
+
+128
+00:11:27.000 --> 00:11:28.000
+Dentro da sua entidade.
+
+129
+00:11:28.000 --> 00:11:34.240
+E daí, quando você, sei lá, for persistir ou rodar alguma operação dentro da sua própria
+
+130
+00:11:34.240 --> 00:11:37.680
+entidade, essa informação não vai estar lá, legal?
+
+131
+00:11:37.680 --> 00:11:42.720
+Então essa que é a ideia principal aí para você quando a gente está falando de domain
+
+132
+00:11:42.720 --> 00:11:43.720
+services.
+
+133
+00:11:43.720 --> 00:11:48.280
+Obviamente, para deixar tudo isso um pouco mais claro, vamos colocar a mão na massa
+
+134
+00:11:48.280 --> 00:11:55.000
+e vamos criar aqui alguns services somente para a gente conseguir consolidar esse conhecimento,
+
+135
+00:11:55.000 --> 00:11:56.000
+legal?
+
+136
+00:11:56.000 --> 00:12:01.080
+Mas lembrando, galera, é meio tricky, tem pegadinha nessa história.
+
+137
+00:12:01.080 --> 00:12:07.480
+E a forma mais clara de você perceber que você vai precisar utilizar serviço de domínio
+
+138
+00:12:07.480 --> 00:12:13.240
+é quando você vai criar um negócio e ali não faz muito sentido, realmente.
+
+139
+00:12:13.240 --> 00:12:15.120
+E daí, o que você vai fazer?
+
+140
+00:12:15.120 --> 00:12:18.440
+Você vai perceber que você precisa de um domain service.
+
+141
+00:12:18.440 --> 00:12:21.400
+É isso aí, um grande abraço e até o nosso próximo vídeo.
+

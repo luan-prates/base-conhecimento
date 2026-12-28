@@ -1,0 +1,674 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:05.540
+Bom pessoal, em primeiro lugar nós iremos definir o que é EKS, o que é o Elastic Kubernetes Service, tá?
+
+2
+00:00:05.980 --> 00:00:09.940
+Que nada mais é que um serviço gerenciado para a execução do Kubernetes na AWS.
+
+3
+00:00:10.180 --> 00:00:14.880
+E quando eu digo serviço gerenciado, significa que a AWS gerencia por mim.
+
+4
+00:00:15.300 --> 00:00:20.480
+Eu não preciso me preocupar com vários componentes que vão compor os nossos clusters Kubernetes.
+
+5
+00:00:20.720 --> 00:00:26.300
+Eu não preciso instalar, eu não preciso operar, eu não preciso configurar o Kubernetes na AWS.
+
+6
+00:00:26.900 --> 00:00:32.880
+Bom, pode parecer um pouco abstrato, um pouco mágico demais, mas nós vamos entender aqui um pouco mais os detalhes.
+
+7
+00:00:33.240 --> 00:00:41.500
+Nós temos aqui uma imagem que ilustra um cluster básico Kubernetes, onde nós temos aqui em primeiro lugar o nosso control plane
+
+8
+00:00:41.500 --> 00:00:47.140
+e nós temos também o nosso data plane e aqui eu estou supondo que você já esteja familiar com esses conceitos,
+
+9
+00:00:47.660 --> 00:00:50.220
+com essas nomenclaturas, essas terminologias.
+
+10
+00:00:50.700 --> 00:00:54.940
+Caso não, recomendo que você volte, que você assista ao módulo de Kubernetes
+
+11
+00:00:54.940 --> 00:00:58.240
+onde o Wesley vai explicar todos esses detalhes para você, beleza?
+
+12
+00:00:59.040 --> 00:01:01.500
+Bom, então nós temos aqui em primeiro lugar o nosso control plane,
+
+13
+00:01:01.500 --> 00:01:04.500
+onde nós temos os nossos master nodes rodando
+
+14
+00:01:04.500 --> 00:01:05.140
+e todos esses master nodes nossos master nodes rodando.
+
+15
+00:01:11.280 --> 00:01:11.660
+E todos esses master nodes em um cluster rodando no EKS são gerenciados pela própria AWS.
+
+16
+00:01:14.640 --> 00:01:20.380
+Isso significa que eu não preciso me preocupar com esses master nodes. No momento em que eu criar um cluster, eu já teria aqui todo o meu control plane disponível.
+
+17
+00:01:20.820 --> 00:01:24.840
+Vamos olhar aqui um pouco mais em detalhes algumas características do control plane.
+
+18
+00:01:25.900 --> 00:01:27.980
+Nós temos primeiro uma arquitetura distribuída.
+
+19
+00:01:28.520 --> 00:01:29.920
+Isso significa que no momento em que nós
+
+20
+00:01:29.920 --> 00:01:31.780
+criarmos o nosso cluster, nós teremos
+
+21
+00:01:31.780 --> 00:01:33.500
+pelo menos três instâncias
+
+22
+00:01:33.500 --> 00:01:35.360
+ETCD e dois
+
+23
+00:01:35.360 --> 00:01:38.040
+API servers distribuídos
+
+24
+00:01:38.040 --> 00:01:39.740
+através de três availability
+
+25
+00:01:39.740 --> 00:01:42.040
+zones, de três AZs.
+
+26
+00:01:42.140 --> 00:01:43.520
+Isso daqui é o mínimo.
+
+27
+00:01:44.080 --> 00:01:46.040
+À medida que nós crescemos o nosso cluster,
+
+28
+00:01:46.160 --> 00:01:48.020
+que nós adicionamos namespaces, adicionamos
+
+29
+00:01:48.020 --> 00:01:50.240
+aplicações, adicionamos
+
+30
+00:01:50.240 --> 00:01:51.600
+mais containers,
+
+31
+00:01:52.380 --> 00:01:54.120
+esse control plane, ele vai
+
+32
+00:01:54.120 --> 00:01:56.160
+escalando, tá? Então nós temos aqui
+
+33
+00:01:56.160 --> 00:01:58.300
+a funcionalidade de auto-scaling
+
+34
+00:01:58.300 --> 00:02:00.320
+dentro do nosso control plane
+
+35
+00:02:00.320 --> 00:02:02.060
+e nós temos também a resiliência,
+
+36
+00:02:02.180 --> 00:02:03.440
+claro, porque nós temos aqui
+
+37
+00:02:03.440 --> 00:02:08.220
+todos os nossos componentes distribuídos através de várias A's,
+
+38
+00:02:08.400 --> 00:02:17.980
+então se um datacenter ficar fora, se acontecer algum problema, nós temos ali pelo menos outros dois datacenters disponíveis rodando o nosso control plane.
+
+39
+00:02:18.500 --> 00:02:26.680
+E só isso daqui já é um grande motivo para nós utilizarmos o EKS, então nós temos ali muita pouca dor de cabeça relacionada ao nosso control plane,
+
+40
+00:02:26.800 --> 00:02:31.340
+nós não precisamos de gerenciar os nossos nós master, beleza?
+
+41
+00:02:31.640 --> 00:02:37.400
+Vamos voltar aqui novamente no nosso diagrama, onde nós temos a parte do data plane,
+
+42
+00:02:37.660 --> 00:02:42.600
+e aqui nós temos algumas particularidades, porque nós temos diferentes níveis de abstração,
+
+43
+00:02:43.040 --> 00:02:45.980
+nós temos em primeiro lugar, no menor nível de abstração,
+
+44
+00:02:46.100 --> 00:02:48.820
+eu diria que, na verdade, zero abstração,
+
+45
+00:02:48.980 --> 00:02:52.080
+que são self-managed node groups.
+
+46
+00:02:52.080 --> 00:02:56.980
+E nós, nesse caso, precisamos gerenciar as nossas instâncias EC2.
+
+47
+00:02:57.120 --> 00:03:01.480
+Então, todas as nossas pods, todos os nossos pods vão rodar em instâncias EC2
+
+48
+00:03:01.480 --> 00:03:05.720
+e nós somos responsáveis por gerenciar essas instâncias.
+
+49
+00:03:06.140 --> 00:03:14.920
+O VKS não faz nada nesses nós, ele simplesmente faz o schedule dos pods nesses nós
+
+50
+00:03:14.920 --> 00:03:17.800
+quando nós registramos esses nós no nosso cluster.
+
+51
+00:03:17.800 --> 00:03:21.800
+Então nós somos responsáveis por todo o processo de gerenciamento.
+
+52
+00:03:22.500 --> 00:03:24.000
+Vamos dar uma olhada aqui em alguns detalhes.
+
+53
+00:03:24.620 --> 00:03:25.920
+Nós temos em primeiro lugar que provisionamento e gerenciamento. Vamos dar uma olhada aqui em alguns detalhes. Nós temos em primeiro lugar que
+
+54
+00:03:25.920 --> 00:03:28.240
+provisionamento e gerenciamento das instâncias
+
+55
+00:03:28.240 --> 00:03:29.920
+é de nossa responsabilidade.
+
+56
+00:03:30.460 --> 00:03:32.660
+Nós precisamos de criar e gerenciar
+
+57
+00:03:32.660 --> 00:03:34.080
+os nossos auto-scaling groups.
+
+58
+00:03:34.220 --> 00:03:36.740
+A atualização de AMI das imagens
+
+59
+00:03:36.740 --> 00:03:38.920
+são de nossa responsabilidade.
+
+60
+00:03:39.020 --> 00:03:40.960
+Então, se nós temos ali uma nova versão da AMI,
+
+61
+00:03:41.380 --> 00:03:45.560
+nós precisamos atualizar os nossos nós por motivos de segurança,
+
+62
+00:03:46.040 --> 00:03:48.240
+tudo isso é de nossa responsabilidade.
+
+63
+00:03:48.440 --> 00:03:52.560
+No momento da atualização, para que a nossa aplicação não fique indisponível,
+
+64
+00:03:52.920 --> 00:03:57.340
+nós precisamos gerenciar tudo isso e o EKS não fará nada para nós.
+
+65
+00:03:57.340 --> 00:04:02.340
+Mas uma grande vantagem que nós temos ao utilizar o Self-Managed Node Groups
+
+66
+00:04:02.000 --> 00:04:03.860
+vantagem que nós temos ao utilizar o self-managed node groups são a
+
+67
+00:04:03.860 --> 00:04:05.820
+utilização, ou melhor dizendo, é a
+
+68
+00:04:05.820 --> 00:04:08.120
+utilização on-premises através
+
+69
+00:04:08.120 --> 00:04:10.100
+do AWS Outposts.
+
+70
+00:04:10.400 --> 00:04:12.000
+E esse AWS Outposts
+
+71
+00:04:12.900 --> 00:04:13.880
+é uma família,
+
+72
+00:04:13.940 --> 00:04:15.960
+uma família de soluções e de
+
+73
+00:04:15.960 --> 00:04:18.460
+serviços que a AWS disponibiliza
+
+74
+00:04:18.460 --> 00:04:20.060
+para a execução on-premises.
+
+75
+00:04:20.240 --> 00:04:21.780
+Então nós não estamos agora presos
+
+76
+00:04:21.780 --> 00:04:23.800
+na cloud, nós podemos utilizar
+
+77
+00:04:23.800 --> 00:04:28.960
+o EKS utilizando os nossos nós, as nossas instâncias on-premises.
+
+78
+00:04:29.080 --> 00:04:32.080
+Então é algo bem interessante, recomendo que você dê uma conferida.
+
+79
+00:04:32.520 --> 00:04:40.200
+Então beleza, temos aqui alguns detalhes do nosso primeiro nível de abstração, que eu diria que é zero abstração, nós precisamos gerenciar tudo.
+
+80
+00:04:40.940 --> 00:04:47.020
+E agora nós partimos para o EKS Managed Node Groups. Nós ainda estamos utilizando o EC2,
+
+81
+00:04:47.700 --> 00:04:54.880
+os nossos pods ainda rodam em instâncias EC2, porém agora quem gerencia essas instâncias é o EKS.
+
+82
+00:04:55.140 --> 00:05:00.720
+No momento em que nós criamos o Node Group, nós teremos ali o provisionamento de um outscaling
+
+83
+00:05:00.720 --> 00:05:06.400
+feito pelo próprio EKS, então tudo será gerenciado pela AWS.
+
+84
+00:05:06.760 --> 00:05:09.960
+Porém, apesar desse nível de abstração que a AWS nos oferece,
+
+85
+00:05:10.320 --> 00:05:13.840
+nós ainda assim temos a flexibilidade de customizar os nossos nós
+
+86
+00:05:13.840 --> 00:05:16.400
+através de layout templates customizados.
+
+87
+00:05:16.400 --> 00:05:19.760
+Então nós temos os mesmos layout templates aqui que nós utilizamos
+
+88
+00:05:19.760 --> 00:05:22.560
+quando nós estamos criando o nosso próprio auto-scaling group
+
+89
+00:05:22.560 --> 00:05:25.600
+e dessa forma nós temos uma maior flexibilidade
+
+90
+00:05:25.600 --> 00:05:28.840
+no que se refere à criação desses nós,
+
+91
+00:05:28.940 --> 00:05:32.140
+à definição desses nós que compõem o nosso data plane.
+
+92
+00:05:32.600 --> 00:05:35.340
+Por fim, nós temos que os nós são distribuídos pelas subnets,
+
+93
+00:05:35.400 --> 00:05:38.060
+que nós definimos ao criar o nosso todo de grupo,
+
+94
+00:05:38.380 --> 00:05:41.140
+garantindo assim uma maior resiliência do nosso cluster.
+
+95
+00:05:41.840 --> 00:05:44.600
+Bom, vamos agora ao nosso último nível de abstração,
+
+96
+00:05:44.600 --> 00:05:47.960
+que é a AWS Fargate. Esse daqui é um
+
+97
+00:05:47.960 --> 00:05:51.900
+serviço serverless da AWS para execução de containers e nós
+
+98
+00:05:51.900 --> 00:05:56.060
+podemos utilizar também em conjunto com o EKS, onde nós
+
+99
+00:05:56.060 --> 00:06:00.040
+temos ali um total gerenciamento agora pela
+
+100
+00:06:00.040 --> 00:06:04.100
+AWS. Nós, inclusive, não temos nem acesso à instância
+
+101
+00:06:04.100 --> 00:06:06.140
+EC2, onde os nossos
+
+102
+00:06:06.140 --> 00:06:08.040
+pods estão sendo executados, tá?
+
+103
+00:06:08.100 --> 00:06:09.960
+Então é um nível de abstração realmente
+
+104
+00:06:09.960 --> 00:06:12.360
+bem alto, nós temos aqui alguns detalhes
+
+105
+00:06:12.360 --> 00:06:14.080
+sobre a execução de containers
+
+106
+00:06:14.080 --> 00:06:15.980
+no Fargate, nós temos que
+
+107
+00:06:15.980 --> 00:06:17.740
+cada pod ele roda isoladamente,
+
+108
+00:06:18.000 --> 00:06:19.800
+agora nós não compartilhamos o kernel
+
+109
+00:06:19.800 --> 00:06:21.860
+ou os recursos de CPU, memória
+
+110
+00:06:21.860 --> 00:06:24.160
+e interface de rede, como nós tínhamos
+
+111
+00:06:24.160 --> 00:06:27.060
+quando nós trabalhávamos ali com o EC2, tá?
+
+112
+00:06:27.120 --> 00:06:30.440
+Então, no EC2, numa única instância, nós podemos ter vários pods rodando,
+
+113
+00:06:30.800 --> 00:06:34.020
+compartilhando o mesmo kernel, compartilhando os mesmos recursos,
+
+114
+00:06:34.160 --> 00:06:37.240
+o que não acontece quando nós trabalhamos com o Fargate, tá?
+
+115
+00:06:37.880 --> 00:06:41.960
+Nós temos aqui que acesso privilegiado dos containers não é suportado,
+
+116
+00:06:42.320 --> 00:06:46.040
+isso aqui não deveria ser um problema, tá? Porque a sua aplicação não
+
+117
+00:06:46.040 --> 00:06:47.860
+deveria requerer isso, porém casos
+
+118
+00:06:47.860 --> 00:06:49.920
+muito excepcionais, caso isso
+
+119
+00:06:49.920 --> 00:06:51.860
+seja algo requerido, que você
+
+120
+00:06:51.860 --> 00:06:53.940
+precisa, você não consegue utilizar
+
+121
+00:06:53.940 --> 00:06:55.940
+o Fargate, tá? E GPUs também
+
+122
+00:06:55.940 --> 00:06:57.980
+não estão disponíveis. Então nós
+
+123
+00:06:57.980 --> 00:06:59.980
+temos ali um maior nível de abstração,
+
+124
+00:07:00.160 --> 00:07:02.100
+porém uma flexibilidade bem
+
+125
+00:07:02.100 --> 00:07:03.960
+menor, beleza? Então
+
+126
+00:07:03.960 --> 00:07:08.780
+nós já vimos aqui as três formas que nós temos de executar o nosso data plane,
+
+127
+00:07:08.900 --> 00:07:11.860
+de executar os nossos node groups no nosso cluster,
+
+128
+00:07:12.120 --> 00:07:14.380
+temos o mais alto nível de abstração que é o Fargate,
+
+129
+00:07:14.560 --> 00:07:22.900
+e o menor que são os self-managed node groups, onde nós gerenciamos todos os componentes.
+
+130
+00:07:23.520 --> 00:07:26.980
+Bom, e agora surge a dúvida, qual dessas opções nós devemos utilizar?
+
+131
+00:07:27.340 --> 00:07:30.260
+E é claro que eu vou responder que depende do seu cenário, tá?
+
+132
+00:07:30.720 --> 00:07:33.680
+Em primeiro lugar, se você quiser rodar o EKS on-premises,
+
+133
+00:07:33.740 --> 00:07:35.600
+você precisa utilizar o self-managed.
+
+134
+00:07:36.000 --> 00:07:39.980
+Nesse caso, você precisa gerenciar, você é obrigado a gerenciar, na verdade,
+
+135
+00:07:39.980 --> 00:07:43.720
+os recursos de infraestrutura, os nós que vão compor o seu cluster.
+
+136
+00:07:43.720 --> 00:07:43.900
+os recursos de infraestrutura, os nós que vão compor o seu cluster.
+
+137
+00:07:48.560 --> 00:07:49.080
+Agora, se você está trabalhando na AWS, em cloud, você tem ali essas duas opções, né?
+
+138
+00:07:53.840 --> 00:07:53.940
+O próprio cluster gerenciado pela AWS utilizando EC2,
+
+139
+00:07:57.320 --> 00:07:57.360
+e nesse caso nós temos que levar em consideração a parte de custos, tá?
+
+140
+00:07:59.480 --> 00:07:59.880
+Mas nós falaremos sobre isso na próxima aula.
+
+141
+00:08:04.020 --> 00:08:08.440
+Então tem esse fator de custos aí, tem o fator de flexibilidade, então nós temos mais flexibilidade quando nós estamos trabalhando com as instâncias EC2,
+
+142
+00:08:08.540 --> 00:08:18.520
+nós podemos inclusive acessar essas instâncias, nós podemos especificar uma imagem customizada para essas instâncias, então nós temos uma maior flexibilidade.
+
+143
+00:08:18.520 --> 00:08:25.300
+Já Firegate nós temos um total gerenciamento da AWS, então realmente nós não precisamos nem tocar nessas instâncias,
+
+144
+00:08:25.420 --> 00:08:30.180
+nós simplesmente colocamos ali o que nós precisamos de CPU e de memória e beleza,
+
+145
+00:08:30.180 --> 00:08:37.300
+tudo é gerenciado pela AWS, mas é claro que existem outros pontos que devem ser analisados,
+
+146
+00:08:37.360 --> 00:08:45.060
+é por isso que eu coloquei esse link aqui nos slides para nós ou para você verificar aí todos esses critérios.
+
+147
+00:08:45.220 --> 00:08:50.200
+Então aqui a AWS oferece uma tabela onde nós temos vários critérios
+
+148
+00:08:50.200 --> 00:08:54.440
+que devem ser analisados no momento de escolher entre Managed Groups,
+
+149
+00:08:54.520 --> 00:08:57.200
+Self-Managed e a AWS Fargate.
+
+150
+00:08:57.340 --> 00:09:01.160
+Então tem vários pontos aqui que precisam ser considerados,
+
+151
+00:09:01.240 --> 00:09:04.400
+mas você vai observar que esses dois aqui são muito parecidos.
+
+152
+00:09:04.720 --> 00:09:06.020
+E é por isso que se você
+
+153
+00:09:06.020 --> 00:09:08.000
+está trabalhando na cloud, eu
+
+154
+00:09:08.000 --> 00:09:09.960
+recomendo que você utilize self-managed
+
+155
+00:09:09.960 --> 00:09:11.680
+pra que você não tenha dor de cabeça
+
+156
+00:09:11.680 --> 00:09:13.700
+gerenciando todas essas
+
+157
+00:09:13.700 --> 00:09:15.900
+instâncias, tá, ou utilizar
+
+158
+00:09:15.900 --> 00:09:17.900
+também o Fargate caso você não tenha
+
+159
+00:09:17.900 --> 00:09:19.880
+nenhuma das limitações que o
+
+160
+00:09:19.880 --> 00:09:22.040
+Fargate impõe, e aí sim você
+
+161
+00:09:22.040 --> 00:09:26.500
+vai ter ainda mais tranquilidade e nenhum tipo de gerenciamento de sua parte, tá?
+
+162
+00:09:26.580 --> 00:09:29.700
+Porque aqui, em alguns casos, você vai precisar gerenciar.
+
+163
+00:09:29.840 --> 00:09:34.320
+Então, mesmo no self-manage, vai ter algumas operações que você precisa realizar,
+
+164
+00:09:34.860 --> 00:09:41.560
+muitas, porém, através do próprio console do EKS, já Fargate, realmente, você não precisa se preocupar com nada, tá?
+
+165
+00:09:45.320 --> 00:09:48.800
+Então, recomendo de verdade que você dê uma olhada nessa tabela aqui e analise a sua situação, o seu cenário.
+
+166
+00:09:49.220 --> 00:09:51.720
+E na próxima aula nós falaremos de outro ponto muito importante,
+
+167
+00:09:51.940 --> 00:09:53.820
+que é o fator de custo, tá?
+
+168
+00:09:54.180 --> 00:09:54.760
+Vejo você lá!
+

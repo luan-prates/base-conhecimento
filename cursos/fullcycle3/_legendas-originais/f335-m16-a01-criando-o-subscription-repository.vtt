@@ -1,0 +1,198 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.520
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e, bom, bem-vindos
+
+2
+00:00:06.520 --> 00:00:12.440
+a mais um módulo também. Nesse módulo a gente vai fazer a persistência de subscription,
+
+3
+00:00:12.440 --> 00:00:20.440
+o nosso último gator do ponto de vista de repository que está faltando. Então, sem
+
+4
+00:00:20.440 --> 00:00:27.440
+mais delongas, bora lá. Eu vou abrir aqui, vamos começar primeiro, na verdade, pela
+
+5
+00:00:27.440 --> 00:00:34.040
+nossa tabela. Então, a gente tem aqui a tabela de accounts, events, plans, e agora
+
+6
+00:00:34.040 --> 00:00:37.840
+a gente vai ter a de subscriptions. Vou até copiar do plan aqui pra facilitar. Melhor,
+
+7
+00:00:37.840 --> 00:00:46.840
+do plan não, vou copiar do account pra facilitar. A gente tem aqui então o subscriptions, ID
+
+8
+00:00:46.840 --> 00:00:58.040
+char 32 not null primary key, beleza. Version small int default 0 not null, beleza. Aí aqui
+
+9
+00:00:58.040 --> 00:01:09.840
+a gente tem o account ID, a gente tem um relacionamentinho aqui que é do tipo char 32 not null. Não vou
+
+10
+00:01:09.840 --> 00:01:17.040
+deixar nem unique, né, porque o cara pode ter mais de uma subscription. Aí a gente
+
+11
+00:01:17.040 --> 00:01:23.440
+vai ter plan ID, vou até duplicar o account, vou só mudar pra plan ID. Ah, na verdade
+
+12
+00:01:23.440 --> 00:01:37.840
+o plan ID é um int not null, que é o ID do plano. Depois a gente tem status, então
+
+13
+00:01:37.840 --> 00:01:51.040
+status varchar 255 not null. Temos agora as datas, deixa eu até copiar aqui, tem o created
+
+14
+00:01:51.040 --> 00:02:08.240
+updated ad, depois a gente tem o dui date, que a gente pode deixar como date apenas,
+
+15
+00:02:08.240 --> 00:02:23.040
+not null. Last renew date, que é um timestamp, o last renew date ele pode ser nulo sim, tá?
+
+16
+00:02:23.040 --> 00:02:33.040
+E o dui date, em tese não pode ser nulo, sempre tem que ter um dui date. E por fim,
+
+17
+00:02:33.040 --> 00:02:40.240
+o last transaction ID, que eu vou copiar esse cara aqui, e vou colocar aqui, então
+
+18
+00:02:40.240 --> 00:02:51.040
+last transaction ID, vou deixar ele como varchar 32, e nullable também, pode ser que
+
+19
+00:02:51.040 --> 00:03:03.040
+não tenha o ID de transação ainda. Então, temos aqui a nossa tabela, ID, version, account
+
+20
+00:03:03.040 --> 00:03:12.640
+ID, plan ID, status, created ad, updated ad, dui date, last renew date, last transaction
+
+21
+00:03:12.640 --> 00:03:18.240
+ID, show de bola. E aí pra essa tabela de subscription a gente também vai precisar de
+
+22
+00:03:18.240 --> 00:03:24.240
+alguns indexes aqui, que a gente pode buscar de maneiras diferentes. E pro, deixa eu ver,
+
+23
+00:03:24.240 --> 00:03:30.240
+pro do plan não precisamos, pro do account, pro do account a gente também acaba precisando,
+
+24
+00:03:30.240 --> 00:03:36.240
+porque a gente pode buscar por idp user, então eu vou até colocar aqui, acho que faltou,
+
+25
+00:03:36.240 --> 00:03:48.240
+index accounts user id, idp user id, então quando a gente quiser buscar por idp user id,
+
+26
+00:03:48.240 --> 00:04:00.240
+a gente vai conseguir buscar, show de bola, e acho que também faz sentido buscar por
+
+27
+00:04:00.240 --> 00:04:06.240
+email, a gente não tem, é bom, como a gente não tem não vou nem fazer, não vou nem fazer
+
+28
+00:04:06.240 --> 00:04:16.240
+pra não pesar. E aqui subscriptions, a gente vai ter para o account id, com certeza, opa
+
+29
+00:04:16.240 --> 00:04:24.240
+acho que ali faltou, aqui ó, faltou mudar isso aqui ó, accounts, e aqui é subscriptions,
+
+30
+00:04:24.240 --> 00:04:30.240
+a gente vai ter pra account id, e a gente vai ter pra due date também né, caso a gente
+
+31
+00:04:30.240 --> 00:04:34.240
+queira executar algum job pra buscar todas as subscriptions que estão para vencer, então
+
+32
+00:04:34.240 --> 00:04:42.240
+a gente busca por due date acima ou igual a tal, então é importante ter esse due date também.
+
+33
+00:04:44.240 --> 00:04:48.240
+E é isso, beleza, temos a nossa tabela aqui, então agora vamos pro próximo passo que é
+
+34
+00:04:48.240 --> 00:05:04.240
+preparar, criar o gateway na verdade, então vou dar aqui, subscription jdbc repository
+
+35
+00:05:04.240 --> 00:05:20.240
+implement, subscription gateway, e aí ele recebe o arroba repository, e ele tem aqui
+
+36
+00:05:20.240 --> 00:05:30.240
+como dependência um private final database client, database, e private final event jdbc repository
+
+37
+00:05:34.240 --> 00:05:48.240
+show de bola, então aqui é objects.requiresNoneNull, database client, objects.requiresNoneNull,
+
+38
+00:05:48.240 --> 00:05:56.240
+então beleza, isso aqui é o básico, agora lá no in-memory eu vou tirar o arroba component,
+
+39
+00:05:56.240 --> 00:06:02.240
+e beleza, agora vamos lá preparar o teste, vou mandar criar o teste a partir daqui,
+
+40
+00:06:02.240 --> 00:06:18.240
+gateway repository jdbc, vou mandar criar um teste, create test, extends abstract repository test,
+
+41
+00:06:18.240 --> 00:06:24.240
+e aí aqui, deixa eu até ir lá pra lá, pra copiar a estrutura inicial aqui do plank, na verdade é isso aqui,
+
+42
+00:06:24.240 --> 00:06:36.240
+pá, e aí aqui a gente espera que tenha o subscription repository, e aqui a gente vai ter a mesma coisa aqui,
+
+43
+00:06:36.240 --> 00:06:48.240
+subscription table, apontando para subscriptions, vamos ter o nosso novo repositório aqui né,
+
+44
+00:06:48.240 --> 00:07:00.240
+e eu vou tirar só o jdbc, subscription repository, subscription jdbc repository,
+
+45
+00:07:00.240 --> 00:07:14.240
+passando também o event repository aqui, vamos ter o count subscriptions, que utiliza o subscription table,
+
+46
+00:07:14.240 --> 00:07:28.240
+e por fim aqui também o nosso getter do subscription, e show de bola hein, vou rodar o nosso primeiro teste aqui,
+
+47
+00:07:28.240 --> 00:07:37.240
+fizemos o nosso migration, fizemos o gateway, fizemos o teste, já está passando, acho que na verdade falta só isso aqui,
+
+48
+00:07:37.240 --> 00:07:48.240
+que a gente esqueceu de colocar nas outras aulas, então subscriptions e plans, show de bola,
+
+49
+00:07:48.240 --> 00:07:55.240
+acho que já estamos prontos para começar a fazer os métodos de teste, até a próxima aula.
+

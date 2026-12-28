@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.880
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai configurar
+
+2
+00:00:07.880 --> 00:00:14.760
+os integration tests, os testes de integração, para que eles não dependam do Elasticsearch.
+
+3
+00:00:14.760 --> 00:00:18.720
+Lembra que nas últimas aulas a gente andou configurando o Elasticsearch? Então agora
+
+4
+00:00:18.720 --> 00:00:23.080
+a gente vai fazer esse ajuste. Vamos ver como é que está aqui os nossos testes. A gente
+
+5
+00:00:23.080 --> 00:00:33.360
+tem um testezinho que ele está com o nosso GraphQL Controller Test. Ele roda como integration
+
+6
+00:00:33.360 --> 00:00:42.920
+test, mas ele usa esse cara específico aqui para configurar só o que precisa. Então
+
+7
+00:00:42.920 --> 00:00:49.920
+se a gente rodar os testes aqui, vamos rodar todos os testes da aplicação mesmo, não
+
+8
+00:00:49.920 --> 00:00:55.280
+tem problema. Depois a gente roda só aqui debaixo. Tudo vai passar com sucesso. Eu
+
+9
+00:00:55.280 --> 00:01:00.000
+vou deixar o teste rodando aqui embaixo. E o que a gente vai fazer aqui agora? Vou colapsar
+
+10
+00:01:00.000 --> 00:01:05.720
+isso aqui, vou dar uma encurtada aqui também. A gente vai mexer nesse integration test.
+
+11
+00:01:05.720 --> 00:01:12.760
+Por quê? Porque se a gente for lá no nosso integration test, a gente tem essas propriedades
+
+12
+00:01:12.760 --> 00:01:20.320
+aqui, mas se a gente for executar um teste com essa annotation, ele vai quebrar. Inclusive
+
+13
+00:01:20.320 --> 00:01:25.520
+acho que para ficar mais didático, o que eu vou fazer aqui? Eu vou dar um alt insert
+
+14
+00:01:25.520 --> 00:01:35.160
+no package e vou chamá-lo de application. Ele vai ficar fora do infrastructure. Aqui
+
+15
+00:01:35.160 --> 00:01:48.160
+no application, eu vou colocar um simples teste mesmo, createCategoryUseCaseIT. É um
+
+16
+00:01:48.160 --> 00:01:56.520
+teste bem dummy só para a gente ver que ele vai estar quebrando e depois a gente ir corrigindo
+
+17
+00:01:56.520 --> 00:02:06.040
+ele. Inclusive isso aqui tudo, menos o apiTest, ele deveria estar fora, então já vamos corrigir.
+
+18
+00:02:06.040 --> 00:02:20.240
+A gente já faz o refactor aqui para fora e deixa só o apiTest aqui dentro. Beleza.
+
+19
+00:02:20.240 --> 00:02:25.560
+Então, o que a gente vai fazer? Vamos fazer um simples teste besta, escrito teste aqui
+
+20
+00:02:25.560 --> 00:02:38.920
+mesmo, jupyter, e aí assertions assert, vou deixar um assert true aqui, mas vamos rodar
+
+21
+00:02:38.920 --> 00:02:45.760
+como integration test também, mas ele com certeza não vai chegar até aqui, porque
+
+22
+00:02:45.760 --> 00:02:55.520
+ele vai reclamar, opa, ele chegou até aqui, peraí, porque ele, bootstrap elasticsearch,
+
+23
+00:02:55.520 --> 00:03:05.680
+bom, como a gente ainda não tem nenhum repository do elasticsearch, ele está nos enganando,
+
+24
+00:03:05.680 --> 00:03:14.440
+ele está nos enganando justamente por conta disso, porque a gente não tem ainda um repository.
+
+25
+00:03:14.440 --> 00:03:17.640
+Então vamos fazer assim, a gente excluiu na aula passada, a gente criou isso aqui para
+
+26
+00:03:17.640 --> 00:03:32.120
+testar, a gente vai de novo, categoryRepository, extends elasticsearchRepository, cujo id é
+
+27
+00:03:32.120 --> 00:03:47.880
+string, e a gente não tem o categoryEntityDocuments, então a gente vai criar aqui só para ser didático,
+
+28
+00:03:47.880 --> 00:04:04.360
+só para a gente ver falhando, opa, altinsert, javaclass, document, indexName, categories,
+
+29
+00:04:04.360 --> 00:04:25.000
+e a gente vai ter aqui um string id, cujo key, cuja chave é id, beleza, vamos ver se
+
+30
+00:04:25.000 --> 00:04:34.360
+só com isso ele já vai funcionar, vamos ver, vamos executar aqui, ver se ele já vai
+
+31
+00:04:34.360 --> 00:04:47.320
+quebrar tentando se conectar com um elasticsearch, beleza, então ele já quebrou, porque ele
+
+32
+00:04:47.320 --> 00:05:01.160
+justamente couldn't find persistent entity, opa, acho que eu coloquei errado aqui, entidade,
+
+33
+00:05:01.160 --> 00:05:14.120
+e depois o id, beleza, quebrou, então conexão recusada, perfeito, então a gente tentou
+
+34
+00:05:14.120 --> 00:05:19.240
+rodar o teste, e ele quebrou porque ele não tinha uma integração com o elasticsearch,
+
+35
+00:05:19.240 --> 00:05:26.280
+ou seja, a annotation arroba integrationTest, ela não está muito útil para a gente, o
+
+36
+00:05:26.280 --> 00:05:29.960
+que é um problema, porque muitas vezes a gente só vai querer rodar um teste integrado,
+
+37
+00:05:29.960 --> 00:05:34.680
+mas que não de fato dependa de um cara externo, ficar subindo e descendo o contêiner de elasticsearch
+
+38
+00:05:34.680 --> 00:05:41.400
+para cada teste aqui vai demorar muito, então o que a gente vai fazer nessa annotation aqui,
+
+39
+00:05:41.400 --> 00:05:46.040
+aqui no Spring Boot Classes, eu vou colocar um ponto aqui no final, e a gente vai usar,
+
+40
+00:05:46.040 --> 00:06:00.920
+cadê, exclude, é, perdão, não é aqui, é no arroba auto-configuration, cadê, enable
+
+41
+00:06:00.920 --> 00:06:07.800
+auto-configuration, exclude, e a gente vai colocar aqui o, vamos só para não errar
+
+42
+00:06:07.800 --> 00:06:18.920
+de novo, lá no development, a gente já colocou esse cara, elasticsearch repositories
+
+43
+00:06:18.920 --> 00:06:31.320
+auto-configuration, então é esse cara aqui que a gente quer, beleza, agora se a gente
+
+44
+00:06:31.320 --> 00:06:42.360
+tentar rodar os testes de novo, beleza, ele já está passando, eu já não tenho mais
+
+45
+00:06:42.360 --> 00:06:48.200
+uma dependência com o elasticsearch, mas ainda não é tudo, tá, o que a gente vai
+
+46
+00:06:48.200 --> 00:06:55.800
+fazer de extra aqui, porque que não é tudo, porque aqui no nosso gateway, ele é um in-memory
+
+47
+00:06:55.800 --> 00:07:04.760
+gateway, mas imagine que na versão final a gente vai ter aqui um gateway que tem dependência
+
+48
+00:07:04.760 --> 00:07:12.440
+para um repository, certo, então se a gente tentar executar a nossa aplicação, ou os
+
+49
+00:07:12.440 --> 00:07:18.120
+testes aqui de novo no caso, sem esse repository configurado, ele vai falhar, porque ele não
+
+50
+00:07:18.120 --> 00:07:22.120
+vai encontrar esse bin, correto, porque que ele não encontrou esse bin, porque a gente
+
+51
+00:07:22.120 --> 00:07:28.040
+desativou justamente o elasticsearch repositories auto-configuration, então o que a gente vai
+
+52
+00:07:28.040 --> 00:07:39.880
+precisar fazer de extra aqui, é definir aqui dentro, dentro de, aqui, auto-insert, integration
+
+53
+00:07:39.880 --> 00:07:52.360
+test-configuration, esse cara, ele vai ser uma classe específica de test-configuration
+
+54
+00:07:52.360 --> 00:08:01.480
+que a gente vai justamente utilizar para customizar, tá, a gente vai customizar, vamos deixar
+
+55
+00:08:01.480 --> 00:08:09.480
+sem anotação, a gente vai customizar os bins que faltam, né, e justamente aqui no
+
+56
+00:08:09.480 --> 00:08:22.280
+caso o repository, então, category-repository, category-repository-return moquito.moq, category-repository.class,
+
+57
+00:08:22.280 --> 00:08:34.920
+e ele é um bin, e aí aqui no integration test, a gente vai colocar aqui no final, exatamente,
+
+58
+00:08:34.920 --> 00:08:46.680
+o nosso querido integration-test-configuration.class, agora se a gente tentar executar o nosso teste,
+
+59
+00:08:46.680 --> 00:08:54.680
+ele vai passar, e vai injetar aqui, né, uma instância dessa interface com o moquito.
+
+60
+00:08:54.680 --> 00:09:04.760
+Perfeito, é isso, então a gente já está, já estamos fazendo passar o nosso querido
+
+61
+00:09:04.760 --> 00:09:11.880
+integration-test, essa abordagem, né, ela é uma abordagem que assim, eu particularmente
+
+62
+00:09:11.880 --> 00:09:17.400
+não gosto tanto, mas não temos uma última saída aqui com o Elasticsearch, a gente não
+
+63
+00:09:17.400 --> 00:09:21.000
+tem mais uma implementação do Elasticsearch em memory, né, antes até tinha uma lib que
+
+64
+00:09:21.000 --> 00:09:27.160
+era usada, mas ela foi depreciada em prol do test-container, e na minha visão usar
+
+65
+00:09:27.160 --> 00:09:31.720
+o test-container toda vez que eu for fazer um teste integrado vai tornar a nossa suite
+
+66
+00:09:31.720 --> 00:09:36.520
+muito lenta, eu prefiro deixar isso só para os end-to-end, e aí quando for o teste integrado
+
+67
+00:09:36.520 --> 00:09:42.120
+a gente utiliza as artimanhas do moquito, né.
+
+68
+00:09:42.120 --> 00:09:46.600
+Então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

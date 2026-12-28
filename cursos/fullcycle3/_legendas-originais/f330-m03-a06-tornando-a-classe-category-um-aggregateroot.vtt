@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.520
+Fala pessoal, na hora passada a gente implementou as classes que vão definir os nossos modelos
+
+2
+00:00:06.520 --> 00:00:15.920
+seguindo o DDD, os Tactical Patterns do DDD, e agora a gente precisa importar e utilizar
+
+3
+00:00:15.920 --> 00:00:22.120
+essas nossas classes dentro do nosso modelo de categoria, afinal o modelo de categoria
+
+4
+00:00:22.120 --> 00:00:28.880
+ele está bem simplesão, bem dummy, que ainda não representa uma modelagem seguindo as
+
+5
+00:00:28.880 --> 00:00:34.440
+práticas do DDD, então vamos lá, o que a gente vai começar fazendo? Primeiro vamos
+
+6
+00:00:34.440 --> 00:00:39.400
+dar o comportamento, vamos dizer quem que a categoria é, e a nossa categoria é um
+
+7
+00:00:39.400 --> 00:00:47.880
+agregado, se lembra? Então vamos colocar aqui que ela estende de Aggregate Root, o agregado
+
+8
+00:00:47.880 --> 00:00:56.360
+raiz ele recebe um tipo que é o identificador, lembra? Só que esse identificador a gente
+
+9
+00:00:56.360 --> 00:01:03.240
+ainda não tem, porque havíamos mapeado o identificador da categoria como uma String,
+
+10
+00:01:03.240 --> 00:01:08.200
+agora a gente precisa encapsular essa String, que seria o ID da nossa categoria, dentro
+
+11
+00:01:08.200 --> 00:01:14.880
+de um objeto de valor que é de fato o ID da categoria, que representa esse identificador
+
+12
+00:01:14.880 --> 00:01:22.800
+único, e aí sim passar o identificador único, o objeto de valor pertinente ao ID da categoria
+
+13
+00:01:22.800 --> 00:01:28.440
+aqui como parâmetro do Generics, e como é que a gente faz isso então? Vamos criar
+
+14
+00:01:28.440 --> 00:01:43.440
+aqui um novo cara que é o CategoryID, esse CategoryID ele vai estender de Identifier,
+
+15
+00:01:43.440 --> 00:01:57.640
+e ele vai encapsular então o querido ProtectedFinalStringValue, então ele sim vai ter um valor intrínseco
+
+16
+00:01:57.640 --> 00:02:02.680
+dentro dele, e na verdade a gente pode inclusive deixar esse valor privado, ninguém vai enxergar
+
+17
+00:02:02.680 --> 00:02:07.920
+esse valor, ninguém vai acessar esse valor, e aí como ele é privado a gente precisa
+
+18
+00:02:07.920 --> 00:02:16.920
+implementar um construtor pra ele, e um construtor que recebe esse cara, mas um construtor privado,
+
+19
+00:02:16.920 --> 00:02:23.080
+um construtor que não vai ser acessado de fora, porque? Porque pra construir uma instância
+
+20
+00:02:23.080 --> 00:02:31.120
+de CategoryID, só poderá ser construída utilizando os FactoryMethods expostos pela
+
+21
+00:02:31.120 --> 00:02:37.520
+classe, e quais serão eles? Vamos construir três FactoryMethods para facilitar, então
+
+22
+00:02:37.520 --> 00:02:47.280
+o primeiro deles, ele é o mais importante, que vai se chamar Unique, esse cara vai ser
+
+23
+00:02:47.280 --> 00:02:53.600
+de fato utilizado para gerar um novo ID de categoria, e aí a gente vai retornar a categoria
+
+24
+00:02:53.600 --> 00:03:05.400
+passando o UUID.random.toString e toLowerCase, então é esse cara que a gente vai usar toda
+
+25
+00:03:05.400 --> 00:03:11.200
+vez que quiser criar um ID novo, me dá um ID, a gente chama Unique, combinado? Depois
+
+26
+00:03:11.200 --> 00:03:18.640
+disso a gente vai criar outros dois, que serão Helpers, que serão construtores FactoryMethods
+
+27
+00:03:18.640 --> 00:03:27.280
+que facilitarão algumas coisas aqui na nossa utilização. E é ele, o CategoryID from,
+
+28
+00:03:27.280 --> 00:03:37.440
+e vai ser uma String, an ID, então quando vier uma String, por exemplo, fomos no banco
+
+29
+00:03:37.440 --> 00:03:42.640
+de dados e agora a gente vai converter o valor que estava no banco aqui para o ID de categoria
+
+30
+00:03:42.640 --> 00:03:49.360
+ou do teste, então é esse cara que a gente vai chamar, passando um ID, e vamos criar
+
+31
+00:03:49.360 --> 00:03:59.040
+um outro, que será, ele vai conter o mesmo nome, from, como se fosse uma sobrecarga,
+
+32
+00:03:59.040 --> 00:04:08.960
+mas ele recebe um UUID, então an ID também. E aí sim, a gente vai chamar a mesma coisa
+
+33
+00:04:08.960 --> 00:04:25.200
+e aqui o nosso Category, retornando o ID.toString, toLowerCase, combinado? Inclusive, esse outro
+
+34
+00:04:25.200 --> 00:04:32.720
+cara aqui a gente pode utilizá-lo lá de baixo, o Unique pode usar aqui esse from que recebe
+
+35
+00:04:32.720 --> 00:04:40.720
+um ID e já deixa ele como toString e como toLowerCase, beleza? Bom, dito isso, feito
+
+36
+00:04:40.720 --> 00:04:44.480
+esses status, o que mais que a gente precisa? A gente precisa do getValue, então a gente
+
+37
+00:04:44.480 --> 00:04:51.440
+precisa de alguma maneira recuperar o valor, a gente precisa adicionar uma constraint aqui,
+
+38
+00:04:51.440 --> 00:04:59.360
+objectsRequireNonNull, então esse cara também não pode ser nulo jamais, precisa ter sempre
+
+39
+00:04:59.360 --> 00:05:04.720
+um valor aqui nele, mas como a gente está passando aqui, gerando aqui, esses caras aqui
+
+40
+00:05:04.720 --> 00:05:09.280
+a gente não vai lidar, então a gente vai lidar lá. E os últimos dois caras que são
+
+41
+00:05:09.280 --> 00:05:16.560
+os equals e o hashCode, galera. Então vamos utilizar o mesmo gerador aqui do próprio
+
+42
+00:05:16.560 --> 00:05:22.640
+IntelliJ, vamos selecionar no equals os campos que a gente quer, que é o value, no hashCode
+
+43
+00:05:22.640 --> 00:05:28.480
+o value, e a gente fala qual não pode ser nulo, que são ambos esses caras aqui. Então
+
+44
+00:05:28.480 --> 00:05:36.480
+ele já está geradinho aqui pra gente, beleza? Bom, agora sim a gente pode passar aqui pro
+
+45
+00:05:36.480 --> 00:05:41.440
+nosso aggregateRoot que o id é esse cara, e a gente não precisa mais declarar o id
+
+46
+00:05:41.440 --> 00:05:46.160
+aqui, afinal a gente já está declarando lá na entidade. E aí a diferença é que
+
+47
+00:05:46.160 --> 00:05:52.400
+aqui no nosso construtor agora a gente precisa receber o id, então vamos mudar aqui o nome
+
+48
+00:05:52.400 --> 00:06:06.160
+dos parâmetros pra ficar um pouco mais bonito, né? Então anId, aName, aDescription, isActive,
+
+49
+00:06:06.160 --> 00:06:25.360
+aCreationDate, aUpdateDate e aDeleteDate. Então assim diz um pouco mais o que são
+
+50
+00:06:25.360 --> 00:06:30.400
+esses parâmetros, então vamos passar, na verdade a gente vai chamar aqui o super, passando
+
+51
+00:06:30.400 --> 00:06:44.960
+o nosso id, esse cara é o aName, aDescription, isActive, aCreationDate, aUpdateDate e aDeleteDate.
+
+52
+00:06:44.960 --> 00:06:50.240
+Ok, aqui a gente também precisa alterar, então o id não vai ser mais isso aqui, vai ser o
+
+53
+00:06:50.240 --> 00:06:59.680
+categoryId.unique, lembra? Esse cara que a gente criou, que gera um novo id, e o getId
+
+54
+00:06:59.680 --> 00:07:11.200
+a gente não vai ser mais isso aqui, ele é o categoryId. Então já alteramos aqui para
+
+55
+00:07:11.200 --> 00:07:17.840
+utilizar um agregado raiz, um aggregateRoot, e vamos ver como está o nosso teste, se eventualmente
+
+56
+00:07:17.840 --> 00:07:27.040
+nosso teste quebrou ou não, vamos rodar ele separadamente. Passou, vamos executar
+
+57
+00:07:27.040 --> 00:07:34.480
+então todos os testes do projeto aqui, para ver se estão todos passando. Passaram também,
+
+58
+00:07:34.480 --> 00:07:42.960
+e é isso. Então, recapitulando, a gente modificou o nosso modelo, o nosso domínio de categoria
+
+59
+00:07:42.960 --> 00:07:49.200
+para que ele estenda o agregado raiz, informando que ele é um aggregateRoot, e criamos,
+
+60
+00:07:49.200 --> 00:07:54.800
+convertemos o id dele, que era uma simples string, para um objeto de valor. Então agora esse id
+
+61
+00:07:54.800 --> 00:08:01.520
+ele representa algo, então a gente já começa a ter uma modelagem mais estratégica aqui,
+
+62
+00:08:01.520 --> 00:08:07.920
+representando o nosso domínio real. Combinado? Bom, então por hoje é isso, te vejo na próxima aula.
+

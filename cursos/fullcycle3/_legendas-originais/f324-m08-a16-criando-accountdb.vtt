@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.980
+Bom, meu povo, agora que a gente já tem client, né, e o client está testado, eu vou criar
+
+2
+00:00:06.980 --> 00:00:17.840
+aqui pra gente o nosso account DB, account.go, e aqui o que que eu vou fazer?
+
+3
+00:00:17.840 --> 00:00:24.760
+Eu vou fazer o seguinte, eu vou colocar type account DB, que é uma struct, essa struct
+
+4
+00:00:24.760 --> 00:00:32.520
+aqui ela vai receber o nosso banco de dados, que é um SQL, aqui pra gente, a interface
+
+5
+00:00:32.520 --> 00:00:33.520
+do SQL.
+
+6
+00:00:33.520 --> 00:00:38.160
+E agora, a gente vai criar o nosso construtor.
+
+7
+00:00:38.160 --> 00:00:43.800
+O que que nós temos aqui no nosso gateway de account?
+
+8
+00:00:43.800 --> 00:00:45.600
+Save e find by ID.
+
+9
+00:00:45.600 --> 00:00:50.120
+Então vamos começar aqui com o find by ID mesmo.
+
+10
+00:00:50.120 --> 00:00:51.440
+Vamos lá.
+
+11
+00:00:51.440 --> 00:00:59.440
+Eu vou criar um account DB, onde eu vou ter a assinatura find by ID.
+
+12
+00:00:59.440 --> 00:01:01.760
+Poderia ter uma padronização, né Wesley?
+
+13
+00:01:01.760 --> 00:01:05.240
+Você criou um GET no outro e esse é um find by ID.
+
+14
+00:01:05.240 --> 00:01:10.320
+Poderia ter melhorado isso, sim, poderia mesmo, concordo com vocês, galera.
+
+15
+00:01:10.320 --> 00:01:23.200
+E agora eu coloco o account e o error aqui pra mim, e esse account é o entity.account,
+
+16
+00:01:23.200 --> 00:01:26.320
+entity.account aqui pra gente.
+
+17
+00:01:26.320 --> 00:01:29.840
+Bom, como é que eu faço a busca aqui pra mim?
+
+18
+00:01:29.840 --> 00:01:37.680
+O que nós temos que pensar, galera, é que o nosso, nossa account, ela tem um cliente,
+
+19
+00:01:38.000 --> 00:01:42.200
+que está relacionado com essa nossa account.
+
+20
+00:01:42.200 --> 00:01:46.640
+Então a gente vai ter que trazer mais informações de uma vez.
+
+21
+00:01:46.640 --> 00:01:49.560
+Então vamos fazer o seguinte, olha só que interessante.
+
+22
+00:01:49.560 --> 00:02:00.040
+Eu vou criar aqui o var account, que é um entity.account, e eu vou criar um var client,
+
+23
+00:02:00.040 --> 00:02:03.040
+que é o nosso entity.client.
+
+24
+00:02:03.120 --> 00:02:14.160
+Então eu vou fazer que o nosso account, account.client, seja esse client que a gente está trabalhando
+
+25
+00:02:14.160 --> 00:02:15.160
+aqui.
+
+26
+00:02:15.160 --> 00:02:20.480
+Só estou fazendo uma grudança aqui pra gente, né, estou criando esse relacionamento entre
+
+27
+00:02:20.480 --> 00:02:22.920
+essas nossas duas structs.
+
+28
+00:02:22.920 --> 00:02:29.280
+E agora eu vou fazer um inner join aqui pra gente, pra conseguir trazer todas essas informações.
+
+29
+00:02:29.280 --> 00:02:36.280
+Então eu vou colocar stmt, vírgula error, dois pontos igual, e agora aqui eu vou colocar
+
+30
+00:02:36.280 --> 00:02:50.000
+a.db.prepare, e agora vem a brincadeira, né, select a.id, vírgula a.client, underline
+
+31
+00:02:50.000 --> 00:02:58.960
+id, vírgula a.balance, a.createdAt aqui pra gente também, né.
+
+32
+00:02:58.960 --> 00:03:12.960
+a.createdAt, vírgula c.id, vírgula c.name, vírgula c.email, vírgula c.createdAt aqui
+
+33
+00:03:12.960 --> 00:03:14.840
+pra mim.
+
+34
+00:03:14.840 --> 00:03:35.240
+E agora eu vou fazer aqui, né, from accounts, accounts a, inner join client c, on a.client
+
+35
+00:03:35.240 --> 00:03:41.120
+underline id, é igual a c.id, legal?
+
+36
+00:03:41.120 --> 00:03:48.920
+E agora eu vou ter o bendito do where, né, where a.id é igual a interrogação, legal?
+
+37
+00:03:48.920 --> 00:03:53.600
+Ficou grandão isso aqui, mas eu precisava ter todos os dados da conta e os dados do
+
+38
+00:03:53.600 --> 00:03:55.640
+client também aqui pra mim.
+
+39
+00:03:55.640 --> 00:04:01.640
+Então eu fiz essa junção aqui pra mim, tô feliz e contente, se eu não tiver erro nesse
+
+40
+00:04:01.640 --> 00:04:08.720
+statement eu tô feliz, e agora eu vou dar um defer, stmt close, e agora eu vou querer
+
+41
+00:04:08.720 --> 00:04:17.160
+trazer uma linha, então vamos lá, row, stmt, query row, e agora eu vou ter que fazer
+
+42
+00:04:17.160 --> 00:04:20.160
+aquele nosso scan, legal?
+
+43
+00:04:20.160 --> 00:04:28.280
+Então o scan vai ser o seguinte, aqui vai ficar muito difícil pra visualizar porque
+
+44
+00:04:28.280 --> 00:04:36.200
+é muito dado, então eu vou fazer o seguinte, error é igual a row.scan, e agora eu vou
+
+45
+00:04:36.200 --> 00:04:44.000
+pular aqui pra baixo, então vou ter o account id, o client id, o balance, o created at,
+
+46
+00:04:44.000 --> 00:04:57.560
+aí eu vou ter o client id, vou ter o created at, aí agora eu vou ter o client.id, aí
+
+47
+00:04:57.560 --> 00:05:06.160
+eu vou ter o client.name, o client.email, o client.created at aqui pra gente.
+
+48
+00:05:06.160 --> 00:05:11.800
+É isso que nós precisamos desse camarada, se tiver algum erro ele vai retornar aqui
+
+49
+00:05:11.800 --> 00:05:17.120
+pra gente, se não vai retornar a account aqui pra nós.
+
+50
+00:05:17.120 --> 00:05:20.720
+Então o que significa nesse momento galera?
+
+51
+00:05:20.720 --> 00:05:29.520
+Significa que quando eu buscar por a minha account, eu também vou ter os dados do dono
+
+52
+00:05:29.520 --> 00:05:34.480
+dessa minha account lá no nosso campo de client, legal?
+
+53
+00:05:34.480 --> 00:05:38.920
+Então essa que foi a nossa ideia aqui nesse momento.
+
+54
+00:05:38.920 --> 00:05:45.440
+Show meu povo, show meu povo, então acabamos de fazer o nosso find aqui, e agora o nosso
+
+55
+00:05:45.440 --> 00:05:50.280
+save, vamos criar o nosso save, o save a gente tem que tomar cuidado tá?
+
+56
+00:05:50.280 --> 00:05:56.960
+Porque o save é pra alterar algum dado, se o dado não existir, a gente tem que tomar
+
+57
+00:05:56.960 --> 00:06:02.760
+esse cuidado também, então vamos fazer o seguinte, olha só, eu vou save account, ele
+
+58
+00:06:02.760 --> 00:06:14.680
+vai receber os dados da account, e agora eu vou colocar stmt, error, a.db.prepare,
+
+59
+00:06:14.680 --> 00:06:19.400
+e agora eu vou dar um insert aqui pra gente, legal?
+
+60
+00:06:19.400 --> 00:06:24.960
+Vamos ver se esse cara vai acertar o copilot aqui galera, vamos lá, ele vai dar um insert
+
+61
+00:06:24.960 --> 00:06:29.760
+do cara nas nossas accounts.
+
+62
+00:06:29.760 --> 00:06:36.960
+Se não der nenhum erro, beleza, fecha o stmt, e executa passando os dados, id, client
+
+63
+00:06:36.960 --> 00:06:44.920
+id, o balance e o created at, então beleza, estamos felizes e contentes, criamos aqui
+
+64
+00:06:44.920 --> 00:06:51.220
+o nosso novo camarada aqui pra gente conseguir salvar esses dados, maravilha?
+
+65
+00:06:51.220 --> 00:06:58.520
+Então pessoal, em tese terminamos essa parte do client, do account db, mas nós temos que
+
+66
+00:06:58.520 --> 00:07:03.640
+criar pelo menos uma basezinha de teste só pra garantir que não vai dar ruim, beleza?
+
+67
+00:07:03.640 --> 00:07:04.920
+Então vamos fazer isso em seguida.
+

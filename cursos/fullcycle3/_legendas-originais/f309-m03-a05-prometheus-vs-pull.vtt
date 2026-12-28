@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.920
+Olá pessoal, tudo bem? No nosso vídeo anterior a gente falou da dinâmica de
+
+2
+00:00:05.920 --> 00:00:11.880
+funcionamento ali entre pull e push, onde o Elastic Stack trabalha de uma
+
+3
+00:00:11.880 --> 00:00:16.720
+forma e o Prometheus trabalha de outra. Então vamos entender um pouco melhor
+
+4
+00:00:16.720 --> 00:00:23.200
+como é que funciona isso aí, dando um pequeno zoom em relação a essa
+
+5
+00:00:23.200 --> 00:00:27.600
+dinâmica com o Prometheus. Maravilha? Então vamos lá.
+
+6
+00:00:27.600 --> 00:00:33.360
+Seguinte, meu povo, vamos lá. No Prometheus eu tenho aí esse cara
+
+7
+00:00:33.360 --> 00:00:38.240
+funcionando, eu tenho a minha aplicação. O Prometheus vai fazer o quê? Ele vai
+
+8
+00:00:38.240 --> 00:00:44.920
+fazer um pull via HTTP. Então olha que loucura, galera, que loucura. Você já
+
+9
+00:00:44.920 --> 00:00:52.000
+imaginou em algum momento que um serviço de monitoramento iria pegar métricas
+
+10
+00:00:52.000 --> 00:00:58.520
+através de HTTP? Então é um pouco estranho a gente começar a pensar porque
+
+11
+00:00:58.520 --> 00:01:04.480
+como que eu vou pegar métricas do MySQL via HTTP? Como que eu vou pegar
+
+12
+00:01:04.480 --> 00:01:13.400
+métricas do sistema operacional via HTTP? E o mais interessante é que no
+
+13
+00:01:13.400 --> 00:01:19.800
+Prometheus a gente configura ele, a gente cria os targets e a gente fala o
+
+14
+00:01:19.800 --> 00:01:27.240
+seguinte, olha, acesse aquela aplicação a cada 15 segundos via HTTP.
+
+15
+00:01:27.240 --> 00:01:31.640
+Então ele vai começar a pegar essa informação a cada 15 segundos, ele vai
+
+16
+00:01:31.640 --> 00:01:36.680
+acessando e vai pegando esse tipo de informação. Wesley, mas como que ele
+
+17
+00:01:36.680 --> 00:01:41.040
+pega essa informação? Como que é o tipo de informação? Como que ele parceia os
+
+18
+00:01:41.040 --> 00:01:47.000
+dados? Então acho que essa é uma dúvida que todo mundo de forma
+
+19
+00:01:47.000 --> 00:01:54.400
+genuína acaba tendo porque é um pouco estranho. Quando inclusive eu, Wesley,
+
+20
+00:01:54.400 --> 00:02:01.160
+ouvi falar pela primeira vez do Prometheus e ouvi falar que ele fica
+
+21
+00:02:01.160 --> 00:02:07.360
+pegando métricas via HTTP, eu juro pra vocês, eu torci o nariz e só segui em
+
+22
+00:02:07.360 --> 00:02:12.960
+frente a estudar esse cara porque todo mundo estava falando nele.
+
+23
+00:02:13.120 --> 00:02:18.160
+Eu segui o hype, galera, porque senão eu não teria ido atrás. Olha como que às
+
+24
+00:02:18.160 --> 00:02:22.480
+vezes a gente tem preconceito em relação a algumas coisas. Então olha só
+
+25
+00:02:22.480 --> 00:02:28.200
+que interessante. A nossa aplicação vai disponibilizar um
+
+26
+00:02:28.200 --> 00:02:34.480
+endpoint chamado barra métric. Não precisa ser especificamente barra métric, mas
+
+27
+00:02:34.480 --> 00:02:40.760
+normalmente acaba virando uma convenção do endpoint. Quando a gente
+
+28
+00:02:40.760 --> 00:02:45.200
+coloca barra métric, a gente já meio que se liga que é um endpoint de consumo do
+
+29
+00:02:45.200 --> 00:02:50.160
+Prometheus. E aí o que acontece, o que a gente faz?
+
+30
+00:02:50.160 --> 00:02:58.800
+Basicamente nós temos que adaptar esse barra métric para um formato que o
+
+31
+00:02:58.800 --> 00:03:06.320
+Prometheus entenda. Então a gente começa a perceber que não é qualquer
+
+32
+00:03:06.320 --> 00:03:10.440
+métrica, não é de qualquer jeito que você vai disponibilizar. Você tem um
+
+33
+00:03:10.440 --> 00:03:16.320
+formato que você vai disponibilizar e esse formato é mais ou menos dessa
+
+34
+00:03:16.320 --> 00:03:22.680
+forma aqui. Olha só que muito louco, galera. E daí você fica pensando, poxa
+
+35
+00:03:22.680 --> 00:03:27.680
+vida, será que vale todo o meu esforço de
+
+36
+00:03:27.680 --> 00:03:33.480
+eu conseguir disponibilizar as minhas métricas nesse formato específico pro
+
+37
+00:03:33.480 --> 00:03:36.280
+Prometheus começar a pegar essas informações?
+
+38
+00:03:36.560 --> 00:03:43.200
+Essa também foi a minha segunda pergunta, depois que eu entendi que a
+
+39
+00:03:43.200 --> 00:03:48.720
+gente tinha que ficar acessando via HTTP, o Prometheus acessa via HTTP, essa
+
+40
+00:03:48.720 --> 00:03:54.640
+URL aí com barra métric no final. E daí eu comecei a perceber que as
+
+41
+00:03:54.640 --> 00:04:01.000
+coisas não funcionam muito dessa forma. Por quê? Porque existe um mecanismo que
+
+42
+00:04:01.000 --> 00:04:07.960
+você consegue pegar informações de MySQL, sistema operacional, NGINX, Oracle,
+
+43
+00:04:07.960 --> 00:04:16.080
+Kubernetes e etc. E deixar isso prontinho, sem praticamente você ter que
+
+44
+00:04:16.080 --> 00:04:21.560
+fazer muita coisa, para que o Prometheus comece a monitorar e pegar as
+
+45
+00:04:21.560 --> 00:04:25.280
+informações nesse formato. Olha só que maneiro, né?
+
+46
+00:04:25.280 --> 00:04:29.840
+Então, quando eu ouvi isso, eu fiquei um pouco mais tranquilo.
+
+47
+00:04:29.840 --> 00:04:36.800
+Aí foi o meu outro grau de preocupação, poxa, e se eu quiser disponibilizar as
+
+48
+00:04:36.800 --> 00:04:41.320
+informações de métricas da minha aplicação, métricas de negócio ou
+
+49
+00:04:41.320 --> 00:04:45.960
+inclusive métricas de performance da minha aplicação, como que eu vou ficar
+
+50
+00:04:45.960 --> 00:04:50.960
+me matando para trabalhar dessa forma? E aí é o outro lado, o Prometheus
+
+51
+00:04:50.960 --> 00:04:56.840
+ele tem, vamos dizer, esse de casa ali, que dá tudo quanto é linguagem de
+
+52
+00:04:56.840 --> 00:05:02.760
+programação, para que ele gere essa informação nesse formato.
+
+53
+00:05:02.760 --> 00:05:08.800
+Então, dentro da sua própria aplicação, você consegue importar bibliotecas
+
+54
+00:05:08.800 --> 00:05:14.000
+específicas do Prometheus e essa biblioteca específica do Prometheus vai
+
+55
+00:05:14.000 --> 00:05:20.160
+conseguir gerar essas informações da forma como o Prometheus entende.
+
+56
+00:05:20.160 --> 00:05:28.040
+Então, isso aí é um ponto extremamente importante e que se você não torcer o
+
+57
+00:05:28.040 --> 00:05:33.240
+nariz, que nem eu torci no começo, já vai te ajudar bastante conforme você vai
+
+58
+00:05:33.240 --> 00:05:38.120
+trabalhando. Maravilha? Então, no nosso próximo vídeo, a gente vai continuar
+
+59
+00:05:38.120 --> 00:05:42.400
+falando um pouco mais sobre esse cara e entender um pouco mais o funcionamento dele.
+
+60
+00:05:42.400 --> 00:05:44.880
+Vamos lá!
+

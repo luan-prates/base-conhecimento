@@ -1,0 +1,562 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.200
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai implementar
+
+2
+00:00:08.200 --> 00:00:14.480
+o nosso método FindAll do VideoGateway, então é um método muito importante porque eu vou
+
+3
+00:00:14.480 --> 00:00:18.120
+ensinar para vocês umas coisas novas que a gente não viu aqui ainda no curso.
+
+4
+00:00:18.120 --> 00:00:25.720
+Então a gente vai passar por queries montadas na mão, que também possuem junto o nosso
+
+5
+00:00:25.720 --> 00:00:27.640
+querido pagination.
+
+6
+00:00:27.640 --> 00:00:36.600
+Eu vou ensinar para vocês a usar as projections do Spring da Toyota PA e uns macetes de SQL
+
+7
+00:00:36.600 --> 00:00:42.040
+também que são bem interessantes, que podem nos ajudar para estes cenários onde a gente
+
+8
+00:00:42.040 --> 00:00:46.640
+tem uma ferramenta de administração para estes cenários.
+
+9
+00:00:46.640 --> 00:00:52.920
+Então bora lá, vamos abrir aqui o nosso querido Default VideoGateway, lá embaixo
+
+10
+00:00:52.920 --> 00:00:58.480
+a gente tem o nosso FindAll e primeiro de tudo a gente vai entrar aqui neste vídeo
+
+11
+00:00:58.480 --> 00:01:03.040
+Search Query e adicionar novos parâmetros de busca.
+
+12
+00:01:03.040 --> 00:01:08.600
+O padrão que a gente viu trabalhando até agora é o Terms, mas além disso a gente
+
+13
+00:01:08.600 --> 00:01:14.520
+quer buscar por outras coisas, eu vou ensinar para vocês como incluir outras coisas como
+
+14
+00:01:14.520 --> 00:01:17.760
+por exemplo um relacionamento com uma outra entidade.
+
+15
+00:01:17.760 --> 00:01:24.040
+Então eu quero buscar todos os vídeos da categoria X, então todos os vídeos da categoria
+
+16
+00:01:24.040 --> 00:01:28.240
+com o gênero tal, ou mesclado, tudo junto, então eu vou mostrar para vocês como fazer
+
+17
+00:01:28.240 --> 00:01:29.240
+isso aqui agora.
+
+18
+00:01:29.240 --> 00:01:35.240
+Para a gente conseguir a gente precisa receber no Video Search Query novos parâmetros, então
+
+19
+00:01:35.240 --> 00:01:52.240
+a gente vai receber um set de Cast Member ID, vamos receber Category ID, e vamos receber
+
+20
+00:01:52.240 --> 00:02:03.960
+também o Genre ID, então Genre ID, só na verdade para simplificar o nome vamos chamar
+
+21
+00:02:03.960 --> 00:02:13.960
+de Cast Members, Categories e Genres, já dá para entender a tipificação de ID já
+
+22
+00:02:13.960 --> 00:02:18.400
+está ali na nossa classe, então isso aqui já é o suficiente.
+
+23
+00:02:18.400 --> 00:02:23.880
+Ok, então adicionamos novos parâmetros ali, antes de continuar a fazer o método, lembra
+
+24
+00:02:23.880 --> 00:02:32.000
+que eu falei para vocês do Projection, então o que significa essa Projection, é basicamente
+
+25
+00:02:32.000 --> 00:02:41.280
+a gente devolver uma projeção, uma pequena View dos dados e não o dado inteiro, então
+
+26
+00:02:41.280 --> 00:02:46.800
+a gente por isso vamos mudar a nossa assinatura da nossa interface aqui, depois a gente vai
+
+27
+00:02:46.800 --> 00:02:52.920
+ter que mudar uns métodos também, uns testes, mas hoje basicamente o nosso Pagination,
+
+28
+00:02:52.920 --> 00:03:00.640
+nosso Find All aqui, ele devolve um Pagination de vídeo, e vídeo é o nosso agregado raiz,
+
+29
+00:03:00.640 --> 00:03:10.000
+e o nosso agregado raiz ele tem muita informação, se a gente for buscar toda essa informação
+
+30
+00:03:10.000 --> 00:03:15.280
+toda vez que faz uma listagem de vídeo, a gente vai levantar muito dado do banco, e
+
+31
+00:03:15.280 --> 00:03:20.760
+nunca vai ser utilizado, se você já conheceu alguma listagem de algum lugar onde você
+
+32
+00:03:20.760 --> 00:03:25.480
+vê todas as informações numa listagem, é difícil, não existe, normalmente a gente
+
+33
+00:03:25.480 --> 00:03:29.880
+vê o nome, vê algumas informações básicas, e aí você entra para ver o detalhe inteiro
+
+34
+00:03:29.880 --> 00:03:35.000
+daquilo, então é isso que a gente vai fazer, então vamos ver aqui no vídeo, no nosso
+
+35
+00:03:35.000 --> 00:03:42.920
+Domain, e vamos criar um novo, a gente vai criar um novo Record aqui, vamos criar um
+
+36
+00:03:42.920 --> 00:03:53.860
+Class, um Java Class do tipo Record chamado Video Preview, que serão algumas informações
+
+37
+00:03:53.860 --> 00:04:05.380
+básicas do nosso vídeo, que a gente pode colocar aqui, vamos colocar, vamos colocar
+
+38
+00:04:05.380 --> 00:04:12.380
+aqui então no nosso Video Preview, String ID, ou melhor, a gente até pode colocar aqui
+
+39
+00:04:12.380 --> 00:04:17.900
+o Video ID para ficar coeso com o nosso Domain Driven Design, então a gente está retornando
+
+40
+00:04:17.900 --> 00:04:32.460
+o Video ID aqui, a gente vai devolver aqui também um String Description, então a descrição,
+
+41
+00:04:32.460 --> 00:04:52.140
+o Title, vamos devolver um Instant Created At, e vamos devolver um Updated At, show de
+
+42
+00:04:52.140 --> 00:05:04.060
+bola. Nesse caso, ao invés de usar o Video ID, ou na verdade, a gente vai utilizar uma
+
+43
+00:05:04.060 --> 00:05:12.900
+String ID, porque depois vai ser mais fácil para a gente converter da Projection direto
+
+44
+00:05:12.900 --> 00:05:19.060
+para essa nossa classe, sem ter que ficar depois construindo um outro pojo que seria
+
+45
+00:05:19.060 --> 00:05:25.700
+o Video ID de fato, então vamos deixar como String. Aqui na listagem, no Find All, a gente
+
+46
+00:05:25.700 --> 00:05:35.980
+vai mudar, a gente vai retornar o Video Preview, vamos aqui mudar, colocar esse cara aqui,
+
+47
+00:05:35.980 --> 00:05:41.580
+beleza, agora está compliance, show de bola. Agora sim, com o nosso Video Preview criado
+
+48
+00:05:41.580 --> 00:05:46.220
+e com os nossos parâmetros aqui incluídos, a gente pode começar a implementar o nosso
+
+49
+00:05:46.220 --> 00:05:52.580
+método. Então, bora lá, assim como os outros, a gente vai começar criando um Page
+
+50
+00:05:52.580 --> 00:06:07.180
+Request, então vamos colocar aqui aQuery.page, aQuery.perPage, aqui vai ser sortBy, sort.direction.fromString,
+
+51
+00:06:07.180 --> 00:06:18.020
+aQuery.direction e aQuery.sort, show de bola, então finalVarPage, legal. Com a nossa
+
+52
+00:06:18.020 --> 00:06:27.860
+Page criada, a gente vai chamar o nosso Repository no nosso método Find All aqui, só que é
+
+53
+00:06:27.860 --> 00:06:32.620
+um método novo, é um método que a gente vai criar para servir ao nosso propósito,
+
+54
+00:06:32.620 --> 00:06:39.140
+dessa vez a gente não vai usar o Specification e eu vou explicar o porquê. Vamos colocar
+
+55
+00:06:39.140 --> 00:06:57.960
+aqui os parâmetros então, aQuery.terms, aQuery.castMembers, aQuery.categories, aQuery.genres e o nosso
+
+56
+00:06:57.960 --> 00:07:07.880
+querido Page. Ainda não acabou, a gente vai fazer um tratamento aqui nesses caras, mas
+
+57
+00:07:07.880 --> 00:07:13.800
+antes vamos implementar esse nosso método, vamos implementar ele, e ele vai devolver
+
+58
+00:07:13.800 --> 00:07:26.400
+aqui, finalVar, actualPage, igual a esse cara, e vamos criar aqui então, createMethod, beleza,
+
+59
+00:07:26.400 --> 00:07:37.040
+é isso aí. Aqui vai ser uma List, um Page de Video Preview. Show de bola, deixa eu quebrar
+
+60
+00:07:37.040 --> 00:07:55.080
+os parâmetros aqui para vocês poderem ver com mais facilidade. E esse aqui é um Pageable.
+
+61
+00:07:55.080 --> 00:08:02.280
+Esse cara aqui, a gente vai colocar uma annotation nele, chamada arrobaParam, para dizer qual
+
+62
+00:08:02.280 --> 00:08:10.200
+parâmetro é o nome desse cara aqui. E aí a gente vai usar o próprio nome dele mesmo,
+
+63
+00:08:10.200 --> 00:08:24.800
+então, castMembers, terms, categories e genres. O Page não precisa. Então é com esse identificador
+
+64
+00:08:24.800 --> 00:08:30.520
+que a gente vai associar, fazer uma referência aos parâmetros que estão chegando aqui. E
+
+65
+00:08:30.600 --> 00:08:36.200
+aqui, na verdade, precisa ser string. Então depois a gente vai ter que converter esse cara ainda para
+
+66
+00:08:36.200 --> 00:08:43.120
+string. Legal. Agora, já que a gente não vai usar a specification, a gente vai montar uma query na
+
+67
+00:08:43.120 --> 00:08:48.840
+mão aqui, e é essa query que o Spring vai usar para fazer a busca no banco e também ter como
+
+68
+00:08:48.840 --> 00:08:54.760
+base para a paginação. Então como é que a gente faz isso? A gente vai anotar ele com um arrobaQuery,
+
+69
+00:08:55.760 --> 00:09:03.960
+e aí a gente vai colocar aqui, dividir, ele vai identar para cá aqui, não tem problema. Então
+
+70
+00:09:03.960 --> 00:09:13.680
+vamos aqui montar o nosso SQL Statement, mas usando o HQL, que é o SQL Statement do Hibernate. Então
+
+71
+00:09:13.680 --> 00:09:22.440
+bora lá. Select, igual a gente já conhece, e aqui vem o primeiro truque. New. Vamos colocar o caminho
+
+72
+00:09:22.440 --> 00:09:31.200
+inteiro relativo do nosso project que a gente quer criar. Então, new, conf, cycle, domain,
+
+73
+00:09:31.200 --> 00:09:39.240
+pá, pá, pá, aqui, e fecha e abre como se fosse instanciar de fato essa classe. E aí a gente vai
+
+74
+00:09:39.240 --> 00:09:43.760
+quebrar uma linha aqui, e aqui dentro a gente vai colocar os parâmetros. Mas já, já a gente põe.
+
+75
+00:09:44.760 --> 00:10:05.160
+Então, select from video v, join v.castmembers, e a gente vai chamar de members, quebra a linha,
+
+76
+00:10:05.320 --> 00:10:15.240
+join v.esses caras aqui tem que dar match com o nome da propriedade na classe. Então tem aqui
+
+77
+00:10:15.240 --> 00:10:26.280
+castmembers. O próximo é categories. E aí depois a gente também vai ter o join v.genres. Então vamos
+
+78
+00:10:26.280 --> 00:10:40.120
+colocar join v.genres. Perfeito. Todos os joins aqui feitos. Pronto. Vídeo, join, join, join. Agora
+
+79
+00:10:40.120 --> 00:10:46.840
+vem o nosso where clause. Então, where, abre parênteses e fecha parênteses. A gente vai fazer
+
+80
+00:10:46.840 --> 00:10:57.960
+algumas funções aqui. Terms is null, or, e aí parênteses de novo, quer dizer, esse parênteses nem
+
+81
+00:10:57.960 --> 00:11:10.840
+precisa, né? Or, upper, v.title, like, dois pontos, terms. Tá vendo aqui que a gente usou o mesmo
+
+82
+00:11:10.840 --> 00:11:15.760
+identificador que esse daqui? É justamente para fazer referência para este valor passado por
+
+83
+00:11:15.760 --> 00:11:23.040
+exemplo. E por que tem esse is null? Porque se o term vier nulo, eu quero ignorar esse critério, né? Eu
+
+84
+00:11:23.040 --> 00:11:29.200
+quero ignorar essa função. Então se ele vier nulo, isso aqui vai dar true, e aí ele vai passar para um
+
+85
+00:11:29.200 --> 00:11:36.800
+próximo, tá? Então ele vai dar positivo. Se não vier nulo, a gente vai cair nesse aqui, que é o upper do
+
+86
+00:11:36.800 --> 00:11:48.080
+title, fazer sentido, like, com o valor que a gente está passando aqui. Bacana? End, a mesma coisa, quer dizer,
+
+87
+00:11:48.080 --> 00:12:01.760
+muda um pouco, mas o mesmo truquezinho aqui, cast members is null, or, members, então é este cara aqui,
+
+88
+00:12:01.760 --> 00:12:16.240
+members.id.castMemberId, quem que é esse cara aqui? É a sequência da nossa propriedade, então castMembers,
+
+89
+00:12:16.240 --> 00:12:22.720
+se a gente entrar aqui nele, ele tem a propriedade id, se a gente entrar aqui, ele tem a propriedade castMemberId.
+
+90
+00:12:22.720 --> 00:12:31.120
+É esse caminho que a gente tem que trilhar aqui, para que a gente fale, ó, eu quero que este id dê match com aquele de lá,
+
+91
+00:12:31.120 --> 00:12:42.960
+ou seja, que este id aqui esteja in, dentro da minha listagem de castMembers.
+
+92
+00:12:45.520 --> 00:12:54.320
+Vamos fazer o próximo aqui, end, quebra uma linha, e vamos já adiantar o próximo aqui, end, quebra uma linha,
+
+93
+00:12:54.400 --> 00:13:08.880
+porque não vai mudar, né, então, categories, genres, e a gente vai mudar estes caras aqui, então, categories, genres,
+
+94
+00:13:08.880 --> 00:13:19.920
+e aí, categories, vamos lá consultar, né, vamos ver do genre primeiro, id, genreId, então é este aqui, genreId,
+
+95
+00:13:20.000 --> 00:13:32.400
+e categoria, categoriesId, categoriaId, então, aqui, categoriaId, ou seja, como é que ficou então?
+
+96
+00:13:33.360 --> 00:13:39.760
+Select, pá, pá, pá, a gente vai preencher este cara aqui agora, from video, join, join, join, né, tem que fazer estes joins
+
+97
+00:13:39.760 --> 00:13:54.000
+para gerar este identificador, para que a gente possa usar ele aqui embaixo, where term is nulo, ou ele faz sentido com o que foi digitado, né,
+
+98
+00:13:55.120 --> 00:14:04.640
+se não veio nada, ele vai dar true, vai para o próximo, ah, veio castMember, não veio, então ele é nulo, vai dar true, vai para o próximo,
+
+99
+00:14:04.720 --> 00:14:15.840
+veio categoria, não veio, então ele é nulo, vai dar true, e próximo, veio gênero, não, não, então vai dar true, e aí é como se ele ignorasse o nosso where,
+
+100
+00:14:15.840 --> 00:14:26.000
+né, porque vai dar simplesmente tudo true. Do contrário, se vier populado, ele vai verificar, tá, então, de acordo com os membros,
+
+101
+00:14:26.000 --> 00:14:35.840
+o id do castMember tá dentro desta lista aqui que eu tô passando, se tiver, eu quero que traga ele, e assim a gente consegue montar uma query meio dinâmica
+
+102
+00:14:35.840 --> 00:14:46.000
+através destes truques de SQL aqui. Bacana, né? Então, agora a gente vai preencher apenas este cara que tá faltando, então, ponto v.id,
+
+103
+00:14:46.960 --> 00:14:59.440
+s.id, v.title, s.title, é importante este s para que seja nomeado este cara e faça o bind com o nosso construtorzinho,
+
+104
+00:15:00.320 --> 00:15:18.480
+v.description, v.createdAt, v.updatedAt, show de bola.
+
+105
+00:15:20.240 --> 00:15:27.120
+Perfeito, então, agora você pode estar se perguntando, né, ah, só aqui, Gabriel, mas por que que a gente teve que criar um findJS específico
+
+106
+00:15:27.200 --> 00:15:36.160
+para retornar este cara e montar esta query na mão, por que que a gente não usou specification para isso? E a resposta é porque atualmente existe uma issue,
+
+107
+00:15:36.160 --> 00:15:54.960
+existe um problema com o Spring dele usar o specification com o nosso querido projection, com o nosso querido pageable,
+
+108
+00:15:54.960 --> 00:16:06.320
+ele tá com um certo problema em usar estes três caras e desfiralizar o que veio do banco para o nosso querido projection que é o v.preview.
+
+109
+00:16:06.320 --> 00:16:14.160
+Então, para não ter que ficar fazendo umas maracutaias muito grandes com o specification, é mais fácil a gente montar a query na mão desta forma,
+
+110
+00:16:14.160 --> 00:16:24.160
+que é uma query mais segura e a gente garante que ele vai retornar um dado performático aqui, vai ser uma query mais performática do que poderia ter sido gerada automática.
+
+111
+00:16:24.160 --> 00:16:34.560
+Então, é uma maneira muito segura. E um outro ponto importante é que este cara, este v.preview, eu montei ele como um record class, mas ele poderia ser uma interface,
+
+112
+00:16:34.560 --> 00:16:44.960
+também funciona. Eu prefiro a record class, porque a record class a gente pode especificar aqui e construir ela com base nos parâmetros que a gente seleciona da query,
+
+113
+00:16:45.280 --> 00:16:52.720
+diferente de quando é com interface, que ele busca todos os dados para depois fazer um bind com aquela interface.
+
+114
+00:16:52.720 --> 00:16:59.520
+Então, assim tende a ser mais performático e menos erro prone, tende menos a erro.
+
+115
+00:16:59.520 --> 00:17:09.760
+Legal? Beleza. Então, já estamos chamando o nosso find all aqui, agora, claro, a gente precisa converter estes caras.
+
+116
+00:17:10.160 --> 00:17:23.360
+Então, primeiro de tudo, aqui a gente vai usar o nosso querido like. Então, lembra que a gente tem até o specification útil, like aqui, a gente vai montar um outro cara.
+
+117
+00:17:23.360 --> 00:17:32.960
+Vamos fazer o seguinte, vamos aqui, em vez de usar só o specification útil, a gente vai usar aqui, SQLUtils, vamos criar um SQLUtils.
+
+118
+00:17:33.360 --> 00:17:50.560
+Então, como a gente já sabe, vamos tornar essa classe como uma classe útils mesmo, que é tornar ela inextensível e com o construtor privado para enfatizar que ela não possa ser extensida, não possa ser estendida.
+
+119
+00:17:50.720 --> 00:18:06.720
+Vamos trazer esse like aqui para cá e vamos deixá-lo público. E além disso, a gente vai também fazer uma verificação marota aqui, if igual igual a null, return null mesmo.
+
+120
+00:18:06.720 --> 00:18:13.520
+Então, se for nulo, vai retornar nulo, a gente não tem nenhum null pointer ou algum comportamento inesperado.
+
+121
+00:18:13.680 --> 00:18:29.680
+E aqui a gente pode matar e a gente vai simplesmente passar SQLUtils.like. Show de bola! E esse like a gente também vai usar aqui. Bacana!
+
+122
+00:18:29.840 --> 00:18:45.840
+Agora, a gente tem que tratar estes caras aqui. Estes caras aqui, a gente basicamente precisa converter eles para o nosso querido string, porque eles tem CastMemberId, CategoryId e GeneraId.
+
+123
+00:18:46.000 --> 00:18:50.000
+Então, vamos convertê-los para string.
+
+124
+00:18:50.160 --> 00:19:18.160
+Então, eu criei um método toString aqui, ele vai passar... Cadê? CastMember é o primeiro, então ele vai receber um set de identifier, final, ids, e aí vai ser ids.string.map, getValue.toSet.
+
+125
+00:19:18.320 --> 00:19:28.320
+E vai retornar aqui um set de string, qualquer coisa que estende os identifiers, na verdade.
+
+126
+00:19:30.320 --> 00:19:42.320
+E tem uma outra coisa que é o seguinte, vamos fazer uma verificação. Se id id for igual a nulo, retorna nulo.
+
+127
+00:19:42.480 --> 00:20:00.480
+Se não, se, vamos colocar aqui um else, if ids ids isEmpty, retorna nulo também. E é claro que a gente pode simplificar este cara.
+
+128
+00:20:00.640 --> 00:20:16.640
+Se for igual a nulo ou for empty, vai retornar nulo. Por que vai retornar nulo? Porque lembra que a gente colocou lá na query isNull? Então precisa ser nulo.
+
+129
+00:20:16.800 --> 00:20:28.800
+Se ele for nulo, retorna nulo. Se ele estiver vazio, ao invés de retornar um array vazio, a gente vai retornar nulo. Para que ele não dê problema na busca.
+
+130
+00:20:28.960 --> 00:20:38.960
+Então, basicamente isso. E aí a gente simplesmente vai passar esse cara para os outros também.
+
+131
+00:20:38.960 --> 00:20:44.960
+E aí agora a gente pode retornar o nosso pagination. Então vamos instanciar ele aqui.
+
+132
+00:20:45.120 --> 00:20:57.120
+ActualPage.GetNumber, ActualPage.GetSize, ActualPage.TotalElements, ActualPage.ToList.
+
+133
+00:20:57.280 --> 00:21:09.280
+E é isso. Muito bacana. Fizemos o nosso FineJowl performático, seguro. Aprendemos a colocar projection, que é uma excelente garantia.
+
+134
+00:21:09.280 --> 00:21:25.280
+Não só contra queries mal feitas, mas também contra LazyFetch Initialization do próprio Hibernate, que basicamente ele traz a entidade e ele não traz a listagem que tem o relacionamento.
+
+135
+00:21:25.440 --> 00:21:31.440
+Então, quando ele faz as queries do relacionamento, ele precisa fazer um outro SELECT que você precisa fazer um GET na propriedade.
+
+136
+00:21:31.440 --> 00:21:37.440
+Quando você der a video.getCategories, aí sim que ele vai fazer um SELECT por trás dos panos para devolver as categorias.
+
+137
+00:21:37.440 --> 00:21:43.440
+Então, dessa forma, não preciso nem me preocupar com isso, porque a query já está sendo feita lá e já está vindo todo o resultado formatado bonitinho.
+
+138
+00:21:43.440 --> 00:21:47.440
+Então, é só benesses.
+
+139
+00:21:47.600 --> 00:21:59.600
+Bom, é isso. Espero que vocês tenham gostado. Vejo vocês nas próximas aulas, onde a gente vai fazer os testes agora e tem bastante coisa pra gente fazer.
+
+140
+00:21:59.600 --> 00:22:01.600
+Um abraço!
+

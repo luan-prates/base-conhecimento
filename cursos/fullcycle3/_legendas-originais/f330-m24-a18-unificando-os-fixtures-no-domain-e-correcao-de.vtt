@@ -1,0 +1,554 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.200
+Olá, sejam todos muito bem-vindos a mais uma aula, e na aula de hoje, a gente vai fazer
+
+2
+00:00:07.200 --> 00:00:15.200
+um pequeno refactor, ou melhor, a gente vai simplificar algo que está, digamos, um pouco
+
+3
+00:00:15.200 --> 00:00:21.080
+ruimzinho, porque está multiplicado entre todos os packages e deveria estar unificado
+
+4
+00:00:21.080 --> 00:00:28.960
+em um lugar só, que são as classes de fixture, perfeito?
+
+5
+00:00:28.960 --> 00:00:31.320
+Então, o que a gente vai fazer nessa aula?
+
+6
+00:00:31.320 --> 00:00:40.240
+Hoje a gente tem um fixture em Domain, um fixture em Application e um fixture em Infrastructure.
+
+7
+00:00:40.240 --> 00:00:46.040
+A gente vai simplificar e vamos deixar apenas o fixture de Domain, e vamos unificar tudo
+
+8
+00:00:46.040 --> 00:00:51.480
+do Domain e vamos usar o do Domain nos outros pacotes, através de uma configuração extra
+
+9
+00:00:51.480 --> 00:00:54.760
+que a gente vai fazer no build.gradle de cada um deles.
+
+10
+00:00:54.760 --> 00:01:02.840
+Então, antes de ir para o bora lá, de fato, eu me lembrei que a gente já tem lá no Domain
+
+11
+00:01:02.840 --> 00:01:10.560
+uma classe que é CollectionUtils.ToString, se não me engano, vamos dar uma olhada aqui,
+
+12
+00:01:10.560 --> 00:01:20.960
+lá no Domain a gente já tem esse CollectionUtils.MapTo, por exemplo, então, ao invés de ter um ToString
+
+13
+00:01:20.960 --> 00:01:26.880
+aqui, seria interessante a gente justamente usar esse MapTo, vocês não acham?
+
+14
+00:01:26.880 --> 00:01:34.120
+Então, vamos fazer o seguinte, vamos refatorar esse carinha aqui para este cara somado de
+
+15
+00:01:34.120 --> 00:01:44.440
+um outro cara que é o seguinte, opa, eu vou criar aqui um outro cara que é public static
+
+16
+00:01:44.440 --> 00:02:02.120
+set de T, que vai ser qualquer tipo, e vai se chamar null if empty, e aí ele vai receber
+
+17
+00:02:02.120 --> 00:02:19.440
+justamente um set de T aqui, vales, que é basicamente if vales == null ou vales.isempty,
+
+18
+00:02:19.440 --> 00:02:31.920
+return null, do contrário, return vales, perfeito, e show de bola.
+
+19
+00:02:31.920 --> 00:02:36.160
+Então, a gente vai usar uma combinação destes dois caras, inclusive esse cara aqui
+
+20
+00:02:36.160 --> 00:02:44.200
+a gente pode colocar aqui, que é o seguinte, se a lista for igual a nula, ela vai retornar
+
+21
+00:02:44.200 --> 00:02:48.120
+null aqui logo de cara, então, isso aqui é uma validação importante que sempre
+
+22
+00:02:48.120 --> 00:02:52.640
+precisa ter, se for nula, ela vai retornar null, se não, pode dar um null pointer aí,
+
+23
+00:02:52.640 --> 00:02:53.640
+então, perfeito.
+
+24
+00:02:53.640 --> 00:02:58.400
+Agora, a gente vai usar esse cara, como que a gente vai usar esse cara?
+
+25
+00:02:58.400 --> 00:03:04.000
+A ordem dos fatores não vai alterar o produto, então, poderia ser nulls for empty e depois
+
+26
+00:03:04.000 --> 00:03:15.240
+o map2 ou o map2, então, vamos fazer o importo estático dele aqui, map2 e query.castmembers,
+
+27
+00:03:15.240 --> 00:03:28.920
+e aí identifiers.getValue, e aí o junto usar o null, null if empty, e aí estes dois
+
+28
+00:03:28.920 --> 00:03:38.360
+caras aqui substituem estes caboclos aqui, este aqui é categorias, e este aqui é genres,
+
+29
+00:03:38.360 --> 00:03:45.600
+e aí a gente não precisa mais deste método aqui, show de bola, bacanudo né, então null
+
+30
+00:03:45.600 --> 00:03:56.920
+if empty, map2, e é isso, beleza, então vamos agora para o fixture, o que que a gente
+
+31
+00:03:56.920 --> 00:04:03.360
+vai fazer primeiro de tudo, vamos lá no domain, a gente vai lá no domain, e a gente
+
+32
+00:04:03.360 --> 00:04:09.400
+vai mexendo build.gradle aqui no domain, hoje a gente tem apenas isso, a gente vai incluir
+
+33
+00:04:09.400 --> 00:04:16.320
+aqui uns caras a mais, que é o seguinte, a gente vai incluir uma closure de configurations,
+
+34
+00:04:16.320 --> 00:04:22.920
+dentro dele a gente vai criar uma closure chamada testclasses, que aí esse cara a gente
+
+35
+00:04:22.920 --> 00:04:36.800
+vai simplesmente, aqui dentro colocar uma chamada para o método chamado extendsFromTestImplementation,
+
+36
+00:04:36.800 --> 00:04:46.600
+legal, além disso a gente vai criar aqui uma nova task, task chamada testjar, que era do
+
+37
+00:04:46.600 --> 00:05:05.120
+tipo jar, e esse cara ele vai ter um ArchiveClassifier.setTest, então é basicamente a pastinha test que
+
+38
+00:05:05.120 --> 00:05:13.040
+a gente tem aqui no nosso projeto, e também vamos falar aqui o from, qual é o código
+
+39
+00:05:13.040 --> 00:05:26.440
+fonte, sourcesets.test.output, então do output da pasta test depois de compilado,
+
+40
+00:05:26.440 --> 00:05:38.280
+e aí a gente vai criar um outro cara aqui chamado artifacts, testclasses, e aí para
+
+41
+00:05:38.280 --> 00:05:46.000
+gerar as classes de teste a gente vai chamar o testjar que a gente criou ali em cima, vamos
+
+42
+00:05:46.000 --> 00:05:54.240
+dar um sync aqui nele, para atualizar o nosso build.gradle, e estamos prontos, o nosso pacote
+
+43
+00:05:54.240 --> 00:06:01.960
+do domain passou a exportar as suas classes de teste para quem o importar.
+
+44
+00:06:01.960 --> 00:06:09.120
+E agora como que a gente importa essas classes de teste? Muito simples, a gente vem no application,
+
+45
+00:06:09.120 --> 00:06:17.000
+ou em todo lugar que a gente quiser consumir, e a gente vai trazer aqui um novo cara, vamos
+
+46
+00:06:17.000 --> 00:06:22.680
+tirar o javafaker, a gente não precisa mais do javafaker aqui, e a gente vai trazer o
+
+47
+00:06:22.680 --> 00:06:33.040
+testimplementation, project, assim como a gente fez com este cara aqui em cima, a gente
+
+48
+00:06:33.040 --> 00:06:43.840
+vai trazer ele aqui embaixo também, então project, path, dois pontos string, dois pontos
+
+49
+00:06:43.840 --> 00:06:53.320
+domain, então o path é o nosso submódulo do gradle chamado domain, e configuration,
+
+50
+00:06:53.320 --> 00:07:04.120
+sem o s no final, configuration, dois pontos testclass, apontando para aquela task que
+
+51
+00:07:04.120 --> 00:07:10.600
+a gente acabou de configurar, não é para task não, para o surfset que a gente acabou
+
+52
+00:07:10.600 --> 00:07:17.600
+de configurar. Legal, então agora, se a gente for ver aqui no application, por exemplo,
+
+53
+00:07:17.600 --> 00:07:25.400
+vamos ver um teste, vamos entrar aqui em video, create aqui, esse cara, ele tem acesso ao fixture
+
+54
+00:07:25.400 --> 00:07:31.280
+aqui, vamos ver onde ele usa o fixture, usa aqui, se a gente chamar fixture aqui e auto
+
+55
+00:07:31.280 --> 00:07:45.800
+implement, cadê? Ah tá, aqui acho que faltou dar um sync geralzão, beleza, vamos usar
+
+56
+00:07:45.800 --> 00:07:54.040
+aqui fixture, deixa eu ver se ele, deixa eu tirar o import aqui, que às vezes ele pode
+
+57
+00:07:54.040 --> 00:08:09.320
+estar atrapalhando. Ah, perfeito, na verdade, o que acontece? Lá no domain em si, a gente
+
+58
+00:08:09.320 --> 00:08:16.160
+não tem o fixture ainda, cadê? Exato, a gente não tem fixture aqui ainda, por isso
+
+59
+00:08:16.160 --> 00:08:21.200
+que não estamos conseguindo importar, por isso que a gente vai levar para lá o fixture
+
+60
+00:08:21.200 --> 00:08:26.080
+que está aqui no application, eu vou com o comando de C, eu vou copiar esse cara e
+
+61
+00:08:26.080 --> 00:08:38.200
+vou trazer aqui para baixo, fixture colar, perfeito, vamos deixar aqui, e para cá a
+
+62
+00:08:38.200 --> 00:08:42.760
+gente precisa trazer o faker também, porque não tinha, eu esqueci que não tinha, então
+
+63
+00:08:42.760 --> 00:08:47.120
+a gente, vamos vir aqui, deixa eu ver aqui se tem o faker, aqui ó, aqui tem o faker,
+
+64
+00:08:47.280 --> 00:08:54.760
+então vamos levar esse cara lá para o domain, opa, estou no application, vamos levar esse
+
+65
+00:08:54.760 --> 00:09:03.280
+cara aqui para o build.grad do domain, agora sim, e a gente vai precisar do wavr também,
+
+66
+00:09:03.280 --> 00:09:06.720
+porque a gente acabou usando o wavr em algumas coisas aqui, por exemplo, então a gente vai
+
+67
+00:09:06.720 --> 00:09:11.280
+precisar do wavr no domain também, então deixa eu copiar esse cara, vamos levar até
+
+68
+00:09:11.280 --> 00:09:20.320
+o domain também, agora sim, vamos dar um sync, vamos ver se essa classe parou de quebrar,
+
+69
+00:09:20.320 --> 00:09:25.720
+parou de quebrar, show de bola, agora a gente simplesmente pode vir aqui e dar um delete
+
+70
+00:09:25.720 --> 00:09:30.560
+nessa classe, porque a gente não vai precisar mais dela, agora, voltando para o nosso prático
+
+71
+00:09:30.560 --> 00:09:36.760
+aqui, se a gente for importar, agora sim, está vendo, o fixture do domain, a gente pode importar
+
+72
+00:09:36.760 --> 00:09:42.400
+esse cara, e aí tudo se resolve novamente, com exceção de que não tem mais esse cara
+
+73
+00:09:42.400 --> 00:09:43.400
+daqui.
+
+74
+00:09:43.400 --> 00:09:51.280
+Eu vou fazer o seguinte, para ficar mais fácil, a gente vai fazer um replace all aqui para
+
+75
+00:09:51.280 --> 00:10:01.560
+já substituir todo esse cara, replacing files, vou colar aqui para qual que deve ir, e vou
+
+76
+00:10:01.560 --> 00:10:07.280
+colar aqui o que eu quero substituir, eu quero substituir todos esses imports de fixture
+
+77
+00:10:07.280 --> 00:10:17.840
+do application por imports de fixture do domain, então replace all, replace sem medo, beleza,
+
+78
+00:10:17.840 --> 00:10:25.760
+vamos ver se ele fez de fato um replace, vamos entrar algum cara aqui, acho que o castmember
+
+79
+00:10:25.760 --> 00:10:33.240
+usa em algum momento, fixture, perfeito, então agora sim já está sendo usado o nosso cara,
+
+80
+00:10:33.240 --> 00:10:38.840
+a mesma coisa a gente deve fazer lá para o de infra, o de infra se não me engano ele
+
+81
+00:10:38.840 --> 00:10:47.120
+também já tem um fixture aqui, um fixturezinho bem simples, então eu vou apagar esse cara,
+
+82
+00:10:47.120 --> 00:10:57.120
+a gente vai tirar o faker daqui e importar o nosso project domain aqui como um testclass
+
+83
+00:10:57.120 --> 00:11:03.520
+para usar o fixture dele, então deixa eu dar um, beleza, já deu um sync geral, vamos
+
+84
+00:11:03.520 --> 00:11:13.080
+ver aqui onde a gente está usando fixture, que ficava em infrastructure, vamos buscar
+
+85
+00:11:13.080 --> 00:11:19.400
+só por fixture que der é mais fácil, beleza, aqui, deixa eu copiar esse cara, e a gente
+
+86
+00:11:19.400 --> 00:11:27.720
+vai dar um replace aqui também, então cadê, replacing files, tudo que era esse vai virar
+
+87
+00:11:27.720 --> 00:11:42.280
+este do domain, então replace all, beleza, e aqui é castmembers com s, para o plural,
+
+88
+00:11:42.280 --> 00:11:45.400
+deixa eu ver onde está esse cara, porque daí a gente vai ter que corrigir provavelmente
+
+89
+00:11:45.400 --> 00:11:55.400
+todos os lugares aqui, então aqui é com s, aqui, vamos copiar, já editar os dois de
+
+90
+00:11:55.400 --> 00:12:10.640
+uma vez, s, aqui também s, create, selecionar todos esses casos de uma vez, s, beleza, vamos
+
+91
+00:12:10.640 --> 00:12:21.360
+ver se tem algum outro lugar que tenha castmember, ponto, update castmember, esse cara aqui precisa
+
+92
+00:12:21.360 --> 00:12:29.720
+de s também, legal, vamos rodar o teste dessa camada aqui, para ver se tem algum lugar
+
+93
+00:12:29.720 --> 00:12:36.200
+quebrando, porque daí se estiver quebrando ele já informa logo de cara, perfeito, então
+
+94
+00:12:36.200 --> 00:12:41.720
+lá no application está quebrando porque o video list output está como para receber
+
+95
+00:12:41.720 --> 00:12:55.760
+do vídeo, mas na verdade ele vai receber de video preview, esse cara ele agora é um
+
+96
+00:12:55.760 --> 00:13:20.040
+record, então description, created yet, updated yet, beleza, vamos rodar o teste de novo,
+
+97
+00:13:20.040 --> 00:13:26.640
+bom se ainda não deu um probleminha de build, deu sim, então para todas essas classezinhas
+
+98
+00:13:26.640 --> 00:13:39.080
+aqui a gente está importando isso aqui, vamos fazer o mesmo, replacing files disso para
+
+99
+00:13:39.080 --> 00:13:50.160
+isso aqui, castmembers, não, na verdade ao invés de fazer um replace esse cara aqui
+
+100
+00:13:50.160 --> 00:14:02.280
+é mais difícil, então a gente vai trazer, vamos um a um corrigindo esse cara aqui, porque
+
+101
+00:14:02.280 --> 00:14:07.080
+corrigir esse import estático é mais chato, e eu acho que nem todos estão com esse import
+
+102
+00:14:07.080 --> 00:14:13.960
+estático, a maioria está assim, só com o problema do S no final aqui, então a gente
+
+103
+00:14:13.960 --> 00:14:29.360
+vai corrigindo eles aqui, esse aqui tem vários, seleciona tudo, põe um S no final, esse aqui
+
+104
+00:14:29.360 --> 00:14:38.000
+também tem vários, seleciona tudo, põe um S no final, e mock dsl, mock dsl não tem
+
+105
+00:14:38.000 --> 00:14:45.240
+nada, então vamos rodar o teste de novo, e é assim galera, refactor em projeto normalmente
+
+106
+00:14:45.240 --> 00:14:49.360
+é assim, principalmente quando você muda algum nome, muda algum import, muda alguma
+
+107
+00:14:49.360 --> 00:14:55.640
+classe, normalmente a própria IDE ela já corrige sozinha muita coisa, mas nem tudo
+
+108
+00:14:55.640 --> 00:14:59.360
+são flores, então a gente tem que aprender a lidar com esses refactores e saber mexer
+
+109
+00:14:59.360 --> 00:15:03.960
+na mão aquilo que a gente acabou de modificar, então os testes daquele cara funcionou, vamos
+
+110
+00:15:03.960 --> 00:15:08.920
+rodar os testes isolados aqui do nosso application, para garantir que ele está funcionando ainda,
+
+111
+00:15:08.920 --> 00:15:18.920
+ó, está quebrado, beleza, vamos corrigir, porque a gente mudou né, então, na verdade
+
+112
+00:15:18.920 --> 00:15:26.040
+a gente mudou esse cara porque ele não retorna mais essa paginação que é de vídeos, ah tá,
+
+113
+00:15:26.040 --> 00:15:35.080
+esse find all não retorna mais esse cara, esse find all ele retorna de vídeo preview,
+
+114
+00:15:35.080 --> 00:15:47.800
+então vamos fazer o seguinte, vídeo preview, new video, opa, espera aí, a gente tem algumas
+
+115
+00:15:47.800 --> 00:15:57.840
+opções né, talvez a mais fácil mesmo seja, new video preview, passando o nosso vídeo
+
+116
+00:15:57.840 --> 00:16:09.240
+aqui, e aí a gente gera um construtor public, vídeo preview, find all, vídeo e vídeo,
+
+117
+00:16:09.240 --> 00:16:15.280
+a gente recebe o vídeo e chama o outro construtor, o construtor primário e principal, passando
+
+118
+00:16:15.280 --> 00:16:27.320
+os parâmetros, getid.getvalue, gettitle, description, created at, updated at, aí,
+
+119
+00:16:27.320 --> 00:16:36.000
+new video preview, show de bola, e aqui também, deixa eu fechar tudo para não prejudicar muito
+
+120
+00:16:36.000 --> 00:16:41.160
+a legibilidade para vocês, então aqui também a gente vai ter que corrigir, porque além
+
+121
+00:16:41.160 --> 00:16:47.560
+destes parâmetros, agora tem também os parâmetros de busca, então aqui a gente pode passar
+
+122
+00:16:47.560 --> 00:16:53.120
+uma lista vazia mesmo, passar uma lista vazia não vai fazer muita diferença, é um teste
+
+123
+00:16:53.120 --> 00:17:05.680
+mocado mesmo, aqui vamos corrigir, é uma lista de vídeo preview, e aqui quebra, quebra,
+
+124
+00:17:05.680 --> 00:17:30.760
+quebra, quebra, quebra, set.off, aí aqui também, set.off, aí show de bola, vamos
+
+125
+00:17:30.760 --> 00:17:35.720
+rodar todos os testes de novo para ver se não tem mais algum outro problema de compilação,
+
+126
+00:17:35.720 --> 00:17:44.280
+mas aparentemente não, tudo passou, vamos rodar o nosso teste do domain, então vamos
+
+127
+00:17:44.280 --> 00:17:50.440
+rodar aqui os testes do domain, caraca, bem rápido, tudo passou também, e o do infrastructure
+
+128
+00:17:50.440 --> 00:17:56.480
+a gente até pode rodar alguns, tirando os end-to-end, vamos rodar direto os do infrastructure
+
+129
+00:17:56.480 --> 00:18:02.720
+para ver se tem algum problema ao subir o contexto, a gente já aproveita e já corrige
+
+130
+00:18:02.720 --> 00:18:09.720
+antes de partir para fazer os testes finais do nosso gateway de vídeo, mas aparentemente
+
+131
+00:18:09.720 --> 00:18:12.760
+está tudo certo também, todos eles passaram, só não vou rodar o end-to-end porque eu
+
+132
+00:18:12.760 --> 00:18:17.080
+não estou com o docker de pé, obviamente ele vai quebrar, mas eu vou rodar o do application
+
+133
+00:18:17.080 --> 00:18:22.400
+aqui de novo, só para garantir que está tudo certo, que eu não tenho nenhum problema
+
+134
+00:18:22.400 --> 00:18:26.120
+com compilação, mas o que não vai ter porque passou já os testes de infraestrutura,
+
+135
+00:18:26.120 --> 00:18:32.120
+mas enfim né, vamos garantir que está tudo bonitinho, tudo green, como de vocês deveria
+
+136
+00:18:32.120 --> 00:18:33.120
+estar também.
+
+137
+00:18:33.120 --> 00:18:38.320
+Então é isso, espero que vocês tenham gostado desse refactor do fixture, e corrigindo alguns
+
+138
+00:18:38.320 --> 00:18:43.720
+testes, corrigindo algumas chamadas a classes úteis, vejo vocês na próxima aula.
+

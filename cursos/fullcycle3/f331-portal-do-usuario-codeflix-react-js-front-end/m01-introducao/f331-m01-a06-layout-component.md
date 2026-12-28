@@ -1,0 +1,63 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Portal do usuário - Codeflix - React.js (Front-end)"
+modulo: "Introdução"
+aula: 6
+titulo: "Layout Component"
+duracao: "14:24"
+status: transcrita
+conteudo_id: 11184
+video_id: "50ec1845-d8f3-410c-96bf-07fd581d9fc6"
+temas: []
+---
+
+# Layout Component
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Portal do usuário - Codeflix - React.js (Front-end)](../f331-portal-do-usuario-codeflix-react-js-front-end.md) › [Introdução](f331-m01-introducao.md)
+
+← [Tailwindcss Utility First](../m01-introducao/f331-m01-a05-tailwindcss-utility-first.md) · [Banner Component](../m01-introducao/f331-m01-a07-banner-component.md) →
+
+## Transcrição
+
+**[00:00]** Fala pessoal, como é que vocês estão? Eu espero que vocês estejam muito bem, eu estou muito bem, sejam muito bem, enfim, sejam muito bem-vindas a mais uma das nossas aulas. Vamos daqui a continuidade do nosso componente que a gente está criando aqui com o Tailwind e dentro aqui do Next.js pra que a gente já tenha alguma coisa mais visual pra que a gente possa juntos criar os nossos primeiros componentes, beleza? Então, vem aqui comigo, bora lá? Sem mais delongas, deixa eu compartilhar onde a gente parou na aula passada. A gente criou esse componentezinho básico-básico que nos permite modificar a cor e tem um wrapper aqui da nossa aplicação. Então, vamos colocar agora como objetivo, eu quero que a gente inicie esse banner. Esse banner é muito importante, é o banner inicial onde a gente vai estar mostrando os nossos highlights, ou seja, o filme que tem a maior importância, lançamentos ali com algumas informações do filme.
+
+**[00:55]** Se você vier aqui, ele vai abrir um modal com vídeo que a gente pode estar acessando, tá certo? Eu coloquei um vídeo ali de exemplo. E aí, o que a gente vai fazer? A gente vai, literalmente, pensar agora como é que a gente poderia estar criando esse modal juntos. Então, vou vir aqui. Só pra facilitar um pouquinho a nossa vida, eu vou mudar essa cor aqui pra uma cor um pouco mais clara, porque o preto ele pode estar... Vou tirar esse preto aqui, tá? Então, a gente não vai precisar desse background agora. Então, só pra deixar mais visível, eu notei ali que no vídeo ficou um pouquinho escuro e eu queria deixar mais claro pra vocês. E aí, a gente vai começar a pensar nesses nossos componentes, tá bom?
+
+**[01:40]** Então, vou vir aqui. Olha só que legal. Então, vou continuar a construir os componentes juntos. Então, outra coisa aqui que eu vou fazer, eu vou adicionar mais um div. Dentro desse div, eu vou começar pensando como é que eu vou posicionar o meu banner. Então, se você parar pra pensar, o meu banner ele tem esse tamanho aqui, que não é a minha tela inteira, mas ele passa aqui um pouquinho dessa linha inicial. Não só isso, ele tem aqui uma imagem, que a gente pode trabalhar depois. Ele vai ter um texto. E isso é uma das coisas que eu mais acho da hora do Tailwind, porque a maneira como ele apresenta essas classes, olha só.
+
+**[02:27]** Dentro do próprio site do Tailwind, a gente tem aqui um link chamado Showcase. Se eu vier aqui dentro dele, eu vou abrir o próprio Netflix aqui. Então, a gente tem o Top 10 do Netflix, que foi feito com o Tailwind. E olha só que legal. Deixa eu recarregar aqui essa página. Olha só que legal. O Tailwind, quando você abre ele, aqui eu tô abrindo o nosso console aqui, pra gente analisar os nossos elementos. Olha só, eu tenho acesso a todas as classes. E essas classes são as mesmas que eu utilizo dentro do meu projeto. Então, por conta disso, eu poderia simplesmente vir aqui. Eu vou dar uma dica muito importante pra você aí, que vai começar a usar o Tailwind e quer começar a testar dentro do React.
+
+**[03:17]** Eu posso simplesmente vir aqui, copiar algumas dessas áreas. Então, vamos dizer aqui que eu quero copiar. Deixa eu escolher uma área mais simples aqui pra copiar. Pronto, essa aqui, do Global 10. Eu vou copiar esse HTML. Existe um site chamado... Vou até voltar aqui. HTML to React, é o primeiro link aqui. O que ele vai fazer? Como eu estou utilizando JSX no React, eu vou vir aqui, vou copiar o meu HTML, vou colar o meu HTML, ele vai me gerar o código em React, em JSX. Eu poderia vir aqui agora e colar esse código inteiro. E esse código vai, teoricamente, funcionar.
+
+**[04:02]** Então, se a gente vier aqui dentro da nossa aplicação, olha só que legal. Eu copiei toda a estrutura, que é a mesma que estava sendo utilizada aqui. Com a fonte, que não é a mesma, que é diferente, que a gente precisa atualizar. Mas, em si, a estrutura de como o texto está organizado, está tudo aqui. Então, olha só que legal. Por conta disso, a gente copiou todas as classes do Tailwind e essas classes vão funcionar onde quer que elas estejam. Dito isso, o que a gente vai fazer aqui agora? A gente vai dar continuidade e o que eu vou fazer, eu vou analisar como esse meu banner está sendo feito. Então, eu vou vir aqui, vou inspecionar o nosso banner que já está feito. Então, olha só, eu tenho aqui a minha classe Main, como a gente já tinha criado ela aqui.
+
+**[04:48]** Olha só, a gente já tem todo esse código aqui. Depois, a gente tem uma classe interna, que ela vai ter um display flex e ela vai ter um display flex-column. Isso é legal, porque a gente vai já utilizar flex-box e a gente vai utilizar colunas aqui, já com esse espaçamento pré-definido. Então, eu vou vir aqui, eu vou adicionar a minha classe. Então, dentro dessa div aqui, eu vou colocar class Main e aí a gente vai passo a passo. Primeiro, eu quero que eu tenha um flex. Então, meu display aqui vai ser flex, ou seja, a gente vai utilizar flex-box.
+
+**[05:33]** Não só isso, eu vou ter um flex-column. Então, a gente vai utilizar colunas no flex-box. E aí, eu vou dizer que o meu left, ou seja, o meu posicionamento à esquerda vai ser zero e aí eu vou dizer que o meu posicionamento em cima também vai ser zero. Eu vou utilizar um z-índex aqui. Então, pra você utilizar z-índex, no terminal a gente usa "-z". E eu vou dizer que o z-índex aqui vai ter um valor "-10". O que esse valor vai me trazer, Victor? A gente vem aqui, ele é "-10", ou seja, eu quero esconder, quero deixar ele bem pra trás. E, por último, eu quero que esse item aqui tenha um tamanho.
+
+**[06:24]** Então, a gente vai em "-h", e eu vou utilizar a notação aqui de 95vh. Vh, a gente pode vir aqui e dar um relate. Então, esse 95vh vai utilizar essa notação do CSS, onde a gente vai ocupar 95% do view-height da minha página. E aí, eu vou agora, por último, colocar um tamanho. Largura, então eu vou dizer que largura em inglês é width. Então, aqui eu vou dizer width-screen. O que esse estilo faz, Victor? Eu venho aqui, e olha só, ele vai dizer que o tamanho vai ser exatamente todo o tamanho que ele puder ocupar dentro da minha view-port, dentro do tamanho general do browser.
+
+**[07:20]** E aí, eu vou colocar um background, só pra gente identificar, um background preto. Vou salvar, e olha só, temos aqui o nosso quadrado, que vai servir ali pro nosso banner. Então, olha só, ele tá aqui ocupando boa parte da nossa tela. E o que a gente vai fazer em seguida, a gente vai continuar a organizar ele pra que ele fique mais parecido com esse daqui. Então, beleza. Deixa eu ver aqui. Prontinho.
+
+**[08:05]** Então, o que é que eu vou fazer? Eu vou adicionar agora, antes dele, esse componente aqui, onde a gente vai basicamente abraçar essa carinha aqui. E o que é que a gente tá aqui de CSS? Então, a gente tem um componente com flexbox, utilizando esse espaçamento aqui. Então, a gente tem um padding de 16 no desktop. A gente tá dando um espaçamento um pouquinho menor. Quando a gente tem uma tela maior, a gente tá utilizando um tamanho de 65vh. Eu estou dizendo que ele vai estar justificado ali com flex-end, e ele vai ter um pad-bottom de 12. Então, se eu salvar aqui, olha só o que é que vai acontecer.
+
+**[08:53]** Ele já diminuiu a área do nosso banner, né? Então, vou vir aqui agora, voltar. Tem uma das coisas que estão erradas aqui, que a gente pode corrigir agora, que faltou eu colocar o absolute. Eu coloquei o top e o left, mas não coloquei o posicionamento dele. Então, posso vir aqui e dizer absolute, ou seja, ele vai ter o posicionamento absoluto. Agora sim, ele tá tomando boa parte da minha tela. E quando eu vir aqui no meu mobile, ele tá tomando todo o espaço que ele pode aqui na minha aplicação. Perfeito, da hora, eu tenho um scrollzinho aqui. Então, olha só, a minha aplicação ela tá aqui, e esse carinha aqui vai ser meu banner. Vamos adicionar agora o nosso texto.
+
+**[09:43]** Então, vou vir aqui, e aí a próxima coisa que eu vou fazer, eu vou colocar abaixo desse carinha aqui, eu vou colocar um H1. E aí a gente vai dar um nome pra esse H1, vou chamar de The Witcher. Aqui no esquema de fontes do The Witcher, é muito importante a gente ver também como é que isso aqui tá funcionando. Onde a gente pode vir aqui e adicionar um texto e dizer como esse texto vai mudar de tamanho dependendo aqui da responsividade. Então, olha só, eu tenho um texto, e aí eu vou navegar aqui todos os tamanhos de texto.
+
+**[10:28]** Eu tenho vários modificadores desse texto, mas eu posso ter aqui, quando eu quero um texto grande, large, eu posso ter esse text-lg de large. E ele vai me dizer que ele vai aplicar dois atributos do meu CSS, primeiro o font-size e o line-height. No meu caso, eu quero um texto bem grande que ele vai representar ali, ele vai ocupar um tamanho bem grande na minha tela. Ele vai ser bold. No tamanho médio, o texto vai ser, por padrão ali, 4XL. E caso eu tenha um monitor grande, eu vou deixar ele ainda maior, vou dizer que vai ser 7XL. Notem que uma coisa muito importante que a gente tá fazendo aqui, a gente tá aplicando o conceito de mobile-first. Então, o que que o tema a gente tá fazendo?
+
+**[11:14]** Então, por padrão, o meu texto vai ser 2XL. E só depois a gente vai adicionar essas queries aqui, pra caso eu tenha mais espaço. Ou seja, se minha tela for maior do que 168 pixels de largura, ele vai aplicar essa. Caso eu tenha uma tela que seja maior do que 1024 pixels de largura, ele vai aplicar essa classe. Então, vou salvar. E olha só, já começou a ficar um pouco mais parecido. Então, temos aqui o texto. Vamos agora aplicar a descrição. E eu vou fazer uma coisa parecida. Vamos copiar aqui o nosso código. Aqui a gente tem um text-shadow médio. Text-shadow é a sombra do texto.
+
+**[12:03]** E aí eu vou dizer que o tamanho máximo do meu texto vai ser pequeno. Ele vai ser 20rem, 320 pixels. Ele vai ser um texto menor. E aí, novamente, a gente aplica o mobile-first. Onde, no meu tamanho médio, ele vai ter uma largura de 32 pixels. Ou seja, ele vai até 512. No meu caso, eu tenho uma largura bem grande de tela. Ele vai até 672. Então, não se preocupe. Ninguém sabe esses números de cabeça. A gente já está colocando esses valores aqui para te ajudar, para que você veja eles. Mas é muito importante que quando você estiver desenvolvendo essas telas, a gente pode conectar com o Figma e todos esses valores vão ficar mais intuitivos.
+
+**[12:50]** Mas aqui, como a gente já tem esse design pronto, a gente pode utilizar eles. Basicamente, olha só o que a gente criou juntos. Então, nós temos aqui o título e a descrição do nosso filme. Por último, a gente vai adicionar aqui, só para finalizar, por enquanto, eu vou colocar um botão. Simples. Vou até utilizar aqui o que o Copilot me sugeriu. Ele colocou um botão de play. E eu vou deixar ele criar o próximo botão também. Perfeito. Então, a gente já tem aqui dois botões padrões.
+
+**[13:35]** Simples, né? Isso aqui nem conta, por sinal. Que a gente pode estar utilizando. E caso eu venha aqui para o mobile, se a gente for prestar atenção, a gente vai ver as nossas classes mudando. Então, aqui, quando eu tenho no tablet, aqui quando eu tenho no celular, o tamanho do título e da descrição do meu banner vai mudar de acordo. Olha só que legal. Então, a gente pode ignorar esses botões por enquanto. Vou comentar até esse segundo aqui, porque não ficou tão legal. E aí, a gente já começou a preparar a interface inicial do nosso banner. Beleza? Então, é isso, galera. Eu espero que você tenha curtido. A gente vai quebrando essas aulas em componentes. Vai ficando mais fácil da gente absorver os conteúdos, tá bom? Me fala aí se ficou alguma dúvida, se você quer saber mais. Me adiciona em todas as redes sociais, é vitormlnk em todas elas.
+
+**[14:20]** Eu vou ficando por aqui e eu vejo você na próxima. Até mais.
+
+---
+
+← [Tailwindcss Utility First](../m01-introducao/f331-m01-a05-tailwindcss-utility-first.md) · [Banner Component](../m01-introducao/f331-m01-a07-banner-component.md) →

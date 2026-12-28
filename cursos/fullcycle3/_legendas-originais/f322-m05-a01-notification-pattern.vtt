@@ -1,0 +1,226 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.760
+Olá pessoal, tudo bem? Agora a gente vai fazer o seguinte, nós já temos o nosso
+
+2
+00:00:08.760 --> 00:00:14.760
+use case, a nossa parte de infraestrutura, a nossa parte de domêm, a gente está
+
+3
+00:00:14.760 --> 00:00:21.320
+falando isso mais especificamente na parte de customer, mas o que acontece no
+
+4
+00:00:21.320 --> 00:00:27.120
+meio de toda essa história? Vamos pensar o seguinte, eu estou chegando
+
+5
+00:00:27.120 --> 00:00:32.800
+agora aqui na parte de domêm, eu olho a arquitetura aqui, pelo menos da forma
+
+6
+00:00:32.800 --> 00:00:36.840
+como eu estou olhando, ela está gritando pra mim, eu consigo entender o que o
+
+7
+00:00:36.840 --> 00:00:44.120
+programa tem, tá? E eu vou na minha pasta de customer, aí o que vai acontecer?
+
+8
+00:00:44.120 --> 00:00:48.720
+Eu entro na minha pasta de entidade, vejo as minhas entidades e vou aqui na minha
+
+9
+00:00:48.720 --> 00:00:56.640
+entidade de customer. Perfeito Wesley, o que acontece? Vamos imaginar que eu na
+
+10
+00:00:56.640 --> 00:01:01.280
+hora que eu estou realizando o meu teste end-to-end e na hora que eu preciso
+
+11
+00:01:01.280 --> 00:01:07.320
+passar o ID, eu passo esse cara em branco. E na hora que eu preciso
+
+12
+00:01:07.320 --> 00:01:14.320
+passar o name, eu também passo o name em branco. O que vai acontecer? Na hora que a
+
+13
+00:01:14.320 --> 00:01:20.600
+gente chega nesse método aqui de validate, ele vai verificar primeiro se o ID
+
+14
+00:01:20.600 --> 00:01:25.600
+está em branco. Se o ID estiver em branco, ele vai dar um throw aqui pra mim e vai
+
+15
+00:01:25.600 --> 00:01:31.720
+gerar um erro, legal? Aí imagina o usuário ali na API dele e ele recebe a
+
+16
+00:01:31.720 --> 00:01:39.120
+mensagem, olha, o ID is required. Beleza, não tem problema nenhum, aí o
+
+17
+00:01:39.120 --> 00:01:47.920
+cara vai e passa o ID. Quando ele manda a requisição, o name is required. Aí quando
+
+18
+00:01:47.920 --> 00:01:54.880
+ele manda outra requisição, isso aqui is required. Então se você perceber, o cara
+
+19
+00:01:54.880 --> 00:02:00.240
+aqui, ele não está tendo no final das contas, como eu posso dizer, uma
+
+20
+00:02:00.240 --> 00:02:05.040
+experiência boa com o meu software. Poxa vida, já que isso está required, já que
+
+21
+00:02:05.040 --> 00:02:11.280
+isso está required, já que isso está required, por que eu não passo tudo isso de uma vez, ao
+
+22
+00:02:11.280 --> 00:02:16.320
+invés de ficar passando para o cara em conta-gotas?
+
+23
+00:02:16.320 --> 00:02:23.680
+Faz sentido isso pra você? Eu acredito que faz, né? Por outro lado, o que acontece?
+
+24
+00:02:23.680 --> 00:02:30.960
+Eu tenho que conseguir manter a integridade aqui da minha entidade, eu
+
+25
+00:02:30.960 --> 00:02:35.960
+quero manter a invariança, ou seja, eu quero manter que o estado dela esteja
+
+26
+00:02:35.960 --> 00:02:42.520
+sempre certo. Uma das formas para eu manter esse estado correto é o que? É eu
+
+27
+00:02:42.520 --> 00:02:48.200
+não deixar a entidade ser criada se ela tiver alguma coisa errada. E uma das
+
+28
+00:02:48.200 --> 00:02:54.440
+formas de a gente fazer isso é a gente estourando uma exception para o usuário.
+
+29
+00:02:54.440 --> 00:03:02.000
+O grande ponto é, como que eu faria para estourar uma única exception para esse
+
+30
+00:03:02.000 --> 00:03:08.200
+camarada, e eu gerar essa experiência um pouco melhor?
+
+31
+00:03:08.200 --> 00:03:16.160
+Então essa é a grande questão. Então por conta disso, existe um pattern, e
+
+32
+00:03:16.160 --> 00:03:20.320
+esse pattern aí, ele surgiu, se você der uma olhada lá no blog do Marching
+
+33
+00:03:20.320 --> 00:03:25.640
+Follower, o que acontece, eu vou deixar anotado aí pra vocês, esse
+
+34
+00:03:25.640 --> 00:03:31.000
+pattern ele chama de Notification Pattern. O Notification Pattern serve
+
+35
+00:03:31.000 --> 00:03:40.560
+exatamente para esse tipo de situação. Ao invés de você ter que
+
+36
+00:03:40.560 --> 00:03:48.400
+ficar dando throw para cada coisa de validação, o que você faz? Você acumula
+
+37
+00:03:48.400 --> 00:03:53.640
+essas validações. É como se você tivesse um container onde você vai armazenando
+
+38
+00:03:53.640 --> 00:03:59.920
+todas as notificações, e depois você retorna tudo de uma vez para o usuário.
+
+39
+00:03:59.920 --> 00:04:05.320
+Uma coisa interessante que no Notification Pattern isso acontece é o
+
+40
+00:04:05.320 --> 00:04:12.760
+seguinte, o próprio Marching Follower ele fala, poxa vida, exceção é algo
+
+41
+00:04:12.760 --> 00:04:17.560
+quando de errado acontece com o nosso software.
+
+42
+00:04:17.560 --> 00:04:23.680
+Será que validação realmente, uma validação, se o nome está em branco, se está
+
+43
+00:04:23.680 --> 00:04:28.800
+em branco, é algo necessariamente tão errado assim? Ou é algo um pouco mais
+
+44
+00:04:28.800 --> 00:04:33.720
+corriqueiro, que não seja uma exceção, mas sim um comportamento natural?
+
+45
+00:04:34.240 --> 00:04:41.600
+Entende o que eu estou dizendo? É uma linha cinzenta, porque eventualmente uma
+
+46
+00:04:41.600 --> 00:04:47.280
+regra de negócio eu posso dizer que é um erro natural. Mas por exemplo, eu estou
+
+47
+00:04:47.280 --> 00:04:51.400
+fazendo uma consulta no banco de dados e dá uma falha de conexão. Isso eu tenho
+
+48
+00:04:51.400 --> 00:04:55.640
+certeza que você retornaria uma exceção para o usuário, que alguma coisa é
+
+49
+00:04:55.640 --> 00:04:59.640
+errada, aconteceu e etc. Agora, será que para a validação eu
+
+50
+00:04:59.640 --> 00:05:04.240
+tenho que gerar essa experiência ruim? Então nesse caso aqui o Notification Pattern
+
+51
+00:05:04.240 --> 00:05:10.400
+ele vai nos ajudar, legal? Então esse capítulo aqui, apesar de a
+
+52
+00:05:10.400 --> 00:05:16.840
+implementação ser muito simples, ela é levemente simples, a gente vai utilizar
+
+53
+00:05:16.840 --> 00:05:23.240
+esse próprio exemplo de Customer, para que nós possamos fazer o que? Para que
+
+54
+00:05:23.240 --> 00:05:29.120
+nós possamos implementar essa forma de trabalhar. Maravilha? Então espero que eu
+
+55
+00:05:29.120 --> 00:05:34.520
+tenha conseguido passar essa mensagem de uma forma clara para você. No próximo
+
+56
+00:05:34.520 --> 00:05:39.920
+vídeo a gente vai começar a implementar esse camarada. Um abraço!
+

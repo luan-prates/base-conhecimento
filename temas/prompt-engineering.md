@@ -100,3 +100,7 @@ Mais 22 aulas: use a busca.
 - [Tree of Thought - ToT](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a06-tree-of-thought-tot.md) — {Bônus} Prompt Engineering para Devs, 17:57, 8 menções
 - [Exemplos práticos e ordens de chamada](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a03-exemplos-praticos-e-ordens-de-chamada.md) — {Bônus} Prompt Engineering para Devs, 08:20, 1 menções
 - [Direction Stimulus](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a10-direction-stimulus.md) — {Bônus} Prompt Engineering para Devs, 09:55, 1 menções
+
+## Full Cycle 3.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

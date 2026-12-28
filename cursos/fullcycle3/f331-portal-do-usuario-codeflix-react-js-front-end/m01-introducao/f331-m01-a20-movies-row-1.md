@@ -1,0 +1,51 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Portal do usuário - Codeflix - React.js (Front-end)"
+modulo: "Introdução"
+aula: 20
+titulo: "Movies Row 1"
+duracao: "10:56"
+status: transcrita
+conteudo_id: 11435
+video_id: "7cae8929-620e-4656-947a-b219d1a3ec3d"
+temas: []
+---
+
+# Movies Row 1
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Portal do usuário - Codeflix - React.js (Front-end)](../f331-portal-do-usuario-codeflix-react-js-front-end.md) › [Introdução](f331-m01-introducao.md)
+
+← [Imagens 2](../m01-introducao/f331-m01-a19-imagens-2.md) · [Movies Row 2](../m01-introducao/f331-m01-a21-movies-row-2.md) →
+
+## Transcrição
+
+**[00:00]** Fala pessoal, como é que vocês estão? Espero que vocês estejam muito bem, eu estou muito bem, sejam muito bem-vindos, sejam muito bem-vindas a mais uma das nossas aulas. Para você que me conhece, para você que não me conhece, meu nome é Victor Alencar, muito prazer. Eu sou desenvolvedor há mais de 10 anos, estou morando aqui e trabalhando também em Berlin, na Alemanha, e hoje eu estou aqui para a gente dar continuidade às nossas aulas aqui no Codeflix. Então galera, na última aula a gente começou a utilizar a nossa lista de filmes, e o que eu quero fazer agora com vocês é que a gente dê continuidade aqui nesse componente até que a gente consiga finalizá-la, chegar ali igual como está, o mais próximo de como está no design, para que a gente dê continuidade e consiga ali depois trazer essa lista para um âmbito um pouco mais dinâmico. Então vem aqui comigo para que a gente consiga agora pôr a mão na massa, beleza?
+
+**[00:51]** Olha só, então a gente parou aqui na última aula, olha só que legal, então por enquanto a gente tem aqui os nossos elementos reagindo ao hover, o que já é muito bom, mas tem alguns problemas. Então a primeira coisa que eu queria testar com vocês é se a gente colocasse mais elementos, tá? Vou colocar mais elementos, eu quero testar se o meu overflow scroll está funcionando. E olha só, aqui, deixa eu diminuir um pouquinho a tela, só um pouquinho, ó, então estou conseguindo fazer o scroll, está legal. Só que tem essas benditas barras de rolagem, né, que ficam, deixa o nosso site muito feio. Então a gente já viu isso nas outras aulas, mas uma das coisas que eu já vou colocar aqui para a gente não perder nem tempo, é simplesmente aqui onde eu vou ter o overflow scroll, eu sempre vou colocar o scroll-by-height, e aí já dá um ar totalmente diferente, né, não ter essas barras de rolagem já ajuda bastante.
+
+**[01:48]** Não só isso, agora a gente vai trabalhar um pouquinho nas classes em si, aqui na imagem, e eu vou pensar sempre em dois momentos, né, então a primeira coisa é que, olha, eu quero que as imagens aqui tenham um tamanho, mas que quando eu venho para cá elas se ajustem aqui para o meu tamanho do mobile, e eu quero que, não só isso, eu quero ter um texto aqui também, de acordo com o nosso layout, nós temos esse texto aqui, escrevendo qual é o título dessa lista, então vamos fazer isso para a gente já deixar um pouco mais parecido. Lembra que eu comecei a conversar com vocês sobre criar esses containers e colocar esses itens aqui encapsulados dentro deles? Então nessa primeira parte a gente vai vir aqui, vai adicionar mais um containerzinho que vai abrigar o nosso título, e aqui eu vou ter um H2, que eu vou simplesmente dizer que ele vai ser um item inline, tá, por enquanto a gente pode deixar até dessa forma, deixa eu salvar aqui, ver como é que tá ficando, olha só legal, a gente tem aqui o nosso título feature, eu vou chamar ele de...
+
+**[02:59]** ...top. Então o feature tá bom, a gente precisa de um dado. E aí, o que eu vou fazer, a gente simplesmente vai melhorar esse espaçamento entre esses itens. Então, primeira coisa, eu vou ter uma classe aqui, chamada de flex, a única coisa que eu vou querer fazer, por enquanto. E agora nós temos aqui, no meu texto, uma das coisas que eu vou fazer, eu simplesmente vou modificar o tamanho desse título, vou colocar algumas classes aqui, então nós vamos ter um alinhamento de itens no centro, a fonte vai ser bold, eu vou ter esses itens inline, e olha só que legal, perfeito.
+
+**[03:47]** Logo depois, a gente vai se preocupar um pouquinho com o espaçamento agora dos nossos filmes, pra que a gente consiga ver eles da melhor forma possível. Então aqui a gente já tem toda a parte de scroll, já tá tudo certinho, uma das coisas que tá faltando aqui pra gente é simplesmente um padding, eu tô sentindo falta de um padding aqui, um pouco melhor, então eu vou dizer que um padding de 6, esse padding de 6 aqui vai ser 1.5rem, que é igual a 24 pixels, ele serve pra dar um espaçamento aqui só pra que a gente veja um pouco melhor agora. Então, a gente pode utilizar ele por hora, mas na frente a gente pode até remover. Então, com isso, olha só que legal, a gente tem um espaçamento um pouquinho melhor, uma das coisas que a gente pode estar adicionando é uma margem negativa pra que ele volte a ser alinhado aqui.
+
+**[04:41]** Então, vou vir aqui, vou colocar, e aí quando você vai colocar margens negativas no Clean Wind, a gente começa com menos, então vai ser uma margem left, menos 8. Agora sim, agora a gente já tem aqui os nossos itens, e aí, pra deixar isso uniforme, eu vou colocar a mesma margem também aqui. Então, vou colocar uma margem negativa, e menos uma margem left 2 aqui no nosso título, e o nosso título agora tá de acordo, eles estão começando no mesmo lugar, perfeitamente. E aí, o que a gente pode fazer agora é trabalhar um pouquinho mais, olha só que legal, na parte de como é que os nossos itens vão ser demonstrados dependendo do tamanho da tela.
+
+**[05:40]** Então, duas coisas que eu quero ver com vocês, a primeira é a parte de responsividade, então por enquanto a gente colocou um tamanho aqui básico pra esses itens, mas, por exemplo, se eu tiver uma tela um pouco maior, eu vou querer que eu ocupe mais espaço, claro. Então, vamos fazer o seguinte, vamos dizer que no tamanho médio, eu vou, na verdade, o meu H, eu vou utilizar essa sugestão dele aqui, olha só que legal. Então, aqui, no tamanho de tela maior, eu estou utilizando um pouco mais de espaço, e aí, isso já me ajuda bastante, e aí, agora sim, eu vou até colocar no hover aqui de novo, o meu z-index 50, pra que quando eu tiver o hover ativado, eu consiga passar por cima um elemento do outro, tá certo?
+
+**[06:42]** Show de bola. E aí, você pode brincar com esses valores da maneira que você ver melhor. Então, por exemplo, se eu vier agora e reduzir o tamanho da minha tela, eu tenho itens menores, tá? Show de bola. Se eu for aumentando o tamanho da minha tela, olha só, eu estou ocupando mais espaço, estou deixando mais visível, e aí, com isso, a gente tem uma visualização menor. Então, outra coisa que eu queria ver com vocês é justamente o que acontece quando a gente remove a imagem. Então, olha só, eu não estou conseguindo ver elemento nenhum. Por que é importante a gente pensar também nesse caso?
+
+**[07:27]** Porque a gente vai carregar essas imagens de uma API, elas vão vindo de um servidor. Então, aqui, provavelmente, já tem que entender como é que os elementos que vão estar na página, que, no caso, não vai ser a imagem em si, vão se comportar. Uma das coisas que a gente pode fazer é preparar esse elemento mais na frente para ter um loader. Então, eu posso muito bem ter essa div sendo carregada, e essa imagem só vindo de um servidor lá na frente. Então, para isso, eu quero que tenha alguma coisa visível para o usuário, e aí eu vou colocar duas coisas. Primeiro, eu vou colocar um... as coisas que eu estou sentindo falta aqui, né? Esse background. Então, eu vou colocar um background transparente. Então, vou pegar aqui a minha clássica, já tenho pronta. E a gente vai colocar ela aqui.
+
+**[08:14]** Então, vou ter um... Então, vou ter um background, um gradiente, né? Do top to bottom, ele vem vindo do transparente para o preto. E eu vou salvar. E aí, agora eu vou remover essas imagens. E olha só, eu tenho esses elementos aqui. Parece algo muito sutil, mas imagina só se a gente tivesse, vamos dizer assim, que essa classe, né? Aliás, eu vou pegar esse item inteiro aqui. Vou repetir ele algumas vezes. Imagina só que essa era a visualização que você está tendo, né? Então, eu tenho aqui... Esses elementos na minha página.
+
+**[09:01]** E aqui, pelo menos, eu entendo que alguma coisa está acontecendo. Então, para o usuário, esse tipo de feedback é muito importante. Por isso que é interessante a gente se preparar para casos como esse. Então, eu vou deixar aqui agora com as imagens, tá? E aí, eu vou simplesmente diminuir aqui um pouquinho só a escala desses elementos para ficar um pouco mais fácil para a gente. Então, eu vou vir aqui, deixa eu atualizar. Opa. Perfeito. Ah, melhorou. Aqui dá mais espaço para a gente ver na tela. Então, com isso, a gente meio que finaliza essa parte de como é que o CSS, né? Do nosso Move Card, ele vai ficar.
+
+**[09:48]** Então, com isso, agora a gente pode replicar isso e fazer algumas melhorias para que a gente consiga refatorar, testar esses elementos e deixar um pouco mais organizado para um pouco mais na frente. Beleza? Então, recapitulando, a gente veio aqui e modificou a nossa classe. Agora, sim, a gente tem um grupo que está sendo ativado no Hover. A gente tem aqui o nosso background já preparado para casos esse elemento e imagem não existir de alguma maneira. E aí, a gente também preparou ele para os tamanhos adequados. Tanto no Desktop quanto no Mobile, agora a gente tem uma variação de tamanho mais legal, um alinhamento um pouco mais certo. E aí, a gente vai dar continuidade a esse nosso alamento. Beleza? Então, é isso, pessoal. Eu vou ficando por aqui. Eu espero que você tenha curtido essa aula. Me fala aí nos comentários, me fala aí nos fóruns.
+
+**[10:36]** Me dê seu feedback. Seu feedback é muito importante para a gente. Eu fico sempre feliz quando vocês falam comigo. Então, se ficou alguma dúvida, manda para a gente. Eu vou fazer o meu melhor para responder o mais rápido possível. E me segue em todas as redes sociais. É vitormlnk em todas elas. Tudo bem? Eu vou ficando por aqui, mas eu vejo você no próximo. Beleza? Valeu!
+
+---
+
+← [Imagens 2](../m01-introducao/f331-m01-a19-imagens-2.md) · [Movies Row 2](../m01-introducao/f331-m01-a21-movies-row-2.md) →

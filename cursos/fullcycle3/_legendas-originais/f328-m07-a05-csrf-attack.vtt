@@ -1,0 +1,638 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.860
+Salve, galera. Beleza?
+
+2
+00:00:02.000 --> 00:00:03.960
+Continuando essa saga aqui no Kiklokin,
+
+3
+00:00:04.100 --> 00:00:06.460
+o próximo ataque que nós vamos ver
+
+4
+00:00:07.100 --> 00:00:10.860
+no Authorization Code é o ataque de CSRF.
+
+5
+00:00:11.000 --> 00:00:13.460
+Eu imagino que, pelo menos, esse nome
+
+6
+00:00:13.600 --> 00:00:16.960
+você já tenha visto alguma vez aí no seu framework,
+
+7
+00:00:17.100 --> 00:00:18.960
+alguma coisa que você esteja fazendo,
+
+8
+00:00:19.100 --> 00:00:22.360
+porque, normalmente, essa proteção,
+
+9
+00:00:23.000 --> 00:00:25.160
+que não é somente aqui para a nossa autenticação,
+
+10
+00:00:25.300 --> 00:00:27.360
+os frameworks aí já trabalham
+
+11
+00:00:27.760 --> 00:00:30.320
+por uma questão já básica,
+
+12
+00:00:30.460 --> 00:00:33.520
+o pilar que a gente tem que implementar,
+
+13
+00:00:33.660 --> 00:00:36.920
+porque um ataque é, inclusive, bem simples de ser feito.
+
+14
+00:00:37.360 --> 00:00:41.020
+Então, primeiro, eu quero falar sobre esse tipo de ataque
+
+15
+00:00:41.160 --> 00:00:45.620
+e, depois, a gente vai ver como fazer a implementação
+
+16
+00:00:45.760 --> 00:00:49.920
+no formato que a gente está trabalhando aqui nesse capítulo.
+
+17
+00:00:50.560 --> 00:00:54.620
+Então, vamos entender o que é esse CSRF Token.
+
+18
+00:00:55.620 --> 00:00:58.980
+Pegando como exemplo aqui o próprio Kiklokin.
+
+19
+00:01:00.120 --> 00:01:03.580
+Tenho aqui o Kiklokin, estou aberto aqui no meu formulário,
+
+20
+00:01:03.720 --> 00:01:06.780
+que eu posso fazer modificações no meu cliente.
+
+21
+00:01:09.380 --> 00:01:12.880
+Imagina que eu estou aqui, estou fazendo só uma brincadeira,
+
+22
+00:01:13.020 --> 00:01:16.880
+estou em um site, abri um site malicioso,
+
+23
+00:01:17.020 --> 00:01:20.480
+às vezes um site idôneo, mas que tem um código malicioso ali,
+
+24
+00:01:20.620 --> 00:01:22.880
+então, eu estou aqui no Google, só uma brincadeira.
+
+25
+00:01:23.880 --> 00:01:27.380
+Mas, imagina que eu estou aqui nesse site,
+
+26
+00:01:27.780 --> 00:01:31.480
+e esse site faz ataque para o Kiklokin,
+
+27
+00:01:31.620 --> 00:01:34.040
+faz o ataque lá para o meu site.
+
+28
+00:01:34.780 --> 00:01:38.240
+Ele conhece o meu domínio, sabe que tem um formulário,
+
+29
+00:01:38.380 --> 00:01:43.280
+que tem os seguintes campos que vão ser enviados para o servidor
+
+30
+00:01:43.420 --> 00:01:45.740
+para a gente poder criar uma, fazer uma transação,
+
+31
+00:01:45.880 --> 00:01:46.880
+fazer qualquer coisa do tipo.
+
+32
+00:01:47.020 --> 00:01:49.840
+Essa é a ideia que eu quero que esteja aí na sua cabeça.
+
+33
+00:01:50.440 --> 00:01:54.100
+Você já parou para pensar que esse site malicioso,
+
+34
+00:01:54.240 --> 00:01:56.280
+ou esse código que está aqui nesse site,
+
+35
+00:01:56.640 --> 00:02:00.640
+ele pode simplesmente, pelo próprio JavaScript,
+
+36
+00:02:01.280 --> 00:02:08.880
+ele pode chegar aqui e fazer um Fetch API,
+
+37
+00:02:11.580 --> 00:02:14.940
+ou usar o Axis, ou qualquer coisa para poder fazer uma chamada?
+
+38
+00:02:19.840 --> 00:02:23.500
+Ele pode fazer essa chamada,
+
+39
+00:02:23.780 --> 00:02:33.080
+ele faz lá, simplesmente, vamos pegar aqui o próprio console.
+
+40
+00:02:39.500 --> 00:02:42.980
+Daqui, eu posso fazer um Fetch API
+
+41
+00:02:44.600 --> 00:02:49.200
+para localhost,
+
+42
+00:02:49.500 --> 00:02:51.460
+na verdade, se eu quiser fazer um post,
+
+43
+00:02:51.600 --> 00:02:56.300
+essa vulnerabilidade do CSRF é para essas requisições
+
+44
+00:02:56.440 --> 00:02:58.000
+que a gente está enviando dados
+
+45
+00:02:58.140 --> 00:03:01.060
+para poder alterar o estado de alguma coisa lá no servidor.
+
+46
+00:03:01.540 --> 00:03:05.560
+Então, aqui, eu teria a URL
+
+47
+00:03:08.640 --> 00:03:10.840
+do site da vítima,
+
+48
+00:03:13.300 --> 00:03:14.800
+método post,
+
+49
+00:03:20.200 --> 00:03:21.200
+e etc.
+
+50
+00:03:21.340 --> 00:03:22.940
+Passando aqui os dados e tudo mais.
+
+51
+00:03:26.600 --> 00:03:31.340
+Como eu já estou autenticado aqui,
+
+52
+00:03:31.940 --> 00:03:33.340
+como estou autenticado,
+
+53
+00:03:33.860 --> 00:03:37.440
+e eu estou fazendo o envio daqui, dessa outra aba,
+
+54
+00:03:38.740 --> 00:03:40.400
+eu consigo fazer o acesso.
+
+55
+00:03:41.540 --> 00:03:43.340
+Justamente porque eu estou autenticado aqui,
+
+56
+00:03:43.460 --> 00:03:45.640
+o browser vai usar os cookies que estão,
+
+57
+00:03:45.760 --> 00:03:48.940
+apesar de eles não serem acessíveis,
+
+58
+00:03:49.700 --> 00:03:52.200
+os cookies de autenticação
+
+59
+00:03:52.600 --> 00:03:55.660
+não são acessíveis aqui pelo google.com.br,
+
+60
+00:03:55.800 --> 00:03:58.940
+domínios cruzados não acessam cookies,
+
+61
+00:03:59.860 --> 00:04:02.040
+mas se eu fizer uma chamada, como eu estou autenticado,
+
+62
+00:04:02.160 --> 00:04:07.300
+o browser vai enviar o cookie da sessão de autenticação lá.
+
+63
+00:04:07.800 --> 00:04:09.600
+Então, eu conseguiria fazer uma,
+
+64
+00:04:09.860 --> 00:04:12.600
+desse site aqui, fazer uma coisa em nome do usuário,
+
+65
+00:04:12.740 --> 00:04:15.600
+fazer uma transação no nome dele, um débito, alguma coisa assim,
+
+66
+00:04:15.740 --> 00:04:18.200
+é um exemplo desse ataque.
+
+67
+00:04:19.400 --> 00:04:22.300
+Então, o que a gente acaba fazendo
+
+68
+00:04:22.700 --> 00:04:25.360
+para poder evitar esse ataque,
+
+69
+00:04:25.500 --> 00:04:27.640
+que é, pegando aqui o acrônimo,
+
+70
+00:04:27.760 --> 00:04:33.840
+vou até colocar o acrônimo aqui de cross-site request foraging,
+
+71
+00:04:36.300 --> 00:04:39.540
+que é o outro site fazendo a requisição
+
+72
+00:04:39.660 --> 00:04:44.660
+para poder fazer uma operação em nome do usuário.
+
+73
+00:04:44.960 --> 00:04:48.420
+Quando essa página for carregada,
+
+74
+00:04:49.820 --> 00:04:54.060
+vai ser gerado ali na sessão de usuário
+
+75
+00:04:54.200 --> 00:04:57.160
+um código aleatório, qualquer.
+
+76
+00:04:58.500 --> 00:05:02.200
+Esse código aleatório vem para o meio do nosso HTML.
+
+77
+00:05:04.160 --> 00:05:07.460
+Então, ele fica, inclusive, até fazer um teste aqui,
+
+78
+00:05:07.600 --> 00:05:12.060
+a gente pode pegar talvez um, será que eu consigo achar?
+
+79
+00:05:12.620 --> 00:05:14.120
+Será que eu consigo achar?
+
+80
+00:05:14.660 --> 00:05:16.200
+Ele pode estar no meio do formular,
+
+81
+00:05:16.320 --> 00:05:18.120
+pode estar no campo hidden, pode estar em outro lugar,
+
+82
+00:05:18.260 --> 00:05:21.600
+não tenho ideia de como isso é tratado no Qt Cloak,
+
+83
+00:05:21.720 --> 00:05:25.620
+mas a gente coloca esse código normalmente em um campo hidden,
+
+84
+00:05:25.900 --> 00:05:29.200
+coloca lá, ssrftoken, com esse códigozinho.
+
+85
+00:05:31.420 --> 00:05:35.060
+Então, quando eu faço o salvamento aqui desse formular,
+
+86
+00:05:35.800 --> 00:05:38.120
+é enviado os dados além desse código.
+
+87
+00:05:38.260 --> 00:05:41.120
+Então, antes de fazer esse processamento ali,
+
+88
+00:05:41.360 --> 00:05:43.780
+o meu servidor, o meu framework,
+
+89
+00:05:44.160 --> 00:05:48.760
+vai verificar se o código csrf que eu estou recebendo
+
+90
+00:05:49.780 --> 00:05:52.880
+é igual na minha sessão.
+
+91
+00:05:53.020 --> 00:05:56.760
+Se não for igual, então, não necessariamente pode ser um ataque,
+
+92
+00:05:57.280 --> 00:05:59.260
+pode ser que esse código expirou,
+
+93
+00:05:59.380 --> 00:06:02.760
+porque também tem uma política para ser gerado novamente,
+
+94
+00:06:03.120 --> 00:06:07.220
+mas se não está correto,
+
+95
+00:06:07.720 --> 00:06:11.980
+normalmente os formulários pedem reenviar novamente,
+
+96
+00:06:12.120 --> 00:06:16.280
+porque ele recarrega a página, gerou um novo token csrf,
+
+97
+00:06:17.280 --> 00:06:18.780
+e aí você salva ali tudo mais.
+
+98
+00:06:18.920 --> 00:06:21.960
+Mas aí o que acontece nesse site aqui do atacante,
+
+99
+00:06:22.080 --> 00:06:24.080
+ou do código malicioso que está na outra aba ali,
+
+100
+00:06:24.220 --> 00:06:25.820
+que vai tentar fazer a requisição,
+
+101
+00:06:26.760 --> 00:06:30.960
+como esse código está aqui no meio do HTML,
+
+102
+00:06:33.080 --> 00:06:34.860
+ele não tem acesso, ele não sabe.
+
+103
+00:06:35.100 --> 00:06:36.720
+Então, quando ele for tentar enviar,
+
+104
+00:06:36.860 --> 00:06:38.020
+ele pode tentar simular um código,
+
+105
+00:06:38.160 --> 00:06:42.320
+não vai ser o que está gerado lá na sessão do usuário.
+
+106
+00:06:42.660 --> 00:06:47.000
+Então, a gente não consegue fazer esse tipo de modificação.
+
+107
+00:06:48.320 --> 00:06:50.800
+Então, o que pode acontecer também,
+
+108
+00:06:51.200 --> 00:06:55.200
+a gente pode até falar que esse ataque de csrf seria o nonce,
+
+109
+00:06:55.960 --> 00:06:58.160
+mas no caso contrário,
+
+110
+00:06:58.320 --> 00:07:01.000
+eu estou fazendo do lado do servidor.
+
+111
+00:07:01.740 --> 00:07:06.140
+Mas o que acontece para poder fazer esse ataque agora na autenticação?
+
+112
+00:07:06.260 --> 00:07:08.740
+Vamos pensar agora em nível aqui do Kikloke.
+
+113
+00:07:08.860 --> 00:07:15.000
+Estou aqui com o meu site,
+
+114
+00:07:17.140 --> 00:07:19.740
+que eu estou fazendo o login, eu como vítima,
+
+115
+00:07:19.860 --> 00:07:22.060
+e eu tenho minha outra aba maliciosa.
+
+116
+00:07:22.120 --> 00:07:27.320
+Então, olha só, olha que interessante.
+
+117
+00:07:29.400 --> 00:07:32.600
+Mesmo com o nonce, o nonce não me protege disso,
+
+118
+00:07:32.720 --> 00:07:34.120
+que a gente viu na última aula.
+
+119
+00:07:36.120 --> 00:07:41.120
+Eu posso daqui tentar fazer um...
+
+120
+00:07:46.320 --> 00:07:47.800
+Http,
+
+121
+00:07:48.740 --> 00:07:50.140
+Http,
+
+122
+00:07:50.260 --> 00:07:51.940
+o response barra a barra,
+
+123
+00:07:53.940 --> 00:07:57.940
+localhost na porta 3000, barra callback,
+
+124
+00:08:02.940 --> 00:08:05.940
+mais o code e etc.
+
+125
+00:08:06.940 --> 00:08:11.940
+Como eu estou utilizando aqui o próprio browser que o usuário está manipulando,
+
+126
+00:08:12.060 --> 00:08:15.940
+então, o nonce não me protege disso.
+
+127
+00:08:16.080 --> 00:08:19.680
+O nonce é o real que foi gerado,
+
+128
+00:08:19.800 --> 00:08:22.680
+então, o nonce não me protege de csrf.
+
+129
+00:08:23.680 --> 00:08:27.680
+Na verdade, o que a gente vai precisar fazer, no final das contas,
+
+130
+00:08:27.800 --> 00:08:31.400
+também é gerar um outro código,
+
+131
+00:08:32.600 --> 00:08:34.600
+que a gente vai chamar de state params,
+
+132
+00:08:35.200 --> 00:08:37.600
+para poder realizar essa proteção.
+
+133
+00:08:37.740 --> 00:08:41.800
+Quando iniciar aqui o nosso login,
+
+134
+00:08:42.340 --> 00:08:44.600
+a gente vai gerar esse código state,
+
+135
+00:08:46.000 --> 00:08:47.600
+que também vai ser um hash,
+
+136
+00:08:48.000 --> 00:08:52.000
+ele vai ser passado aqui no login,
+
+137
+00:08:54.000 --> 00:08:55.600
+e aí no callback,
+
+138
+00:08:55.800 --> 00:09:00.400
+esse valor do state param, ele não é acrescentado no token,
+
+139
+00:09:00.540 --> 00:09:03.200
+ele vai ser retornado direto na url,
+
+140
+00:09:03.800 --> 00:09:05.200
+e aí a questão é a gente verificar,
+
+141
+00:09:05.340 --> 00:09:09.800
+espera aí, estou recebendo o state param na url.
+
+142
+00:09:11.500 --> 00:09:14.800
+Deixa eu verificar se ele bate com o que está na minha sessão,
+
+143
+00:09:14.800 --> 00:09:18.160
+que a gente vai armazenar esse state param,
+
+144
+00:09:18.300 --> 00:09:20.660
+na sessão como fizemos com o nonce.
+
+145
+00:09:20.800 --> 00:09:22.960
+Então, o que vai acontecer é que,
+
+146
+00:09:23.100 --> 00:09:30.660
+quando tiver aqui o site que vai tentar fazer a chamada,
+
+147
+00:09:30.660 --> 00:09:45.520
+ele não tem esse valor do state,
+
+148
+00:09:45.960 --> 00:09:47.320
+ele não tem esse valor do state,
+
+149
+00:09:47.460 --> 00:09:52.520
+então, não vai conseguir fazer mais um ataque de rede
+
+150
+00:09:52.660 --> 00:09:54.020
+também que a gente tem.
+
+151
+00:09:55.960 --> 00:09:57.820
+Então, é justamente essa questão,
+
+152
+00:09:57.820 --> 00:10:01.380
+que toda vez que eu faço uma chamada,
+
+153
+00:10:01.520 --> 00:10:05.980
+envolve passar esse token ali no csrf padrão,
+
+154
+00:10:06.120 --> 00:10:09.880
+a gente passa ali no post, junto com os dados.
+
+155
+00:10:10.520 --> 00:10:12.580
+No caso aqui da nossa autenticação,
+
+156
+00:10:12.820 --> 00:10:16.280
+esse valor vai ser passado diretamente na url.
+
+157
+00:10:16.680 --> 00:10:17.980
+Maravilha, pessoal, na próxima aula,
+
+158
+00:10:18.120 --> 00:10:21.180
+a gente vai fazer a implementação dessa proteção.
+
+159
+00:10:21.320 --> 00:10:23.280
+É isso aí, e até a próxima.
+

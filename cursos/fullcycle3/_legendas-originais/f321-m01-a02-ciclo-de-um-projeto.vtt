@@ -1,0 +1,1106 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.080
+Olá pessoal, tudo bem? Agora nesse módulo a gente vai falar sobre a tal da
+
+2
+00:00:04.080 --> 00:00:08.840
+arquitetura hexagonal e o porquê que toda essa história é importante na hora
+
+3
+00:00:08.840 --> 00:00:12.560
+que a gente está desenvolvendo o software. Não especificamente por causa da
+
+4
+00:00:12.560 --> 00:00:17.920
+arquitetura hexagonal, mas a ideia que ela traz por trás de tudo isso.
+
+5
+00:00:17.920 --> 00:00:22.200
+A arquitetura hexagonal é conhecida também como ports and adapters. Mas antes de a
+
+6
+00:00:22.200 --> 00:00:25.960
+gente cair especificamente nesse assunto, eu quero lembrar alguns pontos pra você
+
+7
+00:00:26.360 --> 00:00:29.560
+em relação à parte de arquitetura de software de forma geral.
+
+8
+00:00:29.560 --> 00:00:33.120
+A gente só trabalha com arquitetura de software principalmente por causa de
+
+9
+00:00:33.120 --> 00:00:37.480
+algumas coisas. Uma das coisas é o crescimento sustentável do software.
+
+10
+00:00:37.480 --> 00:00:40.440
+O que isso significa? Significa que conforme você está
+
+11
+00:00:40.440 --> 00:00:44.320
+desenvolvendo o software, você está fazendo com que ao longo do tempo esse
+
+12
+00:00:44.320 --> 00:00:48.880
+software consiga ser melhorado de forma tranquila, sem você ter que ficar
+
+13
+00:00:48.880 --> 00:00:54.280
+fazendo muito retrabalho com muitos débitos técnicos para que no final das
+
+14
+00:00:54.280 --> 00:01:00.520
+contas esse software ele consiga gerar valor e se pagar ao longo do tempo.
+
+15
+00:01:00.520 --> 00:01:04.120
+O grande ponto que você tem que se ligar é que a empresa está pagando esse
+
+16
+00:01:04.120 --> 00:01:10.600
+software hoje simplesmente pelo fato que esse cara vai trazer um retorno pra ela
+
+17
+00:01:10.600 --> 00:01:16.200
+e ela espera que esse retorno seja pago conforme o tempo for passando.
+
+18
+00:01:16.200 --> 00:01:19.800
+O grande problema é que hoje em dia é muito comum você desenvolver um software,
+
+19
+00:01:19.800 --> 00:01:24.680
+passar um ano e daí você chega e fala olha não tem mais jeito, está muito ruim
+
+20
+00:01:24.680 --> 00:01:28.720
+esse software, não dá mais para trabalhar, está só com um monte de gambiarra ou tem
+
+21
+00:01:28.720 --> 00:01:33.400
+muitas coisas ali misturadas que está muito difícil a gente trabalhar, vamos
+
+22
+00:01:33.400 --> 00:01:38.640
+refazer. E daí a empresa nem terminou de pagar entre aspas, receber o retorno
+
+23
+00:01:38.640 --> 00:01:43.920
+sobre aquele investimento, ela já está tendo que investir mais ainda para
+
+24
+00:01:43.920 --> 00:01:49.520
+desenhar, para desenvolver tudo novamente. E é muito comum isso de acontecer, eu não
+
+25
+00:01:49.520 --> 00:01:52.760
+preciso ficar falando muito sobre isso pra você.
+
+26
+00:01:52.760 --> 00:01:55.520
+Quando a gente está falando sobre a arquitetura de software, a gente está
+
+27
+00:01:55.520 --> 00:02:00.680
+falando nos limites que o software ele tem que ter para que esses limites não
+
+28
+00:02:00.680 --> 00:02:05.600
+sejam extrapolados e para garantir com que esse crescimento sustentável
+
+29
+00:02:05.600 --> 00:02:09.360
+seja importante. Quando a gente está falando de software, a gente está falando
+
+30
+00:02:09.360 --> 00:02:16.480
+de qualidade, também de conseguir manter a qualidade daquilo que está
+
+31
+00:02:16.480 --> 00:02:21.840
+sendo produzido para que ele gere resultado ali na ponta.
+
+32
+00:02:21.840 --> 00:02:26.880
+Um grande ponto também que você tem que pensar é que quando a gente está
+
+33
+00:02:26.880 --> 00:02:31.920
+entregando software, a gente tem uma mania gigante de querer fazer software
+
+34
+00:02:31.920 --> 00:02:36.240
+orientado a framework. O que significa? Você pega o seu framework e o seu
+
+35
+00:02:36.240 --> 00:02:42.400
+framework está mandando como você deve escrever o seu software. E isso aí é um
+
+36
+00:02:42.400 --> 00:02:47.120
+problema tão grave, porque você gera uma dependência tão enorme do framework
+
+37
+00:02:47.120 --> 00:02:49.840
+e eu não estou dizendo que é ruim usar framework, pelo amor de deus eu uso
+
+38
+00:02:49.840 --> 00:02:55.720
+framework a vida inteira, mas você fica tão ali plugado naquele framework, que
+
+39
+00:02:55.720 --> 00:03:01.520
+você não pensa mais no problema, você fica pensando em como o framework
+
+40
+00:03:01.520 --> 00:03:04.600
+vai resolver um monte de situação ali pra você.
+
+41
+00:03:04.600 --> 00:03:09.160
+Então lembre-se das complexidades que eu falei pra você, a
+
+42
+00:03:09.160 --> 00:03:15.520
+complexidade do problema do negócio não pode estar atrelada à complexidade
+
+43
+00:03:15.520 --> 00:03:20.080
+técnica do seu framework. Se você está misturando a complexidade do seu
+
+44
+00:03:20.080 --> 00:03:23.600
+framework, de como o seu framework trabalha para resolver o problema do
+
+45
+00:03:23.600 --> 00:03:30.120
+negócio, tem coisa errada aí. Um outro ponto é que uma vez que você
+
+46
+00:03:30.120 --> 00:03:34.400
+está arquitetando o seu software, no final das contas é que você está
+
+47
+00:03:34.400 --> 00:03:39.080
+querendo criar um lego, mesmo quando a gente está falando de uma
+
+48
+00:03:39.080 --> 00:03:43.960
+arquitetura mais abrangente, como micro serviços por exemplo, ou mesmo quando a
+
+49
+00:03:43.960 --> 00:03:48.360
+gente está em pontos mais específicos de design do software, para que você
+
+50
+00:03:48.360 --> 00:03:54.320
+consiga trocar peças, sem quebrar todo o software.
+
+51
+00:03:54.320 --> 00:04:00.520
+Isso só é possível se você tem um software muito bem desenhado.
+
+52
+00:04:00.520 --> 00:04:05.200
+Então isso é um ponto extremamente importante pra gente se ligar.
+
+53
+00:04:05.200 --> 00:04:12.160
+Agora a gente tem que lembrar sempre aqui, a arquitetura diz respeito com o
+
+54
+00:04:12.160 --> 00:04:16.920
+futuro do software. A gente só pensa em arquitetura de
+
+55
+00:04:16.920 --> 00:04:21.280
+software porque a gente quer que lá na ponta esse software daqui a anos ele
+
+56
+00:04:21.280 --> 00:04:27.120
+esteja funcionando bem, porque crude qualquer um faz, hoje em dia eu tenho um
+
+57
+00:04:27.120 --> 00:04:31.920
+monte de ferramenta para gerar crude ali, a gente tem muito desenvolvedor que acaba
+
+58
+00:04:31.920 --> 00:04:36.360
+pensando em software, quando ele pensa em software, ele pensa no crude. Eu mando ele
+
+59
+00:04:36.360 --> 00:04:41.040
+pensar naquele problema, ele está pensando na modelagem do banco de dados.
+
+60
+00:04:41.040 --> 00:04:47.960
+Então é muito louco isso, como a gente tem essa cultura muito grande do crude, da
+
+61
+00:04:47.960 --> 00:04:53.600
+modelagem do banco de dados, antes mesmo de você estar pensando em como
+
+62
+00:04:53.880 --> 00:04:58.720
+você vai trabalhar e resolver determinadas complexidades dentro do
+
+63
+00:04:58.720 --> 00:05:04.080
+escopo do seu software. Então lembre-se, crude qualquer um faz, e se na sua
+
+64
+00:05:04.080 --> 00:05:10.240
+opinião desenvolver software se baseia em crude, acredite, e eu acredito que até
+
+65
+00:05:10.240 --> 00:05:15.120
+no que você chegou até agora, ficou muito claro pra você que não é isso que
+
+66
+00:05:15.120 --> 00:05:18.920
+acontece, tem muita coisa além do crude na hora que você vai desenvolver um
+
+67
+00:05:18.920 --> 00:05:23.720
+software. Fechou? Então isso aí é um ponto extremamente importante que eu
+
+68
+00:05:23.720 --> 00:05:30.400
+quero que você leve aí pra você. Agora o que acontece, vamos pensar aqui
+
+69
+00:05:30.400 --> 00:05:34.800
+junto comigo, como é que é o ciclo de vida de um monte de projetos de software,
+
+70
+00:05:34.800 --> 00:05:39.760
+como que é fácil, uma coisa que eu queria deixar claro aqui pra você
+
+71
+00:05:39.760 --> 00:05:44.840
+também, quero deixar isso muito claro, eu não estou julgando pelo amor de
+
+72
+00:05:44.840 --> 00:05:49.360
+Deus o serviço, o trabalho de ninguém, porque essa história do crescimento
+
+73
+00:05:49.360 --> 00:05:55.720
+sustentável não significa que o desenvolvedor que fez aquilo, ele é ruim.
+
+74
+00:05:55.720 --> 00:05:59.600
+Eu já fiz muitos softwares que na minha opinião eu não me considero um
+
+75
+00:05:59.600 --> 00:06:04.760
+desenvolvedor ruim, e que ao longo do tempo ele não se sustentou, mas isso não
+
+76
+00:06:04.760 --> 00:06:11.400
+foi porque o programa mal, foi por conta de más decisões de arquitetura e design.
+
+77
+00:06:11.400 --> 00:06:18.000
+Então pense que desenhar software, arquiteturar software, é diferente de
+
+78
+00:06:18.000 --> 00:06:23.440
+escrever software, às vezes a gente escreve muito bem, mas o desenho está mal
+
+79
+00:06:23.440 --> 00:06:27.520
+feito, e conforme o tempo vai passando você vai ter que passar um monte de
+
+80
+00:06:27.520 --> 00:06:33.000
+borracha, daí fica aquele monte de marcação, aquelas marcas de borracha
+
+81
+00:06:33.000 --> 00:06:37.400
+apagando o papel, que acaba gerando um monte de problema pra gente.
+
+82
+00:06:37.400 --> 00:06:45.080
+Então vamos entender e ver como que é fácil de um software não se tornar sustentável.
+
+83
+00:06:45.080 --> 00:06:50.520
+Olha só que interessante, vamos lá, tem a fase 1, eu criei algumas fases
+
+84
+00:06:50.520 --> 00:06:55.600
+somente pra gente fazer uma brincadeira aqui. Fase 1, então o que acontece aqui
+
+85
+00:06:55.600 --> 00:07:00.720
+nessa fase, a gente escolhe aqui um banco de dados, a gente cria os cadastros da
+
+86
+00:07:00.720 --> 00:07:05.520
+aplicação, aí o que a gente faz, a gente cria as validações, a gente tem que criar
+
+87
+00:07:05.520 --> 00:07:09.840
+as validações, a gente escolhe um servidor web que a gente vai trabalhar,
+
+88
+00:07:09.840 --> 00:07:13.840
+aí o servidor web a gente sabe que a gente tem que criar os controllers,
+
+89
+00:07:13.840 --> 00:07:18.920
+às vezes a gente trabalha com MVC ou tem controllers de alguma forma ali, aí a
+
+90
+00:07:18.920 --> 00:07:23.520
+gente tem a forma de como que a gente vai mostrar o dado, apresentar os dados,
+
+91
+00:07:23.520 --> 00:07:26.800
+ou seja, a gente cria as views, mesmo que a gente esteja trabalhando ali com uma
+
+92
+00:07:26.800 --> 00:07:32.400
+SPA, daí a gente pensa ali na autenticação. E até então tudo bem, o cliente
+
+93
+00:07:32.400 --> 00:07:36.480
+chegou com um projeto e falou, Wesley, olha eu quero um tantos cadastros aqui, eu quero que
+
+94
+00:07:36.480 --> 00:07:40.480
+isso aqui fique na web e bota ali pra funcionar, eu quero um login e senha.
+
+95
+00:07:40.480 --> 00:07:46.160
+Então ok, você foi e entregou, não tem nada de mais, qualquer framework
+
+96
+00:07:46.160 --> 00:07:50.120
+básico que a gente for utilizar, de qualquer linguagem vai resolver esse
+
+97
+00:07:50.120 --> 00:07:54.000
+problema de uma forma muito simples, afinal de contas é um monte de crude, com
+
+98
+00:07:54.000 --> 00:07:57.280
+algumas validações, com uma autenticação ali pra gente.
+
+99
+00:07:57.280 --> 00:08:00.360
+Aí o que acontece, chega na fase 2,
+
+100
+00:08:00.360 --> 00:08:06.480
+às vezes tem um upload de arquivo também, aí chega na fase 2, o que acontece, o
+
+101
+00:08:06.480 --> 00:08:11.280
+cliente fala, Wesley, tem uma mudança aqui, eu quero adicionar algumas regras de
+
+102
+00:08:11.280 --> 00:08:16.240
+negócio, porque vai ser importante, essas regras agora vão fazer parte de alguns
+
+103
+00:08:16.240 --> 00:08:22.080
+momentos ali do cadastro do cara, conforme eu cadastro o cliente,
+
+104
+00:08:22.080 --> 00:08:26.720
+algumas outras coisas tem que acontecer, então vou lá e adiciono algumas regras e
+
+105
+00:08:26.720 --> 00:08:30.920
+eu também quero criar algumas APIs para deixar disponível para algum parceiro
+
+106
+00:08:30.920 --> 00:08:36.400
+meu, eu também preciso que você consuma algumas APIs para pegar alguns dados,
+
+107
+00:08:36.400 --> 00:08:42.000
+aí você já consegue começar a consumir, e agora eu preciso de ACL,
+
+108
+00:08:42.000 --> 00:08:47.400
+autorização, cada usuário agora vai ter que poder fazer a parada de uma
+
+109
+00:08:47.400 --> 00:08:53.160
+forma diferente, beleza, a gente faz isso aí também, aí passa o tempo, eu preciso
+
+110
+00:08:53.160 --> 00:08:57.320
+também desses relatórios, passa o tempo, eu preciso guardar alguns logs, algumas
+
+111
+00:08:57.320 --> 00:09:01.520
+informações também, para eu saber se está dando problema, se está tendo erro, então a
+
+112
+00:09:01.520 --> 00:09:05.080
+gente começa a trabalhar com logs, afinal de contas, começa a dar um monte
+
+113
+00:09:05.080 --> 00:09:09.040
+de problema, às vezes a gente tem alguns bugs, e a gente quer pegar os bugs através dos
+
+114
+00:09:09.040 --> 00:09:15.280
+logs, e a gente chega na fase 3, então perceba galera, isso é uma coisa bem
+
+115
+00:09:15.280 --> 00:09:20.960
+comum de acontecer, na nossa fase 3, o site, o sistema começa a ter muito mais
+
+116
+00:09:20.960 --> 00:09:26.840
+acesso, e daí a gente vai começar a fazer upgrades de hardware, ou seja, a gente
+
+117
+00:09:26.840 --> 00:09:35.080
+começa a fazer uma escala vertical, melhorar o hardware, para ele conseguir
+
+118
+00:09:35.080 --> 00:09:39.040
+segurar mais esses acessos, daí de repente a gente coloca e começa a
+
+119
+00:09:39.040 --> 00:09:44.000
+trabalhar com cache, para ajudar um pouco a gente, a gente começa a consumir também
+
+120
+00:09:44.000 --> 00:09:50.240
+algumas APIs também de parceiros, a gente começa também a estar sujeita a
+
+121
+00:09:50.240 --> 00:09:55.280
+algumas regras que parceiros vão dar pra gente, por exemplo, eu quero fazer um
+
+122
+00:09:55.280 --> 00:10:01.760
+pagamento, um checkout, e esse checkout é com a empresa X, de gateway de
+
+123
+00:10:01.760 --> 00:10:08.480
+pagamento, então eu tenho que estar pronto para me sujeitar às regras de
+
+124
+00:10:08.480 --> 00:10:14.400
+como essa API externa vai se tratar, também preciso de mais relatórios em
+
+125
+00:10:14.400 --> 00:10:20.280
+relação a isso, então perceba, essa é uma evolução bem natural, não estou fazendo
+
+126
+00:10:20.280 --> 00:10:23.960
+nada de mais, estou sendo até bem conservador de como que as coisas vão
+
+127
+00:10:23.960 --> 00:10:29.760
+acontecendo ao passar do tempo, aí o que acontece, chega uma fase 4, o sistema tem
+
+128
+00:10:29.760 --> 00:10:36.160
+mais acessos, mais upgrades de hardware, aí a gente começa a precisar de mais
+
+129
+00:10:36.160 --> 00:10:42.520
+relatórios e mais consultas, e a gente começa a ter que ter algum acesso mais
+
+130
+00:10:42.640 --> 00:10:49.120
+dedicado, mais direto ao banco de dados, isso aí começa a gerar um gargalo
+
+131
+00:10:49.120 --> 00:10:53.000
+no banco de dados, primeira coisa nos sistemas quando começa a dar
+
+132
+00:10:53.000 --> 00:10:56.800
+problema também, é o grande gargalo no banco de dados,
+
+133
+00:10:56.800 --> 00:11:03.480
+aí eu preciso gerar alguns comandos, pode ser via linha de comando mesmo, para
+
+134
+00:11:03.480 --> 00:11:07.640
+conseguir gerar algum relatório, ou para exportar alguma informação, então eu
+
+135
+00:11:07.640 --> 00:11:13.800
+tento gerar algum programinha para rodar um comand line interface,
+
+136
+00:11:13.800 --> 00:11:19.880
+aí gerou alguns problemas, algumas coisas mudaram na empresa, a gente gera uma
+
+137
+00:11:19.880 --> 00:11:24.840
+versão 2 da API, mas a versão 1 a gente tem que continuar mantendo, aí o que
+
+138
+00:11:24.840 --> 00:11:32.320
+acontece, fase 5, a gente precisa escalar o software horizontalmente, ou seja, ao
+
+139
+00:11:32.320 --> 00:11:37.080
+invés de aumentar o hardware, a gente precisa colocar mais máquinas, porque vai
+
+140
+00:11:37.080 --> 00:11:41.680
+ficar difícil botar um hardware infinito, não existe hardware infinito
+
+141
+00:11:41.680 --> 00:11:46.120
+ali na gente, e a gente começa a perceber que para escalar horizontal a gente vai
+
+142
+00:11:46.120 --> 00:11:50.560
+começar a ter alguns problemas, por exemplo, a gente trabalhava com
+
+143
+00:11:50.560 --> 00:11:55.080
+sessões e as sessões do usuário ficavam na mesma máquina, como eu tenho várias
+
+144
+00:11:55.080 --> 00:11:59.040
+máquinas, como é que a sessão vai funcionar agora? A gente vai ter que
+
+145
+00:11:59.040 --> 00:12:02.800
+trabalhar com essa sessão externa, então agora eu já vou ter que começar a fazer
+
+146
+00:12:02.920 --> 00:12:07.360
+adaptações alguns pontos importantes, eu tenho que ter uma sessão no banco de
+
+147
+00:12:07.360 --> 00:12:13.240
+dados ou no servidor de cache, para que todos os servidores consigam capturar a
+
+148
+00:12:13.240 --> 00:12:16.880
+mesma sessão, aí os uploads também a gente tem aquele
+
+149
+00:12:16.880 --> 00:12:21.520
+problema, porque antes a gente fazia upload e o upload ficava ali naquela
+
+150
+00:12:21.520 --> 00:12:25.920
+mesma máquina, mas agora a gente tem várias máquinas, então a gente tem que
+
+151
+00:12:25.920 --> 00:12:30.680
+mudar o sistema de upload e jogar esse upload na nuvem, por exemplo, no
+
+152
+00:12:30.720 --> 00:12:37.760
+Amazon S3, por exemplo, para que a gente consiga baixar esses arquivos, mas os
+
+153
+00:12:37.760 --> 00:12:41.360
+uploads antigos a gente vai ter que migrar essa parada, vai dar um super
+
+154
+00:12:41.360 --> 00:12:45.600
+trabalho, a gente vai ter que fazer uma mudança também no banco de dados para
+
+155
+00:12:45.600 --> 00:12:49.400
+conseguir pegar, mas a gente não pode deixar esses arquivos também tão
+
+156
+00:12:49.400 --> 00:12:53.800
+públicos, então a gente tem que ter uma regra de assinatura daqueles arquivos lá na
+
+157
+00:12:53.800 --> 00:12:58.120
+S3, para a pessoa poder acessar quando ela clica ali uma vez no arquivo, por
+
+158
+00:12:58.120 --> 00:13:03.320
+exemplo, aí a gente vai ter que fazer muita refaturação, para conseguir fazer,
+
+159
+00:13:03.320 --> 00:13:07.320
+somente para conseguir fazer esse processo de escala horizontal, olha que
+
+160
+00:13:07.320 --> 00:13:11.240
+louco né, a gente começa a desenvolver muitas vezes um software, não pensando na
+
+161
+00:13:11.240 --> 00:13:15.880
+escala horizontal, hoje em dia muita gente já pensa, mas esses
+
+162
+00:13:15.880 --> 00:13:22.360
+problemas começam a surgir, aí mesmo assim a gente precisa de auto scaling,
+
+163
+00:13:22.360 --> 00:13:26.640
+ou seja, começa a ter muita visita, eu já quero que os servidores cresçam
+
+164
+00:13:26.640 --> 00:13:32.440
+automaticamente, criem mais servidores automaticamente, e começa a ficar mais
+
+165
+00:13:32.440 --> 00:13:37.160
+complicado, muita mudança, o software está crescendo, a gente resolve botar um
+
+166
+00:13:37.160 --> 00:13:42.240
+pipeline de integração contínua e deploy contínua no meio da história.
+
+167
+00:13:42.240 --> 00:13:48.480
+E daí a gente chega na nossa querida fase 6, olha que louca a fase 6,
+
+168
+00:13:48.480 --> 00:13:53.480
+surgiu firme essa parte de GraphQL, estou mexendo com uma interface
+
+169
+00:13:53.600 --> 00:13:57.880
+diferente, quero dar mais poder ao front-end, então eu quero criar
+
+170
+00:13:57.880 --> 00:14:02.440
+partes da minha API utilizando o GraphQL, aí como que eu faço, porque a
+
+171
+00:14:02.440 --> 00:14:07.440
+minha API estava trabalhando de um jeito, como que eu boto um endpoint com
+
+172
+00:14:07.440 --> 00:14:11.240
+GraphQL? Maravilha, começa a surgir mais bugs, porque
+
+173
+00:14:11.240 --> 00:14:16.160
+afinal de contas, estou mudando um pouco o formato, estou mantendo a API v1, API v2, estou
+
+174
+00:14:16.160 --> 00:14:21.280
+querendo botar GraphQL, o GraphQL vai seguir qual padrão de qual API,
+
+175
+00:14:21.280 --> 00:14:26.600
+gera uns bugs, aí a gente começa a ter problema com os logs, aí os logs são uma
+
+176
+00:14:26.600 --> 00:14:32.040
+maravilha, porque eu tenho cinco máquinas rodando e cada log fica gravado em cada
+
+177
+00:14:32.040 --> 00:14:37.680
+máquina, aí deu um problema, eu começo a entrar nas cinco máquinas para ver qual
+
+178
+00:14:37.680 --> 00:14:42.160
+delas que gerou aquele problema do log, e daí às vezes o problema não deu
+
+179
+00:14:42.160 --> 00:14:48.120
+nenhuma e a gente descobre que por conta que a gente fez o auto-scaling, a máquina
+
+180
+00:14:48.160 --> 00:14:52.600
+deu problema, foi aquela máquina que escalou e ela já foi removida e eu
+
+181
+00:14:52.600 --> 00:14:56.400
+perdi os logs, então eu não consigo ver onde está o
+
+182
+00:14:56.400 --> 00:15:00.640
+problema e daí eu começo a ver, eu preciso arranjar alguma ferramenta, algum
+
+183
+00:15:00.640 --> 00:15:05.800
+sistema onde todos os logs fiquem guardados no mesmo local e não fiquem
+
+184
+00:15:05.800 --> 00:15:09.400
+naquela máquina, porque se ficar na máquina eles vão poder ser perdidos ou
+
+185
+00:15:09.400 --> 00:15:12.680
+vai ser impossível ficar entrando em todas as máquinas para ver qual que deu
+
+186
+00:15:13.280 --> 00:15:19.680
+o bug, é o problema, aí a gente começa a integrar o sistema com o CRM, chegou um
+
+187
+00:15:19.680 --> 00:15:25.280
+CRM ali etc e a gente tem que fazer integração e daí a gente começa a
+
+188
+00:15:25.280 --> 00:15:29.600
+perceber que já tem umas regrinhas de negócio ali meio que misturada, da forma
+
+189
+00:15:29.600 --> 00:15:33.000
+como a gente está trabalhando e tudo mais, e a gente tem que fazer integração com o
+
+190
+00:15:33.000 --> 00:15:39.320
+CRM, aí o React está mandando ver, todo mundo está falando de React e
+
+191
+00:15:39.320 --> 00:15:44.360
+etc, vamos mudar a nossa SPA agora para React,
+
+192
+00:15:44.360 --> 00:15:49.000
+então o cara começa a refatorar, criar toda aquela parte de SPA e tudo mais e
+
+193
+00:15:49.000 --> 00:15:56.000
+começa fazer tudo para React, ok maravilha, webpack e tudo mais e vai que vai.
+
+194
+00:15:56.000 --> 00:15:59.760
+A gente tem mais fase galera, porque você sabe que tudo que eu estou falando aqui
+
+195
+00:15:59.760 --> 00:16:04.400
+não tem nada de tão diferente que acontece no dia a dia.
+
+196
+00:16:04.400 --> 00:16:10.680
+Fase 7, a gente começa a ter inconsistência com os dados do CRM, ou
+
+197
+00:16:10.680 --> 00:16:15.480
+seja, realizou uma venda no checkout do meu produto, eu quero registrar no CRM mas
+
+198
+00:16:15.480 --> 00:16:20.440
+aconteceu algum problema de comunicação, eu trabalho com REST, então
+
+199
+00:16:20.440 --> 00:16:27.400
+faço um HTTP REQUEST lá no CRM, mas na hora que, sei lá, eu mandei os dados e
+
+200
+00:16:27.400 --> 00:16:31.600
+simplesmente não registrou lá no CRM, o CRM poderia estar fora do ar naquele
+
+201
+00:16:31.600 --> 00:16:35.440
+momento, ou meu sistema não mandou direito, ou teve um problema temporário
+
+202
+00:16:35.440 --> 00:16:40.960
+na rede e o dado não chegou lá, começou a não bater mais os números do sistema
+
+203
+00:16:40.960 --> 00:16:46.760
+com o CRM. Aí a gente começa a perceber que o mundo está migrando para
+
+204
+00:16:46.760 --> 00:16:51.680
+docker, containers, kubernetes e tal, a gente começa a pensar em
+
+205
+00:16:51.680 --> 00:16:55.440
+containerizar, eu nunca falo direito, colocar a sua
+
+206
+00:16:55.440 --> 00:17:00.320
+aplicação rodando para containers, então o que acontece aqui pra gente, vão
+
+207
+00:17:00.320 --> 00:17:05.760
+migrar tudo pra container, aí, poxa, migrei pra container, eu tenho que pensar
+
+208
+00:17:05.760 --> 00:17:10.080
+de novo como que eu vou fazer o processo de CI e CD, integração em
+
+209
+00:17:10.080 --> 00:17:13.720
+contínua, deploy contínuo, pra isso agora, como eu estou trabalhando com container,
+
+210
+00:17:13.720 --> 00:17:18.280
+eu preciso de container registry pra trabalhar, pra fazer esse processo, e
+
+211
+00:17:18.280 --> 00:17:24.280
+também, outra coisa que a gente também começa a ter outro problema, quando a
+
+212
+00:17:24.280 --> 00:17:28.400
+gente tem máquinas grandes, às vezes a gente tem um processo que a gente
+
+213
+00:17:28.520 --> 00:17:34.840
+desenvolveu, e esse processo, ele tem um pico de processamento e depois morre, usa
+
+214
+00:17:34.840 --> 00:17:39.680
+muita memória quando vai executar uma operação, morre, mas o container não, o
+
+215
+00:17:39.680 --> 00:17:43.920
+container tem uma memória, normalmente a gente coloca uma memória pequena e a
+
+216
+00:17:43.920 --> 00:17:47.760
+gente vai rodando vários, e daí você vai perceber que alguns containers
+
+217
+00:17:47.760 --> 00:17:51.720
+começam a morrer, porque a sua aplicação, tem alguns momentos que não foram bem
+
+218
+00:17:51.720 --> 00:17:56.360
+desenvolvidas, realmente, um código, um loop meio mal feito, ou vai gerar algum
+
+219
+00:17:56.360 --> 00:18:00.880
+arquivo, ou que roda muito tempo, mata o container e começa a perder essas
+
+220
+00:18:00.880 --> 00:18:05.360
+operações, e aí você vai ter que pensar, como que os containers, como que eu
+
+221
+00:18:05.360 --> 00:18:09.960
+consigo os logs também dos containers, pra eu ver aonde está esses problemas.
+
+222
+00:18:09.960 --> 00:18:15.960
+Aí a gente já começa a pensar, putz cara, esse sistema já está virando um legado né,
+
+223
+00:18:15.960 --> 00:18:21.040
+porque olha como ele começou com alguns cadastros, uma autenticação, teve mudança,
+
+224
+00:18:21.040 --> 00:18:28.640
+um monte de coisa, mas ok, fase 8 galera, microserviços, então olha, não quero
+
+225
+00:18:28.640 --> 00:18:33.360
+refazer o sistema, então a melhor coisa do mundo agora, é a moda de microserviços,
+
+226
+00:18:33.360 --> 00:18:38.400
+então vou criar alguns serviços, alguns microserviços, pra gente fazer em volta
+
+227
+00:18:38.400 --> 00:18:44.120
+do sistema, e daí é difícil, como que eu vou fazer com que os microserviços se
+
+228
+00:18:44.120 --> 00:18:47.640
+comuniquem, ah não, é mais fácil fazer o seguinte,
+
+229
+00:18:47.640 --> 00:18:53.160
+todos os microserviços acessam o mesmo banco de dados, e daí a gente começa a
+
+230
+00:18:53.160 --> 00:18:57.440
+ter alguns probleminhas ali de tracing também, como assim, eu acessei um
+
+231
+00:18:57.440 --> 00:19:00.880
+microserviço, que acessou outro, que acessou outro, deu problema na minha
+
+232
+00:19:00.880 --> 00:19:05.760
+aplicação, e daí de repente, eu não sei qual microserviço que teve o problema, e
+
+233
+00:19:05.760 --> 00:19:09.880
+daí começa a ficar mais difícil de eu trabalhar, aí algumas aplicações
+
+234
+00:19:09.880 --> 00:19:13.480
+começam a ficar mais lentas do que eram antes, quando estava trabalhando com
+
+235
+00:19:13.480 --> 00:19:17.920
+microserviço, porque a gente tem algo com microserviço chamado de dupla
+
+236
+00:19:17.920 --> 00:19:22.800
+latência, agora não bate tudo num único sistema, bate um, que bate outro, que bate
+
+237
+00:19:22.800 --> 00:19:27.760
+outro, vai resolvendo, se isso não tiver muito otimizado, fica mais lento do que o
+
+238
+00:19:27.760 --> 00:19:33.160
+comum, aí a gente começa a pesar no bolso, antes
+
+239
+00:19:33.160 --> 00:19:36.440
+gastava alguns containers, algumas máquinas, mas agora tem um monte de
+
+240
+00:19:36.440 --> 00:19:41.440
+container, um monte de CICD, container registry pra lá e pra cá, muito mais
+
+241
+00:19:41.440 --> 00:19:45.840
+espaço sendo guardado, muitos mais sistemas de logs, muitos sistemas de cache,
+
+242
+00:19:45.840 --> 00:19:51.720
+e começa a pesar mais no bolso da empresa, mas estamos ali fazendo, faz parte da
+
+243
+00:19:51.720 --> 00:19:57.480
+evolução. Fase 9, não dá mais pra trabalhar em containers daquela forma,
+
+244
+00:19:57.480 --> 00:20:02.520
+está muito custoso usar aqueles serviços gerenciados de container, o Amazon
+
+245
+00:20:02.520 --> 00:20:08.000
+Fargate, coisa desse tipo, o Google Cloud Run, vão para a Kubernetes, e daí a Kubernetes,
+
+246
+00:20:08.000 --> 00:20:10.920
+e todo mundo se mata para aprender o Kubernetes,
+
+247
+00:20:10.920 --> 00:20:16.280
+daí temos que mudar de novo o processo de CICD, para trabalhar com Kubernetes,
+
+248
+00:20:16.280 --> 00:20:21.200
+depois disso, a gente começa a perceber que aqueles problemas de inconsistência,
+
+249
+00:20:21.200 --> 00:20:28.200
+começa a ficar mais difícil, o processo de resiliência, falha com CRM,
+
+250
+00:20:28.200 --> 00:20:32.680
+os microserviços não estavam trabalhando com resiliência suficiente,
+
+251
+00:20:32.680 --> 00:20:36.120
+a gente começa a separar os bancos de dados, a gente quer começar a trabalhar
+
+252
+00:20:36.400 --> 00:20:42.040
+com mensageiria, filas, e depois disso, a gente começa a perder mensagens,
+
+253
+00:20:42.040 --> 00:20:45.600
+a gente não tem experiência com filas, e sei lá, a gente não sabe trabalhar direito
+
+254
+00:20:45.600 --> 00:20:50.120
+com RabbitMQ, algumas mensagens se perdem, a gente não sabe o que aconteceu
+
+255
+00:20:50.120 --> 00:20:54.360
+com elas, não criou Dead Letter Queue, para conseguir analisar as mensagens não
+
+256
+00:20:54.360 --> 00:21:00.640
+processadas, e daí a gente começa a contratar consultorias para nos ajudar,
+
+257
+00:21:01.440 --> 00:21:07.280
+e a gente tem finalmente a fase 10, a fase 10 sabe qual é?
+
+258
+00:21:07.280 --> 00:21:14.080
+Usa a sua imaginação. Galera, eu sei que esse vídeo ficou longo pra caramba,
+
+259
+00:21:14.080 --> 00:21:21.760
+mas eu acredito que o que eu coloquei aqui pra você, não é nenhum exagero
+
+260
+00:21:21.760 --> 00:21:27.080
+perto do que acontece nos sistemas nos dias de hoje, e você vai percebendo que
+
+261
+00:21:27.080 --> 00:21:31.720
+conforme essas evoluções vão acontecendo, vai virando um rabisco de
+
+262
+00:21:31.720 --> 00:21:36.600
+borracha inteiro, o sistema começa já a ficar com aquela cara de legado,
+
+263
+00:21:36.600 --> 00:21:41.440
+ninguém mais quer colocar a mão, e perceba, os desenvolvedores que estão
+
+264
+00:21:41.440 --> 00:21:45.080
+fazendo aquele sistema, não necessariamente são ruins, os caras estão
+
+265
+00:21:45.080 --> 00:21:48.880
+estudando, eles estão tentando evoluir, estão colocando uma tecnologia nova,
+
+266
+00:21:48.880 --> 00:21:54.480
+mas a gente vai deixando o rastro pra trás, vai ficando o backlog pra trás,
+
+267
+00:21:54.480 --> 00:22:00.440
+débito técnico pra trás, então perceba, quando você não consegue ter uma
+
+268
+00:22:00.440 --> 00:22:05.840
+arquitetura definida, pensar num software já de forma sustentável,
+
+269
+00:22:05.840 --> 00:22:12.560
+simplesmente vai fazer com que essas coisas continuem acontecendo e
+
+270
+00:22:12.560 --> 00:22:16.600
+acontecendo, até que vai chegar o momento, a gente chega pro CTO e fala,
+
+271
+00:22:16.600 --> 00:22:21.160
+vamos refazer, porque olha, do jeito que está, está meio complexo pra gente
+
+272
+00:22:21.280 --> 00:22:25.960
+trabalhar, porque a gente não está mais rendendo de como a gente está trabalhando.
+
+273
+00:22:25.960 --> 00:22:32.160
+Então galera, pensa nisso, pensa que no meio dessa história já trocou um monte
+
+274
+00:22:32.160 --> 00:22:38.280
+de desenvolvedores, etc, e é assim que funciona, por isso que a gente tem que ter
+
+275
+00:22:38.280 --> 00:22:43.040
+sempre uma clareza muito grande de como que funciona as aplicações, para que isso
+
+276
+00:22:43.040 --> 00:22:50.160
+não aconteça com a gente. Beleza? Até o nosso próximo vídeo.
+

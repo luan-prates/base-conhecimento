@@ -1,0 +1,55 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Arquitetura baseada em microsserviços"
+modulo: "Coreografia vs Orquestração"
+aula: 3
+titulo: "Dinâmica de Orquestração"
+duracao: "14:56"
+status: transcrita
+conteudo_id: 9182
+video_id: "c909e9bd-ad46-4c6d-a8a9-4cfddd545ad5"
+temas: []
+---
+
+# Dinâmica de Orquestração
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Arquitetura baseada em microsserviços](../f324-arquitetura-baseada-em-microsservicos.md) › [Coreografia vs Orquestração](f324-m05-coreografia-vs-orquestracao.md)
+
+← [Como funciona a Coreografia](../m05-coreografia-vs-orquestracao/f324-m05-a02-como-funciona-a-coreografia.md) · [Estratégias de APIs](../m05-coreografia-vs-orquestracao/f324-m05-a04-estrategias-de-apis.md) →
+
+## Transcrição
+
+**[00:00]** Bom pessoal, o seguinte, no vídeo anterior a gente falou sobre coreografia entre microsserviços, ou seja, os microsserviços vão se chamando, a gente acaba gerando uma rede de comunicação muito grande e tudo mais. Porém eventualmente existem algumas situações que trabalhar de forma coreografada não necessariamente pode garantir o resultado que a gente está esperando, podendo trazer algum problema muito grande para a sua empresa. E por conta disso a gente chama essa outra forma de se comunicar de orquestração.
+
+**[00:49]** E existem diversas formas de orquestração, e essas orquestrações o que elas fazem? Elas tentam garantir uma ordem com que as coisas vão ser organizadas e uma ordem com que essas coisas podem ser desfeitas. Então vamos colocar aqui para a gente, eu vou colar aqui para a gente, e eu vou chamar aqui de orquestração. O que a orquestração tende a fazer? Vamos imaginar que eu tenho um maestro, e o maestro o que ele faz? Ele tem o controle exato de qual momento cada coisa vai tocar.
+
+**[01:39]** Eu digo isso porque eu sou músico, eu já toquei em orquestra, eu tinha um maestro, e ali em toda a minha partitura tinha momentos que eu ficava totalmente parado apenas contando qual o momento que eu ia entrar e tocar. E quem garantia tudo isso era o maestro, o cara conseguia coordenar tudo o que a gente estava fazendo. Então quando a gente está falando de orquestração, a gente está falando de ter uma coordenação no processo de chamadas dos nossos micro serviços. Então olha só que interessante, deixa eu copiar esse cara daqui. Vamos imaginar que eu tenho uma situação a seguinte, eu tenho um micro serviço de checkout, eu não estou dizendo, pelo amor de Deus galera, eu não estou dizendo que todos os checkouts do mundo funcionam dessa forma, muitos deles eu tenho certeza inclusive que não funcionam dessa forma.
+
+**[02:42]** Aí o que acontece? Eu tenho um micro serviço de checkout, aí depois do checkout eu tenho um micro serviço de payment, depois do de payment eu tenho o micro serviço que vai trabalhar com o estoque, depois do estoque eu tenho o meu micro serviço que vai trabalhar lá no meu centro de distribuição, e depois do centro de distribuição eu tenho a área de shipping que vai enviar, fazer o transporte dessas coisas aqui para a gente, legal? Agora o que acontece galera? Se você perceber aqui, está fácil de a gente entender, o que acontece, o cara faz uma compra, chama o payment, se o payment foi autorizado, o payment vai lá do estoque e encaminha um desses produtos para o centro de distribuição, o centro de distribuição vai lá no shipping, obviamente a gente tem a parte de invoice, a nota fiscal, e depois do invoice a gente vai lá para a parte de shipping, legal?
+
+**[04:00]** A gente tem essa parte aqui de shipping e a gente vai lá, opa está difícil, galera vocês entenderam né? Tem mais uma setinha ali, agora o que acontece aí meu povo? Olha que está tudo muito fácil, um cara chama um, que chama o outro, que chama o outro, agora olha só que coisa interessante, vamos imaginar que na hora que esse cara bateu para o centro de distribuição, o centro de distribuição por algum motivo, estou dizendo aqui realmente por algum motivo de força maior, sei lá, deu um tornado aqui no centro de distribuição, aconteceu alguma coisa aqui nesse cara, vamos pintar esse cara aqui, como é que eu pinto?
+
+**[04:58]** Vamos dizer que esse cara aqui, o centro de distribuição ficou ruim, deu ruim realmente no centro de distribuição físico, e aí o que acontece? Aqui é shipping, que o cara vai enviar, então o que acontece? O centro de distribuição deu ruim, e por conta do centro de distribuição dar ruim, a gente tem um problema, qual o problema? O invoice talvez ele já possa ter sido disparado, às vezes as coisas não acontecem de forma 100% um depois do outro. Outra coisa que pode ter acontecido é que no estoque aqui, ao invés de eu ter 100 produtos eu estou tendo 99, o cliente que fez o pagamento vai precisar receber esse resultado, então olha só o efeito colateral que a gente tem quando uma dessas etapas acontecem, e o principal ponto aqui também é que essas etapas inclusive, eventualmente em alguma situação, elas têm que acontecer exatamente em uma ordem, por exemplo, eu não vou devolver o pagamento antes de cancelar uma nota fiscal, eu vou cancelar a nota e fazer devolução, essas coisas, tem coisas que a gente tem que garantir a ordem, então a gente precisa de algo que vai nos ajudar a coordenar esse fluxo, esse workflow, e galera eu não estou dizendo
+
+**[06:42]** que tudo isso é chamada síncrona, isso aqui pode ser eventos, pode ser qualquer coisa que a gente esteja trabalhando, então o que eu preciso no meio dessa história? Eu preciso de um orquestrador ou um mediador, o que esse cara vai fazer? Esse cara é o nosso maestro, o maestro ele tem algumas coisas muito interessantes aqui para a gente, olha só que bacana, o maestro ele tem uma coisa da seguinte forma, ele tem aqui para ele o seguinte, ele sabe que quando um fluxo é iniciado, o fluxo tem que acontecer exatamente em uma ordem, então a nossa ordem aqui é o checkout, vírgula, o pagamento, depois o estoque, depois o centro de distribuição, depois o invoice e depois o shipping, essa é a nossa ordem de ouro, essa é a nossa ordem que o nosso orquestrador está trabalhando, então o que acontece?
+
+**[07:54]** Vem uma nova compra, então vamos imaginar aqui que vem a nossa querida compra, a nossa compra é a nossa compra número 1, então chegou uma nova compra que é igual a 1 e vai iniciar esse fluxo, ele vai passar pelo checkout, passou, então eu dou um ok, aí ele vai passar pelo payment, passou, então eu dou um ok, agora ele vai passar pelo estoque, vai passar, o que eu faço? Eu dou um ok, legal? Agora quando ele caiu no centro de distribuição, ele teve um fail aqui, ele não conseguiu passar pelo centro de distribuição, então nesse momento, o que a gente vai fazer?
+
+**[08:47]** Esse mediator aqui, esse cara, ele vai ter aqui o seu plano de fallback, o que acontece quando isso rolar? Então vamos imaginar que quando algo não dá certo, ele vai ter que desfazer, desfazer compra 1, então o que vai acontecer? Ele vai iniciar, o centro de distribuição foi desfeito, foi, o estoque foi desfeito, foi, o payment foi desfeito, foi, o checkout ali do cara zerou, foi, então eu terminei o meu fluxo, então se você perceber aqui, ele controla todos os fluxos que entram nessa nossa etapa, e com isso você consegue garantir que algo foi até o fim, ou seja, vamos imaginar que ele terminasse o fluxo 1 de fazer, ele terminou o cd, o invoice ele emitiu e depois o shipping ele fez a entrega, tudo deu certo?
+
+**[10:10]** Ele fala assim, o processo de compra 1 está ok, e esse fluxo encerrou, mas quando algo dá ruim, o que acontece? Ele sai desfazendo, e ele desfaz na ordem que ele quer, como ele quer, no tempo que ele quiser. O exemplo que eu estou dando aqui galera, é um exemplo, vamos dizer assim, extremamente simples, somente para você entender uma forma de mediar, hoje em dia a gente tem eventos que acontecem, que são eventos mais simples, como isso que a gente acabou de colocar, ou a gente tem eventos mais complexos, que a gente tem que ter ferramentas mais complexas, às vezes isso acontece em tantos departamentos, em tantas áreas da empresa, que você tem que, sei lá, trabalhar com Business Process Management Language, BPMN e coisas desse tipo, para que?
+
+**[11:09]** Para que você consiga mapear todos esses fluxos, para quando algo der errado acontece de um jeito, quando dá outro lado errado acontece do outro, vou dar um outro exemplo aqui, imagina que a compra 1 chegou aqui, falhou, falhou o nosso centro de distribuição, esse cara deu fail, então vamos imaginar que por conta desse cara deu fail, ele vai entrar em um outro fluxo, esse cara aqui ele vai entrar em um outro fluxo, que o fluxo é o seguinte, procura outro centro de distribuição referente a nossa compra 1, e se ele encontrar o que que ele vai fazer, ele vai resolver o nosso problema do centro de distribuição, é ok, depois invoice é ok, e depois shipping é igual ok, perceba que um fluxo, ele pode ter um subfluxo, que chama outro subfluxo, então essas coisas são muito loucas, porque dependem do que?
+
+**[12:25]** De processo, e o processo de como essas coisas acontecem na empresa, não dependem apenas do desenvolvedor para definir, isso são decisões de negócio, opa, então eu tenho que desfazer meu estoque, procurar um estoque em outro centro de distribuição, se tiver eu continuo, se não quiser eu cancelo todos os outros, por exemplo, então olha só que coisa muito louca, e tudo isso que a gente está fazendo é de forma orquestrada, é complexo lidar com isso, mas eventualmente trabalhar dessa forma aqui, com um fluxo extremamente pré-definido é muito difícil, porque?
+
+**[13:12]** Porque as coisas aqui vão acontecendo de forma assíncrona, uma coisa pode acontecer numa ordem diferente da que a gente está esperando, e daí acaba ficando muito complicado a gente conseguir trabalhar dessa forma, por isso que a forma de orquestração, apesar de mais complexa, dá para perceber, porque aqui é um cara chamando outro e vai que vai, aqui não, a gente tem fluxos e a gente tem que ter estratégias de controle, a gente tem padrões de micro-serviços para conseguir fazer esses tipos de controle. Fez sentido para você? Então essa que é a tal da orquestração, galera.
+
+**[14:01]** Então eu tenho coreografia e eu tenho orquestração. Obviamente orquestração é algo mais complexo, mas é algo que você tem que saber, tem que entender e não tem como a gente fugir desses tipos de situação. Como eu disse para você, até agora a gente está nos pontos teóricos, um pouquinho mais para frente a gente vai pegar em pontos práticos e a gente vai começar a entender quais patterns eu consigo utilizar para cair nesse cara, o que é uma saga, por exemplo. Então a gente vai entrando nesse mundo. De forma geral, é isso que eu queria falar aqui de forma mais básica referente a essa parte de orquestração, galera.
+
+**[14:53]** Então vamos seguindo aí com o nosso curso.
+
+---
+
+← [Como funciona a Coreografia](../m05-coreografia-vs-orquestracao/f324-m05-a02-como-funciona-a-coreografia.md) · [Estratégias de APIs](../m05-coreografia-vs-orquestracao/f324-m05-a04-estrategias-de-apis.md) →

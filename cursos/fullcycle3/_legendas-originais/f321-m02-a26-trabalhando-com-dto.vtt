@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.960
+Bom pessoal, é o seguinte, agora a gente vai para uma parte bem interessante aqui
+
+2
+00:00:08.960 --> 00:00:14.000
+para a gente fazer a nossa implementação. Como assim Wesley? Por que essa parte é
+
+3
+00:00:14.000 --> 00:00:18.960
+bem interessante? Porque até agora a gente pegou aqui, a gente deu um GetProduct,
+
+4
+00:00:18.960 --> 00:00:22.600
+mas como que a gente consegue criar um novo produto?
+
+5
+00:00:22.600 --> 00:00:26.800
+Opa, criar o produto vai ser mais ou menos a mesma coisa. Eu pego os dados da
+
+6
+00:00:26.800 --> 00:00:34.480
+requisição, insiro no meu serviço e daí do meu serviço ele segue o barco,
+
+7
+00:00:34.480 --> 00:00:37.440
+vamos dizer assim. Mas o que acontece, galera?
+
+8
+00:00:37.440 --> 00:00:41.320
+Isso aí é um ponto, é um conceito bem importante que você pode utilizar ou não
+
+9
+00:00:41.320 --> 00:00:45.120
+utilizar. Eu vou utilizar aqui como exemplo pra você.
+
+10
+00:00:45.120 --> 00:00:50.560
+O grande ponto é que uma coisa é o dado que está vindo diretamente do servidor.
+
+11
+00:00:50.560 --> 00:00:54.760
+Outra coisa são as informações que estão ali sendo passadas para o nosso
+
+12
+00:00:54.760 --> 00:01:01.080
+serviço. Como que eu consigo converter os dados que estão vindo do servidor para
+
+13
+00:01:01.080 --> 00:01:04.960
+deixar eles prontinhos para irem para o meu serviço?
+
+14
+00:01:04.960 --> 00:01:09.240
+Às vezes os dados e os campos que estão vindo do servidor são totalmente
+
+15
+00:01:09.240 --> 00:01:12.160
+diferentes dos campos que a gente utiliza no serviço.
+
+16
+00:01:12.160 --> 00:01:16.840
+Às vezes a gente tem que passar uma validação inclusive, uma pré-validação
+
+17
+00:01:16.840 --> 00:01:21.680
+para não vir já besteira e a gente nem querer mandar essa parada para dentro,
+
+18
+00:01:21.680 --> 00:01:24.920
+vamos dizer assim, para que ele tente persistir os dados e passar pela
+
+19
+00:01:24.920 --> 00:01:29.760
+validação do domínio e tudo mais. E é por isso que a gente tem algo que a
+
+20
+00:01:29.760 --> 00:01:36.520
+gente chama de DTO, que é Data Transfer Object, que é basicamente um
+
+21
+00:01:36.520 --> 00:01:41.600
+tipo de objeto que você cria para fazer a transferência de dados de uma camada
+
+22
+00:01:41.600 --> 00:01:46.960
+para outra. Então, para eu não ter que passar os dados exatamente como eles
+
+23
+00:01:46.960 --> 00:01:53.280
+estão chegando da web direto para o meu serviço, eu crio um objeto intermediário
+
+24
+00:01:53.280 --> 00:01:58.840
+no meio dessa história e esse objeto vai nos ajudar a dar uma filtrada nessas
+
+25
+00:01:58.840 --> 00:02:03.440
+informações e mandar essas informações para o nosso serviço.
+
+26
+00:02:03.440 --> 00:02:07.280
+Então, para isso, o que eu vou fazer aqui? Você já vai entender como que a
+
+27
+00:02:07.280 --> 00:02:12.520
+gente vai trabalhar. Aqui nos adapters, eu vou criar o DTO nos adapters
+
+28
+00:02:12.520 --> 00:02:16.760
+mesmo, os que não tem problema. Poderia ser até dentro de web, mas como
+
+29
+00:02:16.760 --> 00:02:21.400
+eles podem ser reutilizáveis em algum outro aspecto, eu vou criar ele solto
+
+30
+00:02:21.400 --> 00:02:27.520
+aqui mesmo. E eu vou criar um DTO para Product, eu vou colocar aqui Product
+
+31
+00:02:27.520 --> 00:02:32.640
+aqui para mim. Como é que vai funcionar essa história do nosso DTO para Product?
+
+32
+00:02:32.640 --> 00:02:38.400
+Vai funcionar da seguinte forma aqui. Eu vou criar um objeto da forma como eu
+
+33
+00:02:38.400 --> 00:02:42.360
+estou trabalhando, então vou criar um Product aqui para mim, com uma struct, e
+
+34
+00:02:42.360 --> 00:02:48.280
+com o que eu quero que esses dados estejam lá, estejam bonitinhos. Então, eu
+
+35
+00:02:48.280 --> 00:02:52.960
+quero que ele tenha um ID, que seja uma string, eu quero que ele tenha um name, que vai
+
+36
+00:02:52.960 --> 00:02:59.200
+ser uma string, eu quero que ele tenha um price, que vai ser um float64.
+
+37
+00:02:59.200 --> 00:03:06.360
+Perceba galera, isso não é uma entidade, isso aqui é apenas um objeto anêmico
+
+38
+00:03:06.360 --> 00:03:11.280
+que ele vai fazer algumas validações e vai nos ajudar a trabalhar. Então, vou
+
+39
+00:03:11.280 --> 00:03:15.960
+colocar status, eu vou colocar igual a string, e eu vou colocar o formato em
+
+40
+00:03:15.960 --> 00:03:22.200
+JSON, de como que ele tem que pegar a informação. Então, vou colocar aqui JSON,
+
+41
+00:03:23.000 --> 00:03:28.080
+JSON name, JSON price,
+
+42
+00:03:28.080 --> 00:03:37.680
+opa, JSON status. Então, lembre-se galera, isso aqui não é uma entidade, é algo bem
+
+43
+00:03:37.720 --> 00:03:41.480
+anêmico pra gente conseguir trabalhar. Agora, o que eu vou fazer? Eu vou criar uma
+
+44
+00:03:41.480 --> 00:03:48.680
+função, aqui pra gente, chamado de bind. O bind vai ser algo que a gente vai
+
+45
+00:03:48.680 --> 00:03:54.920
+conseguir pegar os dados desse DTO e grudar esses dados com o nosso
+
+46
+00:03:54.920 --> 00:03:58.960
+Product. Ou seja, eu recebi os dados da internet,
+
+47
+00:03:58.960 --> 00:04:04.240
+no meu controller, e eu quero pegar esses dados e grudar e fazer com que
+
+48
+00:04:04.240 --> 00:04:10.240
+esses dados sejam transferíveis para a minha entidade Product, legal?
+
+49
+00:04:10.240 --> 00:04:15.120
+Então, olha só que interessante, eu vou retornar agora aqui um Product mesmo,
+
+50
+00:04:15.120 --> 00:04:24.280
+legal? Mas não esse Product, um Application Product, e ele tem que retornar aqui pra
+
+51
+00:04:24.280 --> 00:04:31.880
+mim um Application.Product ou um erro, caso os dados venham muito errados aqui
+
+52
+00:04:32.000 --> 00:04:36.800
+pra gente. E aqui, eu simplesmente vou fazer um bind, ou seja, eu vou pegar o ID
+
+53
+00:04:36.800 --> 00:04:42.200
+do que eu tô recebendo e botar no ID do produto, o ID que tá no name e botar no
+
+54
+00:04:42.200 --> 00:04:46.120
+produto, e assim que vai. Ou seja, eu faço transferência de um objeto de um lugar
+
+55
+00:04:46.120 --> 00:04:51.720
+para o outro, legal? Então, eu vou fazer um if aqui, if p.id
+
+56
+00:04:51.720 --> 00:05:02.840
+for diferente de vazio, eu vou falar aqui product.id é igual a p.id, legal?
+
+57
+00:05:02.840 --> 00:05:09.480
+Por quê? Porque isso pra mim é importante no final das contas, porque se
+
+58
+00:05:09.480 --> 00:05:13.440
+esse produto já tiver um valor, eu nem vou querer atribuir, mas como ele não tem
+
+59
+00:05:13.440 --> 00:05:19.400
+um valor, eu vou falar aqui o meu Product id é igual ao produto que está
+
+60
+00:05:19.480 --> 00:05:23.400
+sendo passado pelo DTO. Isso, normalmente, vai ajudar a gente, sei lá, pra fazer um
+
+61
+00:05:23.400 --> 00:05:28.280
+update, né? A gente só faz update numa informação quando a gente tem um ID, se
+
+62
+00:05:28.280 --> 00:05:33.080
+não tem um ID, normalmente a gente cria, tá? E aqui eu vou fazer o que? Um product.name
+
+63
+00:05:33.080 --> 00:05:44.120
+é igual a p.name, vou falar aqui um product.price é igual a p.price,
+
+64
+00:05:44.840 --> 00:05:54.600
+vou falar aqui um product.status é igual a p.status, e também eu vou fazer uma
+
+65
+00:05:54.600 --> 00:05:59.080
+validação agora do meu produto, né? Pra ver se esses dados estão válidos, então
+
+66
+00:05:59.080 --> 00:06:06.840
+vou colocar product.isvalid, legal? Se esse cara não tiver válido, o que que eu
+
+67
+00:06:06.840 --> 00:06:13.320
+vou fazer? Eu vou retornar aqui, basicamente, na realidade, um produto em
+
+68
+00:06:13.320 --> 00:06:23.280
+branco, né? Um application.product em branco, e o erro. Caso esse cara aqui não
+
+69
+00:06:23.280 --> 00:06:32.800
+esteja... é isso, eu vou retornar um product em branco aqui. E por que que ele tá
+
+70
+00:06:32.800 --> 00:06:39.960
+bravo aqui comigo, esse camarada? Eu vou retornar um produto... ah, tá, eu vou retornar a referência desse cara.
+
+71
+00:06:40.120 --> 00:06:47.440
+Tô de bola. Então, com isso, pessoal, na hora que eu recebo os dados da internet, que vem
+
+72
+00:06:47.440 --> 00:06:52.320
+pelo formulário ou qualquer coisa, um método post, a gente vai receber esses
+
+73
+00:06:52.320 --> 00:06:58.280
+dados, eu vou colocar esses dados dentro desse product, legal? E daí eu vou passar
+
+74
+00:06:58.280 --> 00:07:03.960
+pra gente um product da nossa entidade e ele vai fazer o bind pra gente. Se tiver
+
+75
+00:07:03.960 --> 00:07:09.320
+tudo validado, tá ok. Então perceba que isso aí é uma forma mais segura de a
+
+76
+00:07:09.320 --> 00:07:15.480
+gente controlar os dados que tá vindo lá de fora aí pra gente. Maravilha? Então, tá
+
+77
+00:07:15.480 --> 00:07:20.640
+feito aqui o nosso querido DTO. Agora, o que que a gente vai fazer no
+
+78
+00:07:20.640 --> 00:07:25.520
+nosso próximo vídeo? No próximo vídeo, nós vamos criar um outro handler aqui pra
+
+79
+00:07:25.520 --> 00:07:30.760
+gente poder criar um novo produto. E aí, finalmente, na hora que a gente vai criar
+
+80
+00:07:30.760 --> 00:07:35.400
+um produto, a gente vai ter que ter o DTO e a gente vai utilizar aquele erro JSON
+
+81
+00:07:35.400 --> 00:07:40.120
+que a gente criou pra quê? Para que, caso tenha algum erro ali nos dados que estão
+
+82
+00:07:40.120 --> 00:07:43.800
+vindo, a gente retorna e fala qual é o tipo de problema que a gente está trazendo.
+
+83
+00:07:43.800 --> 00:07:50.640
+Maravilha? Então, é isso aí. Até o nosso próximo vídeo.
+

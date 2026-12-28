@@ -1,0 +1,538 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.680
+Fala pessoal, sejam bem-vindos a mais uma aula e na aula de hoje a gente vai corrigir
+
+2
+00:00:04.680 --> 00:00:10.760
+o TDD que ficou, o teste que ficou quebrado na última aula, né, então o que a gente
+
+3
+00:00:10.760 --> 00:00:11.760
+estava fazendo?
+
+4
+00:00:11.760 --> 00:00:16.480
+A gente estava começando a implementar as validações na nossa entidade de categoria,
+
+5
+00:00:16.480 --> 00:00:24.640
+né, e lembra que na literatura do TDD as entidades elas sabem se validar e foi por
+
+6
+00:00:24.640 --> 00:00:29.480
+isso que a gente criou o método validate aqui dentro da entidade de categoria, né,
+
+7
+00:00:29.480 --> 00:00:32.640
+então vamos começar a pôr a mão na massa e a gente, primeiro de tudo a gente vai vir
+
+8
+00:00:32.640 --> 00:00:39.760
+aqui na entity, né, que é a classe de entidade mais abstrata e vamos colocar aqui um método
+
+9
+00:00:39.760 --> 00:00:45.720
+chamado public abstract, né, porque a gente quer que todo mundo que esteja na entity implemente
+
+10
+00:00:45.720 --> 00:00:53.200
+esse cara, void validate e esse validate ele vai receber um validation handler, lembra
+
+11
+00:00:53.200 --> 00:00:56.960
+que eu comentei com vocês o diagrama de classes?
+
+12
+00:00:56.960 --> 00:01:04.360
+O validation handler ele é uma interface, né, que vai ser uma ponte pra que cada vez
+
+13
+00:01:04.360 --> 00:01:09.600
+que a gente vá validar a gente possa implementar um handler diferente, então a priori a gente
+
+14
+00:01:09.600 --> 00:01:14.400
+vai utilizar o notification, né, que é um handler que acumula os erros, mas a gente
+
+15
+00:01:14.400 --> 00:01:19.000
+poderia utilizar algum handler que lance exception ao receber, né, que é o que a gente vai
+
+16
+00:01:19.000 --> 00:01:23.800
+utilizar nos testes, inclusive, então vamos começar a criar aqui um packagezinho novo
+
+17
+00:01:23.800 --> 00:01:30.000
+chamado validation, opa, já estava criado aqui, validation, esse cara vamos criar então
+
+18
+00:01:30.000 --> 00:01:38.800
+a interface validation handler, né, e quais os métodos que a nossa interface vai ter?
+
+19
+00:01:38.800 --> 00:01:44.000
+Ela vai ter os seguintes métodos, então o primeiro deles retorna um validation handler,
+
+20
+00:01:44.000 --> 00:01:52.000
+então vai ser uma interface fluente, tá, que é append, e aí ele vai receber um error,
+
+21
+00:01:52.000 --> 00:01:55.000
+an error, e que erro é esse aqui?
+
+22
+00:01:55.000 --> 00:02:03.000
+É um erro que a gente vai criar, né, que é um simples erro record contendo uma string
+
+23
+00:02:03.000 --> 00:02:09.000
+message, né, então qual é a mensagem daquele erro, tá, então a gente vai utilizar esse
+
+24
+00:02:10.000 --> 00:02:14.000
+E galera, como eu falei, a gente está utilizando a interface fluente, né, o que é interface
+
+25
+00:02:14.000 --> 00:02:15.000
+fluente?
+
+26
+00:02:15.000 --> 00:02:21.000
+É a possibilidade de a gente chamar um método, retornar a própria instância e encadeando
+
+27
+00:02:21.000 --> 00:02:26.000
+chamadas de métodos, né, isso é uma interface fluente, então vamos continuar, a gente vai
+
+28
+00:02:26.000 --> 00:02:32.000
+colocar um outro append aqui recebendo um validation handler, né, então recebendo
+
+29
+00:02:32.000 --> 00:02:41.000
+algum outro handler, e a ideia aqui é que a gente possa obter os erros do outro handler
+
+30
+00:02:41.000 --> 00:02:46.000
+e incrementar aqui, como se fosse um addAll, né, para somar dois validations handlers
+
+31
+00:02:46.000 --> 00:02:55.000
+juntos, e vamos ter um outro método aqui que chama validate, né, validate, e esse
+
+32
+00:02:55.000 --> 00:03:03.000
+validate, ele recebe um validation, e quem que é esse cara?
+
+33
+00:03:03.000 --> 00:03:12.000
+Esse validation, ele vai ser uma interface aqui dentro mesmo, tá, não tem problema,
+
+34
+00:03:12.000 --> 00:03:21.000
+chamada validation com o método validate, tá, e o que que esse método, ele vai fazer,
+
+35
+00:03:21.000 --> 00:03:23.000
+qual que é a razão da gente ter essa interface?
+
+36
+00:03:23.000 --> 00:03:29.000
+Isso aqui é para que possibilite a gente passar um método, né, como uma lambda function
+
+37
+00:03:29.000 --> 00:03:33.000
+aqui, que lance alguma exceção, então a gente já encapsulou esse comportamento e
+
+38
+00:03:33.000 --> 00:03:38.000
+a gente tem um trycat também, né, então vai ficar bem útil, e aí, beleza, o que
+
+39
+00:03:38.000 --> 00:03:39.000
+mais que a gente quer aqui?
+
+40
+00:03:39.000 --> 00:03:47.000
+Então vamos colocar um método default, ele retorna um boolean, e ele se chama hasErrors,
+
+41
+00:03:47.000 --> 00:03:55.000
+né, então esse cara, ele vai retornar, se esse validation handler tem erro ou não
+
+42
+00:03:55.000 --> 00:04:05.000
+dentro dele, né, e aí ele precisa usar o getErrors, diferente de nulo, se for diferente
+
+43
+00:04:05.000 --> 00:04:24.000
+de nulo, e getErrors.size igual a zero, e a gente vai colocar aqui uma exclamação,
+
+44
+00:04:24.000 --> 00:04:31.000
+né, então, se o getErrors não é igual a zero, ou inclusive a gente pode usar aqui
+
+45
+00:04:31.000 --> 00:04:39.000
+isEmpty, né, e o nosso getErrors também já retorna uma lista que contém esse cara.
+
+46
+00:04:39.000 --> 00:04:41.000
+E aí quem que é então o getErrors?
+
+47
+00:04:41.000 --> 00:04:54.000
+O getErrors é um cara que retorna uma lista de erro, e vai ser implementado pelas classes.
+
+48
+00:04:54.000 --> 00:04:56.000
+Implementação.
+
+49
+00:04:56.000 --> 00:04:57.000
+Combinado?
+
+50
+00:04:57.000 --> 00:05:04.000
+Então, beleza, a gente já tem aqui o básico do nosso validation handler, então agora
+
+51
+00:05:04.000 --> 00:05:09.000
+a gente tem que começar a voltar na entidade, importar esse cara, então ele agora recebe
+
+52
+00:05:09.000 --> 00:05:15.000
+o validation handler, precisamos ir até a categoria, implementar esse método novo
+
+53
+00:05:15.000 --> 00:05:24.000
+que a gente já adicionou, então vamos colocar aqui, e aqui dentro, quem que vai ser, o que
+
+54
+00:05:24.000 --> 00:05:26.000
+que a gente vai fazer pra validar?
+
+55
+00:05:26.000 --> 00:05:34.000
+Aqui dentro, como eu mencionei, a gente vai passar a utilizar um validator externo, né,
+
+56
+00:05:34.000 --> 00:05:40.000
+então a gente vai utilizar uma classe de categoria que faz essa validação, né, então
+
+57
+00:05:40.000 --> 00:05:42.000
+vamos começar a criar essa estrutura.
+
+58
+00:05:42.000 --> 00:05:50.000
+Vamos voltar no package validation e criar uma classe abstrata que vai se chamar validator,
+
+59
+00:05:51.000 --> 00:05:55.000
+e o que que essa classe abstrata vai ter?
+
+60
+00:05:55.000 --> 00:06:02.000
+Então, essa classe, ela vai receber, ela vai ter como uma propriedade um validation
+
+61
+00:06:02.000 --> 00:06:09.000
+handler, que é o próprio handler que ela vai utilizar pra manipular, beleza, então
+
+62
+00:06:09.000 --> 00:06:19.000
+ela tem que receber esse validation handler no seu construtor, final, validation handler,
+
+63
+00:06:19.000 --> 00:06:29.000
+aHandler, e aí dis.handler igual a aHandler, e eu vou criar aqui um metodozinho helper,
+
+64
+00:06:29.000 --> 00:06:34.000
+um metodozinho protected helper pra retornar justamente esse validation handler de maneira
+
+65
+00:06:34.000 --> 00:06:45.000
+fluente, então validation handler return dis.handler, e vamos criar um método abstrato,
+
+66
+00:06:45.000 --> 00:06:55.000
+né, público, chamado validate, e do tipo void, tá, então essa é a classe pai dos
+
+67
+00:06:55.000 --> 00:07:03.000
+validadores, e aí a gente vai criar então aqui o nosso novo validador chamado category
+
+68
+00:07:03.000 --> 00:07:12.000
+validator, o category validator vai estender então de validator, aí vamos criar o método
+
+69
+00:07:12.000 --> 00:07:19.000
+validate, vamos colocar o construtor, aqui o construtor pode ser público, ele vai receber
+
+70
+00:07:19.000 --> 00:07:25.000
+um handler, e além do handler ele vai receber o mais importante que é a categoria, né,
+
+71
+00:07:25.000 --> 00:07:32.000
+e aí a gente declara aqui, private final category, a gente declara a categoria aqui,
+
+72
+00:07:32.000 --> 00:07:39.000
+né, então, vamos setar a categoria, beleza, então a gente já tem a categoria que a gente
+
+73
+00:07:39.000 --> 00:07:44.000
+quer validar, a gente tem o handler que vai saber lidar com os erros, e a gente já tem
+
+74
+00:07:44.000 --> 00:07:50.000
+o nosso método validate aqui, né, então, como agora que a gente vai chamar esse cara,
+
+75
+00:07:50.000 --> 00:07:56.000
+vamos lá na nossa entidade, categoria, e simplesmente vamos passar new category validator
+
+76
+00:07:56.000 --> 00:08:04.000
+this, e o handler, e aí chamar o validate, legal? Beleza, então a gente já tá meio que
+
+77
+00:08:04.000 --> 00:08:09.000
+implementando o básico de um validador aqui, né, e o porquê novamente que a gente colocou
+
+78
+00:08:09.000 --> 00:08:15.000
+o validator fora da categoria, porque esse validator, ele, os validadores em geral, né,
+
+79
+00:08:15.000 --> 00:08:20.000
+eles tendem a mudar com uma certa frequência, com uma frequência maior do que as entidades
+
+80
+00:08:20.000 --> 00:08:26.000
+mudam, porque a cada momento o negócio pode dizer que uma validação já ficou deprecada
+
+81
+00:08:26.000 --> 00:08:33.000
+e a gente tem que mudar, correto? E dito isso, é interessante a gente criar um validador
+
+82
+00:08:33.000 --> 00:08:40.000
+fora, mas é interessante respeitar o DDD e mencionar esse validador dentro da categoria,
+
+83
+00:08:40.000 --> 00:08:46.000
+né, então, a categoria sabe como se validar, perfeito? Que ela sabe se validar chamando
+
+84
+00:08:46.000 --> 00:08:54.000
+o validator dela, né, então a gente começa a criar, criar o, a nossa, as nossas validações
+
+85
+00:08:54.000 --> 00:08:59.000
+de maneira bem inteligente, tá? Bom, aqui a gente falou do domém exception, né, então
+
+86
+00:08:59.000 --> 00:09:04.000
+a gente tem que criar essa exceção, a gente ainda não tem, vamos criar um packagezinho
+
+87
+00:09:04.000 --> 00:09:12.000
+aqui chamado exceptions, e aí vamos colocar aqui, né, a nossa exceção, então ela estende
+
+88
+00:09:12.000 --> 00:09:21.000
+de uma runtime exception, vamos colocar aqui o construtor que vai receber, é, uma string,
+
+89
+00:09:22.000 --> 00:09:30.000
+ou melhor, ele vai receber uma lista, ele vai ser privado, pra começar a conversa, ele
+
+90
+00:09:30.000 --> 00:09:45.000
+é privado, ele recebe uma lista de errors, e ele tem aqui, né, a lista de errors, né,
+
+91
+00:09:45.000 --> 00:09:55.000
+então, todos os erros dele. E aí, no super, né, a gente vai chamar, é, aqui uma string,
+
+92
+00:09:55.000 --> 00:10:03.000
+o null, né, porque a gente ainda não passou um cause, vamos passar os parâmetros true
+
+93
+00:10:03.000 --> 00:10:08.000
+e false. O que que são esses últimos parâmetros, né? Esses últimos parâmetros, eles são
+
+94
+00:10:08.000 --> 00:10:13.000
+super importantes, porque eles, eles modificam, ajudam muito na performance da aplicação,
+
+95
+00:10:13.000 --> 00:10:17.000
+né, eu vou falar isso na próxima aula, mas eles ajudam muito na performance da aplicação,
+
+96
+00:10:17.000 --> 00:10:23.000
+porque a gente não vai pôr esse tech trace completa, tá? Beleza, então, a gente já
+
+97
+00:10:23.000 --> 00:10:31.000
+tem aqui os nossos erros, vamos colocar aqui, ó, dis.errors igual a nErrors, e vamos criar
+
+98
+00:10:31.000 --> 00:10:46.000
+um, um, um, um factory method pra eles, né, então, domain exception with final list de
+
+99
+00:10:46.000 --> 00:10:59.000
+error, nErrors, e return new domain exception passando os erros. Combinado? Aí, é claro,
+
+100
+00:10:59.000 --> 00:11:05.000
+a gente tem que colocar o nosso getErrors aqui, então a gente já consegue importar,
+
+101
+00:11:05.000 --> 00:11:12.000
+tem os getErrors, vamos dar uma olhada como é que tá o nosso error, ah tá, o nosso erro
+
+102
+00:11:12.000 --> 00:11:19.000
+aqui tem a nossa mensagem, então aqui é message, que é um record, e aqui que é o
+
+103
+00:11:19.000 --> 00:11:23.000
+cara, né, que a gente ainda não, que é a última peça, né, então, lembra que o
+
+104
+00:11:23.000 --> 00:11:29.000
+Validate, ele recebe um ValidationHandler, então a gente pode criar o nosso primeiro
+
+105
+00:11:29.000 --> 00:11:34.000
+handler aqui, né, vamos, eu vou criar um package handler dentro de Validation, e esse
+
+106
+00:11:34.000 --> 00:11:48.000
+handler vai ser o handler, é, rowsValidationHandler, então ele implementa o ValidationHandler,
+
+107
+00:11:48.000 --> 00:11:55.000
+implementa todos os métodos aqui, e aí o que acontece é que, em vez dele ter uma
+
+108
+00:11:55.000 --> 00:12:06.000
+lista de erros, né, ele simplesmente vai lançar uma exceção toda vez que ele receber
+
+109
+00:12:06.000 --> 00:12:13.000
+um tipo de erro, então ele não vai ser acumulativo, tá, e aí a gente vai então
+
+110
+00:12:13.000 --> 00:12:25.000
+aqui no append a gente vai throwDomainException, aqui, throw, a gente vai pegar o primeiro
+
+111
+00:12:25.000 --> 00:12:38.000
+error, e, ou seja, a gente vai passar todos esses caras pra lá, e aqui embaixo a mesma
+
+112
+00:12:38.000 --> 00:12:52.000
+coisa, né, então aqui embaixo a gente vai fazer o seguinte, é, tryEvalidation.ValidateGetException,
+
+113
+00:12:52.000 --> 00:13:03.000
+e aí aqui a gente vai dar um throw criando um novo erro passando ex.getMessage, né,
+
+114
+00:13:03.000 --> 00:13:16.000
+e, opa, aqui ele recebe uma lista, né, então list.off, ok, do contrário, a gente return
+
+115
+00:13:16.000 --> 00:13:22.000
+this, aqui não tem problema, ele vai retornar ele mesmo. Ficou de bola. Então, já temos
+
+116
+00:13:22.000 --> 00:13:30.000
+um handler, né, então a gente pode passar aqui pra ele o nosso handler, então vamos
+
+117
+00:13:30.000 --> 00:13:40.000
+passar direto aqui, opa, new throwsValidationRender, e aí a gente agora, vamos executar pra ver
+
+118
+00:13:40.000 --> 00:13:43.000
+o que vai acontecer, né, mas é claro que a gente ainda não implementou a validação,
+
+119
+00:13:43.000 --> 00:13:50.000
+correto? Então tá faltando, aqui no nosso validate, principalmente aqui no nosso validate,
+
+120
+00:13:50.000 --> 00:13:55.000
+fazer de fato as validações, né, então vamos pôr uma aqui, e aí na próxima aula
+
+121
+00:13:55.000 --> 00:14:04.000
+a gente continua com todas as validações. Então vamos colocar if this.category.getName
+
+122
+00:14:04.000 --> 00:14:16.000
+igual ou igual a null, a gente vai chamar this.validationRender.append, e aí um new
+
+123
+00:14:17.000 --> 00:14:27.000
+error, passando aquela mensagem que a gente falou que passaria, né, então name should
+
+124
+00:14:27.000 --> 00:14:36.000
+not be null, beleza? Vamos rodar os nossos testezinhos agora, vamos ver o que vai acontecer,
+
+125
+00:14:36.000 --> 00:14:42.000
+e agora ele passou, né, por quê? Porque ao receber o validate aqui, a gente tá passando
+
+126
+00:14:42.000 --> 00:14:50.000
+um throwsValidationRender, o nosso throwsValidationRender, ele simplesmente lança uma domain exception
+
+127
+00:14:50.000 --> 00:14:57.000
+pro erro que ela recebe, e no nosso validate, né, o primeiro erro que ele acontece, que
+
+128
+00:14:57.000 --> 00:15:02.000
+ele verifica é se o nome é nulo, então se o nome for nulo, ele vai passar, ó, validationRender,
+
+129
+00:15:02.000 --> 00:15:07.000
+append, né, adiciona esse erro aí, lida com esse erro pra mim, e aí ele vai lidar
+
+130
+00:15:07.000 --> 00:15:13.000
+lançando uma exception, que é essa de domains, e ele vai ter um único erro, que é a mensagem
+
+131
+00:15:13.000 --> 00:15:19.000
+essa que a gente comentou, perfeito? Então aqui a gente já começa a ter as nossas validações,
+
+132
+00:15:19.000 --> 00:15:24.000
+né, na próxima aula a gente vai continuar implementando as validações, e depois eu
+
+133
+00:15:24.000 --> 00:15:29.000
+explico pra vocês o padrão notification, que a gente vai utilizar principalmente lá
+
+134
+00:15:29.000 --> 00:15:34.000
+nos casos de uso, combinado? Então te vejo na próxima aula.
+

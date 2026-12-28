@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.820
+Olá pessoal, tudo bem? Agora a gente vai instalar mais algumas paradinhas aqui para
+
+2
+00:00:06.820 --> 00:00:12.360
+a gente conseguir trabalhar com o Istio, legal? Na realidade o Istio em si já está instalado,
+
+3
+00:00:12.360 --> 00:00:17.600
+Sidecar já está instalado, tudo que a gente fizer agora já está passando por essas configurações
+
+4
+00:00:17.600 --> 00:00:22.280
+do Istio e a gente já poderia estar usando o Istio de forma geral. Mas eu quero a todo
+
+5
+00:00:22.280 --> 00:00:27.360
+momento ter um maior nível de observabilidade para eu saber tudo que está acontecendo no
+
+6
+00:00:27.360 --> 00:00:37.800
+meu cluster de forma geral. E para isso, o Istio tem algumas ferramentas, existem ferramentas
+
+7
+00:00:37.800 --> 00:00:43.080
+que integradas com o Istio conseguem gerar um resultado muito bacana para a gente. Uma
+
+8
+00:00:43.080 --> 00:00:49.560
+dessas ferramentas é o Kiali. O Kiali consegue fazer com que a gente tenha um mapa de todos
+
+9
+00:00:49.560 --> 00:00:55.200
+os nossos pods, de nossos serviços, rodando ali para a gente em tempo real. A gente consegue
+
+10
+00:00:55.200 --> 00:01:00.400
+ver como que esse camarada está se comunicando e a gente consegue inclusive ver quais são
+
+11
+00:01:00.400 --> 00:01:06.720
+as regras de rede dos serviços e como que o Istio está aplicando essas regras ali em
+
+12
+00:01:06.720 --> 00:01:12.120
+cada ponto, legal? E por conta disso a gente vai fazer a instalação desse cara aqui para
+
+13
+00:01:12.120 --> 00:01:19.240
+deixar tudo pronto. Também o Istio tem outros add-ons que você pode utilizar, como o Prometheus
+
+14
+00:01:19.240 --> 00:01:24.800
+para ele começar a pegar os dados para fazer esse gerenciamento. Você tem o Grafana, você
+
+15
+00:01:24.800 --> 00:01:29.480
+tem o Jaeger para conseguir rastreabilidade, o Grafana você consegue criar dashboards
+
+16
+00:01:29.480 --> 00:01:33.800
+também para acompanhar muita coisa. Então a gente vai fazer a instalação desses caras
+
+17
+00:01:33.800 --> 00:01:37.980
+porque aos poucos a gente vai poder abrir esses dashboards para a gente tirar algumas
+
+18
+00:01:37.980 --> 00:01:44.400
+conclusões, inclusive para que você consiga entender e ver isso na prática acontecendo
+
+19
+00:01:44.400 --> 00:01:48.720
+também. Beleza? Então bora, vamos fazer isso, você vai ver que é bem simples também.
+
+20
+00:01:49.720 --> 00:01:55.360
+Seguinte, meu povo, naquela mesma página de Get Started, eu não vou utilizar esses
+
+21
+00:01:55.360 --> 00:01:59.440
+exemplos padrão que vem no Istio, mas eu quero mostrar aqui para vocês de onde que
+
+22
+00:01:59.440 --> 00:02:04.360
+eu estou tirando, em qual GitHub que eu estou tirando. Tem inclusive na documentação,
+
+23
+00:02:04.360 --> 00:02:10.720
+View the Dashboard. Então, se você olhar aqui, ele está falando que ele tem several
+
+24
+00:02:10.720 --> 00:02:16.000
+different telemetry applications, então se você entrar nesse link aqui, several, você
+
+25
+00:02:16.000 --> 00:02:22.120
+vai cair basicamente nesse GitHub, onde nós temos aqui esses addons. Então por padrão
+
+26
+00:02:22.120 --> 00:02:27.240
+ele tem o Grafana, o Jaeger, o Kiali e o Prometheus. A gente vai instalar todos esses caras aqui
+
+27
+00:02:27.240 --> 00:02:30.720
+para a gente brincar, lembrando que quando você estiver em produção, rodando, não
+
+28
+00:02:30.720 --> 00:02:36.340
+necessariamente você vai ter esses caras instalados, vai ser opcional aí no seu caso,
+
+29
+00:02:36.340 --> 00:02:40.960
+mas normalmente você vai querer ter sim. Então vamos lá, como é que eu vou instalar
+
+30
+00:02:40.960 --> 00:02:48.600
+esses camaradas? Eu posso fazer de duas formas. Uma forma é clonar esse repositório inteiro,
+
+31
+00:02:48.600 --> 00:02:54.040
+entrar ali e dar um kubectl apply-f e rodar todos esses caras, coisa que eu pessoalmente
+
+32
+00:02:54.040 --> 00:03:01.840
+não gosto de fazer. Então o que eu vou fazer aqui? Eu vou fazer um trabalho bem sofisticado,
+
+33
+00:03:01.840 --> 00:03:11.040
+fica olhando, eu vou clicar aqui, vou abrir uma nova aba, vou clicar aqui no raw, vou
+
+34
+00:03:11.040 --> 00:03:16.040
+copiar, opa, não vou copiar esse controle, vou copiar aqui na minha barra de endereço,
+
+35
+00:03:16.040 --> 00:03:23.560
+vou chegar no meu VSCode, vou dar um kubectl apply-f e vou aplicar esse camarada aqui.
+
+36
+00:03:23.560 --> 00:03:28.160
+Legal? Então essa é a primeira tarefa que eu vou fazer. Segunda tarefa, eu vou fazer
+
+37
+00:03:28.160 --> 00:03:37.640
+isso para os outros caras também. Então eu vou fazer agora isso para o Kiali. O Kiali,
+
+38
+00:03:37.640 --> 00:03:42.120
+normalmente, eu acho que se o Prometheus não terminou de instalar tudo, o Kiali pode dar
+
+39
+00:03:42.120 --> 00:03:48.280
+algum errinho, mas qualquer coisa a gente reaplica ele aqui. Kubectl apply-f, vou rodar
+
+40
+00:03:48.280 --> 00:04:04.520
+aqui o Kiali. É, deu um errinho aqui, monitor. Deixa eu dar um enter aqui. Foi! Show de bola!
+
+41
+00:04:04.520 --> 00:04:11.280
+Agora a gente vai fazer isso também aqui com o Jaeger. Eu vou deixar ele rodando, apesar
+
+42
+00:04:11.280 --> 00:04:17.760
+que a gente não vai usar ele para a gente dar uma passada, mas a gente dá uma olhada
+
+43
+00:04:17.760 --> 00:04:30.400
+nesse cara. Kubectl apply-f, vou passar aqui com o Jaeger e depois, por último, eu vou
+
+44
+00:04:30.400 --> 00:04:41.640
+fazer com o Grafana. Esse cara é bem bacana mesmo. Vou copiar aqui, vou dar um kubectl
+
+45
+00:04:41.640 --> 00:04:51.760
+apply-f. Show de bola! Instalados esses caras aqui para a gente agora aqui. Então com isso,
+
+46
+00:04:51.760 --> 00:04:57.680
+pessoal, a gente já tem a instalação desses caras. Kubectl, get pods. Opa, só tem o indinext,
+
+47
+00:04:57.840 --> 00:05:04.520
+por quê? Porque eu dou um get namespace e agora vamos ver o que tem no Istio system. Kubectl,
+
+48
+00:05:04.520 --> 00:05:17.320
+get po-n Istio system. E agora aqui, tem o Grafana, Jaeger, Kiali, Prometheus aqui instalado aqui
+
+49
+00:05:17.320 --> 00:05:23.440
+para mim. Legal então? Eu tenho tudo que eu estava precisando, que eu estava querendo aqui. Show!
+
+50
+00:05:23.440 --> 00:05:31.200
+Agora Wesley, como que eu consigo ver esses caras aí em funcionamento? Seguinte, mesmo na própria
+
+51
+00:05:31.200 --> 00:05:38.720
+documentação aqui, você vai ver que nós temos um comando que se a gente rodar, que é o istio-ctl
+
+52
+00:05:38.720 --> 00:05:45.280
+dashboard-kiali, ele vai abrir já o dashboard de forma autenticada ali para a gente. Então,
+
+53
+00:05:45.280 --> 00:05:53.200
+o que eu vou fazer? Vamos aqui no nosso Visual Studio Code, istio-ctl dashboard-kiali, vou dar
+
+54
+00:05:53.440 --> 00:05:59.640
+ele vai abrir uma nova janela aqui para mim e eu vou cair logado aqui no Kiali. Legal? E agora eu
+
+55
+00:05:59.640 --> 00:06:05.720
+estou feliz e contente, porque eu estou nesse dashboard, eu posso aqui, ele só está pegando o
+
+56
+00:06:05.720 --> 00:06:11.800
+que está recebendo o tráfego, né? Então, tem node parado, né? Então, vou clicar display idle nodes
+
+57
+00:06:11.800 --> 00:06:18.040
+também, só para a gente ver aqui. Então, a gente tem o service do Kubernetes, o que é em triângulo é
+
+58
+00:06:18.040 --> 00:06:26.240
+o service e o que é redondinho aqui é o deployment, tá? Então, eu consigo ver o version of
+
+59
+00:06:26.240 --> 00:06:35.960
+epigraph, consigo ver só service, consigo ver só app, aqui para a gente, eu tenho legenda. Mais tarde,
+
+60
+00:06:35.960 --> 00:06:41.360
+nos próximos vídeos, a gente vai dar uma boa olhada, esse cara vai ser fundamental para a
+
+61
+00:06:41.360 --> 00:06:49.240
+gente fazer muita coisa aqui, tá? De uma forma ou de outra, a gente já está com o Kiali funcionando
+
+62
+00:06:49.240 --> 00:06:56.240
+aqui para a gente. Maravilha? Então, vamos que vamos, meu povo, porque tem muita coisa para a
+
+63
+00:06:56.240 --> 00:07:01.360
+gente ver de Istio, a gente só está começando, a gente só está aquecendo os motores e instalando
+
+64
+00:07:01.360 --> 00:07:06.520
+as coisas, porque daqui a pouco a gente vai começar a pegar as principais features do Istio e
+
+65
+00:07:06.520 --> 00:07:13.000
+começar a usar, mostrar, demonstrar, aparecer e entender os conceitos aí para vocês. Um grande abraço,
+
+66
+00:07:13.000 --> 00:07:15.520
+tudo de bom e até o nosso próximo vídeo.
+

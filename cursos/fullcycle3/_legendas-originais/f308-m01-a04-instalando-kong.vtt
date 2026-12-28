@@ -1,0 +1,1058 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Bom, pessoal, a gente viu lá como a gente faz o deployment do Kong,
+
+2
+00:00:05.000 --> 00:00:08.000
+como que a gente pode escolher o nosso melhor modelo de deployment.
+
+3
+00:00:08.000 --> 00:00:13.000
+A gente viu um pouco do Kong, da integração com o Kubernetes,
+
+4
+00:00:13.000 --> 00:00:15.000
+através do Objeto Ring, e tudo mais.
+
+5
+00:00:15.000 --> 00:00:17.000
+Agora, a gente vai criar o nosso cluster.
+
+6
+00:00:17.000 --> 00:00:19.000
+Então, vamos lá.
+
+7
+00:00:19.000 --> 00:00:22.000
+Para isso, a gente vai precisar de algumas ferramentas.
+
+8
+00:00:22.000 --> 00:00:26.000
+Então, aqui, a primeira ferramenta que é relacionada ao
+
+9
+00:00:26.000 --> 00:00:28.000
+funcionamento do cluster local.
+
+10
+00:00:28.000 --> 00:00:31.000
+Então, a gente vai usar o Kind nesse módulo,
+
+11
+00:00:31.000 --> 00:00:37.000
+mas se você tiver mais experiência com o Minikube ou o Micro K8s,
+
+12
+00:00:37.000 --> 00:00:38.000
+você pode utilizar.
+
+13
+00:00:38.000 --> 00:00:41.000
+O importante aqui é que a gente tem um cluster local
+
+14
+00:00:41.000 --> 00:00:44.000
+para a gente poder fazer as nossas aplicações dos realms,
+
+15
+00:00:44.000 --> 00:00:48.000
+enfim, para a gente subir as nossas aplicações do Kong API Gateway,
+
+16
+00:00:48.000 --> 00:00:49.000
+por exemplo.
+
+17
+00:00:49.000 --> 00:00:52.000
+A segunda ferramenta que a gente vai precisar é o Kubectl,
+
+18
+00:00:52.000 --> 00:00:55.000
+ou seja, a linha de comando para você interagir com o cluster Kubernetes.
+
+19
+00:00:56.000 --> 00:01:00.000
+Então, lá a gente vai poder ver os pods, ver os serviços,
+
+20
+00:01:00.000 --> 00:01:03.000
+ver os IPs, ver as configurações.
+
+21
+00:01:03.000 --> 00:01:07.000
+Então, é a maneira que a gente interage com o cluster Kubernetes.
+
+22
+00:01:07.000 --> 00:01:10.000
+E o Realm, que é o package manager do Kubernetes,
+
+23
+00:01:10.000 --> 00:01:12.000
+é meio que um padrão de fato.
+
+24
+00:01:12.000 --> 00:01:14.000
+Boa parte das pessoas que utilizam o Kubernetes
+
+25
+00:01:14.000 --> 00:01:18.000
+acabam usando o Realm para fazer a instalação de aplicações.
+
+26
+00:01:18.000 --> 00:01:22.000
+A gente vai fazer a instalação, por exemplo, do Prometheus, do Kong.
+
+27
+00:01:22.000 --> 00:01:24.000
+Então, a gente precisa do Realm.
+
+28
+00:01:24.000 --> 00:01:27.000
+Então, vamos lá, sem mais delongas,
+
+29
+00:01:27.000 --> 00:01:33.000
+vamos lá ver um pouco dos nossos manifestos aqui.
+
+30
+00:01:33.000 --> 00:01:36.000
+Então, eu vou disponibilizar esse repositório
+
+31
+00:01:36.000 --> 00:01:39.000
+para vocês poderem consultar.
+
+32
+00:01:39.000 --> 00:01:43.000
+Mas, basicamente, tem uma pastinha infra aqui com o mk8s
+
+33
+00:01:43.000 --> 00:01:47.000
+e tem algumas partes aqui para a gente poder brincar,
+
+34
+00:01:47.000 --> 00:01:49.000
+para a gente poder ver as configurações.
+
+35
+00:01:49.000 --> 00:01:52.000
+Então, aqui, vamos na pastinha kind.
+
+36
+00:01:52.000 --> 00:01:54.000
+Aqui, eu estou na pastinha kind
+
+37
+00:01:54.000 --> 00:01:58.000
+e aqui tem a configuração de um cluster kind.
+
+38
+00:01:58.000 --> 00:02:01.000
+Basicamente, aqui não é importante entrar em detalhes,
+
+39
+00:02:01.000 --> 00:02:03.000
+é importante a gente só ver um pouquinho
+
+40
+00:02:03.000 --> 00:02:05.000
+para ter noção do que vai acontecer.
+
+41
+00:02:05.000 --> 00:02:10.000
+Na real, eu estou falando que esse cluster que eu estou criando
+
+42
+00:02:10.000 --> 00:02:12.000
+está pronto para o Ingress,
+
+43
+00:02:12.000 --> 00:02:15.000
+para o próprio kind entender que se eu quiser fazer
+
+44
+00:02:15.000 --> 00:02:19.000
+alguma exposição de objeto Ingress, ele vai ficar beleza, tudo certo.
+
+45
+00:02:19.000 --> 00:02:21.000
+E eu fiz o mapeamento de porta.
+
+46
+00:02:21.000 --> 00:02:24.000
+Eu estou dizendo que a porta do container 30.000
+
+47
+00:02:24.000 --> 00:02:26.000
+vem para a minha porta 80.000.
+
+48
+00:02:26.000 --> 00:02:29.000
+E a 30.003 vem para a minha porta 443,
+
+49
+00:02:29.000 --> 00:02:31.000
+que é o https.scl.
+
+50
+00:02:31.000 --> 00:02:34.000
+Então, basicamente, declarativamente,
+
+51
+00:02:34.000 --> 00:02:37.000
+eu estou fazendo a configuração de um cluster.
+
+52
+00:02:37.000 --> 00:02:40.000
+E aqui, eu deixei um sh.
+
+53
+00:02:40.000 --> 00:02:44.000
+É bem fácil de entender.
+
+54
+00:02:44.000 --> 00:02:48.000
+Basicamente, ele está dizendo assim,
+
+55
+00:02:48.000 --> 00:02:51.000
+eu tenho o kind instalado,
+
+56
+00:02:51.000 --> 00:02:53.000
+o kind cria para mim um cluster,
+
+57
+00:02:53.000 --> 00:02:55.000
+eu dei o nome para ele,
+
+58
+00:02:55.000 --> 00:02:57.000
+e estou passando aquele arquivo declarativo.
+
+59
+00:02:57.000 --> 00:03:01.000
+Basicamente, ele vai entender que eu preciso
+
+60
+00:03:01.000 --> 00:03:03.000
+com aquelas configurações.
+
+61
+00:03:03.000 --> 00:03:06.000
+E aqui, na real, eu estou fazendo a configuração
+
+62
+00:03:06.000 --> 00:03:08.000
+do kubectl para falar,
+
+63
+00:03:08.000 --> 00:03:12.000
+kubectl, agora aponta para o meu cluster do Kong
+
+64
+00:03:12.000 --> 00:03:14.000
+que eu estou criando localmente.
+
+65
+00:03:14.000 --> 00:03:17.000
+Basicamente, esse sh faz isso, é bastante simples.
+
+66
+00:03:17.000 --> 00:03:19.000
+Então, eu vou entrar na pasta aqui,
+
+67
+00:03:19.000 --> 00:03:23.000
+cd kind, entrei na pasta,
+
+68
+00:03:23.000 --> 00:03:25.000
+e vou executar um kind.sh.
+
+69
+00:03:25.000 --> 00:03:29.000
+A gente vai ver um pouco da criação aqui do cluster.
+
+70
+00:03:29.000 --> 00:03:31.000
+Ele está baixando a imagem,
+
+71
+00:03:31.000 --> 00:03:33.000
+lembra que eu falei, o kind usa o docker
+
+72
+00:03:33.000 --> 00:03:35.000
+para subir o cluster kubernetes.
+
+73
+00:03:35.000 --> 00:03:39.000
+Ele fez, garantiu que está tudo ok com a minha imagem,
+
+74
+00:03:39.000 --> 00:03:42.000
+e agora ele está subindo o control plane,
+
+75
+00:03:42.000 --> 00:03:46.000
+que, na verdade, é a configuração do cluster.
+
+76
+00:03:47.000 --> 00:03:49.000
+Junto com o cluster.
+
+77
+00:03:49.000 --> 00:03:52.000
+Então, vai fazer isso, normalmente leva alguns segundos,
+
+78
+00:03:52.000 --> 00:03:53.000
+é bem rápido.
+
+79
+00:03:53.000 --> 00:03:56.000
+Beleza, funcionou, tudo certo.
+
+80
+00:03:56.000 --> 00:04:00.000
+Ele aponta aqui alguns caminhos da comunidade,
+
+81
+00:04:00.000 --> 00:04:03.000
+faz a configuração do kubernetes,
+
+82
+00:04:03.000 --> 00:04:05.000
+e está tudo ok com o meu cluster.
+
+83
+00:04:05.000 --> 00:04:11.000
+Então, se eu vir aqui e fazer um kubectl get pods-a,
+
+84
+00:04:11.000 --> 00:04:18.000
+eu vou pegar todos os pods do cluster,
+
+85
+00:04:18.000 --> 00:04:21.000
+e se vocês olharem aqui, está tudo ficando pronto.
+
+86
+00:04:21.000 --> 00:04:23.000
+Opa, agora ficou tudo pronto.
+
+87
+00:04:23.000 --> 00:04:28.000
+Então, os pods de provisionamento do kubernetes,
+
+88
+00:04:28.000 --> 00:04:31.000
+todos eles pertencem ao kubectl, estão prontos.
+
+89
+00:04:31.000 --> 00:04:32.000
+Então, está tudo certo.
+
+90
+00:04:32.000 --> 00:04:34.000
+Eu posso ir para o próximo passo,
+
+91
+00:04:34.000 --> 00:04:36.000
+que é fazer a instalação do kubernetes.
+
+92
+00:04:36.000 --> 00:04:38.000
+Então, meu cluster está provisionado.
+
+93
+00:04:38.000 --> 00:04:40.000
+Se você quiser fazer um minikube, pode usar.
+
+94
+00:04:40.000 --> 00:04:43.000
+Se você quiser fazer com o microk8s, também pode.
+
+95
+00:04:43.000 --> 00:04:45.000
+Aqui é o provisionamento do cluster.
+
+96
+00:04:45.000 --> 00:04:49.000
+Mas uma parte importante para a gente agora é o kong.
+
+97
+00:04:49.000 --> 00:04:51.000
+A gente vai fazer a instalação do kong,
+
+98
+00:04:51.000 --> 00:04:55.000
+usando o realme padrão da comunidade dele, do kong.
+
+99
+00:04:55.000 --> 00:04:58.000
+Então, não tem nenhuma customização aqui,
+
+100
+00:04:58.000 --> 00:05:00.000
+a gente está usando o realme padrão.
+
+101
+00:05:00.000 --> 00:05:04.000
+A customização que a gente fez é relacionada à imagem.
+
+102
+00:05:04.000 --> 00:05:06.000
+Eu criei uma imagem aqui,
+
+103
+00:05:06.000 --> 00:05:09.000
+porque eu instalei dois plugins adicionais
+
+104
+00:05:09.000 --> 00:05:12.000
+que a gente pode utilizar,
+
+105
+00:05:12.000 --> 00:05:15.000
+que a gente vai utilizar o OpenID e o JWT2Header.
+
+106
+00:05:15.000 --> 00:05:19.000
+Então, eu fiz a configuração desses dois plugins
+
+107
+00:05:19.000 --> 00:05:21.000
+e eu coloquei na imagem.
+
+108
+00:05:21.000 --> 00:05:24.000
+Eu fiz a instalação dos plugins e uma imagem customizada
+
+109
+00:05:24.000 --> 00:05:27.000
+por isso que está apontando para o meu repositório aqui.
+
+110
+00:05:27.000 --> 00:05:30.000
+Então, é por conta disso.
+
+111
+00:05:30.000 --> 00:05:32.000
+Aqui é uma parte importante,
+
+112
+00:05:32.000 --> 00:05:35.000
+o noenv que eu vou fazer algumas configurações do kong.
+
+113
+00:05:35.000 --> 00:05:38.000
+O prefixo aqui é o diretório de controle do kong.
+
+114
+00:05:38.000 --> 00:05:41.000
+Mas uma parte bastante importante aqui
+
+115
+00:05:41.000 --> 00:05:44.000
+é que eu coloquei como database off.
+
+116
+00:05:44.000 --> 00:05:46.000
+O que significa database off?
+
+117
+00:05:46.000 --> 00:05:50.000
+Significa que eu não quero fazer a instalação do kong
+
+118
+00:05:50.000 --> 00:05:54.000
+usando um banco de dados.
+
+119
+00:05:54.000 --> 00:05:56.000
+E por que eu não vou fazer isso?
+
+120
+00:05:56.000 --> 00:05:58.000
+Porque na verdade eu estou usando, a gente vai usar,
+
+121
+00:05:58.000 --> 00:06:01.000
+a configuração via custom resources.
+
+122
+00:06:01.000 --> 00:06:05.000
+Lembra lá do ingress, do objeto ingress que a gente vai usar?
+
+123
+00:06:05.000 --> 00:06:07.000
+Exatamente por isso.
+
+124
+00:06:07.000 --> 00:06:11.000
+A gente estava usando o kubernetes para controlar os nossos artefatos
+
+125
+00:06:11.000 --> 00:06:15.000
+e o ingress controller vai fazer a tradução para o kong.
+
+126
+00:06:15.000 --> 00:06:17.000
+Então, nesse caso, eu não precisaria de um banco de dados
+
+127
+00:06:17.000 --> 00:06:21.000
+porque, de certa forma, eu tenho o banco de dados do kubernetes,
+
+128
+00:06:21.000 --> 00:06:23.000
+que é o htcd,
+
+129
+00:06:23.000 --> 00:06:25.000
+e eu não preciso de mais um elemento na minha infraestrutura,
+
+130
+00:06:25.000 --> 00:06:28.000
+por exemplo, o banco de dados de postos do kong,
+
+131
+00:06:28.000 --> 00:06:29.000
+para eu gerenciar.
+
+132
+00:06:29.000 --> 00:06:31.000
+Então, fica bem mais fácil.
+
+133
+00:06:31.000 --> 00:06:34.000
+Por isso a gente desabilitou aqui o database.
+
+134
+00:06:34.000 --> 00:06:37.000
+Aqui é uma parte muito importante.
+
+135
+00:06:37.000 --> 00:06:40.000
+Aqui, essa diretiva fala sobre os plugins do kong.
+
+136
+00:06:40.000 --> 00:06:43.000
+Então, perceba que eu coloquei o bundle,
+
+137
+00:06:43.000 --> 00:06:47.000
+o bundle significa todos os plugins do kong open source,
+
+138
+00:06:47.000 --> 00:06:49.000
+mais o plugin de OpenID
+
+139
+00:06:49.000 --> 00:06:53.000
+e mais o plugin de kong jwt2header.
+
+140
+00:06:53.000 --> 00:06:56.000
+Na real, eu preciso colocar essas informações para o kong
+
+141
+00:06:56.000 --> 00:07:00.000
+entender na hora de subir e carregar esses plugins.
+
+142
+00:07:00.000 --> 00:07:02.000
+Então, é sempre importante que,
+
+143
+00:07:02.000 --> 00:07:04.000
+além de colocar o código fonte do plugin
+
+144
+00:07:04.000 --> 00:07:06.000
+na pasta específica do kong,
+
+145
+00:07:06.000 --> 00:07:08.000
+você tem que habilitar essa variável
+
+146
+00:07:08.000 --> 00:07:11.000
+porque, habilitando o plugin nessa variável,
+
+147
+00:07:11.000 --> 00:07:14.000
+o kong vai entender que ele precisa subir.
+
+148
+00:07:14.000 --> 00:07:16.000
+Então, é bem importante.
+
+149
+00:07:16.000 --> 00:07:18.000
+Aqui, portas administrativas.
+
+150
+00:07:18.000 --> 00:07:21.000
+Então, eu estou falando que eu quero que a porta administrativa
+
+151
+00:07:21.000 --> 00:07:25.000
+fique habilitada na porta 8001 em http,
+
+152
+00:07:25.000 --> 00:07:26.000
+se fizer assim.
+
+153
+00:07:26.000 --> 00:07:28.000
+Postos eu não quero habilitar,
+
+154
+00:07:28.000 --> 00:07:31.000
+então, eu coloquei falso, porque eu estou usando o database off,
+
+155
+00:07:31.000 --> 00:07:32.000
+lembra?
+
+156
+00:07:32.000 --> 00:07:35.000
+A gente vai usar o kong como ingress controller,
+
+157
+00:07:35.000 --> 00:07:36.000
+lembra?
+
+158
+00:07:36.000 --> 00:07:38.000
+A gente quer integrar o ingress com o kong,
+
+159
+00:07:38.000 --> 00:07:41.000
+então, se você olhar aqui para enable true,
+
+160
+00:07:41.000 --> 00:07:46.000
+instalar os CRDs aqui é uma flag de compatibilidade
+
+161
+00:07:46.000 --> 00:07:48.000
+com a versão do realme 2.
+
+162
+00:07:48.000 --> 00:07:50.000
+Então, não precisa se preocupar, pode colocar falso,
+
+163
+00:07:50.000 --> 00:07:55.000
+no realme 3 está tudo certinho, ele vai instalar as CRDs necessárias.
+
+164
+00:07:55.000 --> 00:07:58.000
+Poder notations aqui, proprimitivos, fazer spec,
+
+165
+00:07:58.000 --> 00:08:00.000
+quando for necessário.
+
+166
+00:08:00.000 --> 00:08:03.000
+E aqui o proxy type, o tipo do proxy,
+
+167
+00:08:03.000 --> 00:08:05.000
+aqui relacionado ao API gate,
+
+168
+00:08:05.000 --> 00:08:08.000
+o tipo do serviço do proxy, eu quero node port.
+
+169
+00:08:08.000 --> 00:08:11.000
+Eu poderia colocar cluster IP ou load balance,
+
+170
+00:08:11.000 --> 00:08:15.000
+se você quiser já expor o kong na sua infraestrutura de cloud,
+
+171
+00:08:15.000 --> 00:08:17.000
+lá para load balance, você poderia colocar aqui.
+
+172
+00:08:17.000 --> 00:08:20.000
+No meu caso, eu quero usar node port, porque eu vou dar local.
+
+173
+00:08:20.000 --> 00:08:21.000
+Beleza?
+
+174
+00:08:21.000 --> 00:08:23.000
+Então, aqui basicamente o realme,
+
+175
+00:08:24.000 --> 00:08:27.000
+uma parte importante, a imagem docker aqui,
+
+176
+00:08:27.000 --> 00:08:30.000
+tem o docker file, se você for unific docker file,
+
+177
+00:08:30.000 --> 00:08:33.000
+você vai ver que tem a configuração do plugin aqui,
+
+178
+00:08:33.000 --> 00:08:37.000
+do OpenID, basicamente eu estou usando a imagem do kong,
+
+179
+00:08:37.000 --> 00:08:40.000
+e se você perceber aqui, ele faz uma série de configurações,
+
+180
+00:08:40.000 --> 00:08:44.000
+mas a mais importante aqui, ele baixa o plugin de OpenID,
+
+181
+00:08:44.000 --> 00:08:48.000
+ele usa o LuaRocks, que é uma espécie de package manager de Lua,
+
+182
+00:08:48.000 --> 00:08:51.000
+ele baixa o plugin de OpenID, coloca na pasta correta,
+
+183
+00:08:51.000 --> 00:08:54.000
+e aqui tudo isso aqui é configuração de session,
+
+184
+00:08:54.000 --> 00:08:58.000
+para configurar com o Redis ou com o dicionário do Lua,
+
+185
+00:08:58.000 --> 00:09:01.000
+que é uma espécie de cache de memórias.
+
+186
+00:09:01.000 --> 00:09:05.000
+Então, não é importante para a gente, pelo menos por agora,
+
+187
+00:09:05.000 --> 00:09:09.000
+não precisa se olhar nesses caras aqui.
+
+188
+00:09:09.000 --> 00:09:13.000
+Aqui basicamente eu estou fazendo o permissionamento,
+
+189
+00:09:13.000 --> 00:09:15.000
+e aqui é uma maneira mais simples,
+
+190
+00:09:15.000 --> 00:09:18.000
+porque eu não preciso fazer configurações de session,
+
+191
+00:09:18.000 --> 00:09:20.000
+nada disso, eu uso o package manager do Lua,
+
+192
+00:09:20.000 --> 00:09:23.000
+que é o LuaRocks, instalo, faço o nome do plugin,
+
+193
+00:09:23.000 --> 00:09:28.000
+e simples assim, isso é a configuração do nosso Dockerfile,
+
+194
+00:09:28.000 --> 00:09:32.000
+que é aquela imagem customizada que está aqui, do kong.
+
+195
+00:09:32.000 --> 00:09:36.000
+Aqui também tem um SH, que faz a configuração do namespace,
+
+196
+00:09:36.000 --> 00:09:38.000
+e faz a instalação via Helm,
+
+197
+00:09:38.000 --> 00:09:40.000
+sem muita sobreza aqui,
+
+198
+00:09:40.000 --> 00:09:43.000
+na real o que eu vou fazer agora é executar esse SH,
+
+199
+00:09:43.000 --> 00:09:49.000
+então eu vou posicionar o cursor lá naquela pasta,
+
+200
+00:09:49.000 --> 00:09:53.000
+e vou dar um kong SH aqui,
+
+201
+00:09:53.000 --> 00:09:55.000
+então ele criou o namespace,
+
+202
+00:09:55.000 --> 00:09:58.000
+lembra do nosso SH maroto lá, a primeira coisa que ele faz,
+
+203
+00:09:58.000 --> 00:10:00.000
+e agora ele fez a status deploy,
+
+204
+00:10:00.000 --> 00:10:06.000
+aparentemente meus pods estão prontos lá do kong,
+
+205
+00:10:06.000 --> 00:10:09.000
+então vamos dar uma olhada nesse cara aqui,
+
+206
+00:10:09.000 --> 00:10:11.000
+está inicializando, vamos dar um launch aqui,
+
+207
+00:10:11.000 --> 00:10:14.000
+para ver, para ficar aqui acompanhando,
+
+208
+00:10:15.000 --> 00:10:18.000
+eu acho que ele vai voltar daqui a pouco,
+
+209
+00:10:26.000 --> 00:10:29.000
+tem um pronto e o outro não está pronto,
+
+210
+00:10:29.000 --> 00:10:32.000
+vamos dar uma olhada,
+
+211
+00:10:45.000 --> 00:10:50.000
+baixou, tudo certo,
+
+212
+00:10:50.000 --> 00:10:52.000
+back off, tudo certo,
+
+213
+00:10:52.000 --> 00:10:54.000
+vamos ver se funciona aqui,
+
+214
+00:10:54.000 --> 00:10:56.000
+está running, beleza,
+
+215
+00:10:56.000 --> 00:11:00.000
+acredito que seja algum tempo de provisionamento de alguma infraestrutura,
+
+216
+00:11:00.000 --> 00:11:02.000
+então está running, está tudo certo,
+
+217
+00:11:02.000 --> 00:11:04.000
+ele deu dois restarts, mas ele está rodando,
+
+218
+00:11:04.000 --> 00:11:08.000
+se a gente olhar aqui, o CPL logs,
+
+219
+00:11:08.000 --> 00:11:12.000
+deixa eu pegar o pod primeiro,
+
+220
+00:11:12.000 --> 00:11:14.000
+o CPL,
+
+221
+00:11:16.000 --> 00:11:19.000
+getpods-lpong,
+
+222
+00:11:19.000 --> 00:11:21.000
+o CPL,
+
+223
+00:11:21.000 --> 00:11:23.000
+logs,
+
+224
+00:11:23.000 --> 00:11:25.000
+quero ver o log desse cara,
+
+225
+00:11:25.000 --> 00:11:28.000
+eu quero ver o próximo,
+
+226
+00:11:30.000 --> 00:11:32.000
+então tem algumas,
+
+227
+00:11:32.000 --> 00:11:35.000
+beleza, getstatus,
+
+228
+00:11:35.000 --> 00:11:38.000
+ele está falando, tem alguns logs aqui,
+
+229
+00:11:38.000 --> 00:11:41.000
+de erro, falando que,
+
+230
+00:11:41.000 --> 00:11:44.000
+falando que o pong não suporta,
+
+231
+00:11:44.000 --> 00:11:46.000
+isso é um bug da versão atual,
+
+232
+00:11:46.000 --> 00:11:49.000
+porque eu estou com uma versão nova do cluster,
+
+233
+00:11:49.000 --> 00:11:53.000
+mas isso para a gente não vai causar nenhum problema,
+
+234
+00:11:53.000 --> 00:11:57.000
+eu acredito que aí depende um pouco do seu cluster Kubernetes,
+
+235
+00:11:57.000 --> 00:12:01.000
+no meu caso, como eu estou com uma versão atual do kind,
+
+236
+00:12:01.000 --> 00:12:04.000
+ele está tentando fazer o health check em http2,
+
+237
+00:12:04.000 --> 00:12:06.000
+e tem um bug aberto para isso,
+
+238
+00:12:06.000 --> 00:12:08.000
+se a gente procurar lá,
+
+239
+00:12:08.000 --> 00:12:12.000
+no pong tem um bug aberto, falando que o pong,
+
+240
+00:12:12.000 --> 00:12:15.000
+na PLA de mim, não suporta http2,
+
+241
+00:12:15.000 --> 00:12:18.000
+está aberto ainda,
+
+242
+00:12:18.000 --> 00:12:20.000
+por isso que acontece esses erros,
+
+243
+00:12:20.000 --> 00:12:23.000
+mas na real, o meu pong está funcionando certinho,
+
+244
+00:12:23.000 --> 00:12:25.000
+está tudo ok,
+
+245
+00:12:25.000 --> 00:12:28.000
+exceto por esse status que ele tenta bater lá,
+
+246
+00:12:28.000 --> 00:12:30.000
+e não consegue resolver,
+
+247
+00:12:30.000 --> 00:12:32.000
+mas não vai impactar aqui,
+
+248
+00:12:32.000 --> 00:12:35.000
+para o nosso treinamento,
+
+249
+00:12:35.000 --> 00:12:37.000
+é importante que,
+
+250
+00:12:37.000 --> 00:12:39.000
+dependendo do seu cluster Kubernetes,
+
+251
+00:12:39.000 --> 00:12:41.000
+dependendo da sua versão do cluster Kubernetes,
+
+252
+00:12:41.000 --> 00:12:43.000
+isso não aparece,
+
+253
+00:12:43.000 --> 00:12:45.000
+no meu caso, como está uma nova, aparece,
+
+254
+00:12:45.000 --> 00:12:47.000
+mas não vai ocasionar nenhum problema para a gente.
+
+255
+00:12:47.000 --> 00:12:49.000
+Então, nosso pong está running,
+
+256
+00:12:49.000 --> 00:12:51.000
+está ok,
+
+257
+00:12:51.000 --> 00:12:54.000
+tudo certinho, os dois contêineres em o controle de pong,
+
+258
+00:12:54.000 --> 00:12:56.000
+então, beleza,
+
+259
+00:12:56.000 --> 00:12:58.000
+instalamos o nosso pong,
+
+260
+00:12:58.000 --> 00:13:02.000
+na próxima aula a gente vai instalar mais algumas ferramentas necessárias
+
+261
+00:13:02.000 --> 00:13:04.000
+para a nossa stack,
+
+262
+00:13:04.000 --> 00:13:06.000
+mas é isso, nosso pong está funcionando,
+
+263
+00:13:06.000 --> 00:13:09.000
+daqui a pouco a gente vai começar a fazer a configuração dele.
+
+264
+00:13:09.000 --> 00:13:11.000
+Então pessoal, até a próxima.
+

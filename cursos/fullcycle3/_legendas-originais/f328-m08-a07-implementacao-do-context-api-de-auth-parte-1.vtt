@@ -1,0 +1,1058 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Salve, Daz, beleza? Continuando essa saga aqui no Kikloken.
+
+2
+00:00:03.040 --> 00:00:06.000
+Uma vez que nós implementamos o callback,
+
+3
+00:00:06.040 --> 00:00:09.000
+o processo de autenticação está feito.
+
+4
+00:00:09.040 --> 00:00:13.000
+Agora, nós vamos pensar um pouco mais React-like.
+
+5
+00:00:13.040 --> 00:00:18.000
+Nós temos que permitir que essa autenticação que foi feita
+
+6
+00:00:18.040 --> 00:00:22.000
+seja integrada com a nossa aplicação React,
+
+7
+00:00:22.040 --> 00:00:26.000
+para poder ficar fácil de saber que nós estamos autenticados,
+
+8
+00:00:26.040 --> 00:00:29.000
+de acessar os dados da autenticação,
+
+9
+00:00:29.000 --> 00:00:33.000
+e também, depois, para poder fazer o logout.
+
+10
+00:00:33.040 --> 00:00:37.000
+Então, na última aula, nós fizemos aquele processo de chamar
+
+11
+00:00:37.040 --> 00:00:40.000
+a nossa função login de útils,
+
+12
+00:00:40.040 --> 00:00:43.000
+que recebe o access token e o edit token e o state param.
+
+13
+00:00:43.040 --> 00:00:47.000
+Ela vai armazenar o access token e o edit token no cookie.
+
+14
+00:00:47.040 --> 00:00:50.000
+Então, isso que garante que nós estamos autenticados.
+
+15
+00:00:50.040 --> 00:00:53.000
+Lembrando que, em produção, você vai rodar com o HTTPS
+
+16
+00:00:53.040 --> 00:00:56.000
+e criar cookie em modo seguro.
+
+17
+00:00:57.000 --> 00:00:59.000
+Então, o cookie que a gente está criando aqui
+
+18
+00:00:59.040 --> 00:01:03.000
+por estar trabalhando com HTTP é um cookie não seguro.
+
+19
+00:01:03.040 --> 00:01:06.000
+Mas isso aí são outros 500.
+
+20
+00:01:06.040 --> 00:01:09.000
+A questão é como a gente vai permitir que essa informação
+
+21
+00:01:09.040 --> 00:01:12.000
+que nós estamos autenticados esteja acessível
+
+22
+00:01:12.040 --> 00:01:15.000
+a todos os componentes da nossa aplicação.
+
+23
+00:01:15.040 --> 00:01:18.000
+Tem que ser fácil. Qualquer componente que necessitar
+
+24
+00:01:18.040 --> 00:01:20.000
+de ver se está autenticado, se não está,
+
+25
+00:01:20.040 --> 00:01:22.000
+de ter que capturar as informações do usuário,
+
+26
+00:01:22.000 --> 00:01:27.000
+essa informação de autenticação tem que estar facilmente acessível.
+
+27
+00:01:27.040 --> 00:01:31.000
+E aí eu poderia trabalhar com um Redux da vida,
+
+28
+00:01:31.040 --> 00:01:33.000
+que é um gerenciamento de estado,
+
+29
+00:01:33.040 --> 00:01:36.000
+que eu posso utilizar junto com o React.
+
+30
+00:01:36.040 --> 00:01:38.000
+Poderia trabalhar com ele muito bem.
+
+31
+00:01:38.040 --> 00:01:43.000
+Mas o caso de um Redux ou algo do tipo seria, basicamente,
+
+32
+00:01:43.040 --> 00:01:47.000
+que a gente agregar uma ferramenta com mais complexidade
+
+33
+00:01:47.040 --> 00:01:49.000
+para poder resolver um problema simples,
+
+34
+00:01:49.000 --> 00:01:52.000
+que é só ter uma informação de autenticação,
+
+35
+00:01:52.040 --> 00:01:58.000
+que vai ser um objeto, disponível para todos os nossos componentes.
+
+36
+00:01:58.040 --> 00:02:01.000
+Então, a gente pode usar o próprio gerenciamento de estado do React,
+
+37
+00:02:01.040 --> 00:02:03.000
+que é o Context API.
+
+38
+00:02:03.040 --> 00:02:05.000
+Estou colocando aqui ao contrário.
+
+39
+00:02:06.000 --> 00:02:08.000
+A gente tem sempre essa briga aí,
+
+40
+00:02:08.040 --> 00:02:10.000
+Context API versus Redux
+
+41
+00:02:10.040 --> 00:02:14.000
+versus outros gerenciadores de estados de componentes.
+
+42
+00:02:14.040 --> 00:02:18.000
+O Context API é bem simples, vai ser um próprio componente.
+
+43
+00:02:18.040 --> 00:02:22.000
+A gente consegue envolver toda a nossa aplicação.
+
+44
+00:02:23.000 --> 00:02:27.000
+Então, eu não quero desenvolver ele aqui do zero,
+
+45
+00:02:27.040 --> 00:02:29.000
+apesar que ele não é complexo,
+
+46
+00:02:29.040 --> 00:02:32.000
+mas o foco aqui, no momento, é você entender a ideia
+
+47
+00:02:32.040 --> 00:02:35.000
+e o código também vai estar disponível para você poder estudar.
+
+48
+00:02:35.040 --> 00:02:38.000
+E, obviamente, vou explicar tudo o que eu fiz.
+
+49
+00:02:38.040 --> 00:02:42.000
+A gente vai criar aqui, na raiz, esse Context API,
+
+50
+00:02:42.040 --> 00:02:45.000
+que eu vou chamar de Auth Provider.
+
+51
+00:02:46.000 --> 00:02:48.000
+E vai ser exatamente esse código aqui.
+
+52
+00:02:48.040 --> 00:02:50.000
+Agora, eu tenho que ver, exatamente,
+
+53
+00:02:50.040 --> 00:02:52.000
+se eu tenho que instalar alguma coisa.
+
+54
+00:02:52.040 --> 00:02:54.000
+Acredito que não.
+
+55
+00:02:55.000 --> 00:02:58.000
+Ele deu um erro aqui no getAlf.
+
+56
+00:02:58.040 --> 00:03:00.000
+Aí, eu tenho que implementar...
+
+57
+00:03:03.000 --> 00:03:07.000
+uma função dentro aqui do útils
+
+58
+00:03:07.040 --> 00:03:10.000
+para saber se aquela história.
+
+59
+00:03:10.040 --> 00:03:13.000
+A gente está aqui dentro do útils fazendo de forma mais abstrata.
+
+60
+00:03:13.000 --> 00:03:15.000
+Eu tenho que ter uma função
+
+61
+00:03:15.040 --> 00:03:18.000
+para saber se eu estou autenticado ou não.
+
+62
+00:03:18.040 --> 00:03:21.000
+Eu já quero colocar essa função, que é muito simples.
+
+63
+00:03:21.040 --> 00:03:23.000
+Então, tem um getAlf,
+
+64
+00:03:23.040 --> 00:03:25.000
+que eu verifico se eu tenho acesso token.
+
+65
+00:03:25.040 --> 00:03:28.000
+O meu objetivo é ver se eu tenho linhas.
+
+66
+00:03:28.040 --> 00:03:30.000
+Se eu não tiver, retorna NULL.
+
+67
+00:03:33.000 --> 00:03:36.000
+Caso contrário, eu vou pegar esse token lá do KUX,
+
+68
+00:03:36.040 --> 00:03:38.000
+eu não posso confiar,
+
+69
+00:03:38.040 --> 00:03:41.000
+passo a decodificação dele com o Rosset
+
+70
+00:03:42.000 --> 00:03:45.000
+e aí ele vai retornar aqui o payload,
+
+71
+00:03:45.040 --> 00:03:47.000
+o já codificado.
+
+72
+00:03:47.040 --> 00:03:49.000
+Caso contrário, ele vai lançar um NULL,
+
+73
+00:03:49.040 --> 00:03:51.000
+mas colocamos ali um erro
+
+74
+00:03:51.040 --> 00:03:53.000
+para ficar registrado isso que aconteceu.
+
+75
+00:03:53.040 --> 00:03:57.000
+Então, é um getAlf, não é um isAlf no final das contas.
+
+76
+00:03:57.040 --> 00:03:59.000
+Então, esse contexto aqui
+
+77
+00:04:01.000 --> 00:04:04.000
+é um contexto que vai abrigar essas informações.
+
+78
+00:04:04.040 --> 00:04:06.000
+É legal de trabalhar com TypeScript
+
+79
+00:04:06.040 --> 00:04:09.000
+que a gente vê claramente as informações, as tipagens.
+
+80
+00:04:10.000 --> 00:04:12.000
+Lembra que lá no login,
+
+81
+00:04:15.000 --> 00:04:17.000
+terminamos esse alfcontext aqui,
+
+82
+00:04:17.040 --> 00:04:20.000
+então, é aquele mesmo que a gente está criando ali agora.
+
+83
+00:04:20.040 --> 00:04:22.000
+Então, o alf, na verdade,
+
+84
+00:04:22.040 --> 00:04:24.000
+para saber se a gente está autenticado ou não,
+
+85
+00:04:24.040 --> 00:04:28.000
+não é informação exatamente booleana.
+
+86
+00:04:28.040 --> 00:04:32.000
+Nós vamos ter um JWTPayload,
+
+87
+00:04:32.040 --> 00:04:35.000
+que é o tipo ali que o Rosset tipa o payload,
+
+88
+00:04:35.040 --> 00:04:37.000
+ou NULL.
+
+89
+00:04:37.040 --> 00:04:39.000
+Estou colocando ali dentro de um if.
+
+90
+00:04:39.040 --> 00:04:41.000
+Se não tiver o alf,
+
+91
+00:04:41.040 --> 00:04:43.000
+a gente sabe que não está autenticado.
+
+92
+00:04:43.040 --> 00:04:45.000
+Então, é mais interessante,
+
+93
+00:04:45.040 --> 00:04:48.000
+porque toda vez que eu quiser acessar a informação de autenticação,
+
+94
+00:04:48.040 --> 00:04:50.000
+eu aponto para o alf.
+
+95
+00:04:50.040 --> 00:04:52.000
+E aí, as outras informações aqui
+
+96
+00:04:52.040 --> 00:04:55.000
+que estão dentro desse contexto
+
+97
+00:04:55.040 --> 00:04:58.000
+são informações do próprio útil.
+
+98
+00:04:58.040 --> 00:05:01.000
+Estou colocando ela dentro do próprio contexto
+
+99
+00:05:01.040 --> 00:05:04.000
+para poder ficar fácil de acessar dentro dos componentes,
+
+100
+00:05:04.000 --> 00:05:07.000
+que eu não preciso nem ficar fazendo um import.
+
+101
+00:05:07.040 --> 00:05:09.000
+Daqui a pouco você vai ver que
+
+102
+00:05:09.040 --> 00:05:12.000
+a gente não tem que fazer um import diretamente
+
+103
+00:05:12.040 --> 00:05:14.000
+para poder usar esse makeLoginURL.
+
+104
+00:05:14.040 --> 00:05:17.000
+Eu uso o próprio contexto, então, apenas por conveniência.
+
+105
+00:05:17.040 --> 00:05:20.000
+Mas eu poderia retirar essas três informações
+
+106
+00:05:20.040 --> 00:05:23.000
+e deixar apenas o alf.
+
+107
+00:05:23.040 --> 00:05:27.000
+Mas assim fica bem React-like de trabalhar.
+
+108
+00:05:27.040 --> 00:05:29.000
+Então, eu tenho o makeURLLogin,
+
+109
+00:05:29.000 --> 00:05:34.000
+que vai envolver o makeURLLogin de útils.
+
+110
+00:05:34.040 --> 00:05:38.000
+Então, é uma função que não recebe nada e retorna...
+
+111
+00:05:38.040 --> 00:05:41.000
+Isso é apenas a tipagem, retorna apenas a string ali,
+
+112
+00:05:41.040 --> 00:05:43.000
+o endereço.
+
+113
+00:05:43.040 --> 00:05:45.000
+O login que recebe os três parâmetros,
+
+114
+00:05:45.040 --> 00:05:48.000
+ele vai retornar um JWTPayload
+
+115
+00:05:48.040 --> 00:05:51.000
+ou vai retornar um NULL.
+
+116
+00:05:51.040 --> 00:05:55.000
+Porque no caso nosso aqui,
+
+117
+00:05:56.000 --> 00:06:00.000
+apesar que não tem chance de retornar NULL, né?
+
+118
+00:06:03.040 --> 00:06:06.000
+Senão ele retornaria um erro.
+
+119
+00:06:06.040 --> 00:06:08.000
+Na verdade, aqui eu não retorno NULL.
+
+120
+00:06:08.040 --> 00:06:11.000
+Acabo só retornando se tiver qualquer problema.
+
+121
+00:06:11.040 --> 00:06:14.000
+Ele vai lançar um erro. Foi até bom que eu vi isso aqui.
+
+122
+00:06:14.040 --> 00:06:17.000
+E o logout, que não foi implementado ainda.
+
+123
+00:06:17.040 --> 00:06:19.000
+Então, essa aqui é a tipagem.
+
+124
+00:06:19.040 --> 00:06:22.000
+Aí o contexto vai ser exatamente essa variável.
+
+125
+00:06:22.040 --> 00:06:25.000
+A gente chama isso aqui de...
+
+126
+00:06:25.040 --> 00:06:27.000
+Na verdade, até um bom nome aqui.
+
+127
+00:06:27.040 --> 00:06:30.000
+De init é o dado inicial do contexto
+
+128
+00:06:30.040 --> 00:06:32.000
+que o meu alph é NULL.
+
+129
+00:06:32.040 --> 00:06:35.000
+O meu makeURL...
+
+130
+00:06:38.040 --> 00:06:42.000
+Vai ser o meu útils.makeLoginURL.
+
+131
+00:06:42.040 --> 00:06:45.000
+Peguei ele do útils.
+
+132
+00:06:45.040 --> 00:06:47.000
+E por que eu não coloquei aqui diretamente o login?
+
+133
+00:06:47.040 --> 00:06:51.000
+Porque esse login aqui,
+
+134
+00:06:51.040 --> 00:06:54.000
+ele vai ser uma função
+
+135
+00:06:54.040 --> 00:06:57.000
+que eu quero atualizar
+
+136
+00:06:57.040 --> 00:07:01.000
+aqui dentro do meu próprio componente do contexto.
+
+137
+00:07:01.040 --> 00:07:05.000
+Então, eu crio o contexto em si
+
+138
+00:07:05.040 --> 00:07:08.000
+usando o createContext com esse objeto.
+
+139
+00:07:08.040 --> 00:07:10.000
+Então, agora ele vai ficar acessível.
+
+140
+00:07:10.040 --> 00:07:13.000
+E aí eu tenho que criar o componente que vai envolver tudo.
+
+141
+00:07:13.040 --> 00:07:15.000
+Inclusive o logout aqui,
+
+142
+00:07:15.040 --> 00:07:17.000
+ele vai dar um erro que não existe.
+
+143
+00:07:17.040 --> 00:07:20.000
+A gente coloca, por enquanto, aqui uma...
+
+144
+00:07:22.040 --> 00:07:24.000
+Funçãozinha.
+
+145
+00:07:27.040 --> 00:07:29.000
+Só pra...
+
+146
+00:07:34.040 --> 00:07:36.000
+Eu diria que em Minas...
+
+147
+00:07:36.040 --> 00:07:38.000
+Só pra inglês ver.
+
+148
+00:07:39.040 --> 00:07:41.000
+Aí...
+
+149
+00:07:42.040 --> 00:07:46.000
+Poderia colocar aqui um expectError, sei lá.
+
+150
+00:07:47.040 --> 00:07:49.000
+Ou ignore.
+
+151
+00:07:49.040 --> 00:07:52.000
+Na verdade, ele está dando só...
+
+152
+00:07:56.040 --> 00:07:58.000
+Um erro de TypeScript, exatamente.
+
+153
+00:07:58.040 --> 00:08:00.000
+Ele está dando esse erro aqui.
+
+154
+00:08:00.040 --> 00:08:03.000
+Eu acho que não vai impedir dele compilar, não.
+
+155
+00:08:03.040 --> 00:08:06.000
+Então, eu vou deixar esse carinha aqui.
+
+156
+00:08:08.040 --> 00:08:10.000
+Que é só do slint.
+
+157
+00:08:10.040 --> 00:08:13.000
+Então, o que está acontecendo aqui pra gente poder entender o login?
+
+158
+00:08:13.040 --> 00:08:17.000
+Quando esse componente começar,
+
+159
+00:08:17.040 --> 00:08:20.000
+ele vai envolver a nossa aplicação inteira,
+
+160
+00:08:20.040 --> 00:08:22.000
+pra todo mundo ter acesso à autenticação.
+
+161
+00:08:22.040 --> 00:08:25.000
+Eu tenho o makeLogin.
+
+162
+00:08:25.040 --> 00:08:27.000
+O makeLogin.
+
+163
+00:08:30.040 --> 00:08:33.000
+Que é uma função que está sendo montada
+
+164
+00:08:33.040 --> 00:08:35.000
+com o useCallback do React.
+
+165
+00:08:35.040 --> 00:08:38.000
+Isso aqui é justamente porque isso aqui é chamado várias vezes.
+
+166
+00:08:38.040 --> 00:08:42.000
+Pra eu não ter que montar essa função novamente várias vezes,
+
+167
+00:08:42.040 --> 00:08:45.000
+usa o useCallback, porque aí ele grava ela.
+
+168
+00:08:45.040 --> 00:08:48.000
+E como ele não tem nenhuma dependência ali,
+
+169
+00:08:48.040 --> 00:08:50.000
+nenhuma variável pra ele poder vigiar, está vazio.
+
+170
+00:08:50.040 --> 00:08:53.000
+Então, ele vai ser montado apenas uma vez,
+
+171
+00:08:53.040 --> 00:08:54.000
+e não vai ser montado mais.
+
+172
+00:08:54.040 --> 00:08:57.000
+Então, essa função aqui, ela recebe o accessToken,
+
+173
+00:08:57.040 --> 00:08:59.000
+o editToken e o state.
+
+174
+00:08:59.040 --> 00:09:01.000
+Aí ela vai chamar...
+
+175
+00:09:04.000 --> 00:09:07.000
+O utils.login, passando essas informações,
+
+176
+00:09:07.040 --> 00:09:09.000
+pegando ali o authData.
+
+177
+00:09:10.000 --> 00:09:14.000
+Aí eu vou ter aqui uma informação
+
+178
+00:09:15.000 --> 00:09:22.000
+pra poder guardar o estado atual do meu contexto,
+
+179
+00:09:22.040 --> 00:09:25.000
+que é o estado que fica dentro desse próprio componente.
+
+180
+00:09:26.000 --> 00:09:30.000
+Então, quando eu chamar essa função,
+
+181
+00:09:30.040 --> 00:09:34.000
+ele vai atualizar o estado do meu contexto.
+
+182
+00:09:34.040 --> 00:09:36.000
+Por isso que eu não coloquei ela direto aqui,
+
+183
+00:09:36.000 --> 00:09:39.000
+porque ela tem que ser definida dentro do React.
+
+184
+00:09:39.040 --> 00:09:42.000
+Porque aonde que ela está sendo passada,
+
+185
+00:09:42.040 --> 00:09:43.000
+está sendo passada pra cá.
+
+186
+00:09:43.040 --> 00:09:47.000
+Então, ela fica ali dentro do estado do meu contexto,
+
+187
+00:09:47.040 --> 00:09:49.000
+que é a função gerada dentro do React,
+
+188
+00:09:49.040 --> 00:09:51.000
+que chama a outra.
+
+189
+00:09:52.000 --> 00:09:54.000
+Aí eu tenho o authData,
+
+190
+00:09:54.040 --> 00:09:58.000
+a gente vai atualizar o nosso contexto.
+
+191
+00:09:58.040 --> 00:10:00.000
+A função de makeLogin é a mesma,
+
+192
+00:10:00.040 --> 00:10:03.000
+por isso que eu estou pegando aqui os dados antigos,
+
+193
+00:10:03.000 --> 00:10:06.000
+que eu posso ter atualizado várias vezes,
+
+194
+00:10:06.040 --> 00:10:08.000
+mas vamos supor que seja a segunda vez,
+
+195
+00:10:08.040 --> 00:10:10.000
+eu estou pegando o estado inicial,
+
+196
+00:10:10.040 --> 00:10:11.000
+que é esse que eu tenho aqui.
+
+197
+00:10:11.040 --> 00:10:14.000
+Então, eu posiciono a minha função.
+
+198
+00:10:16.000 --> 00:10:19.000
+Tenho o meu authDataLogin,
+
+199
+00:10:19.040 --> 00:10:22.000
+e esse authDataLogin
+
+200
+00:10:22.040 --> 00:10:25.000
+vai ser justamente o makeLogin aqui de cima.
+
+201
+00:10:25.040 --> 00:10:27.000
+Então, olha que interessante.
+
+202
+00:10:27.040 --> 00:10:29.000
+Essa função,
+
+203
+00:10:29.040 --> 00:10:32.000
+porque quando eu estou executando o componente pela primeira vez,
+
+204
+00:10:34.000 --> 00:10:38.000
+estou gerando esse estado aqui, na verdade,
+
+205
+00:10:38.040 --> 00:10:42.000
+que a gente acaba passando para o provedor,
+
+206
+00:10:42.040 --> 00:10:43.000
+que é o nosso contexto.
+
+207
+00:10:43.040 --> 00:10:46.000
+Eu tenho o estado inicial apenas para poder formalizar,
+
+208
+00:10:46.040 --> 00:10:49.000
+mas na primeira renderização, eu passo o valor.
+
+209
+00:10:49.040 --> 00:10:51.000
+É esse cara que define, de fato,
+
+210
+00:10:51.040 --> 00:10:55.000
+o valor que vai ser acessível para os componentes.
+
+211
+00:10:55.040 --> 00:11:00.000
+Então, eu passo o getAuth, que é a própria função,
+
+212
+00:11:00.000 --> 00:11:03.000
+que já está pegando se eu estou autenticado ou não.
+
+213
+00:11:03.040 --> 00:11:07.000
+Então, ela vai armazenar aqui o valor do payload
+
+214
+00:11:09.000 --> 00:11:11.000
+ou o próprio NULL,
+
+215
+00:11:11.040 --> 00:11:13.000
+se eu não tiver o access token,
+
+216
+00:11:13.040 --> 00:11:15.000
+vai ser armazenado NULL,
+
+217
+00:11:15.040 --> 00:11:18.000
+ou retornou por aqui ou retornou por aqui.
+
+218
+00:11:19.000 --> 00:11:20.000
+Armazenei o meu endereço.
+
+219
+00:11:20.040 --> 00:11:23.000
+A minha função aqui de cima, que toda vez que eu disparar,
+
+220
+00:11:23.040 --> 00:11:26.000
+eu tenho que atualizar o meu contexto,
+
+221
+00:11:26.040 --> 00:11:29.000
+porque mudou a minha informação de autenticação.
+
+222
+00:11:29.000 --> 00:11:33.000
+Ou eu me reautentiquei de novo, gerou novos tokens,
+
+223
+00:11:33.040 --> 00:11:35.000
+ou agora não estou autenticado mais.
+
+224
+00:11:35.040 --> 00:11:38.000
+Então, isso aqui vai propagar
+
+225
+00:11:38.040 --> 00:11:40.000
+uma renderização em toda a minha aplicação.
+
+226
+00:11:40.040 --> 00:11:43.000
+Claro, se eu mudei o estado da autenticação,
+
+227
+00:11:43.040 --> 00:11:46.000
+tem que ser propagado por todos os componentes.
+
+228
+00:11:48.000 --> 00:11:49.000
+Beleza.
+
+229
+00:11:49.040 --> 00:11:52.000
+Então, aqui tem o alphcontext que nós criamos aqui em cima,
+
+230
+00:11:52.040 --> 00:11:54.000
+que é justamente esse cara que foi criado aqui
+
+231
+00:11:54.040 --> 00:11:58.000
+com esse flag de dados inicialmente.
+
+232
+00:11:58.000 --> 00:12:03.000
+Aí, lá no app, que a gente vai passar esse contexto aqui.
+
+233
+00:12:03.040 --> 00:12:06.000
+Esse contexto vai ficar exatamente
+
+234
+00:12:08.000 --> 00:12:11.000
+envolvendo o RouteProvider aqui.
+
+235
+00:12:11.040 --> 00:12:16.000
+Então, eu vou passar o alphprovider
+
+236
+00:12:19.000 --> 00:12:21.000
+e dentro o nosso provedor de rotas.
+
+237
+00:12:22.000 --> 00:12:24.000
+Então, com isso aqui agora,
+
+238
+00:12:24.000 --> 00:12:28.000
+todos esses componentes têm acesso à autenticação.
+
+239
+00:12:28.040 --> 00:12:31.000
+Eu não quero usar exatamente nessa aula,
+
+240
+00:12:31.040 --> 00:12:34.000
+mas a gente vai fazer exatamente dessa forma aqui.
+
+241
+00:12:34.040 --> 00:12:37.000
+UseContext, modo do React,
+
+242
+00:12:37.040 --> 00:12:40.000
+de acessar o contexto via o hook dele.
+
+243
+00:12:40.040 --> 00:12:43.000
+Então, aqui eu importo o contexto lá do meu arquivo.
+
+244
+00:12:43.040 --> 00:12:49.000
+Então, agora eu tenho acesso à informação de autenticação.
+
+245
+00:12:49.040 --> 00:12:51.000
+Se eu quiser fazer o login,
+
+246
+00:12:51.040 --> 00:12:53.000
+o logout que não foi implementado,
+
+247
+00:12:53.000 --> 00:12:55.000
+e a URL para poder fazer o login.
+
+248
+00:12:55.040 --> 00:12:59.000
+Então, aqui eu não preciso mais importar do utils.
+
+249
+00:12:59.040 --> 00:13:01.000
+Fica bem fácil para sempre,
+
+250
+00:13:01.040 --> 00:13:03.000
+quando eu quiser fazer alguma coisa de autenticação,
+
+251
+00:13:03.040 --> 00:13:06.000
+me volto para o contexto, uma forma de organizar.
+
+252
+00:13:06.040 --> 00:13:08.000
+Lembrando que eu não precisaria dessas informações,
+
+253
+00:13:08.040 --> 00:13:10.000
+como eu expliquei anteriormente.
+
+254
+00:13:10.040 --> 00:13:11.000
+Show de bola, pessoal.
+
+255
+00:13:11.040 --> 00:13:13.000
+Então, nessa aula aqui, a gente entendeu,
+
+256
+00:13:13.040 --> 00:13:16.000
+até melhor não ter desenvolvido isso do zero,
+
+257
+00:13:16.040 --> 00:13:21.000
+porque eu não queria dar uma aula de React aqui nesse capítulo,
+
+258
+00:13:22.000 --> 00:13:24.000
+para você poder entender a ideia.
+
+259
+00:13:24.040 --> 00:13:27.000
+A gente está armazenando uma informação aqui centralizada
+
+260
+00:13:27.040 --> 00:13:29.000
+que vai ficar disponível nos componentes.
+
+261
+00:13:29.040 --> 00:13:32.000
+Na próxima aula, a gente faz a implementação disso.
+
+262
+00:13:32.040 --> 00:13:36.000
+Vai ficar bem simples e já dá para a gente poder testar.
+
+263
+00:13:36.040 --> 00:13:38.000
+Então, vamos continuar a nossa saga.
+
+264
+00:13:38.040 --> 00:13:40.000
+É isso aí e até a próxima.
+

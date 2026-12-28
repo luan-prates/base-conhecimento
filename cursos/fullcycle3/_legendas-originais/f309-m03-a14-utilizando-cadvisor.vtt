@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.480
+Olá pessoal, tudo bem? Agora a gente vai fazer uma brincadeira aqui, para que nós
+
+2
+00:00:06.480 --> 00:00:12.320
+possamos fazer um monitoramento dos nossos containers docker que estão
+
+3
+00:00:12.320 --> 00:00:17.320
+rodando, legal? E para isso a gente vai utilizar um camarada chamado CatVisor.
+
+4
+00:00:17.320 --> 00:00:24.320
+Vamos dar uma olhada nesse cara aqui? Seguinte, quando eu estou chegando aqui
+
+5
+00:00:24.320 --> 00:00:28.520
+num guide, na própria documentação do Prometheus, falando desse cara aqui,
+
+6
+00:00:28.520 --> 00:00:34.240
+monitoring a docker container matrix using CatVisor. Esse CatVisor
+
+7
+00:00:34.240 --> 00:00:39.880
+basicamente significa container advisor, por isso CatVisor, e ele consegue
+
+8
+00:00:39.880 --> 00:00:44.240
+analisar a utilização dos recursos de performance e tudo mais dos containers
+
+9
+00:00:44.240 --> 00:00:47.960
+que a gente está rodando com o docker. Então a primeira coisa que eu vou fazer
+
+10
+00:00:47.960 --> 00:00:52.920
+aqui, e ele traz aqui para a gente já um exemplo muito claro, é o seguinte, como
+
+11
+00:00:52.920 --> 00:00:59.280
+que a gente faz a configuração desse camarada? Eu já vou copiar aqui, já de
+
+12
+00:00:59.280 --> 00:01:10.640
+cara, na cara dura aqui, para nos ajudar nesse processo, vou colar aqui e aqui ele
+
+13
+00:01:10.640 --> 00:01:16.120
+já tem uma configuração. Somente lembrando uma coisa importantíssima aqui
+
+14
+00:01:16.120 --> 00:01:18.880
+para você, ele utiliza um Redis, provavelmente para
+
+15
+00:01:18.880 --> 00:01:22.320
+pegar um cache, mas isso aqui é super importante,
+
+16
+00:01:22.320 --> 00:01:27.600
+ele está pegando os dados, se você olhar da minha máquina, inclusive os dados de
+
+17
+00:01:27.600 --> 00:01:32.840
+acesso às configurações do docker. Então, provavelmente é com isso que ele
+
+18
+00:01:32.840 --> 00:01:44.160
+vai trabalhar. Eu vou mudar essa porta aqui para 8085, só para, na verdade eu vou
+
+19
+00:01:44.160 --> 00:01:48.560
+deixar 8080, é que eu acho que já está utilizado 8080 para algum outro container,
+
+20
+00:01:48.960 --> 00:01:52.960
+mas eu mato todos eles antes de subir, aí já não tem erro.
+
+21
+00:01:52.960 --> 00:01:56.480
+Deixa eu ver, será que eu tenho 8080 utilizado? Deixa eu dar uma olhada aqui.
+
+22
+00:01:56.480 --> 00:02:11.440
+docker ps grep 8080, docker ps-a 8080, é um indinex que já saiu já faz um tempo,
+
+23
+00:02:11.440 --> 00:02:20.800
+só para garantir, docker rm, esse cara aqui, e já era. Show de bola?
+
+24
+00:02:20.800 --> 00:02:24.960
+Então, é o seguinte, a gente vai subir esse cara aqui, vamos ver o que vai
+
+25
+00:02:24.960 --> 00:02:30.400
+acontecer, mas além de subir ele, o que a gente precisa?
+
+26
+00:02:30.400 --> 00:02:36.000
+A gente precisa fazer a configuração aqui desse camarada, então eu vou pegar
+
+27
+00:02:36.000 --> 00:02:42.560
+aqui, está vendo, scrape configs, e eu vou adicionar um job aqui no cadvisor,
+
+28
+00:02:42.560 --> 00:02:47.120
+então eu vou adicionar mais um job aqui,
+
+29
+00:02:47.680 --> 00:02:57.440
+que é esse cara aqui, show, e agora vamos botar esses caras aqui para subir.
+
+30
+00:02:57.440 --> 00:03:04.880
+A outra coisa que eu vou precisar, bom, vamos ver, docker compose, app-d,
+
+31
+00:03:05.840 --> 00:03:09.680
+ele está baixando aqui,
+
+32
+00:03:13.600 --> 00:03:20.160
+está criando redis, etc, o prometheus ele não criou, está criando um cadvisor aqui,
+
+33
+00:03:20.160 --> 00:03:25.920
+e está no ar esses camaradas, agora uma coisa é esse cara está no ar,
+
+34
+00:03:25.920 --> 00:03:33.200
+a outra coisa é as configurações dele terem sido aplicadas de forma geral,
+
+35
+00:03:33.200 --> 00:03:38.960
+deixa eu só ver um negócio aqui, está certo, então o que acontece?
+
+36
+00:03:38.960 --> 00:03:47.280
+Eu vou chegar aqui no prometheus, vou chegar aqui em status, e a gente vai dar uma
+
+37
+00:03:47.280 --> 00:03:52.160
+olhada aqui em target, e pode ver que ele está trazendo apenas um target aqui do
+
+38
+00:03:52.160 --> 00:03:57.920
+prometheus, a gente não reiniciou esse cara aqui, vamos fazer, é que ele devia
+
+39
+00:03:57.920 --> 00:04:07.600
+pegar, ele só pega rules né, então eu vou fazer o seguinte, docker compose down,
+
+40
+00:04:09.840 --> 00:04:13.760
+mandar esses caras embora,
+
+41
+00:04:15.120 --> 00:04:19.520
+docker compose, app-d,
+
+42
+00:04:22.160 --> 00:04:35.120
+está criando os caras aqui para a gente, show de bola, agora eu vou dar um atualizar,
+
+43
+00:04:35.120 --> 00:04:42.000
+e olha só quem está aparecendo aqui para mim, será que aquela hora tinha aparecido,
+
+44
+00:04:42.000 --> 00:04:48.000
+não tinha percebido? Está aqui ó, o cadvisor ele está pegando aqui as métricas agora aqui
+
+45
+00:04:48.320 --> 00:04:53.760
+então isso aqui é um ponto importante, se eu acessar aqui localhost 2.8080,
+
+46
+00:04:53.760 --> 00:05:00.480
+olha só que maneiro, ele está trazendo aqui o cadvisor com todas as informações que ele
+
+47
+00:05:00.480 --> 00:05:07.040
+quer pegar, então ele traz todo um overview aqui para a gente e tudo mais,
+
+48
+00:05:07.040 --> 00:05:14.880
+de todas as informações em relação à minha máquina, os erros e tudo mais,
+
+49
+00:05:18.000 --> 00:05:23.360
+ele está trazendo todas essas informações para mim, mas Wesley, o que o prometheus tem alguma
+
+50
+00:05:23.360 --> 00:05:31.680
+coisa a ver com isso ou qualquer coisa desse tipo? Na realidade, se você acessar localhost 2.8080
+
+51
+00:05:31.680 --> 00:05:35.280
+e colocar barra métric,
+
+52
+00:05:35.280 --> 00:05:39.280
+deixa eu ver aqui, barra métric,
+
+53
+00:05:39.280 --> 00:05:44.000
+não é só barra métric mesmo, é que ele já está aqui em outro formato,
+
+54
+00:05:44.000 --> 00:05:52.160
+barra métric, olha só que interessante, ele está trazendo todas as informações
+
+55
+00:05:52.160 --> 00:05:57.440
+aqui da minha máquina, então se eu quiser pegar aqui, sei lá, memory,
+
+56
+00:05:57.440 --> 00:06:02.560
+ele mostra o que está sendo utilizado de memory para cache,
+
+57
+00:06:02.560 --> 00:06:08.160
+cara, tem tudo quanto é informação aqui que a gente pode imaginar da minha máquina que está rodando
+
+58
+00:06:08.160 --> 00:06:15.760
+por conta desse cara aqui, no final das contas ele é um exporter aqui que nos ajuda a fazer tudo isso aqui
+
+59
+00:06:15.760 --> 00:06:23.680
+a trabalhar, então a gente está com esse cadvisor e agora se eu for aqui no prometheus em gráfico,
+
+60
+00:06:23.680 --> 00:06:29.280
+eu posso chegar aqui e colocar cadvisor, cadvisor,
+
+61
+00:06:29.280 --> 00:06:37.440
+ele já tem as informações que ele quer trazer, obviamente eu posso utilizar o prefixo container,
+
+62
+00:06:37.440 --> 00:06:41.920
+e eu vou pegar o load average dos últimos 10 segundos,
+
+63
+00:06:41.920 --> 00:06:45.920
+provavelmente ele vai trazer todos os containers que eu tenho aqui,
+
+64
+00:06:45.920 --> 00:06:50.960
+então olha só que maneiro
+
+65
+00:06:50.960 --> 00:06:53.840
+que ele traz aqui para a gente.
+
+66
+00:06:53.840 --> 00:07:00.080
+Galera, isso é muito bacana e ele faz aqui, inclusive, essa instância aqui,
+
+67
+00:07:00.080 --> 00:07:05.280
+mostrando qual que é a instância que isso aqui está sendo pego e qual que é sempre o job,
+
+68
+00:07:05.280 --> 00:07:08.960
+porque a gente quer saber qual o job que esse cara está trabalhando.
+
+69
+00:07:08.960 --> 00:07:19.200
+Aqui no site do prometheus, ele traz algumas dicas dinéticas que você pode seguir para fazer algumas perguntas,
+
+70
+00:07:19.200 --> 00:07:26.240
+por exemplo, a utilização do CPU de container com container chamado aqui Redis,
+
+71
+00:07:26.240 --> 00:07:33.920
+por exemplo, então vamos pegar esse cara aqui, por exemplo, a RAID desse cara,
+
+72
+00:07:33.920 --> 00:07:37.520
+então eu vou colocar aqui RAID container, vou dar um executar,
+
+73
+00:07:37.520 --> 00:07:41.200
+opa, veio o result, acho que ele não está nem pegando esse Redis nosso,
+
+74
+00:07:41.200 --> 00:07:44.240
+acho que ele nem deve estar utilizando o Redis por padrão,
+
+75
+00:07:44.240 --> 00:07:49.360
+se não ele já tinha trazido aqui para a gente, vamos ver, deixa eu tirar esse cara aqui,
+
+76
+00:07:49.360 --> 00:07:54.160
+vamos ver qual dos containers que ele está trazendo,
+
+77
+00:07:54.160 --> 00:07:59.840
+aqui metadata, docker, runtime,
+
+78
+00:08:00.720 --> 00:08:05.280
+bom galera, eu não sou um especialista em CADvisor,
+
+79
+00:08:05.280 --> 00:08:11.760
+tem muitas métricas aqui no final das contas para a gente conseguir trazer e botar para rodar,
+
+80
+00:08:11.760 --> 00:08:16.480
+o grande ponto é que com o docker.app-b aqui,
+
+81
+00:08:16.480 --> 00:08:24.160
+a gente consegue fazer miséria e pegar todas aquelas informações que a gente estava buscando.
+
+82
+00:08:24.160 --> 00:08:30.480
+Agora, já deu para perceber aqui para vocês que a gente não usa isso aqui,
+
+83
+00:08:30.480 --> 00:08:33.920
+porque é insano fazer isso que a gente está fazendo,
+
+84
+00:08:33.920 --> 00:08:38.400
+vocês têm que concordar comigo, é realmente bem insano,
+
+85
+00:08:38.400 --> 00:08:45.600
+então por conta disso a gente utiliza o Grafana para nos ajudar aí no dia a dia.
+
+86
+00:08:45.600 --> 00:08:47.120
+Maravilha?
+
+87
+00:08:47.120 --> 00:08:50.560
+Pessoal, eu sei que é bastante coisa para ver,
+
+88
+00:08:50.560 --> 00:08:54.240
+principalmente toda essa história aqui de
+
+89
+00:08:54.240 --> 00:08:59.360
+fromQL, QL, as coisas que ele está trazendo aqui para a gente,
+
+90
+00:08:59.360 --> 00:09:05.280
+então ele consegue trazer e fazer todas as buscas e tudo mais aqui para a gente,
+
+91
+00:09:05.280 --> 00:09:09.920
+para a gente conseguir trabalhar, aqui o network, o receiveByte,
+
+92
+00:09:09.920 --> 00:09:12.160
+vamos botar esse cara aqui,
+
+93
+00:09:15.760 --> 00:09:17.520
+vamos dar um execute,
+
+94
+00:09:17.520 --> 00:09:22.480
+e está aqui, utilização de network baseado na interface,
+
+95
+00:09:22.480 --> 00:09:25.040
+e aqui essa interface de rede minha,
+
+96
+00:09:25.040 --> 00:09:28.240
+que está para eu trabalhar com esses dados, essa outra interface,
+
+97
+00:09:28.240 --> 00:09:33.600
+basicamente ele consegue muito a fundo nos dados do meu sistema operacional,
+
+98
+00:09:33.600 --> 00:09:38.000
+até assustador, mas é meio que óbvio que ele já ia fazer isso,
+
+99
+00:09:38.000 --> 00:09:45.440
+porque aqui a gente já acabou colocando tudo que a gente ia dar acesso para ele,
+
+100
+00:09:45.440 --> 00:09:49.920
+então aí as coisas acabaram mudando um pouquinho de figura.
+
+101
+00:09:49.920 --> 00:09:51.360
+Legal?
+
+102
+00:09:51.360 --> 00:09:54.160
+Meu povo, era isso que eu queria dar uma mostradinha,
+
+103
+00:09:54.160 --> 00:09:59.120
+somente para você entender como é que funciona adicionar um novo job para a gente trabalhar,
+
+104
+00:09:59.120 --> 00:10:05.520
+e obviamente, obviamente, a gente vai criar também depois um programinha,
+
+105
+00:10:05.520 --> 00:10:08.880
+e esse programinha em Go que a gente vai fazer,
+
+106
+00:10:08.880 --> 00:10:14.160
+a gente vai conseguir expor as métricas e pegar as métricas desse programa,
+
+107
+00:10:14.160 --> 00:10:16.400
+utilizando o Prometheus.
+
+108
+00:10:16.400 --> 00:10:17.520
+Maravilha?
+
+109
+00:10:17.520 --> 00:10:22.160
+Então, um grande abraço para você, tudo de bom, e até o nosso próximo vídeo.
+

@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: Assinaturas com Java (Back-end)"
+modulo: "Agregado payment"
+aula: 1
+titulo: "Criando a entidade payment e seus value objects"
+duracao: "12:39"
+status: transcrita
+conteudo_id: 13210
+video_id: "2d6a5931-042f-45bc-8749-69bdbe8767c9"
+temas: []
+---
+
+# Criando a entidade payment e seus value objects
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: Assinaturas com Java (Back-end)](../f335-microsservico-assinaturas-com-java-back-end.md) › [Agregado payment](f335-m06-agregado-payment.md)
+
+← [Testes e implementação dos eventos de domínio](../m05-agregado-subscription/f335-m05-a08-testes-e-implementacao-dos-eventos-de-dominio.md) · [Criando o gateway de payment](../m06-agregado-payment/f335-m06-a02-criando-o-gateway-de-payment.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula. E bom, na aula de hoje, a gente vai começar esse novo módulo, que é um módulo bem rapidinho, né, pra gente criar a nossa... eu estou chamando de agregado, de payment, né, mas a gente não vai persistir o payment em uma tabela, ele não vai ser de fato... não vai ter um repositório, né, ele vai ter um gateway, mas ele é a nossa representação, né, de domínio do payment, que vai ser mapeado externamente a um serviço de... um provedor, né, de pagamentos externo, só que é importante a gente ter essa nossa representação, né, de payment dentro do nosso domínio, que vai funcionar como uma camada de anticorrupção.
+
+**[00:48]** Então, se o provedor externo mudar, a gente pode mudar os deparas, né, só que internamente, o conceito deve ser mantido da mesma forma, a não ser que a gente erre no mapeamento de um... da camada de anticorrupção, né, aí você vai ter que ter modificações internas. Mas vamos lá, então como é que a gente vai começar aqui a construir o nosso payment? A gente vai lá no Domain, e vamos criar aqui dentro um pacote novo chamado Payments, e dentro dele a gente vai criar uma classe chamada Payments, e essa classe Payments, que na verdade vai ser uma interface, tá, ela vai conter algumas propriedades, que no caso serão métodos, e ela vai conter também uma Factory, tá bom?
+
+**[01:45]** Eu já explico o porquê, então vamos lá. O que ela vai conter de dado base aqui? Então vai conter basicamente um amount, né, o quanto a gente está querendo cobrar do pagamento, ela vai ter também um identificador, isso aqui é um identificador externo, tá, um ID nosso que a gente vai passar pro payment como um ID de lastro, e vai ter também um endereço, só que é um Billing Address, esse cara é um objeto de valor que a gente ainda não tem, mas a gente vai criar, e aí depois a gente vai ter o nosso Factory Método aqui, só que já já a gente criou ele, primeiro vamos criar o nosso Billing Address, o Billing Address ele é idêntico ao Address que a gente mapeou lá em Person, só que por que a gente vai deixar ele aqui chamado de Billing Address? Porque eles mudam por razões diferentes, o Billing Address muda toda vez que eu precisar de um dado novo pro pagamento, já o Person Address ele muda toda vez que a gente precisa de um outro dado qualquer pra dentro do nosso mínimo, porque agora a gente precisa de informação detalhada de bairro, sei lá, o bairro que a gente já tem? Não, a gente não tem, né, aí a gente vai mapear dentro do Person, mas não necessariamente vai mapear dentro do Billing Address, porque pro Billing pode não fazer sentido, é só um exemplo porque a gente tá separando aqui, mas a título de ensinamento mesmo a gente vai deixar igual, com as mesmas propriedades aqui, tá bom? Beleza, feito isso, o que a gente vai fazer? A gente vai fazer agora as implementações de Payment, por isso que Payment é uma interface, inclusive ela pode ser na verdade uma Sealed Interface,
+
+**[03:48]** e aqui dentro a gente pode implementar os seus filhos, né, então quem que a gente tem basicamente de filho? A gente vai ter o, vamos implementar fora né, vamos implementar fora porque eu acho que fica mais legível, a gente vai ter basicamente o PixPayment, que implementa o Payment, ele é Sealed também, na verdade eu coloco ele como Final, e aqui a gente vai dar o Permits no PixPayment, e o PixPayment ele pode ser um Record Class na verdade, porque ele vai ser imutável mesmo, então ele vai ter basicamente o nosso querido Double Amount, vai ter o nosso querido String Order ID, e vai ter o nosso querido Billing Address, ou só Address não tem problema, e aqui deixa eu ver o que está reclamando, tá, beleza, vamos converter isso aqui só para o Double Amount, por que? Como a gente está usando um Record Class aqui, a gente tem que garantir que esse cara vai retornar um erro de validação, caso passe um valor inválido aqui, ao invés de simplesmente um erro da linguagem, então o que a gente vai colocar aqui basicamente? A gente tem, vamos criar aqui entre aspas o complemento do construtor e adicionar as suas validações,
+
+**[05:35]** então por exemplo, a gente vai falar aqui o Payment stands de AssertionsConserved, beleza, aí o que a gente vai colocar aqui? diz.notNullAmount, e vamos colocar aqui, Amount should not be null, e aí só para ficar mais fácil de entender, Payment amount should not be null, depois, Assert not empty, Order ID, Order ID should not be empty, e por fim, a gente vai usar um not null também, então aqui, Address should not be null, beleza.
+
+**[06:47]** Fizemos o PIX Payment, agora a gente vai fazer o Credit Card, então, Credit Card Payment, por cartão de crédito, a gente poderia aqui ter outras informações, como por exemplo, o Token do cartão de crédito, então, String Order, String Token, e aí aqui, a gente adicionaria, vamos adicionar o Permit, claro, e por fim, vamos adicionar, a gente pode adicionar aqui na interface de Payment o Credit Card Token, pode não adicionar, isso depende muito da modelagem, adicionar aqui implica em todas as implementações terem acesso ao Token, mas justamente não ser algo genérico, algo que realmente de fato todas passam a ter, só o cartão de crédito, então, por enquanto, nem vamos colocar aqui, mas isso novamente, vai da modelagem, Order ID, Token, então, Not Empty, o Token não pode ser vazio, beleza, então já temos duas implementações aqui, agora a gente pode adicionar aqui o Factory Method de Payment, que a gente vai devolver, e a gente vai basicamente chamar, então, Return, Switch, a gente vai receber aqui, Final String Type,
+
+**[08:46]** Final Double Amount, Final Billing Address, e Final String Token, o Token justamente porque pode ser cartão de crédito, basicamente, Switch, Type, Case, Pix, ou então Pix, dessa maneira, e a gente pode fazer igual a gente fez com os, se não me engano foi com a Subscription que a gente colocou, é, o Status aqui, a gente deixou aqui as Strings, a gente pode fazer da mesma forma, então, String, Pix, igual a Pix, esse é basicamente o código, Credit Card, o código não né, o identificador vai, então, se for Pix, New, Pix Payment, passando, acho que era Amount, Order e Address, se não, se for Credit Card, a gente vai passar o Credit Card Payment com o Token, e Default, a gente vai, Through New Domain Exception, With Invalid Payment Type, dois pontos, porcentagem S, ou nem precisa né, a gente pode colocar direto aqui o Type, não vai fazer diferença, beleza, então, construímos a nossa Factory aqui, vamos até o Payment, então, beleza, a gente tem já a interface Payment genérica,
+
+**[10:46]** a gente tem duas implementações Payment, aqui pode ter N, né, e por fim, temos o nosso novo Billing Address, agora, o que falta basicamente? Falta a construção do nosso Gateway, mas antes, a gente vai criar um cara chamado Transaction, uma Transaction é o resultado de uma tentativa de cobrança, a nossa Transaction vai ser do tipo Record Class, e ela vai ter basicamente o String Transaction ID, e vai ter uma String Error Message, e a gente vai criar dois construtores aqui pra ela, que é Public Static Transaction Success, o Success recebe apenas o String Transaction ID, Returning New Transaction, passando o Transaction ID e Nulo, o mesmo, um Transaction ID também, mas agora um Error Message, e a gente pode ter um facilitador aqui, que é Public Julia is Success, e é basicamente Error Message diferente de Nulo, é só um facilitador pra saber se a transação deu sucesso ou não, beleza,
+
+**[12:26]** ok, então temos o nosso Payment, e basicamente é isso, na próxima aula a gente cria o Gatewayzinho, e boa, até já.
+
+---
+
+← [Testes e implementação dos eventos de domínio](../m05-agregado-subscription/f335-m05-a08-testes-e-implementacao-dos-eventos-de-dominio.md) · [Criando o gateway de payment](../m06-agregado-payment/f335-m06-a02-criando-o-gateway-de-payment.md) →

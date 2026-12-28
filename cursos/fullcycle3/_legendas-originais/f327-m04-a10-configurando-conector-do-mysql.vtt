@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.360
+Bom pessoal, no vídeo anterior a gente criou aqui a nossa tabela e inserimos um
+
+2
+00:00:07.360 --> 00:00:12.120
+registro no nosso banco de dados MySQL. Agora o que eu quero fazer aqui pra
+
+3
+00:00:12.120 --> 00:00:18.080
+gente vai ser o seguinte, eu quero poder criar os nossos conectores, a gente vai
+
+4
+00:00:18.080 --> 00:00:23.280
+criar um conector do MySQL para que a gente consiga botar uma tarefa para
+
+5
+00:00:23.280 --> 00:00:27.900
+rodar no Kafka Connect, legal? Então eu vou criar uma pasta aqui chamado de
+
+6
+00:00:27.900 --> 00:00:36.160
+connectors, aqui pra gente, nessa pasta de connectors eu vou criar um arquivinho
+
+7
+00:00:36.160 --> 00:00:45.880
+chamado de mysql.properties, tá? Então vamos lá, aqui ó, mysql.properties
+
+8
+00:00:45.880 --> 00:00:52.760
+e nesse mysql.properties, adivinha o que eu vou fazer, a gente vai começar a
+
+9
+00:00:52.760 --> 00:00:58.440
+configurar o conector, legal? Então o que acontece, eu vou colocar o nome do
+
+10
+00:00:58.440 --> 00:01:02.560
+conector, eu vou chamar de mysql-connector, poderia colocar o
+
+11
+00:01:02.560 --> 00:01:08.280
+nome que eu quisesse aqui, até aumentar a minha fonte aqui. E agora começa a
+
+12
+00:01:08.280 --> 00:01:11.960
+história, um dos pontos mais importantes aqui quando a gente for configurar o
+
+13
+00:01:11.960 --> 00:01:19.180
+nosso conector é o connector.class, esse cara aqui é o caminho da
+
+14
+00:01:19.180 --> 00:01:25.340
+nossa classe desse conector ali pra gente, tá? Então quando a gente
+
+15
+00:01:25.340 --> 00:01:35.540
+instalou ali, por exemplo, o The Vision MySQL aqui no Confluent, a gente tem o
+
+16
+00:01:35.540 --> 00:01:40.420
+caminho desse cara aqui, tá? Eu vou até copiar ele que eu tenho aqui numa colinha
+
+17
+00:01:40.420 --> 00:01:45.940
+que eu tenho, pra gente não ter erro de digitar isso errado, legal?
+
+18
+00:01:45.940 --> 00:01:51.460
+Aí, aqui eu vou colocar tasks.max, que é a quantidade máxima de
+
+19
+00:01:51.460 --> 00:01:55.380
+tarefas que eu vou ter, nesse caso a gente está rodando aqui com o Standalone,
+
+20
+00:01:55.380 --> 00:02:02.820
+então eu tenho uma tarefa apenas. E agora começa aqui, database.user, eu vou
+
+21
+00:02:02.820 --> 00:02:14.020
+colocar root, database.hostname é igual a mysql, deixa eu ver se é o mysql mesmo,
+
+22
+00:02:14.020 --> 00:02:24.700
+mysql, vou colocar aqui, database.password é igual a root também,
+
+23
+00:02:24.700 --> 00:02:32.260
+database.port é igual a 3306, e aqui ele vai pedir pra gente nomear, vamos dizer
+
+24
+00:02:32.260 --> 00:02:36.420
+assim, o nome do nosso server MySQL, porque eu posso estar nesse conector
+
+25
+00:02:36.420 --> 00:02:42.340
+pegando de algum server, tá? Então eu vou nomear esse cara aqui, database.server.name
+
+26
+00:02:43.100 --> 00:02:48.580
+eu vou chamar de MySQL pra suceder, tá? Eu poderia ter vários MySQL na minha
+
+27
+00:02:48.580 --> 00:02:53.780
+rede, ou qualquer coisa desse tipo, estou escolhendo um nome aqui pra ele, legal?
+
+28
+00:02:53.780 --> 00:03:00.420
+E agora, o que acontece? Isso aqui, em tese, já é meio que o
+
+29
+00:03:00.420 --> 00:03:05.820
+suficiente pra gente conseguir trabalhar, porém, o que acontece? Ele sempre vai
+
+30
+00:03:05.820 --> 00:03:10.660
+tentar guardar o histórico do que eu já tenho no meu MySQL, num tópico do Kafka,
+
+31
+00:03:10.980 --> 00:03:15.620
+e daí os novos, o que ele vai fazer? Ele vai pegar o nome do banco de dados,
+
+32
+00:03:15.620 --> 00:03:21.780
+underline a tabela, e ele vai gravar lá pra gente no Kafka, tá? Então, o que que ele
+
+33
+00:03:21.780 --> 00:03:25.100
+vai criar os tópicos no Kafka dessa forma? Então, eu vou colocar aqui,
+
+34
+00:03:25.100 --> 00:03:35.900
+database.history.kafka.bootstrap.servers, tá? Eu vou colocar Kafka 2.9092,
+
+35
+00:03:35.900 --> 00:03:40.380
+obviamente, eu estou falando qual é o server onde ele vai fazer isso, e aqui um
+
+36
+00:03:40.380 --> 00:03:48.140
+database.history.kafka.topic, igual a MySQL, underline isso, onde ele vai
+
+37
+00:03:48.140 --> 00:03:53.700
+gravar os dados que ele já tinha, legal? Então, agora que a gente já tem isso aqui,
+
+38
+00:03:53.700 --> 00:03:59.180
+o que que nós vamos fazer aqui no final das contas? A gente vai pegar esse
+
+39
+00:03:59.180 --> 00:04:06.780
+conector e vai subir esse conector no nosso Kafka Connect, legal? Vamos tentar
+
+40
+00:04:06.780 --> 00:04:10.300
+fazer isso, vamos ver se a gente não comeu bola aqui, não fizemos algum erro ou
+
+41
+00:04:10.300 --> 00:04:14.940
+qualquer coisa desse tipo. Então, o que que eu vou fazer? Eu vou chegar agora aqui no
+
+42
+00:04:14.940 --> 00:04:22.700
+Kafka Connect, vou dar um upload aqui pra mim, eu vou pegar aqui em projects,
+
+43
+00:04:22.700 --> 00:04:32.620
+no cycle 2, Kafka Connect aluno aqui, connectors, MySQL properties, e prontinho.
+
+44
+00:04:32.620 --> 00:04:38.300
+Olha só, que interessante, galera! Só pelo fato de eu ter colocado, ele já meio que
+
+45
+00:04:38.300 --> 00:04:42.500
+preencheu, lembra aqueles campos que eu falei que ia ter um monte de campo? Aqui
+
+46
+00:04:42.500 --> 00:04:46.820
+pra mim, automaticamente, lembrando que eu tenho outros campos que eu poderia
+
+47
+00:04:46.820 --> 00:04:50.380
+colocar, tá? Eu poderia colocar transformers, eu
+
+48
+00:04:50.380 --> 00:04:55.620
+poderia colocar gerenciamento de erro, né? O error tolerance que a gente viu, né?
+
+49
+00:04:55.620 --> 00:05:02.420
+Lembra? All, etc, logs do error, a criação dos tópicos, mas basicamente eu estou
+
+50
+00:05:02.420 --> 00:05:07.020
+fazendo isso aqui da forma mais simples possível aqui pra gente, tá? Então, qual
+
+51
+00:05:07.020 --> 00:05:12.860
+que é o Kafka, onde que ele vai guardar, né? E tudo mais aqui pra gente trabalhar.
+
+52
+00:05:12.860 --> 00:05:19.100
+Então, o que que eu vou fazer? Eu vou dar um continuar, e ele está falando que ele
+
+53
+00:05:19.100 --> 00:05:25.100
+tem um field que está precisando passar por algum requisito, deixa eu ver,
+
+54
+00:05:25.780 --> 00:05:33.380
+qual é o field que ele está reclamando? Database history topic name, isso aqui eu
+
+55
+00:05:33.380 --> 00:05:38.340
+cadastrei já, eu tô achando que eu digitei errado.
+
+56
+00:05:38.340 --> 00:05:46.340
+Ah, aqui ó, database history Kafka topic name, eu tinha digitado errado, eu vou até sair daqui,
+
+57
+00:05:46.340 --> 00:05:51.740
+galera, pra não ter muito erro aqui. Vamos fazer isso de novo, adicionar
+
+58
+00:05:51.740 --> 00:05:58.580
+conector, botar esse cara mais que aqui, e vamos tentar colocar, isso que é
+
+59
+00:05:58.580 --> 00:06:04.340
+importante a gente validar, não continuar. E olha aqui, galera, no final das contas,
+
+60
+00:06:04.340 --> 00:06:13.020
+quando nós vamos a subir esse conector, ele vai fazer um post, tá? E esse post, pra ele
+
+61
+00:06:13.020 --> 00:06:17.420
+criar o conector, ele vai estar nesse formato aqui pro Kafka, legal?
+
+62
+00:06:17.420 --> 00:06:22.100
+Pro Kafka Connect. Então agora, o que eu vou fazer? Eu vou dar um launch aqui pra
+
+63
+00:06:22.100 --> 00:06:29.420
+gente, vamos lá, e agora ele tá falando que está rodando aqui o nosso conector, e
+
+64
+00:06:29.420 --> 00:06:35.180
+aqui, número de tarefas é igual a uma tarefa que ele está rodando, legal? E
+
+65
+00:06:35.180 --> 00:06:40.780
+agora, será que está tudo funcionando, será que não está? Então, tem alguns pontos
+
+66
+00:06:40.780 --> 00:06:45.420
+importantes que você tem que saber quando você bota uma task pra rodar aqui
+
+67
+00:06:45.420 --> 00:06:50.220
+num conector. Seguinte, ele está falando que ele tem um cara, um
+
+68
+00:06:50.220 --> 00:06:55.300
+rodando, e ele está falando aqui degraded. Normalmente, quando ele começa a
+
+69
+00:06:55.300 --> 00:07:00.140
+encontrar erros, na hora, ele vai começar a mostrar que esse cara aqui está
+
+70
+00:07:00.140 --> 00:07:05.900
+degraded, até o ponto que ele está falhado, ou pause, que eu posso pausar
+
+71
+00:07:05.900 --> 00:07:10.940
+alguma coisa aqui. Se eu clicar aqui em MySQL Connector, ele vai mostrar a tarefa
+
+72
+00:07:10.940 --> 00:07:16.860
+rodando aqui pra mim, na task ID do Kafka Connect, e aqui eu posso dar um
+
+73
+00:07:16.860 --> 00:07:21.940
+pause nessa tarefa, eu posso colocar, e eu tenho aqui as configurações do meu
+
+74
+00:07:21.940 --> 00:07:25.060
+conector ali, caso eu queira fazer alguma alteração.
+
+75
+00:07:25.060 --> 00:07:29.740
+Então, basicamente, com isso, eu estou conectado agora aqui. Agora, será que essa
+
+76
+00:07:29.740 --> 00:07:34.900
+parada está funcionando mesmo? Como que eu sei? Então, vamos fazer o seguinte,
+
+77
+00:07:34.900 --> 00:07:39.940
+quando eu for aqui em topics, você vai perceber agora que eu tenho aqui um MySQL
+
+78
+00:07:39.940 --> 00:07:47.500
+Server, que é um tópico que ele criou, baseado no servidor, aí ele tem aqui o MySQL
+
+79
+00:07:47.500 --> 00:07:53.780
+History e o MySQL Server Full Cycle Categories. O que isso significa?
+
+80
+00:07:53.780 --> 00:07:58.540
+Ele significa que aqui é o nome do meu servidor, ponto full cycle, que é o nome
+
+81
+00:07:58.540 --> 00:08:05.740
+do meu banco de dados, ponto categories, que é o nome da categoria, da
+
+82
+00:08:05.740 --> 00:08:10.180
+categoria não, da nossa tabela. Então, isso aqui é um ponto importante para a
+
+83
+00:08:10.180 --> 00:08:14.620
+gente entender. Vamos clicar e entrar nesse tópico aqui, desse cara. Ele está
+
+84
+00:08:14.620 --> 00:08:20.300
+falando aqui, missing, réplicas, etc, mas o mais importante aqui, nesse momento, que
+
+85
+00:08:20.300 --> 00:08:25.260
+eu quero ver com vocês, é a parte de mensagens. Então, se eu for aqui em offset,
+
+86
+00:08:25.260 --> 00:08:33.060
+jump to offset, etc, eu posso colocar offset 0, partição 0, e olha só o que
+
+87
+00:08:33.060 --> 00:08:39.380
+nós temos aqui, nesse momento, e é isso que eu quero mostrar aqui pra você.
+
+88
+00:08:39.380 --> 00:08:46.220
+O seguinte, se você olhar aqui, ele está trazendo aqui, para mim, os dados que
+
+89
+00:08:46.220 --> 00:08:53.060
+estão lá na tabela. E olha aqui, value.payload,
+
+90
+00:08:53.060 --> 00:09:03.700
+after.id é 1, o value.payload eletrônico, está vendo aqui, ou seja, é aquela
+
+91
+00:09:03.700 --> 00:09:08.580
+linha da categoria, e aqui ele traz um monte de informação, que eu quero mostrar
+
+92
+00:09:08.580 --> 00:09:13.060
+um pouco para vocês, como é que ele organiza. Somente para você saber,
+
+93
+00:09:13.060 --> 00:09:18.420
+aqui são os campos que o próprio Control Center mostra para mim, que os
+
+94
+00:09:18.420 --> 00:09:22.620
+dados que vieram. Então, veio um campo de tópico, partição, offset, um
+
+95
+00:09:22.620 --> 00:09:29.020
+timestamp, headers, key, e aqui eu tenho o value. No value, eu tenho o esquema, onde ele
+
+96
+00:09:29.020 --> 00:09:35.740
+vai mostrar para mim, qual que é o esquema, quais são os fields que vieram,
+
+97
+00:09:35.740 --> 00:09:40.700
+todos os dados desse field, olha só que muito louco,
+
+98
+00:09:40.700 --> 00:09:45.540
+todos os parâmetros, então vem dado pra caramba, de um único registro, até a gente
+
+99
+00:09:45.540 --> 00:09:50.820
+ter uma informação, que é o payload, que é o conteúdo que ele trouxe para a gente.
+
+100
+00:09:50.820 --> 00:09:57.260
+E o mais bacana de tudo isso, é que esse payload, aqui, ele tem uma informação de
+
+101
+00:09:57.260 --> 00:10:03.540
+before e after, o que isso significa? Como ele consegue ter os logs ali para a gente,
+
+102
+00:10:03.540 --> 00:10:07.460
+ele consegue saber aquele valor, quanto que era antes e quanto que é agora.
+
+103
+00:10:07.460 --> 00:10:12.460
+Então, nesse nosso caso, a gente tem um after, que é o id e o name da nossa tabela de
+
+104
+00:10:12.460 --> 00:10:16.420
+banco de dados, que é aqui que ele trouxe o id1 e o
+
+105
+00:10:16.420 --> 00:10:24.420
+eletrônico, legal? Então, se eu chegar aqui, a nossa tabela aqui,
+
+106
+00:10:24.420 --> 00:10:30.260
+acho que dá para eu fazer um esquema aqui, vamos tentar pegar e eu clicar aqui dentro,
+
+107
+00:10:30.260 --> 00:10:34.900
+aqui ele vai trazer toda a informação que ele trouxe aqui para a gente,
+
+108
+00:10:34.900 --> 00:10:41.940
+então o esquema, os fields que ele encontrou, um id, um name, dados opcionais,
+
+109
+00:10:41.940 --> 00:10:47.020
+então assim, ele traz tudo quanto é informação daquele registro, porque a
+
+110
+00:10:47.020 --> 00:10:51.420
+ideia aqui, não é apenas trazer o id e o nome, é trazer todas as informações
+
+111
+00:10:51.420 --> 00:10:56.660
+daquela tabela, de tudo que está acontecendo, para ele conseguir trabalhar.
+
+112
+00:10:56.660 --> 00:11:01.940
+Então ele fala, inclusive, qual que é o dado que ele utilizou e tudo mais, e
+
+113
+00:11:01.940 --> 00:11:06.940
+aqui é o payload, o before é nu, o after é 1, o name é eletrônico, o
+
+114
+00:11:07.100 --> 00:11:13.500
+source é todos os dados de onde ele pegou, inclusive, de qual arquivo binário
+
+115
+00:11:13.500 --> 00:11:20.260
+dos logs do MySQL, qual foi o banco de dados, qual que é a table, aqui tudo
+
+116
+00:11:20.260 --> 00:11:24.500
+certinho, então tenho todas as informações que eu precisava e essas
+
+117
+00:11:24.500 --> 00:11:31.100
+informações estão gravadas aqui para mim, num tópico do Kaska, então isso aqui é o
+
+118
+00:11:31.100 --> 00:11:35.740
+mais bacana possível. E agora, a gente pode até fazer algumas coisas bem
+
+119
+00:11:35.780 --> 00:11:41.580
+interessantes aqui, deixa eu colocar aqui dessa forma, que é o seguinte, deixa eu
+
+120
+00:11:41.580 --> 00:11:50.540
+dar um play aqui, eu posso chegar aqui e eu vou inserir um outro registro no
+
+121
+00:11:50.540 --> 00:11:57.700
+banco de dados, eu vou colocar aqui, cozinha, vou dar um enter, inserir esse
+
+122
+00:11:57.700 --> 00:12:03.580
+dado no banco de dados, e agora o que acontece, você já viu que ele caiu agora
+
+123
+00:12:03.580 --> 00:12:10.340
+aqui, o offset1, e se você olhar o offset1, eu tenho aqui, o velho.payload2,
+
+124
+00:12:10.340 --> 00:12:17.060
+cozinha, então perceba galera, tudo que está acontecendo no meu banco de dados,
+
+125
+00:12:17.060 --> 00:12:23.020
+eu tenho aqui, indo para o meu tópico do Kaska, já pensou que maravilha galera,
+
+126
+00:12:23.020 --> 00:12:27.380
+tudo que está rolando no banco de dados, ele vai jogando aqui pra gente, e daí a
+
+127
+00:12:27.380 --> 00:12:30.540
+gente vê o que a gente faz com essa informação, eu posso pegar essa
+
+128
+00:12:30.540 --> 00:12:34.420
+informação, jogar no outro banco de dados, eu posso pegar essa informação e
+
+129
+00:12:34.420 --> 00:12:39.420
+fazer o que eu quiser com ela, o grande ponto é que é automático, é tempo real
+
+130
+00:12:39.420 --> 00:12:44.420
+mesmo, latência super baixa, ele fica rodando aquela tarefa, aguardando por
+
+131
+00:12:44.420 --> 00:12:50.700
+alterações, teve alteração, ele já joga, já gera aqui pra gente o nosso tópico do
+
+132
+00:12:50.700 --> 00:12:57.940
+Kaska. Maravilha? Então essa que é a pegada, vamos lá, até o nosso próximo vídeo.
+

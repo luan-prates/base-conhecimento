@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.720
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje, a gente vai implementar
+
+2
+00:00:05.720 --> 00:00:11.760
+a última parte que falta aqui pra gente fechar o nosso packaging de domain sobre a categoria,
+
+3
+00:00:11.760 --> 00:00:18.800
+que é implementar o gateway. O gateway fica aqui no domínio, beleza? O gateway, ele é
+
+4
+00:00:18.800 --> 00:00:23.080
+um cara muito simples. Ele é uma interface, pelo menos do ponto de vista do domínio.
+
+5
+00:00:23.080 --> 00:00:29.040
+Por quê? Porque a gente não importa, neste exato momento, de onde vai vir a informação,
+
+6
+00:00:29.080 --> 00:00:33.160
+se ela vai vir em memória, se ela vai vir de um banco de dados, se ela vai vir de um,
+
+7
+00:00:33.160 --> 00:00:37.800
+sei lá, um DynamoDB. Isso é um detalhe, tá? A gente não estamos nos importando com isso agora.
+
+8
+00:00:37.800 --> 00:00:44.320
+A gente vai expor a interface, o qual os casos de uso e as outras entidades poderão utilizar
+
+9
+00:00:44.320 --> 00:00:50.720
+pra obter essa nossa entidade, essa nossa agregada. Então, vamos lá. O que a gente vai fazer? Aqui
+
+10
+00:00:50.720 --> 00:00:56.040
+dentro de category mesmo, a gente vai criar uma interfacezinha. Então, aqui ó, comand-n,
+
+11
+00:00:56.200 --> 00:01:07.240
+javaclass interface e vamos criar aqui, ó, category gateway, tá? Esse cara, o que ele vai conter?
+
+12
+00:01:07.240 --> 00:01:12.440
+Ele vai conter alguns métodos que a gente sabe que a gente vai utilizar no decorrer do nosso
+
+13
+00:01:12.440 --> 00:01:19.840
+microserviço. O primeiro deles, ele vai ter um retorno, né, category e ele vai se chamar create.
+
+14
+00:01:19.840 --> 00:01:27.520
+Então, a gente vai criar uma nova categoria e ele recebe como parâmetro, né, a category. Ele
+
+15
+00:01:27.520 --> 00:01:32.040
+recebe uma categoria como parâmetro, persiste essa informação em algum lugar, né, cria essa
+
+16
+00:01:32.040 --> 00:01:39.080
+informação de fato e devolve a informação persistida. O segundo método, né, então se eu
+
+17
+00:01:39.080 --> 00:01:45.520
+criei, eu consigo deletar. Vamos colocar aqui um deleteById, né, ele vai receber um categoryId,
+
+18
+00:01:45.800 --> 00:01:54.840
+um unid, né, então vai excluir por id, né. O terceiro, cara, se eu criei, se eu deletei, eu também
+
+19
+00:01:54.840 --> 00:02:01.480
+posso encontrar, né, então vai ser um findById e esse cara ele vai retornar um optional de
+
+20
+00:02:01.480 --> 00:02:07.680
+category, tá? Então, eu vou passar um id, eu vou tentar buscar essa informação e pode ser que essa
+
+21
+00:02:07.680 --> 00:02:12.840
+informação não exista, né, então a gente retorna um opcional, né, um optional. Pode ser que não
+
+22
+00:02:13.160 --> 00:02:21.760
+existe. Depois disso, eu crio, se eu deleto, se eu busco, por id eu também posso atualizar, né,
+
+23
+00:02:21.760 --> 00:02:29.800
+então update, passando a mesma categoria e devolvendo uma categoria. E por último, que é, né, a gente
+
+24
+00:02:29.800 --> 00:02:35.560
+tem uma listagem de categorias na parte administrativa, então seria o findAll, né, então o que que o
+
+25
+00:02:35.560 --> 00:02:42.040
+findAll vai retornar? Por ser uma listagem paginada, ele deve retornar um cara chamado
+
+26
+00:02:42.040 --> 00:02:51.160
+pagination de category, tá? Inclusive, ele vai ter um parâmetro aqui, que é tipo uma busca, né, os
+
+27
+00:02:51.160 --> 00:03:02.640
+parâmetros da busca da listagem. A gente vai chamar carinhosamente de categorySearchQuery, né, então
+
+28
+00:03:03.320 --> 00:03:11.720
+keyword. Ok. Esses caras vão vir da onde? A gente vai criar, né, então vamos criar aqui um
+
+29
+00:03:11.720 --> 00:03:22.760
+package novo chamado pagination. Nesse package a gente vai criar um record, tá? Ele é um novo
+
+30
+00:03:22.760 --> 00:03:29.160
+tipo aqui do Java, né, talvez você já conheça. E agora a gente tem record, classes, field classes,
+
+31
+00:03:29.160 --> 00:03:36.200
+e o objetivo do record é ser um objeto, um DTO imutável para passar a informação de um lado para
+
+32
+00:03:36.200 --> 00:03:42.760
+o outro, beleza? E o que que o nosso pagination vai ter? O nosso pagination, ele vai ser dinâmico,
+
+33
+00:03:42.760 --> 00:03:48.200
+né, então a gente vai colocar aqui um parâmetro que é o parâmetro do generics, ele vai ser de
+
+34
+00:03:48.200 --> 00:03:55.400
+T, né, qualquer entidade, vai ser da categoria, vai ser do genre, vai ser dos vídeos, então esse
+
+35
+00:03:55.400 --> 00:04:00.840
+aqui é o genérico, então eu vou deixar um parâmetro T. E o que que ele vai ter de atributo? Ele vai ter
+
+36
+00:04:00.840 --> 00:04:09.520
+primeiro o int currentPage, que vai indicar qual é a página que essa paginação pertence, ele vai ter
+
+37
+00:04:09.520 --> 00:04:16.200
+um int perPage, tá, então quantas informações a gente tem na nossa lista, né, pelo menos deveria ter
+
+38
+00:04:16.200 --> 00:04:22.600
+se ela estiver completa. A gente vai ter um long total, né, quantas informações eu tenho no banco
+
+39
+00:04:22.600 --> 00:04:29.880
+e depois a gente vai ter uma lista de T, né, que vão ser os itens, combinado? Então esse é o nosso
+
+40
+00:04:29.880 --> 00:04:38.400
+pagination por agora, vamos importá-lo aqui. Agora a gente vai criar a nossa busca, né, então uma
+
+41
+00:04:38.400 --> 00:04:47.800
+aqui dentro de categoria, eu vou criar aqui essa nossa classe, e vai ser um record também, então
+
+42
+00:04:47.920 --> 00:04:53.720
+o que que esse nosso record vai ter? Ele vai ter o int page, né, então qual a página a pessoa está
+
+43
+00:04:53.720 --> 00:05:00.480
+querendo, né, vai ter um int perPage, né, que é aquilo que eu já mencionei, então quantos elementos por
+
+44
+00:05:00.480 --> 00:05:07.920
+página essa pessoa está querendo, vai ter um string terms, né, então de repente ela pode estar querendo
+
+45
+00:05:07.920 --> 00:05:15.520
+filtrar por algum termo específico, então eu quero filtrar por fio, então vai buscar só o termo, só as
+
+46
+00:05:15.520 --> 00:05:22.160
+coisas com o termo fio, né, que seria filmes, por exemplo. A gente vai ter também o string sort, né, que é
+
+47
+00:05:22.160 --> 00:05:29.880
+por qual atributo essa pessoa quer que a lista venha ordenada, e o último, cara, que é um string
+
+48
+00:05:29.880 --> 00:05:38.920
+direction, tá, que é, beleza, eu tenho a ordenação e qual direção, eu quero ascendente ou descendente, né,
+
+49
+00:05:39.080 --> 00:05:47.920
+e aí a gente já tá aqui, né, com esse cara, e por hora é só, tá, então a gente criou o nosso
+
+50
+00:05:47.920 --> 00:05:54.880
+gatorizinho, selamos o nosso módulo de domênio, tá, a gente não precisa adicionar teste aqui pro gator,
+
+51
+00:05:54.880 --> 00:05:59.480
+porque ele é só uma interface, e essas outras classes são classes do tipo record, né, então não tem
+
+52
+00:05:59.480 --> 00:06:04.920
+comportamento, e agora estamos prontos para já ir avançar para o próximo módulo, que é o módulo de
+
+53
+00:06:04.920 --> 00:06:11.560
+direction, né, criar os casos de uso da nossa aplicação. Combinado? Te vejo na próxima aula.
+

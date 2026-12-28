@@ -1,0 +1,626 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.760
+Bom pessoal, é o seguinte, nesse vídeo eu quero falar para vocês sobre o fluxo de como
+
+2
+00:00:09.760 --> 00:00:15.680
+que as coisas acontecem e a gente vai ver na prática os nossos contextos, os nossos
+
+3
+00:00:15.680 --> 00:00:21.960
+agregados ali para a gente utilizando esses fluxos, legal?
+
+4
+00:00:21.960 --> 00:00:26.340
+Então é bem importante a gente entender como é que a coisa pode funcionar, tá?
+
+5
+00:00:26.340 --> 00:00:32.100
+Então olha só que imagem bacana, eu tirei desse site aqui, tá aqui a legenda, tá?
+
+6
+00:00:32.100 --> 00:00:39.900
+A ideia desse fluxo é a seguinte, se você vê eu tenho um ator que performa, ou seja,
+
+7
+00:00:39.900 --> 00:00:48.520
+executa uma ação, essa ação pode chamar um sistema externo, essa ação ela pode também
+
+8
+00:00:48.520 --> 00:00:55.980
+aqui chamar e executar uma regra de negócio, porque ele passa por um agregado.
+
+9
+00:00:55.980 --> 00:01:03.140
+Às vezes essa ação aqui tem uma regra de negócio, mas nem todo mundo concorda com
+
+10
+00:01:03.140 --> 00:01:07.020
+ela, então a gente tem um hotspot, legal?
+
+11
+00:01:07.020 --> 00:01:09.700
+Esse agregado, o que ele vai poder fazer?
+
+12
+00:01:09.700 --> 00:01:16.580
+Ele pode, vai gerar um evento, baseado nesse evento, o que vai acontecer?
+
+13
+00:01:16.580 --> 00:01:21.420
+Isso pode chamar uma policy, e essa policy eventualmente pode até chamar um comando
+
+14
+00:01:21.420 --> 00:01:23.120
+ou alguma coisa do tipo.
+
+15
+00:01:23.120 --> 00:01:29.820
+Uma outra coisa, se você perceber, é que um comando, eventualmente, ele pode ao mesmo
+
+16
+00:01:29.820 --> 00:01:37.480
+tempo chamar uma regra de negócio, mas também ao mesmo tempo chamar um sistema externo,
+
+17
+00:01:37.480 --> 00:01:45.720
+ou um ou outro, mas o grande ponto é que qualquer um desses caras vão poder gerar
+
+18
+00:01:45.720 --> 00:01:48.720
+o mesmo evento, tá?
+
+19
+00:01:48.720 --> 00:01:54.640
+Agora quando esse evento acontece, para que a gente tome decisões, o que às vezes a
+
+20
+00:01:54.640 --> 00:02:02.080
+gente vai precisar no final das contas, ser alimentado por consultas, né?
+
+21
+00:02:02.080 --> 00:02:07.360
+Às vezes o ator, para conseguir executar um comando, ele tem que fazer uma consulta,
+
+22
+00:02:07.360 --> 00:02:12.880
+aí a gente pode até colocar uma UI, uma User Interface, que é a tela do cara, essa
+
+23
+00:02:12.880 --> 00:02:19.160
+User Interface faz uma consulta, com esses dados a gente executa o comando, tá?
+
+24
+00:02:19.160 --> 00:02:24.400
+Então essa que é uma ideia geral de fluxo, quando você está trabalhando ali com o EventStorm,
+
+25
+00:02:24.400 --> 00:02:25.600
+para você fazer o mapeamento.
+
+26
+00:02:25.600 --> 00:02:32.280
+Obviamente, assim, está tudo um pouco meio, né, tenebroso, esses fluxos, então acredito
+
+27
+00:02:32.280 --> 00:02:37.360
+que dessa forma acaba ficando um pouco mais claro, porque você pode colocar um fluxo
+
+28
+00:02:37.360 --> 00:02:40.600
+de forma cronológica, né?
+
+29
+00:02:40.600 --> 00:02:45.800
+Então olha só que interessante, um ator lê alguma coisa, executa um comando, esse
+
+30
+00:02:45.800 --> 00:02:49.400
+comando passa por uma regra de negócio e gera um evento.
+
+31
+00:02:49.400 --> 00:02:55.000
+Baseado nesse evento, eu executo uma pólice, essa pólice gera um comando, esse comando
+
+32
+00:02:55.000 --> 00:02:59.040
+vai realizar esse comando num sistema externo, que vai gerar um evento.
+
+33
+00:02:59.040 --> 00:03:05.560
+Ao mesmo tempo, esse evento vai tomar uma decisão de um cliente, né, olhando um banco
+
+34
+00:03:05.560 --> 00:03:10.320
+de dados, e o cliente vai executar uma ação, que vai executar uma regra de negócio, que
+
+35
+00:03:10.320 --> 00:03:11.840
+vai gerar um outro evento.
+
+36
+00:03:11.840 --> 00:03:17.080
+Então olha só que interessante, né, como que você consegue perceber e ir montando
+
+37
+00:03:17.080 --> 00:03:22.320
+tudo que vai acontecendo no seu sistema, tá?
+
+38
+00:03:22.320 --> 00:03:26.120
+Também tirei desse mesmo site aqui para vocês, tá galera?
+
+39
+00:03:26.120 --> 00:03:30.760
+Então isso é importante sempre citar a fonte aí, legal?
+
+40
+00:03:30.760 --> 00:03:37.080
+Então essa que é a ideia quando a gente está falando sobre o fluxo, agregados, os
+
+41
+00:03:37.080 --> 00:03:39.280
+eventos e tudo mais.
+
+42
+00:03:39.280 --> 00:03:46.960
+Então aí nesse momento é quando você consegue fazer tudo que está mapeado nesse
+
+43
+00:03:46.960 --> 00:03:48.720
+formato, tá?
+
+44
+00:03:48.720 --> 00:03:53.440
+Então vamos dar uma olhada aqui como é que eu fiz essa parada aqui galera, vamos lá.
+
+45
+00:03:53.440 --> 00:04:00.280
+Seguinte, vamos lá, aqui, olha só que interessante.
+
+46
+00:04:00.280 --> 00:04:04.240
+Então aqui se você olhar, eu tenho fluxo e agregados, tá?
+
+47
+00:04:04.240 --> 00:04:05.720
+Eu coloquei tudo em um.
+
+48
+00:04:05.720 --> 00:04:09.440
+Então primeira coisa se você perceber aqui é o seguinte, tá?
+
+49
+00:04:09.440 --> 00:04:16.240
+Eu tenho administrador de vídeos, criar categoria, e eu tenho aqui a categoria, o que é esse
+
+50
+00:04:16.240 --> 00:04:18.680
+cara aqui, tá?
+
+51
+00:04:18.680 --> 00:04:22.840
+Esse cara aqui é o meu agregado, é o agregado de categoria.
+
+52
+00:04:22.840 --> 00:04:28.800
+É aqui que é rodado as regras de negócio de categoria e baseado nessas regras de negócio
+
+53
+00:04:28.800 --> 00:04:33.640
+eu disparo um evento, legal?
+
+54
+00:04:33.640 --> 00:04:43.760
+Mesma coisa aqui, criar gênero, até errado aqui, deixa eu até mudar aqui, aqui é gênero,
+
+55
+00:04:43.760 --> 00:04:47.720
+aqui é Cast Member, tá?
+
+56
+00:04:47.720 --> 00:04:55.960
+Então mesma coisa aqui, eu crio o meu Cast Member, ele vai passar pelas regras o agregado
+
+57
+00:04:55.960 --> 00:05:00.680
+de Cast Member e vai ter aqui Cast Member criado, legal?
+
+58
+00:05:00.680 --> 00:05:06.840
+Mas olha só que interessante, esse cara aqui já é um pouco diferente, olha só o
+
+59
+00:05:06.840 --> 00:05:08.560
+agregado de vídeo, tá?
+
+60
+00:05:08.560 --> 00:05:16.520
+Eu não quis botar um monte de seta aqui pra não poluir, mas obviamente todos esses comandos
+
+61
+00:05:16.520 --> 00:05:24.080
+passam pelas regras de negócio de vídeo e essas regras de negócio de vídeo disparam
+
+62
+00:05:24.080 --> 00:05:26.080
+eventos, legal?
+
+63
+00:05:26.080 --> 00:05:31.160
+Então olha só que interessante aqui galera, deixa eu dar um zoom maior, tá muito grande
+
+64
+00:05:31.160 --> 00:05:38.080
+o zoom, deixa eu ver se eu consigo, é, vai ficar muito grande, deixa eu ver, olha só
+
+65
+00:05:38.080 --> 00:05:41.600
+que interessante então aqui, olha só.
+
+66
+00:05:41.600 --> 00:05:46.200
+Então quer dizer que quando o administrador quer criar um vídeo, ele vai precisar passar
+
+67
+00:05:46.200 --> 00:05:50.360
+pelas regras de negócio de vídeo pra gerar um vídeo criado.
+
+68
+00:05:50.360 --> 00:05:55.160
+Quando o cara quer fazer um upload de vídeo, ele vai passar pelas regras de negócio de
+
+69
+00:05:55.160 --> 00:05:58.960
+vídeo e vai fazer o upload realizado.
+
+70
+00:05:58.960 --> 00:06:03.640
+Quando ele quer publicar um vídeo, ele vai passar pelas regras de negócio de vídeo
+
+71
+00:06:03.640 --> 00:06:07.040
+e vai ter o vídeo publicado.
+
+72
+00:06:07.040 --> 00:06:13.080
+Então pra mim aqui tá muito claro galera, que eu tenho um agregado de vídeo, eu tenho
+
+73
+00:06:13.080 --> 00:06:19.880
+um agregado de Cast Member, eu tenho um agregado de gênero e eu tenho um agregado de categoria.
+
+74
+00:06:20.040 --> 00:06:28.080
+Mas se você perceber aqui, fazer o upload de vídeo publicado, quando o vídeo no final
+
+75
+00:06:28.080 --> 00:06:37.400
+das contas, pra ele ser publicado, quando ele faz o upload, eu preciso fazer o seguinte,
+
+76
+00:06:37.400 --> 00:06:43.520
+eu preciso ter uma ligação desse upload e gerar, fazer uma chamada de uma policy.
+
+77
+00:06:43.520 --> 00:06:58.880
+Então vamos fazer essa ligação aqui, opa, opa, pera um pouquinho, deixa eu colocar
+
+78
+00:06:58.880 --> 00:07:13.080
+da seguinte forma que eu acho que fica melhor, aqui, aí aqui, aí aqui, legal?
+
+79
+00:07:13.080 --> 00:07:16.960
+Então o que significa isso que eu coloquei galera?
+
+80
+00:07:16.960 --> 00:07:31.680
+Eu coloquei o seguinte, quando um vídeo ele é criado no final das contas, no final das
+
+81
+00:07:31.680 --> 00:07:32.680
+contas o que acontece?
+
+82
+00:07:32.680 --> 00:07:38.920
+Quando o upload é realizado, vai executar uma policy, essa policy vai fazer a conversão
+
+83
+00:07:38.920 --> 00:07:45.520
+do vídeo, vai iniciar um job do vídeo, o vídeo vai ser convertido e o status do
+
+84
+00:07:45.520 --> 00:07:53.160
+vídeo vai ficar disponível pra essa ação nossa de vídeo publicado, pra tomar a decisão,
+
+85
+00:07:53.160 --> 00:07:54.160
+entende?
+
+86
+00:07:54.160 --> 00:07:58.760
+Mas olha só que interessante, eu não sei se você está percebendo que uma vez que
+
+87
+00:07:58.760 --> 00:08:07.360
+fez o upload, ele vai executar uma policy, vai começar a falar sobre job, conversão,
+
+88
+00:08:07.360 --> 00:08:13.120
+então se você olhar bem, fala assim, cara, parece que essas coisas estão juntas mas
+
+89
+00:08:13.120 --> 00:08:18.080
+não estão, então é nesse momento que eu posso fazer o que?
+
+90
+00:08:18.080 --> 00:08:20.440
+Colocar um delimitador aqui, tá?
+
+91
+00:08:20.440 --> 00:08:27.120
+E esse delimitador, no final das contas, quem poderia ser aqui nesse momento?
+
+92
+00:08:27.120 --> 00:08:39.480
+Poderia ser o nosso upload realizado, por quê?
+
+93
+00:08:39.480 --> 00:08:47.280
+Porque é a partir do upload realizado que eu estou grudando esse contexto com esse contexto
+
+94
+00:08:47.280 --> 00:08:56.560
+aqui embaixo, e obviamente que quem que emite esse evento é o vídeo, legal?
+
+95
+00:08:57.000 --> 00:09:02.760
+Então olha só que interessante, lembra que a gente tinha aqueles delimitadores e a gente
+
+96
+00:09:02.760 --> 00:09:11.880
+tinha um evento que era um evento principal entre um bounded context e outro?
+
+97
+00:09:11.880 --> 00:09:17.120
+Então é exatamente isso que a gente acaba tendo aqui, legal?
+
+98
+00:09:17.120 --> 00:09:24.800
+Olha só que interessante galera, mas olha só que interessante também, se você perceber,
+
+99
+00:09:24.800 --> 00:09:33.880
+eu vou precisar em algum momento assistir os vídeos, o cliente ele precisa assistir
+
+100
+00:09:33.880 --> 00:09:42.040
+o vídeo, mas para assistir o vídeo ele precisa ter um catálogo de vídeos, aqui se você
+
+101
+00:09:42.040 --> 00:09:47.280
+olhar eu estou administrando vídeo, mas eu não tenho um catálogo consolidado de vídeos,
+
+102
+00:09:47.280 --> 00:09:48.800
+então o que eu posso ter?
+
+103
+00:09:48.800 --> 00:09:55.960
+Eu posso ter um agregado aqui chamado catálogo de vídeos, mas para esse agregado aqui disponibilizar
+
+104
+00:09:55.960 --> 00:10:03.560
+os vídeos para o cliente dar um assistir vídeo e vídeo assistido, o que eu preciso
+
+105
+00:10:03.560 --> 00:10:05.560
+aqui no final das contas?
+
+106
+00:10:05.560 --> 00:10:19.000
+Eu preciso ter acesso a os vídeos, as categorias, os gêneros, o cast member e os dados do vídeo.
+
+107
+00:10:19.000 --> 00:10:21.960
+Então nesse meu caso aqui, o que acontece?
+
+108
+00:10:21.960 --> 00:10:30.200
+Eu tenho um agregado de catálogo de vídeos, esse catálogo precisa de todos esses itens
+
+109
+00:10:30.200 --> 00:10:32.840
+e esses itens eles vêm da onde?
+
+110
+00:10:32.840 --> 00:10:39.760
+De uma administração de vídeos e para eu conseguir pegar esses dados, para o meu catálogo
+
+111
+00:10:39.760 --> 00:10:45.200
+de vídeo pegar esses dados, eles têm que fazer uma consulta em um banco e esse banco,
+
+112
+00:10:45.200 --> 00:10:49.160
+essa consulta, ele vai pegar da onde?
+
+113
+00:10:49.160 --> 00:10:56.600
+Através de um evento, como isso aqui vai acontecer não me interessa, pode ser uma
+
+114
+00:10:56.600 --> 00:11:04.200
+fila, pode ser uma chamada rest, pode ser o que for, mas o ponto é que para esse catálogo
+
+115
+00:11:04.200 --> 00:11:11.080
+funcionar, para eu assistir o vídeo e ter um vídeo assistido, esse catálogo precisa
+
+116
+00:11:11.080 --> 00:11:20.600
+das informações daqui, o catálogo precisa consultar esses caras, então eu consigo pegar
+
+117
+00:11:20.600 --> 00:11:28.160
+esses models aqui e esses models eles vão ser preenchidos de acordo quando cada evento
+
+118
+00:11:28.160 --> 00:11:32.440
+aqui é feito aqui pra gente, legal?
+
+119
+00:11:32.440 --> 00:11:38.680
+Então isso aí que é importante, o vídeo publicado, eu tenho os dados do vídeo, eu
+
+120
+00:11:38.680 --> 00:11:44.520
+não pego os dados do vídeo quando o vídeo é criado, porque o vídeo criado simplesmente
+
+121
+00:11:44.520 --> 00:11:50.880
+ele não precisa estar no catálogo, eu só quero no catálogo o vídeo publicado, então
+
+122
+00:11:50.880 --> 00:12:02.160
+aqui para mim começa a fazer muito sentido também uma outra, um outro ponto, ou seja,
+
+123
+00:12:02.160 --> 00:12:09.200
+dá para perceber claramente que eu estou navegando entre mundos diferentes, mas da
+
+124
+00:12:09.200 --> 00:12:18.520
+mesma forma que para eu ter o meu cliente assistindo o vídeo, esse meu cliente ele
+
+125
+00:12:18.520 --> 00:12:21.920
+precisa também fazer o que?
+
+126
+00:12:21.920 --> 00:12:28.960
+Contratar, então olha só que interessante, eu tenho uma linha onde eu defino um outro
+
+127
+00:12:28.960 --> 00:12:37.400
+contexto e aqui eu tenho criar plano, plano criado, fazer assinatura, assinatura eu vou
+
+128
+00:12:37.400 --> 00:12:47.120
+realizar, assinatura inicia, aí é executado uma policy, essa policy aqui o que vai acontecer?
+
+129
+00:12:47.120 --> 00:12:55.040
+Ela vai chamar uma gateway, que está fora, e a cor, olha a cor, aqui é um sistema externo,
+
+130
+00:12:55.040 --> 00:12:56.040
+tá vendo?
+
+131
+00:12:56.040 --> 00:12:59.760
+Então você concorda também que até a minha gateway de pagamento é um sistema externo
+
+132
+00:12:59.760 --> 00:13:04.940
+e ela está fora desse meu limite, mas eu preciso chamar ela?
+
+133
+00:13:04.940 --> 00:13:10.340
+Então é nesse momento aqui que a gente começa a pensar, poxa, olha como é que são
+
+134
+00:13:10.340 --> 00:13:18.860
+os limites do meu sistema, e olha só que interessante, para eu fazer uma assinatura
+
+135
+00:13:18.860 --> 00:13:26.420
+eu preciso ter regras de negócio, então eu tenho um agregado de assinatura, para eu criar
+
+136
+00:13:26.420 --> 00:13:31.340
+um plano eu tenho que ter regras de negócio para o plano, e quando eu executo essas regras
+
+137
+00:13:31.340 --> 00:13:49.060
+eu gero esse evento aqui para mim, e obviamente, eu, para eu conseguir assistir um vídeo,
+
+138
+00:13:49.060 --> 00:13:57.140
+para esse comando acontecer, eu vou ter que pegar os dados do cliente que foram gerados
+
+139
+00:13:57.140 --> 00:14:04.540
+nesse contexto, para cá, para o cliente poder assistir o vídeo.
+
+140
+00:14:04.540 --> 00:14:13.620
+Olha só que legal galera, eu não sei se vocês estão conseguindo perceber, mas a gente conseguiu
+
+141
+00:14:13.620 --> 00:14:21.700
+olhar dessa forma e perceber quais são os bounded contexts que a gente tem, como que
+
+142
+00:14:21.700 --> 00:14:29.460
+esses caras se comunicam, quando um consegue consultar dados de outro, a gente consegue
+
+143
+00:14:29.460 --> 00:14:37.660
+ver que eventualmente um bounded context pode gerar um evento que vai iniciar um outro
+
+144
+00:14:37.660 --> 00:14:44.060
+processo em outro bounded context, e a gente conseguiu perceber que às vezes um evento
+
+145
+00:14:44.060 --> 00:14:50.140
+que você faz, ele simplesmente vai chamar um sistema externo que vai executar uma operação.
+
+146
+00:14:50.140 --> 00:15:00.820
+Obviamente aqui galera, a gente poderia fazer coisas diferentes, o gateway pagamento aprovado,
+
+147
+00:15:00.820 --> 00:15:08.700
+ele gera aqui, e com o pagamento aprovado a gente cai em assinatura aprovada, por exemplo,
+
+148
+00:15:08.700 --> 00:15:13.260
+mas eu não estou querendo chegar nesse nível de detalhe, o meu grande ponto aqui é que
+
+149
+00:15:13.260 --> 00:15:19.220
+você entenda a ideia geral, eu consegui delimitar os meus contextos, eu consegui delimitar
+
+150
+00:15:19.220 --> 00:15:25.180
+os meus eventos, as minhas ações, quando cada um gera, e o mais importante para você
+
+151
+00:15:25.180 --> 00:15:31.860
+desenvolvedor, desenvolvedora, agregados, você tem quais são os agregados, ou pelo
+
+152
+00:15:31.860 --> 00:15:36.620
+menos você tem um indicativo muito grande de quais são os agregados que você vai ter
+
+153
+00:15:36.620 --> 00:15:40.420
+que criar no seu sistema para que essas ações sejam realizadas.
+
+154
+00:15:40.860 --> 00:15:41.860
+Legal?
+
+155
+00:15:41.860 --> 00:15:46.020
+Então eu espero que você tenha gostado dessa parte aqui, um grande abraço para você e
+
+156
+00:15:46.020 --> 00:15:47.380
+até o nosso próximo vídeo.
+

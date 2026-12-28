@@ -1,0 +1,454 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.200
+Bom pessoal, nesse vídeo a gente vai falar especificamente sobre algumas estratégias
+
+2
+00:00:07.200 --> 00:00:21.960
+que nós podemos utilizar quando nós estamos trabalhando com micro-serviços para mitigar
+
+3
+00:00:21.960 --> 00:00:26.280
+esse resultado, o resultado da nossa estrela da morte.
+
+4
+00:00:26.280 --> 00:00:31.800
+Então, obviamente, o que eu estou falando agora, ele está muito mais ligado sobre coreografia
+
+5
+00:00:31.800 --> 00:00:40.460
+do que necessariamente sobre orquestração, apesar de que, sim, a gente pode trabalhar
+
+6
+00:00:40.460 --> 00:00:43.600
+orquestração nesses nossos casos.
+
+7
+00:00:43.600 --> 00:00:48.120
+Então o que acontece, galera?
+
+8
+00:00:48.120 --> 00:00:53.880
+Quando a gente está trabalhando com micro-serviços, eu vou copiar isso aqui que a gente acabou
+
+9
+00:00:53.880 --> 00:01:01.720
+de colocar aqui embaixo, quando a gente está trabalhando com micro-serviços, principalmente
+
+10
+00:01:01.720 --> 00:01:13.920
+em coreografia, mitigação da estrela da morte, a gente pensa que no final das contas
+
+11
+00:01:13.920 --> 00:01:20.560
+são um monte de serviços soltos que vão se chamando exaustivamente e a gente vai tendo
+
+12
+00:01:20.560 --> 00:01:24.960
+toda aquela loucura que a gente tem.
+
+13
+00:01:24.960 --> 00:01:32.480
+Porém, existem algumas estratégias que podem nos ajudar a dar um pouco mais de controle
+
+14
+00:01:32.480 --> 00:01:35.000
+no meio dessa história.
+
+15
+00:01:35.000 --> 00:01:38.840
+Então eu vou dar um exemplo aqui para vocês.
+
+16
+00:01:38.840 --> 00:01:48.760
+Deixa eu apagar esse monte de setinhas aqui, somente para não bagunçar a cabeça de ninguém.
+
+17
+00:01:48.760 --> 00:01:52.760
+Garantir que todo mundo está entendendo bonitinho.
+
+18
+00:01:52.760 --> 00:02:02.760
+Vamos imaginar, na hora que eu estou aqui nesses micro-serviços, esses caras aqui estão
+
+19
+00:02:02.760 --> 00:02:03.760
+em um contexto.
+
+20
+00:02:03.760 --> 00:02:23.400
+O contexto que esse cara está aqui é um contexto um pouco diferente.
+
+21
+00:02:23.400 --> 00:02:28.920
+O contexto que esse cara está aqui é um contexto de pagamentos.
+
+22
+00:02:29.920 --> 00:02:37.280
+Esses dois micro-serviços aqui têm a ver com pagamentos e eles têm algumas URLs nas
+
+23
+00:02:37.280 --> 00:02:38.280
+APIs.
+
+24
+00:02:38.280 --> 00:02:47.200
+A URL na API desse cara é barra, é somente barra e a URL principal desse cara aqui é
+
+25
+00:02:47.200 --> 00:02:48.200
+barra X.
+
+26
+00:02:48.200 --> 00:02:52.440
+Então, o que acontece?
+
+27
+00:02:52.440 --> 00:02:57.920
+Quando o micro-serviço dois precisa chamar esse, o que ele vai fazer?
+
+28
+00:02:57.920 --> 00:03:01.760
+Ele vem aqui e chama o barra.
+
+29
+00:03:01.760 --> 00:03:08.240
+Quando o micro-serviço dois precisa chamar o outro cara, ele vem aqui e chama o nosso
+
+30
+00:03:08.240 --> 00:03:09.240
+X.
+
+31
+00:03:09.240 --> 00:03:10.240
+Legal?
+
+32
+00:03:10.240 --> 00:03:14.520
+Agora, se você perceber, olha só que coisa muito louca.
+
+33
+00:03:14.520 --> 00:03:16.440
+Esse cara está num contexto.
+
+34
+00:03:16.720 --> 00:03:22.120
+Vamos imaginar que a gente tem mais três micro-serviços aqui que estão num outro
+
+35
+00:03:22.120 --> 00:03:23.120
+contexto.
+
+36
+00:03:23.120 --> 00:03:28.680
+Vamos dizer que ele está num contexto de área de centro de distribuição.
+
+37
+00:03:28.680 --> 00:03:32.840
+Então vou colocar esse num outro contexto, não importa qual contexto, só quero dar
+
+38
+00:03:32.840 --> 00:03:34.720
+exemplo aqui para você.
+
+39
+00:03:34.720 --> 00:03:35.720
+Legal?
+
+40
+00:03:35.720 --> 00:03:43.720
+E esses outros três caras aqui, eles também estão num outro contexto.
+
+41
+00:03:43.960 --> 00:03:50.960
+São independentes e tudo mais, mas eles estão em outro contexto aqui para a gente.
+
+42
+00:03:50.960 --> 00:03:51.960
+Legal?
+
+43
+00:03:51.960 --> 00:03:53.880
+O que acontece?
+
+44
+00:03:53.880 --> 00:04:01.640
+Se você perceber, sabendo que esses caras estão em contextos diferentes, na prática
+
+45
+00:04:01.640 --> 00:04:09.080
+não muda nada, porque cada um vai ficar se chamando até a gente ter esse resultado.
+
+46
+00:04:09.080 --> 00:04:10.080
+Não muda nada.
+
+47
+00:04:10.440 --> 00:04:18.640
+Porém, a gente pode utilizar algumas técnicas para ajudar a resolver um pouco esse problema.
+
+48
+00:04:18.640 --> 00:04:20.640
+Qual que é essa técnica?
+
+49
+00:04:20.640 --> 00:04:25.960
+É trabalhar com mini API gateways.
+
+50
+00:04:25.960 --> 00:04:28.480
+Como assim mini API gateways?
+
+51
+00:04:28.480 --> 00:04:30.000
+Olha só que interessante.
+
+52
+00:04:30.000 --> 00:04:35.800
+Vamos imaginar que para eu conseguir falar com qualquer um desses micro-serviços, eu
+
+53
+00:04:35.800 --> 00:04:38.960
+coloco uma API gateway aqui.
+
+54
+00:04:38.960 --> 00:04:43.440
+Esse é um proxy que vai receber todas as minhas chamadas.
+
+55
+00:04:43.440 --> 00:04:51.320
+E esse proxy, ele tem um mapeamento de URLs.
+
+56
+00:04:51.320 --> 00:04:59.480
+Então vamos dizer aqui que é um API gateway barra payment.
+
+57
+00:04:59.480 --> 00:05:02.920
+Então o que acontece agora?
+
+58
+00:05:02.920 --> 00:05:11.240
+Quando o micro-serviço 2 quiser chamar o 1, ele não chama mais o 1.
+
+59
+00:05:11.240 --> 00:05:14.120
+Ele vai chamar o quê?
+
+60
+00:05:14.120 --> 00:05:21.760
+Ele vai chamar internamente na rede, barra payment, opa, fiz besteira, né?
+
+61
+00:05:21.760 --> 00:05:30.280
+Ele vai chamar aqui, deixa eu botar a setinha aqui, ele vai chamar barra payment barra x.
+
+62
+00:05:30.280 --> 00:05:38.440
+E o 2, ele não tem ideia, no final das contas, qual desses dois micro-serviços ele está
+
+63
+00:05:38.440 --> 00:05:39.600
+chamando.
+
+64
+00:05:39.600 --> 00:05:49.840
+Ele está batendo numa API gateway e a API gateway, ela faz a redistribuição das nossas
+
+65
+00:05:49.840 --> 00:05:54.600
+URLs aqui para a gente, entendeu?
+
+66
+00:05:54.600 --> 00:05:56.040
+Então o que acontece?
+
+67
+00:05:56.040 --> 00:06:05.960
+A gente começa a deixar a nossa rede cada vez mais organizada.
+
+68
+00:06:05.960 --> 00:06:13.960
+Quando ao invés de eu ver isso aqui, eu vou ver a comunicação primeiro entre contextos
+
+69
+00:06:13.960 --> 00:06:19.160
+e depois dentro de contextos eu vejo a comunicação entre micro-serviços.
+
+70
+00:06:19.320 --> 00:06:25.960
+Uma outra coisa legal é que por contexto eu consigo colocar regras na minha API gateway.
+
+71
+00:06:25.960 --> 00:06:32.480
+Sei lá, eu consigo colocar um rate limit aqui, se o cara vier do contexto laranja,
+
+72
+00:06:32.480 --> 00:06:39.920
+ele pode fazer 100 requisições por segundo, se ele vier do verde, ele pode fazer 200.
+
+73
+00:06:39.920 --> 00:06:48.960
+Eu consigo fazer isso, eu consigo transformar as requisições.
+
+74
+00:06:48.960 --> 00:06:56.440
+Eu consigo utilizar tudo com T, recurso que uma API gateway pode ter aqui para mim.
+
+75
+00:06:56.440 --> 00:07:03.480
+E da mesma forma que a gente tem isso desse lado, eu posso ter isso desse lado aqui.
+
+76
+00:07:03.480 --> 00:07:12.120
+O cara pode bater aqui no barra shipping, barra A, ele vai poder, e aí a gente vai
+
+77
+00:07:12.240 --> 00:07:21.880
+ter essas chamadas utilizando sempre uma mini, vamos dizer aqui, uma micro API gateway aqui
+
+78
+00:07:21.880 --> 00:07:22.880
+na frente.
+
+79
+00:07:22.880 --> 00:07:23.880
+Legal?
+
+80
+00:07:23.880 --> 00:07:27.800
+E agora a coisa começa a ficar muito mais organizada.
+
+81
+00:07:27.800 --> 00:07:35.520
+Apesar de eu ter esse monte de comunicação, essa comunicação ela sempre vai acontecer
+
+82
+00:07:35.520 --> 00:07:42.760
+através de API gateways, e aí você consegue ver os contextos, ver os microserviços através
+
+83
+00:07:42.760 --> 00:07:48.760
+desses contextos, e você consegue limitar, você consegue ter um controle muito maior
+
+84
+00:07:48.760 --> 00:07:49.760
+na rede.
+
+85
+00:07:49.760 --> 00:07:56.960
+E galera, você que entende mais sobre service mesh, coisas desse tipo, isso não é uma
+
+86
+00:07:56.960 --> 00:08:02.760
+service mesh, a gente não está falando que isso é um sidecar proxy, a gente está chamando
+
+87
+00:08:02.760 --> 00:08:07.600
+isso aqui de API gateway mesmo, isso aqui pode ser um Kong, configurado aqui no seu
+
+88
+00:08:07.600 --> 00:08:13.800
+Kubernetes, como se fosse um ingresso aqui, e para bater nos microserviços que você
+
+89
+00:08:13.800 --> 00:08:20.680
+quer, a pessoa tem que bater na sua API gateway, e aqui é a mesma coisa galera, a gente tem
+
+90
+00:08:20.680 --> 00:08:25.400
+a nossa API gateway aqui.
+
+91
+00:08:25.400 --> 00:08:32.240
+Então galera, essa é uma forma, é uma estratégia que você pode ter para quê?
+
+92
+00:08:32.720 --> 00:08:44.920
+Apesar de você esteja ainda trabalhando com coreografia de microserviços, você vai perceber
+
+93
+00:08:44.920 --> 00:08:56.080
+que você vai conseguir pelo menos reduzir essa loucura, e fazer com que a comunicação
+
+94
+00:08:56.080 --> 00:09:01.600
+agora aconteça via contextos, e depois a API gateway ela redistribui.
+
+95
+00:09:01.880 --> 00:09:09.480
+Então essa é uma estratégia muito bacana, é uma estratégia de API basicamente, onde
+
+96
+00:09:09.480 --> 00:09:15.840
+você consegue fazer esse agrupamento, fazer essa redistribuição, e você consegue subir
+
+97
+00:09:15.840 --> 00:09:20.960
+isso aqui de forma totalmente stateless, você não precisa ter banco de dados para fazer
+
+98
+00:09:20.960 --> 00:09:27.240
+isso basicamente, então isso aí acaba sendo muito mais leve, muito mais tranquilo, e você
+
+99
+00:09:27.320 --> 00:09:32.840
+consegue enxergar a rede de uma forma muito melhor, e você acaba não atropelando e não
+
+100
+00:09:32.840 --> 00:09:35.640
+gerando essa loucura aqui.
+
+101
+00:09:35.640 --> 00:09:42.640
+Obviamente que conforme a rede cresça, conforme vá criando microserviços, sei lá, 20 mil
+
+102
+00:09:42.640 --> 00:09:47.720
+microserviços, os contextos vão ser maiores, você vai ter que estudar granularidade, não
+
+103
+00:09:47.720 --> 00:09:53.440
+tem mágica, não tem almoço grátis quando você tem muitos microserviços, mas isso
+
+104
+00:09:53.440 --> 00:10:00.240
+aqui, pelo menos internamente na sua empresa, já faz você conseguir olhar de uma forma
+
+105
+00:10:00.240 --> 00:10:06.240
+diferenciada na hora que você vai agrupar os microserviços, na hora que você vai botar
+
+106
+00:10:06.240 --> 00:10:14.800
+esses caras para se comunicar, principalmente se essa comunicação for síncrona, ou seja,
+
+107
+00:10:14.800 --> 00:10:16.760
+de A para B.
+
+108
+00:10:16.760 --> 00:10:18.160
+Maravilha, galera!
+
+109
+00:10:18.160 --> 00:10:24.760
+Então espero que eu tenha dado uma ideia, um norte aí para vocês, com estratégias
+
+110
+00:10:24.760 --> 00:10:30.000
+que no final das contas acabam sendo bem simples, mas que vão conseguir te ajudar aí no dia
+
+111
+00:10:30.000 --> 00:10:31.000
+a dia.
+
+112
+00:10:31.000 --> 00:10:32.000
+Beleza?
+
+113
+00:10:32.000 --> 00:10:34.560
+Um grande abraço aí para você e até o nosso próximo vídeo.
+

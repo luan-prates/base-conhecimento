@@ -1,0 +1,406 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.700
+Olá, sejam bem-vindos a mais uma aula. E na aula passada eu mostrei pra vocês como subir o MySQL local utilizando o Docker.
+
+2
+00:00:07.700 --> 00:00:14.200
+E na aula de hoje a gente vai modificar, configurar a nossa aplicação para que ele se conecte ao MySQL.
+
+3
+00:00:14.200 --> 00:00:22.700
+Então, a gente vai começar a introduzir o Spring Data JPA aqui dentro da nossa aplicação.
+
+4
+00:00:22.700 --> 00:00:24.700
+Então, vamos lá.
+
+5
+00:00:24.700 --> 00:00:31.200
+Vamos primeiro vir aqui no build.gradle. Então, a gente vai ter que incluir as dependências aqui.
+
+6
+00:00:31.200 --> 00:00:39.200
+As dependências 1 do driver, que vai ser o driver do MySQL, que é a implementação aqui do Java,
+
+7
+00:00:39.200 --> 00:00:45.200
+que implementa a especificação de comunicação com o MySQL. Então, esse é o driver.
+
+8
+00:00:45.200 --> 00:00:52.700
+E a gente vai utilizar este carinha aqui, MySQL Connector. E a gente nem precisa especificar a versão,
+
+9
+00:00:52.700 --> 00:00:59.700
+porque o próprio Spring Boot já faz para a gente. Então, MySQL, dois pontos, MySQL Connector Java.
+
+10
+00:00:59.700 --> 00:01:04.700
+Aqui você vai ver como Implementation, por conta que a gente vai utilizar o Flyway depois,
+
+11
+00:01:04.700 --> 00:01:10.700
+mas também é bastante comum você ver apenas como Runtime Only nos projetos,
+
+12
+00:01:10.700 --> 00:01:14.700
+porque esse cara normalmente fica usado quando a gente vai executar.
+
+13
+00:01:14.700 --> 00:01:19.700
+Mas é diferente, vamos deixar aqui como Implementation. E o que mais a gente precisa?
+
+14
+00:01:19.700 --> 00:01:30.700
+A gente precisa do configurador do Spring, do Starter do Spring, que configura o Spring Data JPA.
+
+15
+00:01:30.700 --> 00:01:38.700
+Esse cara é o cara que a gente vai utilizar. O Spring Data JPA é uma biblioteca do Spring
+
+16
+00:01:38.700 --> 00:01:46.700
+que facilita a comunicação com as administrações Spring para persistir informação.
+
+17
+00:01:46.700 --> 00:01:53.700
+Então, ele implementa o Repository Pattern e ele é basicamente um Toolset para que a gente se comunique
+
+18
+00:01:53.700 --> 00:02:00.700
+com as administrações e o framework lide com a dor de cabeça, que é se comunicar com a camada de persistência.
+
+19
+00:02:00.700 --> 00:02:08.700
+E o Starter é justamente para fazer a autoconfiguração, o Spring Boot Starter do Data JPA, ele vai autoconfigurar para a gente.
+
+20
+00:02:08.700 --> 00:02:13.700
+Bacana? Vou dar um refresh aqui no Gradle para ele baixar as dependências necessárias.
+
+21
+00:02:13.700 --> 00:02:18.700
+E o que mais a gente precisa modificar? A gente precisa vir aqui no nosso Application YAML
+
+22
+00:02:18.700 --> 00:02:26.700
+para a gente começar a colocar algumas coisinhas aqui referentes ao DataSource.
+
+23
+00:02:26.700 --> 00:02:33.700
+A gente vai dizer para o Spring como que ele vai se conectar com o DataSource e o DataSource é o MySQL.
+
+24
+00:02:33.700 --> 00:02:42.700
+Então, basicamente são essas propriedades que a gente vai ter que incluir aqui no Application YAML por hora.
+
+25
+00:02:43.700 --> 00:02:50.700
+Essas duas aqui. Então, a gente está falando que tudo que está dentro do contexto Spring,
+
+26
+00:02:50.700 --> 00:02:55.700
+dois pontos, da raiz Spring, é para que o Spring utilize para configurações próprias.
+
+27
+00:02:55.700 --> 00:03:02.700
+E a gente está configurando o DataSource dele, que é onde ele vai buscar a informação das propriedades
+
+28
+00:03:02.700 --> 00:03:09.700
+para se conectar com o banco de dados. E aqui a gente, no caso, está falando que é um MySQL
+
+29
+00:03:09.700 --> 00:03:15.700
+e a gente está especificando a URL, o Username e o Password.
+
+30
+00:03:15.700 --> 00:03:23.700
+E aí, para montar a URL, eu estou utilizando aqui interpolação de variáveis de ambiente.
+
+31
+00:03:23.700 --> 00:03:30.700
+Por quê? Porque isso aqui vai me permitir que configure muito mais facilmente e mais explicitamente
+
+32
+00:03:30.700 --> 00:03:35.700
+as configurações do MySQL, do MySQL. E a gente vai vir aqui em Application Development
+
+33
+00:03:35.700 --> 00:03:40.700
+e vamos configurá-lo aqui, nessas propriedades que vocês viram lá em cima.
+
+34
+00:03:40.700 --> 00:03:47.700
+E quais propriedades são essas? Estas aqui. Então, a gente está configurando o Username
+
+35
+00:03:47.700 --> 00:03:54.700
+que o Spring vai utilizar, o Password que ele vai utilizar, o Schema e a URL que ele vai se conectar.
+
+36
+00:03:54.700 --> 00:03:58.700
+Então, é basicamente a configuração para o ambiente de desenvolvimento.
+
+37
+00:03:58.700 --> 00:04:01.700
+A gente está configurando aqui no Application Development.
+
+38
+00:04:01.700 --> 00:04:08.700
+E aí, a gente está justamente utilizando aqui MySQL URL, MySQL Schema, MySQL Username e MySQL Password.
+
+39
+00:04:08.700 --> 00:04:15.700
+Utilizando a interpolação de outras propriedades é uma abordagem de várias.
+
+40
+00:04:15.700 --> 00:04:19.700
+Normalmente, você não vê nos projetos utilizando interpolação.
+
+41
+00:04:19.700 --> 00:04:22.700
+Normalmente, você vê sobrescrevendo toda a informação.
+
+42
+00:04:22.700 --> 00:04:27.700
+Então, aqui está dentro da Application, a pessoa copia e cola aqui, por exemplo.
+
+43
+00:04:27.700 --> 00:04:34.700
+E aí, só muda aqui a root, 123456 e a URL correta.
+
+44
+00:04:34.700 --> 00:04:39.700
+É uma outra maneira, mas eu particularmente não acho que fica tão claro de ver quanto aqui.
+
+45
+00:04:39.700 --> 00:04:43.700
+A gente está declarando umas propriedades à parte para o MySQL e utilizando ele aqui.
+
+46
+00:04:43.700 --> 00:04:47.700
+Aí, a gente não precisa ficar reescrevendo essa propriedade do Spring toda hora.
+
+47
+00:04:47.700 --> 00:04:50.700
+A gente deixa ela mais explícita.
+
+48
+00:04:50.700 --> 00:04:59.700
+Feito isso, e já rodando, vamos certificar que o nosso querido Docker está rodando.
+
+49
+00:04:59.700 --> 00:05:02.700
+Então, beleza, ele está rodando aqui.
+
+50
+00:05:02.700 --> 00:05:06.700
+Vamos tentar executar a aplicação e ver o que vai dar.
+
+51
+00:05:06.700 --> 00:05:09.700
+Então, agora, beleza, executando a aplicação.
+
+52
+00:05:09.700 --> 00:05:12.700
+Ele já logou bastante coisa aqui para a gente.
+
+53
+00:05:12.700 --> 00:05:16.700
+Logou sobre o Hikari, que a gente vai ver nas próximas aulas.
+
+54
+00:05:16.700 --> 00:05:22.700
+Falou do Hibernate, falou aqui algumas coisinhas do JPA, Entity Manager Factory.
+
+55
+00:05:22.700 --> 00:05:27.700
+Ou seja, ele auto-configurou para a gente toda a camada de persistência da nossa habilitação,
+
+56
+00:05:27.700 --> 00:05:30.700
+utilizando o MySQL.
+
+57
+00:05:30.700 --> 00:05:32.700
+E aqui tem alguns nomes-chave.
+
+58
+00:05:32.700 --> 00:05:34.700
+Então, por exemplo, quem que é o Hikari?
+
+59
+00:05:34.700 --> 00:05:38.700
+O Hikari é o Data Source Pool.
+
+60
+00:05:38.700 --> 00:05:44.700
+Ele é o cara que gerencia o pool de conexões com o nosso banco de dados.
+
+61
+00:05:44.700 --> 00:05:48.700
+Ou seja, na comunicação com o banco de dados, normalmente a gente tem uma conexão,
+
+62
+00:05:48.700 --> 00:05:52.700
+que é basicamente o que a gente usa para transferir e receber dados.
+
+63
+00:05:52.700 --> 00:05:56.700
+Só que ficar abrindo e fechando conexão a todo momento é muito custoso.
+
+64
+00:05:56.700 --> 00:06:01.700
+Então, logo no início da aplicação, a gente inicia um pool de conexões,
+
+65
+00:06:01.700 --> 00:06:03.700
+que a gente vai configurar nas próximas aulas.
+
+66
+00:06:03.700 --> 00:06:07.700
+Essas pools de conexões vão ser reutilizadas para tudo o que a gente precisa fazer na aplicação,
+
+67
+00:06:07.700 --> 00:06:10.700
+para que a gente não tenha que ficar abrindo e fechando o tempo inteiro uma conexão.
+
+68
+00:06:10.700 --> 00:06:12.700
+Isso é muito custoso.
+
+69
+00:06:12.700 --> 00:06:16.700
+Então, esse é o Hikari, o cara que administra as conexões.
+
+70
+00:06:16.700 --> 00:06:18.700
+Quem mais que a gente tem? A gente tem o Hibernate.
+
+71
+00:06:18.700 --> 00:06:20.700
+Quem que é o Hibernate?
+
+72
+00:06:20.700 --> 00:06:26.700
+Para entender o Hibernate, você precisa entender o básico de como a gente trabalha com persistência aqui no Java.
+
+73
+00:06:26.700 --> 00:06:31.700
+Então, há muito tempo atrás, existiu o Hibernate.
+
+74
+00:06:31.700 --> 00:06:34.700
+Tudo começou com o Hibernate mesmo.
+
+75
+00:06:34.700 --> 00:06:39.700
+E o Hibernate veio com uma série de anotações e classes
+
+76
+00:06:39.700 --> 00:06:45.700
+que traziam um outro esquema de configuração de persistência para o Java.
+
+77
+00:06:45.700 --> 00:06:51.700
+Antigamente, a gente só tinha o JTA, que é o Java Transaction API,
+
+78
+00:06:51.700 --> 00:06:54.700
+e ele era um pouco verboso demais.
+
+79
+00:06:54.700 --> 00:06:58.700
+Aí o Hibernate veio com uma abordagem diferente e ficou bastante interessante.
+
+80
+00:06:58.700 --> 00:07:05.700
+Ficou tão interessante o que eles fizeram que o pessoal do próprio Sun, na época, do Java,
+
+81
+00:07:05.700 --> 00:07:13.700
+eles criaram uma especificação em cima das anotações do Hibernate,
+
+82
+00:07:13.700 --> 00:07:18.700
+e aí veio o JPA, que é basicamente o Java Persistence API.
+
+83
+00:07:18.700 --> 00:07:21.700
+Então, aí veio a especificação de camada de persistência,
+
+84
+00:07:21.700 --> 00:07:24.700
+que foi basicamente um fork de tudo que tinha no Hibernate.
+
+85
+00:07:24.700 --> 00:07:31.700
+E aí, na próxima versão do Hibernate, a gente já veio utilizando o Hibernate JPA,
+
+86
+00:07:31.700 --> 00:07:35.700
+que aí é basicamente o Hibernate implementando a especificação JPA,
+
+87
+00:07:35.700 --> 00:07:38.700
+que foi criada com base numa versão dele anteriormente.
+
+88
+00:07:38.700 --> 00:07:44.700
+Então, hoje a gente utiliza o Hibernate como um cara que faz toda a gestão da persistência,
+
+89
+00:07:44.700 --> 00:07:50.700
+e ele implementa a especificação JPA, que é Java Persistence Application,
+
+90
+00:07:50.700 --> 00:07:52.700
+que é a especificação nativa do Java.
+
+91
+00:07:52.700 --> 00:07:55.700
+E essa especificação é justamente para que a gente possa ter outros,
+
+92
+00:07:55.700 --> 00:07:58.700
+assim como o Hibernate tem outros caras, tem outros players,
+
+93
+00:07:58.700 --> 00:08:01.700
+como o MyBats, e assim por diante.
+
+94
+00:08:01.700 --> 00:08:04.700
+E o que mais que a gente tem aqui?
+
+95
+00:08:04.700 --> 00:08:07.700
+Então, a gente já explodiu o JPA, o Hibernate, o Hikari,
+
+96
+00:08:07.700 --> 00:08:10.700
+e eu acho que isso é o mais importante para que vocês entendam aqui agora.
+
+97
+00:08:10.700 --> 00:08:14.700
+E aí, daqui nas próximas aulas, a gente vai customizar o Hikari
+
+98
+00:08:14.700 --> 00:08:16.700
+para que ele tenha a máxima performance,
+
+99
+00:08:16.700 --> 00:08:19.700
+e o Hibernate para que ele também tenha a máxima performance
+
+100
+00:08:19.700 --> 00:08:23.700
+de microserviços escaláveis, combinado?
+
+101
+00:08:23.700 --> 00:08:26.700
+Então, vejo vocês na próxima aula.
+

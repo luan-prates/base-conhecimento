@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.160
+Um assunto que realmente é muito importante nos dias de hoje é quando a gente está falando
+
+2
+00:00:07.160 --> 00:00:12.280
+sobre resiliência, é a forma de a gente conseguir fazer com que os nossos sistemas
+
+3
+00:00:12.280 --> 00:00:16.720
+eles consigam se adaptar quando algo errado está acontecendo.
+
+4
+00:00:16.720 --> 00:00:21.680
+Um outro ponto importante também é quando a gente fala de um recurso chamado de self-healing,
+
+5
+00:00:21.680 --> 00:00:26.400
+que é quando a gente dá o tempo necessário para um determinado microserviço ele se
+
+6
+00:00:26.400 --> 00:00:33.720
+autocurar, ele voltar para o ar sozinho simplesmente pelo fato de deixarem ele ali um pouco quietinho
+
+7
+00:00:33.720 --> 00:00:38.300
+para ele conseguir se recuperar ali de uma grande carga de tráfico ou qualquer coisa
+
+8
+00:00:38.300 --> 00:00:39.300
+desse tipo.
+
+9
+00:00:39.300 --> 00:00:44.000
+Nesse nosso caso aqui eu quero falar um pouquinho como que a gente vai tratar disso aqui do
+
+10
+00:00:44.000 --> 00:00:45.000
+projeto.
+
+11
+00:00:45.000 --> 00:00:46.000
+Eu acho que vale a pena.
+
+12
+00:00:46.000 --> 00:00:50.360
+A gente não vai fazer o sistema mais resiliente do mundo, mas ele vai ter pontos de resiliência
+
+13
+00:00:50.360 --> 00:00:53.480
+muito interessantes que eu gostaria que você entendesse.
+
+14
+00:00:53.480 --> 00:00:54.480
+Então vamos lá.
+
+15
+00:00:54.560 --> 00:01:00.560
+Seguinte pessoal, para garantir resiliência, caso um ou mais microserviços fiquem fora
+
+16
+00:01:00.560 --> 00:01:03.960
+do ar, as filas vão ser essenciais.
+
+17
+00:01:03.960 --> 00:01:05.840
+Por que eu estou dizendo isso?
+
+18
+00:01:05.840 --> 00:01:13.960
+Vamos imaginar se eu cadastro um novo vídeo, ou se eu acabei de fazer o upload de um vídeo,
+
+19
+00:01:13.960 --> 00:01:19.880
+mas o meu microserviço, por exemplo, de encoder, ele está fora do ar, aquele meu worker deu
+
+20
+00:01:19.880 --> 00:01:21.240
+o pau.
+
+21
+00:01:21.240 --> 00:01:23.920
+Eu vou perder essa comunicação?
+
+22
+00:01:23.920 --> 00:01:26.560
+Não, a fila vai me ajudar.
+
+23
+00:01:26.560 --> 00:01:32.720
+Quando o meu microserviço voltar para o ar, eu vou poder continuar fazendo o processamento
+
+24
+00:01:32.720 --> 00:01:35.260
+da forma conforme eu preciso.
+
+25
+00:01:35.260 --> 00:01:38.660
+Então isso aí é algo que a gente não pode esquecer nunca.
+
+26
+00:01:38.660 --> 00:01:44.180
+Se tem alguma coisa que sempre vai melhorar a sua possibilidade de resiliência no seu
+
+27
+00:01:44.180 --> 00:01:51.200
+dia a dia, é a possibilidade de você trabalhar de forma síncrona, sempre, quando possível,
+
+28
+00:01:51.440 --> 00:01:55.280
+opte por trabalhar de forma assíncrona.
+
+29
+00:01:55.280 --> 00:01:56.280
+Legal?
+
+30
+00:01:56.280 --> 00:02:01.360
+Agora, olha só que interessante também, por outro lado, a gente pode ter algumas situações
+
+31
+00:02:01.360 --> 00:02:03.680
+que a gente tem que se ligar.
+
+32
+00:02:03.680 --> 00:02:10.200
+Vamos pensar o seguinte, vamos imaginar que uma mensagem veio num padrão errado, ou seja,
+
+33
+00:02:10.200 --> 00:02:14.040
+eu estou esperando uma mensagem nesse formato e ela veio num outro formato.
+
+34
+00:02:14.040 --> 00:02:15.560
+O que eu posso fazer?
+
+35
+00:02:15.560 --> 00:02:21.720
+Eu posso simplesmente rejeitar essa mensagem, e essa mensagem eu posso jogar ela para uma
+
+36
+00:02:21.720 --> 00:02:22.960
+dead letter queue.
+
+37
+00:02:22.960 --> 00:02:24.520
+O que isso significa?
+
+38
+00:02:24.520 --> 00:02:29.600
+Uma fila onde só tem mensagens que não deram certo para ser processadas.
+
+39
+00:02:29.600 --> 00:02:34.960
+E depois a gente consegue bater mensagem por mensagem e entender o motivo pelo qual essa
+
+40
+00:02:34.960 --> 00:02:36.520
+mensagem foi rejeitada.
+
+41
+00:02:36.520 --> 00:02:42.040
+Mas de uma forma ou de outra, a gente acaba não perdendo a nossa informação.
+
+42
+00:02:42.040 --> 00:02:43.720
+Legal?
+
+43
+00:02:43.720 --> 00:02:49.400
+Outra coisa interessante aqui também é o seguinte, para a gente manter sempre a possibilidade
+
+44
+00:02:49.400 --> 00:02:52.040
+de self-healing, o que acontece?
+
+45
+00:02:52.040 --> 00:02:57.280
+O Kubernetes, juntamente com isso, um sistema de service mesh, ele tem recursos tanto de
+
+46
+00:02:57.280 --> 00:03:04.200
+circuit breaker, para parte de liveness, readiness e etc, que vai sempre fazer o seguinte, se
+
+47
+00:03:04.200 --> 00:03:10.400
+o meu serviço, por exemplo, tiver um crash, automaticamente ele vai ser reiniciado ou
+
+48
+00:03:10.400 --> 00:03:12.760
+ele vai ser recriado automaticamente.
+
+49
+00:03:12.800 --> 00:03:16.600
+Ou seja, eu não tenho que ficar me preocupando de entrar lá no container, ficar tentando
+
+50
+00:03:16.600 --> 00:03:20.080
+rebutar, porque ele vai fazer o tempo todo isso.
+
+51
+00:03:20.080 --> 00:03:25.000
+Eu vou ter um processo de health check o tempo inteiro naquele meu tipo de serviço para
+
+52
+00:03:25.000 --> 00:03:31.680
+caso alguma zebra aconteça, ele consiga reiniciar ou recriar todo o processo.
+
+53
+00:03:31.680 --> 00:03:37.880
+Agora caso um container não aguente determinado tráfego, eu posso ter uma opção, adicionar
+
+54
+00:03:37.880 --> 00:03:41.080
+ali no meu controle de rede, um circuit breaker.
+
+55
+00:03:41.400 --> 00:03:43.800
+O que ele faz ali naquele momento?
+
+56
+00:03:43.800 --> 00:03:50.040
+Eu paro de mandar requisição para ele, enquanto ele vai se curando, ou seja, ele vai processando
+
+57
+00:03:50.040 --> 00:03:55.760
+devagarzinho as requisições pendentes, até que quando ele tiver 100%, a gente deixa as
+
+58
+00:03:55.760 --> 00:03:59.440
+requisições baterem nele mais ali.
+
+59
+00:03:59.440 --> 00:04:04.960
+Então a gente pode sim tomar esse tipo de decisão no nosso projeto.
+
+60
+00:04:04.960 --> 00:04:10.040
+Pessoal, um ponto que eu queria que você prestasse bem atenção, é que perceba que
+
+61
+00:04:10.040 --> 00:04:14.680
+a gente não está necessariamente focando em linguagem de programação, percebeu?
+
+62
+00:04:14.680 --> 00:04:20.640
+A gente está falando tudo que envolve o projeto de forma geral, e em momento nenhum a gente
+
+63
+00:04:20.640 --> 00:04:24.240
+está preocupado ainda com a implementação.
+
+64
+00:04:24.240 --> 00:04:29.280
+A gente quer entender como que a gente está preparando o nosso ambiente, preparando o
+
+65
+00:04:29.280 --> 00:04:34.600
+nosso ecossistema para ele funcionar de uma forma cada vez melhor.
+
+66
+00:04:34.600 --> 00:04:35.600
+Maravilha?
+
+67
+00:04:35.600 --> 00:04:41.800
+Mas era isso aqui, rapidamente eu queria falar sobre resiliência e self-healing, especificamente
+
+68
+00:04:41.800 --> 00:04:42.800
+o nosso projeto.
+
+69
+00:04:42.800 --> 00:04:47.640
+As filas vão ajudar, a parte do próprio Kubernetes vai ajudar pra caramba, parte circuit breaker
+
+70
+00:04:47.640 --> 00:04:49.080
+pode ajudar pra caramba.
+
+71
+00:04:49.080 --> 00:04:55.680
+Então esses tipos de resiliência com self-healing vão assim ser algo realmente importante para
+
+72
+00:04:55.680 --> 00:04:56.680
+a gente.
+
+73
+00:04:56.680 --> 00:04:57.680
+Maravilha?
+
+74
+00:04:57.680 --> 00:04:58.180
+Então é isso aí.
+

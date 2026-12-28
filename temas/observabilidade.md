@@ -101,3 +101,53 @@ Mais 25 aulas: use a busca.
 - [Comparativo técnico](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a06-comparativo-tecnico.md) — Api Gateway, 11:28, 6 menções
 - [Inconsistências em times distribuidos](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a04-inconsistencias-em-times-distribuidos.md) — Design de API's, 08:21, 5 menções
 - [Helmcli Comandos](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a09-helmcli-comandos.md) — Helm, 24:47, 8 menções
+
+## Full Cycle 3.0 — 77 aulas
+
+**Comece por estas:**
+
+- [Executando prometheus pela primeira vez](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a12-executando-prometheus-pela-primeira-vez.md) — Observabilidade, 06:22, 25 menções
+- [O que é OpenTelemetry](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a08-o-que-e-opentelemetry.md) — Introdução a OpenTelemetry, 04:35, 16 menções
+- [Open Telemetry](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a13-open-telemetry.md) — Arquitetura baseada em microsserviços, 07:42, 24 menções
+- [Conceitos iniciais](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a03-conceitos-iniciais.md) — Observabilidade, 08:38, 29 menções
+- [Principais repositórios](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a16-principais-repositorios.md) — Introdução a OpenTelemetry, 05:58, 19 menções
+- [Navegando pelo opentelemetry.io](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a10-navegando-pelo-opentelemetry-io.md) — Introdução a OpenTelemetry, 08:25, 27 menções
+- [OpenTelemetry Seja bem vindo](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a06-opentelemetry-seja-bem-vindo.md) — Introdução a OpenTelemetry, 03:59, 12 menções
+- [Prometheus vs pull](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a05-prometheus-vs-pull.md) — Observabilidade, 05:44, 15 menções
+
+**Também falam do tema:**
+
+- [Prometheus](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a02-prometheus.md) — Observabilidade, 01:44, 6 menções
+- [O que realmente e observabilidade](../cursos/fullcycle3/f309-observabilidade/m01-introducao/f309-m01-a02-o-que-realmente-e-observabilidade.md) — Observabilidade, 04:49, 14 menções
+- [Introdução ao OTEL](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a01-introducao-ao-otel.md) — Introdução a OpenTelemetry, 02:24, 6 menções
+- [Arquitetura do Prometheus](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a07-arquitetura-do-prometheus.md) — Observabilidade, 12:27, 35 menções
+- [Monitoramento](../cursos/fullcycle3/f307-api-gateway/m05-observabilidade/f307-m05-a01-monitoramento.md) — API Gateway, 11:43, 29 menções
+- [Observabilidade vs Monitoramento](../cursos/fullcycle3/f309-observabilidade/m01-introducao/f309-m01-a03-observabilidade-vs-monitoramento.md) — Observabilidade, 05:27, 13 menções
+- [Observabilidade](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a16-observabilidade.md) — Arquitetura baseada em microsserviços, 07:44, 18 menções
+- [Apresentando o Grafana](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a15-apresentando-o-grafana.md) — Observabilidade, 13:13, 30 menções
+- [Componentes principais do OTEL](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a09-componentes-principais-do-otel.md) — Introdução a OpenTelemetry, 09:24, 20 menções
+- [Ativando novo target no Prometheus](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a20-ativando-novo-target-no-prometheus.md) — Observabilidade, 04:39, 9 menções
+- [Visão geral do dashboard padrão](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a13-visao-geral-do-dashboard-padrao.md) — Observabilidade, 09:26, 17 menções
+- [Agenda](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a03-agenda.md) — Introdução a OpenTelemetry, 02:02, 4 menções
+- [Tour no prometheus.io](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a11-tour-no-prometheus-io.md) — Observabilidade, 08:06, 14 menções
+- [PromQL](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a10-promql.md) — Observabilidade, 05:04, 9 menções
+- [Tracing](../cursos/fullcycle3/f307-api-gateway/m05-observabilidade/f307-m05-a03-tracing.md) — API Gateway, 10:36, 19 menções
+- [Revisitando observabilidade](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a04-revisitando-observabilidade.md) — Introdução a OpenTelemetry, 06:52, 11 menções
+- [Dinâmica dos exporters](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a06-dinamica-dos-exporters.md) — Observabilidade, 05:19, 8 menções
+- [Dinâmica de funcionamento](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a04-dinamica-de-funcionamento.md) — Observabilidade, 03:44, 5 menções
+- [Adicionando painel Counter](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a22-adicionando-painel-counter.md) — Observabilidade, 03:26, 4 menções
+- [Instrumentação manual vs automática](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a12-instrumentacao-manual-vs-automatica.md) — Introdução a OpenTelemetry, 08:48, 12 menções
+- [Visitando nosso código em Go](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a13-visitando-nosso-codigo-em-go.md) — Introdução a OpenTelemetry, 10:51, 14 menções
+- [Centralização e customização de telemetria](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a05-centralizacao-e-customizacao-de-telemetria.md) — Introdução a OpenTelemetry, 10:04, 13 menções
+- [Criando métrica do tipo Gauge](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a17-criando-metrica-do-tipo-gauge.md) — Observabilidade, 09:55, 11 menções
+- [Criando dashboard usando Gauge](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a21-criando-dashboard-usando-gauge.md) — Observabilidade, 03:51, 4 menções
+- [Tracing na pratica com Zipkin](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a14-tracing-na-pratica-com-zipkin.md) — Introdução a OpenTelemetry, 13:48, 14 menções
+- [Utilizando cAdvisor](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a14-utilizando-cadvisor.md) — Observabilidade, 10:22, 9 menções
+- [Criando histogram](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a19-criando-histogram.md) — Observabilidade, 11:36, 10 menções
+- [Disparando alarmes](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a25-disparando-alarmes.md) — Observabilidade, 10:18, 9 menções
+- [Tipos de métricas](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a09-tipos-de-metricas.md) — Observabilidade, 07:58, 7 menções
+- [Configurando alerta no Grafana](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a24-configurando-alerta-no-grafana.md) — Observabilidade, 04:39, 4 menções
+- [Trabalhando com dados](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a08-trabalhando-com-dados.md) — Observabilidade, 06:37, 5 menções
+- [Tipos de Collector](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a11-tipos-de-collector.md) — Introdução a OpenTelemetry, 05:59, 5 menções
+
+Mais 37 aulas: use a busca.

@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.560
+Bom pessoal, no vídeo anterior a gente falou sobre os sistemas monolíticos mais modulares,
+
+2
+00:00:09.560 --> 00:00:17.120
+e agora a gente vai falar sobre um passo a frente nesses sistemas monolíticos modulares,
+
+3
+00:00:17.120 --> 00:00:24.600
+que são os sistemas monolíticos com bancos de dados segregados.
+
+4
+00:00:24.600 --> 00:00:27.460
+O que isso significa, galera?
+
+5
+00:00:27.460 --> 00:00:35.360
+Que cada módulo pode ter o seu próprio banco de dados ou o seu próprio esquema.
+
+6
+00:00:35.360 --> 00:00:40.960
+E o porquê que isso faz sentido muitas vezes?
+
+7
+00:00:40.960 --> 00:00:49.440
+Porque uma das coisas que gera acoplamento para a gente também é o banco de dados.
+
+8
+00:00:49.440 --> 00:00:51.140
+Eu vou dar um exemplo para vocês.
+
+9
+00:00:51.140 --> 00:00:57.280
+Lembra que a gente falou que a gente tem aquela tabelona gigante, aquele monte de atributos
+
+10
+00:00:57.280 --> 00:00:58.280
+para user?
+
+11
+00:00:58.280 --> 00:01:03.580
+Vamos imaginar que por mais que eu tenha um monte de módulos, eu tenho uma única tabela
+
+12
+00:01:03.580 --> 00:01:04.580
+de user.
+
+13
+00:01:04.580 --> 00:01:08.920
+E é uma tabela com um trilhão de colunas, com um monte de dados.
+
+14
+00:01:08.920 --> 00:01:16.320
+E aí de repente o Zezinho, que estava mexendo no módulo D, resolveu botar um campo, mas
+
+15
+00:01:16.320 --> 00:01:23.800
+ele renomeou um outro e quebrou o meu módulo por conta do banco de dados.
+
+16
+00:01:23.800 --> 00:01:29.120
+Então nesse caso, você pode pensar, considerar, fazer o que?
+
+17
+00:01:29.120 --> 00:01:33.260
+Criar bancos de dados separados por esquema.
+
+18
+00:01:33.260 --> 00:01:40.360
+Dessa forma você consegue realmente tudo dentro de um único sistema, mas que o acesso
+
+19
+00:01:40.360 --> 00:01:44.360
+aos dados de cada um dos módulos sejam independentes.
+
+20
+00:01:44.400 --> 00:01:50.600
+Uma vez que você consegue ter acesso a dados independentes, o que vai acontecer?
+
+21
+00:01:50.600 --> 00:01:56.840
+Vai acontecer o seguinte, você vai evitar com que um sistema que tem uma carga, um módulo
+
+22
+00:01:56.840 --> 00:02:03.480
+que tem uma carga muito grande, possa prejudicar outro que não tem uma carga tão grande assim.
+
+23
+00:02:03.480 --> 00:02:07.480
+Você vai evitar que um módulo atrapalhe um outro, nesse exemplo, como eu falei para
+
+24
+00:02:07.480 --> 00:02:11.200
+vocês em relação a mudar o nome de um campo.
+
+25
+00:02:11.200 --> 00:02:17.560
+Você também consegue se sentir mais livre para conseguir trabalhar sem ter a chance
+
+26
+00:02:17.560 --> 00:02:21.200
+de enrolar o outro desenvolvedor no outro tempo, no outro lado.
+
+27
+00:02:21.200 --> 00:02:25.200
+Nossa Wesley, mas trabalhar com um monte de banco de dados não é um problema?
+
+28
+00:02:25.200 --> 00:02:27.240
+Não é problema, não tem problema nenhum.
+
+29
+00:02:27.240 --> 00:02:31.720
+Eu vou dar um exemplo, algo que é muito comum e todo mundo fala e enche o peito para falar,
+
+30
+00:02:31.720 --> 00:02:36.000
+é sobre trabalhar com CQRS e Event Sourcing.
+
+31
+00:02:36.000 --> 00:02:41.920
+Após você estar trabalhando com CQRS, você tem um banco para gravação, outro banco
+
+32
+00:02:41.920 --> 00:02:46.520
+para leitura, você tem Event Sourcing, outro banco só para gravar log, então trabalhar
+
+33
+00:02:46.520 --> 00:02:52.560
+com múltiplos bancos de dados hoje em dia já não é nenhum tabu, vamos dizer assim,
+
+34
+00:02:52.560 --> 00:02:54.120
+no mundo do desenvolvimento.
+
+35
+00:02:54.120 --> 00:03:03.400
+Agora o grande ponto que você tem que ter ciência aqui nesse caso é o seguinte, que
+
+36
+00:03:03.400 --> 00:03:12.640
+você invariavelmente vai ter muito dado duplicado, ou seja, eu vou ter duas tabelas
+
+37
+00:03:12.640 --> 00:03:17.760
+de user, provavelmente nessas tabelas de user eu vou ter o nome do cara duplicado em duas
+
+38
+00:03:17.760 --> 00:03:24.520
+tabelas, e se alguém mudar o nome do cara, como que eu vou mudar tanto na minha quanto
+
+39
+00:03:24.520 --> 00:03:25.520
+na do cara?
+
+40
+00:03:25.520 --> 00:03:39.680
+Como que eu garanto, no final das contas, uma integridade nessas informações?
+
+41
+00:03:39.680 --> 00:03:45.880
+Então perceba, de forma geral, a parada não é simples também, mudou os dados do usuário,
+
+42
+00:03:45.880 --> 00:03:49.960
+eu tenho que provavelmente ter um evento de domínio falando, olha, o usuário mudou,
+
+43
+00:03:49.960 --> 00:03:54.680
+esse evento vai ser replicado para um monte de gente e esse evento vai mudar e atualizar
+
+44
+00:03:54.840 --> 00:04:02.160
+todas as bases, mas nesse momento talvez você não tenha, no final das contas, a consistência
+
+45
+00:04:02.160 --> 00:04:10.000
+dos dados, você vai ter que correr, por exemplo, por consistência eventual, por exemplo, eu
+
+46
+00:04:10.000 --> 00:04:14.280
+acabei de mudar o nome aqui, mas na hora que eu estou mudando aqui, nem deu tempo de replicar
+
+47
+00:04:14.280 --> 00:04:23.000
+e o outro cara já consultou e pegou esse nome antigo, então perceba, galera, não
+
+48
+00:04:23.000 --> 00:04:30.280
+tem bala de prata, não tem algo que simplesmente você faz e resolveu, agora eu só vou criar
+
+49
+00:04:30.280 --> 00:04:35.440
+sistema monolítico, modular, com múltiplos bancos de dados e meus problemas estão resolvidos,
+
+50
+00:04:35.440 --> 00:04:43.480
+não, novamente, só de adicionar módulos, você adicionou complexidade para gerenciar
+
+51
+00:04:43.480 --> 00:04:48.800
+e fazer esse processo de gerenciamento de módulos, provavelmente essa complexidade
+
+52
+00:04:48.920 --> 00:04:55.040
+vai se pagar ao longo prazo, porque o seu sistema, em tese, não vai ficar que nem aquele
+
+53
+00:04:55.040 --> 00:05:02.120
+monolítico inteiramente acoplado, agora, se você começa a colocar bancos de dados
+
+54
+00:05:02.120 --> 00:05:09.880
+embaixo desses módulos, é mais uma complexidade que vai, você vai ter que duplicar dados,
+
+55
+00:05:09.880 --> 00:05:14.400
+se você está duplicando dados, tem problema de consistência, você quer arriscar ter
+
+56
+00:05:14.400 --> 00:05:19.200
+uma consistência ou não, ou vamos fazer bancos de dados de uma forma parcial, por
+
+57
+00:05:19.200 --> 00:05:24.480
+exemplo, dados base, que servem para todo mundo, vão ficar em uma única base, agora
+
+58
+00:05:24.480 --> 00:05:31.160
+os dados especializados de cada módulo ficam separados em módulos diferentes, será que
+
+59
+00:05:31.160 --> 00:05:33.080
+faz sentido assim?
+
+60
+00:05:33.080 --> 00:05:39.200
+Então olha só como não existe fórmula mágica, cada sistema é um sistema, depende
+
+61
+00:05:39.200 --> 00:05:45.460
+do arquiteto, do dev em si, pensar como que isso vai ser organizado, o grande ponto
+
+62
+00:05:45.460 --> 00:05:52.880
+e o que eu quero nesse momento aqui, é que você consiga abrir um pouco a sua mente e
+
+63
+00:05:52.880 --> 00:06:02.520
+principalmente perceber a quantidade de opções que a gente pode ter para trabalhar com sistemas
+
+64
+00:06:02.520 --> 00:06:09.040
+monolíticos e evitar aquela complexidade gigante que a gente tem em relação a microserviços.
+
+65
+00:06:10.000 --> 00:06:18.360
+Então eu acho que essa que é a grande pegada que eu queria trazer aqui para vocês, legal?
+
+66
+00:06:18.360 --> 00:06:23.660
+E a gente vai seguindo no curso porque tem bastante coisa para a gente ver, inclusive
+
+67
+00:06:23.660 --> 00:06:25.520
+em relação a conceitos aqui também.
+
+68
+00:06:25.520 --> 00:06:28.280
+Um grande abraço e até o nosso próximo vídeo.
+

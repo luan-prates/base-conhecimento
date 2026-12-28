@@ -1,0 +1,626 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.160
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai corrigir
+
+2
+00:00:06.160 --> 00:00:11.920
+agora essa última parte da estruturação do sandbox, né, pra executar a nossa aplicação
+
+3
+00:00:11.920 --> 00:00:18.200
+também dentro do container, né, dentro do... dentro de um container do Docker, né.
+
+4
+00:00:18.200 --> 00:00:24.840
+A forma como a gente estava fazendo é basicamente utilizando profile, né, então, pô, quando
+
+5
+00:00:24.840 --> 00:00:29.720
+a gente executasse o Docker Compose com o profile app, ele ia subir a nossa aplicação
+
+6
+00:00:29.720 --> 00:00:36.400
+e se a gente não passasse o profile nenhum, ele subia apenas os serviços, né.
+
+7
+00:00:36.400 --> 00:00:42.000
+Isso funciona bem, mas eu acho que é mais legal, mais interessante ainda a gente separar
+
+8
+00:00:42.000 --> 00:00:46.760
+esses caras, né, então a gente estava fazendo com esse esquema de profile, mas eu acho mais
+
+9
+00:00:46.760 --> 00:00:51.600
+interessante a gente separar, porque na maioria das vezes a gente vai subir, mesmo se são
+
+10
+00:00:51.600 --> 00:00:54.800
+os serviços, né, quase sempre a gente vai usar os serviços quando a gente vai executar
+
+11
+00:00:54.800 --> 00:00:58.480
+no sandbox, mas não necessariamente que a gente vai executar a nossa aplicação aqui
+
+12
+00:00:58.480 --> 00:01:04.120
+dentro, né, muitas vezes, pelo menos comigo, eu executo mais a aplicação via IntelliJ
+
+13
+00:01:04.120 --> 00:01:08.200
+pra fazer debug, esse tipo de coisa, do que dentro do container mesmo, né, o téstico
+
+14
+00:01:08.200 --> 00:01:14.000
+dentro do container é mais, é... em última... em última parte.
+
+15
+00:01:14.000 --> 00:01:16.080
+Então, o que a gente precisa fazer aqui?
+
+16
+00:01:16.080 --> 00:01:21.360
+Novamente, a gente vai vir aqui e a gente vai copiar essa pastinha app e vamos colar
+
+17
+00:01:21.360 --> 00:01:24.960
+aqui e vamos renomear, dar o nome de services.
+
+18
+00:01:24.960 --> 00:01:30.840
+Beleza, nos services a gente vai limar essa parte de apps, não vai ter mais nada aqui,
+
+19
+00:01:30.840 --> 00:01:35.320
+services vão ser apenas MySQL, Rabbit e o Keycloak.
+
+20
+00:01:35.320 --> 00:01:44.400
+A gente vai renomear essa... esse cara aqui, né, essa network pra que ele... ele na verdade
+
+21
+00:01:44.400 --> 00:01:54.800
+utilize uma network externa, né, que vai ser chamada de services, né, justamente...
+
+22
+00:01:54.800 --> 00:01:58.480
+justamente pra ficar bem claro.
+
+23
+00:01:58.480 --> 00:02:06.400
+Então, vamos lá, network services e ela vai ser external 2.true, né, pra que a gente
+
+24
+00:02:06.400 --> 00:02:08.720
+possa acessar em vários lugares.
+
+25
+00:02:08.720 --> 00:02:17.720
+E aí, é... na verdade, vamos fazer o seguinte, ó, pra ficar bem mômico mesmo, com um nome
+
+26
+00:02:17.720 --> 00:02:31.040
+bem mais sentido, admsvideoservices, admsvideoservices, admsvideoservices, admsvideoservices, eles vão
+
+27
+00:02:31.040 --> 00:02:35.320
+executar dentro dessa network, que é uma network externa.
+
+28
+00:02:35.320 --> 00:02:48.200
+A nossa aplicação, ela vai ter essa admsvideonetwork e vai ter também a admsvideonetworkservices,
+
+29
+00:02:48.200 --> 00:02:57.040
+que é external 2.true, tá, ou seja, ela vai rodar dentro da network dela mesma e vai
+
+30
+00:02:57.040 --> 00:03:03.600
+rodar dentro da network dos serviços, ok?
+
+31
+00:03:03.600 --> 00:03:11.720
+E aí, a gente vai tirar aqui dentro dela, esses 3 containers aqui, a gente vai descomentar
+
+32
+00:03:11.720 --> 00:03:21.400
+isso aqui e a gente vai adicionar essa nova network aqui, é... legal, então, depende
+
+33
+00:03:21.400 --> 00:03:26.240
+do Rabbit e do MySQL, a gente vai tirar essa dependência, porque agora não faz muito sentido
+
+34
+00:03:26.240 --> 00:03:30.920
+como a gente vai estar executando a parte, a gente mesmo que sobe e verifica se subiu,
+
+35
+00:03:30.920 --> 00:03:36.400
+vamos tirar essa parte de profile, essa parte de image, a gente pode deixar comentado, não
+
+36
+00:03:36.400 --> 00:03:45.600
+vamos precisar, vamos fazer o copy agora, ó, desse env.example aqui, para dentro aqui
+
+37
+00:03:45.600 --> 00:03:54.480
+de app e chamar de env.local, é... a gente vai rodar aqui com o profile sendbox, google
+
+38
+00:03:54.480 --> 00:04:06.640
+credentials e project, o project é fc3-netcodedflix, e credentials eu vou copiar já já, a mqp
+
+39
+00:04:06.640 --> 00:04:17.240
+é rabbit-host, na verdade é rabbit, e aqui database é, em vez de localhost, mysql, ok,
+
+40
+00:04:17.240 --> 00:04:21.120
+e se eu não me engano, tá faltando do keycloak aqui também, a gente vai ter que adicionar
+
+41
+00:04:21.120 --> 00:04:28.280
+do keycloak aqui, ó, vamos lá no application, production, tá vendo que ele tá aqui do
+
+42
+00:04:28.280 --> 00:04:34.800
+keycloak, a gente vai adicionar lá também, e adicionar aqui no sendbox, né, o sendbox
+
+43
+00:04:34.800 --> 00:04:40.400
+ele não tá com esse suporte aqui, né, de ler variável de ambiente, agora está, e
+
+44
+00:04:40.400 --> 00:04:59.560
+a gente vai precisar fc3-codeflix, e aqui o host, que vai ser http://keycloak 2.8864,
+
+45
+00:04:59.560 --> 00:05:17.800
+8... 80, deixa eu ver aqui qual que é mesmo, 8443, legal, é 8443, beleza, e aí o credentials
+
+46
+00:05:17.800 --> 00:05:27.200
+aqui, eu, deixa eu ver se eu pego aqui, que eu acho que eu tenho aqui no outro, tá fácil.env.local,
+
+47
+00:05:27.200 --> 00:05:37.280
+vou pegar esse aqui mesmo, e vou trazer pra cá, beleza, então, já estou com o meu .env.local
+
+48
+00:05:37.280 --> 00:05:45.400
+aqui configurado, né, ó, app docker-compose, e env.local aqui configurado com todas as
+
+49
+00:05:45.400 --> 00:05:50.200
+propriedades que a gente precisa, inclusive esses caras é até bom a gente colocar aqui
+
+50
+00:05:50.200 --> 00:05:57.680
+já no .exe também, né, até podemos deixar como localhost aqui, não tem problema, beleza,
+
+51
+00:05:57.680 --> 00:06:02.400
+agora o que a gente precisa mudar, a gente vai adicionar um novo dockerfile, a gente
+
+52
+00:06:02.400 --> 00:06:05.320
+vai trabalhar com um novo dockerfile aqui, por que?
+
+53
+00:06:05.320 --> 00:06:12.280
+Antes a gente estava usando aqui o build, né, dá pra executar dessas duas formas, né,
+
+54
+00:06:12.280 --> 00:06:16.400
+passando uma imagem que já foi buildada e já tá pronta dentro do dockerhub, ou fazer
+
+55
+00:06:16.400 --> 00:06:20.920
+o build aqui na hora, só que o build aqui na hora, ele estava usando esse dockerfile
+
+56
+00:06:20.920 --> 00:06:26.560
+que é o dockerfile produtivo, né, que ele basicamente já espera que tenha o .jar pronto
+
+57
+00:06:26.560 --> 00:06:33.240
+pra ele copiar, nesse nosso caso, pra ficar mais fácil, a gente vai gerar o .jar sempre,
+
+58
+00:06:33.240 --> 00:06:37.680
+então por isso a gente vai usar uma outra imagem do docker mais inteligente, né, um
+
+59
+00:06:37.680 --> 00:06:43.240
+pouquinho mais completa, então eu vou copiar esse dockerfile aqui, vou colar aqui dentro,
+
+60
+00:06:43.240 --> 00:06:53.640
+eu vou chamar de .dev, dockerfile .dev, não sei o que ele tá escaneando aí, beleza,
+
+61
+00:06:53.640 --> 00:06:57.960
+o que a gente vai mudar nesse dockerfile específico?
+
+62
+00:06:57.960 --> 00:07:11.960
+A gente vai basicamente incluir um outro estágio de build aqui, pron, gradle, dois pontos,
+
+63
+00:07:11.960 --> 00:07:18.800
+na verdade, deixa eu copiar aqui, porque senão vai ser meio ruim, abre muita margem
+
+64
+00:07:18.800 --> 00:07:24.760
+pra erro, recomendo que vocês façam a mesma coisa, então, o que eu tô fazendo aqui?
+
+65
+00:07:24.760 --> 00:07:31.960
+Vamos, deixa eu até colocar o comentário aqui, build runtime, então, a gente, o docker,
+
+66
+00:07:31.960 --> 00:07:36.480
+a imagem do docker, nos possibilita trabalhar com estágios de build, ou seja, mais de um
+
+67
+00:07:36.480 --> 00:07:42.800
+pron ao mesmo tempo, então, esse primeiro pron aqui, que termina aqui, ele vai de uma
+
+68
+00:07:42.800 --> 00:07:46.400
+imagem que tem um docker, tá vendo?
+
+69
+00:07:46.400 --> 00:07:55.520
+Ele define o workdir barra users barra app, ele copia tudo daqui, tudo que tá no contexto
+
+70
+00:07:55.520 --> 00:08:01.520
+desse cara sendo executado pra dentro da imagem do docker, e executa esse rungradle boot.jar
+
+71
+00:08:01.520 --> 00:08:06.920
+pra gerar o nosso jarzinho pra que a gente possa usar aqui embaixo.
+
+72
+00:08:06.920 --> 00:08:12.280
+Aqui, a gente precisa de uma mudança também, ele não tá mais em builds.libs, quer dizer,
+
+73
+00:08:12.280 --> 00:08:17.880
+ele vai tá, mas ele vai tá também dentro de user app, que foi o que a gente colocou
+
+74
+00:08:17.880 --> 00:08:25.400
+ali em cima, tá vendo, user app build libs, e aqui o copy não é mais assim, a gente precisa
+
+75
+00:08:25.400 --> 00:08:33.000
+passar from igual a builder, que é o nome desse stage aqui, tá vendo, as builder, então,
+
+76
+00:08:33.000 --> 00:08:39.240
+esse estágio aqui, você vai copiar esse cara, permissionamento, e executar assim como a
+
+77
+00:08:39.240 --> 00:08:40.240
+gente já sabe.
+
+78
+00:08:40.240 --> 00:08:47.200
+Se você quiser testar isso aqui, eu vou até colocar aqui em cima, pra ficar mais fácil
+
+79
+00:08:47.200 --> 00:08:51.960
+pra vocês não esquecerem, pra testar isso aqui, to build run, a gente pode usar isso
+
+80
+00:08:51.960 --> 00:08:59.960
+aqui, docker build-f, passando esse nome de docker file, e aí uma tag de fc3-admin-do-catálogo,
+
+81
+00:08:59.960 --> 00:09:04.960
+e depois docker run, e a tag que a gente definiu aqui em cima, que é fc3-admin-do-catálogo.
+
+82
+00:09:04.960 --> 00:09:10.960
+Beleza, aqui, o que a gente vai precisar mudar?
+
+83
+00:09:10.960 --> 00:09:15.960
+Aqui a gente vai precisar basicamente, não vai ser mais um simples assim, ponto build,
+
+84
+00:09:15.960 --> 00:09:22.960
+a gente vai precisar quebrar uma linha aqui e passar o context, que é duas pastas pra
+
+85
+00:09:22.960 --> 00:09:26.960
+trás, né, que a gente tá aqui dentro de app, tá vendo, ele vai sair de uma pasta,
+
+86
+00:09:26.960 --> 00:09:37.960
+vai sair de outra, e aí vai tá na raiz, e docker file é o dockerfile.dev que tá na
+
+87
+00:09:37.960 --> 00:09:41.960
+própria pasta, né, que é o que a gente acabou de criar aqui.
+
+88
+00:09:41.960 --> 00:09:42.960
+Legal?
+
+89
+00:09:43.960 --> 00:09:50.960
+Beleza, e aí, ou a gente usa build ou a gente usa image, né, no caso a gente vai usar o
+
+90
+00:09:50.960 --> 00:09:55.960
+build-env-local-network-services aqui, bacana.
+
+91
+00:09:56.960 --> 00:10:00.960
+Beleza, acho que é isso, já tá estruturado, vamos fazer o teste então?
+
+92
+00:10:00.960 --> 00:10:03.960
+Vamos entrar dentro aqui de sandbox e dentro de app.
+
+93
+00:10:03.960 --> 00:10:07.960
+Quer dizer, na verdade, deixa eu ver como é que tá aqui, a gente já tem até um app
+
+94
+00:10:07.960 --> 00:10:15.960
+aqui, ó, vamos deletar isso aqui, delete forever, porque ele não existe mais, né,
+
+95
+00:10:15.960 --> 00:10:20.960
+agora a gente tá trabalhando com a pastinha services e a pastinha app, então vamos lá,
+
+96
+00:10:20.960 --> 00:10:30.960
+vamos pra dentro de services, docker compose-up-d, ah tá, beleza, ele tá pedindo a network
+
+97
+00:10:31.960 --> 00:10:34.960
+adm-services que a gente não tem, inclusive isso aqui a gente pode até adicionar no nosso
+
+98
+00:10:34.960 --> 00:10:44.960
+script de run aqui, ó, a gente precisa agora criar as docker networks.
+
+99
+00:10:45.960 --> 00:10:59.960
+Então, docker network create, opa, docker network create adm-videos-services-networks.
+
+100
+00:11:00.960 --> 00:11:07.960
+Deixa eu copiar isso aqui, vamos lá até o bash, vamos colar aqui, ele criou, agora
+
+101
+00:11:07.960 --> 00:11:13.960
+sim a gente consegue dar o docker compose-up-d pra subir esses containers dentro dessa network,
+
+102
+00:11:13.960 --> 00:11:19.960
+dentro dessa rede, né, que a gente criou aqui, e aí eu até vou usar aqui, ó, pra gente
+
+103
+00:11:19.960 --> 00:11:28.960
+ver, ó, services, beleza, tá sendo executado aqui, a gente pode dar uma olhada dentro do
+
+104
+00:11:28.960 --> 00:11:34.960
+keycloak, tá indo, vamos ver lá no nosso aqui, ó, vamos ver se já tá de pé aqui
+
+105
+00:11:34.960 --> 00:11:42.960
+por exemplo, ó, já tá de pé, belezinha, agora a gente dá cd, vamos pra parte da app
+
+106
+00:11:42.960 --> 00:11:49.960
+e vamos executar o docker compose-up-d aqui pra ver o que que ele pega, então ele criou
+
+107
+00:11:49.960 --> 00:11:59.960
+a network local e tá estartando o nosso app, docker ps, tá subindo aqui o nosso app,
+
+108
+00:11:59.960 --> 00:12:07.960
+um detalhe é que essa imagem já tava pronta, então vamos fazer o seguinte, vamos fazer
+
+109
+00:12:07.960 --> 00:12:14.960
+do zero aqui, ó, pra vocês verem como é que vai ser aí no ambiente de vocês, docker
+
+110
+00:12:14.960 --> 00:12:24.960
+compose-stop, docker compose-rm, vou deletar, clear, docker images, app, aqui, ó, vou copiar
+
+111
+00:12:24.960 --> 00:12:35.960
+esse cara, docker rmi, pra eu deletar essa imagem, né, beleza, clear, agora sim, docker
+
+112
+00:12:35.960 --> 00:12:42.960
+compose-up-d pra ser igual de vocês, ó, unable to solve dockerfile, fail to read dockerfile,
+
+113
+00:12:42.960 --> 00:12:53.960
+papapá, ele não conseguiu, deixa eu dar uma olhadinha aqui, ele não conseguiu ler,
+
+114
+00:12:53.960 --> 00:13:00.960
+ah, esse cara aqui a gente até que tem que mudar, né, então, services primeiro, beleza,
+
+115
+00:13:00.960 --> 00:13:22.960
+agora aqui ele não conseguiu ler, dockerfile.dev, ok, o context tá aqui fora dessa raiz, ok,
+
+116
+00:13:22.960 --> 00:13:29.960
+deixa eu só ver se é isso mesmo, ah, mentira, é, o dockerfile.dev, na real, não é aqui
+
+117
+00:13:29.960 --> 00:13:34.960
+dentro que a gente vai deixar, vai deixar ali na raiz mesmo, justamente porque o context
+
+118
+00:13:34.960 --> 00:13:42.960
+tá lá na raiz, beleza, agora sim, vamos lá, docker compose-up, opa, docker compose-up-d,
+
+119
+00:13:42.960 --> 00:13:52.960
+agora sim ele vai buildar a imagem, vai copiar, beleza, aí ele tá fazendo o estágio 1 aí
+
+120
+00:13:52.960 --> 00:14:16.960
+que é a parte da geração do jar, né, beleza, tá gerando jarzinho, beleza,
+
+121
+00:14:22.960 --> 00:14:44.960
+beleza, enquanto ele tá processando aqui, tem um detalhe, já tá quase indo já na
+
+122
+00:14:44.960 --> 00:14:48.960
+verdade, mas tem um detalhe que a gente precisa adicionar, que a gente precisa ficar bem esperto,
+
+123
+00:14:48.960 --> 00:14:57.960
+que é o seguinte, aqui no keycloak, a gente tá dando um comando de startdev, certo, qual
+
+124
+00:14:57.960 --> 00:15:06.960
+que é o problema aqui, que a gente precisa corrigir, docker-scan-started, tá vendo, pronto,
+
+125
+00:15:06.960 --> 00:15:18.960
+iniciou o nosso container aqui de aplicação, attempted to connect to localhost, pá pá pá,
+
+126
+00:15:18.960 --> 00:15:31.960
+aqui também teve um problema na hora de se comunicar, cadê, não conseguiu se comunicar,
+
+127
+00:15:31.960 --> 00:15:35.960
+executou com o perfil sandbox, mas não conseguiu se comunicar, acho que é porque tá apontando
+
+128
+00:15:35.960 --> 00:15:42.960
+pra localhost, né, a gente não tinha corrigido aqui, deixa eu ver se falhou, corrigi aqui,
+
+129
+00:15:42.960 --> 00:15:56.960
+rabbit-keycloak-sql, ok, deixa eu só ver se precisa corrigir alguma coisa aqui no sandbox,
+
+130
+00:15:56.960 --> 00:16:02.960
+ah, precisa, eles não tão usando as variáveis de ambiente, então precisa ser basicamente isso aqui,
+
+131
+00:16:02.960 --> 00:16:17.960
+sandbox, ok, e pro amqp também, sandbox, amqp também, e aqui na real ele também pode ter,
+
+132
+00:16:17.960 --> 00:16:33.960
+pode ter, viu, amqp-rabbit, na verdade amqp-admin-auto-create, e aí, por padrão,
+
+133
+00:16:33.960 --> 00:16:42.960
+true, né, mas ele também pode ouvir daqui, beleza, agora sim, ele vai ler as variáveis de ambiente
+
+134
+00:16:42.960 --> 00:16:48.960
+e vai funcionar, voltando ao detalhe principal, é o seguinte, aqui nos services a gente precisa ficar
+
+135
+00:16:48.960 --> 00:16:54.960
+esperto, porque aqui a gente tá executando em start dead, certo, não, na verdade, deixa pra lá,
+
+136
+00:16:54.960 --> 00:17:00.960
+eu vou explicar isso aqui na próxima aula, na hora de fazer tudo funcionar bonitamente e fazer o teste
+
+137
+00:17:00.960 --> 00:17:13.960
+regressivo usando aqui o nosso docker local, agora, só pra mostrar pra vocês, então, docker-compose-stop,
+
+138
+00:17:14.960 --> 00:17:25.960
+docker-compose-rm, deixa só eu pegar aqui o comandinho que eu esqueci qual que é, readme,
+
+139
+00:17:25.960 --> 00:17:41.960
+é, no cache, docker-compose-build, menos menos no cache, então ele vai rebuildar a imagem,
+
+140
+00:17:55.960 --> 00:18:17.960
+beleza, tá buildando, ah, e detalhe pessoal, tudo que eu tô falando aqui eu vou atualizar os readmes,
+
+141
+00:18:17.960 --> 00:18:25.960
+ele ainda não está atualizado, mas eu já vou atualizar tudo pra que vocês consigam ver facilmente ali, né,
+
+142
+00:18:25.960 --> 00:18:35.960
+todos esses comandinhos, etc, tá subindo ali, beleza, tá buildando a parte de infrastructure,
+
+143
+00:18:35.960 --> 00:18:49.960
+ele já vai rodar a aplicação e a gente já tem ela funcionando aqui, na verdade, docker-compose-up-d, beleza,
+
+144
+00:18:49.960 --> 00:19:07.960
+então, iniciando, mysql já conectou, deixa eu ver, tá, probleminha no rabbit, mas no mysql ele já conectou,
+
+145
+00:19:07.960 --> 00:19:14.960
+aqui o do rabbit, na verdade, é protocol, reply not found, é porque ele não criou, na verdade é isso,
+
+146
+00:19:14.960 --> 00:19:24.960
+ele não criou, não fez o autocreate das filas, não tem problema, na próxima aula a gente arruma também junto com o lance do keycloak,
+
+147
+00:19:24.960 --> 00:19:40.960
+mas, é isso, né, ele já tá, já tá funcionando corretamente, cadê, listener, deixa eu só ver aqui, env.local,
+
+148
+00:19:40.960 --> 00:19:54.960
+é porque tá falso aqui, agora sim, deixa eu até dar o restart aqui, e ele já vai funcionar certinho, é porque no env.local tá falso,
+
+149
+00:19:54.960 --> 00:20:00.960
+então ele não vai liberar o autocreate, se não libera o autocreate ele não consegue escutar na fila,
+
+150
+00:20:00.960 --> 00:20:22.960
+tá, não funcionou porque não adianta eu dar o restart ali, tem que ser aqui ó, stoper compose, fazer o rm, stoper compose up-d,
+
+151
+00:20:23.960 --> 00:20:36.960
+agora sim ele vai fazer o bind correto para o novo env.local, aí, agora funcionou perfeitamente com o autocreate,
+
+152
+00:20:36.960 --> 00:20:42.960
+então ele criou as filas do rabbit, já tá se conectando no mysql, tá se conectando ao keycloak,
+
+153
+00:20:42.960 --> 00:20:47.960
+e aí na próxima aula eu comento um pouquinho sobre o status do keycloak que eu falei pra vocês, que é bom ter atenção.
+
+154
+00:20:48.960 --> 00:20:53.960
+Espero que vocês tenham gostado, agora a gente já tá executando nosso ambiente sandbox muito mais profissional,
+
+155
+00:20:53.960 --> 00:20:59.960
+a gente tem a parte de service, a gente tem a parte de apps, no próximo módulo a gente vai ter a stack ELK,
+
+156
+00:20:59.960 --> 00:21:07.960
+na stack elástica aqui também, então tá ficando muito bacana, espero que vocês estejam gostando, vejo vocês na próxima aula.
+

@@ -1,0 +1,834 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.960
+Olá pessoal, tudo bem? Espero que sim. Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:06.660 --> 00:00:11.580
+E bom, nas últimas aulas a gente entendeu um pouco mais sobre a biblioteca do Sprig e Kafka.
+
+3
+00:00:12.180 --> 00:00:18.680
+Declaramos aqui os nossos listeners com retry e com dead letter topic.
+
+4
+00:00:19.280 --> 00:00:25.700
+Então está bem robusto. E aí agora o que eu queria mostrar pra vocês é implementar
+
+5
+00:00:25.700 --> 00:00:30.440
+de fato a lógica que a gente vai seguir aqui. Bacana? Então vamos lá. Eu vou começar
+
+6
+00:00:30.440 --> 00:00:37.280
+indo lá para o navegador onde eu formatei aquele cara e vou dar full screen
+
+7
+00:00:37.280 --> 00:00:41.280
+para mostrar pra vocês. Então essa é a mensagem que está vindo lá.
+
+8
+00:00:41.560 --> 00:00:49.240
+É um JSON com dois caras, schema e payload né o esquema a gente vai
+
+9
+00:00:49.240 --> 00:00:54.760
+descartar não é interessante pra gente agora o payload é que a gente vai mapear e olha o que
+
+10
+00:00:54.760 --> 00:01:08.900
+vem nele vem a propriedade before after search operation update tsms e a transaction, então timestamp em microseconds, se não me engano acho que é isso,
+
+11
+00:01:09.860 --> 00:01:15.820
+então a gente tem que mapear esse JSON de uma maneira que a gente consegue obter essas informações.
+
+12
+00:01:16.820 --> 00:01:26.240
+Então vamos lá, dentro aqui de Kafka mesmo, eu vou fazer o seguinte eu vou dar um alt insert num pacote chamado
+
+13
+00:01:26.240 --> 00:01:34.340
+models e eu vou dar um alt insert de novo num pacote chamado connect e aí eu vou dar um
+
+14
+00:01:34.340 --> 00:01:48.000
+alt insert numa record class chamada message-value o message-value ele vai ter essa propriedade
+
+15
+00:01:48.000 --> 00:01:52.000
+ou melhor, messageValue não, vamos renomear para
+
+16
+00:01:52.000 --> 00:01:56.000
+messageValue.payload
+
+17
+00:01:56.000 --> 00:02:00.000
+não, mentira, messageValue mesmo
+
+18
+00:02:00.000 --> 00:02:04.000
+o messageValue ele vai ter um
+
+19
+00:02:04.000 --> 00:02:07.000
+genérico do tipo T e ele vai ter uma propriedade aqui,
+
+20
+00:02:07.000 --> 00:02:20.780
+que tem um JSONProperty, que é payload do tipo value payload, que é do tipo T.
+
+21
+00:02:21.960 --> 00:02:23.620
+Então, payload.
+
+22
+00:02:27.600 --> 00:02:47.340
+é do tipo tempo né então pelo de esse cara ainda não existe então a gente vai ao time certinha java record aqui que também recebe tempo e aí ele é esse json-property-t before
+
+23
+00:02:49.400 --> 00:02:49.680
+before
+
+24
+00:02:53.160 --> 00:02:54.620
+agora vem o after
+
+25
+00:02:56.840 --> 00:02:59.800
+aí depois tem o src, op, etc
+
+26
+00:02:59.800 --> 00:03:03.280
+src, só que o src é uma classe
+
+27
+00:03:03.600 --> 00:03:13.000
+ele não é esse cara genérico, então o source é um record class também
+
+28
+00:03:13.000 --> 00:03:21.500
+e aí ele vai ter algumas propriedades, vamos apiar uma ou outra agora só para não ficar sem nada
+
+29
+00:03:21.500 --> 00:03:23.900
+vamos ver o que é interessante aqui no source
+
+30
+00:03:23.900 --> 00:03:28.000
+vamos colocar isso aqui
+
+31
+00:03:28.000 --> 00:03:32.000
+name, string name
+
+32
+00:03:32.000 --> 00:03:36.000
+que mais? table
+
+33
+00:03:36.000 --> 00:03:40.000
+table
+
+34
+00:03:40.000 --> 00:03:44.000
+eu fiz banco, aqui db
+
+35
+00:03:45.000 --> 00:03:48.000
+eu vi banco aqui ó DB
+
+36
+00:03:56.000 --> 00:04:08.460
+database tá bom né, no final não tinha novas nada ali e aí também tem aqui operation, ele é um enum, tá?
+
+37
+00:04:09.320 --> 00:04:17.240
+Porque se você for ver aqui, a operation é U de update, D de delete e C de create, né?
+
+38
+00:04:17.300 --> 00:04:18.300
+Então, é crude.
+
+39
+00:04:18.300 --> 00:04:24.840
+Ou seja, então ele é create, update, delete.
+
+40
+00:04:32.780 --> 00:04:47.000
+ele é create, update, delete. E aí aqui, a forma como ele é construído é muito particular, como uma única string. Então, a gente vai colocar aqui uma propriedade chamada string string op
+
+41
+00:04:47.000 --> 00:04:52.000
+a gente precisa adicionar um construtor com essa propriedade op aqui
+
+42
+00:04:52.000 --> 00:04:59.000
+e para cada um deles a gente vai colocar aqui c u d
+
+43
+00:04:59.000 --> 00:05:14.000
+de delete E aí a gente vai criar um public static operation of final string value.
+
+44
+00:05:14.600 --> 00:05:19.820
+A gente vai criar um factory method para o Jackson utilizar.
+
+45
+00:05:20.300 --> 00:05:26.400
+Então quando o Jackson for deserizar um JSON e ele encontrar uma propriedade da classe com esse enum,
+
+46
+00:05:26.800 --> 00:05:30.540
+ele sabe que tem que usar esse método para encontrar o valor com base num String.
+
+47
+00:05:30.540 --> 00:05:40.460
+E a gente vai retornar basicamente a raise.stream, values, aqui todos os values do enum,
+
+48
+00:05:54.500 --> 00:05:56.480
+do enum, filter, it, it.operation, .equalsignorecasevalue, .findfirst, e aí .orElseNull, a gente vai colocar um .orElseNull direto mesmo, beleza?
+
+49
+00:05:57.420 --> 00:06:03.460
+E aí a gente vai utilizar essa operation aqui, e agora sim a gente tem, a gente vai
+
+50
+00:06:03.460 --> 00:06:08.820
+usar esse cara, a gente tem alguém para utilizar aqui na hora de desfilarizar.
+
+51
+00:06:09.280 --> 00:06:10.300
+Então o que a gente vai fazer aqui?
+
+52
+00:06:12.420 --> 00:06:16.740
+Vamos, para facilitar, a gente vai injetar o Object Mapper, tá?
+
+53
+00:06:16.940 --> 00:06:18.300
+Então vamos injetar aqui, ó.
+
+54
+00:06:19.960 --> 00:06:21.080
+Object Mapper.
+
+55
+00:06:21.080 --> 00:06:28.240
+Vou deixar como Object Mapper mesmo, não tem problema, vamos adicionar esse cara
+
+56
+00:06:28.240 --> 00:06:46.880
+final objects.requires no new, a gente vai passar data e new
+
+57
+00:06:46.880 --> 00:06:49.820
+type reference passando
+
+58
+00:06:49.820 --> 00:06:53.000
+o messageValue de
+
+59
+00:06:53.000 --> 00:06:54.940
+alguma coisa
+
+60
+00:06:54.940 --> 00:06:57.880
+e na verdade é payload né
+
+61
+00:06:57.880 --> 00:07:01.100
+é... o que ele tá reclamando aqui?
+
+62
+00:07:01.100 --> 00:07:03.000
+unhandled exception
+
+63
+00:07:03.000 --> 00:07:07.440
+claro, ele tá falando do... que a gente não tá lidando com
+
+64
+00:07:07.440 --> 00:07:12.840
+a exceção aqui por isso que na verdade a gente não vai ficar tá a gente vai usar o nosso é o
+
+65
+00:07:12.840 --> 00:07:29.120
+vídeo velho do type reference aqui de bola
+
+66
+00:07:29.120 --> 00:07:43.280
+aí agora sim então final var é um boi aqui ó
+
+67
+00:07:53.980 --> 00:07:55.980
+vamos colocar aqui, SPayload e esse aqui é o payload de fato, melhor, vamos fazer aqui, payload e esse aqui é o message.
+
+68
+00:08:00.680 --> 00:08:07.620
+E ele recebe um tipo T que a gente vai lá agora dentro de Categories, Models, e aí poderíamos até usar esse DTO, mas eu vou colocar um cara novo aqui chamado
+
+69
+00:08:07.620 --> 00:08:15.760
+Category Event, que ele é também um Record Class e ele vai ter uma única JSON Property
+
+70
+00:08:15.760 --> 00:08:22.040
+chamado ID, que é o que pra gente é suficiente.
+
+71
+00:08:22.040 --> 00:08:24.620
+Quem quer esse ID?
+
+72
+00:08:24.620 --> 00:08:26.280
+É esse ID aqui, tá vendo?
+
+73
+00:08:26.880 --> 00:08:28.420
+a gente poderia mapear tudo?
+
+74
+00:08:29.840 --> 00:08:30.440
+poderia
+
+75
+00:08:30.440 --> 00:08:32.720
+na verdade
+
+76
+00:08:32.720 --> 00:08:34.240
+é
+
+77
+00:08:34.240 --> 00:08:36.880
+poderíamos, eu vou fazer o seguinte
+
+78
+00:08:36.880 --> 00:08:39.040
+eu vou mapear tudo
+
+79
+00:08:39.040 --> 00:08:40.860
+mas não, se bem que aqui ele retorna
+
+80
+00:08:40.860 --> 00:08:41.960
+active como 1
+
+81
+00:08:41.960 --> 00:08:46.000
+aí teria que ficar fazendo tratamento, ser banco de dados, então eu vou
+
+82
+00:08:46.000 --> 00:08:47.700
+ler só o id mesmo, tá
+
+83
+00:08:47.700 --> 00:08:50.220
+e eu vou ensinar pra vocês
+
+84
+00:08:50.220 --> 00:08:51.840
+a fazer um get na outra
+
+85
+00:08:51.840 --> 00:08:53.920
+aplicação, né, até mais legal porque
+
+86
+00:08:53.920 --> 00:08:56.100
+ensina vocês como fazer
+
+87
+00:08:56.100 --> 00:08:58.220
+gets, como utilizar REST client, como utilizar
+
+88
+00:08:58.220 --> 00:08:59.040
+resiliência
+
+89
+00:08:59.040 --> 00:09:01.900
+e claro, vai um pouco contra
+
+90
+00:09:01.900 --> 00:09:03.440
+a semântica de estar usando um Kafka
+
+91
+00:09:03.440 --> 00:09:05.100
+talvez, né, porque no Kafka ele é uma plataforma claro vai um pouco contra a semântica está usando um cáfrica talvez não quer
+
+92
+00:09:05.100 --> 00:09:09.940
+no cáfrica ele é uma plataforma de street e não está usando o string
+
+93
+00:09:09.940 --> 00:09:15.060
+está usando o identificador nem é como é por conta do cáfrica conecta somente
+
+94
+00:09:15.060 --> 00:09:27.000
+que o casamento por seu primeiro então tá tudo bem message.payload.operation
+
+95
+00:09:27.000 --> 00:09:31.220
+vamos colocar aqui
+
+96
+00:09:31.220 --> 00:09:33.340
+inovar op
+
+97
+00:09:33.340 --> 00:09:35.660
+if
+
+98
+00:09:35.660 --> 00:09:38.580
+operation
+
+99
+00:09:38.580 --> 00:09:42.980
+operation.is
+
+100
+00:09:42.980 --> 00:09:44.720
+write
+
+101
+00:09:44.720 --> 00:10:07.440
+ou então isDelete, acho que é mais fácil, isDelete ou p, else, se for delete vai fazer uma coisa, senão vai cair no else. Então, o que seria o isDelete?
+
+102
+00:10:09.840 --> 00:10:10.280
+Delete igual, igual, op.
+
+103
+00:10:12.340 --> 00:10:14.300
+É apenas para encapsular mesmo.
+
+104
+00:10:16.520 --> 00:10:16.700
+Poderia ser uma comparação direta.
+
+105
+00:10:17.980 --> 00:10:20.980
+Poderia, não tem problema.
+
+106
+00:10:23.080 --> 00:10:23.380
+Então, se for de deleção,
+
+107
+00:10:33.440 --> 00:10:36.620
+diz .delete,execute message, na verdade esse message aqui nem precisa, a gente pode passar o payload aqui direto.
+
+108
+00:10:39.360 --> 00:10:40.560
+Aí vira ali a message payload.
+
+109
+00:10:43.260 --> 00:10:47.720
+Message payload operation. Ou seja, se for delete, message payload.before.id
+
+110
+00:10:47.720 --> 00:10:58.980
+se não, aí é save category use case, message payload, e aí pode ser o after id
+
+111
+00:10:58.980 --> 00:11:06.000
+só que o save recebe um category, e esse category a gente vai precisar buscar ele.
+
+112
+00:11:06.000 --> 00:11:11.000
+Como que a gente vai fazer isso? Através de um gateway.
+
+113
+00:11:11.000 --> 00:11:17.000
+Então vamos inserir aqui um pacote novo chamado gateway.
+
+114
+00:11:17.000 --> 00:11:20.000
+Ou melhor, deixa eu só fazer um delete aqui.
+
+115
+00:11:20.000 --> 00:11:24.000
+E aqui dentro de categoria tem persistence, então vou colocar aqui
+
+116
+00:11:24.000 --> 00:11:28.000
+e aqui dentro de categoria tem persistence, então vou colocar aqui category
+
+117
+00:11:28.000 --> 00:11:32.000
+vou deixar apenas
+
+118
+00:11:32.000 --> 00:11:36.000
+category gateway como uma interface
+
+119
+00:11:36.000 --> 00:11:40.000
+e aí nessa interface vai ter
+
+120
+00:11:40.000 --> 00:11:44.000
+um optional de
+
+121
+00:11:44.000 --> 00:11:50.800
+category um optional de category do domain
+
+122
+00:11:50.800 --> 00:12:09.480
+get by, ou melhor, a category of id e aí vai receber string na id e esse cara a gente vai utilizar aqui
+
+123
+00:12:09.480 --> 00:12:15.280
+então vou colocar aqui, private final category gateway
+
+124
+00:12:15.280 --> 00:12:21.480
+do infrastructure, category gateway aqui e aí aqui eu vou deletar porque a gente não tá usando
+
+125
+00:12:21.480 --> 00:12:45.880
+aqui eu vou injetar aqui, esse aqui eu vou deletar porque a gente não está usando, aqui eu vou injetar aqui, esse aqui eu vou deletar porque a gente não está usando, final, eusica, uma implementação para esse cara,
+
+126
+00:12:45.880 --> 00:12:51.700
+que é no op category gateway,
+
+127
+00:12:51.920 --> 00:12:57.820
+que implementa category gateway, vai retornar uma categoria,
+
+128
+00:12:58.720 --> 00:13:03.600
+e por enquanto ele vai estar retornando uma categoria mocada.
+
+129
+00:13:03.600 --> 00:13:04.820
+ele vai estar retornando uma categoria mocada.
+
+130
+00:13:10.440 --> 00:13:13.620
+Então, off new category.
+
+131
+00:13:34.760 --> 00:13:46.020
+Acho que eu não tenho acesso ao construtor. opa, anid, name é lives, nulo, que mais arquivo que tem aqui? ativo criado updated delete, né? então ativo true, instant-utils.now e aí por último nulo. Então essa é a categoria que a gente vai retornar
+
+132
+00:13:46.020 --> 00:13:47.500
+aqui
+
+133
+00:13:47.500 --> 00:13:49.020
+identar
+
+134
+00:13:49.020 --> 00:13:50.900
+mockado
+
+135
+00:13:50.900 --> 00:13:53.220
+perfeito?
+
+136
+00:13:53.500 --> 00:13:55.160
+e aí a gente vai basicamente
+
+137
+00:13:55.160 --> 00:13:58.340
+diz .categoryGate
+
+138
+00:13:58.340 --> 00:13:59.740
+e categoryOfId
+
+139
+00:13:59.740 --> 00:14:02.000
+e ele é um optional, né?
+
+140
+00:14:02.000 --> 00:14:02.520
+é claro
+
+141
+00:14:02.520 --> 00:14:10.240
+vou colocar aqui na linha de cima ponto if present
+
+142
+00:14:10.240 --> 00:14:18.080
+se tiver presente a gente vai passar isso aqui como um
+
+143
+00:14:18.080 --> 00:14:29.000
+um método reference se não é uma simples runnable e a gente vai colocar log.warning
+
+144
+00:14:29.000 --> 00:14:34.000
+deixa eu até quebrar uma linha aqui só pra ficar mais legível né
+
+145
+00:14:34.000 --> 00:14:49.840
+category was not found e aí o identificador aqui dessa categoria.
+
+146
+00:14:50.760 --> 00:14:52.100
+Perfeito?
+
+147
+00:14:56.320 --> 00:14:57.020
+Ah, isso aqui, como é estático, a gente pode utilizar uma constante.
+
+148
+00:14:58.660 --> 00:15:01.920
+Ctrl Alt C.
+
+149
+00:15:05.380 --> 00:15:08.340
+Category Message. Perfeito? category message perfeito
+
+150
+00:15:08.340 --> 00:15:11.780
+vamos executar para ver funcionando
+
+151
+00:15:11.780 --> 00:15:13.040
+vou rodar como
+
+152
+00:15:13.040 --> 00:15:14.740
+como debug
+
+153
+00:15:14.740 --> 00:15:18.280
+e a gente põe um breakpoint aqui para ver funcionando
+
+154
+00:15:18.280 --> 00:15:20.340
+na próxima aula
+
+155
+00:15:20.340 --> 00:15:22.180
+a gente começa a fazer os
+
+156
+00:15:22.180 --> 00:15:23.720
+testes, então já está
+
+157
+00:15:23.720 --> 00:15:25.220
+já está aqui subindo a aplicação
+
+158
+00:15:25.220 --> 00:15:32.620
+vou dar uma limpeza no log vamos dar uma olhada lá pra ver se já tá com
+
+159
+00:15:32.620 --> 00:15:38.240
+deixa eu tirar isso aqui já temos consumidores todos de pé vou mudar de
+
+160
+00:15:38.240 --> 00:15:46.500
+abcdfg pra h e vou enviar caiu aqui no nosso log Ó, F8
+
+161
+00:15:46.500 --> 00:15:48.120
+Message payload, tá vendo?
+
+162
+00:15:48.260 --> 00:15:49.520
+Message payload aqui, ó
+
+163
+00:15:49.520 --> 00:15:51.280
+Desterilizou corretamente
+
+164
+00:15:51.280 --> 00:15:54.260
+Tá vendo? Update, bonito
+
+165
+00:15:54.260 --> 00:15:56.300
+Operation, update
+
+166
+00:15:56.300 --> 00:15:58.040
+Então ele vai cair aqui
+
+167
+00:15:58.040 --> 00:16:00.480
+Que é, vai cair lá
+
+168
+00:16:00.480 --> 00:16:01.800
+No nosso mock
+
+169
+00:16:01.800 --> 00:16:04.240
+E aí depois vai cair lá
+
+170
+00:16:04.240 --> 00:16:09.380
+No save, né? Então, ó cai lá no nosso mock e aí depois vai cair lá no save né então ó dei F9 caiu no mock
+
+171
+00:16:09.380 --> 00:16:16.620
+deu F9 caiu lá no save eu não sei se eu to com o Elasticsearch aberto mas eu acho
+
+172
+00:16:16.620 --> 00:16:29.420
+que tô sim então se a gente for lá no nosso querido é grafic é o grafic é o estático ok como
+
+173
+00:16:29.420 --> 00:16:40.160
+motivar ele está no profissional de development graf e que é alta truque que
+
+174
+00:16:40.160 --> 00:16:45.360
+está acontecendo grafiquQL aqui tá falso
+
+175
+00:16:45.360 --> 00:16:51.400
+será que eu não tô rodando com o Profile Development? Pode ser isso, eu não tô rodando com o Profile Development, na verdade
+
+176
+00:16:51.400 --> 00:16:53.440
+deixa eu só até confirmar aqui
+
+177
+00:16:53.440 --> 00:16:57.040
+é, não tô usando com nenhum argumento, ele tá subindo com o Profile Default
+
+178
+00:16:57.040 --> 00:16:58.700
+então agora sim
+
+179
+00:16:58.700 --> 00:17:00.240
+ele vai
+
+180
+00:17:00.240 --> 00:17:30.000
+carregar no lex pro quando não tarde caiu no profile sandbox e aí eu acho que está ativo.
+
+181
+00:17:32.000 --> 00:17:34.000
+Graph pql
+
+182
+00:17:34.000 --> 00:17:36.000
+api
+
+183
+00:17:36.000 --> 00:17:38.000
+agora sim
+
+184
+00:17:38.000 --> 00:17:40.000
+se eu comentar isso aqui
+
+185
+00:17:40.000 --> 00:17:42.000
+que era coisa do
+
+186
+00:17:42.000 --> 00:17:44.000
+acho que era
+
+187
+00:17:44.000 --> 00:17:46.160
+do MBA, então vou tirar isso tudo
+
+188
+00:17:46.160 --> 00:17:49.380
+aqui. Tirar isso aqui também.
+
+189
+00:17:49.600 --> 00:17:51.040
+Descomentar esse cara.
+
+190
+00:17:51.040 --> 00:17:54.400
+E aí, deixa eu ver o que a gente tem aqui.
+
+191
+00:17:55.120 --> 00:17:57.440
+Categories, ID,
+
+192
+00:17:58.220 --> 00:18:01.320
+Name. Se a gente executar...
+
+193
+00:18:01.320 --> 00:18:03.680
+Ó, é o cara que a gente acabou de sincar.
+
+194
+00:18:09.260 --> 00:18:32.960
+Se a gente executar o é o cara que a gente acabou de 5 a executar mais um aqui ó mudar esse aqui de lives pra e vamos colocar um outro dia só para confundi também né beleza time stamp opa pegou alguma exceptionzinha aqui vamos ver
+
+195
+00:18:32.960 --> 00:18:54.040
+o que que ele deu de erro could not resolve index 0 on DLT message acho que ele deu algum probleminha na DLT, Listener Fail, Exception, True, At.
+
+196
+00:19:10.100 --> 00:19:17.520
+Pode ser que o erro tenha dado por conta de que eu mudei o identificador. Vou fazer o seguinte, vou limpar tudo aqui, vou deixar o identificador aqui do jeito que está e vou mudar só alguma outra coisa.
+
+197
+00:19:18.360 --> 00:19:19.000
+Agora sim.
+
+198
+00:19:19.360 --> 00:19:22.200
+Acho que eu mudei o identificador, isso nunca acontece.
+
+199
+00:19:22.680 --> 00:19:23.480
+Acho que por isso que deu ruim.
+
+200
+00:19:24.400 --> 00:19:28.820
+Mas agora funcionou. Então, a gente já está vendo aqui uma parada
+
+201
+00:19:28.820 --> 00:19:35.660
+funcionando em uma delícia na real vamos dele está também ele está o detalhe que eu não gostei
+
+202
+00:19:35.660 --> 00:19:50.560
+de sair de aqui não e vou até o breakpoint lá pra gente ver aqui o pd elite vou resumir a gente busca aqui ó um já já
+
+203
+00:19:50.560 --> 00:19:58.460
+tamo já tamo estamos com é a categoria sendo cintadas através do cáfrica
+
+204
+00:19:58.460 --> 00:20:05.500
+connect em bonito em e com direito a retras, dead letter topics, né?
+
+205
+00:20:06.540 --> 00:20:07.800
+Bonito e bem feito.
+
+206
+00:20:08.380 --> 00:20:12.380
+Então, aí na próxima aula a gente começa agora a fazer os testes.
+
+207
+00:20:12.640 --> 00:20:14.400
+Então, espero que vocês tenham gostado.
+
+208
+00:20:14.520 --> 00:20:16.780
+Vejo vocês na próxima aula.
+

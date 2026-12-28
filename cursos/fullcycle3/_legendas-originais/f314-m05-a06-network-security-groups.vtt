@@ -1,0 +1,818 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:10.740
+Pessoal, nessa aula nós falaremos sobre Security Groups, que nada mais é do que uma forma de nós controlarmos o acesso aos nossos recursos, aos recursos que estão dentro da nossa rede virtual, beleza?
+
+2
+00:00:11.220 --> 00:00:46.080
+Na aula anterior nós criamos a nossa própria rede virtual, criamos duas subnets, criamos também uma máquina virtual, a VM1, e colocamos essa máquina virtual na subnet 1. Agora, antes de iniciar essa aula, eu criei uma segunda máquina virtual, a VM2, com exatamente as mesmas configurações que nós definimos ali em VM1, porém, eu chamei essa máquina de VM2 e eu coloquei ela na subnet 2 para que a gente teste a comunicação entre essas duas máquinas e teste também o funcionamento das network security groups, tá bom? Antes de nós vermos aqui um exemplo, eu gostaria somente de explicar aqui alguns
+
+3
+00:00:46.080 --> 00:00:47.920
+detalhes relacionados a esses security groups.
+
+4
+00:00:48.180 --> 00:00:50.060
+Nós temos dentro da nossa VNet
+
+5
+00:00:50.060 --> 00:00:51.640
+as subnets que nós criamos, né?
+
+6
+00:00:51.960 --> 00:00:54.240
+E eu não sei se você reparou, mas nós temos a opção
+
+7
+00:00:54.240 --> 00:00:56.100
+de associar a nossa subnet
+
+8
+00:00:56.100 --> 00:00:58.060
+um network security
+
+9
+00:00:58.060 --> 00:01:00.140
+group. Então nós podemos ter regras
+
+10
+00:01:00.140 --> 00:01:02.100
+diretamente associadas a
+
+11
+00:01:02.100 --> 00:01:04.080
+a subnet, beleza?
+
+12
+00:01:06.600 --> 00:01:12.360
+Então quando há uma tentativa de comunicação embalde por exemplo ou seja alguém do lado de fora tentando acessar um recurso dentro da nossa
+
+13
+00:01:12.360 --> 00:01:18.040
+subnet caso nós tenhamos um security group associada a subnet nós podemos já bloquear o
+
+14
+00:01:18.040 --> 00:01:23.160
+tráfego ali mesmo tá nós podemos bloquear a comunicação naquele momento antes mesmo de
+
+15
+00:01:23.160 --> 00:01:26.760
+haver de fato a tentativa de comunicação com o recurso, tá bom?
+
+16
+00:01:26.760 --> 00:01:36.120
+E quando nós criamos uma VM, nós temos associado ou associada a essa VM uma interface de rede e associado a essa interface de rede,
+
+17
+00:01:36.220 --> 00:01:46.800
+nós temos um network security group. Então, nós temos duas camadas de proteção, nós temos um security group, nós podemos associar a nossa subnet e podemos ter um outro Security Group
+
+18
+00:01:46.800 --> 00:01:50.800
+associado à interface de rede da nossa máquina virtual.
+
+19
+00:01:51.340 --> 00:01:58.900
+Então, quando há uma tentativa de comunicação de fora para dentro, primeiro as regras do Security Group da subnet
+
+20
+00:01:58.900 --> 00:02:07.800
+são calculadas, são verificadas, caso exista um Security Group ali associado, e depois, caso haja permissão de comunicação,
+
+21
+00:02:08.020 --> 00:02:13.300
+caso a comunicação seja permitida a partir desse Security Group da subnet,
+
+22
+00:02:13.800 --> 00:02:19.260
+nós temos a validação utilizando as regras associadas à interface de rede.
+
+23
+00:02:19.480 --> 00:02:21.540
+Então, temos essas duas camadas de comunicação.
+
+24
+00:02:22.080 --> 00:02:26.400
+Para tráfego outbound, ou seja, tráfego indo de dentro da subnet
+
+25
+00:02:26.400 --> 00:02:28.240
+para fora, nós temos
+
+26
+00:02:28.240 --> 00:02:29.940
+primeiro, nós temos o inverso,
+
+27
+00:02:30.060 --> 00:02:32.200
+primeiro são verificadas as regras da interface
+
+28
+00:02:32.200 --> 00:02:34.460
+de rede e depois da subnet.
+
+29
+00:02:34.960 --> 00:02:36.260
+Beleza? Aqui no nosso
+
+30
+00:02:36.260 --> 00:02:37.760
+caso, as nossas duas subnets,
+
+31
+00:02:38.160 --> 00:02:40.360
+elas não possuem nenhum network security group
+
+32
+00:02:40.360 --> 00:02:42.020
+associados
+
+33
+00:02:42.020 --> 00:02:44.140
+a elas. Então nós vamos
+
+34
+00:02:44.140 --> 00:02:45.940
+fechar aqui e
+
+35
+00:02:45.940 --> 00:02:47.540
+agora nós faremos o seguinte, bom
+
+36
+00:02:47.540 --> 00:02:49.860
+antes de acessar aqui as nossas
+
+37
+00:02:49.860 --> 00:02:52.020
+máquinas, eu gostaria somente de mostrar pra você
+
+38
+00:02:52.020 --> 00:02:53.900
+que nós temos
+
+39
+00:02:53.900 --> 00:02:55.900
+aqui dentro da máquina virtual, tá? Dentro
+
+40
+00:02:55.900 --> 00:02:57.820
+do, aqui no portal, nós
+
+41
+00:02:57.820 --> 00:02:59.720
+podemos acessar Network Settings
+
+42
+00:02:59.720 --> 00:03:01.640
+e aqui nós podemos ver
+
+43
+00:03:01.640 --> 00:03:03.980
+qual é o Security Group associado
+
+44
+00:03:03.980 --> 00:03:07.620
+a essa máquina virtual, que na verdade está associada à interface de rede.
+
+45
+00:03:08.380 --> 00:03:17.580
+Bom, nós temos aqui, você já pode observar que existem algumas regras, existem três regras por padrão aqui nas Inbound Port Rules,
+
+46
+00:03:18.120 --> 00:03:25.760
+que são a permissão de comunicação dentro da virtual dentro da virtual Network melhor dizendo tá então dentro da rede
+
+47
+00:03:25.760 --> 00:03:33.500
+nós podemos receber ali a qualquer acesso com recursos que estão dentro da mesma rede nós temos
+
+48
+00:03:33.500 --> 00:03:38.900
+também a permissão de acesso a partir de qualquer load balancer aqui no é já então qualquer load
+
+49
+00:03:38.900 --> 00:03:45.940
+balancer em qualquer virtual Network pode acessar os nossos recursos, beleza? E nós temos por fim, caso as regras
+
+50
+00:03:45.940 --> 00:03:47.480
+anteriores elas não sejam
+
+51
+00:03:47.480 --> 00:03:50.100
+verdadeiras, caso
+
+52
+00:03:50.100 --> 00:03:52.020
+a tentativa de comunicação não se
+
+53
+00:03:52.020 --> 00:03:53.680
+encaixe em nenhuma dessas regras aqui,
+
+54
+00:03:54.260 --> 00:03:54.980
+aí o nosso
+
+55
+00:03:54.980 --> 00:03:57.960
+tráfego, o nosso acesso
+
+56
+00:03:57.960 --> 00:04:00.080
+será negado, não será permitido
+
+57
+00:04:00.080 --> 00:04:01.880
+porque a última regra aqui é
+
+58
+00:04:01.880 --> 00:04:03.860
+deny all, nós temos em todas
+
+59
+00:04:03.860 --> 00:04:12.620
+as portas, em todos os protocolos, a partir de qualquer lugar, para qualquer lugar, nós temos aqui um deny, certo?
+
+60
+00:04:12.700 --> 00:04:16.340
+As demais regras aqui são de allow, nós temos o action aqui como allow.
+
+61
+00:04:16.680 --> 00:04:29.880
+Agora, nós temos uma outra regra, que é a regra 300, que é para permissão de acesso SSH. No momento que nós criamos a nossa máquina virtual, nós dissemos ali que nós queríamos acesso a partir de qualquer lugar à porta 22
+
+62
+00:04:29.880 --> 00:04:35.100
+e é por isso que ele adicionou essa regra aqui, ele associou uma prioridade 300,
+
+63
+00:04:35.520 --> 00:04:40.040
+o que significa que essa regra tem prioridade em relação às demais.
+
+64
+00:04:40.260 --> 00:04:42.900
+Então, quanto menor o número da prioridade,
+
+65
+00:04:43.540 --> 00:04:48.040
+antes essa regra será calculada, será verificada.
+
+66
+00:04:48.120 --> 00:04:53.540
+Se nós tivéssemos aqui uma regra 200, essa regra 200 seria verificada antes.
+
+67
+00:04:53.780 --> 00:05:04.740
+Então, quando nós tentamos acessar a porta 22, tentamos estabelecer uma comunicação de SSH com a nossa máquina virtual,
+
+68
+00:05:01.620 --> 00:05:04.260
+estabelecer uma comunicação de SSH com a nossa máquina
+
+69
+00:05:04.260 --> 00:05:06.160
+virtual, apesar de nós termos
+
+70
+00:05:06.160 --> 00:05:08.020
+aqui um deny all inbound
+
+71
+00:05:08.020 --> 00:05:09.980
+nós temos antes disso uma regra
+
+72
+00:05:09.980 --> 00:05:11.800
+que permite essa comunicação
+
+73
+00:05:11.800 --> 00:05:14.240
+e é por isso que nós não temos nenhum problema
+
+74
+00:05:14.240 --> 00:05:16.000
+temos algo semelhante também
+
+75
+00:05:16.000 --> 00:05:17.940
+com a comunicação outbound
+
+76
+00:05:17.940 --> 00:05:19.620
+que é de dentro para fora
+
+77
+00:05:19.620 --> 00:05:21.460
+aqui nós permitimos acesso
+
+78
+00:05:21.460 --> 00:05:23.680
+para qualquer recurso
+
+79
+00:05:23.680 --> 00:05:24.660
+dentro da nossa
+
+80
+00:05:24.660 --> 00:05:26.560
+rede virtual, melhor dizendo nós permitimos acesso para qualquer recurso dentro da nossa rede virtual,
+
+81
+00:05:26.660 --> 00:05:29.700
+melhor dizendo, nós permitimos acesso também à internet,
+
+82
+00:05:29.840 --> 00:05:33.440
+lembrando outbound access somente, ou seja, só de dentro para fora,
+
+83
+00:05:33.740 --> 00:05:35.800
+e depois nós negamos tudo, certo?
+
+84
+00:05:36.200 --> 00:05:39.120
+Então temos aqui as regras padrões.
+
+85
+00:05:39.120 --> 00:05:42.600
+Agora se nós acessarmos a nossa máquina, vamos acessar aqui VM1,
+
+86
+00:05:42.660 --> 00:05:45.220
+já estou, já havia acessado aqui vem
+
+87
+00:05:45.220 --> 00:05:52.900
+um algo interessante é o seguinte nós podemos fazer um ping aqui em vm2 eu estou na vm1 vou
+
+88
+00:05:52.900 --> 00:05:58.480
+fazer um ping vem dois e beleza nós já temos a resolução de nome então para as máquinas virtuais
+
+89
+00:05:58.480 --> 00:06:05.980
+dentro da mesma rede nós já temos aí por padrão a resolução de nomes, tá? Então o nome que nós demos pra máquina virtual
+
+90
+00:06:05.980 --> 00:06:08.320
+nós podemos utilizar aqui e ele já resolve
+
+91
+00:06:08.320 --> 00:06:10.380
+pra o nosso IP, o IP privado
+
+92
+00:06:10.380 --> 00:06:12.540
+né, 10.0.1.4
+
+93
+00:06:12.540 --> 00:06:14.160
+certo? Então já
+
+94
+00:06:14.160 --> 00:06:16.140
+vimos aqui que nós temos acesso, agora nós
+
+95
+00:06:16.140 --> 00:06:18.100
+podemos testar especificamente uma
+
+96
+00:06:18.100 --> 00:06:20.260
+porta, tá? A única porta da nossa máquina virtual
+
+97
+00:06:20.260 --> 00:06:21.500
+que está aberta é a porta 22
+
+98
+00:06:21.500 --> 00:06:26.080
+pra permitir acesso SSH. Não faz sentido nós testarmos a porta 80
+
+99
+00:06:26.080 --> 00:06:28.060
+porque a nossa VM
+
+100
+00:06:28.060 --> 00:06:30.040
+de fato não tem um Nginx,
+
+101
+00:06:30.080 --> 00:06:31.860
+não está rodando nenhum servidor ali, então
+
+102
+00:06:31.860 --> 00:06:34.080
+a nossa VM não está
+
+103
+00:06:34.080 --> 00:06:35.940
+escutando na porta 80. Então nós vamos
+
+104
+00:06:35.940 --> 00:06:37.080
+testar na porta 22,
+
+105
+00:06:37.780 --> 00:06:39.240
+utilizando aqui esse comando
+
+106
+00:06:39.240 --> 00:06:42.000
+nczzc
+
+107
+00:06:42.780 --> 00:06:43.520
+ou zv,
+
+108
+00:06:43.640 --> 00:06:48.060
+se eu não me engano, vamos acessar aqui VM2 e 22.
+
+109
+00:06:48.620 --> 00:06:52.740
+E aqui nós vemos uma comunicação estabelecida com sucesso na porta 22, ou seja,
+
+110
+00:06:53.280 --> 00:06:57.800
+é permitido nós acessarmos a partir dessa VM a VM2 na porta 22,
+
+111
+00:06:57.800 --> 00:07:02.540
+mas isso não é surpresa porque até a partir da internet é possível nós fazermos isso.
+
+112
+00:07:02.720 --> 00:07:05.580
+Agora vamos simular um cenário em que nós queremos
+
+113
+00:07:05.580 --> 00:07:14.280
+bloquear o acesso SSH de qualquer máquina dentro da nossa subnet1 as máquinas da subnet2 tá então
+
+114
+00:07:14.280 --> 00:07:20.880
+que nós podemos fazer o seguinte na verdade não as não na subnet de fato mas nós vamos criar aqui
+
+115
+00:07:20.880 --> 00:07:27.240
+essa regra dentro da da própria interface de rede da VM2 nós faremos o seguinte vamos criar aqui essa regra dentro da própria interface de rede da VM2. Nós faremos o seguinte, vamos
+
+116
+00:07:27.240 --> 00:07:33.940
+criar aqui uma port rule, vamos criar um embalde port rule, tá? E que o nosso source vai ser
+
+117
+00:07:33.940 --> 00:07:40.540
+ip addresses, porque nós queremos estabelecer somente a subnet1 e caso você não se lembre,
+
+118
+00:07:41.100 --> 00:07:45.600
+subnet1, o endereçamento de IPs que nós temos é
+
+119
+00:07:45.600 --> 00:07:47.900
+10.0.0.0 barra 24.
+
+120
+00:07:48.440 --> 00:07:49.860
+Então vai dar exatamente o match
+
+121
+00:07:49.860 --> 00:07:51.900
+com a nossa subnet 1.
+
+122
+00:07:52.360 --> 00:07:53.800
+Aqui nós vamos ter source, part,
+
+123
+00:07:53.880 --> 00:07:56.020
+range, nós vamos deixar aqui como todas as portas
+
+124
+00:07:56.020 --> 00:07:58.100
+de origem, tá? Para destino
+
+125
+00:07:58.100 --> 00:07:59.900
+nós vamos estabelecer
+
+126
+00:07:59.900 --> 00:08:01.820
+aqui, pode ser N, porque
+
+127
+00:08:01.820 --> 00:08:05.600
+esse security group está associado somente a essa máquina, então não vai fazer muita diferença
+
+128
+00:08:05.600 --> 00:08:08.000
+nós colocarmos aqui o IP ou alguma coisa do tipo, tá?
+
+129
+00:08:08.740 --> 00:08:09.920
+Esse service aqui,
+
+130
+00:08:10.520 --> 00:08:11.400
+nós vamos colocar
+
+131
+00:08:11.400 --> 00:08:13.820
+SSH, então nós estamos testando
+
+132
+00:08:13.820 --> 00:08:15.780
+aqui na porta 22, então vamos deixar SSH
+
+133
+00:08:15.780 --> 00:08:17.940
+e o nosso action
+
+134
+00:08:17.940 --> 00:08:19.680
+será deny agora, nós vamos
+
+135
+00:08:19.680 --> 00:08:21.440
+colocar deny, porém
+
+136
+00:08:21.440 --> 00:08:23.700
+eu vou deixar a prioridade como
+
+137
+00:08:23.700 --> 00:08:26.140
+310, tá? vou deixar dessa forma aqui
+
+138
+00:08:26.140 --> 00:08:28.340
+E eu vou colocar o nome como sendo
+
+139
+00:08:28.340 --> 00:08:30.240
+Deny SSH
+
+140
+00:08:30.240 --> 00:08:31.940
+From subnet
+
+141
+00:08:31.940 --> 00:08:33.240
+1
+
+142
+00:08:33.240 --> 00:08:36.640
+Então, agora supostamente
+
+143
+00:08:36.640 --> 00:08:38.060
+Se nós tivéssemos feito
+
+144
+00:08:38.060 --> 00:08:40.040
+Tudo correto aqui, nós não
+
+145
+00:08:40.040 --> 00:08:42.040
+Poderíamos nos comunicar
+
+146
+00:08:42.040 --> 00:08:44.320
+Mais com a nossa VM2
+
+147
+00:08:44.320 --> 00:08:45.960
+A partir da porta 22, tá?
+
+148
+00:08:46.140 --> 00:08:47.980
+Tentando acessar a porta 22 porque
+
+149
+00:08:47.980 --> 00:08:49.520
+nós estamos na subnet 1.
+
+150
+00:08:50.020 --> 00:08:52.120
+Mas vamos verificar aqui o que acontece e nós
+
+151
+00:08:52.120 --> 00:08:54.240
+temos que a comunicação aconteceu
+
+152
+00:08:54.240 --> 00:08:56.160
+com sucesso. Por quê? Por causa da
+
+153
+00:08:56.160 --> 00:08:58.100
+prioridade. Então, provavelmente você
+
+154
+00:08:58.100 --> 00:08:59.760
+inclusive já percebeu isso,
+
+155
+00:09:00.200 --> 00:09:01.700
+mas a regra
+
+156
+00:09:01.700 --> 00:09:04.260
+que permite a comunicação
+
+157
+00:09:04.260 --> 00:09:07.740
+ela tem uma prioridade maior do que a regra que não permite.
+
+158
+00:09:08.000 --> 00:09:09.920
+Nós colocamos aqui 310.
+
+159
+00:09:10.320 --> 00:09:16.780
+Então, se eu editar essa regra e mudar a prioridade para 200, por exemplo, vou salvar aqui.
+
+160
+00:09:17.580 --> 00:09:20.100
+Vamos aguardar que a regra seja atualizada.
+
+161
+00:09:20.580 --> 00:09:31.700
+Agora, a regra que nega o acesso tem prioridade e se nós tentarmos agora fazer aqui o acesso, nós verificaremos que não é bem sucedido, tá?
+
+162
+00:09:31.860 --> 00:09:37.360
+Então ele fica travado aqui porque ele não pôde mais estabelecer a comunicação, beleza?
+
+163
+00:09:37.660 --> 00:09:42.840
+Eu acho que agora já ficou claro aí como funciona um security group.
+
+164
+00:09:42.380 --> 00:09:44.520
+funciona um security group. Evidentemente nós bloqueamos
+
+165
+00:09:44.520 --> 00:09:46.600
+o acesso somente a partir
+
+166
+00:09:46.600 --> 00:09:48.440
+da nossa subnet, mas se nós
+
+167
+00:09:48.440 --> 00:09:50.380
+tentarmos acessar a partir da internet, então
+
+168
+00:09:50.380 --> 00:09:51.760
+vamos abrir aqui uma nova janela.
+
+169
+00:09:52.460 --> 00:09:54.500
+Deixa eu só pegar o IP público
+
+170
+00:09:54.500 --> 00:09:56.720
+dessa máquina. Beleza.
+
+171
+00:09:57.300 --> 00:09:58.940
+E eu vou tentar acessar a partir
+
+172
+00:09:58.940 --> 00:10:00.680
+da minha máquina, tá? A partir da minha
+
+173
+00:10:00.680 --> 00:10:02.120
+máquina local, então a comunicação
+
+174
+00:10:02.120 --> 00:10:04.700
+deverá ser feita pela internet. SSH
+
+175
+00:10:04.700 --> 00:10:05.900
+vou colocar aqui
+
+176
+00:10:05.900 --> 00:10:07.340
+o usuário que é o mesmo
+
+177
+00:10:07.340 --> 00:10:09.620
+beleza, e aqui
+
+178
+00:10:09.620 --> 00:10:11.160
+aparentemente nenhum problema né
+
+179
+00:10:11.160 --> 00:10:13.620
+vou colocar aqui minha senha
+
+180
+00:10:13.620 --> 00:10:14.740
+1234
+
+181
+00:10:14.740 --> 00:10:17.620
+fiz
+
+182
+00:10:17.620 --> 00:10:19.880
+a conexão sem nenhum problema
+
+183
+00:10:19.880 --> 00:10:21.800
+acessei VM2 a partir da internet
+
+184
+00:10:21.800 --> 00:10:23.280
+o que não é possível
+
+185
+00:10:23.280 --> 00:10:26.180
+a partir da nossa VM1
+
+186
+00:10:26.180 --> 00:10:27.280
+que está lá na subnet1.
+
+187
+00:10:27.980 --> 00:10:28.380
+Beleza?
+
+188
+00:10:28.780 --> 00:10:30.780
+Agora, para nós finalizarmos,
+
+189
+00:10:30.900 --> 00:10:32.240
+vamos excluir todos os nossos recursos.
+
+190
+00:10:32.440 --> 00:10:34.740
+Acabou que eu não mostrei como nós excluímos os recursos,
+
+191
+00:10:35.320 --> 00:10:37.300
+mas não tem nenhum segredo.
+
+192
+00:10:37.740 --> 00:10:40.200
+Os resource groups nos ajudam bastante
+
+193
+00:10:40.200 --> 00:10:42.720
+quando nós queremos excluir os recursos.
+
+194
+00:10:43.000 --> 00:10:46.380
+Como eu coloquei tudo aqui dentro de teste-rg,
+
+195
+00:10:46.940 --> 00:10:48.400
+basta eu acessar o resource group,
+
+196
+00:10:48.520 --> 00:10:51.640
+você verá uma listagem de todos os recursos que estão aqui
+
+197
+00:10:51.640 --> 00:10:54.060
+e você pode excluir o resource group.
+
+198
+00:10:54.540 --> 00:10:58.160
+Ele vai pedir para você confirmar aqui o nome do resource group
+
+199
+00:10:58.160 --> 00:11:00.860
+e eu vou só selecionar aqui Apply, Force, Delete, né?
+
+200
+00:11:00.860 --> 00:11:04.440
+Para as máquinas virtuais e vou dar um Delete.
+
+201
+00:11:05.220 --> 00:11:08.340
+E agora basta nós esperarmos que todos os recursos sejam excluídos.
+
+202
+00:11:08.800 --> 00:11:09.160
+Beleza?
+
+203
+00:11:09.600 --> 00:11:13.440
+Eu espero que você tenha gostado dessa introdução, desse overview do Azure,
+
+204
+00:11:13.780 --> 00:11:15.400
+e vejo você na nossa próxima aula.
+

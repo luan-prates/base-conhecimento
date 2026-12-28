@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gera os Markdown dos cursos da Full Cycle. Um curso.json ao lado do mapa muda nome, prefixo e índice. Uso: python3 gerar.py <mapa.json> <pasta de saída>
-Baixa só as legendas que ainda não estão em _legendas-originais."""
+Baixa só as legendas que ainda não estão em _legendas-originais; com SEM_BAIXAR=1, não baixa nada."""
 import json,re,sys,os,time,html,unicodedata,urllib.request,urllib.error
 from concurrent.futures import ThreadPoolExecutor
 MAPA,OUT=sys.argv[1:3]
@@ -39,6 +39,7 @@ def paras(c):
     if buf: out.append((ini,' '.join(buf)))
     return out
 def get(u):
+    if os.environ.get('SEM_BAIXAR'): raise OSError('download desligado')
     for k in range(4):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30).read(8_000_000).decode('utf-8-sig','replace')
         except urllib.error.HTTPError as e:
@@ -86,6 +87,7 @@ for di,d in enumerate(ds,1):
             jobs.append((d,m,a))
 hosts={}
 for lib in {a['lib'] for _,_,a in jobs if a['vid']}:
+    if os.environ.get('SEM_BAIXAR'): hosts[lib]=''; continue
     v=next(a['vid'] for _,_,a in jobs if a['lib']==lib)
     hosts[lib]=re.search(r'https://(vz-[0-9a-z-]+\.b-cdn\.net)/',get(f'https://player.mediadelivery.net/embed/{lib}/{v}'))[1]
 print('hosts',hosts,flush=True)
@@ -110,7 +112,7 @@ pend=[]
 for i,(d,m,a) in enumerate(jobs):
     ant=jobs[i-1] if i and jobs[i-1][0] is d else None; prox=jobs[i+1] if i+1<len(jobs) and jobs[i+1][0] is d else None
     fim=a['cues'][-1][1] if a['cues'] else 0
-    a['parcial']=bool(a['cues'] and a['s']-fim>120 and fim/a['s']<.9)
+    a['parcial']=bool(a['cues'] and a['s']-fim>20 and fim/a['s']<.9)
     a['st']='material' if not a['vid'] else 'parcial' if a['parcial'] else 'transcrita' if a['cues'] else 'pendente'
     if a['st'] in ('parcial','pendente'): pend.append((d,m,a))
     nav=' · '.join(([('← '+link(ant[2],f"../{ant[1]['dir']}/"))] if ant else [])+([link(prox[2],f"../{prox[1]['dir']}/")+' →'] if prox else []))

@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.040
+Olá pessoal, tudo bem? Agora que você entendeu a dinâmica de como que as
+
+2
+00:00:05.040 --> 00:00:10.320
+coisas funcionam no Kafka Connect, a gente vai começar a ir um pouco mais a
+
+3
+00:00:10.320 --> 00:00:16.560
+fundo e entender como que o Kafka Connect funciona de forma geral. É muito
+
+4
+00:00:16.560 --> 00:00:20.920
+interessante a gente entender todas as ideias dos conectores, mas como que essa
+
+5
+00:00:20.920 --> 00:00:26.360
+parada funciona, legal? Então, por conta disso, agora a gente vai falar sobre
+
+6
+00:00:26.360 --> 00:00:32.320
+Standalone Workers, para que serve essa parada, como que ela funciona e
+
+7
+00:00:32.320 --> 00:00:37.760
+por que que isso é interessante a gente entender. Vamos lá, vamos imaginar que o
+
+8
+00:00:37.760 --> 00:00:44.480
+Kafka Connect é formado através de workers. O que são workers no final das
+
+9
+00:00:44.480 --> 00:00:51.200
+contas? São uma máquina, basicamente é isso, é um node. Lembra que no Kafka a
+
+10
+00:00:51.200 --> 00:00:58.800
+gente tem os nossos brokers, no nosso Kafka Connect a gente tem os workers, e a
+
+11
+00:00:58.800 --> 00:01:03.800
+gente tem um tipo de worker que a gente chama de Standalone, ou seja, é
+
+12
+00:01:03.800 --> 00:01:10.240
+apenas um worker, e esse cara aí ele vai ser responsável por executar as tarefas
+
+13
+00:01:10.240 --> 00:01:13.640
+que a gente está precisando rodar. Então como é que funciona?
+
+14
+00:01:13.640 --> 00:01:17.280
+Vamos imaginar aqui que eu tenho um conector A, vamos imaginar que esse
+
+15
+00:01:17.280 --> 00:01:25.080
+conector A, ele vai pegar o que? Ele vai rodar uma tarefa, a tarefa número 1, por
+
+16
+00:01:25.080 --> 00:01:30.720
+exemplo, para ficar pegando os dados do MySQL e guardando no Kafka, legal?
+
+17
+00:01:30.720 --> 00:01:35.920
+Então esse aí é o nosso conector. Então o que acontece? Eu tenho o meu
+
+18
+00:01:35.920 --> 00:01:44.520
+worker, legal? Eu tenho o meu conector e a gente tem uma tarefa, a tarefa é o
+
+19
+00:01:44.520 --> 00:01:51.520
+processo que fica rodando ali no nosso worker, pra ficar usando o conector pra
+
+20
+00:01:51.520 --> 00:01:56.360
+pegar os dados e jogar no Kafka, ou pegar os dados que estão no Kafka e jogar num
+
+21
+00:01:56.360 --> 00:02:01.760
+outro lugar, legal? O grande ponto é que eu tenho um worker e eu tenho o que? A
+
+22
+00:02:01.760 --> 00:02:05.920
+minha tarefa, e essa tarefa é um ponto extremamente importante, porque às vezes
+
+23
+00:02:05.920 --> 00:02:10.260
+você pode ter algum erro, ela pode parar, então você tem que entender como que
+
+24
+00:02:10.260 --> 00:02:15.940
+essas tarefas funcionam, e o mais bacana de tudo é que eu posso fazer com que
+
+25
+00:02:15.940 --> 00:02:21.740
+essa tarefa, dentro desse worker, possa mover mais de uma, eu não preciso ter
+
+26
+00:02:21.740 --> 00:02:26.780
+uma tarefa por worker, então eu posso ter um outro conector rodando uma outra
+
+27
+00:02:26.780 --> 00:02:32.300
+tarefa ali pra mim e em paralelo, então olha só que bacana.
+
+28
+00:02:32.300 --> 00:02:36.620
+Então vamos imaginar que eu tenho dois sistemas totalmente diferentes, uma coisa
+
+29
+00:02:36.620 --> 00:02:39.980
+não tem nada a ver com a outra, eu quero utilizar aqui um worker do Kafka
+
+30
+00:02:40.020 --> 00:02:43.620
+Connect, pra esses caras ficarem trabalhando e pegando os dados e tudo
+
+31
+00:02:43.620 --> 00:02:46.300
+mais, tem nenhum problema, eles rodam ali em
+
+32
+00:02:46.300 --> 00:02:50.220
+paralelo, vai funcionar bonitão e tudo mais,
+
+33
+00:02:50.220 --> 00:02:56.660
+legal? Então essa que é a nossa ideia aí de stand-alone workers, legal? Agora a
+
+34
+00:02:56.660 --> 00:03:01.300
+gente tem um outro tipo de worker, quando a gente está trabalhando também com
+
+35
+00:03:01.300 --> 00:03:07.140
+Kafka Connect, que a gente chama de workers distribuídos, como assim
+
+36
+00:03:07.180 --> 00:03:13.900
+workers distribuídos? Vamos entender o seguinte, a gente nesse caso, quando a
+
+37
+00:03:13.900 --> 00:03:17.380
+gente está falando de workers distribuídos, a gente acaba falando que
+
+38
+00:03:17.380 --> 00:03:22.660
+esse camarada ele vai trabalhar num cluster, então vamos imaginar o
+
+39
+00:03:22.660 --> 00:03:28.380
+seguinte, vou imaginar que eu tenho um worker 1, um worker 2, um worker 3, tenho três
+
+40
+00:03:28.380 --> 00:03:35.100
+máquinas ali rodando, e eu quero que essas máquinas elas se ajudem a processar as
+
+41
+00:03:35.100 --> 00:03:41.020
+tarefas que a gente tem, às vezes a gente tem uma tarefa que ela precisa
+
+42
+00:03:41.020 --> 00:03:47.660
+ficar lendo, por exemplo, de três partições, então a gente já sabe que na
+
+43
+00:03:47.660 --> 00:03:51.900
+prática, essas três partições dentro de um
+
+44
+00:03:51.900 --> 00:03:58.620
+tópico, a gente tem um client que lê essas partições, e se eu tenho apenas um
+
+45
+00:03:58.620 --> 00:04:03.300
+client, um consumidor, por exemplo, ele vai ter que ler de três partições, então
+
+46
+00:04:03.300 --> 00:04:08.060
+vai demorar um pouco mais, lembra, se eu tiver três consumidores, cada consumidor
+
+47
+00:04:08.060 --> 00:04:13.460
+vai ler de uma partição, por exemplo, então o que acontece aqui pra
+
+48
+00:04:13.460 --> 00:04:20.460
+gente? Quando nós temos mais de um worker, e esses workers estão dentro do
+
+49
+00:04:20.460 --> 00:04:24.660
+mesmo grupo, então quando a gente vai configurar o Kafka Connect, o que a gente
+
+50
+00:04:24.660 --> 00:04:29.660
+faz? A gente configura esse cara e tem um parâmetro lá que a gente chama de
+
+51
+00:04:29.660 --> 00:04:34.340
+group ID, esse grupo ID, o que a gente fala? A gente fala que esses workers
+
+52
+00:04:34.340 --> 00:04:40.620
+estão dentro do mesmo grupo, então eles vão, entre aspas, dividir essas tarefas
+
+53
+00:04:40.620 --> 00:04:45.380
+para que a gente consiga processar essas informações mais rapidamente, então, por
+
+54
+00:04:45.380 --> 00:04:50.340
+exemplo, aqui eu tenho um conector A, que eu tenho a minha tarefa número 1, e
+
+55
+00:04:50.340 --> 00:04:58.020
+esse conector A, ele está fazendo o que? Lendo a partição 1 de um tópico, aí eu
+
+56
+00:04:58.020 --> 00:05:04.500
+tenho um conector A, o mesmo conector, eu tenho a tarefa 2, que está rodando nesse
+
+57
+00:05:04.500 --> 00:05:10.020
+outro worker, que vai ler a partição 2, e eu tenho um outro cara que vai ler a
+
+58
+00:05:10.020 --> 00:05:14.780
+partição 3, então vamos imaginar que eu tenho um tópico com muita informação, eu
+
+59
+00:05:14.780 --> 00:05:18.980
+preciso processar essas informações, ou seja, gravar um banco de dados, ou fazer
+
+60
+00:05:18.980 --> 00:05:23.580
+qualquer coisa desse tipo com o Kafka Connect, mas o que acontece? Se eu tiver
+
+61
+00:05:23.580 --> 00:05:29.500
+três tarefas, cada tarefa dessa, o que ela vai fazer? Ela vai trabalhar com uma
+
+62
+00:05:29.500 --> 00:05:34.500
+partição diferente, mas o mais bacana é que essa tarefa, ela não precisa estar no
+
+63
+00:05:34.500 --> 00:05:39.660
+mesmo worker, ela pode estar em workers distribuídos, então, quando eu estou
+
+64
+00:05:39.660 --> 00:05:46.620
+trabalhando dessa forma, o Kafka Connect, ele sabe que
+
+65
+00:05:46.620 --> 00:05:52.380
+esses workers estão no mesmo grupo, logo eles formam um cluster de Kafka Connect,
+
+66
+00:05:52.380 --> 00:05:58.420
+e eles se organizam para falar, olha, você lê nessa tarefa, dessa partição, você lê
+
+67
+00:05:58.420 --> 00:06:03.020
+dessa outra partição, você lê dessa outra partição, e eles começam a
+
+68
+00:06:03.020 --> 00:06:07.580
+trabalhar, então garante que, por exemplo, um worker não vai querer ler da mesma
+
+69
+00:06:07.580 --> 00:06:11.300
+partição que o outro worker está lendo, porque eles sabem que eles estão no mesmo
+
+70
+00:06:11.300 --> 00:06:17.540
+grupo, então será bem parecido com um consumer group, porque eles estão ali, e
+
+71
+00:06:17.540 --> 00:06:21.820
+muitas vezes a gente pode ter algo do tipo, eu tenho um conector B, tenho uma
+
+72
+00:06:21.820 --> 00:06:27.100
+tarefa 1, que eu vou ler da partição 1 e 2, o conector B, na tarefa 2, eu vou ler a
+
+73
+00:06:27.100 --> 00:06:31.540
+partição 3 e 4, e o outro conector, eu vou ler apenas a partição 5,
+
+74
+00:06:31.540 --> 00:06:38.980
+então nesse caso aqui, a gente não vai ter a melhor da performance, porque a
+
+75
+00:06:38.980 --> 00:06:43.220
+gente vai ter ali, vamos dizer, duas partições lendo para o mesmo worker, o mais
+
+76
+00:06:43.220 --> 00:06:47.820
+bacana é quando a gente tem essa parada mais distribuída ainda, mas não tem
+
+77
+00:06:47.820 --> 00:06:54.060
+problema, o porquê? Porque um worker, eu posso ter diversas tarefas, e se esse worker
+
+78
+00:06:54.060 --> 00:07:00.660
+tiver recursos computacionais, isso aí vai rolar numa boa também ali
+
+79
+00:07:00.660 --> 00:07:05.700
+pra gente, o importante é você conseguir entender nesse momento, que quando a
+
+80
+00:07:05.700 --> 00:07:11.220
+gente está trabalhando ali com o Kafka Connect, a gente consegue conectar
+
+81
+00:07:11.220 --> 00:07:17.180
+diversos workers, esses caras rodam as tarefas, e essas tarefas aqui funcionando
+
+82
+00:07:17.220 --> 00:07:23.660
+para a gente, está tudo bem, eles conseguem trabalhar com todo esse
+
+83
+00:07:23.660 --> 00:07:28.580
+processamento, de organizar as partições e tudo mais, legal? Então, isso que eu
+
+84
+00:07:28.580 --> 00:07:31.460
+queria falar com vocês agora, tem mais coisa pela frente,
+
+85
+00:07:31.460 --> 00:07:35.260
+então, até o nosso próximo vídeo!
+

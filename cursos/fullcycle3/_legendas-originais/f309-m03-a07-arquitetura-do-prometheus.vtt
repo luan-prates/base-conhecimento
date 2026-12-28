@@ -1,0 +1,574 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.680
+Olá pessoal, tudo bem? No vídeo anterior a gente fechou um pouco essa ideia da
+
+2
+00:00:06.680 --> 00:00:11.640
+dinâmica de como que ele trabalha. Agora eu queria tocar um pouco no
+
+3
+00:00:11.640 --> 00:00:19.280
+assunto pra vocês de como que é a ideia geral da arquitetura do Prometheus.
+
+4
+00:00:19.280 --> 00:00:23.440
+Então vamos falar um pouco desse assunto para que você consiga entender um pouco
+
+5
+00:00:23.440 --> 00:00:27.960
+melhor. Então vamos falar sobre a arquitetura e como que ele trabalha de
+
+6
+00:00:27.960 --> 00:00:32.400
+forma geral. Então o negócio é o seguinte, só pra você saber e deixar muito claro e dar os
+
+7
+00:00:32.400 --> 00:00:37.480
+créditos aqui, essa é uma imagem que tem inclusive no site do Prometheus onde
+
+8
+00:00:37.480 --> 00:00:42.200
+eles usam para mostrar como é que funciona a arquitetura ali de toda a
+
+9
+00:00:42.200 --> 00:00:45.400
+aplicação. Então algo que é importante você
+
+10
+00:00:45.400 --> 00:00:50.280
+entender é que o Prometheus tem algo que a gente chama de Prometheus Server.
+
+11
+00:00:50.280 --> 00:00:55.760
+O que é o Prometheus Server? Para que ele funciona? O Prometheus Server é
+
+12
+00:00:55.760 --> 00:01:01.320
+separado em três principais componentes. Um componente é o que está aí no meio, que é o
+
+13
+00:01:01.320 --> 00:01:08.000
+TSDB. O que é TSDB? Significa Time Series Database.
+
+14
+00:01:08.000 --> 00:01:15.080
+Esse Time Series Database é basicamente um componente onde ele faz o processo de
+
+15
+00:01:15.080 --> 00:01:21.080
+armazenamento das informações no formato de séries.
+
+16
+00:01:21.080 --> 00:01:26.040
+Então ele é muito rápido para as consultas porque ele trabalha exatamente
+
+17
+00:01:26.040 --> 00:01:30.440
+já num processo de Time Series Database.
+
+18
+00:01:30.440 --> 00:01:34.720
+Ou seja, isso faz com que ele seja mais rápido que bancos de dados tradicionais
+
+19
+00:01:34.720 --> 00:01:41.320
+ou muitas vezes ele resolve problemas específicos. Por que eu estou
+
+20
+00:01:41.320 --> 00:01:45.680
+dizendo isso? Porque quando a gente está trabalhando com métricas, basicamente a
+
+21
+00:01:45.800 --> 00:01:52.200
+gente tem a informação baseado no tempo que essa informação foi coletada e com
+
+22
+00:01:52.200 --> 00:01:58.240
+isso a gente consegue fazer as perguntas certas e como que ele consegue fazer
+
+23
+00:01:58.240 --> 00:02:03.520
+essa consulta quando a gente pergunta pra ele. Essa que é uma ideia principal.
+
+24
+00:02:03.520 --> 00:02:08.640
+Ele vai guardar essa informação de notes e a gente consegue ter a
+
+25
+00:02:08.640 --> 00:02:12.960
+informação persistida. Ele tem um formato que ele acaba
+
+26
+00:02:12.960 --> 00:02:17.640
+criando umas pastas, ele consegue criar code data, hot data e tudo mais.
+
+27
+00:02:17.640 --> 00:02:22.720
+Uma outra informação super importante aqui que você vai se ligar é que ele tem
+
+28
+00:02:22.720 --> 00:02:27.960
+um componente de retrieval. O que isso basicamente faz? É o componente que
+
+29
+00:02:27.960 --> 00:02:34.960
+vai receber essas informações que ele vai coletar e jogar no banco de dados do
+
+30
+00:02:34.960 --> 00:02:38.040
+Prometheus. Então a gente tem o componente de
+
+31
+00:02:38.040 --> 00:02:42.160
+retrieval que é o camarada que orquestra todo esse processo de
+
+32
+00:02:42.160 --> 00:02:47.320
+recebimento e você vai ver de onde que esse processo de recebimento é
+
+33
+00:02:47.320 --> 00:02:53.040
+orquestrado. E uma outra coisa que eu imagino que você já deve ter ligado, ele
+
+34
+00:02:53.040 --> 00:02:59.840
+também possui um HTTP server. Ou seja, ele tem um servidor HTTP que
+
+35
+00:02:59.840 --> 00:03:05.160
+fica ligado aonde inclusive, olha que muito louco, ele mesmo consegue se
+
+36
+00:03:05.160 --> 00:03:08.360
+monitorar. Ou seja, ele consegue fazer o acesso e
+
+37
+00:03:08.360 --> 00:03:14.400
+bater no próprio servidor HTTP. Legal? Então olha só que bacana essa que é a
+
+38
+00:03:14.400 --> 00:03:20.360
+ideia principal da arquitetura do Prometheus. Porém, ele tem mais
+
+39
+00:03:20.360 --> 00:03:25.360
+componentes que compõem essa arquitetura. Vamos entender um pouquinho melhor.
+
+40
+00:03:25.360 --> 00:03:31.280
+O grande ponto é que eu não sei se você já se ligou, mas quando eu falei pra
+
+41
+00:03:31.280 --> 00:03:34.880
+vocês que o Prometheus monitora as nossas aplicações,
+
+42
+00:03:34.880 --> 00:03:40.680
+o que acontece aí no final das contas? A gente tem que falar pra ele quais
+
+43
+00:03:40.680 --> 00:03:45.440
+aplicações ele tem que monitorar. Então eu passo o nome da aplicação, eu passo o
+
+44
+00:03:45.440 --> 00:03:49.640
+URL, eu falo em quanto tempo ele vai monitorar e aí ele vai pegando
+
+45
+00:03:49.640 --> 00:03:55.000
+essas informações. Mas a gente tem que pensar o seguinte, e quando essas
+
+46
+00:03:55.000 --> 00:03:59.920
+informações e os serviços que ele tem que monitorar são dinâmicos?
+
+47
+00:04:00.360 --> 00:04:06.280
+E quando, por exemplo, a gente pode ter um auto-scaling, que uma hora a gente tem mais
+
+48
+00:04:06.280 --> 00:04:11.080
+computadores para monitorar, uma hora a gente tem menos. O serviço é o mesmo, mas tem
+
+49
+00:04:11.080 --> 00:04:15.280
+diversas máquinas por trás desse serviço. Então ele tem que bater em todas essas
+
+50
+00:04:15.280 --> 00:04:18.040
+máquinas. A gente precisa deixar tudo isso de
+
+51
+00:04:18.040 --> 00:04:23.000
+forma mais dinâmica. E é por conta disso que o Prometheus
+
+52
+00:04:23.000 --> 00:04:28.280
+ele também consegue se conectar e falar com os serviços de descoberta,
+
+53
+00:04:28.400 --> 00:04:35.360
+os famosos service discoverers, para que ele consiga monitorar e entender todas as
+
+54
+00:04:35.360 --> 00:04:40.120
+máquinas que estão ligadas naquele service discoverer, para ele conseguir pegar as
+
+55
+00:04:40.120 --> 00:04:44.840
+informações. Um exemplo ali no Kubernetes. O Kubernetes tem o seu próprio serviço
+
+56
+00:04:44.840 --> 00:04:48.560
+de service discoverer. Então o Prometheus tem que monitorar os
+
+57
+00:04:48.560 --> 00:04:53.160
+pods, por exemplo. Então o que vai acontecer? Ele se conecta ao serviço de
+
+58
+00:04:53.160 --> 00:04:58.920
+service discoverer do Kubernetes, consegue saber todos os pods que estão de pé e
+
+59
+00:04:58.920 --> 00:05:03.000
+daí ele vai começar a pegar essas informações. Ele vai lá nos services,
+
+60
+00:05:03.000 --> 00:05:06.600
+consegue saber os endereços e começa a pegar essas informações.
+
+61
+00:05:06.600 --> 00:05:12.600
+Então isso aí é muito importante para a gente se ligar. Então o Kubernetes, não,
+
+62
+00:05:12.600 --> 00:05:17.640
+o Prometheus, ele consegue ter acesso ao serviço de discoverer e pegar essas
+
+63
+00:05:17.640 --> 00:05:22.240
+informações para que você não precise ficar adicionando e removendo toda hora
+
+64
+00:05:22.240 --> 00:05:25.520
+que você botar um novo servidor ali para ele.
+
+65
+00:05:25.520 --> 00:05:32.560
+Outro ponto importantíssimo para a gente se ligar. O que acontece é o
+
+66
+00:05:32.560 --> 00:05:39.560
+seguinte, o Prometheus, para que ele comece a pegar as informações, ele tem
+
+67
+00:05:39.560 --> 00:05:44.520
+esse retrieval e esse retrieval, o que ele vai fazer? Ele tem essa parte de
+
+68
+00:05:44.520 --> 00:05:49.000
+pooling metrics, ou seja, ele vai lá e vai ficar pegando essas métricas o tempo
+
+69
+00:05:49.000 --> 00:05:54.400
+todo e guardando ali para ele. Então ele tem os jobs que ele vai ter que
+
+70
+00:05:54.400 --> 00:06:00.120
+realizar, ou seja, ele vai ter jobs nos targets, só para você se ligar.
+
+71
+00:06:00.120 --> 00:06:04.520
+Ou seja, eu tenho um job que vai ter que ficar a cada cinco segundos pegando
+
+72
+00:06:04.520 --> 00:06:11.280
+informação daquela aplicação ou daquele exporter, como eu falei já para vocês.
+
+73
+00:06:11.280 --> 00:06:16.720
+Porém, a gente tem algumas coisas que são bem interessantes que eles também
+
+74
+00:06:16.800 --> 00:06:22.120
+pensaram, porque uma coisa é, sei lá, eu tenho um exporter do MySQL, a cada 15
+
+75
+00:06:22.120 --> 00:06:26.640
+segundos eu vou lá no MySQL e fico pegando essa informação, que nem esse
+
+76
+00:06:26.640 --> 00:06:31.400
+job exporter ali nessa parte de baixo que você está vendo, onde ele tem
+
+77
+00:06:31.400 --> 00:06:36.040
+Prometheus target, a gente configura os targets e ele vai buscar.
+
+78
+00:06:36.040 --> 00:06:40.920
+Porém, a gente tem uma outra situação. Vamos imaginar que a gente tem um job
+
+79
+00:06:40.920 --> 00:06:46.200
+que é realizado uma vez por dia, de madrugada, durante cinco minutos e eu
+
+80
+00:06:46.200 --> 00:06:51.960
+preciso dessas métricas também. Ou também de um servidor web que é
+
+81
+00:06:51.960 --> 00:06:58.280
+acessado somente algumas vezes no dia, um servidor que tem pouco acesso e não
+
+82
+00:06:58.280 --> 00:07:02.960
+faz sentido eu ficar acessando aquilo ali a cada 15 segundos.
+
+83
+00:07:02.960 --> 00:07:10.440
+Então como que eu consigo pegar informações que a cada momento aquele
+
+84
+00:07:10.440 --> 00:07:16.120
+serviço não está no ar? Ou aquele serviço é muito pouco
+
+85
+00:07:16.120 --> 00:07:19.480
+acessado? Então o Prometheus ele tem um outro
+
+86
+00:07:19.480 --> 00:07:26.120
+mecanismo que ele chama de Push Gateway. Olha só que interessante como é que funciona.
+
+87
+00:07:26.120 --> 00:07:31.960
+Vamos imaginar que eu tenho uma aplicação e essa aplicação ela vai
+
+88
+00:07:31.960 --> 00:07:39.880
+pro ar somente a cada uma vez por dia, por 15 minutos.
+
+89
+00:07:39.880 --> 00:07:45.960
+Então o que vai acontecer? Quando esse job é realizado, na hora que esse job
+
+90
+00:07:45.960 --> 00:07:53.000
+acontece, esse job ele manda essas informações para onde? Para o Push Gateway.
+
+91
+00:07:53.000 --> 00:07:58.480
+E depois ele pode sair do ar, não tem problema, porque as informações foram
+
+92
+00:07:58.600 --> 00:08:04.520
+gravadas nesse Push Gateway. E aí o Prometheus vai nesse Push Gateway e pega
+
+93
+00:08:04.520 --> 00:08:08.920
+essas informações. Então vamos imaginar que esse Push Gateway é um local apenas
+
+94
+00:08:08.920 --> 00:08:15.280
+onde aplicações que rodam serviços por pouco tempo ou não a todo
+
+95
+00:08:15.280 --> 00:08:20.240
+momento, ficam jogando informações para esse Push Gateway e daí o Prometheus pega
+
+96
+00:08:20.240 --> 00:08:24.440
+as informações desse Push Gateway. Então vamos imaginar eu tenho um web server, sem
+
+97
+00:08:24.440 --> 00:08:29.960
+vergonha, que eu recebo informações que as pessoas acessam, tem um pico de
+
+98
+00:08:29.960 --> 00:08:34.280
+acesso somente por uma hora pelo dia. Não faz sentido mandar o Prometheus ficar
+
+99
+00:08:34.280 --> 00:08:38.480
+acessando aquele web server a cada 15 segundos durante 24 horas.
+
+100
+00:08:38.480 --> 00:08:43.360
+Então o que eu faço? Eu faço o seguinte, todos os acessos naquele web server, quando
+
+101
+00:08:43.360 --> 00:08:48.600
+acontecerem, eu mando as métricas dele para o Push Gateway e aí o Prometheus pega
+
+102
+00:08:48.600 --> 00:08:53.240
+as informações do Push Gateway sem ter que ficar batendo naquele web server o
+
+103
+00:08:53.240 --> 00:08:58.280
+tempo todo. Ou se eu tenho aquele CronJob, o CronJob rodou, mandou as métricas para o
+
+104
+00:08:58.280 --> 00:09:04.120
+Push Gateway e daí o Prometheus pega essas informações. Então sempre tem
+
+105
+00:09:04.120 --> 00:09:08.680
+essas duas informações de como que ele pega nesse componente de Retrieval, uma
+
+106
+00:09:08.680 --> 00:09:13.240
+são onde a gente tem os Targets, os Jobs que ele vai ficar pegando e a gente tem
+
+107
+00:09:13.240 --> 00:09:21.120
+a opção ali de trabalhar com o Push Gateway. E daí a gente já começa a ir para um
+
+108
+00:09:21.120 --> 00:09:27.480
+caminho mais bacana. Por quê? Porque o Prometheus tem um sistema de alerta.
+
+109
+00:09:27.480 --> 00:09:32.600
+Então o que vai acontecer ali pra gente nesse sistema de alerta?
+
+110
+00:09:32.600 --> 00:09:38.880
+Você consegue, o sistema de alerta tem que se conectar para fazer e pegar essas
+
+111
+00:09:38.880 --> 00:09:45.840
+informações do Prometheus, então ele bate nesse web server e aí o que
+
+112
+00:09:45.840 --> 00:09:51.080
+acontece? Todas as informações que a gente precisa para o alerta funcionar
+
+113
+00:09:51.080 --> 00:09:56.840
+vai ficar rodando. E esse alert manager, que é o sistema de alerta
+
+114
+00:09:56.840 --> 00:10:02.360
+basicamente, o que vai acontecer? Ele simplesmente vai fazer as
+
+115
+00:10:02.360 --> 00:10:07.480
+notificações conforme ele funciona. Então essa que é a ideia principal de
+
+116
+00:10:07.480 --> 00:10:12.200
+como o Prometheus acaba trabalhando com isso, a gente consegue ter essas
+
+117
+00:10:12.200 --> 00:10:17.800
+informações. O Prometheus vai mandar essa informação para o alert manager e o
+
+118
+00:10:17.800 --> 00:10:26.600
+alert manager manda as notificações. Por outro lado, o HTTP server do
+
+119
+00:10:26.600 --> 00:10:32.320
+Prometheus vai servir de uma forma muito importante. Que é o que? Para que a
+
+120
+00:10:32.320 --> 00:10:37.560
+gente consiga extrair as informações do Prometheus e utilizá-las.
+
+121
+00:10:37.560 --> 00:10:43.480
+Então, por exemplo, o Prometheus, e quando a gente acessar a aplicação, você vai
+
+122
+00:10:43.480 --> 00:10:48.280
+ver isso ali com seus próprios olhos, ele tem uma interface gráfica que é bem
+
+123
+00:10:48.280 --> 00:10:52.000
+vagabundinha, que normalmente a gente usa para testar se está tudo
+
+124
+00:10:52.000 --> 00:10:56.200
+funcionando e tudo mais, mas na prática, no dia a dia, você não vai chegar a
+
+125
+00:10:56.200 --> 00:11:00.160
+utilizar. Mas ele tem essa interface gráfica, essa
+
+126
+00:11:00.160 --> 00:11:04.760
+interface gráfica pega essas informações através do web server que o
+
+127
+00:11:04.760 --> 00:11:09.840
+Prometheus deixa disponível. Ah, eu preciso do grafana, o grafana vai se
+
+128
+00:11:09.840 --> 00:11:13.760
+conectar no Prometheus para a gente conseguir gerar os dashboards.
+
+129
+00:11:13.760 --> 00:11:19.120
+Então, a gente vai acessar ali também o servidor web, legal?
+
+130
+00:11:19.120 --> 00:11:26.480
+Então, o Prometheus dá um punch nas informações para o alert manager, e os
+
+131
+00:11:26.480 --> 00:11:31.200
+sistemas externos dão um pull, basicamente, através do web server do
+
+132
+00:11:31.200 --> 00:11:35.600
+Prometheus para pegar essas informações e conseguirem utilizá-las.
+
+133
+00:11:35.600 --> 00:11:41.840
+Então, essa que é a grande sacada de como o Prometheus trabalha, e essa é a
+
+134
+00:11:41.840 --> 00:11:45.520
+arquitetura geral dele. Então, dá para entender um pouco melhor
+
+135
+00:11:45.520 --> 00:11:50.480
+os componentes de como ele trabalha, mas basicamente, se você entender que tem
+
+136
+00:11:50.480 --> 00:11:56.120
+três pontos principais, como ele pega os dados, como ele armazena os dados e
+
+137
+00:11:56.120 --> 00:12:02.560
+como que ele disponibiliza os dados. Então, se você entender esses três
+
+138
+00:12:02.560 --> 00:12:07.680
+principais pontos, já fica um pouco melhor de você sacar como o Prometheus
+
+139
+00:12:07.680 --> 00:12:12.200
+funciona. Maravilha? Então, era isso que eu queria falar sobre a arquitetura de
+
+140
+00:12:12.200 --> 00:12:16.520
+forma geral dele. Essa é uma informação clássica que tem no site dele, mas eu
+
+141
+00:12:16.520 --> 00:12:20.080
+acho que vale a pena a gente explicar de uma forma mais tranquila, que nem eu estou
+
+142
+00:12:20.080 --> 00:12:23.440
+fazendo aqui, para ficar um pouco mais claro aí para todo mundo.
+
+143
+00:12:23.440 --> 00:12:28.600
+Então, vamos que vamos, até o nosso próximo vídeo.
+

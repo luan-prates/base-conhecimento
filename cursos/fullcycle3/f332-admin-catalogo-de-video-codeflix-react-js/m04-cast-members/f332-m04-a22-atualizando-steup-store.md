@@ -1,0 +1,51 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - React.js (Front-end)"
+modulo: "Cast members"
+aula: 22
+titulo: "Atualizando steup store"
+duracao: "11:05"
+status: transcrita
+conteudo_id: 9549
+video_id: "a61bdcfb-a77a-471a-9cb0-c48c583fdef8"
+temas: []
+---
+
+# Atualizando steup store
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - React.js (Front-end)](../f332-admin-catalogo-de-video-codeflix-react-js.md) › [Cast members](f332-m04-cast-members.md)
+
+← [Filosofia de teste com RTK](../m04-cast-members/f332-m04-a21-filosofia-de-teste-com-rtk.md) · [Atualizando test útil](../m04-cast-members/f332-m04-a23-atualizando-test-util.md) →
+
+## Transcrição
+
+**[00:00]** Fala, galera, como é que vocês estão? Eu estou muito bem, eu espero que vocês estejam muito bem. Seja muito bem-vindo, seja muito bem-vinda a mais uma aula, galera. Para você que me conhece, para você que não me conhece, meu nome é Vitor Alencar, sou engenheiro de software com mais de 10 anos de experiência, atualmente trabalhando e morando aqui em Berlim, na Alemanha. E, galera, vamos dar continuidade ao nosso conteúdo de teste, lembrando que na última aula a gente cobriu a parte mais teórica de entender o por de trás dos testes, qual é a filosofia de teste que a gente vai utilizar. Como foi ali a evolução dessas filosofias de teste com Redux. E agora a gente vai partir mesmo pra mão na massa de pegar todos esses elementos que a gente conversou na aula anterior e começar a criar os nossos testes em cima deles, tá certo? Então, só lembrando, tá?
+
+**[00:46]** Pra você me seguir nas todas as redes sociais, tá? É Vitor, é meu link, eu quero muito saber das dúvidas de vocês pra poder estar ajudando, né? De forma até proativa, então, se ficou alguma dúvida, manda lá que eu vou ter o maior prazer do mundo de responder, beleza? Então, sem mais delongas, vamos dar continuidade aqui ao nosso conteúdo, tá? Deixa eu vir aqui e mudar a minha tela pra gente começar. Boa. Então é isso, galera. A gente tinha parado exatamente aqui na aula anterior e o que a gente vai fazer agora é entender o que é que tá faltando, né? A gente vai escolher um dos arquivos ali pra começar o nosso teste e a gente vai ir de trás pra frente, né? Tudo que a gente precisa, na verdade, alterar pra que a gente consiga ter um setup funcional. Tá certo? Eu vou aqui abrir o nosso teste coverage e nesse arquivo, na verdade, que eu já estou lendo, na listagem de categorias, a gente já tem meio que alguns alertas aqui. Esse arquivo tá bem ruinzinho, né?
+
+**[01:48]** Ele tem, sei lá, 47% de coverage, quase nada, e a gente pode começar com ele, na verdade, onde todos esses elementos aqui que estão em vermelho, né, eles não estão sendo testados, né, por isso, a gente pode começar, na verdade, com esse arquivo, então eu vou vir aqui, ó, e na minha parte de categorias, deixa eu abrir aqui meu terminal. Perfeito. Nós temos aqui a listagem de categorias, né, o nosso teste. Deixa eu até deletar esse, vem aqui. Perfeito. A gente já tem o nosso teste aqui. E esse teste, agora a gente já tem o nosso teste aqui E esse teste Agora a gente pode expandir ele Mas antes de expandir ele Vamos dar uma olhadinha, por exemplo Na nossa configuração em si, né No que pode estar faltando Porque, olha só Se eu vim aqui na minha parte de utilitário Pra teste Eu noto que tem um pequeno problema aqui Que não tá escalável Não tá legal primeira coisa é que eu não tô aqui por exemplo dentro dos meus testes eu tô recebendo um homem aqui bem chato dizendo que ela não tá passando o middleware do reduce API esse o homem aqui deixa até a tela cheia para você ver o que que eu tô falando Esse carinha aqui, tá?
+
+**[03:06]** Ele tá me reclamando muito disso. Então, como é que eu resolvo esse carinha aqui? O problema aqui é que ele espera que eu passe, né? Quando eu tô utilizando um API Slice, se eu vier aqui na minha Store, por exemplo, ele vai esperar que eu passe os middlewares também pra cá. O problema é que, na verdade, eu tô meio que criando duas stores, né? Então, quando eu venho aqui, eu tô chamando de novo o método config store e eu tô passando manualmente os redancers na mão. Isso é ruim porque, como a gente viu na nossa filosofia de teste agora, o ideal é que a gente tenha meio que uma cópia da história, que sejam dados que sejam exatamente o reflexo da minha aplicação rodando.
+
+**[03:52]** Então, corre o risco de a gente entrar fora de sync aqui, de a gente criar alguma coisa aqui e esquecer de adicionar nos nossos testes e errar. Então, isso aqui já é um ponto a se melhorar, já é algo que a gente pode estar melhorando dentro dos nossos testes, agora que a gente vai estar de fato testando a Store, né? E não só isso, a gente também tem que começar a pensar como é que eu faço para, se eu quiser melhorar esse arquivo, eu provavelmente vou ter que mudar essa Store aqui, tá? Por quê? Porque a maneira que ela está configurada, ela não me permite que eu estenda ela. O ideal seria que a gente criasse um arquivo de configuração aqui e a partir desse arquivo de configuração, a gente pudesse importar eles no nosso teste. E aí, para fazer isso, a gente vai ter que modificar os nossos tipos e a gente vai ter que generalizar um pouco mais a criação da Store.
+
+**[04:46]** Beleza? Por que isso, Victor? Porque eu vou querer também passar aqui pro meu render, né? Não só os wrappers, mas eu vou querer que ele lide com o estado atual da Store, né? Se eu tiver de aqui ficar sempre, toda vez que eu tiver um novo slice adicionado aqui, fica muito chato. Então, eu vou começar com isso, tá? Vou começar modificando esse nosso utilitário. E a primeira coisa que eu vou fazer aqui, tá? Eu vou vir na Store. E uma das primeiras coisas que eu quero fazer é remover os reducers daqui. Eu vou criar uma variável chamada const. RootReducer.
+
+**[05:33]** E aí esse rootReducer vai ser a junção de todos os meus reducers no objeto inteiro. Então eu vou importar do Redux o create é... na verdade é combine reducers, né? É o nome da API. Então eu vou vir aqui, combine reducers do Redux toolkit e ele vai receber a minha lista de reducers. Esse vai ser o primeiro passo, então eu vou simplesmente vir aqui, eu vou trazer esses elementos para cá, o import deles continua os mesmos, tá? E como segundo passo, eu vou vir aqui, e agora eu vou dizer que o meu reducer vai estar igual ao meu root reducer.
+
+**[06:21]** Eu vou salvar, tudo é para dar certo, tá? Não é para dar nenhum erro aqui. Não por enquanto. E agora, a gente pode dar o próximo passo. Então, outra coisa que é importante que a gente faça é... a gente vai ter de atualizar esses types. Tá? E a gente vai ter que, na verdade, trazer essa story para uma função aqui que vai ser... Eu vou ter uma função que eu vou exportar, chamada setupStory. E nessa função, eu vou receber alguns argumentos. Então, eu vou receber o que eu vou chamar de preloaded state. E aqui eu vou passar o tipo preloaded state.
+
+**[07:14]** E ele vai receber root state. Ele vai pegar o meu estado pi e ele vai trazer para o meu preloaded. Beleza. Por que isso, Victor? o meu pai ele vai trazer para o meu preloader beleza porque isso Vitor porque provavelmente lá na frente a gente vai querer persistir o nosso estado e aí com isso a gente pode passar o objeto para essa função e essa função ela vai lidar com o estado em si da Store e aí já vai nos bastante. O que eu vou retornar aqui nessa função vai ser o meu Config Store. E aí no meu Config Store eu vou passar basicamente o que está aqui. Eu vou passar também uma outra opção chamada Preloaded State.
+
+**[08:07]** E deixa eu só corrigir aqui o nome porque config store, beleza com isso a gente já deixou um pouco mais genérico né, a parte da declaração da nossa store, o que tá faltando agora é a gente atualizar na verdade os types, não tá dando erro porque eu mantive essa função aqui, mas assim que eu deletar essa função, você vai ver que, olha, já não tenho mais a store aqui para nos ajudar. Então, por enquanto, eu vou manter essa função só para o TypeScript não alertar. Mas, por exemplo, o nosso app dispatch agora vai ser export type. mas por exemplo o nosso app dispatch agora vai ser export type app dispatch e como eu vou ter uma função agora eu posso simplesmente dar um return type e aí sim eu vou pegar o type of setup store Type of SetupStore.
+
+**[09:11]** Opa, isso. Só que no meu caso aqui, na verdade, esse vai ser o AppStore. Eu estou tipando a minha Store e aí eu não vou precisar do Dispatch aqui. Esse vai ser um tipo novo que a gente vai ter agora. E aí, eu vou fazer algo parecido para o meu dispatch, porque agora eu posso dizer que ele vai ser do tipo App Store. E aí, eu vou puxar a propriedade dispatch da minha App Store. O root state, ele agora vai vir do meu root reducer. Então, perfeito. E aí, o nosso app fun continua da mesma forma. Feito isso, o próximo passo vai ser deletar store e atualizar ali nas partes que a gente for precisar. Belezinha?
+
+**[10:04]** Então, eu vou finalizar aqui, olha, vai dar um, vou trazer o erro pra cá, mas no próximo passo, né, a gente vai deletar essa função aqui do store e aí a gente vai passar a utilizar essa função de setup que ela vai nos ajudar a sempre criar a mesma store tanto nos nossos testes como no nosso, na nossa aplicação principal, beleza? Então, galera, eu vou ficando por aqui. Espero que você tenha curtido a aula. Se ficou alguma dúvida, não deixe de me mandar, certo? A sua pergunta, a sua dúvida, ela é muito importante para mim e é muito importante para você. Me adicione em todas as redes sociais. É Vitor NLK, cara, manda lá a sua pergunta. LinkedIn, Instagramicione em todas as redes sociais, é Vitor manda lá sua pergunta, LinkedIn, Instagram, GitHub, todas as redes que você quiser, eu vou ficar muito feliz de responder e vamos pegar aqui tudo que a gente aprendeu nessa aula a gente já vai passar pro próximo arquivo da próxima aula, então você não perde o que esperar, beleza?
+
+**[10:59]** Eu vou ficando por aqui, mas eu te vejo no próximo Até mais!
+
+---
+
+← [Filosofia de teste com RTK](../m04-cast-members/f332-m04-a21-filosofia-de-teste-com-rtk.md) · [Atualizando test útil](../m04-cast-members/f332-m04-a23-atualizando-test-util.md) →

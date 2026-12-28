@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.680
+Olá pessoal, tudo bem? Agora que você entendeu a ideia básica de como
+
+2
+00:00:04.680 --> 00:00:09.080
+trabalhar com o Sonar Cube, a gente vai avançar e nós vamos pegar uma versão
+
+3
+00:00:09.080 --> 00:00:15.240
+online rodando nas nuvens do Sonar Cube, que é um serviço chamado de Sonar Cloud.
+
+4
+00:00:15.240 --> 00:00:20.880
+Lembrando que isso aqui que eu estou mostrando não é nada patrocinado, não
+
+5
+00:00:20.880 --> 00:00:25.880
+estou ganhando nada com isso, mas essa é uma opção de você conseguir rodar nas
+
+6
+00:00:25.880 --> 00:00:30.560
+nuvens do Sonar Cube, integrando o seu processo de integração contínua.
+
+7
+00:00:30.560 --> 00:00:34.760
+Um outro ponto importante aqui também é que você pode fazer isso com o seu
+
+8
+00:00:34.760 --> 00:00:41.200
+próprio servidor. Então a nossa ideia aqui é basicamente pegar esse
+
+9
+00:00:41.200 --> 00:00:46.520
+código que nós temos, que nós estamos trabalhando, e quando nós criarmos uma
+
+10
+00:00:46.520 --> 00:00:50.840
+pull request, ele vai rodar ali a GitHub Actions, vai rodar os testes que nem a
+
+11
+00:00:50.840 --> 00:00:56.120
+gente aprendeu a fazer até o momento, e depois disso ele vai passar pelo
+
+12
+00:00:56.120 --> 00:01:02.280
+Quality Gate do Sonar Cloud. Se tiver tudo ok, ele vai deixar a gente fazer o merge.
+
+13
+00:01:02.280 --> 00:01:06.600
+Então eu quero fazer essa configuração do zero aqui, pra gente
+
+14
+00:01:06.600 --> 00:01:11.440
+fechar com chave de ouro essa parte de integração contínua. Maravilha?
+
+15
+00:01:11.440 --> 00:01:17.200
+Então vamos lá. Primeira coisa, antes de eu sair criando o repositório,
+
+16
+00:01:17.200 --> 00:01:24.080
+eu quero, na realidade, fazer o seguinte, eu vou subir essa aplicação Go,
+
+17
+00:01:24.080 --> 00:01:30.800
+então de cara aqui eu vou criar um git ignore aqui pra gente, pra ele não subir
+
+18
+00:01:30.800 --> 00:01:39.280
+nada que é .scannerwork aqui pra gente, e nada também que é covert out
+
+19
+00:01:39.280 --> 00:01:44.760
+aqui também pra gente. Legal? Então eu vou criar aqui a pastinha, eu vou entrar na
+
+20
+00:01:44.760 --> 00:01:52.620
+pasta Go, vou dar um git init aqui pra gente, git status, maravilha, é isso que a
+
+21
+00:01:52.620 --> 00:01:57.960
+gente estava precisando. Uma outra coisa que nesse caso eu vou mudar aqui pra
+
+22
+00:01:57.960 --> 00:02:03.840
+gente é que eu não vou precisar mais passar qual é o rl e qual é o token de
+
+23
+00:02:03.840 --> 00:02:09.000
+login aqui pra gente. Por quê? Porque nós vamos utilizar um serviço na nuvem.
+
+24
+00:02:09.000 --> 00:02:15.480
+Então com isso aqui, o que eu vou conseguir fazer? Eu vou conseguir criar
+
+25
+00:02:15.480 --> 00:02:21.320
+um repositório. Então eu vou chegar aqui, novo repositório, eu vou colocar a fullcycle2
+
+26
+00:02:21.320 --> 00:02:28.800
+a sona-cloud. Vou criar meu repositório, vou deixar ele como público
+
+27
+00:02:28.800 --> 00:02:36.280
+aqui, vou criar esse repositório, vamos lá. E agora que eu estou fazendo isso, eu
+
+28
+00:02:36.280 --> 00:02:44.600
+vou adicionar esse camarada. Vou também adicionar esse cara como
+
+29
+00:02:44.600 --> 00:02:49.200
+branch-man aqui. Ah, ele não está deixando eu fazer isso ainda porque eu não comitei
+
+30
+00:02:49.200 --> 00:02:56.920
+nada. Então vou dar um git add ponto, git commit, menos m, eu vou colocar aqui
+
+31
+00:02:56.920 --> 00:03:08.000
+add some function. Maravilha! E agora sim, ele vai dar um git branch-man, vou dar um
+
+32
+00:03:08.000 --> 00:03:15.800
+git push origin-man, ele vai subir esse cara aqui. Maravilha! E eu também vou dar
+
+33
+00:03:15.800 --> 00:03:28.520
+um git checkout-b develop e eu vou dar um git push origin develop. Maravilha!
+
+34
+00:03:28.520 --> 00:03:34.640
+E agora que nós temos esses nossos dois repositórios aqui online, o que eu vou
+
+35
+00:03:34.640 --> 00:03:41.200
+fazer nesse momento? Eu vou criar aquela nossa pastinha do GitHub, fazer o
+
+36
+00:03:41.200 --> 00:03:46.520
+processo do workflow e depois nós vamos entrar aqui com os detalhes do
+
+37
+00:03:46.520 --> 00:03:52.960
+sonar-cloud. Então para isso, eu vou criar a minha pasta .github
+
+38
+00:03:52.960 --> 00:04:02.720
+barra workflows e aqui dentro eu vou criar um arquivo chamado ci.yml e nesse
+
+39
+00:04:02.720 --> 00:04:10.080
+arquivinho meu de ci, eu vou colocar um nome aqui ci-sonar-cloud, somente para
+
+40
+00:04:10.240 --> 00:04:14.240
+deixar mais claro qual o exemplo que a gente vai trabalhar.
+
+41
+00:04:14.240 --> 00:04:20.120
+Vou falar que ele vai funcionar baseado em pull request, nos branches que ele vai
+
+42
+00:04:20.120 --> 00:04:25.320
+trabalhar, ele vai trabalhar no branch develop por enquanto e eu vou setar
+
+43
+00:04:25.320 --> 00:04:31.480
+alguns jobs para esse cara. Quais são os jobs aqui?
+
+44
+00:04:32.200 --> 00:04:46.840
+runs on ubuntu-latest, aqui que eu vou pedir para esse cara rodar e
+
+45
+00:04:46.840 --> 00:04:54.240
+finalmente os steps. Os meus primeiros steps é actions barra checkout
+
+46
+00:04:54.240 --> 00:04:59.840
+arroba v2. Lembrando galera que nós estamos fazendo basicamente tudo que a
+
+47
+00:04:59.840 --> 00:05:06.680
+gente já aprendeu nesse nosso capítulo. Uses aqui actions barra setup
+
+48
+00:05:06.680 --> 00:05:14.480
+traço o gol arroba v2. Maravilha! E aqui eu vou falar qual é a versão do gol e
+
+49
+00:05:14.480 --> 00:05:24.760
+aqui eu vou colocar gol traço version 1.15. Show de bola! E agora vem a
+
+50
+00:05:24.760 --> 00:05:32.200
+nossa grande sacada aqui. Nós vamos querer fazer com que ele rode nesse
+
+51
+00:05:32.200 --> 00:05:39.400
+momento aqui um gol test. Então vamos lá, um gol test e na hora que eu vou
+
+52
+00:05:39.400 --> 00:05:45.840
+colocar o gol test eu vou falar o coverage aqui, lembra? gol test cover
+
+53
+00:05:45.840 --> 00:05:53.280
+profile coverage .out. Então vou rodar esse camarada aqui, coverage profile
+
+54
+00:05:53.280 --> 00:06:00.000
+.out nesse cara aqui. Então com isso eu consigo basicamente rodar os meus
+
+55
+00:06:00.000 --> 00:06:06.920
+testes. Bom, pra isso nesse momento agora eu quero fazer o meu teste bonitinho pra
+
+56
+00:06:06.920 --> 00:06:12.320
+ver se isso aqui está rolando. Então eu vou criar aqui git checkout
+
+57
+00:06:12.320 --> 00:06:42.320
+.git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit
+
+58
+00:06:42.320 --> 00:07:12.320
+.git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit
+
+59
+00:07:12.320 --> 00:07:42.320
+.git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit
+
+60
+00:07:42.320 --> 00:08:12.320
+.git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit
+
+61
+00:08:12.320 --> 00:08:42.320
+.git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit
+
+62
+00:08:42.320 --> 00:09:08.990
+.git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit .git commit
+

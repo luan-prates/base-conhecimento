@@ -1,0 +1,426 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.560
+Olá pessoal, tudo bem? Sejam muito mais muito bem-vindos aí a esse nosso módulo
+
+2
+00:00:04.560 --> 00:00:11.160
+sobre comunicação entre sistemas, micro serviços e arquiteturas distribuídas.
+
+3
+00:00:11.160 --> 00:00:15.920
+Eu não tenho dúvidas que esse módulo é um dos mais importantes em relação a
+
+4
+00:00:15.920 --> 00:00:21.200
+tudo que a gente vai falar sobre a nossa parte de arquitetura de software. E por
+
+5
+00:00:21.200 --> 00:00:26.720
+que eu estou dizendo isso? Porque um dos pontos críticos, um dos pontos-chave na
+
+6
+00:00:26.720 --> 00:00:32.780
+realidade, que quando nós trabalhamos com micro serviços é exatamente esse
+
+7
+00:00:32.780 --> 00:00:38.120
+processo de comunicação. Agora o nosso grande problema atualmente é que a
+
+8
+00:00:38.120 --> 00:00:41.880
+maioria dos desenvolvedores, eu não estou falando que é o seu caso e nem o meu caso,
+
+9
+00:00:41.880 --> 00:00:46.800
+mas o grande ponto é que nós desenvolvedores nós temos aquela grande
+
+10
+00:00:46.800 --> 00:00:53.160
+mania de utilizar somente um ou dois formas, duas formas aí de comunicação
+
+11
+00:00:53.160 --> 00:00:59.800
+para a gente conseguir trabalhar. E isso aí pode ser um grande erro dependendo do
+
+12
+00:00:59.800 --> 00:01:05.400
+contexto que a sua aplicação aí ela está. E é por conta disso que eu quero
+
+13
+00:01:05.400 --> 00:01:10.560
+falar aqui nesse módulo especificamente alguns formatos de
+
+14
+00:01:10.560 --> 00:01:16.160
+comunicação, protocolos, meios de comunicação, que você pode utilizar além
+
+15
+00:01:16.160 --> 00:01:22.040
+inclusive do nosso querido REST que provavelmente você sabe muito bem como
+
+16
+00:01:22.040 --> 00:01:26.720
+essa parada funciona. Então como que vai funcionar esse nosso
+
+17
+00:01:26.720 --> 00:01:32.560
+módulo? A gente vai falar sobre REST, a gente vai falar sobre gRPC, a gente vai
+
+18
+00:01:32.560 --> 00:01:37.680
+falar sobre GraphQL, a gente vai falar sobre mensageria, mas eu acho que o ponto
+
+19
+00:01:37.680 --> 00:01:42.760
+fundamental que está por trás disso é abrir os seus horizontes e conseguir
+
+20
+00:01:42.760 --> 00:01:48.120
+sentar, olhar para um projeto e conseguir definir qual é a melhor forma de
+
+21
+00:01:48.160 --> 00:01:54.600
+comunicação para aquele caso. Eu sei que nós desenvolvedores, inclusive nós
+
+22
+00:01:54.600 --> 00:02:00.680
+somos seres imediatistas, eu quero mandar uma solicitação e eu quero
+
+23
+00:02:00.680 --> 00:02:06.480
+receber aquela resposta, já processar e realizar todo esse ponto. E não tem nada
+
+24
+00:02:06.480 --> 00:02:11.680
+de errado com isso, mas você vai perceber que quando nós estamos trabalhando com
+
+25
+00:02:11.680 --> 00:02:17.280
+micro serviços a gente acaba tendo alguns casos. O primeiro caso é que você
+
+26
+00:02:17.280 --> 00:02:24.920
+vai perceber que não necessariamente você precisa ter todas as respostas que
+
+27
+00:02:24.920 --> 00:02:32.440
+você solicitou na hora, em tempo real. O dado que você solicitou, o relatório que
+
+28
+00:02:32.440 --> 00:02:37.400
+você solicitou, ou qualquer coisa desse tipo, você não precisa, na maioria das
+
+29
+00:02:37.400 --> 00:02:41.760
+vezes, essa informação em tempo real. Pedi, recebeu.
+
+30
+00:02:41.760 --> 00:02:48.480
+E um outro ponto que você vai perceber é que o quão mais em tempo real você
+
+31
+00:02:48.480 --> 00:02:56.960
+quiser essa solicitação, maior vai ser a chance de você deixar o seu micro
+
+32
+00:02:56.960 --> 00:03:05.400
+serviço mais dependente, menos resiliente naquele contexto. E por que
+
+33
+00:03:05.400 --> 00:03:11.480
+que eu estou dizendo isso? Porque quando você faz uma solicitação, nesse caso, em
+
+34
+00:03:11.480 --> 00:03:17.000
+tempo real, vamos dizer, é algo que a gente chama de uma solicitação síncrona.
+
+35
+00:03:17.000 --> 00:03:23.600
+O que acontece? Significa que você está dependendo exatamente de outro sistema
+
+36
+00:03:23.600 --> 00:03:28.480
+naquele momento. E o que pode acontecer? Que aquele outro sistema esteja
+
+37
+00:03:28.480 --> 00:03:33.040
+indisponível, ou mesmo que aquele sistema esteja disponível, mas esteja
+
+38
+00:03:33.040 --> 00:03:38.120
+muito lento. Então vai tornar o seu serviço, inclusive, muito lento.
+
+39
+00:03:38.120 --> 00:03:43.480
+Então, acho que a grande sabedoria do desenvolvedor, nos dias de hoje, é
+
+40
+00:03:43.480 --> 00:03:53.160
+conseguir entender e, vamos dizer, decifrar qual é a melhor forma, naquele
+
+41
+00:03:53.160 --> 00:03:59.560
+contexto, de comunicação que ele vai utilizar. E, de cara, eu já quero falar
+
+42
+00:03:59.560 --> 00:04:06.640
+aqui pra você que nem toda a situação que você vai fazer comunicações com
+
+43
+00:04:06.640 --> 00:04:11.800
+outros micro serviços, precisam ser via REST.
+
+44
+00:04:11.800 --> 00:04:17.800
+Nós, desenvolvedores, temos uma mania muito grande de utilizar REST pra tudo.
+
+45
+00:04:17.800 --> 00:04:22.600
+Não tem nada de errado no final das contas, porque tudo suporta REST de
+
+46
+00:04:22.600 --> 00:04:28.000
+forma geral. Mas você vai perceber que REST, no final das contas, manda uma
+
+47
+00:04:28.000 --> 00:04:34.320
+request e espera uma responsa. E, às vezes, isso tem grandes malefícios.
+
+48
+00:04:34.320 --> 00:04:40.240
+Como eu disse pra você, a lentidão, a indisponibilidade de outros serviços ou
+
+49
+00:04:40.240 --> 00:04:45.360
+qualquer coisa desse tipo. E, por conta disso, nesse módulo, a gente vai
+
+50
+00:04:45.360 --> 00:04:51.240
+acabar falando com mais detalhes sobre REST. Eu acredito que muita gente,
+
+51
+00:04:51.240 --> 00:04:57.440
+apesar de utilizar REST no dia a dia, não sabem alguns pormenores, não sabem os
+
+52
+00:04:57.440 --> 00:05:03.680
+níveis de maturidade do REST, não sabe a parte de method negotiation, a parte de
+
+53
+00:05:03.720 --> 00:05:10.600
+content negotiation e etc. Também, a gente vai falar sobre GRPC, que é uma
+
+54
+00:05:10.600 --> 00:05:17.640
+forma absolutamente fantástica, que, na maioria das vezes, pode, sim, substituir o
+
+55
+00:05:17.640 --> 00:05:23.520
+REST, quando você precisa se comunicar com seus micro serviços
+
+56
+00:05:23.520 --> 00:05:30.640
+na sua própria rede. De qualquer forma, preste muito atenção nesse
+
+57
+00:05:30.640 --> 00:05:35.400
+módulo, não passe ele de qualquer jeito. Tente, como que eu posso dizer,
+
+58
+00:05:35.400 --> 00:05:40.720
+internalizar bem essas informações, porque é a partir dele que qualquer
+
+59
+00:05:40.720 --> 00:05:45.400
+projeto que você pegar lá fora, vai aparecer ali pra você tomar uma decisão.
+
+60
+00:05:45.400 --> 00:05:54.080
+E essa decisão vai, simplesmente, poder comprometer o futuro todo do seu projeto.
+
+61
+00:05:54.520 --> 00:06:01.000
+E, por conta disso, eu quero falar, nesse vídeo, dois conceitos super importantes
+
+62
+00:06:01.000 --> 00:06:05.280
+em relação à parte de comunicação. Talvez você já saiba, talvez não, de
+
+63
+00:06:05.280 --> 00:06:12.560
+qualquer forma, eu preciso falar aqui. Primeiro conceito, comunicação síncrona.
+
+64
+00:06:12.560 --> 00:06:18.720
+O que significa, Wesley, uma comunicação síncrona? A comunicação síncrona é
+
+65
+00:06:18.720 --> 00:06:25.040
+aquela que acontece ali, em tempo real. Ou seja, eu ligo com uma pessoa, estou
+
+66
+00:06:25.040 --> 00:06:30.520
+falando com ela, eu falo algo, ela já me responde na hora. Ou seja, eu mando uma
+
+67
+00:06:30.520 --> 00:06:36.720
+request, recebo uma response. Então, isso, sim, é uma forma de comunicação
+
+68
+00:06:36.720 --> 00:06:43.560
+síncrona. Por outro lado, nós temos outro formato de comunicação, em que você vai
+
+69
+00:06:43.560 --> 00:06:47.520
+começar a perceber que, na maioria das vezes, quando você trabalha com
+
+70
+00:06:47.520 --> 00:06:54.360
+microserviços, ela é a mais adequada para trabalhar, que é o formato de
+
+71
+00:06:54.360 --> 00:07:00.400
+comunicação assíncrona. O que é comunicação assíncrona? É aquele tipo de
+
+72
+00:07:00.400 --> 00:07:08.280
+comunicação que você não precisa ter a resposta na hora. Como assim? Vamos
+
+73
+00:07:08.280 --> 00:07:12.720
+imaginar que eu te mando uma carta pelo correio, e eu mandei a carta, coloquei lá
+
+74
+00:07:12.720 --> 00:07:17.040
+para o meu correio, e eu sei que, em algum momento, depois de alguns dias, eu vou
+
+75
+00:07:17.040 --> 00:07:21.320
+receber a sua resposta com a sua carta. Ou não, não sei como é que a parada vai
+
+76
+00:07:21.320 --> 00:07:27.440
+funcionar. Então, esse é o formato de comunicação assíncrona. E você vai
+
+77
+00:07:27.440 --> 00:07:31.280
+perceber que, na maioria das vezes, com microserviços, você consegue trabalhar
+
+78
+00:07:31.280 --> 00:07:38.880
+assim. E tudo isso é baseado, normalmente, num sistema que envia e recebe essas
+
+79
+00:07:38.880 --> 00:07:44.360
+mensagens. Então, ao invés de você mandar uma mensagem diretamente para um
+
+80
+00:07:44.360 --> 00:07:49.440
+microserviço, você manda para esse sistema, e esse sistema fica encarregado
+
+81
+00:07:49.440 --> 00:07:54.280
+de entregar sua mensagem. Então, o que acontece? Aquele microserviço está fora
+
+82
+00:07:54.280 --> 00:07:58.760
+do ar, se aquele cara está lento, não importa. Eu mandei essa mensagem para um
+
+83
+00:07:58.760 --> 00:08:04.720
+sistema que ele só fica cuidando de entregar e receber mensagens ali. E
+
+84
+00:08:04.720 --> 00:08:08.920
+muitas pessoas já sabem, talvez você já conheça, mas a gente tem diversas
+
+85
+00:08:08.920 --> 00:08:14.960
+soluções no mercado, desde o RabbitMQ, o Amazon SQS, ActiveMQ, o famoso e
+
+86
+00:08:14.960 --> 00:08:21.880
+poderoso Casca também. Então, saiba que esses sistemas, eles têm vantagens muito
+
+87
+00:08:21.880 --> 00:08:26.960
+grandes de quando você está trabalhando. Por quê? Porque você consegue mandar uma
+
+88
+00:08:26.960 --> 00:08:31.480
+quantidade gigantesca de mensagens, você consegue garantir que as suas mensagens
+
+89
+00:08:31.480 --> 00:08:37.160
+forem entregues, e o que acontece? Os microserviços que vão consumir essas
+
+90
+00:08:37.200 --> 00:08:42.960
+mensagens, eles não precisam consumir imediatamente. Esse cara está fora do ar,
+
+91
+00:08:42.960 --> 00:08:47.040
+quando ele voltar, ele consome, ele vai fazendo aquilo no tempo dele.
+
+92
+00:08:47.040 --> 00:08:52.880
+Obviamente que essas mensagens, muitas vezes, ela tem um tempo limite que ela
+
+93
+00:08:52.880 --> 00:08:56.280
+pode ser lida, porque eventualmente não faz nem mais sentido.
+
+94
+00:08:56.280 --> 00:09:04.000
+Mas a grande sacada aí, é que você não depende mais de uma conexão e uma
+
+95
+00:09:04.160 --> 00:09:10.560
+não é uma conexão, mas uma uma fala direta, um canal direto com outros
+
+96
+00:09:10.560 --> 00:09:14.520
+microserviços. Isso vai conseguir deixar o seu microserviço muito mais
+
+97
+00:09:14.520 --> 00:09:19.200
+independente, muito mais resiliente, e é isso que a gente vai ver.
+
+98
+00:09:19.200 --> 00:09:24.960
+Um outro ponto que muita gente também pode estar pensando é Wesley, mas essa
+
+99
+00:09:24.960 --> 00:09:31.000
+parada de mandar mensagem etc, pode ser que os dados que a gente está
+
+100
+00:09:31.040 --> 00:09:36.720
+trafegando, ou as transações que a gente está realizando, elas possam ficar ali
+
+101
+00:09:36.720 --> 00:09:45.000
+com os dados não muito mais tão organizados. O dado pode estar em um
+
+102
+00:09:45.000 --> 00:09:49.280
+microserviço com valor, em um outro microserviço com outro valor, e a gente
+
+103
+00:09:49.280 --> 00:09:55.600
+vai falar logo em seguida sobre esse aspecto. Mas relaxa com isso, para tudo
+
+104
+00:09:55.600 --> 00:10:01.240
+tem, vamos dizer assim, uma saída nessa vida e eu não tenho dúvidas que isso vai
+
+105
+00:10:01.240 --> 00:10:05.480
+te ajudar bastante. Beleza? Então seja bem-vindo novamente a esse
+
+106
+00:10:05.480 --> 00:10:15.840
+módulo e vamos aí seguir para o nosso próximo vídeo. Fica ligado!
+

@@ -1,0 +1,1522 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.580
+Bom pessoal, seguinte, desde quando a gente começou todo esse módulo, codificar e tudo mais,
+
+2
+00:00:07.180 --> 00:00:10.800
+essa é a parte que na minha opinião você precisa ter mais atenção,
+
+3
+00:00:11.320 --> 00:00:14.820
+porque definitivamente é um pouco tricky, é um pouco complicadinha, tá?
+
+4
+00:00:15.100 --> 00:00:17.460
+Então se você não prestar atenção, você vai boiar.
+
+5
+00:00:17.800 --> 00:00:20.780
+Então atenção redobrada com o que a gente vai fazer agora.
+
+6
+00:00:21.400 --> 00:00:26.060
+A gente, a gente vai ter que ter uma função que ela vai fazer um
+
+7
+00:00:26.060 --> 00:00:30.980
+processo de upload pra gente legal a gente já tem a função de upload mas tem
+
+8
+00:00:30.980 --> 00:00:35.780
+que ter uma função que gerencia todos os uploads que a gente tem por isso
+
+9
+00:00:35.780 --> 00:00:39.680
+inclusive que esse serviço ele chama de upload manager legal porque a gente vai
+
+10
+00:00:39.680 --> 00:00:47.980
+gerenciar todo esse processo de upload esse gerenciamento de upload, ele vai ser dado através de canais,
+
+11
+00:00:48.280 --> 00:00:55.800
+ou seja, um canal que vai ficar emitindo para aqueles caras, aqueles processos que vão fazer o upload
+
+12
+00:00:55.800 --> 00:01:01.440
+para a gente, qual é o próximo arquivo que ele tem que trabalhar. E quando cada um desses caras terminar
+
+13
+00:01:01.440 --> 00:01:05.880
+de fazer o upload, ele vai retornar uma resposta para um outro canal falando,
+
+14
+00:01:05.980 --> 00:01:08.780
+ó, terminei, dei um erro ou qualquer coisa desse tipo, tá?
+
+15
+00:01:09.080 --> 00:01:11.780
+Então, vamos prestar bem atenção nessa parte.
+
+16
+00:01:12.180 --> 00:01:18.760
+É muito divertido, mas atenção redobrada e eu vou dar o meu melhor aqui para você conseguir entender tudinho.
+
+17
+00:01:19.080 --> 00:01:19.520
+Bora lá!
+
+18
+00:01:26.880 --> 00:01:28.860
+Bom, pessoal, seguinte. Agora, eu vou criar um vídeo
+
+19
+00:01:28.860 --> 00:01:29.740
+Um vídeo não
+
+20
+00:01:29.740 --> 00:01:33.040
+Eu vou criar aqui um método
+
+21
+00:01:33.040 --> 00:01:35.060
+Chamado de Process Upload
+
+22
+00:01:35.060 --> 00:01:36.520
+Legal? Então vamos lá
+
+23
+00:01:36.520 --> 00:01:38.980
+Eu vou criar um método aqui chamado VU
+
+24
+00:01:38.980 --> 00:01:42.260
+Vídeo Upload
+
+25
+00:01:42.260 --> 00:01:45.280
+E aqui Process Upload Legal? E aqui eu vou passar vídeo upload e aqui process upload.
+
+26
+00:01:45.660 --> 00:01:45.880
+Legal?
+
+27
+00:01:46.660 --> 00:01:49.880
+E aqui eu vou passar um valor aqui
+
+28
+00:01:49.880 --> 00:01:51.120
+que é extremamente importante,
+
+29
+00:01:51.260 --> 00:01:53.880
+que é concurrency, tá?
+
+30
+00:01:54.560 --> 00:01:55.780
+Que vai ser uma string,
+
+31
+00:01:55.900 --> 00:01:57.600
+pode ser uma string, pode ser uma string.
+
+32
+00:01:58.680 --> 00:01:59.280
+Concurrency.
+
+33
+00:02:00.480 --> 00:02:02.680
+E eu vou passar um outro camarada
+
+34
+00:02:02.680 --> 00:02:03.940
+que é done upload.
+
+35
+00:02:03.940 --> 00:02:10.960
+É pra gente dar um retorno quando o upload já foi finalizado, quando tudo foi finalizado, tá?
+
+36
+00:02:11.420 --> 00:02:13.300
+E isso aí vai ser um canal de stream.
+
+37
+00:02:13.640 --> 00:02:26.220
+O canal, basicamente, é um tipo especial que o Go tem, que ele serve para uma thread, uma função, uma Go routing, conseguir se comunicar com a outra. E enquanto
+
+38
+00:02:26.220 --> 00:02:28.060
+esse canal tá cheio, né?
+
+39
+00:02:28.320 --> 00:02:30.180
+E ele não é consumido, nada
+
+40
+00:02:30.180 --> 00:02:32.320
+consegue gravar nele. Então a gente evita
+
+41
+00:02:32.320 --> 00:02:34.340
+aqueles problemas de race condition
+
+42
+00:02:34.340 --> 00:02:36.280
+e tudo mais, tá?
+
+43
+00:02:36.320 --> 00:02:37.940
+Então fica mais fácil a gente trabalhar
+
+44
+00:02:37.940 --> 00:02:39.340
+com esses tipos de coisa.
+
+45
+00:02:40.000 --> 00:02:41.880
+E o que mais que a gente precisa?
+
+46
+00:02:42.020 --> 00:02:44.360
+Done upload, etc. E eu preciso retornar
+
+47
+00:02:44.360 --> 00:02:45.940
+um erro aqui para mim.
+
+48
+00:02:46.780 --> 00:02:47.120
+Beleza?
+
+49
+00:02:47.220 --> 00:02:51.960
+Então é aqui que a gente está o grande X da questão que a gente vai trabalhar.
+
+50
+00:02:52.440 --> 00:02:53.520
+Agora o que acontece?
+
+51
+00:02:54.520 --> 00:02:57.820
+Eu vou criar aqui uma variável.
+
+52
+00:02:59.680 --> 00:03:00.260
+Você vai entender.
+
+53
+00:03:07.020 --> 00:03:08.220
+O que é isso que eu acabei
+
+54
+00:03:08.220 --> 00:03:10.120
+de criar, pessoal? Eu acabei de criar
+
+55
+00:03:10.120 --> 00:03:12.020
+aqui uma variável chamada in,
+
+56
+00:03:12.380 --> 00:03:14.040
+que ela vai ser o ponto de entrada
+
+57
+00:03:14.040 --> 00:03:15.960
+do que a gente está
+
+58
+00:03:15.960 --> 00:03:18.440
+precisando pra fazer o processamento
+
+59
+00:03:18.440 --> 00:03:19.920
+dos uploads.
+
+60
+00:03:20.380 --> 00:03:22.160
+E ela vai ser um canal. Então,
+
+61
+00:03:22.380 --> 00:03:24.100
+essa variável, ela vai poder
+
+62
+00:03:24.100 --> 00:03:26.600
+entrar em diversas Go Routings
+
+63
+00:03:26.600 --> 00:03:28.280
+e passar a informação.
+
+64
+00:03:28.960 --> 00:03:29.200
+Legal?
+
+65
+00:03:29.880 --> 00:03:32.620
+E o segundo parâmetro que eu estou passando aqui
+
+66
+00:03:32.620 --> 00:03:34.720
+é o número de CPU que eu tenho.
+
+67
+00:03:34.820 --> 00:03:36.920
+Então se eu tiver uma máquina OptaCore,
+
+68
+00:03:37.360 --> 00:03:41.280
+ele vai gerar um buffer aqui para o meu canal de 8.
+
+69
+00:03:41.840 --> 00:03:42.660
+Então o que acontece?
+
+70
+00:03:42.660 --> 00:03:45.700
+Ele vai conseguir armazenar até 8 caras ali dentro
+
+71
+00:03:45.700 --> 00:03:47.520
+pra daí ele sair
+
+72
+00:03:47.520 --> 00:03:49.080
+distribuindo os valores.
+
+73
+00:03:50.700 --> 00:03:51.900
+Um outro ponto
+
+74
+00:03:51.900 --> 00:03:53.800
+aqui importante é, eu vou criar um camarada
+
+75
+00:03:53.800 --> 00:03:55.200
+chamado Return Channel.
+
+76
+00:03:57.260 --> 00:03:59.220
+Ele vai ser aqui pra mim um make.
+
+77
+00:04:00.400 --> 00:04:01.800
+Chain, que é uma string.
+
+78
+00:04:02.560 --> 00:04:04.160
+E esse cara aqui, basicamente,
+
+79
+00:04:04.680 --> 00:04:10.300
+ele vai falar quando cada upload de cada pedacinho terminar,
+
+80
+00:04:10.760 --> 00:04:15.500
+ele é um aviso que pode ser um erro ou pode falar que simplesmente terminou essa parte e tá ok.
+
+81
+00:04:15.860 --> 00:04:16.080
+Legal?
+
+82
+00:04:17.980 --> 00:04:20.600
+Agora, o que a gente tem que se ligar, pessoal?
+
+83
+00:04:20.820 --> 00:04:27.380
+A gente precisa carregar aqueles caminhos que a gente criou esse load path
+
+84
+00:04:27.380 --> 00:04:33.260
+então vou fazer o seguinte vou falar aqui erro dois pontos igual
+
+85
+00:04:33.260 --> 00:04:40.340
+vu.loadpaths e caso a gente tenha um erro
+
+86
+00:04:40.340 --> 00:04:45.040
+caso ele não consiga ler essa parada,
+
+87
+00:04:47.500 --> 00:04:47.820
+ele vai retornar erro.
+
+88
+00:04:49.980 --> 00:04:50.920
+Então, nesse momento que eu estou trabalhando aqui,
+
+89
+00:04:55.520 --> 00:04:57.320
+esse paths agora aqui está lotado de caminhos que é o cara que eu vou ter que subir.
+
+90
+00:04:57.680 --> 00:04:57.900
+Legal?
+
+91
+00:04:58.020 --> 00:05:00.760
+Então, esse vu.paths,
+
+92
+00:05:00.800 --> 00:05:02.340
+esse meu vídeo upload paths,
+
+93
+00:05:02.680 --> 00:05:05.820
+agora ele está cheinho de caminhos de vídeos que eu preciso
+
+94
+00:05:05.820 --> 00:05:07.220
+subir. Legal?
+
+95
+00:05:07.820 --> 00:05:09.740
+E agora eu preciso do meu client.
+
+96
+00:05:09.880 --> 00:05:11.640
+Então eu vou colocar aqui upload client
+
+97
+00:05:11.640 --> 00:05:13.840
+que eu vou precisar estabelecer uma conexão
+
+98
+00:05:13.840 --> 00:05:15.820
+o meu contexto
+
+99
+00:05:15.820 --> 00:05:17.200
+e um erro
+
+100
+00:05:17.200 --> 00:05:19.320
+é igual a get upload
+
+101
+00:05:19.320 --> 00:05:21.520
+get client upload foi esse cara aqui.
+
+102
+00:05:21.980 --> 00:05:24.020
+Lembra? Eu recebo o client, o context
+
+103
+00:05:24.020 --> 00:05:25.240
+e o error aqui.
+
+104
+00:05:25.980 --> 00:05:29.700
+Caso não tenha nenhum erro, eu sigo em frente.
+
+105
+00:05:30.500 --> 00:05:30.720
+Legal?
+
+106
+00:05:31.960 --> 00:05:33.000
+Maravilha agora aqui.
+
+107
+00:05:33.880 --> 00:05:36.980
+Agora vem a parte que você mais tem que se ligar.
+
+108
+00:05:37.820 --> 00:05:39.240
+Olha só que maneiro.
+
+109
+00:05:41.140 --> 00:05:42.360
+Preste bem atenção.
+
+110
+00:05:42.360 --> 00:05:46.980
+Eu vou criar uma função aqui, e eu vou chamar
+
+111
+00:05:46.980 --> 00:05:47.640
+ela de
+
+112
+00:05:47.640 --> 00:05:50.480
+upload worker
+
+113
+00:05:50.480 --> 00:05:52.440
+por enquanto eu vou deixar ela em branco, tá?
+
+114
+00:05:52.540 --> 00:05:53.900
+mas eu vou colocar aqui, ó, vu
+
+115
+00:05:53.900 --> 00:05:57.140
+vu
+
+116
+00:05:57.140 --> 00:06:00.220
+e do upload
+
+117
+00:06:00.220 --> 00:06:04.960
+vou chamar esse camarada aqui de upload worker
+
+118
+00:06:04.960 --> 00:06:08.040
+e esse camarada ele vai receber
+
+119
+00:06:08.040 --> 00:06:10.220
+vários parâmetros ainda
+
+120
+00:06:10.220 --> 00:06:11.440
+por enquanto, tá?
+
+121
+00:06:12.060 --> 00:06:13.940
+não tem problema em relação a isso
+
+122
+00:06:13.940 --> 00:06:15.520
+a minha ideia aqui não é
+
+123
+00:06:15.520 --> 00:06:17.920
+implementar essa função aqui
+
+124
+00:06:17.920 --> 00:06:20.000
+eu só quero que você consiga entender
+
+125
+00:06:20.000 --> 00:06:21.680
+que ela vai existir em qual momento
+
+126
+00:06:21.680 --> 00:06:23.300
+o que vai acontecer?
+
+127
+00:06:24.300 --> 00:06:26.500
+uma vez que essa função está aqui,
+
+128
+00:06:27.440 --> 00:06:30.000
+eu vou voltar aqui nessa função process upload
+
+129
+00:06:30.000 --> 00:06:32.580
+e olha o que essa função vai fazer.
+
+130
+00:06:33.500 --> 00:06:39.800
+Essa função vai iniciar os processos de upload.
+
+131
+00:06:39.800 --> 00:06:46.880
+E quem faz o upload em si vai ser essa função, uploadWorker.
+
+132
+00:06:47.100 --> 00:06:53.780
+A gente vai ter várias funções desse cara rolando ali para a gente, conforme a gente for precisando trabalhar.
+
+133
+00:06:54.280 --> 00:06:56.320
+Então olha só que interessante que eu vou fazer.
+
+134
+00:06:56.900 --> 00:07:04.900
+Eu vou fazer o seguinte, eu vou fazer um for process, dois pontos igual a zero.
+
+135
+00:07:04.900 --> 00:07:06.560
+Process, dois pontos igual a zero.
+
+136
+00:07:10.120 --> 00:07:11.860
+Process é menor que concurrency.
+
+137
+00:07:14.420 --> 00:07:17.000
+Process, mais mais.
+
+138
+00:07:17.600 --> 00:07:19.380
+Legal?
+
+139
+00:07:22.360 --> 00:07:28.560
+Está tudo certo com isso aqui, com esse meu fork que eu fiz.
+
+140
+00:07:30.040 --> 00:07:30.140
+Eu acho que tá certo.
+
+141
+00:07:32.080 --> 00:07:32.300
+Eu não sei porque eu tô pegando esse errinho aqui.
+
+142
+00:07:33.260 --> 00:07:37.820
+Deixa eu dar uma olhada.
+
+143
+00:07:40.060 --> 00:07:40.160
+Ah, meu concurrency aqui é int,
+
+144
+00:07:41.840 --> 00:07:42.800
+né, pô? Tô vacilando.
+
+145
+00:07:43.760 --> 00:07:44.480
+Só pode ser int.
+
+146
+00:07:45.540 --> 00:07:47.920
+Então, o que acontece que acontece aqui eu vou pegar
+
+147
+00:07:47.920 --> 00:07:50.060
+nesse loop aqui
+
+148
+00:07:50.060 --> 00:07:52.100
+eu vou iniciar a quantidade
+
+149
+00:07:52.100 --> 00:07:54.040
+de processos de upload
+
+150
+00:07:54.040 --> 00:07:56.160
+de uma vez só
+
+151
+00:07:56.160 --> 00:07:57.880
+ou seja, se eu quiser que ele faça
+
+152
+00:07:57.880 --> 00:07:59.340
+upload de 10 em 10
+
+153
+00:07:59.340 --> 00:08:01.600
+eu vou passar o concurrency aqui 10
+
+154
+00:08:01.600 --> 00:08:03.900
+e aí ele vai criar
+
+155
+00:08:03.900 --> 00:08:05.640
+10 processos de upload simultâneo pra mim? E aí ele vai criar 10 processos de upload
+
+156
+00:08:05.640 --> 00:08:08.000
+simultâneo pra mim. E como
+
+157
+00:08:08.000 --> 00:08:09.860
+que ele cria esses processos
+
+158
+00:08:09.860 --> 00:08:11.100
+simultâneos de upload?
+
+159
+00:08:11.660 --> 00:08:14.020
+Dessa forma, a gente vai rodar
+
+160
+00:08:14.020 --> 00:08:16.020
+vu.uploadWorker,
+
+161
+00:08:17.200 --> 00:08:18.040
+que é essa função
+
+162
+00:08:18.040 --> 00:08:19.380
+aqui que a gente tá trabalhando.
+
+163
+00:08:19.960 --> 00:08:21.980
+Legal? Então ele vai executar
+
+164
+00:08:21.980 --> 00:08:24.040
+esse cara 10 vezes, por exemplo, caso
+
+165
+00:08:24.040 --> 00:08:25.360
+eu tenha o concurrency 10.
+
+166
+00:08:25.960 --> 00:08:31.900
+Mas para ele poder criar 10 funções dessas, para elas rodarem em paralelo,
+
+167
+00:08:32.720 --> 00:08:35.300
+e elas funcionarem de forma assíncrona,
+
+168
+00:08:35.640 --> 00:08:41.500
+a gente tem que fazer com que esse processo rode através de uma go routing,
+
+169
+00:08:41.700 --> 00:08:46.180
+que é uma rotina, que é como se fosse uma thread ali pro GoLand, legal?
+
+170
+00:08:46.540 --> 00:08:48.560
+E pra isso, olha só o que a gente tem
+
+171
+00:08:48.560 --> 00:08:49.560
+que fazer, apenas
+
+172
+00:08:49.560 --> 00:08:52.600
+colocar um Go na frente. Então,
+
+173
+00:08:52.900 --> 00:08:54.080
+quando esse loop rodar,
+
+174
+00:08:54.480 --> 00:08:56.120
+ele vai criar
+
+175
+00:08:56.120 --> 00:08:57.700
+aqui nesse nosso caso,
+
+176
+00:08:58.460 --> 00:09:00.300
+10, 15, 20, 50,
+
+177
+00:09:00.400 --> 00:09:02.560
+depende de quanto a gente passar nesse parâmetro
+
+178
+00:09:02.560 --> 00:09:04.720
+aqui, workers.
+
+179
+00:09:05.120 --> 00:09:07.880
+E esses workers é que vai ficar fazendo o trabalho duro
+
+180
+00:09:07.880 --> 00:09:09.840
+de fazer o upload dos arquivos.
+
+181
+00:09:10.220 --> 00:09:12.280
+Então essa que é a ideia principal.
+
+182
+00:09:13.220 --> 00:09:15.940
+Obviamente que a gente vai ter que passar alguns parâmetros aqui
+
+183
+00:09:15.940 --> 00:09:17.800
+e aqui para a gente conseguir trabalhar.
+
+184
+00:09:18.340 --> 00:09:21.380
+Então vamos ajustar esses parâmetros por enquanto.
+
+185
+00:09:22.120 --> 00:09:24.240
+Quais são esses parâmetros que eu quero passar
+
+186
+00:09:24.240 --> 00:09:25.980
+que eu sei que eu vou precisar utilizar?
+
+187
+00:09:26.560 --> 00:09:27.460
+Eu vou precisar
+
+188
+00:09:27.460 --> 00:09:29.340
+usar esse canal de entrada,
+
+189
+00:09:29.860 --> 00:09:31.520
+que é o conteúdo,
+
+190
+00:09:32.540 --> 00:09:33.820
+o caminho que eu vou
+
+191
+00:09:33.820 --> 00:09:34.720
+trabalhar de entrada.
+
+192
+00:09:35.860 --> 00:09:36.840
+Então eu vou colocar aqui,
+
+193
+00:09:36.840 --> 00:09:39.120
+um in,
+
+194
+00:09:39.660 --> 00:09:41.140
+que é um canal
+
+195
+00:09:41.140 --> 00:09:43.340
+que o valor dele é inteiro.
+
+196
+00:09:44.340 --> 00:09:48.060
+Ele precisa de um return, um canal de retorno,
+
+197
+00:09:48.840 --> 00:09:50.380
+que é chan, que pode ser um string.
+
+198
+00:09:52.180 --> 00:09:55.460
+Ele vai precisar de um client, uploadClient,
+
+199
+00:09:55.460 --> 00:10:00.560
+que ele vai ser um storage.client,
+
+200
+00:10:00.980 --> 00:10:04.940
+e ele vai precisar também do context, né?
+
+201
+00:10:05.480 --> 00:10:09.340
+ctx.context.context
+
+202
+00:10:09.340 --> 00:10:10.160
+Legal?
+
+203
+00:10:10.680 --> 00:10:14.760
+Então é isso que ele vai precisar aqui pra gente conseguir trabalhar.
+
+204
+00:10:15.520 --> 00:10:19.000
+E é nesse momento que eu tenho essas informações, tá?
+
+205
+00:10:19.280 --> 00:10:22.840
+Então eu tenho o canal, que é a entrada.
+
+206
+00:10:23.700 --> 00:10:26.000
+Essa entrada, você vai entender o que isso significa, tá? Talvez sua cabeça esteja meio assim. O que é esse hino? O que é a entrada. Essa entrada, você vai entender o que isso significa, tá?
+
+207
+00:10:26.080 --> 00:10:27.440
+Talvez sua cabeça esteja meio assim.
+
+208
+00:10:27.740 --> 00:10:29.260
+O que é esse hino? O que é essa entrada?
+
+209
+00:10:29.400 --> 00:10:31.660
+Vai fazer sentido logo, logo aqui pra você, tá?
+
+210
+00:10:32.200 --> 00:10:33.360
+Então eu vou colocar aqui, ó.
+
+211
+00:10:33.860 --> 00:10:34.460
+A entrada.
+
+212
+00:10:35.560 --> 00:10:37.440
+O return channel, que eu criei aqui também.
+
+213
+00:10:38.480 --> 00:10:39.780
+Ele vai precisar do client.
+
+214
+00:10:39.780 --> 00:10:42.780
+E ele vai precisar do...
+
+215
+00:10:43.540 --> 00:10:45.780
+Do context. Aqui. Então o que vai acontecer e ele vai precisar do do context
+
+216
+00:10:45.780 --> 00:10:48.900
+aqui, então o que vai acontecer
+
+217
+00:10:48.900 --> 00:10:50.820
+agora pessoal, toda vez
+
+218
+00:10:50.820 --> 00:10:52.820
+quando chegar aqui e falar que tem 10 processos
+
+219
+00:10:52.820 --> 00:10:54.780
+pra rodar, ele vai mandar esse
+
+220
+00:10:54.780 --> 00:10:56.720
+cara aqui, passar essas
+
+221
+00:10:56.720 --> 00:10:58.120
+informações pra esses caras
+
+222
+00:10:58.120 --> 00:11:00.220
+ficarem processando o nosso upload
+
+223
+00:11:00.220 --> 00:11:02.820
+legal? agora você deve
+
+224
+00:11:02.820 --> 00:11:04.820
+tá pensando o seguinte
+
+225
+00:11:04.820 --> 00:11:06.020
+Wesley como que esse cara load aqui. Legal? Agora você deve estar pensando o seguinte. Wesley,
+
+226
+00:11:07.340 --> 00:11:08.180
+como
+
+227
+00:11:08.180 --> 00:11:09.800
+que esse cara vai receber? Qual o
+
+228
+00:11:09.800 --> 00:11:11.360
+arquivo que ele tem que baixar?
+
+229
+00:11:11.780 --> 00:11:13.820
+Qual é o caminho desse cara? Eu vi
+
+230
+00:11:13.820 --> 00:11:15.460
+que você carregou aqui o load path.
+
+231
+00:11:15.920 --> 00:11:17.840
+O que que esse... Olha só
+
+232
+00:11:17.840 --> 00:11:19.980
+que interessante, pessoal. Quando você está trabalhando
+
+233
+00:11:19.980 --> 00:11:21.820
+com o GoRouting, você consegue
+
+234
+00:11:21.820 --> 00:11:23.820
+criar várias funções dessas e
+
+235
+00:11:23.820 --> 00:11:25.880
+essas funções vão ficar rodando em background
+
+236
+00:11:25.880 --> 00:11:27.820
+fazendo o que elas precisam fazer.
+
+237
+00:11:28.220 --> 00:11:30.040
+Então nesse caso, olha
+
+238
+00:11:30.040 --> 00:11:31.960
+só que maneiro. E agora que vai começar
+
+239
+00:11:31.960 --> 00:11:34.060
+a fazer, vai começar a cair a sua ficha.
+
+240
+00:11:34.460 --> 00:11:35.480
+Olha só que louco.
+
+241
+00:11:36.100 --> 00:11:36.980
+Eu vou criar aqui
+
+242
+00:11:36.980 --> 00:11:38.900
+uma função
+
+243
+00:11:38.900 --> 00:11:41.660
+anônima, tá?
+
+244
+00:11:44.600 --> 00:11:47.440
+Uma função anônima que tá rodando dentro dessa minha função. Essa função anônima, tá? Uma função anônima que tá rodando dentro dessa minha função.
+
+245
+00:11:48.460 --> 00:11:51.520
+Essa função anônima, ela vai ser uma GoFundMe.
+
+246
+00:11:52.040 --> 00:11:57.440
+Então, além de ele criar os meus 10 workers, 20, etc.,
+
+247
+00:11:57.440 --> 00:11:58.700
+de acordo com a minha concorrência,
+
+248
+00:11:58.700 --> 00:12:02.600
+que vai ficar responsável pra fazer os meus uploads,
+
+249
+00:12:02.600 --> 00:12:03.040
+responsável para fazer os meus uploads,
+
+250
+00:12:03.040 --> 00:12:04.960
+eu vou criar uma função anônima aqui,
+
+251
+00:12:04.980 --> 00:12:05.520
+eu vou criar uma função anônima aqui,
+
+252
+00:12:13.580 --> 00:12:14.040
+e essa função vai ficar lendo os caminhos de cada arquivo,
+
+253
+00:12:18.960 --> 00:12:20.860
+ou seja, ela vai ficar passando cada arquivo para o meu canal in.
+
+254
+00:12:22.960 --> 00:12:23.740
+E quem que está lendo o meu canal in?
+
+255
+00:12:24.580 --> 00:12:25.600
+O meu worker.
+
+256
+00:12:30.360 --> 00:12:30.740
+E uma vez que o meu worker lê esse canal, ele sabe qual arquivo ele vai fazer o upload.
+
+257
+00:12:32.020 --> 00:12:32.480
+Vamos lá pra você entender.
+
+258
+00:12:37.040 --> 00:12:38.020
+Olha só, eu vou fazer o seguinte, for x dois pontos igual a zero,
+
+259
+00:12:42.060 --> 00:12:42.800
+x é menor que len e vu ponto peps,
+
+260
+00:12:46.740 --> 00:12:49.600
+x mais mais aqui pra mim.
+
+261
+00:12:51.100 --> 00:12:51.940
+Opa, faltou um zero.
+
+262
+00:12:53.660 --> 00:12:54.920
+Legal? Então aqui eu vou pegar a quantidade
+
+263
+00:12:54.920 --> 00:12:57.840
+de itens
+
+264
+00:12:57.840 --> 00:12:59.300
+que estão de arquivos
+
+265
+00:12:59.300 --> 00:13:01.980
+que eu tenho pra fazer o upload dentro daquela minha lista.
+
+266
+00:13:02.540 --> 00:13:03.460
+Agora que eu tenho
+
+267
+00:13:03.460 --> 00:13:05.800
+essa quantidade, o que eu vou passar?
+
+268
+00:13:06.420 --> 00:13:08.300
+Presta bem atenção, pessoal.
+
+269
+00:13:08.960 --> 00:13:10.020
+Presta bem atenção.
+
+270
+00:13:10.700 --> 00:13:11.880
+Eu vou passar...
+
+271
+00:13:15.880 --> 00:13:19.660
+Eu sei que pode parecer complicado, mas não é.
+
+272
+00:13:19.800 --> 00:13:20.560
+Acredite em mim.
+
+273
+00:13:21.740 --> 00:13:27.600
+Eu vou passar para essa variável in o valor de x.
+
+274
+00:13:28.440 --> 00:13:31.160
+Então vamos imaginar o seguinte, tá?
+
+275
+00:13:31.260 --> 00:13:32.240
+Só para você se ligar.
+
+276
+00:13:32.620 --> 00:13:34.940
+Vamos imaginar que eu tenha 100 arquivos.
+
+277
+00:13:35.260 --> 00:13:36.320
+Então ele vai fazer o seguinte.
+
+278
+00:13:37.260 --> 00:13:41.280
+Ele vai rodar uma vez e vai falar, olha, arquivo número 1.
+
+279
+00:13:41.600 --> 00:13:44.940
+Então ele vai passar 1 para o meu canal in.
+
+280
+00:13:45.460 --> 00:13:45.760
+Legal?
+
+281
+00:13:46.760 --> 00:13:47.920
+Agora o que acontece?
+
+282
+00:13:48.520 --> 00:13:54.700
+Quando ele for rodar de novo, ele vai ver que esse meu canal in ainda está cheio.
+
+283
+00:13:55.780 --> 00:13:57.280
+Ele tem ainda o valor anterior.
+
+284
+00:13:57.280 --> 00:14:07.120
+E ele não consegue atribuir a esse meu in nada enquanto esse meu canal não for esvaziado.
+
+285
+00:14:07.720 --> 00:14:09.480
+Então, o que acontece nesse momento?
+
+286
+00:14:09.980 --> 00:14:11.740
+Ele fica esperando
+
+287
+00:14:11.740 --> 00:14:15.140
+esse meu IN ser esvaziado.
+
+288
+00:14:15.580 --> 00:14:17.320
+Enquanto ele não for esvaziado,
+
+289
+00:14:17.320 --> 00:14:19.160
+essa função fica aguardando aqui.
+
+290
+00:14:19.920 --> 00:14:20.140
+Legal?
+
+291
+00:14:21.620 --> 00:14:22.660
+Deu pra pegar a ideia?
+
+292
+00:14:23.320 --> 00:14:24.040
+Então, vamos lá.
+
+293
+00:14:24.360 --> 00:14:25.680
+Imagina que eu tenho 100 arquivos.
+
+294
+00:14:26.120 --> 00:14:29.900
+Ele vai lá, rodou meu loop, passa o valor aqui pro meu in.
+
+295
+00:14:29.900 --> 00:14:32.800
+E o meu in agora, ele tá cheio.
+
+296
+00:14:32.940 --> 00:14:37.420
+Quando ele for dar o loop de novo, ele não consegue atribuir x pro in, porque esse in tá cheio.
+
+297
+00:14:37.700 --> 00:14:39.540
+Ele tem aquele valor anterior daquele loop.
+
+298
+00:14:40.260 --> 00:14:43.600
+Como que você esvazia esse in?
+
+299
+00:14:44.220 --> 00:14:45.200
+Essa entrada aqui. Como que eu esvazia esse IN? Essa entrada aqui.
+
+300
+00:14:45.920 --> 00:14:46.680
+Como que eu faço?
+
+301
+00:14:47.740 --> 00:14:48.360
+Lendo ele.
+
+302
+00:14:49.400 --> 00:14:55.120
+Se eu fazer algum programa, ler esse IN, ele vai esvaziar esse IN e vai para o próximo.
+
+303
+00:14:55.940 --> 00:14:56.160
+Ok?
+
+304
+00:14:56.160 --> 00:15:03.300
+Quem pode ser a pessoa, o sistema, por exemplo, que pode esvaziar esse IN?
+
+305
+00:15:04.460 --> 00:15:06.200
+Esse nosso upload worker.
+
+306
+00:15:06.720 --> 00:15:08.040
+Está vendo que ele recebe o IN?
+
+307
+00:15:08.360 --> 00:15:09.480
+Nosso upload worker.
+
+308
+00:15:09.960 --> 00:15:13.100
+Então esse upload worker vai receber o IN.
+
+309
+00:15:13.520 --> 00:15:17.140
+E quando ele lê esse IN, ele vai iniciar o upload.
+
+310
+00:15:17.140 --> 00:15:21.460
+E esse X vai passar no próximo vídeo.
+
+311
+00:15:22.040 --> 00:15:24.720
+A ser uploadado para esse IN novamente.
+
+312
+00:15:25.740 --> 00:15:26.160
+Aí,
+
+313
+00:15:27.480 --> 00:15:28.260
+como tem 10 workers,
+
+314
+00:15:29.940 --> 00:15:32.080
+enquanto um worker desse tá fazendo o upload, o outro
+
+315
+00:15:32.080 --> 00:15:33.940
+worker tava parado, o outro
+
+316
+00:15:33.940 --> 00:15:35.720
+worker lê esse in.
+
+317
+00:15:36.380 --> 00:15:38.180
+Aí esse in esvazia
+
+318
+00:15:38.180 --> 00:15:39.700
+novamente. E agora eu tenho
+
+319
+00:15:39.700 --> 00:15:41.620
+dois workers fazendo o upload.
+
+320
+00:15:42.080 --> 00:15:44.060
+Aí ele vai pro próximo, enche,
+
+321
+00:15:44.060 --> 00:15:46.140
+o meu terceiro worker começa a fazer o upload. Aí ele vai pro próximo, enche, o meu terceiro worker começa a fazer
+
+322
+00:15:46.140 --> 00:15:48.060
+o upload. Vamos imaginar que
+
+323
+00:15:48.060 --> 00:15:50.140
+eu só tenho três workers, a minha concorrência é de
+
+324
+00:15:50.140 --> 00:15:52.080
+três. Agora, os
+
+325
+00:15:52.080 --> 00:15:54.300
+três camaradas estão fazendo o upload
+
+326
+00:15:54.300 --> 00:15:56.000
+ao mesmo tempo. Então,
+
+327
+00:15:56.780 --> 00:15:58.140
+por mais que eu tenha cem itens
+
+328
+00:15:58.140 --> 00:16:00.340
+aqui, ele parou no três. Por quê?
+
+329
+00:16:01.140 --> 00:16:02.020
+Porque os outros
+
+330
+00:16:02.020 --> 00:16:03.380
+três caras estão ocupados.
+
+331
+00:16:04.000 --> 00:16:09.720
+Quando um desses caras falar, terminei, esse cara vai ler o IN novamente,
+
+332
+00:16:11.360 --> 00:16:16.040
+o IN esvazia e vai para o próximo fluxo aqui do FOR.
+
+333
+00:16:16.400 --> 00:16:20.300
+Legal? Então essa que é a ideia principal que a gente vai trabalhar.
+
+334
+00:16:20.300 --> 00:16:23.500
+E como que a gente consegue ler esse IN?
+
+335
+00:16:23.840 --> 00:16:26.060
+É muito simples. Olha só
+
+336
+00:16:26.060 --> 00:16:28.140
+que interessante. Aqui no meu upload
+
+337
+00:16:28.140 --> 00:16:29.560
+worker, que ele recebe o IN,
+
+338
+00:16:30.020 --> 00:16:32.320
+e ele tá rodando, perceba, a gente executou
+
+339
+00:16:32.320 --> 00:16:34.120
+esse. Então agora ele vai ficar
+
+340
+00:16:34.120 --> 00:16:35.300
+lendo esse IN
+
+341
+00:16:35.300 --> 00:16:37.600
+como se não houvesse amanhã.
+
+342
+00:16:38.120 --> 00:16:40.060
+E agora, pra ele ficar processando
+
+343
+00:16:40.060 --> 00:16:42.240
+lendo IN por IN, num looping
+
+344
+00:16:42.240 --> 00:16:44.160
+quase que infinito, o que que vai
+
+345
+00:16:44.160 --> 00:16:45.540
+acontecer? A gente vai fazer um FOR
+
+346
+00:16:45.540 --> 00:16:47.840
+tá? Eu vou criar uma variável, sei lá
+
+347
+00:16:47.840 --> 00:16:49.560
+X dois pontos igual
+
+348
+00:16:49.560 --> 00:16:51.520
+a range de IN
+
+349
+00:16:51.520 --> 00:16:54.080
+legal? Então o que que acontece
+
+350
+00:16:54.080 --> 00:16:54.860
+nesse momento?
+
+351
+00:16:56.460 --> 00:16:58.200
+Agora ele vai começar a ler o IN
+
+352
+00:16:58.200 --> 00:17:00.060
+e pra cada vez
+
+353
+00:17:00.060 --> 00:17:01.360
+que ele termina esse loop
+
+354
+00:17:01.360 --> 00:17:03.780
+esse IN daqui esvazia
+
+355
+00:17:03.780 --> 00:17:05.880
+e esse loop manda o próximo inho
+
+356
+00:17:05.880 --> 00:17:07.580
+pra cá. Aí,
+
+357
+00:17:07.840 --> 00:17:09.500
+uma vez que esse cara aqui tá cheio,
+
+358
+00:17:09.920 --> 00:17:12.100
+esse inho aqui recebe, lê de volta,
+
+359
+00:17:12.520 --> 00:17:13.460
+esse cara esvazia,
+
+360
+00:17:13.900 --> 00:17:16.240
+esse funciona, esse cara esvazia,
+
+361
+00:17:16.360 --> 00:17:18.040
+recebe o próximo e assim vai.
+
+362
+00:17:18.460 --> 00:17:19.920
+Tá? Então perceba que
+
+363
+00:17:19.920 --> 00:17:21.900
+a comunicação entre essas funções
+
+364
+00:17:21.900 --> 00:17:24.300
+são através desses canais.
+
+365
+00:17:26.200 --> 00:17:27.920
+E é por isso que os canais ajudam muito com o Go. Se a gente fosse
+
+366
+00:17:27.920 --> 00:17:28.800
+trabalhar de forma
+
+367
+00:17:28.800 --> 00:17:31.880
+primitiva com threads, como
+
+368
+00:17:31.880 --> 00:17:34.000
+muitas outras linguagens, ia dar um trabalhão
+
+369
+00:17:34.000 --> 00:17:35.960
+fazer isso. Então, dessa
+
+370
+00:17:35.960 --> 00:17:37.720
+forma, é sempre aquela história.
+
+371
+00:17:38.120 --> 00:17:39.900
+O canal está cheio, alguém precisa
+
+372
+00:17:39.900 --> 00:17:41.560
+esvaziar. Esse cara esvaziou,
+
+373
+00:17:42.560 --> 00:17:43.600
+esse cara ficou livre,
+
+374
+00:17:44.040 --> 00:17:46.380
+o canal fica cheio de novo e assim vai.
+
+375
+00:17:47.300 --> 00:17:53.200
+Quando esse cara terminar, para sempre isso, eu simplesmente vou dar um close nesse meu canal.
+
+376
+00:17:54.060 --> 00:17:56.660
+E daí esse canal, a partir de agora, não vai mais funcionar.
+
+377
+00:17:57.080 --> 00:17:57.300
+Legal?
+
+378
+00:17:57.760 --> 00:18:00.520
+Então essa que é a ideia principal nesse momento.
+
+379
+00:18:00.940 --> 00:18:07.920
+E agora o que eu vou fazer no nosso próximo vídeo tá porque está ficando muito longo eu vou implementar que o processo de
+
+380
+00:18:07.920 --> 00:18:15.240
+upload aqui no nosso upload work beleza um grande abraço espero que você tenha
+

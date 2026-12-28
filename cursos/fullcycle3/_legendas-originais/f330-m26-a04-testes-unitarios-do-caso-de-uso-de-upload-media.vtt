@@ -1,0 +1,238 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.160
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai
+
+2
+00:00:06.160 --> 00:00:15.360
+começar o TDD, teste unitário, do querido UploadMediaUseCase, então é um
+
+3
+00:00:15.360 --> 00:00:22.040
+caso de uso que a gente vai fazer o upload individual da mídia sem que a
+
+4
+00:00:22.040 --> 00:00:27.840
+gente tenha que mexer no vídeo como um todo, então bora lá!
+
+5
+00:00:27.840 --> 00:00:33.240
+Vamos começar aqui no project, a gente já tem o nosso application lá em cima, a gente
+
+6
+00:00:33.240 --> 00:00:37.320
+estava mexendo no infrastructure, agora a gente vai voltar a mexer no application, teste
+
+7
+00:00:37.320 --> 00:00:45.200
+vídeo mídia e aqui a gente vai criar um novo pacotezinho, que está dentro de mídia
+
+8
+00:00:45.200 --> 00:00:49.160
+então é o upload
+
+9
+00:00:50.160 --> 00:00:58.120
+Beleza, esse cara a gente vai criar um novo java class chamado
+
+10
+00:00:58.120 --> 00:01:10.560
+UploadMediaUseCaseTest, então receitinha de bolo que a gente já conhece
+
+11
+00:01:10.560 --> 00:01:18.200
+ExtendsUseCaseTest, implementar os métodos padrões e a gente já vai
+
+12
+00:01:18.280 --> 00:01:28.880
+trabalhar a injeção aqui que é o DefaultUploadMediaUseCase, que ainda não
+
+13
+00:01:28.880 --> 00:01:35.920
+existe, esse cara vai ser um InjectMox e esse
+
+14
+00:01:35.920 --> 00:01:46.560
+cara vai ter de mock injetado o MediaResourceGateway, então um mock, e também o
+
+15
+00:01:46.560 --> 00:01:57.560
+querido VideoGateway, que também é um mock, e aí aqui a gente vai retornar
+
+16
+00:01:57.560 --> 00:02:06.120
+então um ListOfMediaResourceGateway e o VideoGateway, perfeito!
+
+17
+00:02:06.120 --> 00:02:11.240
+Vamos lá, então a gente vai fazer o primeiro teste aqui, os outros testes é
+
+18
+00:02:11.240 --> 00:02:17.640
+quase que uma copia, um copy-paste, vocês vão entender, então o primeiro é um pouco
+
+19
+00:02:17.640 --> 00:02:24.280
+mais complicado, mas os outros são mais de boa, vamos lá. Public void given
+
+20
+00:02:24.280 --> 00:02:48.280
+command, então vamos abreviar, command to upload, when is valid, should update video, media, and persist hit, beleza!
+
+21
+00:02:48.280 --> 00:03:05.680
+Então, arroba o teste do Jupyter, vamos lá, given, when, then, given, final var, a video
+
+22
+00:03:05.680 --> 00:03:33.680
+igual a fixture.video.systemdesign, final var, expectedId igual a a video.getId, final var, expectedType igual a video, melhor, como a gente vai fazer um por um, então a gente vai nomear um por um, então expectedVideo aqui
+
+23
+00:03:34.680 --> 00:03:47.680
+final var expectedResource igual a fixture.videos.resource com expectedType
+
+24
+00:03:47.680 --> 00:04:13.680
+final var expectedVideoResource, que é basicamente a junção do expectedType com o expectedResource e por último, final var expectedMedia, que é o que a gente espera de retorno, então
+
+25
+00:04:13.680 --> 00:04:39.680
+fixture.videos.audio.video.media com o expectedType aqui, beleza! Bom, agora vai entrar uma sequência de mocs, e eu vou explicar o racional por detrás de cada moc, então basicamente, o que a gente espera de um caso de uso que faz o upload de uma
+
+26
+00:04:39.680 --> 00:05:03.680
+mídia, então pensando aqui em uma estrutura, a gente precisa ir no banco de dados, usar o VideoGator para encontrar aquele vídeo, então mocar esse cara, depois a gente precisa mocar o StoreAudioMedia, que é o caso do nosso MediaGator, que é o segundo
+
+27
+00:05:03.680 --> 00:05:26.680
+cara, e depois mocar o Save do vídeo, que uma vez que a gente atualizou, a gente vai persistir essa informação, então é basicamente esses três mocs aí, então bora lá! Primeiro deles, VideoGator.findById, findById, e aqui como vai ser um testezinho
+
+28
+00:05:26.680 --> 00:05:42.680
+mais grande, vamos fazer daquela forma de any, then return, optional, off, save video, e a gente vai fazer os verifies lá no final.
+
+29
+00:05:56.680 --> 00:06:25.680
+expectedMedia, e por último, mais ou menos importante, VideoGator.update, any, then answer, returns first arg, e aí alt e enter aqui para importar.
+
+30
+00:06:26.680 --> 00:06:48.680
+Então os três mocs estão aqui, agora a gente vai para o demo, que é basicamente useCase.execute, faltou criar o nosso querido comando, então finalvar a command, igual a uploadMediaCommand.if,
+
+31
+00:06:48.680 --> 00:07:11.680
+passando o expectedId.getValue, e passando o expectedVideoResource, a gente vai passar o comando para cá, finalvar actualOutput, e aí nos demos da vida, a gente vai colocar os asserts aqui,
+
+32
+00:07:11.680 --> 00:07:26.680
+então assert, equals expectedType, igual a actualOutput.type, melhor, MediaType,
+
+33
+00:07:26.680 --> 00:07:52.680
+e expectedId.getValue, igual a actualOutput.media.id, ou videoId, beleza.
+
+34
+00:07:53.680 --> 00:08:13.680
+E aí também vamos colocar os verifies da vida, então verifyVideoGateway, times one, findById, equals expectedVideoArchive, vamos copiar,
+
+35
+00:08:14.680 --> 00:08:30.680
+verifyMediaResourceGateway, times one, storeAudio, e equals expectedVideoResource aqui.
+
+36
+00:08:30.680 --> 00:08:44.680
+E por último, o update, a gente precisa verificar o update, então videoGateway, só que esse verify vai ser um verify reduzido.
+
+37
+00:08:45.680 --> 00:09:02.680
+A gente vai usar o argdet, então actualVideo, e a gente vai retornar basicamente aqui,
+
+38
+00:09:02.680 --> 00:09:24.680
+objects.equals expectedMedia, igual a actualVideo.getVideo.get, ou seja, o que isso significa?
+
+39
+00:09:24.680 --> 00:09:37.680
+Então, como a gente passou a mídia vídeo aqui, a gente espera que este resource, ou melhor, que esta mídia que a gente gerou aqui e retornou aqui,
+
+40
+00:09:38.680 --> 00:09:46.680
+esta mídia seja usada para ser setada dentro do vídeo, aqui do nosso querido agregado vídeo.
+
+41
+00:09:46.680 --> 00:09:56.680
+Então, é basicamente isso que a gente está fazendo aqui, e a gente espera que actualOutput.get,
+
+42
+00:09:56.680 --> 00:10:15.680
+actualVideo.getTailorIsEmpty, e todos os outros sejam empty, então getBanner, getThumbnail, getThumbnailRaw,
+
+43
+00:10:15.680 --> 00:10:28.680
+ctrl-alt-o, ctrl-alt-l, e é isso, temos o primeiro teste aqui, vamos copiar, colar em baixo,
+
+44
+00:10:29.680 --> 00:10:41.680
+given, e como a gente upload, when is valid for duple date, vamos colocar aqui, trailerMedia, então agora vamos mudar aqui para trailer,
+
+45
+00:10:42.680 --> 00:10:53.680
+estes caras vão se manter a mesma coisa, estes caras vão se manter a mesma coisa, e a diferença aqui é que agora, o trailer,
+
+46
+00:10:54.680 --> 00:11:09.680
+vamos ver, colocar o trailer aqui, a gente move aqui para baixo, e aí o == vai para lá, e aqui é getVideo,
+
+47
+00:11:11.680 --> 00:11:19.680
+então a gente espera que quando a gente envia o MediaTypeTrailer, ele atualize apenas o trailer, vamos copiar e colar,
+
+48
+00:11:20.680 --> 00:11:43.680
+agora este cara aqui, e o banner, aqui a gente vai enviar o banner, e aqui a gente espera que o banner, que o getTrailer seja empty,
+
+49
+00:11:44.680 --> 00:12:02.680
+vamos copiar e colar, Thumbnail, então agora aqui, Thumbnail, Thumbnail, e aí a gente espera que o Thumbnail esteja presente,
+
+50
+00:12:02.680 --> 00:12:21.680
+e o getBanner esteja empty, vamos copiar, e agora o último é o ThumbnailRaw, ThumbnailRaw, e aí aqui, basicamente ThumbnailRaw,
+
+51
+00:12:21.680 --> 00:12:38.680
+ThumbnailRaw, getThumbnail, perfeito, galera, agora, o último teste, o último teste que a gente pode fazer, é o teste do Not Found,
+
+52
+00:12:38.680 --> 00:12:49.680
+imagina que a gente for tentar atualizar uma mídia para um vídeo que não existe, então vamos criar aqui este teste,
+
+53
+00:12:50.680 --> 00:13:14.680
+even command to upload when video is invalid should return not found, beleza, então aqui, when find by id then returns empty,
+
+54
+00:13:15.680 --> 00:13:27.680
+vai retornar empty logo de cara, então isso aqui a gente não vai precisar, esses carinhas aqui a gente não vai precisar, logo de cara essa mídia morre,
+
+55
+00:13:28.680 --> 00:13:45.680
+expected video, ok, actual output, agora na verdade é assertions, assert throws, not found exception.class, e para essa lambda aqui,
+
+56
+00:13:45.680 --> 00:14:12.680
+actualException, expectedErrorMessage igual a actualException.getMessage, é isso aqui a gente apaga, e esse cara a gente gera aqui em cima,
+
+57
+00:14:12.680 --> 00:14:37.680
+finalVar, expectedErrorMessage é igual a video with id %s was not found, e aí aqui a gente format expected video id.getValue,
+
+58
+00:14:37.680 --> 00:14:54.680
+excelente, bom, vamos rodar aqui por praxe, que a gente sabe que vai falhar, problema de compilação, mas espero que vocês tenham gostado,
+
+59
+00:14:54.680 --> 00:15:00.680
+e vejo vocês na próxima aula onde vamos implementar de fato o nosso caso de uso, até breve.
+

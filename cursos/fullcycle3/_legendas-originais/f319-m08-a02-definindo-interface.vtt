@@ -1,0 +1,502 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.240
+Bom pessoal, agora a gente vai ter que dar uma organizadinha aqui no nosso
+
+2
+00:00:05.240 --> 00:00:11.520
+projeto. Por quê? Porque é o seguinte, a gente tá falando aqui em repositório e
+
+3
+00:00:11.520 --> 00:00:19.640
+para o nosso sistema está muito claro aqui que quem vai determinar como dados
+
+4
+00:00:19.640 --> 00:00:23.940
+vão ser persistidos, quais as coleções que a gente vai precisar para que a
+
+5
+00:00:23.940 --> 00:00:30.540
+nossa aplicação faça sentido é o nosso próprio domínio, mas aqui que está a
+
+6
+00:00:30.540 --> 00:00:37.620
+grande pegadinha, o meu domínio ele não precisa necessariamente conhecer a
+
+7
+00:00:37.620 --> 00:00:42.740
+implementação do meu repositório, porque se o meu domínio ele ficar
+
+8
+00:00:42.740 --> 00:00:48.340
+preso ao meu repositório, ou seja, a uma implementação do meu repositório, sei
+
+9
+00:00:48.340 --> 00:00:52.980
+lá, para acessar um SQL Server da vida, eu vou ter problemas, eu vou gerar um
+
+10
+00:00:52.980 --> 00:00:59.140
+acoplamento desnecessário. Por outro lado, eu quero evitar esse
+
+11
+00:00:59.140 --> 00:01:05.140
+acoplamento e ainda assim fazer com que o meu domínio ele tenha controle sobre
+
+12
+00:01:05.140 --> 00:01:10.500
+esse meu repositório. E aí vem a grande pergunta, como que eu consigo fazer
+
+13
+00:01:10.500 --> 00:01:15.660
+isso? Como que eu consigo ter um serviço de domínio, que nesse caso é o meu
+
+14
+00:01:15.660 --> 00:01:23.340
+repositório, mas que ele não tenha implementações específicas de banco de
+
+15
+00:01:23.340 --> 00:01:28.780
+dados ou qualquer mecanismo de persistência? E nesse caso, você
+
+16
+00:01:28.780 --> 00:01:32.740
+conhecedor ou conhecedor de orientação a objetos, já se ligou que a gente vai ter
+
+17
+00:01:32.740 --> 00:01:36.700
+que trabalhar com interfaces. Porém, nesse momento aqui, eu quero dar uma
+
+18
+00:01:36.700 --> 00:01:40.220
+melhoradinha aqui nas pastas do nosso projeto. E o porquê que eu estou dizendo
+
+19
+00:01:40.220 --> 00:01:44.860
+isso? Para eu conseguir separar aqui o que realmente é domínio, porque
+
+20
+00:01:44.860 --> 00:01:48.900
+eventualmente a gente vai fazer uma implementação concreta e eu não quero
+
+21
+00:01:48.900 --> 00:01:55.900
+misturar esses arquivos de domínio com os arquivos de implementação
+
+22
+00:01:55.900 --> 00:02:00.140
+concreta de repositório. Então, o que eu vou fazer? Somente para deixar mais claro
+
+23
+00:02:00.140 --> 00:02:04.020
+essa nossa relação aqui, deixar mais expressivo. E isso é um ponto importante,
+
+24
+00:02:04.020 --> 00:02:09.060
+pessoal. Todas as vezes que você for trabalhar num
+
+25
+00:02:09.060 --> 00:02:14.340
+projeto, você vai perceber que, independente das pastas, o que gera a
+
+26
+00:02:14.340 --> 00:02:21.260
+relação de camadas no seu projeto são os arquivos, são os conceitos que você
+
+27
+00:02:21.260 --> 00:02:28.020
+está utilizando. Não interessa a pasta. Por outro lado, quando você vai trabalhar
+
+28
+00:02:28.020 --> 00:02:35.580
+na prática isso, você vai perceber que você precisa deixar o seu software o
+
+29
+00:02:35.580 --> 00:02:42.420
+mais expressivo possível. O Uncle Bob fala de uma parada muito louca, ele
+
+30
+00:02:42.420 --> 00:02:47.460
+fala de Scream Architecture. O que ele está querendo dizer? O seu projeto tem
+
+31
+00:02:47.460 --> 00:02:52.500
+que gritar de expressividade para você, para que você consiga entender do que
+
+32
+00:02:52.500 --> 00:02:56.940
+aquilo se trata. E aqui, nesse caso, a melhor forma para a gente conseguir
+
+33
+00:02:56.940 --> 00:03:01.740
+se tratar, para dizer o que a gente está falando em relação a domínio, a gente
+
+34
+00:03:01.740 --> 00:03:06.220
+pode criar uma pasta de domínio. Eu vou criar aqui pra gente uma pasta
+
+35
+00:03:06.220 --> 00:03:13.140
+chamada domain, e eu vou jogar aqui as minhas entidades, vou arrumar os
+
+36
+00:03:13.140 --> 00:03:20.220
+importes aqui automaticamente, e vou jogar também o meu service aqui dentro.
+
+37
+00:03:20.220 --> 00:03:25.300
+Então agora, para mim, está muito mais claro. Por quê? Porque eu tenho o meu
+
+38
+00:03:25.300 --> 00:03:30.100
+código, eu tenho uma pasta chamada domain, e eu sei que tanto essa entidade quanto
+
+39
+00:03:30.260 --> 00:03:35.740
+esse meu service, são esses caras que eu estou querendo trabalhar. Mas novamente,
+
+40
+00:03:35.740 --> 00:03:41.700
+como eu falei pra você, a gente precisa fazer algo que é extremamente importante.
+
+41
+00:03:41.700 --> 00:03:47.100
+Desacoplar a implementação do nosso serviço de domínio, do nosso
+
+42
+00:03:47.100 --> 00:03:51.540
+repositório, da implementação concreta dele. E uma das formas pra gente fazer
+
+43
+00:03:51.540 --> 00:03:56.540
+isso, são com interface. Então o que eu vou fazer aqui pra gente? Eu vou
+
+44
+00:03:56.540 --> 00:04:04.140
+criar, dentro dessa nossa pasta domínio, uma pastinha chamada de repository.
+
+45
+00:04:04.140 --> 00:04:08.580
+E nessa minha pasta repository, o que eu vou fazer? Eu vou criar um arquivinho
+
+46
+00:04:08.580 --> 00:04:17.300
+aqui chamado de repository interface.ts. Nesse repository interface, o que
+
+47
+00:04:17.300 --> 00:04:22.780
+que eu vou fazer aqui nesse caso? Eu vou criar uma interface muito clara aqui pra
+
+48
+00:04:22.780 --> 00:04:26.140
+mim, do que eu vou querer aqui pra esse meu projeto. Eu vou criar apenas
+
+49
+00:04:26.140 --> 00:04:30.300
+alguns métodos aqui, pra representar pra gente. Então eu vou dar aqui um export
+
+50
+00:04:30.300 --> 00:04:35.220
+default, vou chamar esse cara de interface, e eu vou chamar isso aqui de
+
+51
+00:04:35.220 --> 00:04:39.940
+repository interface, que ele já está sugerindo aqui pra mim. E agora vem o
+
+52
+00:04:39.940 --> 00:04:44.620
+caso aqui, se você trabalha com uma linguagem de programação, que não
+
+53
+00:04:44.620 --> 00:04:49.260
+trabalha com um recurso chamado de generics, eu queria que você entendesse
+
+54
+00:04:49.260 --> 00:04:53.740
+aqui como que a gente vai trabalhar. O que significa essa chavinha pra cá,
+
+55
+00:04:53.740 --> 00:04:57.340
+chavinha pra cá, se você nunca trabalhou com generics. Isso aqui é uma
+
+56
+00:04:57.340 --> 00:05:02.740
+forma de a gente deixar essa interface o mais genérica possível, onde eu consigo
+
+57
+00:05:02.740 --> 00:05:07.700
+explicitar qual é o tipo dessa minha interface aqui, onde ela está sendo
+
+58
+00:05:07.700 --> 00:05:12.340
+representada por T. A gente vai falar isso, e vai ficar mais evidente aqui pra
+
+59
+00:05:12.340 --> 00:05:17.900
+você, daqui a pouco. Outra coisa, agora que eu tenho essa minha
+
+60
+00:05:17.900 --> 00:05:22.420
+definição dessa minha interface, o que eu vou fazer? Eu vou definir quais são os
+
+61
+00:05:22.420 --> 00:05:28.100
+métodos que eu quero aqui pra minha interface. E eu vou falar que todo o
+
+62
+00:05:28.100 --> 00:05:34.260
+repositório vai ter que ter um método create. E esse create aqui, o que ele vai
+
+63
+00:05:34.260 --> 00:05:40.020
+fazer? Ele vai receber uma entidade nossa, do tipo T, que é o mesmo tipo que vai ser
+
+64
+00:05:40.020 --> 00:05:44.220
+essa nossa interface, e ele vai retornar aqui pra gente uma promise, porque a
+
+65
+00:05:44.220 --> 00:05:49.060
+gente vai trabalhar de forma assíncrona de T. Mas aqui que está a
+
+66
+00:05:49.060 --> 00:05:55.460
+grande sacada, galera. Se você analisar os próprios livros ali do Vernon, do Evans,
+
+67
+00:05:55.460 --> 00:05:59.540
+você vai perceber que quando você está criando uma coisa, vou imaginar o
+
+68
+00:05:59.540 --> 00:06:04.660
+seguinte, eu estou criando um produto. Eu já tenho esse produto na minha mão e eu
+
+69
+00:06:04.660 --> 00:06:09.860
+quero criar ele no meu banco de dados, por exemplo. Faz sentido esse meu create
+
+70
+00:06:09.860 --> 00:06:14.660
+retornar o meu próprio produto, sendo que eu já tenho o meu próprio produto comigo?
+
+71
+00:06:14.660 --> 00:06:23.020
+Não. Então, vai ser muito caro, muito muito raro a ocasião que você vai
+
+72
+00:06:23.020 --> 00:06:28.300
+precisar fazer com que um método que você esteja trabalhando, de criar, de
+
+73
+00:06:28.300 --> 00:06:34.620
+alterar, você precisa retornar ele mesmo. Há algumas exceções, dependendo da
+
+74
+00:06:34.620 --> 00:06:38.860
+linguagem de programação, por exemplo, a linguagem Go, normalmente ela sempre vai
+
+75
+00:06:38.860 --> 00:06:42.740
+retornar um erro, e esse erro pode estar vazio ou não, e daí você consegue
+
+76
+00:06:42.860 --> 00:06:48.660
+verificar o sucesso dessa transação ou algo do tipo. Mas, de forma geral, aqui você
+
+77
+00:06:48.660 --> 00:06:54.500
+pode sempre trabalhar com void. Por quê? Porque eu estou criando um objeto e eu
+
+78
+00:06:54.500 --> 00:07:00.540
+já tenho esse objeto na minha mão. E galera, pode parecer muito louco isso, mas
+
+79
+00:07:00.540 --> 00:07:04.900
+esses detalhes fazem a diferença. Eu não sei como é que você trabalhava no seu
+
+80
+00:07:04.900 --> 00:07:09.380
+dia a dia com isso. Vou fazer a mesma coisa para o meu update.
+
+81
+00:07:09.900 --> 00:07:14.300
+Então, eu vou receber a minha entidade que eu quero alterar e ela vai retornar
+
+82
+00:07:14.300 --> 00:07:17.020
+nada aqui para mim, porque eu já tenho a entidade na minha mão.
+
+83
+00:07:17.020 --> 00:07:21.700
+Legal? Aí eu vou criar aqui um método, não vou nem criar delete aqui pra gente,
+
+84
+00:07:21.700 --> 00:07:26.940
+eu vou criar um find aqui, e nesse caso aqui o find é diferente.
+
+85
+00:07:26.940 --> 00:07:32.180
+E o porquê? Porque eu vou passar o id e aqui no formato, no nosso caso é uma
+
+86
+00:07:32.180 --> 00:07:40.100
+string, o nosso id, e esse id aqui ele vai retornar o nosso objeto que a gente
+
+87
+00:07:40.100 --> 00:07:45.100
+tem interesse no nosso repositório. Lembrando que esse t no final das
+
+88
+00:07:45.100 --> 00:07:52.260
+contas vão ser os nossos agregados. Legal? Então, eu passo um endereço, um id, eu
+
+89
+00:07:52.260 --> 00:07:57.780
+vou receber um t. Lembrando que esse promise aqui é algo específico de
+
+90
+00:07:57.780 --> 00:08:02.420
+quando você está trabalhando com JavaScript, TypeScript e etc.
+
+91
+00:08:02.420 --> 00:08:07.140
+E aqui eu vou ter um outro cara que é um find all, e o find all ele vai
+
+92
+00:08:07.140 --> 00:08:11.940
+retornar todos. E aqui o resultado que ele vai retornar
+
+93
+00:08:11.940 --> 00:08:16.100
+não é só o t, ele vai retornar uma lista de t, um array de t aqui pra mim,
+
+94
+00:08:16.100 --> 00:08:19.980
+porque eu vou ter vários registros. Agora um ponto aqui que eu queria falar
+
+95
+00:08:19.980 --> 00:08:24.820
+pra você que é importante, a gente não precisa fazer essa implementação, mas o
+
+96
+00:08:24.820 --> 00:08:28.940
+que eu vejo que é muito comum. Todas as vezes que você dá um find all, você vai
+
+97
+00:08:28.940 --> 00:08:35.380
+receber diversos dados ali. Você vai receber vários conjuntos desses
+
+98
+00:08:35.380 --> 00:08:40.300
+agregados. Por outro lado, o que você pode fazer?
+
+99
+00:08:40.300 --> 00:08:47.100
+Você pode fazer com que junto com esse agregado, você retorne um objetinho ali
+
+100
+00:08:47.100 --> 00:08:51.940
+onde você pode chamar de metadados ou qualquer coisa desse tipo, onde vão
+
+101
+00:08:51.940 --> 00:08:55.620
+retornar pra você outras informações que fazem sentido.
+
+102
+00:08:55.620 --> 00:08:59.900
+Por exemplo, se eu não me engano, eu acho que o próprio Evans, ele recomenda que você
+
+103
+00:08:59.900 --> 00:09:04.380
+pode ter, por exemplo, um count pra você saber a quantidade de registros.
+
+104
+00:09:04.380 --> 00:09:09.500
+Raramente você vai dar um find all que vai retornar todos os registros do banco de
+
+105
+00:09:09.500 --> 00:09:15.300
+dados, não faz o menor sentido. Mas você quer saber paginação, você quer ver
+
+106
+00:09:15.300 --> 00:09:17.900
+qual que é o offset que você está trabalhando.
+
+107
+00:09:17.900 --> 00:09:22.300
+Então, nesse meta, você pode saber, por exemplo, qual que é a próxima página, qual
+
+108
+00:09:22.300 --> 00:09:25.340
+que é a página anterior. Então, isso aí pode fazer sentido pra
+
+109
+00:09:25.340 --> 00:09:30.260
+você em determinados casos. Da mesma forma da entrada aqui. Aqui você pode
+
+110
+00:09:30.260 --> 00:09:35.100
+passar um objeto que você pode falar, eu quero do registro tal, registro tal, com
+
+111
+00:09:35.100 --> 00:09:40.740
+máximo número de registros, etc, etc. E aí vai ficar mais claro pra você
+
+112
+00:09:40.740 --> 00:09:44.580
+de como que você pode trabalhar. Inclusive, existem padrões que podem te
+
+113
+00:09:44.580 --> 00:09:48.300
+ajudar, como um padrão, por exemplo, specification e coisas desse tipo.
+
+114
+00:09:48.300 --> 00:09:56.260
+Legal? Então, agora galera, que a gente já tem essa nossa definição do que é um
+
+115
+00:09:56.260 --> 00:10:05.780
+repositório, se você perceber, a gente agora consegue avançar. Porque o nosso
+
+116
+00:10:05.780 --> 00:10:10.740
+domínio, agora, ele vai sempre receber um repositório.
+
+117
+00:10:10.740 --> 00:10:16.060
+Então, pra ele, ele está falando com um objeto de banco de dados ou qualquer
+
+118
+00:10:16.060 --> 00:10:21.780
+coisa do tipo. Mas, na prática, essa implementação ainda não aconteceu e a
+
+119
+00:10:21.780 --> 00:10:31.340
+gente consegue seguir mais ou menos com aquela ideia do Cockburn, falando
+
+120
+00:10:31.340 --> 00:10:35.340
+sobre arquitetura hexagonal. Que, no final das contas, é você está criando um
+
+121
+00:10:35.340 --> 00:10:40.340
+adaptador ali no meio e uma interface para que você consiga plugar, nesse
+
+122
+00:10:40.380 --> 00:10:44.380
+caso aí, qualquer tipo de banco de dados, por exemplo. Independente se é um banco de
+
+123
+00:10:44.380 --> 00:10:49.820
+dados orientado a documentos, se são banco de dados relacionais, etc, etc.
+
+124
+00:10:49.820 --> 00:10:53.580
+Beleza? Então, nosso próximo vídeo a gente continua com essas implementações.
+
+125
+00:10:53.580 --> 00:10:56.380
+Abraço pra você!
+

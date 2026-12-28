@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Portal do usuário - Codeflix - React.js (Front-end)"
+modulo: "Introdução"
+aula: 8
+titulo: "Banner Gradient"
+duracao: "08:50"
+status: transcrita
+conteudo_id: 11290
+video_id: "4f9a6eed-ef11-4ef9-b00c-31302d3918c4"
+temas: []
+---
+
+# Banner Gradient
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Portal do usuário - Codeflix - React.js (Front-end)](../f331-portal-do-usuario-codeflix-react-js-front-end.md) › [Introdução](f331-m01-introducao.md)
+
+← [Banner Component](../m01-introducao/f331-m01-a07-banner-component.md) · [Header Component](../m01-introducao/f331-m01-a09-header-component.md) →
+
+## Transcrição
+
+**[00:00]** Fala pessoal, como é que vocês estão? Eu espero que vocês estejam muito bem, eu estou muito bem, sejam muito bem-vindos, sejam muito bem-vindas a mais uma das nossas aulas. E aqui, galera, a gente vai dar continuidade no nosso clone aqui do Client, no nosso CodeFlix Client agora, dando continuidade ali ao nosso banner, deixar ele um pouco mais parecido com a interface final ali do Netflix, e daí a gente vai pegar aqueles elementos de UI, aqueles componentes que a gente vê na página, a gente vai dividir eles, tá certo? E nós vamos ver ali, junto com o Figma, como é que a gente vai fazer a divisão dos componentes, e partindo daí, a gente continua as nossas implementações, beleza? Então, eu espero que você esteja muito bem, tá certo? E esteja preparado, porque as aulas aqui vão ficar cada vez melhores, tá certo? Então, deixa eu mudar aqui a minha tela pra gente já ir direto ao ponto e a gente poder codar junto.
+
+**[00:50]** Olha só, aqui eu tenho o nosso projeto que nós criamos, tá certo? Ele tá rodando aqui. E aqui é o código da aula passada. Só pra gente relembrar, este é o nosso banner, o nosso banner tá ficando legal, mas tem algumas coisas que eu queria corrigir. A primeira delas é, eu queria corrigir aqui, este espaçamento entre o botão do play button e o texto em si, tá? Eu acho que tá um espaçamento muito esquisito. E também, você vê que a gente tem umas barras de scroll aqui, que elas não estão tão legais assim. Não só isso também, é muito comum a gente ver aqui no nosso... No próprio Netflix, a gente tem uma opacidade aqui embaixo, né? Pra deixar o nosso banner um pouco melhor. Então, eu juntei isso com algumas coisas, eu tava me baseando também nesse que o Figma fala aqui, que mais tarde a gente vai compartilhar com vocês, então não se preocupem.
+
+**[01:44]** Deixa eu dar um... E vai nos ajudar a nos guiar. Então, aqui embaixo a gente tem esse um degradezinho, tá? E aqui em cima a gente tem a nossa barra de navegação, e aqui a gente tem os nossos elementos principais. Então, dito isso, vamos implementar isso aqui juntos, tá certo? Fazendo aqui os nossos ajustes, pra que o nosso código fique um pouco mais parecido ali com esse resultado final. Tá bom? Então, vamos lá. Primeira coisa que eu vou fazer, eu vou fazer um upload de uma nova imagem, já me baseando ali na parte do Figma, né? Nesse Figma file aqui. Pra gente utilizar essa imagem aqui como a imagem que a gente vai estar utilizando pro nosso banner, uma imagem que encaixa um pouco melhor, ela também já tá na dimensão correta. Vou fazer o commit dela já já.
+
+**[02:30]** E aqui na nossa página, a primeira coisa que eu vou fazer, eu vou começar a limpar algumas coisas, né? Então, aqui eu vou trocar, por enquanto aqui, só o alt. E a descrição do meu texto aqui, pra ficar compatível com o que a gente tá trazendo. E a primeira coisa que eu vou fazer, eu vou remover esse espaçamento aqui, porque esse espaçamento aqui é o que está, de fato, né? Deixando o nosso código um pouco sujo. Então, limpando esse espaçamento, a gente tava dando um espaço quando a tela estivesse no tamanho large, né? Um espaçamento Y aqui, ou seja, no eixo Y da tela, né? Que é o nosso eixo de altura, de 24rem. Deletando esse espaçamento aqui, já nos ajuda a ter um posicionamento melhor dos nossos botões, tá?
+
+**[03:17]** E eu vou comentar esse componente aqui. A gente pode até ver, olha só, eu só fiz trocar a imagem, a descrição, e olha só o antes e depois, tá? Se eu voltar aqui com o espaçamento anterior, os botões estão muito lá embaixo. E agora, se a gente vier e deletar essa propriedade aqui, já tava sobrando, o nosso botão vem pro lugar certo. Show de bola! Mas não só isso, tá? Uma das coisas que me incomodou um pouco foi essa barra aqui. Então, pra isso, pra gente melhorar, a gente vai dar um overflow hidden. Que é o quê? Tudo que estiver no meu body aqui, que estiver fugindo do meu body, eu quero que ele esconda aqui as barras de rolagem. Então, pra isso, muito fácil, a gente vai vir aqui na minha div principal aqui, por enquanto, né?
+
+**[04:04]** Mas a gente pode até mudar. A gente dá um overflow hidden e isso já vai fazer com que, olha só, o nosso banner aqui já fique melhor. Porque eu tenho um scroll normal, mas o scroll horizontal, que é aquele que a gente quer evitar, ele não tá mais presente. Porque agora tudo que tá passando do meu body vai estar escondido. Isso é muito da hora, isso é muito legal. Então, vamos dar aqui continuidade. Não só isso, eu queria também que a gente criasse aquele efeito de borda, de gradiente. E pra isso, olha só o que eu vou mostrar pra vocês aqui. Outra dica maravilhosa do Tailwind. Por que o Tailwind é tão legal? Ele já tem esses utilitários já dentro da API deles. Então, pra gente fazer essa opacidade ali do nosso backdrop, eu vou vir aqui no site do Tailwind, olha só.
+
+**[04:53]** Aliás, eu vou utilizar essa propriedade de background gradient. Não é essa daqui, eu vou vir aqui na barra de pesquisa. E olha só, a gente tem aqui os gradientes. Então, a forma como a gente seta os gradientes é basicamente dizer que o meu background vai ter um gradiente e qual vai ser a direção. Por exemplo, você tá vendo aqui, ele dá como exemplo background gradient to R, que é right, ou seja, direita. E aqui a gente dá as configurações desse background. A gente diz qual é a cor, de onde ele tá vindo. Então, se você já mexeu com design, você sabe que as configurações de gradientes são basicamente essas. Você tem a sua cor inicial e pra onde é que ela vai.
+
+**[05:40]** Vamos dizer assim, qual vai ser a direção do gradiente. A direção aqui, todos estão pra direita, mas a gente pode brincar um pouquinho com isso também. E isso já tá dentro do Tailwind, então a gente não precisa de configuração nenhuma. No nosso caso, eu quero um background aqui que vá para o bottom. Eu quero que ele vá pra baixo, por quê? Porque eu quero que aqui embaixo eu tenha um gradientzinho pra quando essa minha imagem for terminando, eu consiga ter um texto, dar um contraste legal. Pra isso, eu vou vir aqui agora e vou adicionar essa propriedade aqui. Então a gente vem aqui em bg, e a gente tem um gradient. E aí eu vou vir aqui nessa propriedade to bottom. Então bg gradient to b. Se eu salvar aqui, ele já vai colocar essa borda aqui embaixo pra gente, que é exatamente o que a gente quer.
+
+**[06:29]** Então já dá um contraste, uma separação bem legal do nosso foreground, do nosso plano principal pro nosso background, que é onde a imagem tá situada. Então olha só que legal. Sem, vou fazer aqui antes ou depois. Vou deletar aqui. Olha só como é que a nossa imagem fica. Você vê quando ela termina aqui. Então tá legal, mas pode ser melhor. E aí quando a gente de fato coloca o nosso background aqui, o nosso bg. bg gradient. Fica muito mais interessante, porque agora a gente tem um gradient aqui entre a nossa imagem e o resto da nossa div.
+
+**[07:14]** Então só com isso a gente já deu uma melhorada muito bacana. Dentro aqui da estrutura do nosso código, olha só. Mas a gente pode melhorar ainda mais. Vocês estão vendo aqui que olha só o que acontece aqui no mobile. A gente tem um hardstop aqui basicamente. Então isso a gente pode estar consertando também. Pra que a gente ainda tenha essa imagem sendo visível aqui no nosso mobile, uma das coisas que a gente pode fazer, no lugar de usar esse h full, que significa height, ou seja, altura. Ele vai tentar usar toda a altura possível. A gente coloca screen, que ele vai utilizar a altura da página pra definir a altura desse componente. Com isso a gente tem aqui a nossa imagem sendo adaptada, tá certo? Já pra o nosso mobile e o nosso desktop, que é onde a gente vai estar focando na verdade, vai ser na parte de desktop.
+
+**[08:04]** Então com isso a gente já tem aqui o nosso banner bem mais bonitinho agora com a nossa borda e sendo tratado de uma forma bem mais legal. Beleza? Então é isso galera. Se ficou alguma dúvida, me fala aí. Manda aí nos comentários. A gente sempre nos comentários. E pra vocês aí que estão me mandando mensagem no LinkedIn, estão me mandando mensagem no Instagram. Eu fico mega feliz. Muita gente falando que tá adorando o curso, que tá adorando as aulas. Isso me deixa realmente muito, muito, muito, bastante feliz. Me dá mais empolgação ainda pra trazer conteúdos novos. Então olha, o feedback de vocês é mega importante. Se ficar alguma dúvida, por favor mandem a dúvida. Se vocês quiserem fazer alguma sugestão, falar assim, Vitor, fala desse assunto também. A gente sempre tenta encaixar no curso, tá bom? Eu vou ficando por aqui. Eu vejo você na próxima e até mais.
+
+---
+
+← [Banner Component](../m01-introducao/f331-m01-a07-banner-component.md) · [Header Component](../m01-introducao/f331-m01-a09-header-component.md) →

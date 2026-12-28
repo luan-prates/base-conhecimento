@@ -1,0 +1,474 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.600
+Bom, fizemos já as duas consultas que temos do subscription, agora chegou a hora de verificar
+
+2
+00:00:08.600 --> 00:00:15.680
+o save, implementar o save, que é o nosso último método de repository que está faltando.
+
+3
+00:00:15.680 --> 00:00:17.240
+Então, bora lá.
+
+4
+00:00:17.240 --> 00:00:33.080
+Eu vou copiar isso aqui, vou colocar aqui, então, given empty table, when inserts successfully
+
+5
+00:00:33.080 --> 00:00:38.440
+should be persisted.
+
+6
+00:00:38.440 --> 00:00:48.320
+Então, a gente não vai ter nada no banco, a gente vai verificar que é 0, a gente vai
+
+7
+00:00:48.320 --> 00:00:57.000
+ter todos esses parâmetros aqui, vamos chamar o subscription.newsubscription, na verdade,
+
+8
+00:00:57.000 --> 00:01:01.880
+porque a gente quer também verificar os eventos, lembra que o subscription tem eventos, então
+
+9
+00:01:01.880 --> 00:01:13.320
+até vou fazer split write aqui, que o newsubscription, ele recebe o expectedid, ele recebe um accountid
+
+10
+00:01:13.320 --> 00:01:23.080
+e um plano, então, expected accountid e um plano, que esse plano a gente até pode utilizar
+
+11
+00:01:23.080 --> 00:01:36.960
+do dis.planrepository.planfid.get, e aí, finalvar, na verdade, a gente nem precisa
+
+12
+00:01:36.960 --> 00:01:48.440
+fazer essa query extra, a gente pode utilizar do fixture.plans.plus e utilizar desse cara,
+
+13
+00:01:48.440 --> 00:01:52.560
+que não vai fazer diferença pra gente, já que a gente tá só vendo a persistência
+
+14
+00:01:52.560 --> 00:02:04.680
+aqui do nosso subscription, então, o plan, na verdade, vai ser isso aqui, .id, e o plus
+
+15
+00:02:04.680 --> 00:02:22.000
+aqui, então, var newsubscription é igual aquilo ali, subscription save newsubscription,
+
+16
+00:02:22.000 --> 00:02:29.520
+actual subscription, na verdade, a gente pode comparar, mas a gente deve comparar outras
+
+17
+00:02:29.520 --> 00:02:36.080
+coisas, então, a gente vai comparar aqui o id é o mesmo, o version é zero, porque
+
+18
+00:02:36.080 --> 00:02:46.600
+ele acabou de ser criado, o accountid é o mesmo, o planid é o mesmo, o status, na verdade,
+
+19
+00:02:46.600 --> 00:02:58.280
+vai ser trialing, created at, na verdade, a gente não tem, nem esse, nem esse, então,
+
+20
+00:02:58.280 --> 00:03:04.840
+é basicamente acertado, not null, a gente nem precisa acertar, na verdade, esses caras,
+
+21
+00:03:04.840 --> 00:03:08.680
+isso aqui a gente deixa passar, vamos acertar os importantes, que é os que a gente passa
+
+22
+00:03:08.680 --> 00:03:15.400
+como parâmetro ali, beleza, então, chamamos o save, e aí, agora, a gente vai ter que chamar
+
+23
+00:03:15.400 --> 00:03:27.760
+o dis.subscriptionrepository.subscriptionofid.expectedid.get, e, na verdade, esse é o actual subscription
+
+24
+00:03:28.240 --> 00:03:39.560
+e esse é o response subscription, a gente nem precisa de response, tá, na verdade, a
+
+25
+00:03:39.560 --> 00:03:43.280
+gente poderia só verificar o new subscription, pra todos aqueles lá, a gente nem precisa
+
+26
+00:03:43.280 --> 00:03:48.960
+ter o response, só verificaria o new, não importa o que volta, o que importa é o nosso
+
+27
+00:03:48.960 --> 00:04:01.160
+antigo, actual subscription, assert not null pra esse cara, assert not null pra esse cara,
+
+28
+00:04:01.160 --> 00:04:15.040
+a gente vai, doidate, o doidate é pra, na verdade, é pra now.plusmonths1, esses dois
+
+29
+00:04:15.040 --> 00:04:27.920
+caras são nulos, então, assert null, e assert null também, não tem esses carinhas
+
+30
+00:04:27.920 --> 00:04:28.920
+aqui.
+
+31
+00:04:28.920 --> 00:04:39.600
+E, por fim, a gente também tem que ter persistido, então, dis.eventrepository, all events of
+
+32
+00:04:39.600 --> 00:04:55.960
+aggregateId, expectedId.value e subscriptionEvent.type, e aí é var actualEvents, a gente vai verificar
+
+33
+00:04:55.960 --> 00:05:16.600
+que a gente só tem um, actualEvent.size de 1, e vamos verificar .getFirst, que é subscriptionCreated,
+
+34
+00:05:16.600 --> 00:05:35.240
+subscriptionCreated, var actualEvent, cadê o subscriptionCreated, subscriptionCreated,
+
+35
+00:05:35.240 --> 00:05:42.520
+ah, ele não tá com public, public, agora sim, e aí a gente pode verificar as propriedades
+
+36
+00:05:42.520 --> 00:05:46.960
+aqui do nosso subscriptionCreated, deixa eu até fazer o splitwrite aqui pra ver o que
+
+37
+00:05:46.960 --> 00:05:47.960
+que tem.
+
+38
+00:05:47.960 --> 00:05:57.720
+Então, a gente tem o id, expectedId.value, subscriptionId, a gente tem o accountId, o
+
+39
+00:05:57.720 --> 00:06:09.320
+plano e a data, e esse cara é not null, que é a data, então, actualEvent, doidate, accurredOn,
+
+40
+00:06:09.520 --> 00:06:21.280
+plan.value é igual ao planId, e o accountId, expectedAccountId.value, show de bola, então
+
+41
+00:06:21.280 --> 00:06:25.280
+temos o nosso teste aqui, obviamente ele vai falhar porque a gente não implementou, então
+
+42
+00:06:25.280 --> 00:06:28.440
+vamos lá fazer a implementação.
+
+43
+00:06:28.440 --> 00:06:34.280
+Aqui não tem muito segredo, a gente retorna o subscription, if subscription.version é
+
+44
+00:06:34.280 --> 00:06:46.200
+igual a zero é o create, se não é o update, já estamos carecas de saber disso, já fizemos
+
+45
+00:06:46.200 --> 00:06:55.040
+várias vezes, e aí por fim a gente também vai ter o event.saveAll.domainEvents, e aqui
+
+46
+00:06:55.040 --> 00:07:09.120
+a gente vai ter uma transactionPropagationRequired, createUpdate, bora lá, private void create,
+
+47
+00:07:09.120 --> 00:07:19.240
+que recebe um final de subscription, ele faz alguma coisa, a gente tem o private update,
+
+48
+00:07:19.240 --> 00:07:23.280
+que também faz alguma coisa, e a gente sabe já, não precisa nem, não é nem surpresa
+
+49
+00:07:23.280 --> 00:07:38.120
+que a gente vai ter o executeUpdate aqui, que recebe uma string SQL, e o executeUpdate por
+
+50
+00:07:38.120 --> 00:07:48.000
+sua vez ele retorna um int, e aí esse cara a gente até pode refazer já, então, dis.database.update
+
+51
+00:07:48.000 --> 00:08:05.080
+SQL, params, e aí o finalVar params, igual a new HashMap, string para object, e aí a
+
+52
+00:08:05.080 --> 00:08:17.600
+gente vai ter os params aqui que já faltam para fazer, mas beleza, create, finalVar SQL,
+
+53
+00:08:17.600 --> 00:08:25.800
+e depois a gente sabe que a gente tem o executeUpdate passando SQL e subscription, aqui é quase
+
+54
+00:08:25.800 --> 00:08:30.360
+a mesma coisa, com a diferença que a gente tem aquela verificação, que eu vou até
+
+55
+00:08:30.360 --> 00:08:39.200
+roubar lá do planRepository.dbc, que vai ser isso aqui, a mesma coisa, então, vai fazer
+
+56
+00:08:39.200 --> 00:08:46.240
+isso, vai verificar a diferença que a gente vai ter aqui a subscription, então, subscription
+
+57
+00:08:46.240 --> 00:08:57.560
+with id, e version, beleza, estamos quase lá, vamos lá, SQL statement do create, então,
+
+58
+00:08:57.560 --> 00:09:15.520
+insert into subscriptions, e aí aqui as propriedades, eu vou até copiar as propriedades aqui, values,
+
+59
+00:09:15.520 --> 00:09:25.120
+e vou colocar aqui, então, dois pontos id, dois pontos version, mas é version mais um,
+
+60
+00:09:25.120 --> 00:09:32.880
+dois pontos accountId sem o underline, dois pontos planId sem o underline, dois pontos
+
+61
+00:09:32.880 --> 00:09:41.160
+status, dois pontos createdJet sem o underline, e container case, dois pontos createdJet,
+
+62
+00:09:41.160 --> 00:09:58.800
+dois pontos doidate, dois pontos lastRenewDate, dois pontos lastTransactionId, show de bola.
+
+63
+00:09:58.800 --> 00:10:15.200
+Vamos fazer já o update também, então, o update vai ser update set, e aí vai ser
+
+64
+00:10:15.200 --> 00:10:28.240
+cada um desses caras, altJ aqui para selecionar, vou quebrar, quebrar aqui, e aí eu vou fazer
+
+65
+00:10:28.240 --> 00:10:35.840
+o seguinte, eu vou colocar o version aqui já, igual a version mais um, e os outros
+
+66
+00:10:35.840 --> 00:10:53.240
+eu acho que vou fazer, tentar fazer um esquemão aqui, aqui, vai faltar o de baixo, foi inteligente,
+
+67
+00:10:53.240 --> 00:11:06.160
+copiou só as linhas que tinha, bacana, where id igual a dois pontos id, and version igual
+
+68
+00:11:06.160 --> 00:11:15.000
+a dois pontos version, e temos o nosso update aqui, e essa linha a gente tira fora, e agora
+
+69
+00:11:15.000 --> 00:11:20.520
+a gente precisa de todos os parâmetros aqui, então, deixa eu já facilitar, copiar esses
+
+70
+00:11:20.520 --> 00:11:35.720
+aqui, tem um, dois, três, quatro, cinco, seis, sete, oito, então, paramos.put, a string,
+
+71
+00:11:35.720 --> 00:11:47.440
+alguma coisa, um, dois, três, quatro, cinco, seis, sete, oito, colocar aqui, account id,
+
+72
+00:11:47.440 --> 00:11:59.840
+plena id, pá pá pá, beleza, e agora a gente tem o id, e a gente tem o version, então,
+
+73
+00:11:59.840 --> 00:12:13.120
+subscription.id.value, subscription.version, subscription.accountid.value, subscription.plena
+
+74
+00:12:13.120 --> 00:12:31.120
+id.value, subscription.status.value, subscription.createdAt, subscription.createdAt, doidate, lastRenewDate,
+
+75
+00:12:31.120 --> 00:12:41.040
+e subscription.lastTransactionId, e, acho que é isso, vamos rodar então o nosso teste
+
+76
+00:12:41.040 --> 00:12:52.400
+de create, caraca, passou de primeira, foi de bola, show de bola, então, estamos seguros
+
+77
+00:12:52.400 --> 00:12:58.080
+de que está funcionando, temos todos os assertions, com base no subscript que a gente buscou do
+
+78
+00:12:58.080 --> 00:13:13.120
+banco, bacana, e aí falta só o teste do update, que agora é given, persisted, subscription,
+
+79
+00:13:13.120 --> 00:13:22.320
+when updates, when updates successfully should be persisted, e a gente pode trazer o John
+
+80
+00:13:22.320 --> 00:13:35.760
+Doe aqui, a subscription do John Doe, então, agora a gente tem um cara no banco, inclusive
+
+81
+00:13:35.760 --> 00:13:41.120
+esse count aqui, a gente até pode verificar aqui também, verificar que a gente só persistiu
+
+82
+00:13:41.120 --> 00:13:47.520
+um cara, então a gente tem um cara no banco, o plano, na verdade a gente não precisa mais,
+
+83
+00:13:47.600 --> 00:13:54.560
+porque o plano já vai existir, então, deixa eu trazer o plano aí de lá de cima, eu vou
+
+84
+00:13:54.560 --> 00:14:04.000
+trazer esses caras aqui, na verdade pra cá, trazer esses caras aqui, que é o que está
+
+85
+00:14:04.000 --> 00:14:17.440
+persistido, e aí, vamos simular, indo pra um incompleto, pode ser, então, diz.subscription.subscription.fileG,
+
+86
+00:14:17.440 --> 00:14:29.920
+expectedid.get, persisted.subscription, a gente pode fazer os assertions aqui, igual
+
+87
+00:14:29.920 --> 00:14:39.360
+fizemos a última vez, pra garantir que o valor foi alterado, então, persisted.subscription.id,
+
+88
+00:14:39.360 --> 00:14:45.280
+o expected version vai ser 2, mas o id inicial é 1, o account id não muda, o plan id não
+
+89
+00:14:45.600 --> 00:14:51.040
+muda, o status, a gente espera, ele estava persistido como active, mas a gente espera
+
+90
+00:14:51.040 --> 00:15:00.080
+que ele vá pra incomplete, aqui vai ser equals, equals, equals, equals, então, o equals do
+
+91
+00:15:00.080 --> 00:15:10.480
+created yet, vai ser esse cara aqui, o equals do persisted yet, na verdade, vai ser diferente,
+
+92
+00:15:10.480 --> 00:15:27.600
+vai ser esse aqui, porque o persisted yet vai mudar, o due date, o due date, ele não
+
+93
+00:15:27.600 --> 00:15:36.720
+vai mudar, o last renew date, ele vai mudar, então, eu vou colocar, na verdade, o instant
+
+94
+00:15:36.720 --> 00:15:44.480
+here, o last renew date, vai ser basicamente, a gente não vai ter, porque vai ser o instant
+
+95
+00:15:44.480 --> 00:15:59.920
+now, e, por fim, quer dizer, a gente até consegue ter sim, se a gente fizer o lance
+
+96
+00:15:59.920 --> 00:16:10.960
+do mock lá, instant.now, já não, mentira, a gente não vai ter, a gente vai ter ou não
+
+97
+00:16:10.960 --> 00:16:17.200
+vai ter, acho que não vai ter, e o last transaction id, a gente pode mudar aqui, algumas coisinhas,
+
+98
+00:16:17.200 --> 00:16:24.320
+então, esse era o last transaction id que estava, mas a gente pode mudar pra, sei lá,
+
+99
+00:16:24.320 --> 00:16:30.960
+o começo ser diferente, então, aqui vai começar com 999, beleza, então, pegamos
+
+100
+00:16:30.960 --> 00:16:36.320
+do banco, verificamos que as informações são iguais as do banco, e aí a gente vai
+
+101
+00:16:36.320 --> 00:16:50.000
+passar um, cadê, persisted subscription.execute new incomplete subscription, que recebe uma
+
+102
+00:16:50.000 --> 00:17:02.080
+reason e uma transaction id, beleza, então, a gente vai receber aqui, reason, no funds,
+
+103
+00:17:02.080 --> 00:17:10.960
+you expected last transaction id, aí a gente vai persistir esse cara, isso aqui não vai
+
+104
+00:17:10.960 --> 00:17:16.720
+fazer diferença pra gente, a gente vai buscar do banco e verificar que foi alterado conforme
+
+105
+00:17:16.720 --> 00:17:29.200
+o especificado, aí não tem evento, então, aqui a gente pode verificar que seja vazio,
+
+106
+00:17:29.200 --> 00:17:50.000
+ou na verdade é exempt, assert true, e aí o last renewed date, assert not new, e esse
+
+107
+00:17:50.000 --> 00:18:10.720
+aqui é assert equals expected last transaction id, exempt, verdade, eu comi bola, ele não
+
+108
+00:18:10.720 --> 00:18:23.280
+vai estar vazio, porque ele foi transicionado pra incompleted, então, actual event, subscription
+
+109
+00:18:23.600 --> 00:18:48.560
+incomplete, public, you renewed também, public, então, incomplete, agora sim, incomplete,
+
+110
+00:18:48.560 --> 00:18:53.840
+a gente vai verificar que o incomplete, ele tem, vamos verificar as propriedades dele
+
+111
+00:18:53.840 --> 00:19:02.800
+aqui, não precisa necessariamente verificar, porque isso não é o foco do teste, mas como
+
+112
+00:19:02.800 --> 00:19:08.720
+aqui tá fácil, a gente não tem problema em verificar, subscription id, account id,
+
+113
+00:19:08.720 --> 00:19:22.160
+plan id, aí vamos colocar aqui o reason, vou colocar uma variável, expected reason,
+
+114
+00:19:22.320 --> 00:19:34.320
+var, e a gente ainda tá usando o updated yet, então, vou tirar também, expected reason,
+
+115
+00:19:35.280 --> 00:19:53.280
+reason, you due date, expected due date, show de bola, ah não, é importante a gente fazer
+
+116
+00:19:53.280 --> 00:19:57.120
+esse teste extinto, porque na verdade a gente não tá fazendo um teste do evento em si,
+
+117
+00:19:57.120 --> 00:20:02.880
+mas o teste foi persistido e foi descartelizado corretamente, e aconteceu com sucesso, então
+
+118
+00:20:02.880 --> 00:20:07.200
+é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

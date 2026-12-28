@@ -1,0 +1,606 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.000
+Olá, seja bem-vindo a mais uma aula. E na aula de hoje a gente vai criar, vou te ensinar a criar a estrutura de como vai ser os testes end-to-end da nossa aplicação.
+
+2
+00:00:10.000 --> 00:00:18.000
+Então, aperte o simples porque tem bastante conteúdo legal aqui nessa estrutura, depois a gente fazer de mais fácil os testes end-to-end.
+
+3
+00:00:18.000 --> 00:00:34.000
+Primeiro de tudo, a gente vai refatorar os testes atuais que estão como apenas testes, o perfil teste do Spring e a gente vai mudar para teste integrado.
+
+4
+00:00:34.000 --> 00:00:42.000
+Então, eu vou renomear esse arquivo Application-Teste para Application-Teste-Integration.
+
+5
+00:00:42.000 --> 00:00:57.000
+Esses caras, eles vão ser os testes integration da aplicação. E aí, todo lugar que tem esse ActiveProfiles com teste vai ser teste integration.
+
+6
+00:00:57.000 --> 00:01:03.000
+Eu quero subir com esse profile do teste integration, que é o que estava antes, como teste apenas.
+
+7
+00:01:03.000 --> 00:01:09.000
+Então, vamos cambiar aqui em todos os lugares.
+
+8
+00:01:09.000 --> 00:01:16.000
+Vamos ver se tem algum outro lugar que está apenas teste. Não tem. Beleza.
+
+9
+00:01:16.000 --> 00:01:24.000
+Por que eu fiz isso? Porque o teste end-to-end vai ter um perfil próprio, um perfil específico para o teste end-to-end.
+
+10
+00:01:24.000 --> 00:01:31.000
+Então, como é que ele vai ser? Eu vou criar até aqui, vou copiar esse cara aqui, apesar de a gente não usar.
+
+11
+00:01:31.000 --> 00:01:35.000
+Na verdade, eu vou copiar o do development, que ele vai ser mais parecido com o do development.
+
+12
+00:01:35.000 --> 00:01:40.000
+E eu vou chamar de teste, só que agora traço end-to-end.
+
+13
+00:01:40.000 --> 00:01:45.000
+Então, agora a gente vai ter dois, o teste end-to-end e o teste integration.
+
+14
+00:01:45.000 --> 00:01:49.000
+Aqui no end-to-end, a gente vai cancelar isso aqui, não precisa.
+
+15
+00:01:49.000 --> 00:01:57.000
+E a gente vai ter uma parada específica aqui, que é um placeholder chamado mySQL.port.
+
+16
+00:01:57.000 --> 00:02:06.000
+A gente vai ter que setar essa variável de ambiente depois que a gente ler do container ativo do teste container.
+
+17
+00:02:06.000 --> 00:02:09.000
+Então, vamos deixar ele aqui por hora. Legal.
+
+18
+00:02:09.000 --> 00:02:12.000
+Então, o que mais que a gente vai fazer?
+
+19
+00:02:12.000 --> 00:02:19.000
+Agora a gente vai vir no build.gradle e a gente vai adicionar as dependências novas do teste container.
+
+20
+00:02:19.000 --> 00:02:23.000
+Então, quais dependências são essas?
+
+21
+00:02:23.000 --> 00:02:27.000
+Então, vamos lá, vou colar aqui. Deixa eu colar pra explicar pra vocês.
+
+22
+00:02:27.000 --> 00:02:35.000
+Então, a primeira delas é a do teste container em si, que é a principal, os core components do teste container.
+
+23
+00:02:35.000 --> 00:02:44.000
+A segunda delas é a do teste container mySQL, pra trazer o container do mySQL que a gente possa instanciar aqui.
+
+24
+00:02:44.000 --> 00:02:56.000
+E a terceira delas é a do JUnit Jupyter, pra fazer com que o JUnit Jupyter orquestre os containers com base em umas anotações.
+
+25
+00:02:56.000 --> 00:02:59.000
+Então, eu vou dar um sync aqui no nosso Gradle.
+
+26
+00:02:59.000 --> 00:03:02.000
+Então, você pode vir aqui também e dar um sync aqui em cima.
+
+27
+00:03:03.000 --> 00:03:06.000
+Beleza, syncado. Então, o que a gente vai fazer agora?
+
+28
+00:03:06.000 --> 00:03:11.000
+Vamos vir aqui no search test java e a gente vai criar uma anotação nova.
+
+29
+00:03:11.000 --> 00:03:15.000
+É claro, end to end test.
+
+30
+00:03:16.000 --> 00:03:21.000
+Beleza, e aí aqui a gente vai fazer algumas configurações.
+
+31
+00:03:21.000 --> 00:03:25.000
+Então, vamos no integration e vamos copiar essas primeiras aqui.
+
+32
+00:03:25.000 --> 00:03:29.000
+Na verdade, eu vou copiar quase tudo.
+
+33
+00:03:29.000 --> 00:03:41.000
+E aqui a gente vai colocar a única diferença, a principal diferença é que a gente vai utilizar aqui o end to end, o perfil que a gente acabou de criar.
+
+34
+00:03:41.000 --> 00:03:43.000
+Bacana?
+
+35
+00:03:43.000 --> 00:03:48.000
+Beleza, então o que a gente vai fazer aqui agora?
+
+36
+00:03:48.000 --> 00:03:56.000
+A gente vai simplesmente criar um package novo aqui na raiz, chamado end to end.
+
+37
+00:03:56.000 --> 00:03:59.000
+Está vendo? Tem o application, tem o infrastructure.
+
+38
+00:03:59.000 --> 00:04:05.000
+O end to end poderia ficar dentro de infrastructure? Até poderia, mas ele não é bem focado nisso.
+
+39
+00:04:05.000 --> 00:04:09.000
+Ele é um teste a parte focado em integração.
+
+40
+00:04:09.000 --> 00:04:13.000
+Então, vamos deixar ele fora, vamos criar um package novo chamado category.
+
+41
+00:04:13.000 --> 00:04:19.000
+E aí a gente vai criar o category end to end test.
+
+42
+00:04:19.000 --> 00:04:21.000
+Perfeito?
+
+43
+00:04:21.000 --> 00:04:25.000
+E aqui a gente vai anotar com end to end test.
+
+44
+00:04:25.000 --> 00:04:29.000
+A gente vai anotar com arroba test containers.
+
+45
+00:04:29.000 --> 00:04:32.000
+Está super importante essa anotação.
+
+46
+00:04:32.000 --> 00:04:39.000
+E aqui a gente vai inicializar o container do MySQL, que é o container que a gente vai subir para usar como um teste.
+
+47
+00:04:39.000 --> 00:04:57.000
+Então vamos lá, private static final mysqlcontainer, e aí o nome é mysqlcontainer, igual a new mysqlcontainer.
+
+48
+00:04:57.000 --> 00:05:01.000
+A gente vai passar a versão aqui sendo a latest, a versão mais recente.
+
+49
+00:05:01.000 --> 00:05:07.000
+Mas eu recomendo que você coloque a versão do MySQL que você de fato está usando em prod.
+
+50
+00:05:07.000 --> 00:05:11.000
+E a gente vai customizar aqui algumas propriedades.
+
+51
+00:05:11.000 --> 00:05:25.000
+Então o password é 123456, o username é o root e o database name é adm-videos.
+
+52
+00:05:25.000 --> 00:05:28.000
+Show de bola.
+
+53
+00:05:28.000 --> 00:05:30.000
+Deixa eu dar um tabzinho aqui.
+
+54
+00:05:30.000 --> 00:05:33.000
+E aí nesse cara a gente precisa anotar ele com arroba container.
+
+55
+00:05:34.000 --> 00:05:38.000
+Para falar para o Jupyter que esse cara é um test container que ele precisa gerenciar.
+
+56
+00:05:38.000 --> 00:05:41.000
+Super importante.
+
+57
+00:05:41.000 --> 00:05:44.000
+Legal, o que mais que a gente precisa fazer aqui?
+
+58
+00:05:44.000 --> 00:05:57.000
+A gente precisa declarar, além desse cara, um outro cara, static void, que vai se chamar setDataSearchProperties.
+
+59
+00:05:58.000 --> 00:06:08.000
+Esse cara é super importante para a gente sobrescrever algumas propriedades do Spring dinamicamente com base no que o container expôs.
+
+60
+00:06:08.000 --> 00:06:12.000
+Então a gente vai anotar esse cara com dynamicPropertySearch.
+
+61
+00:06:12.000 --> 00:06:16.000
+A gente vai injetar o dynamicPropertyRegistry.
+
+62
+00:06:16.000 --> 00:06:19.000
+E aí aqui, duas coisas.
+
+63
+00:06:19.000 --> 00:06:31.000
+A gente pode colocar um sout e colocar container is running on port %s.
+
+64
+00:06:31.000 --> 00:06:33.000
+E aqui a gente vai pegar essa porta.
+
+65
+00:06:33.000 --> 00:06:44.000
+Então get port, mapped port, 3306.
+
+66
+00:06:44.000 --> 00:06:53.000
+Então qual porta foi mapeada 3606 para alguma porta public exposta pelo container.
+
+67
+00:06:53.000 --> 00:06:55.000
+Então eu quero essa porta.
+
+68
+00:06:55.000 --> 00:07:00.000
+E a gente até pode colocar aqui e mudar esse cara para um printf.
+
+69
+00:07:00.000 --> 00:07:03.000
+E aí depois colocar um //n aqui.
+
+70
+00:07:03.000 --> 00:07:08.000
+E aí agora a gente vai utilizar o registry.add.
+
+71
+00:07:08.000 --> 00:07:12.000
+E lembra aquela placeholder que a gente colocou no end-to-end?
+
+72
+00:07:13.000 --> 00:07:14.000
+Lembra? Vamos lá ver.
+
+73
+00:07:16.000 --> 00:07:19.000
+maisSqlPort, a gente vai setar ele agora.
+
+74
+00:07:19.000 --> 00:07:20.000
+maisSqlPort.
+
+75
+00:07:20.000 --> 00:07:25.000
+E aí o registry espera um supplier, então precisa colocar como uma lambda aqui.
+
+76
+00:07:25.000 --> 00:07:26.000
+MappedPort.
+
+77
+00:07:28.000 --> 00:07:29.000
+Pronto.
+
+78
+00:07:29.000 --> 00:07:32.000
+Agora que vocês já viram isso aqui eu vou voltar para a linha de cima, beleza?
+
+79
+00:07:33.000 --> 00:07:34.000
+Só isso.
+
+80
+00:07:34.000 --> 00:07:42.000
+Assim a gente está customizando as properties do Spring em run-time com base no que o container vai gerar.
+
+81
+00:07:43.000 --> 00:07:44.000
+Bacana?
+
+82
+00:07:44.000 --> 00:07:46.000
+Vamos fazer um testezinho padrão aqui?
+
+83
+00:07:46.000 --> 00:07:48.000
+Só para ver se está funcionando.
+
+84
+00:07:48.000 --> 00:07:49.000
+Então eu vou criar um void.
+
+85
+00:07:49.000 --> 00:07:52.000
+Test void testworks.
+
+86
+00:07:53.000 --> 00:07:55.000
+Arroba test.
+
+87
+00:07:56.000 --> 00:07:59.000
+E aí aqui eu vou colocar assertions.
+
+88
+00:07:59.000 --> 00:08:01.000
+Assert true.
+
+89
+00:08:01.000 --> 00:08:05.000
+maisSqlGate.isRunning.
+
+90
+00:08:06.000 --> 00:08:08.000
+E aí eu vou executar esse teste.
+
+91
+00:08:08.000 --> 00:08:10.000
+E vamos ver o que vai acontecer.
+
+92
+00:08:10.000 --> 00:08:18.000
+Em tese, é para que o teste, ao começar a executar, ele bata aqui no container,
+
+93
+00:08:18.000 --> 00:08:21.000
+suba o container docker maisSql,
+
+94
+00:08:21.000 --> 00:08:25.000
+depois que terminou de subir o container inteiro, ele vai começar a subir o Spring inteiro.
+
+95
+00:08:25.000 --> 00:08:27.000
+Depois de subir o Spring inteiro,
+
+96
+00:08:27.000 --> 00:08:30.000
+ele vai começar a rodar os testes que são a nossa clássica.
+
+97
+00:08:30.000 --> 00:08:32.000
+Na verdade é um teste que não faz muita coisa.
+
+98
+00:08:32.000 --> 00:08:36.000
+Então vamos dar uma olhada aqui nos logs.
+
+99
+00:08:36.000 --> 00:08:41.000
+Inclusive a gente até deixou um log que o teste passou já.
+
+100
+00:08:41.000 --> 00:08:43.000
+Vamos ver o que aconteceu aqui.
+
+101
+00:08:43.000 --> 00:08:45.000
+Então tem bastante coisa, está vendo?
+
+102
+00:08:46.000 --> 00:08:50.000
+O testcontainer no modo debug gera muito log.
+
+103
+00:08:50.000 --> 00:08:51.000
+Está vendo?
+
+104
+00:08:51.000 --> 00:08:55.000
+Ele começa a gerar um log de muita coisa aqui.
+
+105
+00:08:55.000 --> 00:08:59.000
+Log, log, log do testcontainer.
+
+106
+00:08:59.000 --> 00:09:04.000
+Ele falando que está subindo, está alugando as propriedades, está alugando a parada inteira.
+
+107
+00:09:04.000 --> 00:09:09.000
+Vamos descer um pouco mais rápido aqui para ver se tem até loginfo.
+
+108
+00:09:09.000 --> 00:09:11.000
+Se tiver loginfo, até a gente pode mandar para o loginfo.
+
+109
+00:09:11.000 --> 00:09:13.000
+Será que tem muito log mesmo?
+
+110
+00:09:14.000 --> 00:09:16.000
+Até tem um loginfo aqui.
+
+111
+00:09:16.000 --> 00:09:18.000
+Depois a gente pode até customizar.
+
+112
+00:09:18.000 --> 00:09:21.000
+Mas no fim o loginfo, o container started, está vendo?
+
+113
+00:09:21.000 --> 00:09:23.000
+Demorou tanto tempo, 18 segundos.
+
+114
+00:09:23.000 --> 00:09:25.000
+Depois ele começou a subir o spring.
+
+115
+00:09:25.000 --> 00:09:27.000
+E olha o nosso log aqui.
+
+116
+00:09:27.000 --> 00:09:29.000
+Container is running on port.
+
+117
+00:09:29.000 --> 00:09:30.000
+Está vendo?
+
+118
+00:09:30.000 --> 00:09:33.000
+Ele começou a subir o spring e depois rodou o nosso teste.
+
+119
+00:09:33.000 --> 00:09:36.000
+Então o nosso teste está praticamente pronto.
+
+120
+00:09:36.000 --> 00:09:39.000
+A gente até pode tirar esse log, ele é meio inútil.
+
+121
+00:09:39.000 --> 00:09:42.000
+A gente também não precisa dessa variável, a gente pode passar direto aqui.
+
+122
+00:09:42.000 --> 00:09:44.000
+Só para facilitar.
+
+123
+00:09:44.000 --> 00:09:47.000
+Mas já está tudo funcionando bonitinho.
+
+124
+00:09:47.000 --> 00:09:50.000
+E a gente até aqui, deixa eu ver se a gente já customizou.
+
+125
+00:09:50.000 --> 00:09:52.000
+Não customizamos, aqui também não.
+
+126
+00:09:52.000 --> 00:09:55.000
+Então vamos customizar aqui o primeiro log.
+
+127
+00:09:55.000 --> 00:09:57.000
+Vou quebrar o menu aqui.
+
+128
+00:09:57.000 --> 00:09:59.000
+Login.
+
+129
+00:09:59.000 --> 00:10:01.000
+Level.
+
+130
+00:10:01.000 --> 00:10:03.000
+Put.
+
+131
+00:10:03.000 --> 00:10:05.000
+E a gente põe info.
+
+132
+00:10:06.000 --> 00:10:09.000
+E agora vamos executar o nosso teste de novo para ver se ele vai diminuir o log.
+
+133
+00:10:09.000 --> 00:10:11.000
+Logar apenas info.
+
+134
+00:10:11.000 --> 00:10:16.000
+E ficar um pouco mais claro, o teste container pronto.
+
+135
+00:10:16.000 --> 00:10:19.000
+E o resultado do teste, que a gente ainda não tem nada.
+
+136
+00:10:19.000 --> 00:10:21.000
+A gente vai começar a fazer na próxima aula.
+
+137
+00:10:21.000 --> 00:10:24.000
+Então vamos ver se o login funcionou bonito aqui.
+
+138
+00:10:27.000 --> 00:10:29.000
+Ele é um teste mais demorado.
+
+139
+00:10:29.000 --> 00:10:32.000
+Como ele é um teste que está lá no topo, no topo da pirâmide.
+
+140
+00:10:32.000 --> 00:10:35.000
+É um teste que tende a demorar mais mesmo.
+
+141
+00:10:35.000 --> 00:10:37.000
+Então vamos ver aqui o login inteiro.
+
+142
+00:10:37.000 --> 00:10:39.000
+Beleza.
+
+143
+00:10:39.000 --> 00:10:41.000
+Teste.
+
+144
+00:10:41.000 --> 00:10:43.000
+Login.
+
+145
+00:10:43.000 --> 00:10:45.000
+Login inteiro.
+
+146
+00:10:45.000 --> 00:10:47.000
+Beleza.
+
+147
+00:10:47.000 --> 00:10:49.000
+Teste worker.
+
+148
+00:10:49.000 --> 00:10:51.000
+Ele ainda pegou como debug.
+
+149
+00:10:51.000 --> 00:10:53.000
+Mas depois a gente arruma isso então.
+
+150
+00:10:53.000 --> 00:10:55.000
+Então é isso, espero que vocês tenham gostado.
+
+151
+00:10:55.000 --> 00:10:58.000
+Vejo vocês na próxima aula.
+

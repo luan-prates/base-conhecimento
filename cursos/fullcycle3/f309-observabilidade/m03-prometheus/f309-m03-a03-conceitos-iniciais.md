@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Observabilidade"
+modulo: "Prometheus"
+aula: 3
+titulo: "Conceitos iniciais"
+duracao: "08:38"
+status: transcrita
+conteudo_id: 7153
+video_id: "3b354305-e8e1-4dd4-9041-5a50eb8554d8"
+temas: []
+---
+
+# Conceitos iniciais
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Observabilidade](../f309-observabilidade.md) › [Prometheus](f309-m03-prometheus.md)
+
+← [Prometheus](../m03-prometheus/f309-m03-a02-prometheus.md) · [Dinâmica de funcionamento](../m03-prometheus/f309-m03-a04-dinamica-de-funcionamento.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, tudo bem? No nosso vídeo anterior, eu falei para vocês que a gente vai iniciar a nossa saga e a nossa jornada com o Prometheus. Então, bora lá! Vamos direto ao assunto para a gente entender como que esse cara funciona e como que ele vai nos ajudar aí no nosso dia a dia. Então, vamos aí falar sobre o Prometheus. Vamos lá! Seguinte, pessoal, Prometheus, se você for olhar no próprio site dele, ele está falando assim, from metrics to insights. Então, ele já deixa aí para a gente uma pista muito clara que o Prometheus é um camarada que trabalha com métricas. Ou seja, através das métricas dele, a gente consegue ter insights. Então, a grande sacada dele aqui é o seguinte, ajude a empoderar, trabalha com métricas e alertas para também conseguir monitorar aplicações. E é uma solução open source. Então, essa que é a grande sacada do Prometheus.
+
+**[01:09]** Então, quando a gente está falando sobre esse cara, a gente está pensando o seguinte, o Prometheus é um monitor. Por que ele é um monitor? Porque ele tem sistemas de alerta também. Então, ele vai ficar monitorando as nossas métricas e ele consegue trabalhar com alertas para que ele possa nos ajudar aí no dia a dia. Então, quando a gente fala em Prometheus, a gente fala de métricas, a gente fala de monitoramento e a gente também fala de alarmes. Então, isso aí, se você já colocar isso na cabeça, quando alguém falar desse cara, você já sabe do que esse cara está falando. Show de bola? Mas, o grande ponto aqui desse cara, como que ele funciona, o que ele é, vamos entender um pouquinho mais a fundo aqui sobre o Prometheus. Então, o que é? O Prometheus é um toolkit de monitoramento e alerta de sistemas e ele é open source. Basicamente, essa que é a grande pegada dele.
+
+**[02:15]** Então, quando a gente fala que ele é um toolkit, é porque, além de ele ter basicamente a arquitetura principal dele, a gente consegue, através de uma série de bibliotecas, exporters e tudo mais, você vai entender um pouquinho melhor sobre isso, a gente consegue trabalhar aí com o processo de métricas, monitoramento, alertas e tudo mais. O Prometheus, a história dele é bem curiosa, porque ele foi criado ali pela SoundCloud. Provavelmente você já ouviu falar, já acessou e etc. a SoundCloud e os caras criaram, eles que deram o start aí no projeto. Mas, a grande sacada é que agora o projeto roda de forma independente aí da SoundCloud e ele faz parte da CNCF, Cloud Native Computing Foundation. Então, já dá para entender que o Prometheus já é Cloud Native, ou seja, ele é independente, ele é sem lock-in e ele consegue entrar para funcionar em qualquer cloud, ele consegue trabalhar um premise, ele é um sistema independente quando a gente está trabalhando com esse camarada aí. Legal? Uma outra coisa interessante aqui é que o Prometheus, ele consegue, nesse caso, capturar para a gente dados dimensionais. Como assim Wesley? O grande ponto é o seguinte, normalmente quando a gente está pegando métricas, a gente pega dados cruz, por exemplo, quantos
+
+**[03:58]** acessos, quanto isso, quanto aquilo. Agora, já no caso do Prometheus, além da gente conseguir pegar dados desse formato, a gente consegue pegar dados no formato de Instagram, então a gente consegue pegar, basicamente, informações com percentil, a gente consegue pegar informações com agrupamentos, então isso é bem interessante, a gente consegue ter dimensões diferentes quando a gente está trabalhando com o Prometheus. Uma outra coisa bacana é que o Prometheus permite que a gente destrua na hora que a gente vai fazer consultas, ele tem uma linguagem muito poderosa que a gente consegue realizar diversos tipos de consulta e de uma forma muito rápida, inclusive. Uma outra coisa interessante é que o Prometheus, ele é um ótimo coletor de dados, ele vai pegar essas métricas, mas o grande ponto é que na hora que a gente vai querer visualizar esse cara, você não vai visualizar os dados do Prometheus no Prometheus. Essa é a regra, de forma geral.
+
+**[05:13]** Provavelmente você vai usar um sistema que gerencia dashboards, que permite que a gente crie dashboards e a gente vai pegar os dados do Prometheus. Atualmente, a grande dobradinha de quando a gente está falando sobre o Prometheus é o famoso Grafana. A gente, inclusive, vai ver mais para frente o Grafana e o Prometheus funcionando de forma conjunta. Maravilha? E uma coisa muito interessante é a parte de como ele lida com storage. Por quê? Porque imagina pessoal, a gente começa a pegar dados de tudo, qualquer coisa. Eventos que vão pegando e o Prometheus vai pegando, vai pegando e, obviamente, dados vai encher muito rapidamente a parte de storage. Então, ele tem diversos mecanismos e conforme ele vai guardando essas informações, ele consegue garantir precisão nas informações mais novas, ele diminui a precisão das informações mais antigas, mas ao mesmo tempo ele consegue comprimir essas informações mais antigas para, inclusive, reduzir todo esse espaço indício. Ele é bem simples, ele é bem direto ao ponto e isso não significa que seja fácil de extrair tudo, qualquer tipo de dado dele. Não confunda simplicidade com simplismo. Esse é um ponto super interessante. Uma das coisas também que muita gente fala, e eu concordo plenamente em relação a isso, é que o Prometheus tem sistemas de alertas, mas o sistema de
+
+**[06:56]** alerta dele é bem inteligente. Você consegue encadear alertas. Então, vamos imaginar que o seu servidor caiu, então você coloca um alerta e você coloca um alerta também, se não tiver vendas por uma hora, ele monitora. Agora, vamos pensar, se o servidor caiu por mais de uma hora, é óbvio que você não vai ter vendas por uma hora. Daí você iria ficar recebendo dois alertas. Então, ele consegue ser inteligente para perceber esse tipo de nuance, para que a gente receba somente o alerta que a gente precisa. Então, ele consegue otimizar bastante isso para a gente. Uma coisa bem interessante também, quando a gente está falando do Prometheus, é que a gente tem diversas soluções para integrar o Prometheus nas maiores e principais soluções do mercado, desde bancos de dados, sistemas operacionais, servidores web, servidores de proxy, Kubernetes e tudo mais. Então, a gente já tem ali o que a gente chama de exporters, que a gente consegue trabalhar, mas ao mesmo tempo, como ele trabalha com métricas, a gente consegue coletar as métricas das nossas próprias aplicações, através de clientes, de libraries, que o Prometheus já fornece para as principais linguagens de programação. Legal? Então, aí no nosso próximo vídeo, eu vou começar a falar dos principais conceitos, da ideia inicial de como a gente está trabalhando com o Prometheus. Maravilha? Então, até o nosso próximo vídeo.
+
+---
+
+← [Prometheus](../m03-prometheus/f309-m03-a02-prometheus.md) · [Dinâmica de funcionamento](../m03-prometheus/f309-m03-a04-dinamica-de-funcionamento.md) →

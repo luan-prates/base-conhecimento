@@ -1,0 +1,3090 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.440
+Olá pessoal, tudo bem? Então vamos colocar aí a mão na massa e entender um pouco melhor como é que funciona toda essa história de memória
+
+2
+00:00:08.440 --> 00:00:16.100
+pra que a gente consiga entender melhor esse processo de concorrência, paralelismo e como que o Gol lida com tudo isso, beleza?
+
+3
+00:00:16.520 --> 00:00:22.920
+Lembrando, é uma visão um pouco superficial, mas vai te ajudar a ter uma noção, beleza? Então, bora lá!
+
+4
+00:00:22.920 --> 00:00:28.620
+a ter uma noção. Beleza? Então, bora lá!
+
+5
+00:00:33.240 --> 00:00:39.300
+Bom, galera, vamos falar rapidamente sobre a parte de gerenciamento de memória de uma forma bem superficial, mas somente para a gente entender os elementos principais.
+
+6
+00:00:39.580 --> 00:00:46.920
+Imagina aí, tem uma placa-mãe, tem uma CPU rodando, e aí eu tenho alguns slots, vamos dizer, de memória.
+
+7
+00:00:47.240 --> 00:00:53.200
+Esses slots são chips que já estão ali na nossa placa, e a gente chama esses camaradas de L1, L2, L3.
+
+8
+00:00:53.400 --> 00:00:57.180
+Normalmente a gente tem um valor para cada um desses caras.
+
+9
+00:00:57.180 --> 00:01:02.240
+A gente tem o L1 com 64K, 512 e 8 megas normalmente.
+
+10
+00:01:02.600 --> 00:01:06.020
+E aí o que acontece? Esses camaradas são utilizados
+
+11
+00:01:06.020 --> 00:01:07.940
+internamente e normalmente pelo
+
+12
+00:01:07.940 --> 00:01:10.020
+sistema operacional, você nunca vai acessar
+
+13
+00:01:10.020 --> 00:01:11.320
+esses camaradas, beleza?
+
+14
+00:01:11.780 --> 00:01:13.920
+Aí o que que acontece? A gente tem um
+
+15
+00:01:13.920 --> 00:01:15.520
+camarada que é um barramento.
+
+16
+00:01:15.880 --> 00:01:17.800
+O que que esse barramento faz no final
+
+17
+00:01:17.800 --> 00:01:19.820
+das contas? É ali que a gente vai
+
+18
+00:01:19.820 --> 00:01:21.980
+colocar o nosso pente de memória
+
+19
+00:01:21.980 --> 00:01:23.520
+praticamente e daí
+
+20
+00:01:23.520 --> 00:01:25.760
+quando o sistema operacional e etc.
+
+21
+00:01:25.920 --> 00:01:28.240
+for procurar por memória para espaço ali,
+
+22
+00:01:28.540 --> 00:01:29.400
+para gravar os dados,
+
+23
+00:01:29.760 --> 00:01:33.140
+ele vai conseguir ter acesso a esses camaradas.
+
+24
+00:01:33.140 --> 00:01:35.700
+O sistema operacional, de forma geral,
+
+25
+00:01:36.100 --> 00:01:39.600
+tudo ali para ele é um espaço onde ele vai guardar as coisas.
+
+26
+00:01:39.780 --> 00:01:40.000
+Legal?
+
+27
+00:01:40.440 --> 00:01:41.140
+E aí o que acontece?
+
+28
+00:01:42.060 --> 00:01:52.360
+Aí que faz aquela grande diferença de 32 bits para 64 bits, porque dependendo disso é a quantidade de informação que a gente consegue trabalhar, ok?
+
+29
+00:01:52.640 --> 00:02:06.020
+Dependendo de um processador da Intel, por exemplo, eu acho que ele trabalha com 40 bits e se eu não me engano a AMD é 46 ou 42. Bom, de qualquer forma, eu posso... Eu não quero chutar muito desses números,
+
+30
+00:02:06.360 --> 00:02:07.460
+mas é a ideia principal.
+
+31
+00:02:07.840 --> 00:02:09.140
+E depois, o que acontece?
+
+32
+00:02:09.600 --> 00:02:12.740
+A gente tem a memória ali, que normalmente é persistente.
+
+33
+00:02:13.140 --> 00:02:16.220
+E da forma como o CPU trabalha e tudo mais,
+
+34
+00:02:16.280 --> 00:02:17.220
+o que vai acontecer?
+
+35
+00:02:17.620 --> 00:02:20.540
+Normalmente, no SSD, a gente trabalha com uma memória swap,
+
+36
+00:02:20.800 --> 00:02:23.520
+que é quando a gente não tem mais espaço na memória RAM.
+
+37
+00:02:26.660 --> 00:02:26.920
+Essa memória é gravada em disco ali pra gente.
+
+38
+00:02:27.320 --> 00:02:27.580
+Bacana?
+
+39
+00:02:33.100 --> 00:02:33.440
+Então isso é um conceito básico, algo bem tranquilo aí pra você conseguir entender de forma geral.
+
+40
+00:02:33.820 --> 00:02:34.280
+Beleza?
+
+41
+00:02:34.540 --> 00:02:34.940
+Ok.
+
+42
+00:02:36.260 --> 00:02:36.760
+Por que eu tô falando disso?
+
+43
+00:02:39.940 --> 00:02:40.480
+Porque quando a gente ainda tá falando de gerenciamento de memória,
+
+44
+00:02:50.140 --> 00:02:50.400
+imagina o seguinte, como é que funciona a parte de memória? A memória, na realidade, ela tem uma área que é um catálogo de endereços, ok?
+
+45
+00:02:54.140 --> 00:02:54.560
+São páginas de endereço que é como se fossem índices, legal?
+
+46
+00:02:59.560 --> 00:03:00.920
+Onde cada índice aponta para um local da memória, legal? Então o que vai acontecer?
+
+47
+00:03:01.420 --> 00:03:05.740
+Vamos imaginar ali que eu tenho um índice e nesse índice eu tenho um endereço A,
+
+48
+00:03:06.180 --> 00:03:08.020
+esse endereço A aponta pro espaço
+
+49
+00:03:08.020 --> 00:03:10.140
+A, o B pro B e o
+
+50
+00:03:10.140 --> 00:03:12.020
+C pro C. Então todas as vezes
+
+51
+00:03:12.020 --> 00:03:13.740
+que eu preciso acessar aquele espaço,
+
+52
+00:03:14.120 --> 00:03:15.900
+eu olho esse catálogo e falo o seguinte, olha,
+
+53
+00:03:15.980 --> 00:03:18.080
+eu quero acessar esse camarada
+
+54
+00:03:18.080 --> 00:03:19.960
+ali naquele endereço, você bate
+
+55
+00:03:19.960 --> 00:03:28.180
+naquele endereço e pega o resultado daquele camarada. E é mais ou menos assim que as variáveis funcionam, você aponta elas e daí você consegue pegar o endereço.
+
+56
+00:03:28.480 --> 00:03:28.860
+Beleza?
+
+57
+00:03:29.300 --> 00:03:31.060
+Então essa que é a ideia principal.
+
+58
+00:03:31.500 --> 00:03:34.820
+E essa memória aqui a gente chama de memória real praticamente,
+
+59
+00:03:34.820 --> 00:03:40.040
+ou seja, é a memória realmente que está ali do seu computador.
+
+60
+00:03:40.360 --> 00:03:43.220
+Ou seja, é a memória que você acessa ali,
+
+61
+00:03:43.380 --> 00:03:46.600
+vamos dizer fisicamente, que você está trabalhando ali.
+
+62
+00:03:47.020 --> 00:03:50.280
+Mas o que acontece, somente para você se ligar?
+
+63
+00:03:50.640 --> 00:03:55.100
+Normalmente, quando a gente está ali na memória e etc., a gente vai rodar alguns processos.
+
+64
+00:03:55.560 --> 00:03:59.860
+Esses processos, normalmente, eles têm que funcionar de forma independente.
+
+65
+00:04:00.460 --> 00:04:04.280
+Por que eles precisam? Por diversos motivos.
+
+66
+00:04:04.280 --> 00:04:09.760
+Se esses processos compartilharem o mesmo espaço de memória, o que vai acontecer?
+
+67
+00:04:10.140 --> 00:04:14.240
+Imagina que eu estou rodando um processo A de um programa e um processo B de outro programa.
+
+68
+00:04:14.560 --> 00:04:21.560
+Imagina que se esse processo pudesse ter acesso ao outro processo e conseguir roubar informações
+
+69
+00:04:21.560 --> 00:04:27.680
+ou conseguir crashear outros problemas. Então, nesse caso, a gente começa a separar esses espaços
+
+70
+00:04:27.680 --> 00:04:30.320
+em uma memória que a gente chama de memória virtual.
+
+71
+00:04:30.720 --> 00:04:31.480
+Então, o que acontece?
+
+72
+00:04:32.100 --> 00:04:37.580
+Dentro da memória A, a gente cria como se fosse uma submemória, vamos dizer assim.
+
+73
+00:04:37.580 --> 00:04:43.040
+Então, quando eu acesso ali, tenho acesso a essa memória virtual, legal?
+
+74
+00:04:43.580 --> 00:04:44.280
+O que acontece?
+
+75
+00:04:45.780 --> 00:04:48.040
+Quando eu acesso a memória virtual do
+
+76
+00:04:48.040 --> 00:04:49.920
+espaço A, né, o que que vai
+
+77
+00:04:49.920 --> 00:04:52.040
+acontecer? Eu posso enxergar A,
+
+78
+00:04:52.220 --> 00:04:54.100
+B, C, D, a lista de todos
+
+79
+00:04:54.100 --> 00:04:54.700
+os endereços,
+
+80
+00:04:55.140 --> 00:04:57.980
+dando a falsa impressão que eu tô
+
+81
+00:04:57.980 --> 00:04:59.900
+vendo toda a memória do meu
+
+82
+00:04:59.900 --> 00:05:01.920
+computador. Mas no final das
+
+83
+00:05:01.920 --> 00:05:03.540
+contas, eu não consigo,
+
+84
+00:05:03.960 --> 00:05:26.240
+ok? Porque eu estou isolado, ok? Naquele espaço de memória real, legal? Então quando eu tô ali na minha memória virtual, o que que vai acontecer? Eu tenho todos esses endereçamentos, todo esse espaço pra endereços, mas no final das contas ele tá apontando ali pra aquela memória real e deixando então assim meus processos mais isolados
+
+85
+00:05:26.240 --> 00:05:27.920
+para evitar esses tipos
+
+86
+00:05:27.920 --> 00:05:29.860
+de problema, beleza? Então
+
+87
+00:05:29.860 --> 00:05:32.020
+isso aí é importante para você
+
+88
+00:05:32.020 --> 00:05:33.660
+entender como é que normalmente
+
+89
+00:05:33.660 --> 00:05:35.800
+a gente trabalha, antigamente
+
+90
+00:05:35.800 --> 00:05:37.980
+nos sistemas operacionais mais antigos, sei lá
+
+91
+00:05:37.980 --> 00:05:39.900
+Windows 3.1
+
+92
+00:05:39.900 --> 00:05:42.420
+a gente não tinha memórias virtuais
+
+93
+00:05:42.420 --> 00:05:43.980
+por exemplo, e aí você
+
+94
+00:05:43.980 --> 00:05:45.600
+trabalhava direto na memória real
+
+95
+00:05:45.600 --> 00:05:49.180
+e poderia gerar conflito, um processo ter acesso a um endereço do outro,
+
+96
+00:05:49.460 --> 00:05:54.640
+um camarada bugar o outro e dar um crash no sistema inteiro, ou fechar programas e coisas desse tipo.
+
+97
+00:05:54.920 --> 00:05:59.000
+O grande ponto é que agora, a gente normalmente trabalhando com memória virtual,
+
+98
+00:05:59.300 --> 00:06:03.540
+a gente consegue isolar o espaço de memória dos nossos processos.
+
+99
+00:06:03.780 --> 00:06:03.980
+Legal?
+
+100
+00:06:05.080 --> 00:06:07.820
+Agora, o que acontece aí nesse caso?
+
+101
+00:06:08.080 --> 00:06:08.440
+Vamos lá.
+
+102
+00:06:08.880 --> 00:06:09.560
+Próximo passo.
+
+103
+00:06:10.060 --> 00:06:12.520
+Vamos imaginar que eu tenho o meu processo.
+
+104
+00:06:12.900 --> 00:06:13.120
+Legal?
+
+105
+00:06:13.500 --> 00:06:16.300
+Então eu tenho o meu processo X, tenho o meu processo Y.
+
+106
+00:06:16.300 --> 00:06:20.980
+O processo X está apontando para um espaço ali na memória.
+
+107
+00:06:21.280 --> 00:06:24.040
+O processo Y está apontando um espaço ali para a memória.
+
+108
+00:06:24.500 --> 00:06:28.540
+E dentro desse meu processo, eu tenho algo que eu chamo de thread, tá?
+
+109
+00:06:28.900 --> 00:06:32.620
+Thread na realidade em inglês é linha, tá? Uma linha.
+
+110
+00:06:33.160 --> 00:06:37.200
+E dentro das threads é onde que a gente executa as instruções praticamente,
+
+111
+00:06:37.420 --> 00:06:39.300
+falando bem a grosso modo, legal?
+
+112
+00:06:39.780 --> 00:06:42.260
+Então o que que acontece nesse ponto?
+
+113
+00:06:43.400 --> 00:06:49.040
+Quando a gente vai trabalhar aí nesse caso com os processos, com as memórias,
+
+114
+00:06:49.720 --> 00:06:54.500
+quando, por exemplo, a gente tem um computador com apenas um núcleo,
+
+115
+00:06:54.540 --> 00:06:59.620
+o sistema precisa rodar todos esses processos,
+
+116
+00:06:59.620 --> 00:07:04.160
+mas ele não consegue rodar todos esses processos ao mesmo tempo.
+
+117
+00:07:04.520 --> 00:07:05.300
+Então, o que acontece?
+
+118
+00:07:05.740 --> 00:07:07.260
+Ele roda um pouquinho o processo A,
+
+119
+00:07:07.520 --> 00:07:09.220
+depois ele roda um pouquinho o processo B,
+
+120
+00:07:09.560 --> 00:07:11.060
+depois ele roda um pouquinho o processo C,
+
+121
+00:07:11.200 --> 00:07:12.520
+volta pro A, pro B, pro C,
+
+122
+00:07:12.700 --> 00:07:14.200
+e ele vai mantendo tudo rolando.
+
+123
+00:07:14.300 --> 00:07:18.900
+Imagina, sabe aqueles pratinhos de chinês?
+
+124
+00:07:18.980 --> 00:07:19.940
+Você roda um pouquinho ali,
+
+125
+00:07:20.120 --> 00:07:21.120
+depois aquele tá acabando,
+
+126
+00:07:27.120 --> 00:07:27.220
+esse cara parou, você roda um pouquinho esse e volta naquele, é mais ou menos dessa forma como esses camaradas trabalham.
+
+127
+00:07:30.380 --> 00:07:32.320
+Ou seja, o sistema operacional vai rodando um pouquinho o processo de cada pra manter as paradas funcionando.
+
+128
+00:07:32.640 --> 00:07:35.640
+Isso é algo extremamente rápido, legal?
+
+129
+00:07:36.200 --> 00:07:37.580
+Mas o que que acontece?
+
+130
+00:07:38.080 --> 00:07:41.580
+Esse processo, normalmente, a gente chama isso de concorrência, legal?
+
+131
+00:07:41.880 --> 00:07:44.420
+Então, vamos dizer, eu tenho a thread 1, eu tenho a thread 2,
+
+132
+00:07:46.020 --> 00:07:51.780
+aí eu tô rodando, por exemplo, a thread 1, então vê essa linhazinha assim, rodando, depois essa thread 1 praticamente
+
+133
+00:07:51.780 --> 00:07:55.240
+ela para, a thread 2 começa a rodar, legal?
+
+134
+00:07:55.640 --> 00:08:01.720
+E depois a thread 1 volta a rodar, aí a thread 2 para, e assim vai, e assim por diante.
+
+135
+00:08:01.720 --> 00:08:03.020
+O que que acontece?
+
+136
+00:08:07.000 --> 00:08:07.360
+Quando a gente tem múltiplos núcleos de processamento,
+
+137
+00:08:10.020 --> 00:08:10.380
+a gente consegue fazer algo desse tipo,
+
+138
+00:08:11.940 --> 00:08:16.820
+que a gente chama de paralelismo. A gente consegue rodar simultaneamente esses camaradas.
+
+139
+00:08:17.180 --> 00:08:18.720
+Mas aí que tá a pegadinha.
+
+140
+00:08:19.020 --> 00:08:21.680
+Normalmente a galera fala que quando eu vou rodar,
+
+141
+00:08:21.940 --> 00:08:25.760
+fazer o uso de paralelismo, rodar, sei lá, duas threads ao mesmo tempo,
+
+142
+00:08:26.120 --> 00:08:28.760
+é simplesmente eu botar a thread 1 e a thread 2
+
+143
+00:08:28.760 --> 00:08:31.080
+e esses camaradas vão rodar em paralelo.
+
+144
+00:08:31.300 --> 00:08:33.960
+E é necessariamente verdade e mentira.
+
+145
+00:08:34.200 --> 00:08:34.520
+Por quê?
+
+146
+00:08:34.940 --> 00:08:38.380
+Porque a resposta para isso normalmente é depende.
+
+147
+00:08:39.060 --> 00:08:39.920
+Depende do quê?
+
+148
+00:08:40.440 --> 00:08:42.700
+Imagina que a thread 1, muitas vezes,
+
+149
+00:08:42.700 --> 00:08:47.760
+ela tem que ter acesso a alguma informação que a Thread 2 tem
+
+150
+00:08:47.760 --> 00:08:51.780
+Ou a Thread 2 precisa ter alguma informação que a Thread 1 tem
+
+151
+00:08:51.780 --> 00:08:57.780
+Ou seja, eles estão ocupando, eles estão utilizando o mesmo espaço ali na memória
+
+152
+00:08:57.780 --> 00:09:02.660
+Uma vez que esses camaradas estão utilizando o mesmo espaço na memória
+
+153
+00:09:02.660 --> 00:09:06.680
+Às vezes, eles precisam desse camarada ao mesmo tempo.
+
+154
+00:09:07.000 --> 00:09:10.580
+E nesse momento não tem como tudo rodar em paralelo.
+
+155
+00:09:10.960 --> 00:09:14.640
+Então um camarada roda, aí o outro espera,
+
+156
+00:09:15.140 --> 00:09:17.080
+daí o outro roda, aí o outro espera,
+
+157
+00:09:17.300 --> 00:09:18.980
+e a gente volta para a concorrência.
+
+158
+00:09:19.300 --> 00:09:22.160
+Ou seja, normalmente você consegue sempre ter concorrência,
+
+159
+00:09:22.720 --> 00:09:25.820
+mas não necessariamente você tem paralelismo.
+
+160
+00:09:25.960 --> 00:09:30.540
+Isso vai depender muito de como as suas threads ali naquele caso estão rodando.
+
+161
+00:09:30.780 --> 00:09:30.980
+Legal?
+
+162
+00:09:31.380 --> 00:09:36.020
+Então essa aqui é uma ideia bem por cima de como as coisas funcionam.
+
+163
+00:09:36.240 --> 00:09:36.440
+Legal?
+
+164
+00:09:37.180 --> 00:09:38.180
+Então o que que acontece?
+
+165
+00:09:38.320 --> 00:09:39.740
+Vamos falar de threads de memória.
+
+166
+00:09:40.120 --> 00:09:41.040
+Então o que que acontece?
+
+167
+00:09:41.040 --> 00:09:47.480
+Eu tenho a minha memória, eu tenho ali aquele camarada de um passo A, B e C, legal?
+
+168
+00:09:47.880 --> 00:09:54.580
+E normalmente, quando eu crio uma nova thread, e a gente fala uma thread real, o que significa?
+
+169
+00:09:55.160 --> 00:10:03.420
+Você vai e pede para o sistema operacional, legal? Gerar aquela thread para você, e daí essa thread é gerada.
+
+170
+00:10:03.420 --> 00:10:06.040
+E normalmente, quando essa thread é gerada, ela de
+
+171
+00:10:06.040 --> 00:10:07.520
+cara ocupa um mega
+
+172
+00:10:07.520 --> 00:10:10.000
+ali por thread. Então se você criar
+
+173
+00:10:10.000 --> 00:10:12.100
+10 threads, você já vai ter 10 megas
+
+174
+00:10:12.100 --> 00:10:13.660
+ali ocupando na sua memória.
+
+175
+00:10:13.980 --> 00:10:15.920
+Legal? Então pensa quando você
+
+176
+00:10:15.920 --> 00:10:17.640
+precisa, por exemplo,
+
+177
+00:10:18.000 --> 00:10:19.900
+ter uma porrada de thread
+
+178
+00:10:19.900 --> 00:10:21.920
+sendo gerada. Isso tem uma
+
+179
+00:10:21.920 --> 00:10:23.700
+ocupação gigante na memória.
+
+180
+00:10:24.120 --> 00:10:25.780
+E isso também tem
+
+181
+00:10:25.780 --> 00:10:27.860
+um processo, é um pouco mais lento
+
+182
+00:10:27.860 --> 00:10:30.120
+pra conseguir sair gerando essas threads,
+
+183
+00:10:30.240 --> 00:10:32.420
+alocar esses camaradas na memória e tudo mais.
+
+184
+00:10:33.680 --> 00:10:34.640
+O que que acontece?
+
+185
+00:10:35.540 --> 00:10:36.540
+O grande ponto,
+
+186
+00:10:36.800 --> 00:10:38.620
+também, muito interessante,
+
+187
+00:10:38.820 --> 00:10:40.560
+uma vez que você tem essas threads,
+
+188
+00:10:40.980 --> 00:10:41.580
+é o seguinte.
+
+189
+00:10:42.180 --> 00:10:43.600
+Lembra que eu falei pra vocês
+
+190
+00:10:43.600 --> 00:10:46.140
+que quando a mesma
+
+191
+00:10:46.140 --> 00:10:47.400
+thread, por exemplo,
+
+192
+00:10:47.780 --> 00:10:50.340
+ela tá usando o mesmo endereço,
+
+193
+00:10:50.620 --> 00:10:52.060
+tá? Ou um processo,
+
+194
+00:10:52.220 --> 00:10:53.920
+ele precisa estar rodando,
+
+195
+00:10:54.380 --> 00:10:56.400
+tá? Em concorrência,
+
+196
+00:10:56.540 --> 00:10:57.840
+o que que isso vai acontecer?
+
+197
+00:10:58.400 --> 00:10:59.600
+Um camarada tá rodando,
+
+198
+00:11:00.080 --> 00:11:02.040
+depois, quando esse cara
+
+199
+00:11:02.040 --> 00:11:03.660
+para de rodar, esse cara roda,
+
+200
+00:11:03.940 --> 00:11:05.780
+esse cara para de rodar, esse cara roda, esse cara para de rodar, esse cara roda.
+
+201
+00:11:06.000 --> 00:11:09.300
+Ou seja, a gente tem esse processo todo de concorrência.
+
+202
+00:11:09.600 --> 00:11:09.800
+Legal?
+
+203
+00:11:10.600 --> 00:11:11.520
+O que que acontece?
+
+204
+00:11:11.700 --> 00:11:14.960
+Isso aí, normalmente, a gente chama de multitarefa.
+
+205
+00:11:15.220 --> 00:11:19.980
+Ou seja, todas as vezes que eu tenho vários processos rodando, eu tenho multitarefas.
+
+206
+00:11:20.480 --> 00:11:21.880
+Mas, o que que acontece?
+
+207
+00:11:22.060 --> 00:11:26.700
+A gente tem alguns tipos de multitarefa E a gente tem um tipo que é muito comum
+
+208
+00:11:26.700 --> 00:11:30.820
+Que ele é chamado de multitarefa cooperativa
+
+209
+00:11:30.820 --> 00:11:34.120
+Como assim multitarefa cooperativa?
+
+210
+00:11:35.140 --> 00:11:36.560
+Vamos imaginar o seguinte
+
+211
+00:11:36.560 --> 00:11:38.940
+Eu tenho essa thread rodando
+
+212
+00:11:38.940 --> 00:11:40.520
+Legal desse processo
+
+213
+00:11:40.520 --> 00:11:42.900
+E daí esse camarada começa a rodar
+
+214
+00:11:42.900 --> 00:11:45.320
+Aí quando ele termina de executar aquela parte,
+
+215
+00:11:46.880 --> 00:11:47.960
+o processo Y
+
+216
+00:11:47.960 --> 00:11:49.980
+aqui, ele assume e começa a
+
+217
+00:11:49.980 --> 00:11:51.880
+rodar. Legal? Quando esse cara
+
+218
+00:11:51.880 --> 00:11:53.960
+parar um pouquinho, volta
+
+219
+00:11:53.960 --> 00:11:55.600
+ali pra aquele outro camarada,
+
+220
+00:11:55.880 --> 00:11:57.880
+rodando também. Agora vamos
+
+221
+00:11:57.880 --> 00:11:59.820
+imaginar que o camarada
+
+222
+00:11:59.820 --> 00:12:01.580
+que tá rodando ali esse processo,
+
+223
+00:12:01.980 --> 00:12:03.700
+é um camarada que é meio que
+
+224
+00:12:03.700 --> 00:12:05.200
+folgado, vamos dizer assim. Ele tá rodando aquele processo processo, é um camarada que é meio que folgado, vamos dizer assim.
+
+225
+00:12:05.520 --> 00:12:09.400
+Ele tá rodando aquele processo e tá demorando pra caramba aquela execução.
+
+226
+00:12:10.100 --> 00:12:11.360
+O que que isso significa?
+
+227
+00:12:11.760 --> 00:12:17.680
+Significa que ele tá empacando a vida do outro processo, porque o outro processo não
+
+228
+00:12:17.680 --> 00:12:23.040
+consegue assumir uma vez que esse processo aqui tá rodando, legal?
+
+229
+00:12:23.480 --> 00:12:27.400
+E isso aí muitas vezes acaba gerando um super problema.
+
+230
+00:12:27.920 --> 00:12:28.160
+Legal?
+
+231
+00:12:28.500 --> 00:12:32.220
+Então a multitarefa cooperativa nesse caso é o seguinte,
+
+232
+00:12:32.880 --> 00:12:36.960
+um outro processo só consegue assumir a linha de frente
+
+233
+00:12:36.960 --> 00:12:38.180
+para ele conseguir trabalhar
+
+234
+00:12:38.180 --> 00:12:41.960
+desde que o outro libere aquele momento para ele.
+
+235
+00:12:42.280 --> 00:12:42.540
+Legal?
+
+236
+00:12:42.860 --> 00:12:44.860
+Aquele espaço para que ele consiga rodar.
+
+237
+00:12:44.860 --> 00:12:45.220
+E aí vai depender de um processo ou de outro. Legal? libere aquele momento para ele, aquele espaço para que ele consiga rodar.
+
+238
+00:12:45.340 --> 00:12:47.900
+E aí vai depender de um processo ou de outro.
+
+239
+00:12:48.500 --> 00:12:53.800
+Então esse aí é um ponto principal de quando a gente trabalha com multitarefa cooperativa.
+
+240
+00:12:54.380 --> 00:12:59.200
+Aí o que acontece? A gente tem um outro tipo de multitarefa.
+
+241
+00:12:59.800 --> 00:13:05.300
+O que acontece? Eu tenho o mesmo esquema, tenho o meu processo com as threads e tudo mais, blá blá blá.
+
+242
+00:13:06.540 --> 00:13:13.640
+E daí, nesse momento, ao invés de a gente entrar nesse dilema, eu tenho um camarada que chama scheduler.
+
+243
+00:13:14.400 --> 00:13:20.340
+Esse scheduler é um cara que dita como é que esses processos vão rodar.
+
+244
+00:13:20.860 --> 00:13:25.800
+Como assim? Esse scheduler vai falar assim, olha meu amigo, e você tem agora
+
+245
+00:13:25.800 --> 00:13:27.520
+tanto tempo pra rodar
+
+246
+00:13:27.520 --> 00:13:29.540
+um pouco esse seu processamento.
+
+247
+00:13:29.820 --> 00:13:32.100
+Legal? Isso a gente chama de time slice.
+
+248
+00:13:32.660 --> 00:13:33.600
+O que que acontece?
+
+249
+00:13:33.700 --> 00:13:35.700
+Você tem um determinado tempo que a gente
+
+250
+00:13:35.700 --> 00:13:36.920
+tira, você pode rodar.
+
+251
+00:13:37.620 --> 00:13:39.380
+Agora, você querendo ou não,
+
+252
+00:13:39.800 --> 00:13:41.280
+quando acabar a sua vez,
+
+253
+00:13:41.620 --> 00:13:43.580
+o que que eu vou fazer? Eu vou passar o controle
+
+254
+00:13:43.580 --> 00:13:46.120
+pro outro processo. Você querendo ou não.
+
+255
+00:13:46.520 --> 00:13:48.040
+Legal? E depois
+
+256
+00:13:48.040 --> 00:13:50.160
+o que que acontece? Deixa eu voltar aqui.
+
+257
+00:13:51.360 --> 00:13:52.360
+E assim por diante.
+
+258
+00:13:52.720 --> 00:13:54.340
+Então quem manda na parada
+
+259
+00:13:54.340 --> 00:13:56.040
+é esse scheduler praticamente.
+
+260
+00:13:56.580 --> 00:13:58.540
+Ele schedula os momentos
+
+261
+00:13:58.540 --> 00:14:00.200
+que essas tarefas
+
+262
+00:14:00.200 --> 00:14:01.840
+elas vão ser executadas.
+
+263
+00:14:02.220 --> 00:14:04.340
+Esse tipo de multitarefa é chamado
+
+264
+00:14:04.340 --> 00:14:06.100
+de multitarefa preemptiva.
+
+265
+00:14:06.420 --> 00:14:08.040
+Então a gente tem o cooperativa,
+
+266
+00:14:08.460 --> 00:14:11.560
+que o processo manda quando o outro vai poder rodar ou não,
+
+267
+00:14:11.680 --> 00:14:13.200
+porque ele que libera ou não,
+
+268
+00:14:13.460 --> 00:14:15.080
+e a gente tem o preemptiva,
+
+269
+00:14:15.260 --> 00:14:16.980
+onde a gente tem um scheduler
+
+270
+00:14:16.980 --> 00:14:20.100
+que praticamente vai para um lado ou para o outro
+
+271
+00:14:20.100 --> 00:14:23.760
+e que determina o tempo de execução de cada coisa.
+
+272
+00:14:23.980 --> 00:14:24.200
+Legal?
+
+273
+00:14:24.480 --> 00:14:26.060
+Então essa que é a ideia principal.
+
+274
+00:14:26.900 --> 00:14:31.880
+Quando a gente vai falar de multitrading, ou seja, o que isso significa?
+
+275
+00:14:31.980 --> 00:14:37.940
+Eu tenho um processo e dentro desse processo eu quero fazer execuções em simultâneo
+
+276
+00:14:37.940 --> 00:14:39.340
+ou de forma concorrente.
+
+277
+00:14:39.620 --> 00:14:44.820
+Ou seja, eu tenho aquele processo e eu quero rodar aquelas instruções de cada thread
+
+278
+00:14:44.820 --> 00:14:45.980
+ao mesmo tempo.
+
+279
+00:14:46.320 --> 00:14:47.080
+Essa que é a ideia.
+
+280
+00:14:47.420 --> 00:14:47.640
+Legal?
+
+281
+00:14:48.160 --> 00:14:49.120
+Aí o que acontece?
+
+282
+00:14:49.660 --> 00:14:56.320
+Lembrando, essas threads, no final das contas, elas estão também acessando o mesmo espaço na memória.
+
+283
+00:14:56.660 --> 00:14:56.880
+Legal?
+
+284
+00:14:56.880 --> 00:15:00.800
+Então é aí que está rolando todo o nosso ponto.
+
+285
+00:15:01.040 --> 00:15:01.420
+Beleza?
+
+286
+00:15:02.980 --> 00:15:03.700
+O que acontece?
+
+287
+00:15:03.920 --> 00:15:04.300
+Vamos lá.
+
+288
+00:15:04.480 --> 00:15:05.540
+As threads threads normalmente,
+
+289
+00:15:05.680 --> 00:15:08.320
+elas vão dividir sempre o mesmo espaço na memória,
+
+290
+00:15:08.840 --> 00:15:11.620
+e quando uma thread deixa de ser executada,
+
+291
+00:15:11.800 --> 00:15:14.760
+dando a vez pra outra thread,
+
+292
+00:15:15.400 --> 00:15:15.680
+legal,
+
+293
+00:15:16.400 --> 00:15:20.420
+a gente tem algo que a gente chama de mudança de contexto.
+
+294
+00:15:20.800 --> 00:15:21.700
+Então vamos imaginar o seguinte,
+
+295
+00:15:21.840 --> 00:15:22.780
+a thread 1 tá rodando,
+
+296
+00:15:23.160 --> 00:15:24.120
+e aí a gente fala assim,
+
+297
+00:15:24.120 --> 00:15:26.120
+opa, tem um scheduler ali falando, olha, acabou sua
+
+298
+00:15:26.120 --> 00:15:27.820
+vez, vai pra thread 2.
+
+299
+00:15:28.080 --> 00:15:30.080
+A thread 2 tá rodando, fala assim, opa
+
+300
+00:15:30.080 --> 00:15:32.100
+acabou sua vez, vai pra thread 3. E assim
+
+301
+00:15:32.100 --> 00:15:34.500
+por diante, legal? O que que acontece?
+
+302
+00:15:34.900 --> 00:15:36.020
+Toda vez que
+
+303
+00:15:36.020 --> 00:15:38.020
+esse processo, tá, de
+
+304
+00:15:38.020 --> 00:15:40.120
+rodar a thread 1 e depois roda
+
+305
+00:15:40.120 --> 00:15:41.480
+a thread 2 e assim vai,
+
+306
+00:15:46.020 --> 00:15:46.280
+acontece, a gente tem algo que a gente chama de context switch, ou seja,
+
+307
+00:15:47.900 --> 00:15:49.820
+ele pega todo aquele material, aquela parte da memória que aquela thread vai usar
+
+308
+00:15:49.820 --> 00:15:51.360
+e muda pra que
+
+309
+00:15:51.360 --> 00:15:53.800
+a outra thread possa ser
+
+310
+00:15:53.800 --> 00:15:55.780
+utilizada. Então imagina, vamos imaginar
+
+311
+00:15:55.780 --> 00:15:58.160
+que eu vou pintar um quadro
+
+312
+00:15:58.160 --> 00:15:59.780
+legal, e você tá
+
+313
+00:15:59.780 --> 00:16:01.920
+utilizando a cor azul, e eu tô usando a
+
+314
+00:16:01.920 --> 00:16:05.960
+cor amarelo. Então na hora que eu tô pintando meu quadro de azul, eu pinto um pouquinho,
+
+315
+00:16:06.080 --> 00:16:07.820
+daí eu falo, Wesley, é a sua vez.
+
+316
+00:16:08.160 --> 00:16:10.060
+Eu tiro o meu quadro, daí eu pego a tinta
+
+317
+00:16:10.060 --> 00:16:11.960
+amarela, eu pego o meu quadro
+
+318
+00:16:11.960 --> 00:16:14.120
+e daí começo a pintar. Na hora que for a parte
+
+319
+00:16:14.120 --> 00:16:16.220
+do azul, eu tiro a parte amarela,
+
+320
+00:16:16.440 --> 00:16:25.100
+o camarada com o quadro azul vai pegar o quadro e vai usar. Ou seja, isso também é um pouco custoso. Toda vez que eu vou mudar o contexto,
+
+321
+00:16:25.500 --> 00:16:28.140
+isso também tem um custo.
+
+322
+00:16:28.380 --> 00:16:30.220
+Então esse context switch
+
+323
+00:16:30.220 --> 00:16:32.060
+é algo também muito importante
+
+324
+00:16:32.060 --> 00:16:33.320
+pra você ficar ligado.
+
+325
+00:16:33.980 --> 00:16:36.120
+Então essa é a ideia básica.
+
+326
+00:16:36.420 --> 00:16:38.020
+Eu tenho meu processo, as minhas threads
+
+327
+00:16:38.020 --> 00:16:39.840
+rodando, esses camaradas ocupam
+
+328
+00:16:39.840 --> 00:16:42.080
+o mesmo espaço na memória, cada vez que uma thread
+
+329
+00:16:42.080 --> 00:16:43.840
+roda, a gente tem um context switch.
+
+330
+00:16:45.620 --> 00:16:46.020
+Agora o que acontece, a gente tem um context switch. Agora,
+
+331
+00:16:46.140 --> 00:16:47.820
+o que que acontece? A gente tem
+
+332
+00:16:47.820 --> 00:16:50.040
+alguns casos, em algumas situações.
+
+333
+00:16:50.520 --> 00:16:51.720
+Imagina que eu tenho a thread 1,
+
+334
+00:16:51.920 --> 00:16:53.760
+eu tenho a thread 2, eu tenho a thread 3.
+
+335
+00:16:54.280 --> 00:16:55.400
+Lembra que eu falei pra você
+
+336
+00:16:55.400 --> 00:16:58.020
+que essas threads estão ocupando o mesmo
+
+337
+00:16:58.020 --> 00:16:59.880
+espaço na memória? Então, vamos
+
+338
+00:16:59.880 --> 00:17:01.900
+imaginar que eu tenho um arquivo, um conjunto
+
+339
+00:17:01.900 --> 00:17:03.420
+de dados, por exemplo.
+
+340
+00:17:05.400 --> 00:17:09.120
+Aí a thread 1 que eu tenho um arquivo um conjunto de dados por exemplo legal aí a 3d um ela quer escrever nesse arquivo neste conjunto de dados esse conjunto está na
+
+341
+00:17:09.120 --> 00:17:14.820
+memória por exemplo ok aí atrás de um ano começa a escrever aí o que acontece
+
+342
+00:17:14.820 --> 00:17:19.380
+atrás de dois em algum momento ela também quer escrever nesse arquivo ea
+
+343
+00:17:19.380 --> 00:17:24.300
+frente de três ela também quer escrever nesse arquivo o que vai acontecer
+
+344
+00:17:24.300 --> 00:17:26.180
+imagina que eu tenho um arquivo sei lá imagina um arquivo por escrever nesse arquivo. O que que vai acontecer? Imagina que eu tenho um arquivo, sei lá,
+
+345
+00:17:26.260 --> 00:17:28.300
+imagina um arquivo, por exemplo, um arquivo TXT.
+
+346
+00:17:28.980 --> 00:17:30.360
+E aí, um programa
+
+347
+00:17:30.360 --> 00:17:32.140
+começa a rodar, uma thread começa a rodar,
+
+348
+00:17:32.260 --> 00:17:34.100
+escreve ABC, tá contando
+
+349
+00:17:34.100 --> 00:17:36.020
+a história da Chapeuzinho Vermelho.
+
+350
+00:17:36.200 --> 00:17:37.820
+Legal? Aí a thread 2
+
+351
+00:17:37.820 --> 00:17:39.700
+quer contar a história da Branca de Neve.
+
+352
+00:17:40.160 --> 00:17:45.440
+Mas no momento que a thread 1 tá contando a Chapeuzinho Vermelho, o que vai acontecer?
+
+353
+00:17:46.100 --> 00:17:51.800
+A Thread 3 começou ali com o Tio Patinhas e começa a misturar as histórias tudo de uma vez.
+
+354
+00:17:52.120 --> 00:17:53.300
+E por que isso acontece?
+
+355
+00:17:53.440 --> 00:17:57.860
+Porque todos estão tendo acesso ao mesmo arquivo naquele momento.
+
+356
+00:17:58.280 --> 00:17:59.620
+E isso aí é horrível. Por quê?
+
+357
+00:17:59.900 --> 00:18:01.280
+Porque acaba virando uma corrida.
+
+358
+00:18:01.380 --> 00:18:07.620
+Quem ganha? Quem consegue escrever naquela parada? Legal? E isso aí a gente chama de race condition.
+
+359
+00:18:08.080 --> 00:18:09.920
+Isso aí é um dos piores casos
+
+360
+00:18:09.920 --> 00:18:12.020
+quando você está trabalhando com multitrading,
+
+361
+00:18:12.100 --> 00:18:14.780
+porque você não consegue saber o resultado
+
+362
+00:18:14.780 --> 00:18:17.560
+que você vai ter no final das contas,
+
+363
+00:18:17.640 --> 00:18:20.680
+porque a gente tem múltiplas threads ali
+
+364
+00:18:20.680 --> 00:18:24.000
+trabalhando, tentando escrever naquele mesmo cara ao mesmo tempo
+
+365
+00:18:24.000 --> 00:18:26.120
+e você não vai ter uma ideia do resultado
+
+366
+00:18:26.120 --> 00:18:28.040
+que vai dar. Imagina que eu tenho
+
+367
+00:18:28.040 --> 00:18:30.220
+uma criança escrevendo num caderno
+
+368
+00:18:30.220 --> 00:18:32.020
+daí vem um monte de criança e começa a
+
+369
+00:18:32.020 --> 00:18:34.020
+pintar tudo ao mesmo tempo, você
+
+370
+00:18:34.020 --> 00:18:35.840
+não sabe o que vai sair ali.
+
+371
+00:18:36.260 --> 00:18:38.160
+Legal? Então isso aí é a parte
+
+372
+00:18:38.160 --> 00:18:39.800
+de race condition. Legal?
+
+373
+00:18:40.460 --> 00:18:41.860
+Mas, o que que acontece?
+
+374
+00:18:42.020 --> 00:18:45.940
+Vamos imaginar que a gente começa a organizar um pouquinho a casa.
+
+375
+00:18:46.460 --> 00:18:49.680
+Imagina que a thread 1 quer escrever nesse arquivo.
+
+376
+00:18:50.020 --> 00:18:54.520
+Mas na hora que ela vai escrever, ela fala, ops, estou escrevendo.
+
+377
+00:18:55.060 --> 00:19:00.460
+Thread 2 e thread 3, vocês vão esperar eu terminar de escrever.
+
+378
+00:19:00.880 --> 00:19:03.220
+Depois vocês decidem como é que vocês vão fazer.
+
+379
+00:19:03.220 --> 00:19:05.520
+Então eles colocam
+
+380
+00:19:05.520 --> 00:19:07.980
+isso aí, é um sinal muito claro
+
+381
+00:19:07.980 --> 00:19:09.640
+falando, estou escrevendo.
+
+382
+00:19:09.940 --> 00:19:11.560
+Isso aí normalmente a gente chama de
+
+383
+00:19:11.560 --> 00:19:13.580
+mutex, que é mutual
+
+384
+00:19:13.580 --> 00:19:15.780
+exclusion. Basicamente a gente dá um
+
+385
+00:19:15.780 --> 00:19:17.860
+lock naquele camarada e
+
+386
+00:19:17.860 --> 00:19:19.300
+ninguém, a não ser
+
+387
+00:19:19.300 --> 00:19:21.400
+o camarada que deu o lock,
+
+388
+00:19:21.740 --> 00:19:24.000
+vai poder trabalhar ali naquele momento.
+
+389
+00:19:24.400 --> 00:19:29.040
+Uma vez que ele terminou, ele tira ali aquele camarada,
+
+390
+00:19:29.380 --> 00:19:35.140
+a thread 2 vai lá, vai escrever, ela coloca ali também o mutex dela,
+
+391
+00:19:35.680 --> 00:19:38.380
+terminou de escrever e assim por diante.
+
+392
+00:19:38.460 --> 00:19:41.980
+A thread 3 vai e terminou e a mesma coisa, beleza?
+
+393
+00:19:41.980 --> 00:19:45.120
+Então isso aí é um ponto muito importante.
+
+394
+00:19:45.580 --> 00:19:48.160
+E na realidade, eu vou ser bem honesto com você,
+
+395
+00:19:48.540 --> 00:19:51.720
+é difícil no dia a dia você trabalhar com mutex,
+
+396
+00:19:52.020 --> 00:19:56.880
+porque às vezes você tem diversos mutex em várias partes do seu programa
+
+397
+00:19:56.880 --> 00:20:01.920
+e em diversas funções, e daí uma função chama a outra, que chama a outra,
+
+398
+00:20:01.920 --> 00:20:06.120
+e as coisas vão acontecendo que às vezes você pode
+
+399
+00:20:06.120 --> 00:20:07.820
+mesmo assim cair numa race condition
+
+400
+00:20:07.820 --> 00:20:09.780
+ou às vezes você pode pegar algum resultado
+
+401
+00:20:09.780 --> 00:20:11.920
+que você não estava esperando. É difícil
+
+402
+00:20:11.920 --> 00:20:14.340
+trabalhar com isso, mas nada de impossível
+
+403
+00:20:14.340 --> 00:20:16.100
+milhares de formas
+
+404
+00:20:16.100 --> 00:20:18.080
+linguagem de programação aceitam
+
+405
+00:20:18.080 --> 00:20:19.760
+a gente trabalhar dessa forma. Legal?
+
+406
+00:20:21.220 --> 00:20:22.120
+Então, essa
+
+407
+00:20:22.120 --> 00:20:24.080
+aqui é a nossa ideia aí nesse nosso
+
+408
+00:20:24.080 --> 00:20:27.280
+caso. Agora, o que que acontece?
+
+409
+00:20:27.640 --> 00:20:28.820
+existe também
+
+410
+00:20:28.820 --> 00:20:31.300
+uma outra coisa que pode acontecer
+
+411
+00:20:31.300 --> 00:20:33.200
+vamos imaginar nesse momento
+
+412
+00:20:33.200 --> 00:20:35.260
+que eu tenho o arquivo 1 e o arquivo 2
+
+413
+00:20:35.260 --> 00:20:36.620
+a thread 1
+
+414
+00:20:36.620 --> 00:20:38.680
+vai querer escrever no arquivo 1
+
+415
+00:20:38.680 --> 00:20:40.900
+ótimo, ele vai lá e ele dá um
+
+416
+00:20:40.900 --> 00:20:42.660
+mutex, coloca lá
+
+417
+00:20:42.660 --> 00:20:44.920
+ninguém pode escrever agora
+
+418
+00:20:44.920 --> 00:20:45.860
+no arquivo 1,
+
+419
+00:20:45.900 --> 00:20:47.080
+porque eu estou dando um lock aqui.
+
+420
+00:20:47.820 --> 00:20:49.760
+A thread 2, ela vai lá e vai
+
+421
+00:20:49.760 --> 00:20:52.280
+querer escrever no arquivo 2.
+
+422
+00:20:52.700 --> 00:20:54.100
+Então ela vai lá e dá um lock.
+
+423
+00:20:54.740 --> 00:20:55.780
+Agora vamos imaginar
+
+424
+00:20:55.780 --> 00:20:58.000
+nesse momento que por algum
+
+425
+00:20:58.000 --> 00:20:59.780
+motivo a thread 1
+
+426
+00:20:59.780 --> 00:21:02.120
+para terminar aquele processamento
+
+427
+00:21:02.120 --> 00:21:03.040
+daquele arquivo,
+
+428
+00:21:03.520 --> 00:21:06.100
+ela precisa ler o arquivo 2.
+
+429
+00:21:06.840 --> 00:21:09.760
+Mas aquele arquivo 2 está bloqueado.
+
+430
+00:21:10.280 --> 00:21:10.720
+Legal?
+
+431
+00:21:11.020 --> 00:21:12.860
+Porque a thread 2 está utilizando.
+
+432
+00:21:13.860 --> 00:21:15.860
+Ok, tudo bem, não teria nenhum problema.
+
+433
+00:21:15.860 --> 00:21:24.280
+Porque o arquivo 1, a thread 1 vai ficar esperando até o arquivo 2 ser liberado para ele poder escrever.
+
+434
+00:21:21.020 --> 00:21:24.260
+o arquivo 2 ser liberado pra ele poder escrever.
+
+435
+00:21:24.840 --> 00:21:26.400
+Agora, vamos imaginar
+
+436
+00:21:26.400 --> 00:21:28.360
+que a thread
+
+437
+00:21:28.360 --> 00:21:29.900
+2, nesse mesmo
+
+438
+00:21:29.900 --> 00:21:31.860
+momento, ela precisa
+
+439
+00:21:31.860 --> 00:21:33.980
+ler o conteúdo do
+
+440
+00:21:33.980 --> 00:21:36.140
+arquivo 1 pra ela continuar
+
+441
+00:21:36.140 --> 00:21:37.540
+o seu processo.
+
+442
+00:21:38.340 --> 00:21:39.580
+Então, o que vai acontecer?
+
+443
+00:21:40.700 --> 00:21:41.740
+Tanto a thread 1
+
+444
+00:21:41.740 --> 00:21:43.860
+quanto a thread 2, eles vão
+
+445
+00:21:43.860 --> 00:21:47.300
+ficar parados pra sempre ali esperando. 2, eles vão ficar parados para sempre ali esperando.
+
+446
+00:21:47.740 --> 00:21:49.180
+Por que eles vão ficar parados?
+
+447
+00:21:49.360 --> 00:21:51.760
+Porque o arquivo 2, para terminar o processamento,
+
+448
+00:21:51.880 --> 00:21:53.420
+precisa do arquivo 1 que está com lock.
+
+449
+00:21:53.560 --> 00:21:55.720
+O arquivo 1, para terminar o processamento,
+
+450
+00:21:55.900 --> 00:21:58.120
+precisa acessar o arquivo 2 que está com lock.
+
+451
+00:21:58.360 --> 00:22:01.820
+E daí o seu programa praticamente fica parado naquele momento.
+
+452
+00:22:02.160 --> 00:22:03.940
+E isso aí a gente chama de deadlock.
+
+453
+00:22:04.520 --> 00:22:06.180
+Então a gente nunca quer ter
+
+454
+00:22:06.180 --> 00:22:08.300
+esse aspecto. Você deu um deadlock ali
+
+455
+00:22:08.300 --> 00:22:09.980
+na hora que você tá trabalhando com o mood thread,
+
+456
+00:22:10.280 --> 00:22:11.800
+ferrou, não tem mais o que fazer,
+
+457
+00:22:12.260 --> 00:22:14.080
+simplesmente acabou ali
+
+458
+00:22:14.080 --> 00:22:16.200
+toda a brincadeira. Então você cai no
+
+459
+00:22:16.200 --> 00:22:18.140
+processo de deadlock. Legal?
+
+460
+00:22:20.540 --> 00:22:21.060
+Deadlock.
+
+461
+00:22:22.380 --> 00:22:23.980
+Agora, o que que acontece?
+
+462
+00:22:24.340 --> 00:22:27.400
+Quando a gente consegue, na realidade, trabalhar com paralelismo,
+
+463
+00:22:27.480 --> 00:22:29.480
+que a gente fala de paralelismo real,
+
+464
+00:22:30.040 --> 00:22:30.820
+acontece o seguinte.
+
+465
+00:22:31.220 --> 00:22:33.900
+Eu tenho a thread 1 rodando o arquivo 1, né?
+
+466
+00:22:34.280 --> 00:22:36.000
+A thread 2 rodando o arquivo 2.
+
+467
+00:22:36.380 --> 00:22:40.000
+Esses camaradas têm vários núcleos ali no processador e etc.
+
+468
+00:22:40.000 --> 00:22:43.080
+E esses caras estão conseguindo processar seus arquivos.
+
+469
+00:22:43.260 --> 00:22:45.920
+E um não tá precisando do arquivo do outro.
+
+470
+00:22:46.360 --> 00:22:52.060
+Então, nesse momento, eles conseguem rodar 100% em paralelo.
+
+471
+00:22:52.500 --> 00:22:52.880
+Por quê?
+
+472
+00:22:53.200 --> 00:22:57.620
+Porque, apesar dessas threads compartilharem o mesmo momento na memória,
+
+473
+00:22:57.960 --> 00:23:00.720
+eles não estão precisando acessar aquele mesmo espaço.
+
+474
+00:23:01.040 --> 00:23:02.400
+E daí, o que vai acontecer?
+
+475
+00:23:02.800 --> 00:23:05.920
+A gente tem, finalmente, o paralelismo. Legal?
+
+476
+00:23:06.340 --> 00:23:07.940
+Então lembre-se, concorrência
+
+477
+00:23:07.940 --> 00:23:10.220
+é quando você tem vários processos
+
+478
+00:23:10.220 --> 00:23:11.920
+rodando, mas um tem que esperar
+
+479
+00:23:11.920 --> 00:23:12.600
+pelo outro
+
+480
+00:23:12.600 --> 00:23:16.660
+pra que eles consigam
+
+481
+00:23:16.660 --> 00:23:18.020
+rodar. E isso aí,
+
+482
+00:23:18.400 --> 00:23:20.180
+esse processo de concorrência é um processo
+
+483
+00:23:20.180 --> 00:23:22.100
+de multitarefa e a gente tem isso
+
+484
+00:23:22.100 --> 00:23:24.120
+de forma cooperativa e a gente tem
+
+485
+00:23:24.120 --> 00:23:26.160
+isso de forma preemptiva. Beleza? Então e a gente tem isso de forma cooperativa e a gente tem isso de forma preemptiva, beleza?
+
+486
+00:23:26.620 --> 00:23:29.620
+Então aí a gente chegou nesse processo aqui de paralelismo.
+
+487
+00:23:30.000 --> 00:23:31.680
+Por que eu estou falando tudo isso?
+
+488
+00:23:32.040 --> 00:23:38.780
+Porque é o seguinte, vamos imaginar no caso da linguagem Go, como que ela funciona.
+
+489
+00:23:39.520 --> 00:23:40.740
+Olha só que legal, cara.
+
+490
+00:23:41.540 --> 00:23:46.220
+Não só a linguagem Go funciona dessa forma, mas a Go especificamente
+
+491
+00:23:46.220 --> 00:23:48.460
+trabalha assim e é uma forma extremamente
+
+492
+00:23:48.460 --> 00:23:50.200
+inteligente. Olha só
+
+493
+00:23:50.200 --> 00:23:51.820
+que interessante. A Go
+
+494
+00:23:51.820 --> 00:23:53.680
+ela não tem uma
+
+495
+00:23:53.680 --> 00:23:56.180
+VM, uma virtual machine, tipo
+
+496
+00:23:56.180 --> 00:23:58.000
+Java. Ou seja,
+
+497
+00:23:58.100 --> 00:24:00.020
+ele tem algo que a gente chama de runtime.
+
+498
+00:24:00.820 --> 00:24:02.180
+Ou seja, o runtime, ele tem
+
+499
+00:24:02.180 --> 00:24:03.500
+todo aquele código Go,
+
+500
+00:24:03.940 --> 00:24:08.100
+que faz toda a mágica para esse código funcionar.
+
+501
+00:24:08.740 --> 00:24:12.100
+Depois do runtime, você pega praticamente o seu código.
+
+502
+00:24:12.820 --> 00:24:17.560
+Esses caras, como se fossem bem de uma forma rudimentar e grotesca falando,
+
+503
+00:24:17.980 --> 00:24:21.320
+a gente gruda esse runtime junto com o seu código.
+
+504
+00:24:21.760 --> 00:24:24.820
+E aí, no final das contas, a gente tem um arquivo binário.
+
+505
+00:24:25.320 --> 00:24:25.660
+Ou seja, o Go não precisa de uma virtual machine. junto com o seu código, e aí no final das contas a gente tem um arquivo binário, legal?
+
+506
+00:24:29.220 --> 00:24:29.600
+Ou seja, o Go não precisa de uma virtual machine.
+
+507
+00:24:35.140 --> 00:24:35.260
+Ele tem um runtime, esse runtime roda junto com o seu código, tudo processa e gera um arquivo final binário, legal?
+
+508
+00:24:40.580 --> 00:24:40.920
+Então o Go não é uma linguagem interpretada, ele compila realmente e gera um arquivo binário,
+
+509
+00:24:46.080 --> 00:24:48.260
+e isso pode acontecer em diversos sistemas operacionais, legal? Então, essa aqui é a ideia básica de como o Go funciona.
+
+510
+00:24:48.920 --> 00:24:50.000
+Sabendo disso,
+
+511
+00:24:51.120 --> 00:24:52.160
+provavelmente você
+
+512
+00:24:52.160 --> 00:24:53.960
+vai se ligar que é o runtime
+
+513
+00:24:53.960 --> 00:24:56.020
+do Go que vai trabalhar com
+
+514
+00:24:56.020 --> 00:24:58.060
+todo esse processo de threads,
+
+515
+00:24:58.380 --> 00:25:00.280
+ok? Alocação de memória,
+
+516
+00:25:00.500 --> 00:25:02.000
+ou seja, quando eu estou falando, essa
+
+517
+00:25:02.000 --> 00:25:03.940
+variável vai para esse espaço de memória,
+
+518
+00:25:04.320 --> 00:25:07.940
+e daí eu preciso alocar, quero evitar que a memória se fragmente,
+
+519
+00:25:08.280 --> 00:25:11.720
+aí eu vou usar um alocador interessante, inteligente,
+
+520
+00:25:12.000 --> 00:25:16.840
+eu vou ter o processo de GC, o Garbage Collector, etc.
+
+521
+00:25:17.560 --> 00:25:20.680
+Então, o que acontece? O Go trabalha dessa forma.
+
+522
+00:25:21.340 --> 00:25:25.900
+Agora, vamos imaginar o seguinte, na hora que você está subindo a sua aplicação Go,
+
+523
+00:25:26.240 --> 00:25:27.920
+legal? A gente tem uma variável de
+
+524
+00:25:27.920 --> 00:25:30.000
+ambiente, ou até mesmo na inicialização do
+
+525
+00:25:30.000 --> 00:25:32.120
+Go, você pode setar ali
+
+526
+00:25:32.120 --> 00:25:33.840
+essa variável que é chamada de Go
+
+527
+00:25:33.840 --> 00:25:36.080
+Max Prox. O que que significa?
+
+528
+00:25:36.460 --> 00:25:38.020
+Essa Go Max Prox, ele
+
+529
+00:25:38.020 --> 00:25:39.400
+vai falar, basicamente,
+
+530
+00:25:40.260 --> 00:25:42.480
+quantos núcleos ali de processamentos
+
+531
+00:25:42.480 --> 00:25:43.320
+que você tem.
+
+532
+00:25:44.000 --> 00:25:46.980
+Legal? Então, vamos imaginar que eu tenho uma máquina quad-core,
+
+533
+00:25:47.380 --> 00:25:50.160
+ou seja, eu vou botar esse camarada igual a 4,
+
+534
+00:25:50.580 --> 00:25:54.940
+e quando o runtime desse camarada for trabalhar,
+
+535
+00:25:55.440 --> 00:25:57.060
+a sua aplicação for trabalhar,
+
+536
+00:25:57.520 --> 00:26:02.520
+de cara ele já consegue abrir 4 threads para tudo começar a rodar.
+
+537
+00:26:03.780 --> 00:26:05.920
+Essas threads vão ser pedidas
+
+538
+00:26:05.920 --> 00:26:07.440
+de forma real do Go
+
+539
+00:26:07.440 --> 00:26:09.480
+pro sistema operacional, legal?
+
+540
+00:26:09.760 --> 00:26:11.660
+Ou seja, é uma thread real,
+
+541
+00:26:12.060 --> 00:26:13.940
+uma thread do sistema
+
+542
+00:26:13.940 --> 00:26:15.320
+operacional, legal?
+
+543
+00:26:15.660 --> 00:26:18.040
+Ou seja, o Go tá pedindo pro sistema operacional
+
+544
+00:26:18.040 --> 00:26:19.800
+pra gente ter ali aquela thread,
+
+545
+00:26:20.080 --> 00:26:21.700
+legal? Cada thread ali com o seu
+
+546
+00:26:21.700 --> 00:26:22.840
+1MB e tudo mais.
+
+547
+00:26:23.820 --> 00:26:24.980
+Aí o que que acontece?
+
+548
+00:26:25.740 --> 00:26:30.320
+Então, eu tenho ali o runtime, a gente pede as threads reais,
+
+549
+00:26:30.480 --> 00:26:34.180
+e ele vai retornar aqui pra gente o A, B e C ali pra gente conseguir trabalhar.
+
+550
+00:26:34.660 --> 00:26:35.060
+Beleza?
+
+551
+00:26:35.740 --> 00:26:36.780
+Aí o que que acontece?
+
+552
+00:26:37.280 --> 00:26:40.140
+O Go, ele trabalha de uma forma muito inteligente,
+
+553
+00:26:40.180 --> 00:26:45.160
+porque ele sabe que essas threads reais, elas têm um custo muito longo.
+
+554
+00:26:45.220 --> 00:26:49.240
+A gente tem que fazer uma syscall para o sistema operacional, tem todo esse esquema.
+
+555
+00:26:49.620 --> 00:26:50.780
+Aí o que vai acontecer?
+
+556
+00:26:50.900 --> 00:26:54.200
+As threads vão ser alocadas, aí tem um espaço de memória,
+
+557
+00:26:54.300 --> 00:26:57.940
+ou seja, tem todo um custo para a gente gerar essas threads.
+
+558
+00:26:58.260 --> 00:26:58.480
+Legal?
+
+559
+00:26:58.980 --> 00:27:03.920
+Como que a gente consegue pensar de uma forma mais inteligente
+
+560
+00:27:03.920 --> 00:27:07.280
+para a gente ficar evitando esse custo
+
+561
+00:27:07.280 --> 00:27:09.240
+que tá acontecendo.
+
+562
+00:27:09.620 --> 00:27:10.500
+Nesse ponto,
+
+563
+00:27:10.720 --> 00:27:12.520
+o runtime do Go, ele tem
+
+564
+00:27:12.520 --> 00:27:14.620
+um scheduler próprio. Lembra que
+
+565
+00:27:14.620 --> 00:27:16.620
+eu falei pra você que a gente tem
+
+566
+00:27:16.620 --> 00:27:18.420
+os schedulers, que eles ficam falando
+
+567
+00:27:18.420 --> 00:27:20.500
+quando uma tarefa roda, quando uma outra tarefa
+
+568
+00:27:20.500 --> 00:27:22.020
+não roda, etc.
+
+569
+00:27:22.540 --> 00:27:24.540
+O Go, ele tem um scheduler
+
+570
+00:27:24.540 --> 00:27:27.060
+que ele trabalha com multitarefa cooperativa.
+
+571
+00:27:27.580 --> 00:27:29.420
+O que isso significa?
+
+572
+00:27:29.940 --> 00:27:30.900
+Significa o seguinte,
+
+573
+00:27:31.500 --> 00:27:35.100
+imagina que eu pego uma thread que o Go está rodando,
+
+574
+00:27:35.100 --> 00:27:38.340
+e eu pego essa thread naquele momento,
+
+575
+00:27:38.600 --> 00:27:40.780
+e eu falo o seguinte, dentro dessa thread,
+
+576
+00:27:41.280 --> 00:27:45.740
+você vai ter algo que eu vou chamar de GoRoutine. Legal?
+
+577
+00:27:46.220 --> 00:27:47.920
+O que essa GoRoutine é?
+
+578
+00:27:48.560 --> 00:27:49.700
+Ela imita
+
+579
+00:27:49.700 --> 00:27:51.380
+as nossas threads.
+
+580
+00:27:51.900 --> 00:27:54.100
+Ou seja, dentro dessas threads, ela consegue
+
+581
+00:27:54.100 --> 00:27:55.680
+rodar diversas rotinas
+
+582
+00:27:55.680 --> 00:27:57.340
+ali de forma concorrente.
+
+583
+00:27:58.340 --> 00:28:00.220
+Legal? E o mais interessante
+
+584
+00:28:00.220 --> 00:28:02.000
+nesse caso, é que cada
+
+585
+00:28:02.000 --> 00:28:03.960
+GoRoutine dessa, custa
+
+586
+00:28:03.960 --> 00:28:08.000
+ali pra gente apenas 2k, ao invés de 1M.
+
+587
+00:28:08.240 --> 00:28:17.500
+Então a grande sacada nesse caso é que o Gol, né, ele tem o seu próprio scheduler e ele cria as suas próprias threads,
+
+588
+00:28:17.820 --> 00:28:21.760
+essas threads fake, normalmente a gente chama isso de green threads, legal?
+
+589
+00:28:22.500 --> 00:28:23.720
+Em Userland.
+
+590
+00:28:24.020 --> 00:28:26.060
+O que que isso significa? O Go,
+
+591
+00:28:26.180 --> 00:28:27.800
+a linguagem de programação,
+
+592
+00:28:28.260 --> 00:28:30.120
+cria o seu próprio sistema de thread,
+
+593
+00:28:30.240 --> 00:28:31.580
+mas o sistema de thread
+
+594
+00:28:31.580 --> 00:28:34.200
+não é o sistema de thread real do sistema
+
+595
+00:28:34.200 --> 00:28:36.180
+operacional. Então, toda
+
+596
+00:28:36.180 --> 00:28:38.320
+vez que eu preciso de uma Go Routine
+
+597
+00:28:38.320 --> 00:28:40.160
+pra eu fazer tarefas de forma
+
+598
+00:28:40.160 --> 00:28:42.200
+concorrente, eu não tô precisando
+
+599
+00:28:42.740 --> 00:28:44.260
+mandar uma solicitação
+
+600
+00:28:44.260 --> 00:28:46.220
+pro sistema operacional, gerar uma
+
+601
+00:28:46.220 --> 00:28:48.200
+thread, ou alocar espaço
+
+602
+00:28:48.200 --> 00:28:50.260
+na memória, e depois
+
+603
+00:28:50.260 --> 00:28:52.240
+um mega de memória
+
+604
+00:28:52.240 --> 00:28:54.000
+e tudo mais, para ele fazer
+
+605
+00:28:54.000 --> 00:28:56.000
+aquelas tarefas, simplesmente
+
+606
+00:28:56.000 --> 00:28:57.820
+o próprio Go vai lá,
+
+607
+00:28:58.200 --> 00:29:00.620
+gera uma GoRoutine, isso é extremamente
+
+608
+00:29:00.620 --> 00:29:02.180
+rápido para você criar e remover
+
+609
+00:29:02.180 --> 00:29:04.160
+essa GoRoutine, e daí está tudo
+
+610
+00:29:04.160 --> 00:29:06.900
+certo, e você consegue ter aí praticamente,
+
+611
+00:29:07.420 --> 00:29:13.100
+se você tem milhares de threads reais que o seu sistema operacional consegue gerar ali para você,
+
+612
+00:29:13.500 --> 00:29:16.400
+no caso da Gol Routine, você tem milhões.
+
+613
+00:29:16.880 --> 00:29:21.060
+Porque imagina, se cada thread tem um mega, cada Gol Routine tem 2K.
+
+614
+00:29:21.840 --> 00:29:26.720
+Então é muito leve mesmo. E é nesse caso que o gol,
+
+615
+00:29:26.920 --> 00:29:30.420
+ele consegue trabalhar de uma forma extremamente eficiente.
+
+616
+00:29:30.960 --> 00:29:32.700
+Ou seja, eu tenho a minha thread,
+
+617
+00:29:32.700 --> 00:29:35.120
+eu tenho as minhas sub-threads,
+
+618
+00:29:35.140 --> 00:29:36.540
+essas minhas green threads,
+
+619
+00:29:36.720 --> 00:29:40.280
+que o próprio gol está gerenciando com o próprio scheduler dele,
+
+620
+00:29:40.560 --> 00:29:41.560
+ali naquele momento.
+
+621
+00:29:41.820 --> 00:29:42.040
+Legal?
+
+622
+00:29:42.340 --> 00:29:45.780
+Então, é basicamente dessa forma que o Go funciona.
+
+623
+00:29:46.100 --> 00:29:47.740
+Então você vai ver em muitos
+
+624
+00:29:47.740 --> 00:29:49.080
+momentos no nosso
+
+625
+00:29:49.080 --> 00:29:51.980
+no nosso programa
+
+626
+00:29:51.980 --> 00:29:53.860
+quando a gente estiver desenvolvendo programas com Go
+
+627
+00:29:53.860 --> 00:29:55.920
+a gente vai rodar, a gente vai
+
+628
+00:29:55.920 --> 00:29:58.000
+criar uma Go Routine, então você vai
+
+629
+00:29:58.000 --> 00:30:00.300
+perceber que durante o desenvolvimento
+
+630
+00:30:00.300 --> 00:30:02.000
+do seu programa Go, você vai
+
+631
+00:30:02.000 --> 00:30:03.720
+criar diversas Go Routines
+
+632
+00:30:03.720 --> 00:30:06.420
+mas você sabe que quando você cria essas Routines,
+
+633
+00:30:06.740 --> 00:30:10.380
+você não está chamando o sistema operacional para gerar mais uma thread para você.
+
+634
+00:30:10.860 --> 00:30:13.800
+Simplesmente o scheduler do Go vai lá, cria essa Go Routine,
+
+635
+00:30:14.140 --> 00:30:16.900
+vai ser super rápido para criar, vai ser super leve,
+
+636
+00:30:17.160 --> 00:30:21.180
+e ele vai conseguir rodar isso de forma concorrente na sua aplicação.
+
+637
+00:30:21.600 --> 00:30:22.020
+Beleza?
+
+638
+00:30:22.860 --> 00:30:25.920
+Agora, tem um desafio aí em
+
+639
+00:30:25.920 --> 00:30:28.280
+relação pra você. O que que acontece?
+
+640
+00:30:29.380 --> 00:30:30.080
+Lembra que eu falei
+
+641
+00:30:30.080 --> 00:30:32.300
+pra você que, às vezes,
+
+642
+00:30:32.820 --> 00:30:33.980
+a gente precisa
+
+643
+00:30:33.980 --> 00:30:35.400
+ler o mesmo arquivo,
+
+644
+00:30:36.200 --> 00:30:37.580
+ok? Às vezes,
+
+645
+00:30:38.200 --> 00:30:39.840
+a Golotin A precisa
+
+646
+00:30:39.840 --> 00:30:42.340
+acessar o mesmo arquivo, o mesmo espaço,
+
+647
+00:30:42.520 --> 00:30:44.140
+compartilhar a mesma memória
+
+648
+00:30:44.140 --> 00:30:46.360
+com uma outra Golotin.
+
+649
+00:30:46.540 --> 00:30:50.060
+Então vamos imaginar o que acontece aqui nesse caso.
+
+650
+00:30:50.060 --> 00:30:56.440
+Eu tenho uma Golotin A e eu tenho uma Golotin B.
+
+651
+00:30:57.220 --> 00:31:00.780
+Na Golotin A eu criei uma variável x igual a 1.
+
+652
+00:31:02.280 --> 00:31:04.080
+é igual a 1. Por algum motivo, essa
+
+653
+00:31:04.080 --> 00:31:06.440
+variável x igual a 1
+
+654
+00:31:06.440 --> 00:31:08.060
+precisa ser
+
+655
+00:31:08.060 --> 00:31:10.320
+acessada da Golotin B.
+
+656
+00:31:10.920 --> 00:31:12.320
+A Golotin B precisa
+
+657
+00:31:12.320 --> 00:31:14.520
+por algum motivo, essa variável
+
+658
+00:31:14.520 --> 00:31:15.760
+ali com ela. Legal?
+
+659
+00:31:16.620 --> 00:31:18.480
+O que que acontece? A gente
+
+660
+00:31:18.480 --> 00:31:20.300
+poderia fazer simplesmente
+
+661
+00:31:20.300 --> 00:31:22.220
+um apontamento. Ou seja,
+
+662
+00:31:22.580 --> 00:31:23.820
+a Golotin B
+
+663
+00:31:23.820 --> 00:31:26.220
+ela vai lá, pega a referência
+
+664
+00:31:26.980 --> 00:31:29.820
+do X
+
+665
+00:31:29.820 --> 00:31:32.000
+que está na Gol Rotin A e consegue
+
+666
+00:31:32.000 --> 00:31:34.320
+acessar, porque eles conseguem ter acesso
+
+667
+00:31:34.320 --> 00:31:36.060
+no mesmo espaço
+
+668
+00:31:36.060 --> 00:31:37.260
+da memória. Legal?
+
+669
+00:31:37.980 --> 00:31:39.920
+Porém, isso aí é extremamente
+
+670
+00:31:39.920 --> 00:31:41.980
+arriscado. E por que que isso é
+
+671
+00:31:41.980 --> 00:31:44.140
+arriscado? Exatamente por causa
+
+672
+00:31:44.140 --> 00:31:45.980
+que a gente vai ter que trabalhar muito com
+
+673
+00:31:45.980 --> 00:31:48.340
+locks. Por quê? Porque no momento
+
+674
+00:31:48.340 --> 00:31:49.940
+que a Gol Rotine B tá
+
+675
+00:31:49.940 --> 00:31:51.640
+mexendo ali com o valor de X,
+
+676
+00:31:52.120 --> 00:31:54.080
+a Gol Rotine A pode querer mexer
+
+677
+00:31:54.080 --> 00:31:55.720
+com o X também e vai dar besteira.
+
+678
+00:31:56.380 --> 00:31:57.720
+Legal? Então,
+
+679
+00:31:57.720 --> 00:31:59.580
+qual que é o dilema nesse caso
+
+680
+00:31:59.580 --> 00:32:01.500
+do Gol? Quando você
+
+681
+00:32:01.500 --> 00:32:02.940
+quer, ok,
+
+682
+00:32:03.580 --> 00:32:06.000
+se comunicar de uma GoRoutine
+
+683
+00:32:06.000 --> 00:32:08.180
+Para outra, o que a gente vai fazer?
+
+684
+00:32:08.580 --> 00:32:10.320
+Acontece o seguinte, eu tenho x igual a 1
+
+685
+00:32:10.320 --> 00:32:11.900
+A GoRoutine pergunta
+
+686
+00:32:11.900 --> 00:32:13.180
+Qual que é o valor de x?
+
+687
+00:32:13.920 --> 00:32:16.200
+Aí a gente abre algo
+
+688
+00:32:16.200 --> 00:32:17.520
+Que a gente chama de channel
+
+689
+00:32:17.520 --> 00:32:19.660
+Que é um canal de comunicação
+
+690
+00:32:19.660 --> 00:32:21.420
+Então o que acontece?
+
+691
+00:32:21.420 --> 00:32:22.760
+A GoRoutine A
+
+692
+00:32:22.760 --> 00:32:28.560
+Consegue enviar o valor de x Conse consegue enviar o X através de um channel.
+
+693
+00:32:29.320 --> 00:32:36.380
+Legal? Ou seja, imagina que é um cano, que é um pipe, e você manda essa mensagem através de um channel.
+
+694
+00:32:36.860 --> 00:32:44.960
+O que vai acontecer? A GoRoutine B vai receber essa mensagem através desse channel, e esse channel nesse momento está cheio.
+
+695
+00:32:45.600 --> 00:32:47.600
+Eu enchi um valor, esse channel está cheio
+
+696
+00:32:47.600 --> 00:32:48.580
+e ele vai receber.
+
+697
+00:32:49.240 --> 00:32:51.440
+Aí, uma vez que a Golotini B
+
+698
+00:32:51.440 --> 00:32:53.180
+recebe esse valor,
+
+699
+00:32:53.600 --> 00:32:55.420
+ela vai esvaziar esse channel.
+
+700
+00:32:56.660 --> 00:32:59.560
+Uma vez que esse channel esteja vazio,
+
+701
+00:33:00.100 --> 00:33:01.680
+se a Golotini A quiser,
+
+702
+00:33:01.680 --> 00:33:04.340
+ela pode enviar mais informações
+
+703
+00:33:04.340 --> 00:33:06.400
+por esse channel, ok? E a Golotini A quiser, ela pode enviar mais informações por esse channel, ok?
+
+704
+00:33:06.400 --> 00:33:12.060
+E a Golotini B consegue receber essas informações, esvaziando o channel,
+
+705
+00:33:12.260 --> 00:33:17.040
+para que a Golotini A comece a mandar mais informações para o channel, legal?
+
+706
+00:33:17.540 --> 00:33:20.540
+Agora, vamos imaginar que a Golotini A fala,
+
+707
+00:33:20.680 --> 00:33:24.820
+olha, eu não quero e não vou mais mandar informação, ok?
+
+708
+00:33:25.200 --> 00:33:25.760
+Para você, legal? Eu não vou mais mandar informação, ok? Para você.
+
+709
+00:33:26.700 --> 00:33:26.940
+Legal?
+
+710
+00:33:27.120 --> 00:33:29.880
+Eu não vou mandar mais informação através desse channel.
+
+711
+00:33:30.220 --> 00:33:31.840
+Então o que a Goal Routine A faz?
+
+712
+00:33:32.240 --> 00:33:34.820
+Ela fecha esse channel, ela dá um close.
+
+713
+00:33:35.340 --> 00:33:39.900
+Ou seja, quando a Goal Routine B for acessar o channel, ela vai ter a mensagem, opa, esse
+
+714
+00:33:39.900 --> 00:33:40.780
+channel está fechado.
+
+715
+00:33:40.860 --> 00:33:47.120
+Então ela sabe que ela não vai mais ficar olhando aquele channel porque ele já está fechado, legal?
+
+716
+00:33:47.120 --> 00:33:53.220
+O grande dilema do Goal nesse caso, eles têm uma frase muito clássica que é o seguinte,
+
+717
+00:33:53.500 --> 00:34:01.380
+não comunicar ao compartilhar memória, mas compartilhar memória ao se comunicar, ou
+
+718
+00:34:01.380 --> 00:34:05.580
+seja, se você precisa compartilhar a memória, ok?
+
+719
+00:34:06.440 --> 00:34:07.960
+Pra conseguir ter acesso
+
+720
+00:34:07.960 --> 00:34:09.200
+à comunicação,
+
+721
+00:34:10.020 --> 00:34:10.720
+tá errado.
+
+722
+00:34:11.960 --> 00:34:13.980
+Legal? Você tem muitos riscos
+
+723
+00:34:13.980 --> 00:34:16.080
+com isso. Agora,
+
+724
+00:34:16.720 --> 00:34:17.900
+para que você
+
+725
+00:34:17.900 --> 00:34:20.000
+consiga compartilhar
+
+726
+00:34:20.000 --> 00:34:21.780
+essa memória, é melhor você
+
+727
+00:34:21.780 --> 00:34:23.620
+compartilhar a memória
+
+728
+00:34:23.620 --> 00:34:25.420
+no momento da conexão.
+
+729
+00:34:25.800 --> 00:34:27.860
+E isso aí a gente chama de channel.
+
+730
+00:34:28.180 --> 00:34:30.000
+Legal? Então, normalmente,
+
+731
+00:34:30.520 --> 00:34:31.640
+tá? Pra gente evitar
+
+732
+00:34:31.640 --> 00:34:33.680
+esses problemas de locks,
+
+733
+00:34:34.180 --> 00:34:36.320
+race conditions, deadlocks
+
+734
+00:34:36.320 --> 00:34:38.400
+e tudo mais, você consegue
+
+735
+00:34:38.400 --> 00:34:40.060
+trabalhar com channels no Go
+
+736
+00:34:40.060 --> 00:34:42.320
+e esses channels, eles
+
+737
+00:34:42.320 --> 00:34:43.860
+conseguem trabalhar
+
+738
+00:34:43.860 --> 00:34:44.940
+com os dados,
+
+739
+00:34:45.680 --> 00:34:49.880
+passando informações de uma GoRoutine para outra GoRoutine.
+
+740
+00:34:50.240 --> 00:34:55.960
+Então, isso aí era a informação extremamente importante
+
+741
+00:34:55.960 --> 00:34:58.460
+que eu queria passar para você,
+
+742
+00:34:58.620 --> 00:35:01.140
+para que você comece a entender melhor
+
+743
+00:35:01.140 --> 00:35:03.900
+no momento que a gente vai começar a trabalhar
+
+744
+00:35:03.900 --> 00:35:07.180
+de forma mais pesada com channels, legal?
+
+745
+00:35:07.620 --> 00:35:09.820
+No microserviços de encoding,
+
+746
+00:35:10.160 --> 00:35:12.760
+a gente vai trabalhar com channels de tudo quanto é lado.
+
+747
+00:35:12.860 --> 00:35:13.220
+Por quê?
+
+748
+00:35:13.620 --> 00:35:17.960
+Porque a gente vai precisar fazer comunicações entre Google Routines.
+
+749
+00:35:17.960 --> 00:35:21.120
+E é a partir daí que a gente vai trabalhar com channels.
+
+750
+00:35:21.200 --> 00:35:25.520
+Espero que você tenha entendido o que eu acabei de te dizer.
+
+751
+00:35:26.040 --> 00:35:27.960
+Passei isso de uma forma bem rudimentar,
+
+752
+00:35:28.320 --> 00:35:30.480
+passei de uma forma extremamente
+
+753
+00:35:30.480 --> 00:35:32.320
+simplificada,
+
+754
+00:35:32.740 --> 00:35:34.240
+ok? Muito simplificada
+
+755
+00:35:34.240 --> 00:35:36.120
+mesmo, mas eu acredito que
+
+756
+00:35:36.120 --> 00:35:38.500
+com essa visualização básica
+
+757
+00:35:38.500 --> 00:35:40.060
+que eu acabei de te mostrar,
+
+758
+00:35:40.460 --> 00:35:42.120
+fique um pouco mais fácil
+
+759
+00:35:42.120 --> 00:35:44.360
+de você entender
+
+760
+00:35:44.360 --> 00:35:47.800
+na hora que a gente for gerar as nossas golotines internas.
+
+761
+00:35:48.100 --> 00:35:50.060
+Você vai se tocar que aquilo não são threads,
+
+762
+00:35:50.360 --> 00:35:53.020
+que aquilo pode ser criado diversas vezes,
+
+763
+00:35:53.960 --> 00:35:56.240
+não vai ocupar tanta memória
+
+764
+00:35:56.240 --> 00:35:59.220
+e você consegue se comunicar entre esses camaradas
+
+765
+00:35:59.220 --> 00:36:00.320
+utilizando o Channels.
+
+766
+00:36:00.640 --> 00:36:01.120
+Beleza?
+
+767
+00:36:01.540 --> 00:36:03.740
+Espero que você tenha gostado dessa explicação.
+
+768
+00:36:04.140 --> 00:36:05.100
+Um grande abraço
+
+769
+00:36:05.100 --> 00:36:06.540
+pra você e a gente
+
+770
+00:36:06.540 --> 00:36:08.820
+se vê no curso pra que a gente
+
+771
+00:36:08.820 --> 00:36:10.840
+continue colocando aí a mão
+
+772
+00:36:10.840 --> 00:36:13.060
+na massa, beleza? Até a próxima
+

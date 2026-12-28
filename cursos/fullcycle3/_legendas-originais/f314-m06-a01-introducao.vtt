@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.080 --> 00:00:03.040
+Olá pessoal, sejam muito bem-vindos a mais uma sessão aqui do nosso curso.
+
+2
+00:00:03.560 --> 00:00:07.340
+E nessa sessão o nosso objetivo é fazermos o deployment da nossa aplicação no Azure.
+
+3
+00:00:07.800 --> 00:00:12.600
+Iremos subir o microserviço do administrador, do catálogo de vídeos e todas as suas dependências,
+
+4
+00:00:12.800 --> 00:00:19.040
+banco de dados, Key Cloak, o Revit MQ, a Elastic Stack que nós utilizamos para a parte de observabilidade.
+
+5
+00:00:19.520 --> 00:00:22.180
+Iremos ali no final também subir o nosso front-end, tá bom?
+
+6
+00:00:26.020 --> 00:00:26.680
+Então tudo aquilo que nós desenvolvemos nós teremos ali no Azure, beleza?
+
+7
+00:00:28.040 --> 00:00:30.160
+Bom, nós iremos seguir uma linha muito próxima, muito semelhante àquela que nós seguimos
+
+8
+00:00:30.160 --> 00:00:31.760
+para a AWS, tá bom?
+
+9
+00:00:32.000 --> 00:00:33.680
+Porém, será muito mais objetivo,
+
+10
+00:00:34.020 --> 00:00:36.000
+porque nós já criamos todos os manifestos,
+
+11
+00:00:36.340 --> 00:00:37.680
+eu já mostrei para vocês como
+
+12
+00:00:37.680 --> 00:00:39.500
+nós utilizamos os Operators
+
+13
+00:00:39.500 --> 00:00:45.100
+do Keycloak, os Operators do RabbitMQ, do Elastic, da Elastic Stack, de uma forma geral.
+
+14
+00:00:45.460 --> 00:00:48.080
+Então, essa parte não faz sentido eu repetir.
+
+15
+00:00:48.440 --> 00:00:52.120
+Caso você esteja aqui simplesmente para assistir as aulas relacionadas a Azure,
+
+16
+00:00:52.680 --> 00:00:55.700
+caso o seu interesse seja somente Azure, não seja AWS,
+
+17
+00:00:56.200 --> 00:01:01.260
+eu ainda se recomendo que você volte ali nos módulos anteriores relacionados a AWS,
+
+18
+00:01:02.140 --> 00:01:06.740
+assista a partir da parte em que eu apresento o diagrama da solução.
+
+19
+00:01:07.100 --> 00:01:09.960
+Tem uma aula ali, você vai conseguir encontrar ela muito facilmente,
+
+20
+00:01:10.340 --> 00:01:11.780
+que é a aula diagrama da solução.
+
+21
+00:01:11.780 --> 00:01:17.480
+A partir dali, eu começo a criar os manifestos Kubernetes para os nossos objetos.
+
+22
+00:01:17.640 --> 00:01:21.920
+Então, eu vou criar ali um manifesto para o nosso banco de dados,
+
+23
+00:01:22.360 --> 00:01:24.340
+para o ReptMQ e assim por diante.
+
+24
+00:01:24.420 --> 00:01:26.260
+Essa parte, ela é
+
+25
+00:01:26.260 --> 00:01:28.260
+independente de Cloud Provider, tá?
+
+26
+00:01:28.560 --> 00:01:30.780
+Nós temos algumas coisas específicas,
+
+27
+00:01:30.820 --> 00:01:32.740
+tá? Mas que são bem pontuais,
+
+28
+00:01:32.800 --> 00:01:34.240
+como a parte de Storage Class,
+
+29
+00:01:34.740 --> 00:01:36.340
+Ingress, que são específicas
+
+30
+00:01:36.340 --> 00:01:38.280
+da AWS, nós teremos que adaptar para
+
+31
+00:01:38.280 --> 00:01:40.320
+Azure. Porém, os demais manifestos,
+
+32
+00:01:40.440 --> 00:01:42.540
+basicamente, nós não precisaremos alterá-los,
+
+33
+00:01:42.540 --> 00:01:45.160
+tá bom? Nós iremos também depois de
+
+34
+00:01:45.160 --> 00:01:50.380
+fazer esse ajuste no história de Clássico fazer o ajuste ali no Ingress nós iremos ajustar também
+
+35
+00:01:50.380 --> 00:01:54.880
+o nosso projeto terra forma porque e sim nós precisamos alterar principalmente o módulo de
+
+36
+00:01:54.880 --> 00:02:01.040
+cluster tá onde nós subir subimos o nosso cluster nós teremos agora que utilizar o provider do
+
+37
+00:02:01.040 --> 00:02:06.180
+é especificamente a parte em que nós subimos os manifestos também permanecem
+
+38
+00:02:06.180 --> 00:02:13.080
+iguais e depois nós iremos alterar também o nosso workflow de CICD lá no GitHub Actions tá bom então
+
+39
+00:02:13.080 --> 00:02:18.660
+novamente eu faço um disclaimer assim como eu fiz para AWS que o nosso objetivo não é de tornar
+
+40
+00:02:18.660 --> 00:02:27.340
+um expert em Cloud Provider não é te ensinar sobre Azure tá? A ideia aqui é que você já tenha um conhecimento prévio de Azure,
+
+41
+00:02:27.460 --> 00:02:31.720
+você já conheça um pouco desse Cloud Provider
+
+42
+00:02:31.720 --> 00:02:34.560
+e você não fica totalmente perdido, tá?
+
+43
+00:02:34.680 --> 00:02:37.420
+Porque o nosso objetivo é subir a aplicação.
+
+44
+00:02:37.940 --> 00:02:41.360
+Dado que você já conhece aí todos os outros aspectos de Kubernetes,
+
+45
+00:02:41.960 --> 00:02:45.360
+caso você já conheça a aplicação, tenha desenvolvido a aplicação,
+
+46
+00:02:45.840 --> 00:02:47.760
+no nosso exemplo nós estamos utilizando a aplicação
+
+47
+00:02:47.760 --> 00:02:49.940
+em .NET, mas você consegue
+
+48
+00:02:49.940 --> 00:02:52.000
+adaptar também para subir a sua
+
+49
+00:02:52.000 --> 00:02:53.940
+própria aplicação na sua própria linguagem,
+
+50
+00:02:54.360 --> 00:02:56.000
+a própria imagem que você gerou, tá bom?
+
+51
+00:02:56.080 --> 00:02:57.880
+Caso não seja .NET, então
+
+52
+00:02:57.880 --> 00:02:59.780
+fique à vontade para fazer os ajustes
+
+53
+00:02:59.780 --> 00:03:02.060
+e é dessa forma de fato que você irá aprender.
+
+54
+00:03:02.780 --> 00:03:04.100
+Beleza? Então eu espero que você
+
+55
+00:03:04.100 --> 00:03:09.000
+este
+

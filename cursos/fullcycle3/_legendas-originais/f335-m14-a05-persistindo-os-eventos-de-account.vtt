@@ -1,0 +1,414 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.040
+Olá pessoal, tudo bem? Então, a gente fez a persistência do account.js da DbcRepository,
+
+2
+00:00:09.040 --> 00:00:14.120
+ele já está funcionando perfeitamente, mas ainda está faltando algumas coisas como persistir
+
+3
+00:00:14.120 --> 00:00:19.800
+os eventos de domínio. Então, para isso, a gente vai precisar criar uma nova tabela,
+
+4
+00:00:19.800 --> 00:00:27.640
+uma tabela de eventos e criar um repositório para os eventos e persistir, chamar esse repositório
+
+5
+00:00:27.640 --> 00:00:33.880
+a partir do repositório de account. Então, vamos começar, primeiro, criando a tabela.
+
+6
+00:00:33.880 --> 00:00:45.160
+Essa é uma tabela diferente daquelas que a gente está acostumado, nada de outro mundo,
+
+7
+00:00:45.160 --> 00:00:51.680
+mas ela é diferente. Então, eu vou colocar aqui embaixo, create table events e eu vou
+
+8
+00:00:51.680 --> 00:00:57.080
+manter uma única tabela, mas poderiam ser várias, uma por agregado, mas eu vou manter
+
+9
+00:00:57.080 --> 00:01:10.080
+uma só. Então, primeiro, a gente vai ter aqui o eventId, que na verdade é um int,
+
+10
+00:01:10.080 --> 00:01:23.760
+ele é notNull, primaryKey, autoIncrement, depois a gente vai ter um cara chamado Processed,
+
+11
+00:01:23.760 --> 00:01:38.000
+que é um booleano, notNull e defaultPause. A gente vai ter agora um aggregateType,
+
+12
+00:01:38.000 --> 00:01:59.040
+agregateType varchar notNull 255, na verdade, o aggregateType é varchar 32. Temos o aggregateId,
+
+13
+00:01:59.040 --> 00:02:26.760
+que é varchar 32, notNull. Temos o eventType, que é varchar 255. Temos o eventDate, que
+
+14
+00:02:26.840 --> 00:02:46.840
+é um timestamp de 6. E por fim, temos o eventData, que é do tipo JSON. Agora a gente trabalha
+
+15
+00:02:46.840 --> 00:03:06.880
+com o tipo JSON. E aí eu vou criar um índex chamado idx eventsAggregateOnEvents com as
+
+16
+00:03:06.880 --> 00:03:25.360
+colunas aggregateId e aggregateType. A gente está filtrando por aggregateId. Na verdade, só o
+
+17
+00:03:25.360 --> 00:03:32.320
+aggregateId já seria o suficiente, não precisa nem ter o tipo aqui, porque a gente justamente está
+
+18
+00:03:32.320 --> 00:03:44.880
+buscando pelo agregado de id único aqui. Não pode ter o mesmo id de agregado para tipos diferentes
+
+19
+00:03:44.880 --> 00:03:55.760
+de agregados. Então eu vou deixar só aggregateId. Beleza. E aí, claro, a gente já criou esse cara,
+
+20
+00:03:55.760 --> 00:04:06.080
+então aqui no U também tem que ter events. Fechou. Agora o que a gente vai fazer? A gente vai lá no
+
+21
+00:04:06.080 --> 00:04:24.160
+nosso save e vamos persistir esses eventos também no repositório próprio. Então a gente não tem aí
+
+22
+00:04:24.240 --> 00:04:30.000
+o repositório de event, só a gente vai criar e vai usar ele para persistir esses event. Então aqui dentro
+
+23
+00:04:30.000 --> 00:04:43.600
+de repository eu vou dar um outInsert event JDBCRepository. Esse cara ele não implementa
+
+24
+00:04:43.600 --> 00:05:09.120
+nada feito, mas ele recebe aqui o JDBCClient. E justamente ele vai ter alguns métodos como, por exemplo,
+
+25
+00:05:09.120 --> 00:05:23.360
+o SaveAll, EventOfId e o AllEventsOfAggregate. Então vamos começar com o SaveAll, que é o que a gente
+
+26
+00:05:23.360 --> 00:05:32.320
+no caso vai precisar usar. Então ele é um void SaveAll. Ele recebe uma coleção de domain events.
+
+27
+00:05:32.320 --> 00:05:49.440
+E para cada um desses event, a gente pode fazer um var ev2.events, ele vai chamar dis.insertEvent
+
+28
+00:05:49.440 --> 00:06:03.840
+e aí instanciando um event.newEvent passando os valores aqui. Então vamos começar criando esse event, ele ainda não
+
+29
+00:06:03.840 --> 00:06:20.000
+existe. Aqui dentro de repository eu vou criar um pacote chamado Entities. E vou cadastrar esse event aqui.
+
+30
+00:06:20.000 --> 00:06:36.880
+Esse event, ele precisa estar dentro de Entities? Não necessariamente, ele na verdade pode ser também um model, como também pode
+
+31
+00:06:36.880 --> 00:06:43.360
+estar dentro da própria classe. Então vou fazer o seguinte, para simplificar eu vou criar aqui dentro da própria classe um
+
+32
+00:06:43.360 --> 00:06:58.560
+recordEvent. Só aqui que a gente usa ele. E esse cara, ele justamente tem o que a gente viu ali em cima, o construtor newEvent
+
+33
+00:06:58.560 --> 00:07:07.600
+que recebe algumas coisas e retorna o newEvent aqui. O que esse event vai ter? Ele é basicamente o que tem na nossa
+
+34
+00:07:07.680 --> 00:07:36.880
+contabela. Então string aggregateId, string aggregateType, string eventType, string instance, eventDate e byte
+
+35
+00:07:36.880 --> 00:08:01.680
+data. E por fim longEventId. Ah, e o boolean processed. Então longEventId, processed, aggregateId, aggregateType, eventType,
+
+36
+00:08:01.680 --> 00:08:27.440
+eventDate, eventData. Aqui a gente recebe o aggregateId, aggregateType, string eventType e byteData. E aí a gente vai
+
+37
+00:08:27.600 --> 00:08:36.480
+basicamente instanciar com loop, que o id vai vir do banco depois, pause, que ele não está processado, aggregateId,
+
+38
+00:08:36.480 --> 00:08:51.040
+aggregateType, eventType, instanceUtils.now e data. Então com isso a gente tem a nossa recordCast de event, que no caso é a nossa
+
+39
+00:08:51.040 --> 00:09:03.120
+event. Aqui event.aggregateId, event.aggregateType, event.getClass, event.getCanonicalName. Isso aqui é importante porque vai pegar o
+
+40
+00:09:03.120 --> 00:09:13.600
+path inteiro da classe pra gente armazenar e pra depois conseguir desferalizar de novo. E por fim a gente vai utilizar
+
+41
+00:09:13.920 --> 00:09:34.240
+json.writeValueAsString. Não, na verdade a gente vai precisar criar o asByte aqui, writeValueAsByte, writeValueAsByte, e aqui é byteArray.
+
+42
+00:09:35.200 --> 00:10:00.720
+writeValueAsByte. Bacana. E aí o insertEvent aqui é basicamente finalVarSql, e aí a gente vai executar a nossa Sql aqui.
+
+43
+00:10:00.720 --> 00:10:25.520
+Então vamos ter insertIntoEventsProcessed, aggregateId, aggregateType, eventType, eventDate,
+
+44
+00:10:26.320 --> 00:10:48.880
+eventData, values, 2 pontos. Processed, 2 pontos. AggregateId, 2 pontos. AggregateType, 2 pontos.
+
+45
+00:10:49.040 --> 00:11:07.280
+eventType, 2 pontos. eventDate, eventData. Show de bola. Os parâmetros a gente já sabe, então finalVar, params igual a newHashMap,
+
+46
+00:11:07.280 --> 00:11:33.360
+params.putProcessed igual a false, ou então melhor, event.processed. Aí a gente vai ter 6, então aggregateId, aggregateType,
+
+47
+00:11:34.320 --> 00:12:00.080
+eventType, eventDate, eventData. Então aggregateId, aggregateType, eventType, eventDate, nossa ficou confuso, eventData.
+
+48
+00:12:00.160 --> 00:12:05.360
+EventDate e data não ficou muito bacana, muito fácil de confundir.
+
+49
+00:12:05.360 --> 00:12:31.680
+Dis.jdbc.sql.params.update. E aí novamente, eu vou deixar aqui o try caso a gente precise tratar por algum motivo, mas não necessariamente que a gente vai precisar, então eu só vou relançar ele.
+
+50
+00:12:32.640 --> 00:12:52.320
+E basicamente é isso que a gente precisa, show de bola. Então assim a gente consegue já persistir esse cara. E para o nosso teste a gente vai precisar também do outro método que é o AllEventsOfAggregates.
+
+51
+00:12:52.320 --> 00:13:16.960
+Então vamos já fazê-lo aqui. public vai retornar uma lista de DomainEvent, AllEventsOfAggregates, finalString, aggregateId, finalString, aggregateType.
+
+52
+00:13:22.640 --> 00:13:47.600
+finalVar sql="select eventId, processAggregateId, aggregateType, eventType, eventDate, eventData
+
+53
+00:13:47.600 --> 00:14:17.600
+public void AllEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggregates.allEventsOfAggreg
+
+54
+00:14:17.600 --> 00:14:38.600
+gate type="AggregateType". A gente pode colocar o AggregateType aqui, não tem problema, tá? O índex já vai filtrar pelo cara exato. Caso, eventualmente, aconteça alguma duplicidade, aí beleza, aí ele vai usar outro cara, mas é muito raro de acontecer.
+
+55
+00:14:38.600 --> 00:15:00.600
+finalVar params="map.off". A gente tem basicamente AggregateId, AggregateType, AggregateType.
+
+56
+00:15:01.600 --> 00:15:11.600
+dis.rosavbc.sql.params.query.
+
+57
+00:15:12.600 --> 00:15:39.600
+e aí a gente vai ter o nosso EventRowMapper aqui também, EventMapper, que é um RowMapper de event, melhor, de domem event, e aí a gente vai ter basicamente rs num return
+
+58
+00:15:40.600 --> 00:15:43.600
+a gente vai ter, cadê o nosso RowMapper?
+
+59
+00:15:44.600 --> 00:15:49.600
+aqui ó, na verdade é um RowMapper de event, então
+
+60
+00:15:49.600 --> 00:16:09.600
+newEvent, sr.getLong, EventId, rs.getBoolean, Processed, e aí vai ter vários, né?
+
+61
+00:16:09.600 --> 00:16:35.600
+o próximo é o AggregateId, AggregateType, EventType, EventId, melhor, Date,
+
+62
+00:16:36.600 --> 00:16:53.600
+só que ele é um Object, getObject, e aí a gente passa aqui o InstantClass, e por fim o EventData, que é bytes, getBytes.
+
+63
+00:16:53.600 --> 00:17:16.600
+agora sim hein, temos o nosso RowMapper, e com o RowMapper a gente pode chamar do String pra fazer a conversão desse cara pra DomainEvent, né?
+
+64
+00:17:16.600 --> 00:17:40.600
+então, toDomainEvent, .map, toDomainEvent, vamos até já começar a dar uma quebrada aqui, .query, .string,
+
+65
+00:17:40.600 --> 00:18:03.600
+.domainEvent, .toList, então a gente já pode dar um return nisso aqui, e aí pra converter pro DomainEvent a gente precisa basicamente fazer isso aqui
+
+66
+00:18:03.600 --> 00:18:28.600
+.json.readValue, .event.eventData, e .class.forName, .event.eventType, e aí esse cara pode não encontrar classe, então a gente vai ter que ter um try catch aqui
+
+67
+00:18:28.600 --> 00:18:46.600
+e o nosso readValue não recebe bytes, então a gente vai ter que fazer um byte aqui, show de bola, e aí um cast, porque esse cara sempre vai implementar um DomainEvent
+
+68
+00:18:46.600 --> 00:19:02.600
+bacana, então fizemos a implementação aqui do nosso EventRepository, eu vou colocar ele como um Repository, a gente vai injetar esse Repository lá no nosso, cadê, cadê, cadê?
+
+69
+00:19:02.600 --> 00:19:26.600
+no nosso Repository, vou trazer ele pra cá, PrivateFinalEventRpository
+
+70
+00:19:26.600 --> 00:19:52.600
+e aí, depois da persistência aqui, diz .saveAllAnAccount.DomainEvent, e esse cara precisa estar dentro de uma Transactional Propagation Mandatory
+
+71
+00:19:53.600 --> 00:20:18.600
+ou seja, ele vai usar se tiver uma, se não tiver, ou melhor, Mandatory não, Required, ele vai criar, e aí vai chamar o .saveAll, e aí uma vez que persistiu, a gente consegue até verificar novamente
+
+72
+00:20:18.600 --> 00:20:40.600
+então, account, a gente consegue verificar que essa informação foi persistida, então, vamos agora trazer aqui esse novo membro, PrivateEventJDBCRepository
+
+73
+00:20:40.600 --> 00:21:06.600
+ele precisa ser o primeiro a ser instanciado com o JDBCClient, a gente consegue agora passar ele pra cá, a gente pode ter aqui, EventRepository, e aí no nosso teste, cadê o nosso teste?
+
+74
+00:21:07.600 --> 00:21:27.600
+a gente deve verificar isso também, cadê, esse aqui é um Query, esse não faz diferença, esse aqui de Create, por exemplo, diz .EventRepository.AllEventsOfAggregate.ExpectedId.Value
+
+75
+00:21:28.600 --> 00:21:40.600
+e o AggregateType é basicamente o nosso AccountEvent.Type
+
+76
+00:21:40.600 --> 00:22:07.600
+e aí, var ActualEvents, a gente tem todos os eventos persistidos aqui, assertEquals1, igual a ActualEvents.Size, e se a gente pegar esse ActualEvents.GetFirst, e fizer um cast dele pra AccountCreated
+
+77
+00:22:08.600 --> 00:22:30.600
+a gente tem aqui, ActualEvents, assertEquals, e a gente consegue fazer as verificações aqui dentro do evento, né, então, ExpectedId.Value, ActualEvents.AccountId
+
+78
+00:22:31.600 --> 00:22:48.600
+depois, ActualEvents.Email, FullName, e, o que mais que a gente manda? AccurateOn, AccurateOn, AssertNote Null
+
+79
+00:22:49.600 --> 00:22:59.600
+e aqui, na verdade, ExpectedEmail, ExpectedName, FullName
+
+80
+00:23:00.600 --> 00:23:17.600
+vamos mudar com o modo debug, pra verificar aqui esse cara, opa, já tá aqui, e ImmutableCollection, ou seja, algum problema aconteceu, não deu certo
+
+81
+00:23:17.600 --> 00:23:37.600
+agregateId, agregateType, será que ele não persistiu? Ah, claro que ele não persistiu, aí eu tô moscando, né, porque a gente tá chamando aqui, ó, a gente tá chamando o if, e não o new
+
+82
+00:23:37.600 --> 00:23:55.600
+vamos chamar o new dessa vez, eu vou usar a de EmailNameDocument, ele só não tem o endereço, e a versão também não tem, né, beleza, então o address vai tá nulo
+
+83
+00:23:55.600 --> 00:24:20.600
+na verdade, eu vou, AssertNull, e eu até vou colocar a mesma coisa aqui também, vamos ver agora aqui, ó, cadê, ah, esse cara, esses dois caras, na verdade, eles devem ir lá pra baixo
+
+84
+00:24:20.600 --> 00:24:36.600
+porque ele não vai fazer diferença aqui em cima, e aí, vamos pôr um breakpoint aqui, e bora dali, então é, óbvio que não tava sendo, não persistiu porque eu não tava chamando o new, então ele não tava gerando nenhum evento
+
+85
+00:24:36.600 --> 00:25:02.600
+agora ele gerou um evento, tá vendo, então, vamos lá, e, opa, Bad SQL Grammar, Insert into Events, Processing, Values, Values, Processing, Syntax, Insert into Events, Values, Processing
+
+86
+00:25:02.600 --> 00:25:30.600
+tá, vamos dar uma olhada aqui, que eu achei alguma coisa, Insert into Events, Processing, EventData, parece certo, bom, depois de muito olhar, o problema era não ter especificado que isso aqui é String Object
+
+87
+00:25:30.600 --> 00:25:58.600
+é, agora sim, ele tá colocando de maneira correta, e aí, Zip Code, Domain Exception, Zip Code should not be empty, é, talvez seja null, na hora de recuperar o Account of Agency, é isso, Zip Code diferente de Null
+
+88
+00:26:01.600 --> 00:26:19.600
+hum, será que é isso, que ele tá acertando, deixa eu ver
+
+89
+00:26:19.600 --> 00:26:44.600
+beleza, passou aqui, Zip Code, Evaluates, ah, ele tá vazio, então, diferente de Null
+
+90
+00:26:49.600 --> 00:27:14.600
+é, na verdade a gente pode colocar isso aqui pra variável, né, Zip Code, Final Var, boa
+
+91
+00:27:15.600 --> 00:27:19.600
+então, agora eu vou dar o teste de novo, mas sem debugar aqui
+
+92
+00:27:20.600 --> 00:27:36.600
+e, Class Not Found, como vai ser com, Account Created, ah, tem que deixar como publico aqui
+
+93
+00:27:37.600 --> 00:27:55.600
+ou ele colocou, por ser um Record Class, pode ser que ele tenha colocado, que ela fique em outro canto e por isso não encontrou, deixa eu pensar, ou de qualquer forma
+
+94
+00:27:55.600 --> 00:28:24.600
+engraçado ela não ter, não ter encontrado, só por causa disso, mas não tem problema, né, a gente pode extrair, então, Refactor, Extract, Move Inner Class
+
+95
+00:28:25.600 --> 00:28:50.600
+Move Inner Class to Another Class, Account Created, não, eu prefiro fazer isso na raça aqui, então, Account Created
+
+96
+00:28:50.600 --> 00:29:05.600
+beleza, Implement Account Event, Permits Account Created
+
+97
+00:29:05.600 --> 00:29:14.600
+e aí todo lugar que estiver usando ela vai ter que importar do jeito que o lugar é certo
+
+98
+00:29:36.600 --> 00:29:38.600
+ai, ai
+
+99
+00:29:48.600 --> 00:29:50.600
+boa
+
+100
+00:29:51.600 --> 00:29:53.600
+vamos ver se agora vai em
+
+101
+00:29:55.600 --> 00:30:07.600
+ó, agora foi em, agora a gente já tem o nosso evento aqui, com os valores já recuperados do banco, agora o nosso teste passou, show de bola, alegria
+
+102
+00:30:07.600 --> 00:30:17.600
+então, construímos toda a estrutura de persistência e recuperação de eventos, show de bola
+
+103
+00:30:17.600 --> 00:30:30.600
+espero que vocês tenham gostado, voltem a aula, assistam de novo com calma, sem pressa, é um conteúdo bem avançado inclusive, então vejo vocês na próxima aula
+

@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:12.000
+E bom, na última aula a gente comentou um pouquinho sobre como modificar um agregado através de comandos.
+
+3
+00:00:12.000 --> 00:00:19.000
+Nessa aula eu vou mostrar pra vocês, agora a gente vai criar a estrutura de domain events
+
+4
+00:00:19.000 --> 00:00:24.000
+dentro dos agregados, os eventos que os agregados emitem
+
+5
+00:00:25.000 --> 00:00:30.000
+junto aqui da nossa formulação de DDD, junto com esse novo conceito que a gente está trazendo aqui.
+
+6
+00:00:30.000 --> 00:00:32.000
+Legal? Então vamos lá.
+
+7
+00:00:32.000 --> 00:00:34.000
+Vou expandir o account aqui.
+
+8
+00:00:34.000 --> 00:00:38.000
+O meu account inclusive ainda está quebrando, mas na verdade é um problema da IDE.
+
+9
+00:00:38.000 --> 00:00:40.000
+É porque a IDE não está atualizada.
+
+10
+00:00:40.000 --> 00:00:46.000
+Eu estou usando uma build mais antiguinha da minha IDE.
+
+11
+00:00:46.000 --> 00:00:50.000
+E ele não tem suporte no Java 21.
+
+12
+00:00:51.000 --> 00:00:54.000
+Então eu vou atualizar e vai parar de quebrar.
+
+13
+00:00:54.000 --> 00:00:58.000
+Mas quando ele roda com o Java 21 mesmo, ele compila e funciona tudo bonito,
+
+14
+00:00:58.000 --> 00:01:01.000
+como eu mostrei pra vocês aqui na execução dos últimos testes.
+
+15
+00:01:01.000 --> 00:01:05.000
+Então, dando um bypass nisso, o que a gente vai fazer?
+
+16
+00:01:05.000 --> 00:01:12.000
+Eu vou dar um alt insert aqui, uma nova interface chamada account events.
+
+17
+00:01:13.000 --> 00:01:16.000
+Ou account event, né?
+
+18
+00:01:16.000 --> 00:01:21.000
+Esse cara, ele também vai ser uma sealed interface.
+
+19
+00:01:21.000 --> 00:01:26.000
+E esse cara ele estende de domain event.
+
+20
+00:01:26.000 --> 00:01:32.000
+Aqui dentro, aqui que a gente vai colocar todos os eventos pertinentes ao account event.
+
+21
+00:01:32.000 --> 00:01:38.000
+Então, por enquanto, a gente vai ter o account created.
+
+22
+00:01:39.000 --> 00:01:44.000
+E implementa o account event.
+
+23
+00:01:44.000 --> 00:01:48.000
+E aí a gente tem aqui alguns atributos.
+
+24
+00:01:48.000 --> 00:01:54.000
+Então, os atributos que tiverem aqui dentro são os atributos que a gente quer propagar para o mundo externo.
+
+25
+00:01:54.000 --> 00:02:00.000
+Propagar para todos os ouvintes desses nossos eventos, desses nossos agregados.
+
+26
+00:02:00.000 --> 00:02:04.000
+Então, quem que a gente quer propagar, por exemplo?
+
+27
+00:02:04.000 --> 00:02:11.000
+Uma conta foi criada, então a gente pode propagar o ID da conta que acabou de ser criada.
+
+28
+00:02:11.000 --> 00:02:16.000
+De repente a gente pode propagar o e-mail, para despachar um e-mail de boas-vindas.
+
+29
+00:02:16.000 --> 00:02:22.000
+E podemos propagar também o nome, por exemplo, que vai estar lá no e-mail justamente de boas-vindas.
+
+30
+00:02:22.000 --> 00:02:24.000
+Então, vamos colocar esses caras.
+
+31
+00:02:24.000 --> 00:02:27.000
+E tem um detalhe que eu chamo a atenção de vocês aqui,
+
+32
+00:02:27.000 --> 00:02:36.000
+é que nos eventos a gente vai trabalhar apenas com os tipos primitivos.
+
+33
+00:02:36.000 --> 00:02:42.000
+A gente não vai colocar a value object aqui, justamente para não ter que ficar fazendo parse e unparse de eventos,
+
+34
+00:02:42.000 --> 00:02:54.000
+de criar uma implementação dele com tipos primitivos, fazendo unmarshal para tipos normais.
+
+35
+00:02:54.000 --> 00:02:57.000
+Então, como a gente vai persistir esses eventos no banco, mais pra frente,
+
+36
+00:02:57.000 --> 00:03:04.000
+com a implementação de um outbox pattern, é melhor, eu achei a abordagem mais interessante,
+
+37
+00:03:04.000 --> 00:03:09.000
+também olhando na literatura, armazenar esses caras com tipos primitivos mesmo,
+
+38
+00:03:09.000 --> 00:03:13.000
+mas a gente vai criar um construtor que recebe o account e recebe os agregados
+
+39
+00:03:13.000 --> 00:03:16.000
+para popular esse cara de maneira mais segura.
+
+40
+00:03:16.000 --> 00:03:35.000
+Vamos lá, string accountid, string e-mail, string fullname e, por último, o instanceocurredon.
+
+41
+00:03:35.000 --> 00:03:39.000
+E aí, o que a gente vai colocar aqui?
+
+42
+00:03:39.000 --> 00:03:43.000
+Então, aggregateType e aggregateId.
+
+43
+00:03:43.000 --> 00:03:58.000
+Esse aggregateType e o aggregateId vão ser basicamente uma implementação aqui no account event.
+
+44
+00:03:58.000 --> 00:04:08.000
+Default, aggregateId, e a gente vai definir aqui o accountId.
+
+45
+00:04:09.000 --> 00:04:16.000
+Esse cara, todos os eventos, praticamente, que são de account event, eles vão ter essa propriedade.
+
+46
+00:04:16.000 --> 00:04:22.000
+Então, por padrão, esse método aqui, esse getter, ele já é implementado no record class aqui,
+
+47
+00:04:22.000 --> 00:04:25.000
+já que a gente definiu aqui esse accountId.
+
+48
+00:04:25.000 --> 00:04:29.000
+Então, o que a gente vai retornar aqui no aggregateId é basicamente uma chamada,
+
+49
+00:04:29.000 --> 00:04:31.000
+um proxy para o accountId.
+
+50
+00:04:31.000 --> 00:04:40.000
+E no aggregateType, a gente vai fazer também default e todos os eventos que herdarem de account event
+
+51
+00:04:40.000 --> 00:04:46.000
+vão herdar esse type aqui, que a gente vai definir aqui em cima.
+
+52
+00:04:46.000 --> 00:04:55.000
+private static final string type igual a account.
+
+53
+00:05:02.000 --> 00:05:03.000
+Esse type.
+
+54
+00:05:03.000 --> 00:05:04.000
+Bacana?
+
+55
+00:05:04.000 --> 00:05:14.000
+E aqui a gente vai criar um construtor de account created recebendo o nosso account.
+
+56
+00:05:17.000 --> 00:05:31.000
+E chamando basicamente o nosso dis, passando unaccount.id.value, unaccount.email.value,
+
+57
+00:05:31.000 --> 00:05:44.000
+unaccount.name.fullname, e instant.instantUtils.now.
+
+58
+00:05:45.000 --> 00:05:58.000
+E aí o fullname basicamente a gente vai criar dentro de name, esse cara aqui é concat dis.firstname.concat,
+
+59
+00:05:58.000 --> 00:05:59.000
+espaço.
+
+60
+00:06:01.000 --> 00:06:09.000
+Firstname concatenado com o lastname, concat lastname aqui.
+
+61
+00:06:09.000 --> 00:06:10.000
+Beleza.
+
+62
+00:06:11.000 --> 00:06:16.000
+E claro, também é super importante a nossa validação aqui.
+
+63
+00:06:20.000 --> 00:06:22.000
+Tem que ser publico, na verdade não pode ser privado.
+
+64
+00:06:22.000 --> 00:06:29.000
+E é dis.assertions.assertNotEmpty, account.id.
+
+65
+00:06:30.000 --> 00:06:38.000
+account.id.shouldNotBeEmpty.
+
+66
+00:06:39.000 --> 00:06:50.000
+E aí eu vou duplicar isso aqui porque acontece basicamente pra email, pra fullname e pro assertNotNull.
+
+67
+00:06:51.000 --> 00:06:54.000
+shouldNotBeNull.
+
+68
+00:06:55.000 --> 00:06:56.000
+Show de bola.
+
+69
+00:06:56.000 --> 00:07:02.000
+Então, recapitulando, a gente criou o conceito da Sealed Interface Account Event.
+
+70
+00:07:03.000 --> 00:07:06.000
+Esse event tem de domain event.
+
+71
+00:07:07.000 --> 00:07:15.000
+O domain event ele obriga que todo mundo que herdar ele tenha o occurred on, o aggregate ali e o aggregate type
+
+72
+00:07:15.000 --> 00:07:19.000
+que a gente vai utilizar mais pra frente, vocês vão ver que vai fazer sentido.
+
+73
+00:07:20.000 --> 00:07:26.000
+Como eu estou definindo uma interface comum que todos os eventos daquele agregado vão estender,
+
+74
+00:07:27.000 --> 00:07:35.000
+fica fácil a gente fazer esses joguinhos aqui então, por exemplo, não preciso fazer com que todo evento tenha
+
+75
+00:07:35.000 --> 00:07:36.000
+a sobrescrita desse cara.
+
+76
+00:07:36.000 --> 00:07:41.000
+Como eu sei que todos eles vão ter o account.id, que é o ID relacionado àquele evento,
+
+77
+00:07:42.000 --> 00:07:46.000
+a gente consegue fazer as jogadinhas e o aggregate type basicamente vai dar pra todo mundo também.
+
+78
+00:07:46.000 --> 00:07:54.000
+Aqui a gente pode deixar maiúsculo, não vai fazer muita diferença.
+
+79
+00:07:55.000 --> 00:07:59.000
+E aqui a gente está recebendo o construtor que é o que a gente vai usar que vai receber o account
+
+80
+00:07:59.000 --> 00:08:01.000
+e depois a gente está validando aqui também.
+
+81
+00:08:02.000 --> 00:08:14.000
+Inclusive a gente pode até criar um teste, ele vai falar pra criar um teste global,
+
+82
+00:08:14.000 --> 00:08:17.000
+mas a gente pode criar um teste pra cada um desses caras.
+
+83
+00:08:18.000 --> 00:08:20.000
+Antes disso, onde que a gente vai usar?
+
+84
+00:08:20.000 --> 00:08:28.000
+A gente vai usar aqui, no new account, eu vou colocar unaccount aqui, final var,
+
+85
+00:08:28.000 --> 00:08:35.000
+e aí no unaccount eu vou registrar um new account created passando unaccount.
+
+86
+00:08:36.000 --> 00:08:40.000
+E esses caras aqui, por exemplo, a gente até pode usar import estático.
+
+87
+00:08:40.000 --> 00:08:47.000
+Importo eles, só pra facilitar, deixar mais sugar ainda.
+
+88
+00:08:48.000 --> 00:08:54.000
+Trabalho só direto com esses caras, não preciso trabalhar sempre com a interface de fora.
+
+89
+00:08:55.000 --> 00:08:58.000
+E por fim, vamos para os testes.
+
+90
+00:08:58.000 --> 00:09:05.000
+Vamos fazer os testes tanto dos comandos que a gente adicionou aqui,
+
+91
+00:09:05.000 --> 00:09:09.000
+quanto dos domain events na próxima aula.
+

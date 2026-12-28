@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - React.js (Front-end)"
+modulo: "Cast members"
+aula: 19
+titulo: "Snapshot category table pt2"
+duracao: "07:57"
+status: transcrita
+conteudo_id: 9495
+video_id: "2e053657-4450-432e-ab4f-da8dcc161fd0"
+temas: []
+---
+
+# Snapshot category table pt2
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - React.js (Front-end)](../f332-admin-catalogo-de-video-codeflix-react-js.md) › [Cast members](f332-m04-cast-members.md)
+
+← [Snapshot category table pt1](../m04-cast-members/f332-m04-a18-snapshot-category-table-pt1.md) · [Test utils providers](../m04-cast-members/f332-m04-a20-test-utils-providers.md) →
+
+## Transcrição
+
+**[00:00]** Fala galera, como é que vocês estão? Eu espero que vocês estejam muito bem, eu estou muito bem, seja muito bem-vindo, seja muito bem-vinda a mais uma aula galera. Fico muito feliz de estar aqui com vocês mais uma vez e hoje a gente vai dar continuidade aos nossos testes de snapshots. A gente já está quase terminando aqui com os componentes que a gente tem disponível para que a gente possa já deixar minimamente testado nossa aplicação, se a gente já quer deixar, começar a tratar erros, já começar a tratar modificações de uma forma que a gente consiga identificar as coisas. E antes de mais nada, para você que chegou aqui, deixa eu me apresentar. Meu nome é Victor Lenkar, eu sou engenheiro front-end com mais de 10 anos de experiência, trabalhando e morando aqui em Berlim, na Alemanha. E a minha alegria é trazer esse conhecimento para vocês.
+
+**[00:48]** Vamos dar continuidade, porque vocês pediram muito nessa parte de teste, então lembrando que a gente vai estar evoluindo do mais simples, vai ficando mais difícil ao longo do tempo. Mas de novo, eu quero reforçar aqui quantas vezes for necessário a parte da estratégia com vocês para que você se prepare para o mercado de trabalho se você já está trabalhando, se você tem senho em uma empresa, é sempre bom a gente tratar com calma essa questão de como é que a gente vai abordar modificações, refatoração dentro da Codebase, então o meu objetivo aqui lembrando que é trazer para você o pensamento do do programador, de entender o porquê dos porquês, e saber das coisas que a gente pode viver e das coisas que a gente pode abrir mão. Tá bom? Então, vamos vir aqui, deixa eu compartilhar minha tela com vocês.
+
+**[01:36]** Olha só, a gente já melhorou bastante a nossa estrutura de testes na nossa pasta de componentes, tá certo? E a gente pode estar melhorando um pouquinho mais. Mais uma vez, a gente tem um elementozinho aqui, e a gente pode estar testando de forma bem rápida, bem simples, tá bom? Que é esse daqui. Então, a gente tem um branch aqui, dentro do nosso arquivo de tipografia, caso o nosso valor seja ativo ou inativo, a gente mostra um string diferente. Então a gente pode cobrir isso aqui rapidamente no nosso teste de snapshot. Então eu vou até copiar aqui pra que a gente consiga tratar de uma forma mais simples. Aqui. E a gente pode tratar ele dessa forma.
+
+**[02:22]** A gente pode vir aqui e no lugar de empty eu vou adicionar mais um E a gente pode tratar ele dessa forma. A gente pode vir aqui. E no lugar de empty, eu vou adicionar mais um caso, na verdade. Aliás, vou vir aqui. Qual é o valor default que a gente está colocando? A gente está colocando aqui o value. O isActive está tá tudo a gente vai colocar e eu vou tratar ele com o valor inativo tá E aí é o que a gente pode fazer mais uma vez a gente vem aqui dentro do snapshot em si e a gente vai fazer uma renderização. Como a gente vai tratar a parte de data, a parte dos nossos mocs de data também, é importante que a gente faça o wrapper do browser route e traga o snapshot ali. Só que a gente vai vir um pouquinho além.
+
+**[03:19]** Dentro desse data aqui agora, a gente vai passar alguns valores aqui e vamos dizer que o primeiro item do nosso dado mocado né ele vai na verdade aqui ele vai ser e ele vai ter um valor falso né então vou voltar aqui deixa eu vim aqui acho que eu posso só fechar esse elemento aqui. Ah não, esse elemento já tá fechando aqui embaixo, então perfeito. Deixa eu tentar colocar isso aqui em um além, eu fico meio perdido quando tem coisas muito grandes na tela e eu tô dando zoom aqui pra que vocês possam ver. Então basicamente a gente forçou que esse elemento ele renderizasse um data e esse data eu passei que a propriedade isActive dele vai ser falsa para cobrir o caso de o que vai ser renderizado.
+
+**[04:09]** Eu espero que agora ele renderize o meu inActive. Passando também ali o meu valor, dependendo aqui desse meu value, como eu mudei ele, se ele vai ser primário ou secundário. Então, mais uma vez, eu gosto de reforçar que é importante que a gente teste dentro dos cases aqui dos nossos snapshots tanto o caso feliz como o caso triste. No nosso caso, a gente tem uma bifurcação, a gente tem um branching, e é importante que a gente teste esse branching para que eu possa ter certeza que eu tenho cobertura de teste também para esse elemento, por mais que ele seja só visual. também para esse elemento por mais que ele seja só visual tá é muito importante que a gente garanta uma boa usabilidade nas nossas aplicações para o usuário então para isso é importante que a gente teste vou salvar aqui e com isso a gente vai ter mais um snapshot escrito né vou ver aqui se ele já tratou e só de fazer isso agora a gente corrigiu bastante coisa na verdade né nosso Brent aqui agora ele já já foi a gente não precisa se preocupar mais com ele é basicamente eu tô até curioso a gente cobriu bastante todas as linhas todas as funções dessa dessa desse meu arquivo a gente tá falando aqui do tempo né então na verdade tem algumas linhas que a gente poderia ter uma cobertura melhor, mas todos os branchings a gente cobriu.
+
+**[05:28]** Nesse arquivo, basicamente, a gente só precisa cobrir quando tiver passando esses valores aqui como falso, tá? Então, esse aqui é trivial, depois a gente faz isso. Não é importante agora. No nosso table, a gente vai também testar essa função aqui do render cell. E basicamente o que a gente pode verificar aqui é se esse handle delete vai ser chamado no one click depois. Mas como isso é uma ação, a gente não vai cobrir em si nesse teste. Aqui é só para a gente ter uma noção, para a gente fechar mais ou menos aqui o nosso conteúdo. Para a parte de teste de snapshots. Tá certo? E aí, quais serão os próximos passos, Vitor? Então, pra gente, nos nossos próximos passos, a gente já cobriu basicamente os nossos componentes, né? Se você for ver aqui, a gente não tem tanto componente assim, mas a gente tem algumas páginas agora.
+
+**[06:17]** E a diferença é que essas páginas, a maneira que a gente vai testar elas vai ser um pouquinho diferente porque, olha, primeira coisa, você vê que elas já estão fazendo uso de hooks aqui, bastante, tá? E não só isso, elas têm interação com a nossa store. Então, pra isso, a gente precisa de uma configuração diferente, até pra como a gente vai renderizar esses componentes, tá? Mas sim, a gente vai fazer aqui, rapidamente, a gente vai adicionar eles também de uma forma que a gente vai conseguir testá-los, tá? E a gente vai pelo menos cobrir o snapshot desses itens aqui, tá certo? Pra que a gente finalize toda a parte de teste de snapshot, tá bom? Então galera, como a gente já finalizou nosso componente aqui rapidamente, realmente não tem muito mais o que a gente testar nesses componentes aqui, que são esses DOM components, né? Eles não têm nenhuma lógica em si. A gente já melhorou um pouco mais a nossa cobertura de teste.
+
+**[07:15]** Vamos, então, nos preparar pra que na próxima aula a gente vai configurar ainda mais alguns helpers aqui, pra que a gente consiga testar esses outros elementos também, que eles têm uma dependência maior, tá? Eles têm uma dependência de outros providers, tá bom? Então, eu espero que você tenha curtido. Se ficou alguma dúvida, não deixe de me mandar. É muito importante pra você, é muito importante pra mim também, tá certo? Eu sempre vou ficar tentando responder o máximo possível as dúvidas de vocês, então não tenha medo. Vai lá, manda, comenta se você tá gostando da aula, tá? é muito importante eu saber o feedback de vocês também me adiciona em todas as redes sociais é Vitor N. Alencar em todas elas, você vai me achar com o mesmo nick nem em todas elas, tá? eu vou ficando por aqui, mas eu vejo você no próximo, até mais galera
+
+---
+
+← [Snapshot category table pt1](../m04-cast-members/f332-m04-a18-snapshot-category-table-pt1.md) · [Test utils providers](../m04-cast-members/f332-m04-a20-test-utils-providers.md) →

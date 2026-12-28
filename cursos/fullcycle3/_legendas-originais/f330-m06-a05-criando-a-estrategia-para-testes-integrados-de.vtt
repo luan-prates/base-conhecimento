@@ -1,0 +1,730 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Olá, sejam bem-vindos a mais uma aula.
+
+2
+00:00:03.000 --> 00:00:09.000
+E antes da gente começar a implementar de fato o nosso MySQL Gateway de categoria,
+
+3
+00:00:09.000 --> 00:00:14.000
+a gente vai configurar os testes, porque a gente vai começar fazendo os TDDs
+
+4
+00:00:14.000 --> 00:00:18.000
+e depois criando a implementação, igual a gente fez com os casos de uso.
+
+5
+00:00:18.000 --> 00:00:24.000
+Então, primeiro vamos lá, vamos montar a estrutura de teste que a gente vai utilizar
+
+6
+00:00:24.000 --> 00:00:29.000
+e depois eu vou ensinar um macete pra vocês muito bacana que poucas pessoas usam.
+
+7
+00:00:30.000 --> 00:00:36.000
+E vamos começar aqui o nosso package infrastructure, vamos criar uma pasta nova chamada Category.
+
+8
+00:00:36.000 --> 00:00:45.000
+Dentro de Category, a gente vai criar a nossa CategoryMySQLGatewayTest.
+
+9
+00:00:45.000 --> 00:00:52.000
+Essa classe vai ser a classe que a gente vai utilizar pra colocar todos os testes do nosso Gateway.
+
+10
+00:00:52.000 --> 00:00:57.000
+E a gente vai fazer isso aqui de maneira incremental, que eu vou mostrar pra vocês.
+
+11
+00:00:57.000 --> 00:01:00.000
+Como que a gente vai fazer o teste aqui do nosso Gateway?
+
+12
+00:01:00.000 --> 00:01:12.000
+Então, o nosso Gateway, CategoryMySQLGateway, ele vai ser injetado aqui.
+
+13
+00:01:12.000 --> 00:01:22.000
+A gente vai testar o Gateway, e pra testar o Gateway a gente também vai precisar do CategoryRepository,
+
+14
+00:01:22.000 --> 00:01:28.000
+porque através do Repository a gente consegue manipular as informações no banco
+
+15
+00:01:28.000 --> 00:01:30.000
+sem ter toda hora que passar pelo Gateway.
+
+16
+00:01:30.000 --> 00:01:35.000
+A gente já faz um mockup antes, previamente, a gente usa o Repository pra isso.
+
+17
+00:01:35.000 --> 00:01:38.000
+E aí o Gateway aqui a gente vai testar.
+
+18
+00:01:38.000 --> 00:01:41.000
+O que eu posso dizer aqui pra vocês?
+
+19
+00:01:41.000 --> 00:01:48.000
+Existem várias formas, mas vamos dividir em duas formas de testar isso aqui.
+
+20
+00:01:48.000 --> 00:01:54.000
+A primeira forma que algumas pessoas fazem é testar esse Gateway como se fosse um teste unitário
+
+21
+00:01:54.000 --> 00:01:58.000
+e mockar tudo que vem e tudo que vai do Repository.
+
+22
+00:01:58.000 --> 00:02:06.000
+A segunda forma, que é a que eu gosto de testar, é testar o Repository com o Gateway
+
+23
+00:02:06.000 --> 00:02:09.000
+uma única vez de maneira integrada.
+
+24
+00:02:09.000 --> 00:02:15.000
+Por quê? Porque se você for pensar na prática mesmo, a gente não vai usar o Repository sozinho.
+
+25
+00:02:15.000 --> 00:02:21.000
+A gente só vai utilizar o Gateway. O Repository é um detalhe interno que a gente não usa, não é exposto.
+
+26
+00:02:21.000 --> 00:02:25.000
+Então a gente sempre usa através de Gateways.
+
+27
+00:02:25.000 --> 00:02:32.000
+E é por isso que eu gosto de fazer um teste direto integrado do Gateway, testando juntos os métodos do Repository
+
+28
+00:02:32.000 --> 00:02:38.000
+ao invés de ter essa redundância de testar unitariamente, mockando o Gateway e depois o Repository
+
+29
+00:02:38.000 --> 00:02:43.000
+que é uma implementação do Spring e nem faz tanto sentido a gente testar a implementação do Spring.
+
+30
+00:02:43.000 --> 00:02:45.000
+Isso é uma oportunidade minha.
+
+31
+00:02:45.000 --> 00:02:49.000
+Então vamos lá. O que a gente pode fazer aqui?
+
+32
+00:02:49.000 --> 00:02:57.000
+Quais são as maneiras que o Spring dá pra gente criar um teste integrado, principalmente aqui do nosso Gateway?
+
+33
+00:02:57.000 --> 00:03:02.000
+Maneira número 1. Eu vou criar até um testezinho aqui.
+
+34
+00:03:13.000 --> 00:03:18.000
+Pra gente testar que as dependências foram injetadas corretamente.
+
+35
+00:03:18.000 --> 00:03:23.000
+Então, Category Gateway, Category Repository.
+
+36
+00:03:23.000 --> 00:03:29.000
+Versão número 1 que a gente pode usar pra testar. A gente pode anotar o nosso cara com Spring Boot Test.
+
+37
+00:03:29.000 --> 00:03:34.000
+Na hora de executar o nosso teste, o que acontece?
+
+38
+00:03:34.000 --> 00:03:38.000
+O problema com essa anotação, Spring Boot Test,
+
+39
+00:03:38.000 --> 00:03:49.000
+Opa, esqueci de colocar aqui o arroba Active Profiles Test pra ele configurar o H2.
+
+40
+00:03:49.000 --> 00:03:53.000
+Então qual o problema? O problema é que com essa anotação, Spring Boot Test,
+
+41
+00:03:53.000 --> 00:04:02.000
+o Spring vai subir o contexto inteiro, o contexto absoluto do Spring a todo momento.
+
+42
+00:04:02.000 --> 00:04:06.000
+Tá vendo? Ele inicia tudo a todo momento.
+
+43
+00:04:07.000 --> 00:04:10.000
+E não é o objetivo do nosso teste aqui. A gente não quer fazer esse teste agora.
+
+44
+00:04:10.000 --> 00:04:18.000
+Esse teste com Spring Boot Test é bom pra testes integrados, de end-to-end, que a gente vai fazer nos módulos seguintes.
+
+45
+00:04:18.000 --> 00:04:23.000
+Aqui a gente pode usar o Data JPA Test.
+
+46
+00:04:23.000 --> 00:04:32.000
+O Data JPA Test é um teste que só configura algumas coisas que são realmente necessárias
+
+47
+00:04:32.000 --> 00:04:35.000
+para a gente testar o repository.
+
+48
+00:04:35.000 --> 00:04:38.000
+Então vamos rodar aqui a nossa classe pra gente testar.
+
+49
+00:04:38.000 --> 00:04:49.000
+O problema de usar o Data JPA Test sozinho é que ele não enxerga o nosso Gateway que está anotado com o arroba Service.
+
+50
+00:04:49.000 --> 00:04:55.000
+Mas ele é um teste muito mais rápido. Muito mais rápido do que o Spring Boot Test.
+
+51
+00:04:55.000 --> 00:04:58.000
+Então a gente vai utilizar o Data JPA Test.
+
+52
+00:04:58.000 --> 00:05:07.000
+E pra fazer ele funcionar, a gente precisa de alguns outros caras, um outro macetinho.
+
+53
+00:05:07.000 --> 00:05:12.000
+É o seguinte, a gente vai ter que importar o ComponentScan.
+
+54
+00:05:12.000 --> 00:05:19.000
+Então a gente vai falar pro Spring quem que é pra ele escanear, além do que o Data JPA Test configurou.
+
+55
+00:05:19.000 --> 00:05:25.000
+A gente vai utilizar o esquema de IncludeFilter. A gente vai configurar com base em filters.
+
+56
+00:05:26.000 --> 00:05:31.000
+E que filters é esse? Esse tipo de filtro é uma malandragem.
+
+57
+00:05:31.000 --> 00:05:34.000
+Ele vai ser um filtro através de rejects.
+
+58
+00:05:34.000 --> 00:05:44.000
+Então eu quero buscar todas as classes que terminam com o nome MySQLGateway.
+
+59
+00:05:44.000 --> 00:05:46.000
+Apenas elas.
+
+60
+00:05:46.000 --> 00:05:51.000
+Se eu tentar rodar aqui agora, você vai ver que vai funcionar.
+
+61
+00:05:51.000 --> 00:05:54.000
+Por quê? Porque eu estou falando aqui pro Spring...
+
+62
+00:05:54.000 --> 00:05:56.000
+Tá vendo? Passou.
+
+63
+00:05:56.000 --> 00:06:01.000
+Por quê? Porque eu falei pra ele, além de tudo que você quer configurar e das coisas que você quer configurar,
+
+64
+00:06:01.000 --> 00:06:06.000
+configura pra mim também as classes que terminam com esse nome.
+
+65
+00:06:06.000 --> 00:06:08.000
+Que é justamente aquilo que a gente quer testar.
+
+66
+00:06:08.000 --> 00:06:11.000
+Legal? Ficou de bola isso aqui, né?
+
+67
+00:06:11.000 --> 00:06:14.000
+Agora, um outro truque que a gente vai fazer é o seguinte.
+
+68
+00:06:14.000 --> 00:06:18.000
+Normalmente, nesses testes integrados de banco de dados,
+
+69
+00:06:18.000 --> 00:06:24.000
+a gente quer sempre deletar todas as informações que foram previamente manipuladas pelo teste anterior.
+
+70
+00:06:24.000 --> 00:06:26.000
+Pra que a gente garante isolamento.
+
+71
+00:06:26.000 --> 00:06:29.000
+Um teste não vai impactar o outro.
+
+72
+00:06:29.000 --> 00:06:31.000
+E aí como é que a gente pode fazer aqui?
+
+73
+00:06:31.000 --> 00:06:36.000
+A maneira que a galera mais faz é criar um método chamado Cleanup.
+
+74
+00:06:37.000 --> 00:06:38.000
+Aqui.
+
+75
+00:06:38.000 --> 00:06:42.000
+Com arroba beforeEach.
+
+76
+00:06:42.000 --> 00:06:46.000
+Chamando o repository, né? DeleteAll.
+
+77
+00:06:46.000 --> 00:06:49.000
+E esse cara, ele funciona.
+
+78
+00:06:49.000 --> 00:06:54.000
+O problema é que muita gente esquece de fazer isso.
+
+79
+00:06:54.000 --> 00:06:56.000
+Como que eu gosto de fazer?
+
+80
+00:06:56.000 --> 00:07:01.000
+Eu gosto de fazer isso aqui com base em uma extension.
+
+81
+00:07:01.000 --> 00:07:10.000
+Eu vou criar uma classe aqui chamada CleanupExtension.
+
+82
+00:07:10.000 --> 00:07:15.000
+E ele implementa beforeEachCallback.
+
+83
+00:07:15.000 --> 00:07:18.000
+E aí o métodozinho aqui.
+
+84
+00:07:18.000 --> 00:07:21.000
+Deixa eu colapsar pra vocês enxergarem melhor.
+
+85
+00:07:21.000 --> 00:07:35.000
+Eu vou colocar aqui dentro Spring.GetApplicationContext através do contexto dessa extensão.
+
+86
+00:07:35.000 --> 00:07:41.000
+Daí eu vou chamar GetBeansOfType e vou passar o CRUDRepository.
+
+87
+00:07:41.000 --> 00:07:45.000
+Que é a interface mais alto nível que a gente tem.
+
+88
+00:07:45.000 --> 00:07:48.000
+Se você for ver aqui a gente extend lá hoje.
+
+89
+00:07:48.000 --> 00:07:51.000
+É a JPARepository.
+
+90
+00:07:51.000 --> 00:07:58.000
+JPARepository.ExtendDePageAndSort.ExtendDeCRUDRepository.
+
+91
+00:07:58.000 --> 00:08:01.000
+E depois disso só tem a Repository, mas a Repository não tem método algum.
+
+92
+00:08:01.000 --> 00:08:04.000
+A gente vai precisar do método DeleteAll aqui embaixo.
+
+93
+00:08:04.000 --> 00:08:07.000
+Então, por isso que a gente vai pegar CRUDRepository.
+
+94
+00:08:07.000 --> 00:08:09.000
+E a gente vai pegar o Valid, né?
+
+95
+00:08:09.000 --> 00:08:11.000
+Porque ele devolve um mapa.
+
+96
+00:08:11.000 --> 00:08:16.000
+A gente quer só os repositórios.
+
+97
+00:08:16.000 --> 00:08:21.000
+E aí eu vou criar um método aquizinho privado, só Helper mesmo.
+
+98
+00:08:21.000 --> 00:08:23.000
+Cleanup.
+
+99
+00:08:23.000 --> 00:08:28.000
+E ele recebe uma coleção de CRUDRepository.
+
+100
+00:08:28.000 --> 00:08:33.000
+E aí a gente vai chamar ForEach passando o DeleteAll como método reference.
+
+101
+00:08:33.000 --> 00:08:39.000
+Ou seja, a gente vai executar o DeleteAll aqui pra todos os repositórios que foram encontrados.
+
+102
+00:08:40.000 --> 00:08:43.000
+Bacana, como é que a gente usa só a nossa extensão?
+
+103
+00:08:43.000 --> 00:08:44.000
+Básico.
+
+104
+00:08:44.000 --> 00:08:49.000
+Arroba.ExtendWidth do Jupyter passando aqui a nossa classe.
+
+105
+00:08:49.000 --> 00:08:51.000
+E aí ele vai estender esse cara.
+
+106
+00:08:51.000 --> 00:08:54.000
+Deixa eu ordenar aqui.
+
+107
+00:08:54.000 --> 00:08:56.000
+E se a gente rodar o nosso teste, né?
+
+108
+00:08:56.000 --> 00:09:01.000
+Acredito que o nosso teste vai falhar porque a gente ainda não mexeu com o banco de dados.
+
+109
+00:09:02.000 --> 00:09:04.000
+Init.
+
+110
+00:09:04.000 --> 00:09:05.000
+Tá, beleza.
+
+111
+00:09:05.000 --> 00:09:09.000
+É porque tem que colocar static class.
+
+112
+00:09:09.000 --> 00:09:11.000
+E agora sim, né?
+
+113
+00:09:11.000 --> 00:09:15.000
+Ele vai falhar porque a gente não criou as migrations do banco de dados.
+
+114
+00:09:15.000 --> 00:09:17.000
+Que é um cara que a gente vai ter que pôr aqui, né?
+
+115
+00:09:17.000 --> 00:09:19.000
+Ele vai falar que tabela não existe.
+
+116
+00:09:19.000 --> 00:09:21.000
+Vamos configurar aqui então.
+
+117
+00:09:21.000 --> 00:09:27.000
+A gente vai configurar as migrations do Flyway.
+
+118
+00:09:27.000 --> 00:09:33.000
+Só que apenas aqui no nosso querido teste.
+
+119
+00:09:33.000 --> 00:09:38.000
+Org.FlywayDB.FlywayCore.
+
+120
+00:09:38.000 --> 00:09:42.000
+Só de importar a dependência aqui no teste.
+
+121
+00:09:42.000 --> 00:09:44.000
+Vou dar o Gradle aqui.
+
+122
+00:09:44.000 --> 00:09:49.000
+O Spring já vai auto-configurar pra gente o Flyway.
+
+123
+00:09:49.000 --> 00:09:54.000
+A gente já vai até ver no log aqui de quando o contexto da aplicação subir.
+
+124
+00:09:55.000 --> 00:09:56.000
+Opa.
+
+125
+00:09:56.000 --> 00:09:57.000
+Error.
+
+126
+00:09:57.000 --> 00:09:59.000
+Create Bean with Name.
+
+127
+00:09:59.000 --> 00:10:01.000
+Particular Dependency.
+
+128
+00:10:01.000 --> 00:10:05.000
+Peraí, deixa eu só ver o seguinte.
+
+129
+00:10:05.000 --> 00:10:07.000
+Vamos aqui.
+
+130
+00:10:07.000 --> 00:10:09.000
+Como é que tá os resources.
+
+131
+00:10:09.000 --> 00:10:13.000
+Esse cara, Deferred Data Source Initialization, a gente vai tirar.
+
+132
+00:10:13.000 --> 00:10:14.000
+A gente não vai utilizar mais.
+
+133
+00:10:14.000 --> 00:10:16.000
+Agora ele vai sempre subir.
+
+134
+00:10:16.000 --> 00:10:21.000
+Active Profile Test.
+
+135
+00:10:22.000 --> 00:10:23.000
+Ah tá.
+
+136
+00:10:23.000 --> 00:10:26.000
+Vamos rodar só pra ver se tá funcionando.
+
+137
+00:10:26.000 --> 00:10:29.000
+Mas uma coisa que eu quero mostrar pra vocês, que é o objetivo final.
+
+138
+00:10:29.000 --> 00:10:31.000
+É a gente isolar.
+
+139
+00:10:31.000 --> 00:10:32.000
+Mas agora foi.
+
+140
+00:10:32.000 --> 00:10:34.000
+O problema era o Defer lá.
+
+141
+00:10:34.000 --> 00:10:36.000
+Então agora ele vai passar.
+
+142
+00:10:36.000 --> 00:10:38.000
+Ele vai fazer o Delete All.
+
+143
+00:10:38.000 --> 00:10:41.000
+E até no log ele vai falar aqui pra gente.
+
+144
+00:10:41.000 --> 00:10:43.000
+Migration Schema.
+
+145
+00:10:43.000 --> 00:10:46.000
+Então agora a gente tá usando o Flyway pra testes também.
+
+146
+00:10:46.000 --> 00:10:49.000
+O que é muito interessante porque a gente já testa os nossos migrations.
+
+147
+00:10:49.000 --> 00:10:51.000
+E já temos o setup de teste.
+
+148
+00:10:51.000 --> 00:10:53.000
+Falta só mais uma coisinha aqui que é o seguinte.
+
+149
+00:10:53.000 --> 00:10:58.000
+Esse cara a gente não vai ficar passando ele pra todas as classes de teste.
+
+150
+00:10:58.000 --> 00:11:02.000
+Então a gente já pode criar uma abstração pra facilitar.
+
+151
+00:11:02.000 --> 00:11:06.000
+A gente vai criar aqui uma annotation.
+
+152
+00:11:06.000 --> 00:11:17.000
+Tá chamada MySQL Gateway Test.
+
+153
+00:11:17.000 --> 00:11:20.000
+E esse MySQL Gateway Test.
+
+154
+00:11:20.000 --> 00:11:23.000
+A gente vai mover tudo isso aqui.
+
+155
+00:11:23.000 --> 00:11:25.000
+Pra cá.
+
+156
+00:11:25.000 --> 00:11:26.000
+Beleza.
+
+157
+00:11:26.000 --> 00:11:29.000
+Inclusive o Cleanup também.
+
+158
+00:11:29.000 --> 00:11:31.000
+Vamos mover pra cá.
+
+159
+00:11:31.000 --> 00:11:34.000
+Aqui não precisa ser mais estático.
+
+160
+00:11:34.000 --> 00:11:39.000
+E ele vai importar o Cleanup aqui dessa classe.
+
+161
+00:11:39.000 --> 00:11:40.000
+Ok.
+
+162
+00:11:40.000 --> 00:11:41.000
+E aí a gente só precisa.
+
+163
+00:11:41.000 --> 00:11:43.000
+Como agora é uma anotação.
+
+164
+00:11:43.000 --> 00:11:48.000
+A gente precisa anotar essa anotação com o arroba Target.
+
+165
+00:11:48.000 --> 00:11:49.000
+Type.
+
+166
+00:11:49.000 --> 00:11:55.000
+Esse cara aqui é só pra falar pro JVM como e quando utilizar as anotações.
+
+167
+00:11:55.000 --> 00:11:58.000
+A gente vai utilizar também o Retention.
+
+168
+00:11:58.000 --> 00:12:01.000
+Que vai ser Runtime.
+
+169
+00:12:01.000 --> 00:12:03.000
+E o Inherited.
+
+170
+00:12:03.000 --> 00:12:07.000
+Pra caso alguém precise estender o comportamento dessa anotação.
+
+171
+00:12:07.000 --> 00:12:14.000
+E aí aqui no nosso método a gente vai utilizar simplesmente MySQL Gateway Test.
+
+172
+00:12:14.000 --> 00:12:15.000
+Tá.
+
+173
+00:12:15.000 --> 00:12:17.000
+E aí vamos rodar aqui o nosso teste.
+
+174
+00:12:17.000 --> 00:12:21.000
+Pra ver se ele continua funcionando.
+
+175
+00:12:21.000 --> 00:12:23.000
+E continua funcionando.
+
+176
+00:12:23.000 --> 00:12:24.000
+Perfeito.
+
+177
+00:12:24.000 --> 00:12:26.000
+Agora a gente tem a estrutura de teste.
+
+178
+00:12:26.000 --> 00:12:32.000
+E aí toda vez nos próximos agregados que a gente for fazer um teste do tipo MySQL Gateway.
+
+179
+00:12:32.000 --> 00:12:36.000
+É só anotar com o arroba MySQL Gateway Test.
+
+180
+00:12:36.000 --> 00:12:41.000
+E ele já vai estar auto configurado pra gente.
+
+181
+00:12:41.000 --> 00:12:43.000
+Espero que vocês tenham gostado.
+
+182
+00:12:43.000 --> 00:12:45.000
+Vejo vocês na próxima aula.
+

@@ -1,0 +1,2054 @@
+WEBVTT
+
+1
+00:00:00.420 --> 00:00:05.980
+Pessoal, agora nós vamos deixar de lado o Azure CLI e nós vamos provisionar todos os recursos da nossa aplicação
+
+2
+00:00:05.980 --> 00:00:10.520
+e até mesmo fazer o apply dos nossos manifestos através do Terraform.
+
+3
+00:00:10.960 --> 00:00:16.720
+Então eu copiei todo o projeto Terraform que nós tínhamos para AWS e colei aqui dentro da pasta Azure
+
+4
+00:00:16.720 --> 00:00:19.300
+e fiz também todos os ajustes necessários.
+
+5
+00:00:19.460 --> 00:00:22.580
+Então a ideia é que a gente dê uma olhada em tudo que eu criei,
+
+6
+00:00:27.940 --> 00:00:28.460
+nós vamos repassar aqui todos os arquivos .tf que estão aqui nessa pasta Terraform,
+
+7
+00:00:35.380 --> 00:00:35.600
+para que você entenda como funciona o provisionamento através de Terraform do AKS lá no Azure, beleza?
+
+8
+00:00:46.180 --> 00:00:52.120
+Então vamos lá, nós teremos aqui três módulos assim como nós tínhamos para a AWS, e no módulo da AWS eu explico porque nós precisamos de ter esses três módulos nós não conseguimos ter menos do que esses três módulos beleza porque há uma certa relação
+
+9
+00:00:52.120 --> 00:00:57.760
+de dependência entre os recursos então é importante que nós temos pelo menos esses três onde no
+
+10
+00:00:57.760 --> 00:01:02.080
+primeiro nós criamos o nosso cluster nós provisionamos ali a nossa subnet ou melhor
+
+11
+00:01:02.080 --> 00:01:08.040
+dizendo a nossa virtual network né provisionamos também a nossa subnet, ou melhor dizendo, a nossa virtual network, né? Provisionamos também a nossa subnet e então provisionamos o nosso cluster.
+
+12
+00:01:08.520 --> 00:01:12.660
+Depois disso, nós vamos passar aqui para a parte de custom resource definitions,
+
+13
+00:01:13.240 --> 00:01:17.100
+que seriam ali o CRDs do Keycloak, do RabbitMQ,
+
+14
+00:01:17.400 --> 00:01:20.800
+aproveitamos e criamos também a nossa namespace e os nossos secrets.
+
+15
+00:01:20.800 --> 00:01:23.620
+E por fim, subimos os demais manifestos, beleza?
+
+16
+00:01:24.140 --> 00:01:24.720
+Então vamos lá.
+
+17
+00:01:30.300 --> 00:01:37.080
+O primeiro arquivo que nós vamos dar uma olhada é no arquivo providers.tf do módulo do nosso cluster, onde nós simplesmente especificamos aqui os nossos required providers, que no nosso caso é o provider do Azure,
+
+18
+00:01:37.640 --> 00:01:41.420
+nós precisamos somente dele aqui neste módulo, então é bem simples,
+
+19
+00:01:41.780 --> 00:01:45.640
+e nós também já especificamos aqui as nossas configurações do Remote Stage
+
+20
+00:01:45.640 --> 00:01:48.200
+Nós especificamos aqui o Resource Group Name
+
+21
+00:01:48.200 --> 00:01:50.960
+De onde está o nosso Storage Account
+
+22
+00:01:50.960 --> 00:01:53.060
+Eu criei um Storage Account com esse nome
+
+23
+00:01:53.060 --> 00:01:55.420
+E eu criei também um Container com esse nome, tá?
+
+24
+00:01:55.840 --> 00:02:00.240
+Então ao invés de utilizar o S3 que nós estávamos utilizando lá na AWS
+
+25
+00:02:00.240 --> 00:02:04.000
+Nós agora estamos utilizando um Blob Storage, certo?
+
+26
+00:02:04.080 --> 00:02:09.800
+Então você precisa criar esse Blob Storage antes de você fazer a aplicação desse projeto,
+
+27
+00:02:10.280 --> 00:02:11.780
+deste módulo do Terraform.
+
+28
+00:02:11.940 --> 00:02:18.780
+Eu já fiz isso, então você pode observar aqui que eu tenho esse FC Remote State TF
+
+29
+00:02:18.780 --> 00:02:23.560
+dentro de Full Cycle Terraform RG, você cria aí com os nomes que você preferir,
+
+30
+00:02:23.920 --> 00:02:25.640
+e eu tenho aqui também os containers, tá?
+
+31
+00:02:25.680 --> 00:02:28.320
+Na verdade o único container que é o container TFState.
+
+32
+00:02:28.820 --> 00:02:34.720
+E eu especifiquei aqui do nosso objeto como sendo terraform.cluster.tfstate,
+
+33
+00:02:35.180 --> 00:02:37.420
+até para diferenciar dos demais módulos,
+
+34
+00:02:37.520 --> 00:02:39.920
+porque nós podemos observar aqui em CRDs, por exemplo,
+
+35
+00:02:40.380 --> 00:02:42.400
+que nós utilizamos também o remote backend,
+
+36
+00:02:42.400 --> 00:02:44.940
+e aqui nós especificamos uma aqui diferente,
+
+37
+00:02:47.380 --> 00:02:48.000
+para que a gente não tenha conflitos, beleza?
+
+38
+00:02:54.440 --> 00:02:55.060
+Então temos aqui a configuração do Backend e aqui nós configuramos o Provider, onde nós precisamos informar a Subscription ID.
+
+39
+00:03:02.080 --> 00:03:02.700
+No momento que você roda o comando AZ Login, você tem acesso a essa Subscription ID, você pode copiar e colar aqui.
+
+40
+00:03:05.960 --> 00:03:07.940
+E nós precisamos também colocar obrigatoriamente Fe features, mas podemos deixar aqui este objeto vazio
+
+41
+00:03:07.940 --> 00:03:11.120
+certo? então temos o arquivo providers.tf
+
+42
+00:03:11.120 --> 00:03:11.980
+beleza?
+
+43
+00:03:12.220 --> 00:03:14.000
+vamos fechar aqui e vamos agora para o arquivo
+
+44
+00:03:14.000 --> 00:03:15.280
+main.tf
+
+45
+00:03:15.280 --> 00:03:18.200
+onde de fato nós fazemos o provisionamento dos recursos
+
+46
+00:03:18.200 --> 00:03:19.220
+primeiro
+
+47
+00:03:19.220 --> 00:03:21.460
+especificamos algumas variáveis locais
+
+48
+00:03:21.460 --> 00:03:24.400
+e aí você já pode pensar em uma refatoração
+
+49
+00:03:24.400 --> 00:03:25.280
+para este módulo,
+
+50
+00:03:25.640 --> 00:03:27.440
+você pode pensar em algo reutilizável,
+
+51
+00:03:27.740 --> 00:03:31.600
+e aí você pode passar essas variáveis locais para variáveis de fato,
+
+52
+00:03:31.680 --> 00:03:33.660
+criar um arquivo variables.tf,
+
+53
+00:03:34.280 --> 00:03:37.860
+para que essas variáveis possam ser sobrescritas ou setadas aí
+
+54
+00:03:37.860 --> 00:03:46.200
+por algum outro módulo que esteja utilizando este submódulo, tá bom? Mas como esse não é o nosso caso, não é o nosso propósito, nós vamos deixar
+
+55
+00:03:46.200 --> 00:03:48.060
+aqui como sendo variáveis locais mesmo.
+
+56
+00:03:48.500 --> 00:03:50.220
+Nós especificamos o nome do nosso recurso,
+
+57
+00:03:50.340 --> 00:03:51.940
+do nosso resource group, melhor dizendo,
+
+58
+00:03:52.540 --> 00:03:53.920
+especificamos qual que é a região,
+
+59
+00:03:54.580 --> 00:03:55.920
+qual que é o nosso block sider,
+
+60
+00:03:56.520 --> 00:03:58.260
+qual que é o block sider do nosso
+
+61
+00:03:58.260 --> 00:04:00.200
+API gateway, da subnet do API
+
+62
+00:04:00.200 --> 00:04:07.520
+gateway, né? Qual que é o nome do nosso cluster, o nome do nosso API Gateway, qual que é o size das nossas VMs,
+
+63
+00:04:07.560 --> 00:04:13.880
+o tamanho das nossas máquinas virtuais que vão compor o nosso Data Plane, no nosso caso standard B2S,
+
+64
+00:04:13.880 --> 00:04:17.800
+e a quantidade de nós, que no nosso caso é 4, certo?
+
+65
+00:04:18.180 --> 00:04:26.160
+Criamos aqui o nosso Resource Group, referenciando a variável Resource group name e o location que nós especificamos
+
+66
+00:04:26.160 --> 00:04:28.220
+também, criamos a nossa virtual
+
+67
+00:04:28.220 --> 00:04:30.260
+network, sem nenhum segredo
+
+68
+00:04:30.260 --> 00:04:32.020
+está passando aqui o address space
+
+69
+00:04:32.020 --> 00:04:34.280
+passando a localização e o
+
+70
+00:04:34.280 --> 00:04:36.200
+nome do resource group, nós
+
+71
+00:04:36.200 --> 00:04:38.400
+criamos uma subnet, aqui eu deixei
+
+72
+00:04:38.400 --> 00:04:40.380
+o valor hardcode, mas pode ser uma variável
+
+73
+00:04:40.380 --> 00:04:42.240
+também, criamos aqui um barra 16
+
+74
+00:04:42.240 --> 00:04:44.260
+especificando aqui a
+
+75
+00:04:44.260 --> 00:04:45.840
+nossa vNet e também
+
+76
+00:04:45.840 --> 00:04:49.320
+o nosso resource group e por fim criamos o nosso cluster, tá?
+
+77
+00:04:49.820 --> 00:04:55.720
+Essa parte aqui é bem simples, é a parte de nome, de localidade, o resource group,
+
+78
+00:04:56.220 --> 00:05:03.120
+informamos aqui um DNS prefix, um prefixo para o nosso DNS e configuramos também o
+
+79
+00:05:03.120 --> 00:05:04.900
+nosso node pool default, beleza?
+
+80
+00:05:05.100 --> 00:05:08.920
+Passando aqui a quantidade de máquinas virtuais, o tamanho de cada máquina virtual
+
+81
+00:05:08.920 --> 00:05:10.900
+e o ID da nossa subnet.
+
+82
+00:05:11.320 --> 00:05:14.100
+E colocamos um nome aqui qualquer, no nosso caso default.
+
+83
+00:05:15.140 --> 00:05:19.300
+Muito importante nós especificarmos aqui a tier, que no nosso caso é free,
+
+84
+00:05:19.660 --> 00:05:23.040
+apesar que eu acho que se nós não colocarmos o default já é free,
+
+85
+00:05:23.140 --> 00:05:25.640
+mas é melhor nós deixarmos explícito
+
+86
+00:05:25.640 --> 00:05:27.820
+nós falamos que nós queremos utilizar
+
+87
+00:05:27.820 --> 00:05:29.700
+aqui um identity do tipo system
+
+88
+00:05:29.700 --> 00:05:31.140
+assigned, ou seja
+
+89
+00:05:31.140 --> 00:05:33.780
+o próprio Azure é quem
+
+90
+00:05:33.780 --> 00:05:35.820
+vai manter
+
+91
+00:05:35.820 --> 00:05:37.760
+essa identity, quem vai gerenciar essa
+
+92
+00:05:37.760 --> 00:05:40.060
+identity, nós não precisamos nos preocupar
+
+93
+00:05:40.060 --> 00:05:41.240
+com a identity
+
+94
+00:05:41.240 --> 00:05:43.600
+nós vamos utilizar os plugins
+
+95
+00:05:43.600 --> 00:05:45.620
+de rede do próprio Azure,
+
+96
+00:05:45.780 --> 00:05:48.120
+então por isso que nós especificamos aqui Network Profile,
+
+97
+00:05:48.540 --> 00:05:51.880
+e vamos também criar o Ingress Application Gateway, beleza?
+
+98
+00:05:52.420 --> 00:05:55.600
+Com isso daqui ele já vai provisionar o Application Gateway,
+
+99
+00:05:56.080 --> 00:06:05.600
+com o nome que nós especificamos e com a subnet, com esse bloco aqui de IPs, e ele também já vai subir o controller,
+
+100
+00:06:05.740 --> 00:06:10.200
+o controlador desse Application Gateway.
+
+101
+00:06:10.320 --> 00:06:14.220
+Ele vai subir ali o Application Gateway in REST Controller,
+
+102
+00:06:14.600 --> 00:06:16.460
+se eu não me engano, é esse o nome, né, AGIIC.
+
+103
+00:06:17.160 --> 00:06:20.680
+Nós poderíamos referenciar o ID também de um Application Gateway já existente,
+
+104
+00:06:20.680 --> 00:06:23.920
+mas no nosso caso nós queremos criar um novo Application Gateway.
+
+105
+00:06:24.600 --> 00:06:26.060
+Além disso, nós precisamos
+
+106
+00:06:26.060 --> 00:06:28.040
+fazer aqui um Role Assignment, onde
+
+107
+00:06:28.040 --> 00:06:30.040
+nós associamos a Role
+
+108
+00:06:30.040 --> 00:06:30.860
+de Contributor
+
+109
+00:06:30.860 --> 00:06:33.700
+ao Principal ID
+
+110
+00:06:33.700 --> 00:06:35.880
+referente ao Application Gateway, tá? Então
+
+111
+00:06:35.880 --> 00:06:37.440
+você pode observar aqui que nós estamos
+
+112
+00:06:37.440 --> 00:06:40.120
+referenciando o Ingress Application
+
+113
+00:06:40.120 --> 00:06:42.000
+Gateway, nós acessamos
+
+114
+00:06:42.000 --> 00:06:43.640
+aqui o Identity criado
+
+115
+00:06:43.640 --> 00:06:46.460
+para esse Ingress Application Gateway e pegamos aqui o Identity criado para esse Ingress Application Gateway
+
+116
+00:06:46.460 --> 00:06:48.500
+e pegamos aqui o Object ID
+
+117
+00:06:48.500 --> 00:06:50.480
+e fazemos essa associação
+
+118
+00:06:50.480 --> 00:06:52.240
+dessa Role Contributor dentro
+
+119
+00:06:52.240 --> 00:06:54.340
+do escopo da nossa VNet.
+
+120
+00:06:54.700 --> 00:06:56.220
+Isso aqui é necessário para que o nosso
+
+121
+00:06:56.220 --> 00:06:58.080
+controlador funcione corretamente, tá bom?
+
+122
+00:06:58.420 --> 00:07:00.360
+E para que o nosso Gateway seja
+
+123
+00:07:00.360 --> 00:07:02.260
+de fato provisionado. Então nós
+
+124
+00:07:02.260 --> 00:07:03.740
+temos aqui a criação do nosso cluster.
+
+125
+00:07:06.200 --> 00:07:06.860
+É muita coisa, nós temos vários parâmetros,
+
+126
+00:07:09.140 --> 00:07:09.320
+porém, eu acho que não é nada muito complicado,
+
+127
+00:07:13.740 --> 00:07:14.360
+eu acho inclusive bem mais simples do que para AWS, certo?
+
+128
+00:07:16.920 --> 00:07:17.520
+Então vamos lá, nós já podemos inclusive fazer a aplicação.
+
+129
+00:07:18.740 --> 00:07:22.740
+Deixa eu abrir aqui meu terminal e nós já vamos diretamente aqui na pasta...
+
+130
+00:07:23.480 --> 00:07:27.160
+Deixa eu subir aqui para esse outro terminal, beleza,
+
+131
+00:07:27.660 --> 00:07:33.700
+já estou aqui dentro da pasta cluster, eu vou simplesmente rodar aqui um terraform plan,
+
+132
+00:07:34.260 --> 00:07:39.960
+para nós darmos uma olhada aqui se nós temos algum erro, beleza, ele fala aqui que nós não configuramos
+
+133
+00:07:39.960 --> 00:07:43.800
+o backend e assim por diante, é porque nós precisamos de dar um terraform init,
+
+134
+00:07:42.240 --> 00:07:43.780
+Backend e assim por diante, é porque nós precisamos De dar um terraform init
+
+135
+00:07:43.780 --> 00:07:46.240
+Ele vai inicializar
+
+136
+00:07:46.240 --> 00:07:46.960
+O backend
+
+137
+00:07:46.960 --> 00:07:50.360
+Para que isso funcione novamente
+
+138
+00:07:50.360 --> 00:07:52.160
+É preciso que você já tenha o storage account
+
+139
+00:07:52.160 --> 00:07:54.380
+O container, conforme nós especificamos
+
+140
+00:07:54.380 --> 00:07:55.640
+Ali no bloco de backend
+
+141
+00:07:55.640 --> 00:07:58.600
+Lá do nosso arquivo providers.tf
+
+142
+00:07:58.600 --> 00:08:00.260
+Beleza, ele vai
+
+143
+00:08:00.260 --> 00:08:02.320
+Aqui instalar todos os
+
+144
+00:08:02.320 --> 00:08:04.300
+Os plugins necessários, os providers
+
+145
+00:08:04.300 --> 00:08:05.060
+Nós vamos aguardar Não precisou, porque já foi feito aqui A Ele vai aqui instalar todos os plugins necessários, os providers.
+
+146
+00:08:05.860 --> 00:08:06.240
+Nós vamos aguardar.
+
+147
+00:08:09.700 --> 00:08:09.800
+Não precisou porque já foi feita aqui a inicialização com sucesso.
+
+148
+00:08:14.220 --> 00:08:15.320
+Agora nós podemos rodar o Terraform Play para verificar se nós teremos algum problema.
+
+149
+00:08:16.140 --> 00:08:16.200
+Demora um pouquinho, né?
+
+150
+00:08:18.120 --> 00:08:18.800
+Então, vamos aguardar aqui que seja concluído.
+
+151
+00:08:20.740 --> 00:08:23.580
+Beleza, já foi concluído sem nenhum erro. Então, eu aconselho que você dê uma olhada nos recursos que serão criados.
+
+152
+00:08:23.560 --> 00:08:27.480
+sem nenhum erro, então eu aconselho que você dê uma olhada nos recursos que serão criados e depois de confirmar você pode rodar aqui um Terraform Apply
+
+153
+00:08:27.480 --> 00:08:30.440
+e dar um Alt Aplube caso você deseje.
+
+154
+00:08:30.840 --> 00:08:34.120
+E aí os nossos recursos serão de fato provisionados,
+
+155
+00:08:34.220 --> 00:08:37.800
+depois nós vamos dar uma olhada para verificar se está tudo correto mesmo.
+
+156
+00:08:38.280 --> 00:08:41.660
+Agora nós vamos fechar aqui o arquivo main.tf,
+
+157
+00:08:42.120 --> 00:08:47.700
+vamos sair da pasta cluster e vamos dar uma olhada agora nos arquivos do nosso módulo de
+
+158
+00:08:47.700 --> 00:08:51.780
+Custody Resource Definitions. Nós vamos até Providers, aqui nós precisamos
+
+159
+00:08:51.780 --> 00:08:55.520
+utilizar alguns providers adicionais. Primeiro, nós vamos
+
+160
+00:08:55.520 --> 00:08:59.900
+configurar aqui o provider do Kubernetes, e nós estamos configurando
+
+161
+00:08:59.900 --> 00:09:04.100
+ele aqui para obter as credenciais a partir do nosso kubeconfig local.
+
+162
+00:09:04.480 --> 00:09:05.740
+Então, nós temos aqui o provider kubernetes
+
+163
+00:09:05.740 --> 00:09:07.020
+as configurações dele
+
+164
+00:09:07.020 --> 00:09:09.840
+nós, além disso, nós vamos utilizar
+
+165
+00:09:09.840 --> 00:09:11.740
+também o provider do
+
+166
+00:09:11.740 --> 00:09:14.120
+helm, também utilizando as credenciais
+
+167
+00:09:14.120 --> 00:09:15.740
+do kubeconfig, nós podemos
+
+168
+00:09:15.740 --> 00:09:17.980
+observar aqui as configurações do helm, beleza
+
+169
+00:09:17.980 --> 00:09:20.000
+e nós vamos utilizar o http
+
+170
+00:09:20.000 --> 00:09:22.140
+porque nós estamos obtendo
+
+171
+00:09:22.140 --> 00:09:23.920
+de forma remota todos os
+
+172
+00:09:23.920 --> 00:09:27.020
+manifestos dos CRDs lá do QCLO,
+
+173
+00:09:27.100 --> 00:09:29.620
+que é por isso que nós estamos utilizando esse provider HTTP.
+
+174
+00:09:30.860 --> 00:09:35.480
+Nós referenciamos aqui também, ou configuramos o nosso remote state,
+
+175
+00:09:35.820 --> 00:09:43.260
+agora aqui, que é aquilo que nós alteramos agora para ser terraform.crds.tfstate.
+
+176
+00:09:43.680 --> 00:09:44.200
+Beleza?
+
+177
+00:09:44.620 --> 00:09:45.900
+Esse é o nosso arquivo providers.
+
+178
+00:09:46.040 --> 00:09:49.860
+Agora nós vamos voltar aqui e dar uma olhada no arquivo main.tf,
+
+179
+00:09:50.460 --> 00:09:53.080
+onde nós temos algumas alterações em relação a AWS, tá?
+
+180
+00:09:53.560 --> 00:09:54.800
+Que são bem simples, na verdade.
+
+181
+00:09:55.220 --> 00:09:59.380
+Ao invés de nós utilizarmos ali o secrets manager da AWS,
+
+182
+00:09:59.480 --> 00:10:01.040
+nós estamos utilizando o key vault.
+
+183
+00:10:01.520 --> 00:10:03.440
+Então nós precisamos criar esses key vaults, tá?
+
+184
+00:10:03.440 --> 00:10:05.280
+Eu já tenho as configurações aqui,
+
+185
+00:10:08.240 --> 00:10:08.380
+mas acaba que eu excluí esses Secrets,
+
+186
+00:10:10.500 --> 00:10:10.840
+excluí o Key Vault,
+
+187
+00:10:12.360 --> 00:10:12.740
+e nós vamos criar juntos, tá?
+
+188
+00:10:15.420 --> 00:10:16.060
+Nós precisamos criar aqui dentro desse Resource Group.
+
+189
+00:10:17.200 --> 00:10:17.700
+Então, vamos até o Azure,
+
+190
+00:10:19.640 --> 00:10:21.220
+nós vamos até Key Vault.
+
+191
+00:10:23.580 --> 00:10:23.660
+Eu não falei por que nós precisamos desses Secrets,
+
+192
+00:10:24.760 --> 00:10:25.460
+mas você já vai entender, tá?
+
+193
+00:10:29.920 --> 00:10:30.060
+Nós vamos aqui criar, então, esse Key Vault dentro de um novo resource group,
+
+194
+00:10:31.300 --> 00:10:31.800
+secrets-rg.
+
+195
+00:10:35.740 --> 00:10:36.780
+Nós vamos aqui criar o Key Vault com o nome CodeFlix-secrets.
+
+196
+00:10:41.500 --> 00:10:43.240
+Deixa eu verificar aqui, acabou que não criou, secrets-rg.
+
+197
+00:10:45.240 --> 00:10:49.940
+Dar um OK. Beleza. Agora o nome do nosso Key Vault é CodeFlix Secrets.
+
+198
+00:10:51.080 --> 00:10:55.220
+Deixa eu verificar aqui se na verdade eu já tenho esse Key Vault.
+
+199
+00:10:57.840 --> 00:11:01.860
+Imaginei que eu havia excluído esse Key Vault, mas ele está me dando um erro aqui.
+
+200
+00:11:02.940 --> 00:11:03.600
+Não tenho, né?
+
+201
+00:11:03.580 --> 00:11:03.700
+mas ele está me dando um erro aqui, não tenho, né?
+
+202
+00:11:10.000 --> 00:11:10.140
+Provavelmente é algum cache que ele fez aqui, porque eu excluí o Kivalt há pouco tempo, tá bom?
+
+203
+00:11:14.060 --> 00:11:14.580
+Eu acho que ele faz uma retenção, na verdade, no mínimo 7 dias de todos os segredos,
+
+204
+00:11:16.880 --> 00:11:17.240
+e é por isso que eu não consegui criar com esse nome,
+
+205
+00:11:22.760 --> 00:11:23.200
+mas nós podemos colocar aqui secrets-fc de full cycle.
+
+206
+00:11:26.380 --> 00:11:28.000
+Então, eu vou, inclusive, alterar aqui o nome do nosso que volte, beleza
+
+207
+00:11:28.000 --> 00:11:30.640
+e agora nós vamos manter
+
+208
+00:11:30.640 --> 00:11:32.700
+o pricing tier como sendo
+
+209
+00:11:32.700 --> 00:11:34.440
+standard, aqui nós vamos deixar
+
+210
+00:11:34.440 --> 00:11:36.860
+somente 7, que é o mínimo possível
+
+211
+00:11:36.860 --> 00:11:38.420
+se nós formos em
+
+212
+00:11:38.420 --> 00:11:40.600
+next, nós temos as configurações de
+
+213
+00:11:40.600 --> 00:11:42.460
+acesso, que eu vou manter como
+
+214
+00:11:42.460 --> 00:11:44.840
+RBAC mesmo, role based access control
+
+215
+00:11:44.840 --> 00:11:45.460
+nós vamos precisar inclusive fazer uma associação de roles aqui por causa configurações de acesso, que eu vou manter como RBAC mesmo, tá? Role Base Access Control.
+
+216
+00:11:48.880 --> 00:11:49.260
+Nós vamos precisar, inclusive, fazer uma associação de roles aqui por causa disso,
+
+217
+00:11:50.740 --> 00:11:51.140
+mas essa aqui é a forma recomendada.
+
+218
+00:11:57.180 --> 00:11:57.540
+Vamos já para Review e Create, e nós vamos agora fazer a criação do nosso Key Vault, tá?
+
+219
+00:12:01.840 --> 00:12:06.660
+Nós vamos esperar que esse recurso seja criado, porque então nós precisaremos criar dois segredos. O primeiro segredo é o segredo do banco de dados, então nós teremos aqui um DB Secret.
+
+220
+00:12:07.520 --> 00:12:12.080
+Para nós não termos as credenciais aqui de acesso ao banco de dados hard code,
+
+221
+00:12:12.400 --> 00:12:13.960
+nós estamos criando esses segredos, tá?
+
+222
+00:12:14.000 --> 00:12:15.780
+Então nós utilizamos esses data sources,
+
+223
+00:12:16.520 --> 00:12:19.420
+referenciamos esses segredos lá no Azure,
+
+224
+00:12:19.420 --> 00:12:24.200
+então o nosso projeto pode utilizar esses segredos de forma segura.
+
+225
+00:12:29.760 --> 00:12:30.280
+Por isso que nós estamos referenciando aqui dbSecret e rmq, directmq secret.
+
+226
+00:12:34.560 --> 00:12:39.280
+Então, nós carregamos as informações, nós vamos salvar como JSON, nós carregamos esses dados utilizando a função JSON decode
+
+227
+00:12:39.280 --> 00:12:42.100
+e referenciamos aqui o valor dos nossos segredos.
+
+228
+00:12:42.620 --> 00:12:46.340
+E depois, nós podemos criar secrets de fato, né?
+
+229
+00:12:46.360 --> 00:12:50.220
+Utilizando aqui o recurso Kubernetes secret com esses valores.
+
+230
+00:12:50.360 --> 00:12:55.160
+Nós utilizamos aqui o username, apontando para aqui o username do nosso JSON.
+
+231
+00:12:55.720 --> 00:12:58.980
+E password também apontando para aqui, password do nosso JSON.
+
+232
+00:12:59.360 --> 00:13:03.160
+E a mesma coisa também para o segredo do RabbitMQ, certo?
+
+233
+00:13:03.260 --> 00:13:06.020
+Então eu acho que agora ficou claro o porquê de nós
+
+234
+00:13:06.020 --> 00:13:07.880
+termos esses segredos, então nós vamos
+
+235
+00:13:07.880 --> 00:13:10.100
+eu tenho inclusive algumas anotações aqui
+
+236
+00:13:10.100 --> 00:13:12.280
+esse daqui é o segredo
+
+237
+00:13:12.280 --> 00:13:13.620
+do nosso banco de dados, tá?
+
+238
+00:13:14.000 --> 00:13:15.520
+que nós havíamos criado para teste
+
+239
+00:13:15.520 --> 00:13:17.260
+então nós já vamos até o nosso
+
+240
+00:13:17.260 --> 00:13:19.880
+Key Vault, nós vamos até Secrets
+
+241
+00:13:19.880 --> 00:13:21.960
+vamos criar aqui o novo Secret
+
+242
+00:13:21.960 --> 00:13:24.180
+com esse valor aqui
+
+243
+00:13:24.180 --> 00:13:27.200
+e o nome vai ser dbSecret.
+
+244
+00:13:27.840 --> 00:13:30.940
+Beleza, podemos deixar aqui todas as outras opções como default.
+
+245
+00:13:31.400 --> 00:13:32.280
+Vamos dar o create.
+
+246
+00:13:32.920 --> 00:13:37.740
+Agora nós iremos, nós temos um erro aqui porque eu esqueci de fazer o rawAssignment, tá?
+
+247
+00:13:38.240 --> 00:13:43.640
+Eu vou até deixar aqui, não vou tirar na edição para que você saiba como corrigir esse erro
+
+248
+00:13:43.640 --> 00:13:46.460
+porque é algo que pode acontecer também com você.
+
+249
+00:13:46.880 --> 00:13:51.260
+Então nós precisamos vir aqui em Axis Control e AM e precisamos fazer um Role Assignment.
+
+250
+00:13:51.560 --> 00:13:57.760
+Então nós vamos fazer o seguinte, nós vamos adicionar aqui o Role Assignment, nós precisamos escolher o
+
+251
+00:13:57.760 --> 00:14:04.720
+Key Vault Administrator, Key Vault Administrator, beleza, selecionamos e aqui nós vamos selecionar o nosso usuário.
+
+252
+00:14:01.960 --> 00:14:04.260
+administrator, beleza, selecionamos e aqui nós vamos selecionar o nosso
+
+253
+00:14:04.260 --> 00:14:06.120
+usuário, depois nós precisaremos
+
+254
+00:14:06.120 --> 00:14:07.980
+fazer isso também para o
+
+255
+00:14:07.980 --> 00:14:09.740
+service principal que nós iremos criar
+
+256
+00:14:09.740 --> 00:14:11.940
+lá para o GitHub Actions
+
+257
+00:14:11.940 --> 00:14:13.940
+para o workflow que nós teremos no GitHub Actions
+
+258
+00:14:13.940 --> 00:14:15.100
+então vamos selecionar aqui
+
+259
+00:14:15.100 --> 00:14:17.420
+o nosso usuário, o meu usuário, né
+
+260
+00:14:17.420 --> 00:14:19.380
+e agora eu já vou dar um review e assign
+
+261
+00:14:19.380 --> 00:14:20.300
+review e assign
+
+262
+00:14:20.300 --> 00:14:23.900
+e agora sim nós devemos ser capazes
+
+263
+00:14:23.900 --> 00:14:25.220
+de criar aqui esse segredo.
+
+264
+00:14:25.440 --> 00:14:25.880
+Então vamos lá.
+
+265
+00:14:25.940 --> 00:14:30.260
+Deixa eu copiar de novo aqui o valor e o nome.
+
+266
+00:14:30.340 --> 00:14:30.960
+DB secret.
+
+267
+00:14:31.660 --> 00:14:32.760
+Vamos dar um create.
+
+268
+00:14:33.420 --> 00:14:33.800
+E beleza.
+
+269
+00:14:34.120 --> 00:14:35.320
+Agora o nosso segredo foi criado.
+
+270
+00:14:35.400 --> 00:14:37.280
+Agora nós iremos criar o outro segredo.
+
+271
+00:14:37.380 --> 00:14:38.680
+O segredo do RabbitMQ.
+
+272
+00:14:40.620 --> 00:14:41.840
+RMQ secret.
+
+273
+00:14:42.520 --> 00:14:43.080
+Create.
+
+274
+00:14:43.860 --> 00:14:44.360
+Perfeito.
+
+275
+00:14:44.980 --> 00:14:45.020
+Temos aqui já o nosso segredo criado. rmq secret, create, perfeito.
+
+276
+00:14:48.840 --> 00:14:49.080
+Temos aqui já o nosso segredo criado.
+
+277
+00:14:51.480 --> 00:14:51.560
+Agora nós vamos voltar aqui, dar uma olhada,
+
+278
+00:14:55.620 --> 00:14:59.760
+nós fazemos a leitura também de vários objetos do Key Cloak que nós baixamos e colocamos aqui no nosso projeto, tá?
+
+279
+00:15:00.300 --> 00:15:04.300
+Então você pode observar aqui que nós temos dentro da pasta K8s
+
+280
+00:15:04.300 --> 00:15:12.040
+o arquivo Key Cloak, vamos dar uma olhada aqui, Keycloak, não é esse eu acho, é o Keycloak Operator.
+
+281
+00:15:12.040 --> 00:15:25.920
+Nós baixamos o Operator aqui e nós lemos todos esses objetos e fazemos um split aqui para nós termos cada objeto de forma individual dentro desse array e depois
+
+282
+00:15:25.920 --> 00:15:28.000
+fazemos o deploy de cada um desses objetos, beleza?
+
+283
+00:15:28.800 --> 00:15:29.880
+Nós temos outro secret
+
+284
+00:15:29.880 --> 00:15:31.980
+também, que é o secret das credenciais
+
+285
+00:15:31.980 --> 00:15:34.020
+do GCP, que nós estamos lendo a partir
+
+286
+00:15:34.020 --> 00:15:35.900
+de um arquivo aqui no nosso repositório
+
+287
+00:15:35.900 --> 00:15:38.460
+não faça isso, não é recomendado
+
+288
+00:15:38.460 --> 00:15:39.900
+esse secret que eu estou
+
+289
+00:15:39.900 --> 00:15:41.800
+subindo, ele já foi invalidado, eu já excluí
+
+290
+00:15:41.800 --> 00:15:46.080
+esse secret, tá bom? E eu deixo aí como uma tarefa de casa pra você criar
+
+291
+00:15:46.080 --> 00:15:47.460
+o próprio secret lá
+
+292
+00:15:47.460 --> 00:15:50.180
+no que volte e referenciar
+
+293
+00:15:50.180 --> 00:15:52.000
+ele ao invés de fazer esse tipo de coisa
+
+294
+00:15:52.000 --> 00:15:54.000
+aqui, beleza? Então eu vou manter
+
+295
+00:15:54.000 --> 00:15:55.880
+aqui, mas não faça isso,
+
+296
+00:15:56.000 --> 00:15:58.060
+deixo isso pra você corrigir como uma tarefa de casa.
+
+297
+00:15:58.660 --> 00:16:00.060
+E beleza, lemos aqui os arquivos
+
+298
+00:16:00.060 --> 00:16:06.280
+remotos e depois aplicamos os manifestos utilizando Kubernetes Manifest. Eu passei por detalhes
+
+299
+00:16:06.280 --> 00:16:08.160
+em tudo isso ali no módulo de
+
+300
+00:16:08.160 --> 00:16:10.080
+AWS, então não vou falar
+
+301
+00:16:10.080 --> 00:16:11.760
+mais sobre cada um desses
+
+302
+00:16:11.760 --> 00:16:14.080
+recursos. Utilizamos
+
+303
+00:16:14.080 --> 00:16:16.240
+aqui também Realm Release e beleza.
+
+304
+00:16:16.780 --> 00:16:18.540
+Falamos aqui então sobre o nosso
+
+305
+00:16:18.540 --> 00:16:20.180
+Customer Resource Definitions,
+
+306
+00:16:20.300 --> 00:16:21.840
+o nosso módulo de CRDs
+
+307
+00:16:21.840 --> 00:16:23.920
+e agora nós podemos aplicar.
+
+308
+00:16:24.040 --> 00:16:26.120
+Eu já posso fechar esse arquivo aqui sem salvar,
+
+309
+00:16:26.680 --> 00:16:34.980
+e agora eu posso navegar aqui até CRDs, então deixa eu dar aqui um cd, deixa eu voltar, deixa eu navegar até CRDs,
+
+310
+00:16:35.280 --> 00:17:10.080
+e agora nós podemos dar um terraform init, ele vai fazer a inicialização doend para este novo módulo, é bem rápido, beleza, ele precisa instalar agora mais plugins, né, na verdade, tem mais plugins aqui que precisam ser instalados, enquanto isso nós podemos verificar que o nosso cluster já foi criado, então nós temos aqui, vamos até todos os nossos recursos, all resources, e nós temos agora aqui vários recursos, né, inclusive nós temos o nosso gateway, então, nós já temos aqui o gateway e temos inclusive o nosso front-end public IP address.
+
+311
+00:17:10.080 --> 00:17:18.280
+Então, agora nós já podemos pegar este public IP address, ir até a nossa aplicação front-end e utilizar este IP address.
+
+312
+00:17:18.620 --> 00:17:26.140
+Então, sempre que nós temos ali um novo DNS name, um novo IP, nós precisamos atualizar
+
+313
+00:17:26.140 --> 00:17:28.400
+o nosso front-end. É claro
+
+314
+00:17:28.400 --> 00:17:29.280
+que tendo ali
+
+315
+00:17:29.280 --> 00:17:31.900
+um IP provisionado de forma
+
+316
+00:17:31.900 --> 00:17:34.180
+individual em um outro
+
+317
+00:17:34.180 --> 00:17:35.940
+projeto, vai te dar menos
+
+318
+00:17:35.940 --> 00:17:37.440
+dor de cabeça. Ter
+
+319
+00:17:37.440 --> 00:17:40.200
+o seu próprio domínio, ter um subdomínio
+
+320
+00:17:40.200 --> 00:17:41.980
+apontando também para o
+
+321
+00:17:41.980 --> 00:17:44.040
+Application Gateway provisionado
+
+322
+00:17:44.040 --> 00:17:45.580
+também ali em um outro projeto
+
+323
+00:17:45.580 --> 00:17:51.400
+também vai facilitar bastante tá mas no nosso caso sempre que nós criamos um novo jeito e nós temos
+
+324
+00:17:51.400 --> 00:17:58.320
+um novo IP e nós precisamos referenciar ali no projeto do front-end e subir uma nova imagem eu
+
+325
+00:17:58.320 --> 00:18:03.400
+não falei isso tá nós vamos subir tudo aqui testar verificar se os podes estão rodando mas nós não
+
+326
+00:18:03.400 --> 00:18:06.080
+vamos acessar pelo front-end porque nós já fizemos isso e você
+
+327
+00:18:06.080 --> 00:18:07.960
+já sabe como funciona, beleza?
+
+328
+00:18:08.140 --> 00:18:09.960
+Mas nós poderíamos utilizar
+
+329
+00:18:09.960 --> 00:18:12.180
+aqui este cara, certo?
+
+330
+00:18:12.760 --> 00:18:14.240
+Bom, nós vamos pelo menos
+
+331
+00:18:14.240 --> 00:18:16.260
+aqui nas configurações do pod do back-end
+
+332
+00:18:16.260 --> 00:18:17.660
+nós vamos utilizar ele, tá?
+
+333
+00:18:18.060 --> 00:18:19.560
+Nós vamos referenciar ele porque
+
+334
+00:18:19.560 --> 00:18:22.140
+nesse caso nós não precisamos de subir uma nova
+
+335
+00:18:22.140 --> 00:18:28.680
+imagem, criar uma nova imagem. Então, para o back-end, é mais simples, porque nós temos aqui uma referência a este IP.
+
+336
+00:18:28.680 --> 00:18:35.960
+Nós temos aqui este IP aqui, para nós acessarmos o Key Clock,
+
+337
+00:18:36.060 --> 00:18:40.180
+então nós vamos colocar já o IP do nosso Application Gateway, beleza?
+
+338
+00:18:40.680 --> 00:18:45.080
+Mas não vamos mexer lá no nosso front-end.
+
+339
+00:18:45.740 --> 00:18:47.660
+Perfeito. Já foi inicializado aqui o nosso
+
+340
+00:18:47.660 --> 00:18:49.160
+back-end. Agora nós vamos
+
+341
+00:18:49.160 --> 00:18:53.960
+dar um terraform apply.
+
+342
+00:18:54.620 --> 00:18:56.280
+Vamos dar um terraform play primeiro, né?
+
+343
+00:18:56.760 --> 00:18:58.840
+Aqui no nosso módulo de CRDs.
+
+344
+00:18:59.160 --> 00:19:00.560
+Verificar se está tudo certo.
+
+345
+00:19:01.620 --> 00:19:03.340
+Beleza? Ele está obtendo o state lock
+
+346
+00:19:03.340 --> 00:19:05.580
+a partir do próprio storage account.
+
+347
+00:19:08.800 --> 00:19:10.100
+Lendo aqui todos
+
+348
+00:19:10.100 --> 00:19:11.600
+os nossos data sources,
+
+349
+00:19:12.800 --> 00:19:14.200
+inclusive os nossos secrets,
+
+350
+00:19:14.300 --> 00:19:16.220
+você pode observar aqui pelo log, né, que ele está
+
+351
+00:19:16.220 --> 00:19:18.200
+lendo os secrets. Nós temos
+
+352
+00:19:18.200 --> 00:19:20.100
+aqui uma configuração incorreta, algo
+
+353
+00:19:20.100 --> 00:19:22.160
+que também talvez aconteça com você, tá?
+
+354
+00:19:22.660 --> 00:19:24.320
+Por quê? Porque nós estamos aqui
+
+355
+00:19:24.320 --> 00:19:27.260
+utilizando credenciais inválidas
+
+356
+00:19:27.260 --> 00:19:30.820
+ou URLs inválidas para acessar o nosso cluster,
+
+357
+00:19:30.880 --> 00:19:32.520
+uma vez que nós temos um cluster novo, tá?
+
+358
+00:19:33.040 --> 00:19:36.420
+Então, nós precisamos rodar sempre as EKS Get Credentials
+
+359
+00:19:36.420 --> 00:19:38.180
+para atualizar o nosso kubeconfig,
+
+360
+00:19:38.320 --> 00:19:42.020
+então o nosso Terraform pode obter credenciais atualizadas.
+
+361
+00:19:42.760 --> 00:19:43.200
+Beleza?
+
+362
+00:19:43.540 --> 00:19:46.400
+Agora sim, vamos lá noform Plane. São muitos detalhes,
+
+363
+00:19:46.540 --> 00:19:48.140
+tá? Inclusive, tá sendo uma aula
+
+364
+00:19:48.140 --> 00:19:50.240
+longa, mas essa aula provavelmente você vai precisar
+
+365
+00:19:50.240 --> 00:19:51.520
+assistir várias vezes aí
+
+366
+00:19:51.520 --> 00:19:53.200
+pra você pegar a ideia
+
+367
+00:19:53.200 --> 00:19:56.080
+de como funciona todo o processo, beleza?
+
+368
+00:19:56.220 --> 00:19:58.440
+Eu estou mostrando aqui até sem cortes
+
+369
+00:19:58.440 --> 00:19:59.980
+pra que quando você tem algum problema
+
+370
+00:19:59.980 --> 00:20:02.000
+desse tipo, você saiba como solucionar.
+
+371
+00:20:02.820 --> 00:20:05.920
+Beleza? F fizemos aqui o nosso Terraform Plan com sucesso,
+
+372
+00:20:06.100 --> 00:20:09.940
+agora basta nós darmos o Apply, passando aqui um Auto Approve,
+
+373
+00:20:11.080 --> 00:20:14.860
+e nós vamos aguardar que seja feito aqui o deployment com sucesso.
+
+374
+00:20:15.440 --> 00:20:18.440
+Após isso, nós já podemos passar para a parte de manifestos.
+
+375
+00:20:18.760 --> 00:20:22.040
+O que eu fiz aqui na parte de manifestos foi remover aquela parte da Elastic Stack,
+
+376
+00:20:25.060 --> 00:20:27.260
+já que eu deixei de tarefa de casa para você verificar se é preciso fazer um ajuste nos manifestos.
+
+377
+00:20:27.720 --> 00:20:29.540
+Acredito que talvez não seja necessário,
+
+378
+00:20:29.840 --> 00:20:33.660
+mas de qualquer forma deixei para que você fizesse o teste.
+
+379
+00:20:34.020 --> 00:20:38.060
+E já tirei também aqui do nosso projeto Terraform
+
+380
+00:20:38.060 --> 00:20:39.320
+e recomendo que você coloque.
+
+381
+00:20:39.600 --> 00:20:41.760
+Na verdade vai ser a mesma coisa ali da AWS,
+
+382
+00:20:42.200 --> 00:20:43.840
+mas eu retirei aqui da parte do Azure.
+
+383
+00:20:47.320 --> 00:20:47.360
+Nada mais é do que a aplicação de todos os manifestos, tá?
+
+384
+00:20:50.260 --> 00:20:50.740
+Você pode observar que tudo aqui é Kubernetes Manifest,
+
+385
+00:20:54.340 --> 00:20:57.680
+referenciando os arquivos, temos algumas configurações aqui para ele esperar que as réplicas estejam disponíveis,
+
+386
+00:20:57.680 --> 00:20:59.200
+como é o caso aqui do nosso banco de dados,
+
+387
+00:20:59.320 --> 00:21:02.380
+ele espera que a gente tenha pelo menos uma réplica disponível,
+
+388
+00:21:05.580 --> 00:21:13.060
+configuramos timeout e assim por diante. Tudo isso daqui é exatamente igual que nós fizemos na AWS, onde eu explico com detalhes cada um desses recursos, tá bom?
+
+389
+00:21:13.660 --> 00:21:19.720
+Mas eu acredito que simplesmente olhando o código você já vai entender tudo que nós estamos fazendo aqui, tá bom?
+
+390
+00:21:19.720 --> 00:21:25.560
+Então agora como próximo passo, após a criação dos nossos recursos no módulo de CRDs,
+
+391
+00:21:25.840 --> 00:21:31.960
+eu já farei o init ali do nosso backend e farei também o plan, tá?
+
+392
+00:21:32.200 --> 00:21:37.620
+O apply eu vou mostrar pra vocês, eu rodando o comando apply pra que vocês vejam que de fato
+
+393
+00:21:37.620 --> 00:21:43.460
+eu estou subindo toda a nossa infraestrutura, subindo todos os nossos manifestos aqui ao vivo, beleza?
+
+394
+00:21:44.600 --> 00:21:46.880
+Olha, inclusive já finalizou, tá?
+
+395
+00:21:47.420 --> 00:21:49.540
+No momento que eu ia apertar aqui o pause,
+
+396
+00:21:49.960 --> 00:21:51.340
+o pause da gravação, né?
+
+397
+00:21:51.740 --> 00:21:56.160
+Finalizou aqui toda a aplicação do nosso módulo.
+
+398
+00:21:56.160 --> 00:22:00.180
+Agora nós já podemos partir para a parte dos manifestos.
+
+399
+00:22:00.340 --> 00:22:03.240
+Então, cdmanifestos, beleza?
+
+400
+00:22:04.240 --> 00:22:08.940
+Eu vou colocar aqui um terraform inite para ele fazer a
+
+401
+00:22:08.940 --> 00:22:28.840
+inicialização a beleza vai iniciar aqui automaticamente e aí e pronto o Terraform foi iniciado, o nosso projeto foi iniciado, agora nós vamos para um Terraform Plane,
+
+402
+00:22:29.900 --> 00:22:34.340
+para nós verificarmos aqui o planejamento que o Terraform está fazendo para os nossos recursos,
+
+403
+00:22:35.420 --> 00:22:40.380
+o nosso que configura já está atualizado, então não teremos mais aquele erro que nós tivemos para o outro módulo,
+
+404
+00:22:41.580 --> 00:22:43.460
+vamos simplesmente aguardar aqui.
+
+405
+00:22:44.420 --> 00:22:46.980
+Beleza, nós temos aqui vários recursos para serem adicionados,
+
+406
+00:22:47.140 --> 00:22:49.680
+18 recursos, não tivemos nenhum problema,
+
+407
+00:22:49.860 --> 00:22:52.100
+então agora nós podemos dar o Apply.
+
+408
+00:22:52.660 --> 00:22:53.380
+Auto-aprove.
+
+409
+00:22:53.380 --> 00:22:59.920
+E nós vamos aguardar que todo o Apply aconteça com sucesso,
+
+410
+00:23:00.140 --> 00:23:03.380
+e nós vamos verificar depois se de fato os nossos pods subiram.
+
+411
+00:23:04.660 --> 00:23:08.860
+O comando Apply terminou de rodar aqui, nós tivemos 18 recursos adicionados
+
+412
+00:23:08.860 --> 00:23:12.500
+e agora nós podemos verificar o status de todos os nossos pods, né?
+
+413
+00:23:12.500 --> 00:23:16.540
+Então vamos dar aqui um kubectl get all menos n codeflix
+
+414
+00:23:16.540 --> 00:23:21.080
+e vamos verificar aqui se os nossos pods estão rodando sem nenhum problema.
+
+415
+00:23:22.220 --> 00:23:29.680
+Beleza, temos aqui todos rodando, somente esse aqui do Key Cloak que ele está indisponível,
+
+416
+00:23:29.780 --> 00:23:31.200
+mas geralmente ele demora um pouquinho,
+
+417
+00:23:31.320 --> 00:23:35.200
+porque provavelmente acabou de acontecer a importação,
+
+418
+00:23:35.920 --> 00:23:38.500
+eu acredito que a importação esteja acontecendo agora,
+
+419
+00:23:38.620 --> 00:23:40.960
+então ele fica por um tempo indisponível.
+
+420
+00:23:40.960 --> 00:23:43.180
+Então basta nós aguardarmos alguns instantes,
+
+421
+00:23:43.600 --> 00:23:46.120
+até que o importe aconteça com sucesso,
+
+422
+00:23:46.120 --> 00:23:52.480
+então nós verificaremos aqui que o Key Cloak estará de pé com a sua réplica já disponível
+
+423
+00:23:52.480 --> 00:24:00.340
+e nós poderemos testar. Enquanto isso eu já vou aqui pegar esse front-end public IP do nosso
+
+424
+00:24:00.340 --> 00:24:08.940
+Gateway, eu vou navegar até o postman e eu vou atualizar aqui o IP do postman para que a gente
+
+425
+00:24:08.940 --> 00:24:13.860
+consiga realizar um teste tá então como você pode observar estou fazendo aqui tudo ao vivo mesmo
+
+426
+00:24:13.860 --> 00:24:21.420
+sem ter feito nenhum teste anteriormente um teste para esses recursos tá eu fiz um teste antes mas
+
+427
+00:24:21.420 --> 00:24:27.140
+exclui todos os recursos estou aplicando todos eles novamente beleza já temos
+
+428
+00:24:27.140 --> 00:24:34.160
+aqui a URL atualizado deixa eu voltar aqui para mim observar se agora o nosso que colocou já está
+
+429
+00:24:34.160 --> 00:24:43.340
+disponível perfeito nós temos aqui que a importação ainda está como Running agora o nosso que colocou
+
+430
+00:24:43.340 --> 00:24:46.180
+que está como sucesso nós vamos aguardar que esse
+
+431
+00:24:46.180 --> 00:24:50.680
+caça e codeflix realm aqui termina de rodar tá bom na verdade eu estava olhando anteriormente
+
+432
+00:24:50.680 --> 00:24:57.340
+no operator mas o pode de fato que faz a importação é esse casseco de flix realm vamos ter
+
+433
+00:24:57.340 --> 00:25:03.880
+que aguardar alguns instantes eu vou até pausar aqui esperar que fique disponível já o que clou
+
+434
+00:25:03.880 --> 00:25:08.440
+que para os testes a importação do ram foi concluída com sucesso e nós temos aqui agora o nosso pod
+
+435
+00:25:08.440 --> 00:25:09.880
+rodando sem nenhum problema, tá?
+
+436
+00:25:10.380 --> 00:25:15.820
+Nós vamos então obter um token, verificar se está funcionando, beleza, enviando aqui
+
+437
+00:25:15.820 --> 00:25:20.600
+a requisição, perfeito, temos aqui o nosso access token, agora nós vamos fazer uma chamada
+
+438
+00:25:20.600 --> 00:25:21.560
+ao nosso back-end, tá?
+
+439
+00:25:26.120 --> 00:25:28.240
+Como eu disse antes, não testaremos o front-end, mas o back-end eu acho que nós não temos nenhum problema se nós testarmos,
+
+440
+00:25:28.260 --> 00:25:29.920
+tá? Estou atualizando aqui o
+
+441
+00:25:29.920 --> 00:25:32.040
+token de acesso e agora eu vou fazer
+
+442
+00:25:32.040 --> 00:25:34.160
+uma chamada aqui para a Jairus
+
+443
+00:25:34.160 --> 00:25:36.020
+e provavelmente nós teremos um problema
+
+444
+00:25:36.020 --> 00:25:37.340
+que eu acabei de lembrar, tá?
+
+445
+00:25:37.860 --> 00:25:39.980
+Que é a parte aqui do gateway e nós precisamos
+
+446
+00:25:39.980 --> 00:25:46.320
+atualizar o nosso health probe. Nós precisamos ir aqui em health probe, aqui nessa parte do
+
+447
+00:25:46.320 --> 00:25:50.320
+probe, né, do admin do catálogo,
+
+448
+00:25:50.720 --> 00:25:52.000
+nós precisamos de colocar
+
+449
+00:25:52.000 --> 00:25:54.240
+aquele 404, ou então
+
+450
+00:25:54.240 --> 00:25:56.300
+nós teríamos aí uma outra forma,
+
+451
+00:25:56.460 --> 00:25:57.960
+tendo uma rota, né, um path
+
+452
+00:25:57.960 --> 00:26:00.120
+de health check, eu deixei também
+
+453
+00:26:00.120 --> 00:26:02.020
+na aula anterior essa atividade
+
+454
+00:26:02.020 --> 00:26:04.220
+aí pra você tentar esse desafio,
+
+455
+00:26:04.280 --> 00:26:05.880
+pra você tentar solucionar
+
+456
+00:26:05.880 --> 00:26:12.660
+tá aqui eu vou simplesmente utilizar este este ajuste aqui para nós conseguimos testar ele fará
+
+457
+00:26:12.660 --> 00:26:18.060
+um teste agora assim como nós fizemos na anterior nós vamos esperar que ele faça o teste e após o
+
+458
+00:26:18.060 --> 00:26:26.180
+teste nós vamos salvar aqui o nosso health probe e para que a gente consiga testar, nós esperamos também que agora o nosso backend
+
+459
+00:26:26.180 --> 00:26:28.020
+esteja no status de health.
+
+460
+00:26:28.700 --> 00:26:30.140
+Então eu vou pausar
+
+461
+00:26:30.140 --> 00:26:32.080
+aqui novamente para nós aguardarmos
+
+462
+00:26:32.080 --> 00:26:34.000
+essa alteração no status. Agora sim,
+
+463
+00:26:34.100 --> 00:26:35.840
+todos os nossos backend servers estão
+
+464
+00:26:35.840 --> 00:26:37.900
+healthy, nós podemos voltar até o
+
+465
+00:26:37.900 --> 00:26:40.020
+postman e tentar aqui fazer
+
+466
+00:26:40.020 --> 00:26:41.740
+uma chamada à nossa API.
+
+467
+00:26:41.940 --> 00:26:43.320
+Vamos aguardar alguns instantes,
+
+468
+00:26:44.380 --> 00:26:46.020
+talvez a gente tenha esquecido alguma
+
+469
+00:26:46.020 --> 00:26:47.780
+configuração de acesso
+
+470
+00:26:47.780 --> 00:26:49.340
+ao Key Cloak,
+
+471
+00:26:49.800 --> 00:26:52.000
+mas eu acho que não, tá? Nós fizemos
+
+472
+00:26:52.000 --> 00:26:52.980
+alteração aqui
+
+473
+00:26:52.980 --> 00:26:56.500
+do nosso
+
+474
+00:26:56.500 --> 00:26:58.080
+pod, né, do nosso manifesto
+
+475
+00:26:58.080 --> 00:26:59.900
+do backend, para
+
+476
+00:26:59.900 --> 00:27:02.460
+que ele consiga de fato acessar
+
+477
+00:27:02.460 --> 00:27:03.980
+o Key Cloak. Vamos dar uma olhada aqui
+
+478
+00:27:03.980 --> 00:27:05.120
+novamente, em K8S, admin do catálogo, nós temos aqui E ele consiga de fato acessar o Key Clock. Vamos dar uma olhada aqui novamente.
+
+479
+00:27:12.020 --> 00:27:13.740
+Em K8S, admin do catálogo, nós temos aqui a URL para acessar o Key Clock correta.
+
+480
+00:27:17.620 --> 00:27:17.740
+Bom, vamos verificar aqui agora se nós temos uma resposta.
+
+481
+00:27:18.480 --> 00:27:18.960
+Aparentemente não.
+
+482
+00:27:22.040 --> 00:27:22.740
+E agora chegou a hora de nós fazermos um debug ao vivo aqui também, né?
+
+483
+00:27:25.840 --> 00:27:26.840
+Então vamos dar uma olhada aqui nos logs do nosso pod.
+
+484
+00:27:28.820 --> 00:27:30.240
+Deixa eu pegar qualquer um deles aqui.
+
+485
+00:27:32.660 --> 00:27:33.520
+Para verificar se nós encontramos alguma coisa, tá?
+
+486
+00:27:35.340 --> 00:27:37.600
+Nós vamos dar aqui um logs.
+
+487
+00:27:39.240 --> 00:27:40.040
+Menos N, CodeFix.
+
+488
+00:27:41.580 --> 00:27:48.120
+Vamos verificar se nós temos algum erro. Ele dá um 404 aqui, mas esse 404 é por causa das chamadas do health check, tá?
+
+489
+00:27:49.040 --> 00:27:49.580
+Ah, sim.
+
+490
+00:27:50.220 --> 00:27:51.820
+Eu acho que eu já sei qual que é o problema, tá?
+
+491
+00:27:52.060 --> 00:27:53.700
+E ele é bem óbvio, na verdade.
+
+492
+00:27:54.560 --> 00:27:56.560
+Nós não fizemos a atualização da URL.
+
+493
+00:27:57.220 --> 00:28:03.840
+A URL é que a variável para a chamada, a nossa API, ela é uma outra.
+
+494
+00:28:03.840 --> 00:28:05.900
+Então, eu precisaria ter atualizado
+
+495
+00:28:05.900 --> 00:28:07.680
+aqui também, agora eu atualizei
+
+496
+00:28:07.680 --> 00:28:08.980
+agora nós faremos a chamada
+
+497
+00:28:08.980 --> 00:28:11.540
+e beleza, nós temos aqui um status
+
+498
+00:28:11.540 --> 00:28:13.540
+de 200 ok, tá bom?
+
+499
+00:28:14.040 --> 00:28:16.020
+então, muita coisinha
+
+500
+00:28:16.020 --> 00:28:17.560
+que às vezes ao vivo
+
+501
+00:28:17.560 --> 00:28:19.440
+a gente precisa ir ajustando
+
+502
+00:28:19.440 --> 00:28:21.840
+precisa ir corrigindo, mas é algo que acontece
+
+503
+00:28:21.840 --> 00:28:24.040
+no nosso dia a dia, deixei tudo gravado
+
+504
+00:28:24.040 --> 00:28:26.100
+para vocês verem como funciona, tá bom?
+
+505
+00:28:26.560 --> 00:28:28.160
+Eu espero que você tenha gostado, que você tenha
+
+506
+00:28:28.160 --> 00:28:29.980
+aprendido, nós subimos aí toda a nossa
+
+507
+00:28:29.980 --> 00:28:32.040
+aplicação em uma única aula, né,
+
+508
+00:28:32.180 --> 00:28:33.840
+corrigindo todo o projeto Terraform,
+
+509
+00:28:33.960 --> 00:28:36.240
+passando por tudo aquilo que nós alteramos
+
+510
+00:28:36.240 --> 00:28:38.240
+ali no Terraform, configuração de provider,
+
+511
+00:28:38.400 --> 00:28:39.940
+configuração de remote stage
+
+512
+00:28:39.940 --> 00:28:48.960
+e assim por diante. Então, foi muito conteúdo. Assista essas aulas quantas vezes você precisar, até que todos esses conceitos estejam bem fixados.
+
+513
+00:28:49.440 --> 00:28:51.860
+Espero que você tenha gostado. Vejo você na nossa próxima aula.
+

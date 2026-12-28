@@ -1,0 +1,378 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.120
+Olá pessoal, tudo bem? Agora eu quero falar pra vocês sobre algo extremamente importante
+
+2
+00:00:07.120 --> 00:00:13.640
+e que tem tudo a ver com a parte de Destination Rule que a gente acabou vendo, né? Praticamente
+
+3
+00:00:13.640 --> 00:00:18.520
+quando a gente falou sobre Destination Rule, ela teve o principal objetivo nela, que no
+
+4
+00:00:18.520 --> 00:00:24.520
+nosso caso foi em relação à parte dos subsets, de forma geral. Mas agora eu quero mostrar
+
+5
+00:00:24.520 --> 00:00:29.560
+um outro comportamento que a gente pode colocar aí nas nossas Destination Rules, que pode
+
+6
+00:00:29.560 --> 00:00:35.320
+mudar completamente o jogo de como todo tráfego é distribuído. Então vamos lá. Seguinte
+
+7
+00:00:35.320 --> 00:00:40.920
+meu povo, eu estou aqui na minha Destination Rule e eu tenho aqui meus subsets, né? Pra
+
+8
+00:00:40.920 --> 00:00:47.040
+versão 1, pra versão 2 e está tudo ok, eu estou muito feliz. O que acontece? Uma coisa
+
+9
+00:00:47.040 --> 00:00:53.000
+que a gente tem que se ligar é o seguinte, na versão A aqui do nosso pódio, eu tenho
+
+10
+00:00:53.000 --> 00:01:00.840
+uma réplica agora, mas eu poderia colocar, por exemplo, 8 réplicas. E na versão B,
+
+11
+00:01:00.840 --> 00:01:10.600
+eu poderia colocar, por exemplo, 18 réplicas. E está tudo ok com isso. O grande ponto é
+
+12
+00:01:10.600 --> 00:01:18.200
+que essas réplicas são os pods que a gente vai trabalhar. Então, nesse caso aqui, na
+
+13
+00:01:18.200 --> 00:01:25.360
+nossa Destination Rule, esse cara é o cara que vai escolher pra qual pod o tráfego vai
+
+14
+00:01:25.360 --> 00:01:32.200
+ser enviado. Então, por exemplo, nesse subset da v1 com a versão A, ele vai escolher entre
+
+15
+00:01:32.200 --> 00:01:39.400
+8 pods que ele vai mandar o tráfego. E nessa versão 2, ele vai escolher entre 18 pods
+
+16
+00:01:39.400 --> 00:01:45.080
+que eu coloquei. Coloquei 8 e 18, né? Isso aí. Então aqui é um teste. Esse cara aqui
+
+17
+00:01:45.080 --> 00:01:51.440
+vai escolher entre 18 pods, que são os pods da versão 2, que é a versão B, e esse aqui,
+
+18
+00:01:51.440 --> 00:02:01.240
+os 8 pods na versão A que a gente está trabalhando. Então, o ponto que eu estou querendo chegar
+
+19
+00:02:01.240 --> 00:02:09.760
+é que a distribuição e a escolha de qual desses 8 pods ou de qual desses 18 pods é
+
+20
+00:02:09.880 --> 00:02:16.160
+feito através de um load balancer. Ou seja, o load balancer vai balancear a carga de acordo
+
+21
+00:02:16.160 --> 00:02:21.840
+com os pods. Esse cara de cima vai balancear de acordo com 8 pods, e esse cara de baixo
+
+22
+00:02:21.840 --> 00:02:28.240
+vai balancear de acordo com 18 pods. Agora, a grande questão aqui é qual é a regra
+
+23
+00:02:28.240 --> 00:02:35.800
+que está sendo implementada para o load balancer. O padrão de load balancer que o Istio trabalha
+
+24
+00:02:35.840 --> 00:02:42.040
+e que o Kubernetes trabalha é um algoritmo muito conhecido chamado de round robin. Basicamente,
+
+25
+00:02:42.040 --> 00:02:48.400
+esse cara tenta manter e mandar a mesma quantidade de solicitações de forma mais igualitária,
+
+26
+00:02:48.400 --> 00:02:54.400
+vamos dizer assim. E a gente tem outros formatos também de load balancer. A gente tem, por exemplo,
+
+27
+00:02:54.400 --> 00:03:00.160
+com o Istio, um cara chamado de random, que ele pega qualquer um e manda. A gente tem, por exemplo,
+
+28
+00:03:00.160 --> 00:03:07.120
+também um outro formato de load balancer aqui, que é o list requested, ou seja, ele vai sempre
+
+29
+00:03:07.120 --> 00:03:13.760
+direcionar para o cara que recebeu menos requisição até o momento, por exemplo. Então, esses são
+
+30
+00:03:13.760 --> 00:03:19.960
+formatos de load balancer que a gente pode colocar. Mas o mais bacana de tudo isso é que eu tenho a
+
+31
+00:03:19.960 --> 00:03:25.080
+opção de escolher isso quando eu estou na minha destination loop. Lembra, o meu virtual service
+
+32
+00:03:25.080 --> 00:03:30.840
+só roteia para a destination loop. Agora, a destination loop vai configurar a forma de como
+
+33
+00:03:30.840 --> 00:03:36.720
+que a gente vai entregar a request e para quem a gente vai entregar. Então, por exemplo, eu posso
+
+34
+00:03:36.720 --> 00:03:42.600
+chegar aqui na minha destination loop e colocar o seguinte, eu quero colocar um traffic policy
+
+35
+00:03:42.600 --> 00:03:48.240
+aqui para mim e eu quero falar o seguinte, eu quero configurar um load balancer que eu vou
+
+36
+00:03:48.240 --> 00:03:57.520
+colocar e eu vou falar aqui que o tipo de load balancer aqui que eu vou utilizar é round robin
+
+37
+00:03:57.520 --> 00:04:02.880
+aqui para mim. Essa aqui é a tag que ele usa para encontrar esse tipo de cara. O que significa?
+
+38
+00:04:02.880 --> 00:04:10.120
+Significa que tanto o subset da versão 1 quanto da versão 2 vão utilizar na hora de distribuir
+
+39
+00:04:10.120 --> 00:04:19.040
+entre os seus pods, ou seja, entre 8 pods e entre 18 pods, round robin. Então, é isso que vai
+
+40
+00:04:19.040 --> 00:04:25.840
+acontecer, que é o que já acontece por padrão. Então, isso é um ponto importante para você se
+
+41
+00:04:25.840 --> 00:04:34.120
+ligar. Mas tem algo que é mais interessante ainda do que escolher qual é esse tipo de load balancer.
+
+42
+00:04:34.440 --> 00:04:43.280
+É escolher o tipo de load balancer de acordo, inclusive, com o subset que você está. Então,
+
+43
+00:04:43.280 --> 00:04:50.400
+por exemplo, eu posso chegar no meu subset aqui desse cara aqui, por exemplo, e dentro desse
+
+44
+00:04:50.400 --> 00:04:59.720
+subset, por exemplo, eu posso falar, olha, eu vou colocar aqui uma traffic policy onde o load
+
+45
+00:04:59.800 --> 00:05:11.440
+balancer que vai ser implementado nesse cara aqui, esse cara aqui, vai ser o list requested,
+
+46
+00:05:11.440 --> 00:05:17.160
+por exemplo. Então, eu vou colocar, se não me engano, é list com isso aí, legal? E nesse cara
+
+47
+00:05:17.160 --> 00:05:25.400
+aqui eu vou utilizar random. Então, quando esse cara tá aqui, serve para todo mundo. Quando o
+
+48
+00:05:25.400 --> 00:05:30.840
+traffic policy tá aqui, ele serve específico para esse subset, legal? Então, por exemplo,
+
+49
+00:05:30.840 --> 00:05:38.920
+nesse caso, se eu não fizer nada nesse versão 2, ele vai ser round robin, ok? E esse cara aqui
+
+50
+00:05:38.920 --> 00:05:45.640
+vai ser list com. Então, vamos fazer o seguinte, eu vou salvar esse cara, vou dar um apply e a
+
+51
+00:05:45.640 --> 00:05:50.520
+partir de agora, tá? A gente vai trabalhar com esse cara. Então, deixa eu colocar aqui,
+
+52
+00:05:51.080 --> 00:05:57.360
+ele vai começar a rodar, mas pra gente, de forma geral, a gente não vai sentir muita essa diferença,
+
+53
+00:05:57.360 --> 00:06:02.800
+porque essa vai ser a forma de como ele vai encaminhar para os pods internamente, tá? Então,
+
+54
+00:06:02.800 --> 00:06:06.920
+isso aí é um ponto importante para a gente se ligar. Deixa eu dar um atualizar aqui,
+
+55
+00:06:06.920 --> 00:06:16.080
+para a gente começar a brincar, tá? Então, ele vai começar a rodar e tudo mais. Ele está mantendo
+
+56
+00:06:16.400 --> 00:06:25.000
+aqueles seus 90 e 10 aqui, que ele vai mandar e daqui a pouco, ele vai começar a estabilizar e
+
+57
+00:06:25.000 --> 00:06:30.800
+trabalhar. Essa é a versão A, essa é a versão B. E agora, eu quero mudar esse cara aqui, deixa eu
+
+58
+00:06:30.800 --> 00:06:41.520
+mudar o tipo de cara para workload graph. Show de bola. Então, a gente consegue ver que o
+
+59
+00:06:41.840 --> 00:06:49.320
+Intinex na versão B aqui, que ele tá pererecando um pouco aqui com a gente na hora de receber as
+
+60
+00:06:49.320 --> 00:06:57.240
+requisições. Vamos ver se ele já normaliza esse cara aqui. Eu posso clicar nesse cara, deixa eu
+
+61
+00:06:57.240 --> 00:07:03.520
+dar uns detalhes, que eu quero entender. Olha só que interessante, ele tá falando aqui para mim,
+
+62
+00:07:03.840 --> 00:07:12.880
+eu quero 18 pods, mas atualmente eu só tenho 4 rodando disponíveis e 4 desses pods já estão
+
+63
+00:07:12.880 --> 00:07:19.240
+sincronizados com o meu proxy. Então, por isso que ele tá dando amarelinho aqui para mim ainda.
+
+64
+00:07:19.240 --> 00:07:26.320
+Agora, Wesley, por que isso está acontecendo? Até já sei, até já sei. Se eu chegar... Isso que é
+
+65
+00:07:26.320 --> 00:07:32.600
+interessante, né galera? A gente ter esse nível de observabilidade para a gente tomar decisão. Se
+
+66
+00:07:32.600 --> 00:07:40.360
+eu pegar aqui, dá um ctrl-get pod. Vamos lá. Você vai ver que tem vários pending, por quê?
+
+67
+00:07:40.360 --> 00:07:46.200
+Porque nos pods aqui que eu trabalhei, todos eu coloquei recurso da máquina e a minha máquina,
+
+68
+00:07:46.200 --> 00:07:52.360
+com o Docker, eles não tem tanta CPU aqui para rodar tantos pods. Então, eu vou apagar essa
+
+69
+00:07:52.360 --> 00:08:00.200
+parte de recursos aqui, exatamente para não ter esse tipo de problema. Só para a gente poder criar
+
+70
+00:08:00.200 --> 00:08:07.440
+mais caras aí. Então, deixa eu dar um apply, que vai demorar um bocadinho para subir, porque ele vai
+
+71
+00:08:07.440 --> 00:08:12.720
+ter que matar todos os caras agora e começar a subir os caras novos. Vamos aguardar um pouquinho,
+
+72
+00:08:12.720 --> 00:08:19.800
+mas é importantíssimo você entender que o que a gente está fazendo agora é tomando conta da
+
+73
+00:08:19.800 --> 00:08:28.360
+distribuição que a nossa DestinationLoop está fazendo entre os pods naquele subset. Você consegue
+
+74
+00:08:28.360 --> 00:08:35.160
+ver o nível de granularidade? Pensa assim, no Kubernetes, de forma geral, o máximo que a gente
+
+75
+00:08:35.160 --> 00:08:41.920
+consegue fazer é mandar um service acessar os pods e acabou. Aqui a gente consegue criar o
+
+76
+00:08:41.920 --> 00:08:48.640
+subset e ainda escolher como cada subset vai se comportar. É muito legal, pessoal, porque a gente
+
+77
+00:08:48.640 --> 00:08:55.280
+até consegue fazer coisas do tipo, por exemplo, se o cara acessou de uma versão iPhone, manda para
+
+78
+00:08:55.280 --> 00:09:01.800
+outra. Se ele acessou pela versão X, manda para outro pod. A gente consegue fazer todos esses tipos de
+
+79
+00:09:01.800 --> 00:09:07.800
+filtro, porque a gente consegue trabalhar com esse nível de granularidade quando a gente está falando
+
+80
+00:09:07.800 --> 00:09:14.000
+disso. Vamos aguardar mais alguns minutinhos aqui, para dar tempo dele criar todos os caras.
+
+81
+00:09:14.000 --> 00:09:24.280
+Fui seco ali, o serviço está degradado. É muito legal, né, galera? A gente consegue olhar e ver na
+
+82
+00:09:24.280 --> 00:09:30.520
+onde está o problema. Se a gente não tivesse o Kiali ali, a gente poderia ficar um pouco apanhando,
+
+83
+00:09:30.520 --> 00:09:36.040
+tentando entender o que estava acontecendo. Ele já está terminando, vamos aguardar subir todos os
+
+84
+00:09:36.040 --> 00:09:44.720
+outros serviços. Eu não sei porque eu coloquei 18, né? Então, a gente está com 18 pods, mais 8 pods, são 36, é isso?
+
+85
+00:09:44.720 --> 00:09:59.720
+Ela está chegando nos nossos últimos aqui. Agora, eu acho que está legal. Então, vamos rodar o fórtio aqui, maravilha!
+
+86
+00:09:59.720 --> 00:10:06.720
+Agora, ele está falando que está healthy, que ele está com 18, e 18 aqui funcionando os nossos pods.
+
+87
+00:10:07.720 --> 00:10:18.720
+Então, o que acontece, galera? Quando a gente cai aqui, deixa eu voltar para a parte versionada, a gente tem A e B,
+
+88
+00:10:18.720 --> 00:10:28.720
+10% da carga para cá, 90% para cá, 10% para cá, mas esses 10% estão utilizando o round robin para mandar entre os pods
+
+89
+00:10:28.720 --> 00:10:36.720
+nessa versão. E esses 90% estão usando o algoritmo de list requested aqui para mim. Eu posso chegar aqui, por exemplo,
+
+90
+00:10:36.720 --> 00:10:47.720
+para a gente e voltar aqui e mudar. Agora, aqui, o meu destination loop da round robin, eu vou colocar aqui random,
+
+91
+00:10:47.720 --> 00:11:00.720
+por exemplo. E agora, quando eu botar esse cara para rodar, o meu destination loop vai começar a entregar para os 8 pods
+
+92
+00:11:00.720 --> 00:11:09.720
+que ele tem aqui no A, de forma randômica e não mais utilizando o algoritmo do round robin. Legal?
+
+93
+00:11:09.720 --> 00:11:17.720
+Pessoal, era essa a ideia que eu queria mostrar aqui para vocês, inclusive mostrar que a gente consegue colocar políticas de tráfego
+
+94
+00:11:17.720 --> 00:11:25.720
+diretamente na destination loop ou no subset da destination loop. Então, isso é super importante você ficar ligado. É isso aí!
+

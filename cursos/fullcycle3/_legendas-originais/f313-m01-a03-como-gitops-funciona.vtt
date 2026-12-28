@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.520
+Bom, pessoal, no vídeo anterior a gente falou do fluxo de entrega de uma aplicação.
+
+2
+00:00:06.520 --> 00:00:14.120
+Eu faço o processo meu de CD, e baseado nisso eu faço a aplicação do meu manifesto aqui
+
+3
+00:00:14.120 --> 00:00:16.880
+do Kubernetes para a gente trocar a versão.
+
+4
+00:00:16.880 --> 00:00:24.360
+Mas a gente sabe que há um isolamento completo dessa parte com essa parte, e a gente fala
+
+5
+00:00:24.360 --> 00:00:25.360
+isso por quê?
+
+6
+00:00:25.360 --> 00:00:30.480
+Tudo o que está rodando no Kubernetes, não necessariamente você vai ter a certeza absoluta
+
+7
+00:00:30.480 --> 00:00:34.400
+que é o que vai estar no seu repositório Git, legal?
+
+8
+00:00:34.400 --> 00:00:38.760
+Agora o GitOps, o que ele é no final das contas?
+
+9
+00:00:38.760 --> 00:00:45.960
+Ele acabou virando uma prática, partindo do princípio que nós estamos trabalhando
+
+10
+00:00:45.960 --> 00:00:50.040
+sempre com sistemas declarativos.
+
+11
+00:00:50.040 --> 00:00:56.880
+Hoje em dia a gente consegue subir cluster utilizando o Terraform, a gente utiliza aqueles
+
+12
+00:00:56.880 --> 00:01:02.360
+emails declarativos para trabalhar com Kubernetes, e partindo do princípio que agora a gente
+
+13
+00:01:02.360 --> 00:01:08.880
+tem tudo de forma declarativa, a gente pode tirar proveito de tudo isso para a gente conseguir
+
+14
+00:01:08.880 --> 00:01:10.600
+trabalhar.
+
+15
+00:01:10.600 --> 00:01:17.600
+Então a ideia do GitOps é o seguinte, vamos imaginar o seguinte, eu vou pegar meu repositório
+
+16
+00:01:17.600 --> 00:01:26.760
+Git, e vamos dizer que nesse momento aqui, o meu repositório Git é o centro das atenções.
+
+17
+00:01:26.760 --> 00:01:29.660
+E o porquê que ele é o centro das atenções?
+
+18
+00:01:29.660 --> 00:01:39.600
+Porque eu quero garantir que o que está rodando aqui é o que vai estar em produção.
+
+19
+00:01:39.600 --> 00:01:44.120
+Olha só que interessante, então o que está rodando aqui é o que vai estar rodando em
+
+20
+00:01:44.120 --> 00:01:45.120
+produção.
+
+21
+00:01:45.120 --> 00:01:53.040
+Então o grande ponto aqui, no meio de toda essa história é, como que eu consigo saber,
+
+22
+00:01:53.040 --> 00:01:58.760
+como que eu consigo gerar essa relação que a gente acabou de falar aqui?
+
+23
+00:01:58.760 --> 00:02:07.680
+Como que eu consigo saber, como que eu consigo integrar o que está no meu repositório Git
+
+24
+00:02:07.680 --> 00:02:09.680
+com o meu cluster?
+
+25
+00:02:09.680 --> 00:02:15.080
+Então a grande sacada aqui nesse nosso caso é que a gente tem um agente.
+
+26
+00:02:15.080 --> 00:02:22.880
+Então a parada funciona da seguinte forma, eu tenho a minha aplicação, a minha aplicação
+
+27
+00:02:22.880 --> 00:02:30.240
+aqui vai fazer um push para o meu repositório Git, eu vou fazer o meu processo de CI e CD.
+
+28
+00:02:30.240 --> 00:02:38.080
+Normalmente, deixa eu fazer o seguinte inclusive, queria deixar no meio, mas vamos aproveitar
+
+29
+00:02:38.080 --> 00:02:42.280
+essas imagenzinhas aqui para a gente.
+
+30
+00:02:42.280 --> 00:02:49.000
+Está tudo igual, parece que a parada está tudo igual, mas na realidade não, por quê?
+
+31
+00:02:49.000 --> 00:02:54.360
+Eu vou até mudar de cor aqui o meu repositório Git, por quê?
+
+32
+00:02:54.360 --> 00:03:00.280
+Porque aqui nesse nosso caso, eu vou deixar o meu cluster aqui, vai ficar bem bonitão.
+
+33
+00:03:00.280 --> 00:03:03.280
+O que vai acontecer?
+
+34
+00:03:03.280 --> 00:03:09.720
+O código que a gente subir aqui no repositório Git, a gente vai fazer o CI, o CD, todo o
+
+35
+00:03:09.720 --> 00:03:13.280
+nosso processo, o que vai acontecer?
+
+36
+00:03:13.280 --> 00:03:22.560
+Quando esse processo acontecer, a gente simplesmente vai rodar o quê?
+
+37
+00:03:22.560 --> 00:03:33.880
+Um commit, ou seja, o meu processo de CD, ele não fala mais com o meu cluster, aqui
+
+38
+00:03:33.880 --> 00:03:39.240
+o meu processo de CD tem acesso ao meu cluster para aplicar uma mensagem.
+
+39
+00:03:39.240 --> 00:03:50.200
+Já aqui, a coisa funciona diferente, eu simplesmente dou um commit falando a nova
+
+40
+00:03:50.200 --> 00:03:58.400
+versão de forma declarativa.
+
+41
+00:03:58.400 --> 00:04:00.560
+Então o que vai acontecer?
+
+42
+00:04:00.560 --> 00:04:08.040
+Quando o meu processo de CD dá um commit, esse meu commit aqui, o que ele vai fazer?
+
+43
+00:04:08.040 --> 00:04:12.080
+Ele vai fazer um commit aqui, mais ou menos, pode ser nesse repositório, pode ser em outro
+
+44
+00:04:12.080 --> 00:04:20.560
+repositório, falando, olha, a versão que está em produção é a XPTO, legal?
+
+45
+00:04:20.560 --> 00:04:23.080
+E aí o que vai acontecer?
+
+46
+00:04:23.080 --> 00:04:27.760
+Perceba que a gente não mexeu com cluster ainda, a gente vai ter um programinha aqui
+
+47
+00:04:27.760 --> 00:04:35.080
+que vai ser um agente, e esse agente aqui, ele vai ficar de tempos em tempos, olhando
+
+48
+00:04:35.080 --> 00:04:38.600
+e perguntando, qual é a sua versão?
+
+49
+00:04:38.600 --> 00:04:39.600
+Qual é a sua versão?
+
+50
+00:04:39.600 --> 00:04:40.600
+Qual é a sua versão?
+
+51
+00:04:40.600 --> 00:04:42.640
+Que nem um papagaio aqui.
+
+52
+00:04:42.640 --> 00:04:45.600
+E aí o que vai acontecer?
+
+53
+00:04:45.600 --> 00:04:49.880
+E ele vai saber a versão atual, esse agente.
+
+54
+00:04:49.880 --> 00:04:52.520
+Aí o que esse agente vai fazer?
+
+55
+00:04:52.520 --> 00:05:01.960
+Quando ele souber a versão atual do repositório Git, esse agente vai aplicar no cluster essa
+
+56
+00:05:01.960 --> 00:05:02.960
+mudança.
+
+57
+00:05:03.360 --> 00:05:11.800
+Então, nesse momento, a partir desse momento, a fonte única da verdade do que está no
+
+58
+00:05:11.800 --> 00:05:16.520
+cluster é o que está no meu Git, entendeu?
+
+59
+00:05:16.520 --> 00:05:21.600
+Então o meu agente fica olhando para o meu Git e fala, olha, está na versão 1.
+
+60
+00:05:21.600 --> 00:05:26.520
+Daí o agente fala, a versão é 1, e aplica a versão 1 aqui.
+
+61
+00:05:26.520 --> 00:05:31.880
+Aí o agente fica de tempos em tempos olhando e fala, agora a versão 2.
+
+62
+00:05:31.880 --> 00:05:40.840
+Daí o agente vai falar, ops, aqui está a versão 1, mas aqui está a versão 2.
+
+63
+00:05:40.840 --> 00:05:44.760
+E daí o agente fala, opa, vamos aplicar essa mudança?
+
+64
+00:05:44.760 --> 00:05:45.760
+Vamos.
+
+65
+00:05:45.760 --> 00:05:49.800
+E aplica e fica tudo bonitinho aqui com o meu cluster.
+
+66
+00:05:49.800 --> 00:05:50.800
+Entende?
+
+67
+00:05:50.800 --> 00:05:58.400
+Então, nessa versão aqui, tudo que acontece no meu repositório, não necessariamente
+
+68
+00:05:58.400 --> 00:06:00.560
+se reflete no meu cluster.
+
+69
+00:06:00.760 --> 00:06:05.240
+Pode acontecer um monte de coisa que pode fazer com que o que tem no meu cluster seja
+
+70
+00:06:05.240 --> 00:06:08.920
+diferente nas versões do meu sistema.
+
+71
+00:06:08.920 --> 00:06:11.440
+Já aqui é muito diferente.
+
+72
+00:06:11.440 --> 00:06:12.440
+Por quê?
+
+73
+00:06:12.440 --> 00:06:18.480
+Porque eu tenho o meu fluxo comum que não mexe em nada com o meu cluster.
+
+74
+00:06:18.480 --> 00:06:25.040
+O meu fluxo de push, de CI, de CD, nada disso tem acesso ao meu cluster.
+
+75
+00:06:25.040 --> 00:06:27.080
+Meu cluster fica protegido.
+
+76
+00:06:27.080 --> 00:06:35.080
+E aí eu tenho um agente que fica acessando esse meu repositório, verifica a versão,
+
+77
+00:06:35.080 --> 00:06:38.600
+verifica a versão daqui e fala, essas versões estão iguais?
+
+78
+00:06:38.600 --> 00:06:40.160
+Então tá chuchu beleza.
+
+79
+00:06:40.160 --> 00:06:48.720
+Agora, se essas versões estiverem diferentes, o agente vai recomendar o quê para ele sincronizar
+
+80
+00:06:48.720 --> 00:06:50.160
+essas versões.
+
+81
+00:06:50.160 --> 00:06:56.840
+E é aí que o bicho pega, porque daí a gente só aplica esse manifesto com a versão nova
+
+82
+00:06:56.880 --> 00:06:59.040
+e tudo vai estar funcionando.
+
+83
+00:06:59.040 --> 00:07:08.080
+Então galera, você trabalhar com o GitOps, no final das contas, é você conseguir de
+
+84
+00:07:08.080 --> 00:07:18.760
+forma declarativa garantir que você vai ter uma fonte única da verdade, que nesse caso
+
+85
+00:07:18.760 --> 00:07:21.160
+é o seu repositório Git.
+
+86
+00:07:21.160 --> 00:07:27.800
+Então você consegue ter a certeza de que o que está rodando no seu repositório Git
+
+87
+00:07:27.800 --> 00:07:31.320
+é o que vai estar em produção.
+
+88
+00:07:31.320 --> 00:07:37.360
+Se alterar o repositório Git, a gente vai conseguir perceber essa mudança e a gente
+
+89
+00:07:37.360 --> 00:07:39.880
+vai fazer essa alteração.
+
+90
+00:07:39.880 --> 00:07:46.360
+Isso facilita muito a vida e também garante um nível de segurança um pouco maior, porque
+
+91
+00:07:46.360 --> 00:07:53.400
+a sua ferramenta de CD aqui não vai precisar mais ter acesso ao seu cluster.
+
+92
+00:07:53.400 --> 00:07:57.120
+Você vai ter apenas um agente que vai fazer esse meio de campo.
+
+93
+00:07:57.120 --> 00:08:06.000
+E obviamente a gente vai falar quem é esse agente, quais são as opções e nós vamos
+
+94
+00:08:06.000 --> 00:08:12.560
+ver isso na prática, como que nós conseguimos trabalhar com o GitOps, instalando o agente,
+
+95
+00:08:12.560 --> 00:08:18.800
+trabalhando com o Kubernetes e fazendo exatamente esse nosso ciclo que a gente estava querendo
+
+96
+00:08:18.800 --> 00:08:19.800
+fazer aqui.
+
+97
+00:08:19.800 --> 00:08:25.720
+Ou seja, utilizando essa técnica, a gente sempre vai perceber que o que está no nosso
+
+98
+00:08:25.720 --> 00:08:31.720
+repositório é o que está no nosso cluster Kubernetes.
+
+99
+00:08:31.720 --> 00:08:34.360
+Então essa que é a ideia.
+
+100
+00:08:34.360 --> 00:08:41.320
+Eu não quero que você entenda e fale assim, nossa, mas eu acredito que quando você vê
+
+101
+00:08:41.320 --> 00:08:45.920
+isso na prática, as coisas vão começar a fazer mais sentido.
+
+102
+00:08:45.920 --> 00:08:53.800
+E o mais legal de tudo isso é que você vai começar a falar, poxa vida, se eu tiver como
+
+103
+00:08:53.800 --> 00:09:00.720
+administrar esse agente, eu consigo colocar isso na mão dos desenvolvedores.
+
+104
+00:09:00.720 --> 00:09:08.120
+E aí os desenvolvedores, eles vão ter mais possibilidades de fazer o deploy da aplicação,
+
+105
+00:09:08.120 --> 00:09:13.080
+o rollback da aplicação e saber tudo o que está acontecendo com ela.
+
+106
+00:09:13.080 --> 00:09:21.600
+Então essa que é a nossa ideia, tudo trabalhando de forma declarativa, utilizando esse nosso
+
+107
+00:09:21.600 --> 00:09:24.520
+conceito aqui de GitOps.
+
+108
+00:09:24.520 --> 00:09:25.520
+Beleza?
+
+109
+00:09:25.520 --> 00:09:31.840
+Nos próximos vídeos a gente vai começar essa saga e entender todo esse processo.
+
+110
+00:09:31.840 --> 00:09:32.440
+Vamos nessa.
+

@@ -1,0 +1,518 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.400
+Olá, sejam bem-vindos a mais uma aula e na aula de hoje a gente vai criar o
+
+2
+00:00:04.400 --> 00:00:08.720
+ObjectMapper customizado da nossa aplicação.
+
+3
+00:00:08.720 --> 00:00:13.600
+Então, vamos lá. Eu vou expandir aqui, infrastructure, search, main, java,
+
+4
+00:00:13.600 --> 00:00:17.920
+configuration e aqui dentro de configuration eu vou criar um pack de
+
+5
+00:00:17.920 --> 00:00:25.760
+novo chamado json, tá? E eu vou criar um enum aqui chamado json.
+
+6
+00:00:25.840 --> 00:00:30.960
+Ah, Gabriel, por que um enum? Eu já mostrei pra vocês como criar classes úteis, né,
+
+7
+00:00:30.960 --> 00:00:36.960
+com a propriedade da classe sendo imutável, assim, a classe sendo imutável em si,
+
+8
+00:00:36.960 --> 00:00:41.760
+pra que não permita extensão, que é basicamente colocando o final aqui, né,
+
+9
+00:00:41.760 --> 00:00:48.160
+final class e criando um construtor privado pra que ninguém possa instanciá-la.
+
+10
+00:00:48.160 --> 00:00:53.360
+Isso aqui torna a classe, faz com que ninguém consiga estender dela, né, então
+
+11
+00:00:53.360 --> 00:00:57.200
+torna uma classe útil de fato. Uma outra maneira de você construir uma
+
+12
+00:00:57.200 --> 00:01:05.120
+classe útil e classe singleton é através do enum, né, então dessa forma a gente
+
+13
+00:01:05.120 --> 00:01:12.960
+consegue utilizar a nossa classe como se fosse um singleton de fato, né, e aí eu
+
+14
+00:01:12.960 --> 00:01:16.960
+vou mostrar pra vocês agora como é que se faz aqui. Então, vamos lá. Primeiro de
+
+15
+00:01:16.960 --> 00:01:22.080
+tudo eu vou criar o json, né, o nosso enum, ele vai ter um único cara que é
+
+16
+00:01:22.320 --> 00:01:27.840
+instance, né, que é esse cara que a gente vai utilizar pra tudo aqui. Então, eu vou
+
+17
+00:01:27.840 --> 00:01:36.320
+criar a nossa primeira propriedade, que é o próprio ObjectMapper, né, então vamos
+
+18
+00:01:36.320 --> 00:01:46.080
+lá, eu vou criar aqui private final, ObjectMapper, mapper, igual a new
+
+19
+00:01:46.080 --> 00:01:55.280
+json to json, eu vou utilizar o próprio construtor aqui do próprio Spring, que ele
+
+20
+00:01:55.280 --> 00:02:00.000
+disponibiliza esse cara pra gente, né, e aí a gente vai customizar aqui. Então, o que
+
+21
+00:02:00.000 --> 00:02:04.320
+que a gente vai customizar? Primeiro de tudo, DateFormat, né, a gente vai usar o
+
+22
+00:02:04.320 --> 00:02:09.440
+std dateformat, que é standard dateformat, né, que é utilizando o
+
+23
+00:02:09.440 --> 00:02:19.200
+formato ISO 8601, que é o formatinho padrão aqui, né. Beleza, depois disso a
+
+24
+00:02:19.200 --> 00:02:25.040
+gente vai desabilitar algumas features. Então, features to disable, galera. A gente
+
+25
+00:02:25.040 --> 00:02:30.640
+vai desabilitar a maioria das features de dentro desse realização feature. Quais são
+
+26
+00:02:30.640 --> 00:02:36.560
+elas? Fail on unknown property, né, então se vier uma propriedade que o meu objeto
+
+27
+00:02:36.880 --> 00:02:40.480
+não sejou, né, ou seja, uma propriedade desconhecida, eu quero simplesmente ignorar.
+
+28
+00:02:40.480 --> 00:02:49.520
+Fail on null for primitives, né, então também não quero falhar se vier null de repente
+
+29
+00:02:49.520 --> 00:03:03.520
+pra uma propriedade primitiva. E fail on the null for creators, ok. Depois dessas, a gente
+
+30
+00:03:03.520 --> 00:03:08.960
+vai desabilitar uma de Serialization, que é writeDateAsTimeStamps, também vamos desabilitar.
+
+31
+00:03:08.960 --> 00:03:16.080
+Beleza, agora a gente vai registrar os módulos, né, então o primeiro deles, new javatime
+
+32
+00:03:16.080 --> 00:03:24.240
+module, né, esse módulo faz com que o ObjectMapper entenda como serializar e deserializar datas
+
+33
+00:03:24.240 --> 00:03:29.840
+que vieram no pack javatime lá do Java 8, né, então instant, localDate, localDateTime.
+
+34
+00:03:30.640 --> 00:03:37.840
+Beleza, o próximo é new jdk8 module, né, esse cara faz com que o Optional entenda
+
+35
+00:03:37.840 --> 00:03:46.640
+como serializar e deserializar com Optionals. E por último, afterBurner module, só que
+
+36
+00:03:46.640 --> 00:03:54.160
+esse cara, a gente vai criar o método aqui porque ele não existe, esse cara ele não
+
+37
+00:03:54.160 --> 00:03:58.960
+existe um módulo em que a gente instancia, a gente cria ele, ele até existe, né, mas
+
+38
+00:03:58.960 --> 00:04:05.200
+a gente vai customizar uma propriedade nele, então vamos retornar aqui, vamos deixar void
+
+39
+00:04:05.200 --> 00:04:12.000
+porque esse cara a gente tem que importar. Então vamos importar o módulo afterBurner
+
+40
+00:04:12.000 --> 00:04:16.880
+lá no nosso build.gradle, então vamos abrir aqui o nosso build.gradle que está dentro
+
+41
+00:04:16.880 --> 00:04:24.240
+de infrastructure, tá, deixa eu colapsar aqui, aqui embaixo você vai trazer essa dependência
+
+42
+00:04:24.240 --> 00:04:31.600
+aqui, vamos sincronizar o Gradle, né, deixar ele sincronizando. E beleza, aqui já foi,
+
+43
+00:04:31.600 --> 00:04:43.920
+então a gente vai utilizar aqui, ó, var module igual a new afterBurner module, beleza,
+
+44
+00:04:43.920 --> 00:04:54.560
+e agora a gente vai customizar, então, esse cara aqui, ó, module.set useValueClassLoader
+
+45
+00:04:54.560 --> 00:05:02.480
+para false, e aí a gente retorna o nosso módulo e customiza o retorno aqui para afterBurner.
+
+46
+00:05:02.480 --> 00:05:09.360
+Beleza, então, o porquê que a gente faz isso, né, eu vou deixar aqui a descriçãozinha
+
+47
+00:05:09.600 --> 00:05:20.240
+para a gente, para vocês não esquecerem, né, então ele faz com que a gente gere o bytecode apenas
+
+48
+00:05:20.240 --> 00:05:29.680
+para getters e setters públicos e fields, né, então a partir do Java 9, então esse cara é muito
+
+49
+00:05:29.680 --> 00:05:35.680
+importante a partir do Java 9, então a gente já está usando a 17, para customizar o bytecode, né,
+
+50
+00:05:35.680 --> 00:05:41.600
+para o próprio Jackson. Beleza, o que mais que a gente precisa aqui, então, o último cara é o
+
+51
+00:05:41.600 --> 00:05:49.920
+propertyNameStrategy, né, que a gente vai utilizar aqui, propertyNameStrategies.snakeCase,
+
+52
+00:05:49.920 --> 00:05:58.000
+né, então a gente vai utilizar snakeCase aqui no nosso projeto. Beleza, então, a gente tem aqui o
+
+53
+00:05:58.000 --> 00:06:04.560
+nosso mapper, a gente configurou ele com afterBurner, agora a gente precisa expor, né, exportar
+
+54
+00:06:04.560 --> 00:06:11.680
+alguns métodos úteis, para que qualquer pessoa consiga utilizar o nosso edoom de maneira mais
+
+55
+00:06:11.680 --> 00:06:23.920
+simples, né, então vamos lá, public staticObjectMapper.getMapper, ou apenas mapper também, né, para facilitar,
+
+56
+00:06:24.320 --> 00:06:41.040
+e a gente vai retornar dis.mapper.copy, melhor, dis, não, né, instance.mapper.copy, que é este mapper aqui.
+
+57
+00:06:42.160 --> 00:06:50.960
+Beleza, agora o que mais, public static, agora a gente vai expor alguns métodos úteis, né, que são
+
+58
+00:06:51.040 --> 00:06:55.280
+muito utilizados, e que eles são meio ruins, porque eles lançam exception, então a gente vai meio que
+
+59
+00:06:55.280 --> 00:07:02.320
+ofuscar a exception deles. Então, o primeiro deles é string, né, ele retorna uma string, que é write
+
+60
+00:07:02.320 --> 00:07:30.160
+value as string, e aí ele recebe um final de object, obj, e retorna invoke instance.mapper.write
+
+61
+00:07:30.240 --> 00:07:40.560
+value as string. Beleza, e quem que é esse invoke? Esse invoke é um metodozinho estático helper aqui,
+
+62
+00:07:40.560 --> 00:07:55.760
+né, que ele retorna t de t, e ele recebe um callable de t, e aí é basicamente return callable.call,
+
+63
+00:07:56.240 --> 00:08:05.840
+e aí envolve esse cara dentro de um try catch, retornando uma runtime exception. Vou colocar
+
+64
+00:08:05.840 --> 00:08:13.200
+esse cara lá pra baixo, ele é menos importante. Então, olha como é que ele ficou aqui. Beleza,
+
+65
+00:08:13.200 --> 00:08:19.200
+agora o que mais que a gente pode criar aqui, que é muito utilizado, é o próprio read value, né,
+
+66
+00:08:19.200 --> 00:08:26.320
+o read value a partir de uma string é muito utilizado, então recebe uma string, json,
+
+67
+00:08:26.320 --> 00:08:35.840
+e aí utiliza, recebe como parâmetro, né, um class de t, class, e aí a gente vai chamar aqui read
+
+68
+00:08:35.840 --> 00:08:47.280
+value json class. Beleza, e acho que por hora é só. Então, agora a gente consegue utilizar json,
+
+69
+00:08:47.760 --> 00:08:55.680
+é, pra justamente ter acesso a esses métodos de maneira bastante simples, né, então a gente vai
+
+70
+00:08:55.680 --> 00:09:00.960
+precisar muito este e este aqui. E aí quando alguém precisar do próprio ObjectMapper, a
+
+71
+00:09:00.960 --> 00:09:06.720
+gente faz um copy, né, uma cópia defensiva, pra que ele não utilize o nosso ObjectMapper de fato,
+
+72
+00:09:06.720 --> 00:09:12.880
+né, ele utiliza uma cópia caso queira customizar por alguma razão. Então, beleza, agora o que
+
+73
+00:09:12.880 --> 00:09:18.720
+que a gente vai fazer aqui? Vamos vir aqui no nosso ObjectMapper.config, vamos colocar como
+
+74
+00:09:18.720 --> 00:09:29.840
+arroba configuration, e vamos expor, né, um bin chamado ObjectMapper. E aí a gente vai customizar
+
+75
+00:09:29.840 --> 00:09:40.320
+o ObjectMapper da aplicação. Então, bin, que vai ser json.mapper. Simples assim, galera. E agora
+
+76
+00:09:40.720 --> 00:09:47.200
+o novo ObjectMapper da aplicação, né, lá nas classes de testes que a gente criou aqui. Então,
+
+77
+00:09:47.200 --> 00:09:52.800
+por exemplo, aqui o ControllerTest, ele já está importando este cara, né, ele já vai utilizar
+
+78
+00:09:53.520 --> 00:09:58.960
+o IntegrationTest, ele usa o webservice que faz o ComponentScan, né, então ele também vai utilizar.
+
+79
+00:09:59.520 --> 00:10:04.080
+E esse cara aqui, pra ele, é diferente. Então, vamos rodar aqui os nossos testes,
+
+80
+00:10:04.080 --> 00:10:10.480
+garantir que está tudo passando ainda, né. Se não colapsar, já passaram 19 e 31, que normalmente
+
+81
+00:10:10.480 --> 00:10:15.280
+são os que estão no DomainApplication, né, que são muito rápidos. E agora começou a ficar devagar,
+
+82
+00:10:15.280 --> 00:10:20.240
+porque ele começou a subir o contexto do Spring para fazer uns testes integrados, né. Então,
+
+83
+00:10:20.240 --> 00:10:29.600
+teve um testezinho que quebrou aqui, vamos ver. Beleza, ele estava esperando item aí digital.
+
+84
+00:10:30.320 --> 00:10:31.280
+Vamos abrir aqui.
+
+85
+00:10:33.520 --> 00:10:40.000
+Acat.getValue. Esse cara está dentro do listar.
+
+86
+00:10:42.000 --> 00:10:47.680
+CategoryOutput. Bom, vamos ver como é que está a nossa listagem aqui.
+
+87
+00:10:47.680 --> 00:11:01.600
+Imagination. ListCategories. Ah, tá, é porque a gente não chamou o Present, né, a gente esqueceu,
+
+88
+00:11:01.600 --> 00:11:12.320
+faltou terminar aqui. Então, a gente vai chamar o Present, que é pra ele converter este cara
+
+89
+00:11:13.280 --> 00:11:18.400
+dentro do output esperado, né. Então, vamos criar aqui, ó, um métodozinho.
+
+90
+00:11:20.000 --> 00:11:26.720
+Vamos ver, só o retorno desse cara aqui, peraí. Este é o retorno. Na verdade, a gente não vai passar
+
+91
+00:11:26.720 --> 00:11:32.000
+o Present assim, porque ele retorna uma pagination, né. Então, a gente vai quebrar uma linha, e aqui sim,
+
+92
+00:11:32.000 --> 00:11:37.840
+a gente vai chamar o Presenter.Present. E aí, aqui dentro, a gente vai criar um método estático
+
+93
+00:11:38.800 --> 00:11:58.080
+que recebe esse listOutput e devolve CategoryList API Output. Cadê? Models. Ah, faltou a gente criar,
+
+94
+00:11:58.080 --> 00:12:05.040
+então, bora criar aqui, então. É um list específico pra este cara, né. Então, a gente vai criar aqui um
+
+95
+00:12:06.000 --> 00:12:14.080
+list, CategoryListResponse, que ele não vai ser um class, ele vai ser um record.
+
+96
+00:12:16.400 --> 00:12:23.680
+E ele vai ter as propriedades aqui muito parecidas com o que a gente tem aqui do API Output.
+
+97
+00:12:25.760 --> 00:12:32.880
+Só que ele, por exemplo, não precisa ter o updated yet, né. A gente não precisa colocar pra facilitar,
+
+98
+00:12:32.880 --> 00:12:42.240
+então, vamos devolver ele aqui, ListResponse, Output, e a gente só não vai passar o updated yet.
+
+99
+00:12:44.880 --> 00:12:55.840
+E aí, a gente devolve este cara aqui. Beleza, funcionou aqui. Eu vou aproveitar já pra ajustar
+
+100
+00:12:55.840 --> 00:13:00.640
+esses caras e mudar o nome deles, né. Então, Category vai se chamar CategoryResponse,
+
+101
+00:13:00.800 --> 00:13:07.600
+ao invés de API Output, é CreateCategoryResponse também.
+
+102
+00:13:09.920 --> 00:13:12.320
+Na verdade, o CreateCategory é Request.
+
+103
+00:13:15.520 --> 00:13:23.600
+E o Category aqui é Request também. Então, beleza. Então, temos dois response e dois requests.
+
+104
+00:13:23.600 --> 00:13:29.360
+Faz mais sentido que API Input ou API Output, né. RequestResponse já é como a gente chama no próprio
+
+105
+00:13:29.360 --> 00:13:36.720
+web, né. Então, beleza. A gente está chamando o nosso Presenter aqui pra converter o Output do nosso
+
+106
+00:13:36.720 --> 00:13:41.920
+caso de uso para um Output aqui. A gente até pode colocar, tá, como uma interrogação que a gente
+
+107
+00:13:41.920 --> 00:13:47.920
+tinha deixado, né, da última vez que a gente fez esse cara, porque ainda não existia, agora tem.
+
+108
+00:13:47.920 --> 00:14:02.160
+CategoryList. ListResponse. Opa. Beleza, e aqui a gente tira a interrogação e põe esse cara, então.
+
+109
+00:14:02.160 --> 00:14:08.480
+Show de bola. Vamos executar aqui o nosso set pra ver se tudo está passando. E com o ObjectMapper
+
+110
+00:14:08.480 --> 00:14:21.040
+agora customizando as respostas, as entradas e as respostas, né. Opa. Vamos ver. Ah tá, porque não tem
+
+111
+00:14:21.040 --> 00:14:29.680
+o UpdatedJet pra listagem, né. Então, vamos voltar aqui. Executar novamente os testes.
+
+112
+00:14:33.680 --> 00:14:47.280
+Opa. Show de bola. Excelente, agora todos os testes passaram. A gente customizou o nosso ObjectMapper,
+
+113
+00:14:47.280 --> 00:14:53.840
+ajustamos o teste anterior, né, da listagem que a gente estava fazendo, e ainda renomeamos aqui as
+
+114
+00:14:53.840 --> 00:14:59.040
+propriedades, né. A gente deixou como RequestResponse, que faz mais sentido do que APIInput ou APIOutput,
+
+115
+00:14:59.040 --> 00:15:03.840
+né, assim fica um pouco mais claro. E tem uma coisa que eu preciso explicar pra vocês, que é o seguinte, né,
+
+116
+00:15:03.840 --> 00:15:13.680
+o porquê que eu coloquei esse JSONProperty aqui, aqui, e aqui também, né, nos nossos Requests,
+
+117
+00:15:13.680 --> 00:15:22.320
+sendo que eu configurei o ObjectMapper. Tem um pequeno detalhe, é um problema que está acontecendo
+
+118
+00:15:22.320 --> 00:15:31.920
+com o ObjectMapper mesmo, tem até uma issue criada por conta de que o ObjectMapper, né, o FastRXML,
+
+119
+00:15:31.920 --> 00:15:40.080
+a biblioteca, ela ainda não consegue desserializar JSON pra Record, de maneira com que ele entende
+
+120
+00:15:40.160 --> 00:15:51.440
+a propriedade aqui sem quebrar a implementação, né, por quê? Porque se eu não coloco o JSONProperty
+
+121
+00:15:51.440 --> 00:15:56.640
+aqui, ele não vai conseguir interpretar algumas propriedades, principalmente as que tem SnakeCase,
+
+122
+00:15:56.640 --> 00:16:02.800
+né, e precisa usar o ParametersModule com o traço Parameter na hora de usar, de buildar, só que em vez
+
+123
+00:16:02.800 --> 00:16:07.120
+de fazer tudo isso, é mais fácil, acho que, colocar o JSONProperty, enquanto eles não arrumam esse
+
+124
+00:16:07.120 --> 00:16:13.040
+problema, né, se eles arrumarem o problema, a gente vem aqui tirando os JSONProperties da vida, né,
+
+125
+00:16:13.040 --> 00:16:20.160
+então, é por isso que a gente está colocando. Nos Responses, não precisaria, tá, só precisa pra quem
+
+126
+00:16:20.160 --> 00:16:27.200
+faz desserialização, então, converter JSON pra Objeto, só nesses caras que precisam, só que como
+
+127
+00:16:27.200 --> 00:16:33.760
+a gente vai utilizar esse CategoryResponse lá nos testes de End-to-End, e pra não deixar o List sem,
+
+128
+00:16:33.760 --> 00:16:38.000
+né, então, eu já coloquei tudo que é RequestResponse, eu coloquei o JSONProperty aqui, mas só precisaria
+
+129
+00:16:38.000 --> 00:16:43.840
+pros Requests. Então, é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

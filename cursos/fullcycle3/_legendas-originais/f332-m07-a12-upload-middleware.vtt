@@ -1,0 +1,886 @@
+WEBVTT
+
+1
+00:00:00.320 --> 00:00:07.740
+Fala pessoal, como é que vocês estão? Eu espero que você esteja bem, eu estou muito bem, seja muito bem-vindo, seja muito bem-vinda a mais uma das nossas aulas.
+
+2
+00:00:08.680 --> 00:00:15.260
+Então galera, o que a gente vai fazer? Hoje a gente vai dar continuidade aqui na parte de criação, a gente está falando muito da parte de uploads, né?
+
+3
+00:00:15.480 --> 00:00:26.580
+E uma das partes que está faltando é a gente de fato pegar tudo que a gente já criou até aqui, enviar para o servidor. E nesse passo, a gente já criou ali um tank,
+
+4
+00:00:26.700 --> 00:00:30.140
+a gente já criou meio que um service para comunicar com o nosso server.
+
+5
+00:00:30.900 --> 00:00:34.080
+Eu acho que é bem interessante para a gente entender agora
+
+6
+00:00:34.080 --> 00:00:37.540
+como é que a gente vai fazer isso, dando um passo para trás
+
+7
+00:00:37.540 --> 00:00:39.960
+e explicando um pouquinho do que a gente vai criar agora.
+
+8
+00:00:40.540 --> 00:00:43.180
+Então, assim, a gente vai utilizar uma técnica
+
+9
+00:00:43.180 --> 00:00:46.560
+que é muito, muito, muito importante no Redux,
+
+10
+00:00:46.980 --> 00:00:50.000
+uma técnica que é amplamente utilizada em outros frameworks também,
+
+11
+00:00:50.160 --> 00:00:55.240
+como por exemplo no Node.js, o Express, que são os middlewares.
+
+12
+00:00:55.720 --> 00:00:58.680
+E para explicar o porquê que a gente vai utilizar um middleware,
+
+13
+00:00:59.040 --> 00:01:11.060
+eu tenho uma explicação aqui para vocês, mas é importante que a gente entenda antes o que é o Midware. Então, como eu sei que esse é um dos, vamos dizer assim, dos conteúdos ali do Redux e
+
+14
+00:01:11.060 --> 00:01:16.000
+até de outros frameworks que é super mal entendido, mal interpretado e que as pessoas
+
+15
+00:01:16.000 --> 00:01:21.400
+não estão utilizando da forma correta e, digo mais, não utilizam tanto quanto deveriam
+
+16
+00:01:21.400 --> 00:01:26.120
+utilizar, porque a ideia é brilhante, a gente vai fazer uma mini explicação antes, tá?
+
+17
+00:01:26.540 --> 00:01:30.480
+Para eu te situar no que é um Midware, como utilizar ele no Redux,
+
+18
+00:01:30.580 --> 00:01:32.480
+e a gente vai implementar o nosso Midware juntos.
+
+19
+00:01:32.480 --> 00:01:35.780
+Na aula subsequente, a gente vai, de fato, implementar um Midware
+
+20
+00:01:35.780 --> 00:01:37.200
+que conecta as duas partes, tá bom?
+
+21
+00:01:37.620 --> 00:01:41.140
+Então, vem aqui comigo que eu quero te mostrar umas coisas, tá bom?
+
+22
+00:01:41.700 --> 00:01:42.140
+Vamos aqui.
+
+23
+00:01:44.680 --> 00:01:45.400
+Olha só.
+
+24
+00:01:46.260 --> 00:01:48.220
+Dentro aqui da documentação do Redux,
+
+25
+00:01:48.600 --> 00:01:50.120
+nós temos uma seção
+
+26
+00:01:50.120 --> 00:01:51.960
+falando só sobre midwares.
+
+27
+00:01:52.340 --> 00:01:54.240
+E midwares, nada mais...
+
+28
+00:01:54.240 --> 00:01:56.180
+O nome já está dizendo ali, que é algo que está
+
+29
+00:01:56.180 --> 00:01:58.260
+no meio. Se você já utilizou
+
+30
+00:01:58.260 --> 00:02:00.220
+Redux em algum momento da sua
+
+31
+00:02:00.220 --> 00:02:02.220
+vida, você sabe que o fluxo de
+
+32
+00:02:02.220 --> 00:02:04.040
+ações do Redux é bem meio que
+
+33
+00:02:04.040 --> 00:02:05.960
+linear, é um ciclo. Então a gente tem
+
+34
+00:02:05.960 --> 00:02:07.800
+a atualização que despacha uma ação
+
+35
+00:02:07.800 --> 00:02:09.620
+e essa ação muda o estado,
+
+36
+00:02:09.780 --> 00:02:11.940
+o estado sendo modificado, atualiza a minha
+
+37
+00:02:11.940 --> 00:02:14.080
+interface, que por fim fica pronta
+
+38
+00:02:14.080 --> 00:02:15.660
+para receber outra atualização.
+
+39
+00:02:16.080 --> 00:02:17.920
+Então aqui o Midway, na verdade, ele senta
+
+40
+00:02:17.920 --> 00:02:19.860
+meio que no meio dessas ações que
+
+41
+00:02:19.860 --> 00:02:22.240
+são despachadas ali pelo usuário
+
+42
+00:02:22.240 --> 00:02:26.260
+e ele funciona como uma forma da gente filtrar essas ações
+
+43
+00:02:26.260 --> 00:02:29.800
+e definir fluxos alternativos para esse ciclo de atualização.
+
+44
+00:02:30.560 --> 00:02:32.580
+O que é isso, Vitor? O que você está me dizendo aqui?
+
+45
+00:02:33.520 --> 00:02:37.020
+Vamos aqui no Scaled Drop, porque eu adoro mostrar esse exemplo, tá bom?
+
+46
+00:02:37.320 --> 00:02:37.780
+Então, olha só.
+
+47
+00:02:38.180 --> 00:02:39.840
+Aqui a gente tem...
+
+48
+00:02:39.840 --> 00:02:44.200
+Deixa eu até modificar isso aqui para colocar no Light Mode.
+
+49
+00:02:44.940 --> 00:02:46.400
+Eu acho que fica melhor de explicar, tá bom?
+
+50
+00:02:46.640 --> 00:02:47.780
+Então, olha só. Olha só que legal.
+
+51
+00:02:48.160 --> 00:02:51.300
+A gente tem aqui o ciclo normal do Redux, tá?
+
+52
+00:02:51.340 --> 00:02:53.760
+Eu até reduzi ele aqui pra não tomar muito do nosso tempo.
+
+53
+00:02:54.180 --> 00:02:57.240
+Mas, basicamente, dentro do Redux, nós temos o quê?
+
+54
+00:02:57.300 --> 00:02:58.580
+Nós temos a interface, tá?
+
+55
+00:02:59.220 --> 00:03:02.560
+Botões, imagina só que é a interface que o usuário utiliza.
+
+56
+00:03:05.600 --> 00:03:07.620
+E aí, ao clicar no botão, a gente está disparando aqui, a gente tem um dispatch, né,
+
+57
+00:03:07.980 --> 00:03:09.800
+numa action. Essa action,
+
+58
+00:03:10.660 --> 00:03:11.920
+ela vai ser
+
+59
+00:03:11.920 --> 00:03:13.460
+captada pelo nosso
+
+60
+00:03:13.460 --> 00:03:15.940
+reducer. Então, cada action tem um type,
+
+61
+00:03:16.440 --> 00:03:18.000
+né, e ela pode ter um payload.
+
+62
+00:03:18.700 --> 00:03:19.980
+E, dependendo desse
+
+63
+00:03:19.980 --> 00:03:21.800
+payload, o meu reducer vai entender qual
+
+64
+00:03:21.800 --> 00:03:25.580
+ação eu estou disparando, por isso que a gente criou os reducers lá no
+
+65
+00:03:25.580 --> 00:03:28.180
+Redux, e o que
+
+66
+00:03:28.180 --> 00:03:30.060
+que acontece? Esse reducer
+
+67
+00:03:30.060 --> 00:03:32.380
+vai produzir uma nova versão do meu estado
+
+68
+00:03:32.380 --> 00:03:34.120
+então mesmo que ele não
+
+69
+00:03:34.120 --> 00:03:35.860
+seja ativado, ele vai me produzir ali
+
+70
+00:03:35.860 --> 00:03:38.160
+um estado novo, toda a vida
+
+71
+00:03:38.160 --> 00:03:40.280
+quando eu tenho um estado novo, o que o React
+
+72
+00:03:40.280 --> 00:03:42.280
+vai fazer? Opa, meu estado aqui
+
+73
+00:03:42.280 --> 00:03:46.440
+ele é novo, por conta disso, a gente vai atualizar a interface
+
+74
+00:03:46.440 --> 00:03:48.060
+com esse novo estado e
+
+75
+00:03:48.060 --> 00:03:50.440
+agora eu posso mais uma vez adicionar
+
+76
+00:03:50.440 --> 00:03:52.080
+mais e mais essas
+
+77
+00:03:52.080 --> 00:03:53.560
+ações. Beleza até aí?
+
+78
+00:03:54.120 --> 00:03:56.060
+Então, o que a gente pode pensar é
+
+79
+00:03:56.060 --> 00:03:57.760
+olha só, digamos que eu quero
+
+80
+00:03:57.760 --> 00:03:59.500
+disparar mais de uma ação
+
+81
+00:03:59.500 --> 00:04:02.040
+que eu tenha ali
+
+82
+00:04:02.040 --> 00:04:04.080
+um filtro que eu possa nesse start
+
+83
+00:04:04.080 --> 00:04:05.440
+upload eu fazer mais coisas.
+
+84
+00:04:05.580 --> 00:04:06.500
+Por que o que acontece?
+
+85
+00:04:07.420 --> 00:04:12.420
+Na nossa aplicação, a ação de adicionar um upload, por exemplo,
+
+86
+00:04:12.760 --> 00:04:16.880
+não necessariamente quer dizer que a gente vai enviar ele para a API.
+
+87
+00:04:17.740 --> 00:04:18.780
+Isso é mega importante.
+
+88
+00:04:18.920 --> 00:04:20.380
+Por que o que acontece no nosso caso?
+
+89
+00:04:20.380 --> 00:04:28.400
+A gente cria o vídeo, daí a gente espera o ID retornar do servidor, e aí a gente já
+
+90
+00:04:28.400 --> 00:04:35.420
+adicionou os itens lá na nossa fila, e com esse ID é que a gente quer que agora que eu tenho ID,
+
+91
+00:04:35.420 --> 00:04:41.180
+eu vou tentar fazer o upload desses itens. E é importante para a gente filtrar, porque pode ser
+
+92
+00:04:41.180 --> 00:04:46.980
+que um desses uploads dê errado. Por ele dar errado, eu quero deixar bem claro, bem fácil de testar.
+
+93
+00:04:47.080 --> 00:04:50.660
+Olha, eu quero a função de adicionar e remover itens da minha lista
+
+94
+00:04:50.660 --> 00:04:55.480
+totalmente separada do efeito colateral que é fazer o upload de fato.
+
+95
+00:04:56.440 --> 00:04:57.880
+E como é que você faria isso, Victor?
+
+96
+00:04:58.400 --> 00:05:01.300
+Então, para isso que vem o conceito do middleware.
+
+97
+00:05:01.660 --> 00:05:03.180
+Então, olha só. Vamos aqui.
+
+98
+00:05:04.040 --> 00:05:25.120
+Esse seria o middleware, tá certo? Ele, como eu falei para vocês, ele vai ficar aqui na frente das minhas ações. Então toda ação, quando eu disparar uma action, né, vou disparar uma action aqui, eu tenho, ela vai passar por dentro do meu middleware, né? Dentro do meu middleware, eu posso, eu faço uma verificação, essa é a ação que eu estou esperando? Sim ou não?
+
+99
+00:05:25.280 --> 00:05:28.760
+Se sim, eu posso parar o fluxo dessa alteração.
+
+100
+00:05:29.400 --> 00:05:31.120
+Eu posso disparar outra action.
+
+101
+00:05:31.540 --> 00:05:33.500
+Eu posso atualizar a minha store diretamente.
+
+102
+00:05:33.600 --> 00:05:34.540
+Eu posso fazer várias coisas.
+
+103
+00:05:35.420 --> 00:05:37.580
+E eu posso simplesmente dizer, não, beleza.
+
+104
+00:05:38.080 --> 00:05:40.360
+Esse add files, deixa ele fazer o que ele está fazendo.
+
+105
+00:05:40.440 --> 00:05:42.280
+Eu vou puxar aqui uma informação dele.
+
+106
+00:05:43.060 --> 00:05:44.280
+E no meio tempo eu vou fazer outra coisa.
+
+107
+00:05:46.020 --> 00:05:47.960
+Então, uma das ideias que a gente pode ter, uma das maneiras de fazer
+
+108
+00:05:47.960 --> 00:05:49.340
+porque existe em várias maneiras, tá?
+
+109
+00:05:50.000 --> 00:05:51.640
+É justamente
+
+110
+00:05:51.640 --> 00:05:53.740
+adicionar um middleware para que quando eu
+
+111
+00:05:53.740 --> 00:05:55.680
+disparar uma ação, seja
+
+112
+00:05:55.680 --> 00:05:58.160
+add files, seja adicionar
+
+113
+00:05:58.160 --> 00:05:59.980
+upload, seja startar
+
+114
+00:05:59.980 --> 00:06:02.060
+o upload, nós poderíamos vir aqui
+
+115
+00:06:02.060 --> 00:06:06.000
+filtrar essa ação e olha, toda vez que essa ação for disparada
+
+116
+00:06:06.000 --> 00:06:08.040
+eu vou aqui disparar uma outra action
+
+117
+00:06:08.040 --> 00:06:09.880
+ou eu posso chamar diretamente aqui
+
+118
+00:06:09.880 --> 00:06:11.500
+o meu tank
+
+119
+00:06:11.500 --> 00:06:13.900
+essa action pode
+
+120
+00:06:13.900 --> 00:06:15.960
+ser disparada aqui, por exemplo, no caso
+
+121
+00:06:15.960 --> 00:06:17.840
+do Redux a gente tem os tanks, então
+
+122
+00:06:17.840 --> 00:06:19.540
+eu vou disparar aqui quando eu
+
+123
+00:06:19.540 --> 00:06:20.820
+criar uma
+
+124
+00:06:20.820 --> 00:06:23.900
+action com addFiles, eu vou ter
+
+125
+00:06:23.900 --> 00:06:26.040
+uma outra ação sendo disparada pelo meu middleware,
+
+126
+00:06:26.160 --> 00:06:27.180
+chamado startUpload,
+
+127
+00:06:27.640 --> 00:06:28.720
+ela vai chamar o meu service,
+
+128
+00:06:29.200 --> 00:06:30.440
+ela vai lidar com o back-end,
+
+129
+00:06:30.560 --> 00:06:32.560
+e quando o back-end retornar do meu service,
+
+130
+00:06:33.040 --> 00:06:35.540
+vai ter outra ação aqui que vai ser disparada, tá?
+
+131
+00:06:35.600 --> 00:06:37.460
+Eu nem coloquei aqui no gráfico pra não complicar muito,
+
+132
+00:06:38.040 --> 00:06:39.800
+mas que vai também atualizar o meu reducer,
+
+133
+00:06:45.340 --> 00:06:46.060
+e aí sim a gente vai ter um novo estado sendo criado e a nossa interface vai representar.
+
+134
+00:06:49.420 --> 00:06:49.600
+E por que eu estou dedicando aula inteira para explicar os midwares?
+
+135
+00:06:50.680 --> 00:06:51.200
+Porque tem muita confusão.
+
+136
+00:06:55.980 --> 00:06:58.700
+Tem muita gente que pensa, inclusive, que o Redux, por ele ter pregado muito, que a gente não podia ter efeitos colaterais,
+
+137
+00:06:58.780 --> 00:07:01.480
+muita gente achava que a única forma de fazer request, por exemplo,
+
+138
+00:07:01.800 --> 00:07:04.340
+era usando algumas libs como o Saga.
+
+139
+00:07:07.820 --> 00:07:15.320
+O Saga é um dos frameworks que eu acho que foi uma das libs, na verdade, com o Redux, que ela ficou muito popular, mas ela ficou muito utilizada sem necessidade.
+
+140
+00:07:16.380 --> 00:07:28.440
+Então, para você fazer o side effect, você não precisa do Saga de forma nenhuma, tá? O Saga é uma lib muito legal, muito boa, e tem sim um momento certo pra utilizar,
+
+141
+00:07:28.920 --> 00:07:33.760
+mas o problema é que ela traz, por exemplo, vários conceitos que ainda não estão muito bem solidificados
+
+142
+00:07:33.760 --> 00:07:35.860
+dentro do JavaScript, né? Como generators, né?
+
+143
+00:07:35.860 --> 00:07:46.800
+Você tem essas funções aqui com asterisco, por exemplo, e essa, vamos dizer assim, essa linguagem diferente aqui com yield e com take every
+
+144
+00:07:46.800 --> 00:07:48.680
+e esse tipo de
+
+145
+00:07:48.680 --> 00:07:50.380
+sintaxe
+
+146
+00:07:50.380 --> 00:07:52.540
+que não é muito comum você ver em projetos
+
+147
+00:07:52.540 --> 00:07:54.420
+por quê? Porque ele
+
+148
+00:07:54.420 --> 00:07:55.920
+usa dessas
+
+149
+00:07:55.920 --> 00:07:58.520
+vamos dizer assim, dessas características
+
+150
+00:07:58.520 --> 00:08:00.340
+para criar ali uma forma
+
+151
+00:08:00.340 --> 00:08:02.320
+de você chamar
+
+152
+00:08:02.320 --> 00:08:04.120
+alguns efeitos colaterais sem
+
+153
+00:08:04.120 --> 00:08:05.460
+perder imutabilidade, só que aí a gente entra num problema que a gente acaba forma de você chamar alguns efeitos colaterais sem perder
+
+154
+00:08:05.460 --> 00:08:08.040
+imutabilidade. Só que aí a gente entra num problema que a
+
+155
+00:08:08.040 --> 00:08:10.200
+gente acaba complicando demais o projeto. Então é muito
+
+156
+00:08:10.200 --> 00:08:12.600
+importante a gente entender o porquê, porque aí você vai
+
+157
+00:08:12.600 --> 00:08:14.820
+saber exatamente qual o momento de usar sagas, qual o momento
+
+158
+00:08:14.820 --> 00:08:17.700
+de usar Redux e agora, né? Eu diria que a gente não tem
+
+159
+00:08:17.700 --> 00:08:20.160
+precisão nenhuma de usar sagas nunca mais, porque a gente tem
+
+160
+00:08:20.160 --> 00:08:26.000
+o Redux Toolkit e dentro do Toolkit a gente tem ainda mais possibilidades
+
+161
+00:08:26.540 --> 00:08:28.120
+ali. A gente tem APIs
+
+162
+00:08:28.120 --> 00:08:30.180
+que vão nos ajudar a substituir 100%
+
+163
+00:08:30.180 --> 00:08:32.100
+qualquer coisa que você pudesse fazer com o Saga.
+
+164
+00:08:32.860 --> 00:08:33.960
+Então, para finalizar, eu queria
+
+165
+00:08:33.960 --> 00:08:35.660
+mostrar um exemplo muito simples
+
+166
+00:08:35.660 --> 00:08:37.660
+de um Midware.
+
+167
+00:08:37.920 --> 00:08:39.300
+Então, aqui já tem ele criado.
+
+168
+00:08:39.740 --> 00:08:41.960
+Um Midware nada mais é do que uma função e eu criei
+
+169
+00:08:41.960 --> 00:08:43.520
+essa função chamada Logger aqui.
+
+170
+00:08:44.180 --> 00:08:46.040
+O que ela vai fazer? Ela
+
+171
+00:08:46.040 --> 00:08:48.020
+ela está sendo
+
+172
+00:08:48.020 --> 00:08:49.760
+chamada com o que a gente chama de currying.
+
+173
+00:08:50.440 --> 00:08:52.080
+Currying é outro conceito muito importante
+
+174
+00:08:52.080 --> 00:08:53.640
+principalmente na programação funcional
+
+175
+00:08:53.640 --> 00:08:56.100
+onde uma função, ela vai retornar
+
+176
+00:08:56.100 --> 00:08:57.800
+uma outra função com
+
+177
+00:08:57.800 --> 00:08:59.900
+alguns parâmetros a mais. Então aqui
+
+178
+00:08:59.900 --> 00:09:01.920
+a gente primeiro tem a primeira função sendo a
+
+179
+00:09:01.920 --> 00:09:05.600
+store, que ela vai me retornar a minha próxima ação.
+
+180
+00:09:06.600 --> 00:09:10.120
+E aqui ela vai me retornar a action na qual ela foi chamada.
+
+181
+00:09:10.120 --> 00:09:17.200
+Então, esse midware aqui simplesmente funcionaria para o nosso Redux DevTools.
+
+182
+00:09:17.740 --> 00:09:22.280
+Então, aqui cada ação que eu estivesse disparando dentro do meu Redux,
+
+183
+00:09:22.600 --> 00:09:24.120
+ela teria um log.
+
+184
+00:09:24.520 --> 00:09:25.900
+E esse seria o resultado aqui
+
+185
+00:09:25.900 --> 00:09:28.140
+ele mostra pra gente como é que
+
+186
+00:09:28.140 --> 00:09:30.080
+esse middleware é criado
+
+187
+00:09:30.080 --> 00:09:31.920
+então ele tá só logando aqui no console
+
+188
+00:09:31.920 --> 00:09:34.040
+e basicamente pra cada ação
+
+189
+00:09:34.040 --> 00:09:35.980
+a gente teria ali
+
+190
+00:09:35.980 --> 00:09:37.880
+uma descrição do que essa ação foi
+
+191
+00:09:37.880 --> 00:09:40.280
+foi disparada, por quem
+
+192
+00:09:40.280 --> 00:09:41.940
+qual é o estado
+
+193
+00:09:41.940 --> 00:09:43.740
+da story, então vocês veem aqui que
+
+194
+00:09:43.740 --> 00:09:46.040
+poucas linhas, se eu tirar até os consoles aqui
+
+195
+00:09:46.040 --> 00:09:48.140
+Vocês vão ver que nada mais é do que
+
+196
+00:09:48.140 --> 00:09:50.280
+Só uma função belíssima
+
+197
+00:09:50.280 --> 00:09:51.320
+Que ela vai
+
+198
+00:09:51.320 --> 00:09:53.660
+Não está fazendo distinção nenhuma
+
+199
+00:09:53.660 --> 00:09:55.600
+Ela está recebendo todos os tipos de ações
+
+200
+00:09:55.600 --> 00:09:58.560
+E ela está imprimindo no console
+
+201
+00:09:58.560 --> 00:09:59.220
+O que eu quero
+
+202
+00:09:59.220 --> 00:10:01.540
+Então é isso galera
+
+203
+00:10:01.540 --> 00:10:03.760
+Essa é uma explicação
+
+204
+00:10:03.760 --> 00:10:06.820
+Legal sobre o que são os midwares
+
+205
+00:10:06.820 --> 00:10:08.540
+E na próxima aula a gente vai ver
+
+206
+00:10:08.540 --> 00:10:10.500
+Isso dentro de um API um pouco diferente
+
+207
+00:10:10.500 --> 00:10:12.340
+No Redux 2
+
+208
+00:10:12.340 --> 00:10:13.420
+Kit
+
+209
+00:10:13.420 --> 00:10:16.540
+E aí com isso a gente já vai finalizar
+
+210
+00:10:16.540 --> 00:10:17.980
+Aqui a parte de upload
+
+211
+00:10:17.980 --> 00:10:19.980
+Pelo menos de funcionalidade e a gente consegue
+
+212
+00:10:19.980 --> 00:10:21.840
+Entrar em âmbito de teste, melhorar UI
+
+213
+00:10:21.840 --> 00:10:24.340
+E aí finalmente finalizar essa parte
+
+214
+00:10:24.340 --> 00:10:25.660
+Para a parte de autenticação, beleza?
+
+215
+00:10:26.120 --> 00:10:27.880
+Então eu espero que você tenha gostado, se você
+
+216
+00:10:27.880 --> 00:10:29.960
+ficou com alguma dúvida, me manda, a sua dúvida
+
+217
+00:10:29.960 --> 00:10:31.980
+é muito importante para todos nós, tá certo?
+
+218
+00:10:32.480 --> 00:10:33.920
+Me adicione em todas as redes sociais,
+
+219
+00:10:34.080 --> 00:10:35.840
+é VitorMLNK em todas elas,
+
+220
+00:10:36.080 --> 00:10:38.020
+eu vou ficando por aqui e eu vejo você no próximo.
+
+221
+00:10:38.500 --> 00:10:38.860
+Até mais.
+

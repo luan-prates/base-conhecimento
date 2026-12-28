@@ -1,0 +1,454 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.920
+Olá, sejam todos muito bem vindos a mais uma aula. E na aula de hoje a gente vai criar
+
+2
+00:00:06.920 --> 00:00:13.400
+a pastinha e a estrutura sandbox. A gente já mexeu na aplicação, ela já está suportando
+
+3
+00:00:13.400 --> 00:00:19.240
+o profile sandbox. Agora a gente vai criar a estrutura de docker sandbox pra já ficar
+
+4
+00:00:19.240 --> 00:00:24.280
+um pouco mais estruturado pra quando a gente vier no próximo módulo com a Elastic Stack.
+
+5
+00:00:24.280 --> 00:00:35.160
+Então, vamos lá. Eu vou criar aqui uma pastinha nova chamada sandbox. Nela eu vou criar uma
+
+6
+00:00:35.160 --> 00:00:49.280
+outra pastinha chamada app. No gitignore a gente vai adicionar aqui um cara novo chamado
+
+7
+00:00:49.280 --> 00:01:04.080
+sandbox.docker. Por que? Porque nesse .docker aqui a gente vai deixar todos os volumes persistentes,
+
+8
+00:01:04.080 --> 00:01:08.880
+ou seja, aquilo que mesmo quando eu destruir o container esse cara vai estar aqui com o
+
+9
+00:01:08.880 --> 00:01:14.920
+volume e não vai ser destruído junto. Depois de mexer no gitignore a gente precisa adicionar
+
+10
+00:01:14.920 --> 00:01:26.080
+um novo arquivinho, vamos deixar aqui a file mesmo, que é .dockerignore. Deixa eu só confirmar
+
+11
+00:01:26.080 --> 00:01:33.120
+se é esse o nome mesmo. Dockerignore, é isso mesmo, dockerignore. E aí nesse cara
+
+12
+00:01:33.120 --> 00:01:39.400
+a gente vai colocar a mesma coisa aqui que é sandbox.docker. O que é esse arquivinho
+
+13
+00:01:39.400 --> 00:01:46.200
+aqui do dockerignore? É pra que quando a gente estiver dentro de algum, buildando alguma
+
+14
+00:01:46.200 --> 00:01:52.560
+imagem e tiver aquele copy, pra copiar todas as pastas pra dentro da imagem do docker,
+
+15
+00:01:52.560 --> 00:01:57.840
+ele vai ler esse cara e vai ignorar esses arquivos que estão aqui dentro. Então, eu
+
+16
+00:01:57.840 --> 00:02:03.520
+não quero que faça copy do que está dentro do .docker. Por que? Porque ele pode causar
+
+17
+00:02:03.520 --> 00:02:08.680
+um tipo de dependência cíclica, porque ele é um volume que está dentro do docker que
+
+18
+00:02:08.680 --> 00:02:14.600
+vai ter o contexto. Então, a gente precisa ignorar esse carinha aqui. Uma outra abordagem
+
+19
+00:02:14.600 --> 00:02:19.320
+obviamente é você não manter esses arquivos de cache, de persistência dentro aqui da
+
+20
+00:02:19.320 --> 00:02:29.000
+pasta. Você vai manter em algum outro lugar, mas fica a caráter, a critério de vocês
+
+21
+00:02:29.000 --> 00:02:35.120
+por hora a gente vai manter aqui mesmo. Então, beleza. Criamos aqui o nosso .app e o que
+
+22
+00:02:35.120 --> 00:02:41.600
+eu vou fazer? Eu vou mover esse cara aqui pra dentro do .app. Então, agora ele vai
+
+23
+00:02:41.600 --> 00:02:48.960
+ter um docker.compose aí dentro e não mais aqui fora. A gente já tem aqui o nosso admin
+
+24
+00:02:48.960 --> 00:03:01.360
+mysql, ok, rabbit e o qcloak. Eu vou aproveitar e a gente já vai fazer a configuração do
+
+25
+00:03:01.360 --> 00:03:14.480
+volume do qcloak e do mysql também. Então, eu vou copiar aqui pra não acontecer de não
+
+26
+00:03:14.480 --> 00:03:19.400
+copiar alguma coisa errada. Então, é mais fácil vocês também. Recomendo que vocês
+
+27
+00:03:19.400 --> 00:03:27.600
+copiem, tá? Que vocês copiem assim como eu, do lado do github, que eu vou comitar
+
+28
+00:03:27.600 --> 00:03:33.840
+esse código aqui pra não ter erro. Mas, de qualquer forma, é simples. O volume saindo
+
+29
+00:03:33.840 --> 00:03:40.600
+da pasta qcloak, que ele tá dentro do .app, vai sair, vai ter a pontinha do docker aqui.
+
+30
+00:03:40.600 --> 00:03:48.480
+A gente até pode já criar essa pasta, na verdade. Acho que talvez fique melhor pra
+
+31
+00:03:48.480 --> 00:03:52.160
+vocês visualizarem. Então, vamos criar essa pastinha. A gente vai usar o bash pra criar
+
+32
+00:03:52.160 --> 00:04:07.680
+essa pasta. ls cd sandbox-mkdir-m777.docker. A gente já vai criar essa pasta com permissão
+
+33
+00:04:07.680 --> 00:04:14.400
+pra que todo mundo possa ter escrita e leitura. E aí, se a gente for aqui, o .docker, ele
+
+34
+00:04:14.400 --> 00:04:20.360
+tá excluído nos git da vida. Então, ele vai sair, vai encontrar esse .docker e vai
+
+35
+00:04:20.360 --> 00:04:26.640
+criar uma pasta .mysql pra ter a persistência do que tá dentro desse container. Simples
+
+36
+00:04:26.640 --> 00:04:32.960
+assim. Uma coisa importante a gente colocar aqui também é o seguinte. Uma outra propriedade
+
+37
+00:04:32.960 --> 00:04:44.160
+aqui que eu também recomendo vocês copiarem, é .mysql-host. Aqui tá como environment,
+
+38
+00:04:44.160 --> 00:04:57.480
+vamos mudar, deixar tudo com o mesmo padrãozinho. Aí, beleza. Então, .mysql-root-host. Por
+
+39
+00:04:57.480 --> 00:05:04.280
+que eu tô colocando isso aqui? Porque conforme a gente vai mudar, por padrão, na verdade,
+
+40
+00:05:04.280 --> 00:05:10.840
+o .mysql configura pra ser conectado aqui, quando a gente tá subindo a imagem, como
+
+41
+00:05:10.840 --> 00:05:16.760
+localhost. Então, quando a gente tá subindo a aplicação, fora do container do docker,
+
+42
+00:05:16.760 --> 00:05:25.000
+a gente vai utilizar localhost 2.3306 e se conectar ao mysql. Quando a gente subir a
+
+43
+00:05:25.000 --> 00:05:30.160
+aplicação aqui dentro do container, executar ela como um container do docker, a gente
+
+44
+00:05:30.160 --> 00:05:37.640
+não vai se referenciar a localhost 3.306, a gente vai se referenciar a mysql 2.3306,
+
+45
+00:05:37.640 --> 00:05:43.920
+que faz parte da network, da rede do docker, e a gente vai se referir a esse cara aqui
+
+46
+00:05:43.920 --> 00:05:49.080
+como mysql. E se referindo essa forma, o mysql vai negar essa conexão porque ele não vai
+
+47
+00:05:49.080 --> 00:05:53.680
+saber, não vai permitir esse host que ele tá usando. Então, por isso que a gente tem
+
+48
+00:05:53.680 --> 00:05:57.800
+que colocar aqui, root-host, esse cara é como se fosse um wildcard, ele vai permitir
+
+49
+00:05:57.800 --> 00:06:05.240
+qualquer host, localhost, mysql, então é por isso que é interessante a gente colocar
+
+50
+00:06:05.240 --> 00:06:12.160
+isso aqui. Onde mais a gente pode colocar persistência? Aqui no QCloak. Então, aqui
+
+51
+00:06:12.160 --> 00:06:17.280
+no QCloak, eu já vou colocar aqui também o volume, pra evitar que a gente fique toda
+
+52
+00:06:17.280 --> 00:06:29.320
+hora, e só por toque, deixa eu trazer esse volume aqui pra cima, pra baixo das portas,
+
+53
+00:06:29.320 --> 00:06:33.640
+pra evitar que a gente tenha que ficar configurando o QCloak toda hora, é mais fácil a gente
+
+54
+00:06:33.640 --> 00:06:37.080
+já fazer isso aqui. A gente faz esse volume e a gente não vai ficar configurando o QCloak
+
+55
+00:06:37.080 --> 00:06:41.000
+toda hora, e também não precisa configurar o mysql ou o postgspread, a gente só faz
+
+56
+00:06:41.000 --> 00:06:54.240
+o volume do h2 aqui e tá tudo bem. É importante, eu vou criar aqui um arquivo chamado run.sh
+
+57
+00:06:54.240 --> 00:07:00.200
+pra facilitar, porque alguns desses containers com a parte de persistência, ele precisa
+
+58
+00:07:00.200 --> 00:07:08.120
+criar a pastinha com permissão geral, pra que todo mundo possa editar, pra evitar que
+
+59
+00:07:08.120 --> 00:07:14.480
+você tenha dor de cabeça com o volume. Eu tive muito isso aqui na hora de criar, tive
+
+60
+00:07:14.480 --> 00:07:18.400
+muito esse problema na hora de criar aqui os volumes, por exemplo, se eu não definir
+
+61
+00:07:18.400 --> 00:07:23.320
+a pasta antes aqui pro QCloak, ele tava dando um problema de permissão na hora de fazer
+
+62
+00:07:23.320 --> 00:07:27.840
+o bind, então já recomendo que você faça isso aqui também. Eu vou criar esse arquivinho
+
+63
+00:07:27.840 --> 00:07:35.600
+como sendo um script em bash, mas se você for executar no PowerShell, você precisaria
+
+64
+00:07:35.600 --> 00:07:40.000
+ajustar, mas usando o WSL você consegue usar aqui também. Então o que a gente precisa
+
+65
+00:07:40.000 --> 00:07:53.800
+basicamente aqui ó, passo 1 aqui é criar as pastas com permissões. Então mkdir menos
+
+66
+00:07:53.800 --> 00:08:05.600
+m777.docker, e a gente vai ter que estar dentro do sandbox pra executar, então .docker,
+
+67
+00:08:05.600 --> 00:08:17.480
+vou duplicar aqui e vou criar .docker barra QCloak. É basicamente essa daqui. O do mysql
+
+68
+00:08:17.480 --> 00:08:21.880
+não precisa, o do mysql não cria com 777 igual eu tô fazendo aqui, porque senão ele
+
+69
+00:08:21.880 --> 00:08:26.520
+vai reclamar porque tá permissão aberta demais. O mysql é do contra. Então a gente
+
+70
+00:08:26.520 --> 00:08:33.560
+precisa desse cara. Depois a gente vai alterar esse script aqui também pra suportar mais
+
+71
+00:08:33.560 --> 00:08:39.040
+coisas, principalmente quando a gente implementar esse tech lk. Combinado? E aí a gente pode
+
+72
+00:08:39.040 --> 00:08:51.200
+basicamente aqui ó, docker compose up menos d, e aí antes do up aqui, menos f, app barra
+
+73
+00:08:51.200 --> 00:09:11.760
+.docker compose.yaml. E aí a gente pode dar aqui ó, echo rodando msql.txt. Beleza, e aí a gente dá um sleep aqui.
+
+74
+00:09:11.760 --> 00:09:21.720
+Vamos lá aqui no bash de novo, a gente tá em sandbox, então a gente vai executar aqui
+
+75
+00:09:21.720 --> 00:09:31.240
+xmod mais x run.sh pra que a gente possa basicamente fazer a execução aqui. Deixa eu só ver
+
+76
+00:09:31.240 --> 00:09:39.960
+se eu tenho o docker ps, deixa eu excluir na mão esses caras aqui ó, vamos excluir
+
+77
+00:09:39.960 --> 00:09:50.120
+aqui ó, delete forever, legal. Agora a gente vai basicamente run.sh, ele vai falar que
+
+78
+00:09:50.120 --> 00:09:55.120
+.docker já existe, ele vai falar isso com frequência porque .docker já existe e o
+
+79
+00:09:55.120 --> 00:10:08.120
+.docker.barraqcloak também já vai existir. Inicializando os containers. Ok, vamos ver.
+
+80
+00:10:08.120 --> 00:10:22.120
+.docker ps. Beleza, já tá 20 segundos up tanto o wrapped quanto o qcloak quanto o mysql.
+
+81
+00:10:22.120 --> 00:10:33.120
+Vamos lá agora no navegador pra ver se tá funcionando esses carinhas mesmo, deixa eu
+
+82
+00:10:33.120 --> 00:10:48.120
+colocar aqui ó. Centralizar aqui na tela pra ficar bom pra vocês. Legal, então a gente
+
+83
+00:10:48.120 --> 00:10:57.120
+vier em localhost 8443, ele vai tá aqui. Por enquanto eu não tenho nada configurado
+
+84
+00:10:57.120 --> 00:11:01.120
+porque eu acabei de subir o container, então eu vou configurar tudo de novo, não aqui
+
+85
+00:11:01.120 --> 00:11:07.120
+live né, vou configurar off pra já ficar pronto pra próxima aula. Localhost, que mais
+
+86
+00:11:07.120 --> 00:11:16.120
+era 15.427 era isso? O do wrapped? Não, acho que não é isso não, deixa eu conferir aqui.
+
+87
+00:11:16.120 --> 00:11:26.120
+Wrapped 15.672. Wrapped também aqui tá funcionando e o mysql aqui tá fora. Então vamos fazer
+
+88
+00:11:26.120 --> 00:11:31.120
+o seguinte ó, vamos rodar a aplicação, só que a gente vai rodar ela com o scope
+
+89
+00:11:31.120 --> 00:12:00.120
+com o scope sandbox. Vamos aqui ó, string profiles active, sandbox. E vamos rodar a
+
+90
+00:12:00.120 --> 00:12:12.120
+aplicaçãozinha aqui pra ver se ele vai executar bonitamente. Beleza, buildando, starting com
+
+91
+00:12:12.120 --> 00:12:22.120
+o profile. Beleza, iniciou a aplicação, iniciou a preparação de box, opa, criou a conexão
+
+92
+00:12:22.120 --> 00:12:32.120
+com o wrapped, criou a conexão com o mysql e ok. Perfeito, então tá bonito. Vamos fazer o
+
+93
+00:12:32.120 --> 00:12:39.120
+seguinte, vamos ver aqui ó, na verdade ao invés de usar aqui vamos lá no nosso bashzão.
+
+94
+00:12:39.120 --> 00:12:50.120
+Vamos voltar para o passo inicial, vamos fazer a migração, ponto, barra, gradle, flyway,
+
+95
+00:12:50.120 --> 00:12:55.120
+migrate, porque eu acho que ele tá com um probleminha e a gente precisa, é exatamente como eu
+
+96
+00:12:55.120 --> 00:13:00.120
+confiava. Ele tá com esse probleminha de no database found to handle, por quê? Porque na nova
+
+97
+00:13:00.120 --> 00:13:10.120
+versão do, desde quando a gente atualizou o nosso querido, as nossas queridas dependências,
+
+98
+00:13:10.120 --> 00:13:16.120
+principalmente o flyway, nessa nova versão a gente precisa declarar aqui em cima um build script.
+
+99
+00:13:16.120 --> 00:13:24.120
+Deixa eu pegar aqui o build script pra não ter erro também. A gente precisa basicamente disso aqui.
+
+100
+00:13:24.120 --> 00:13:32.120
+Beleza, então build script, a gente já tá declarando aqui a versão do flyway, tá vendo?
+
+101
+00:13:32.120 --> 00:13:38.120
+É a mesma versão aqui em cima, a gente só precisa declarar aqui o mysql aqui também, e não só
+
+102
+00:13:38.120 --> 00:13:46.120
+aqui embaixo. E aí com esse build script ele vai ter acesso ao mysql e vai conseguir fazer
+
+103
+00:13:46.120 --> 00:13:54.120
+introspecção e se conectar com o banco de dados a partir do bash. Então, se a gente vir aqui de novo
+
+104
+00:13:54.120 --> 00:13:58.120
+e flyway migrate, deixa eu ver só esperar buildar aqui.
+
+105
+00:13:58.120 --> 00:14:04.120
+Deixa eu só ver se finaliza isso aqui antes.
+
+106
+00:14:08.120 --> 00:14:10.120
+E aí a gente já...
+
+107
+00:14:16.120 --> 00:14:20.120
+Beleza, me ligou com sucesso. Então agora já não tem mais aquele erro de no database found.
+
+108
+00:14:20.120 --> 00:14:24.120
+Então já aproveitando e corrigindo o erro com vocês ao vivo.
+
+109
+00:14:24.120 --> 00:14:30.120
+Então é isso galera, a gente já começou um pouquinho aqui com a estruturação do nosso sandbox, tá vendo?
+
+110
+00:14:30.120 --> 00:14:40.120
+A gente já tá com a nossa pastinha app aqui, com o docker compose da aplicação, a gente já tem o bind aqui
+
+111
+00:14:40.120 --> 00:14:48.120
+com o mysql e com o keycloak. Esses caras eles não estão sendo comitados, porque a gente já
+
+112
+00:14:48.120 --> 00:14:58.120
+colocou o docker ignore e também não estão sendo listos pelo docker. Então tá bem isoladinho aqui.
+
+113
+00:14:58.120 --> 00:15:04.120
+Bacana? Então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

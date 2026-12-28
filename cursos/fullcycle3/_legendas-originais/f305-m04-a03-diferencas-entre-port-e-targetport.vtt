@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.040
+Bom pessoal, antes de a gente seguir para o nosso próximo serviço, eu quero passar um
+
+2
+00:00:04.040 --> 00:00:09.120
+detalhe aqui muito importante pra vocês. Até agora o que a gente fez no
+
+3
+00:00:09.120 --> 00:00:15.200
+final das contas foi o seguinte, nós fomos aqui no nosso serviço, a gente
+
+4
+00:00:15.200 --> 00:00:20.400
+mandou ele cair em uma porta 80, a porta 80 é a porta que a nossa aplicação está
+
+5
+00:00:20.400 --> 00:00:26.240
+sendo liberada. Mas e quando nós temos uma aplicação mais rebelde e essa
+
+6
+00:00:26.240 --> 00:00:32.480
+aplicação rebelde aqui, ela roda na porta 8000. Mas eu quero que quando
+
+7
+00:00:32.480 --> 00:00:38.520
+alguém acesse o meu serviço, ela acesse pela porta 80.
+
+8
+00:00:38.520 --> 00:00:44.120
+Como que isso é possível? Então entendam que existem duas coisas diferentes,
+
+9
+00:00:44.120 --> 00:00:50.840
+uma coisa é o meu serviço, outra coisa é o meu container. Eu posso acessar o meu
+
+10
+00:00:50.840 --> 00:00:56.400
+serviço para a porta 80 e quando eu acessar esse serviço, esse serviço vai me
+
+11
+00:00:56.400 --> 00:01:01.520
+apontar para a porta 8000 do meu container.
+
+12
+00:01:01.520 --> 00:01:05.760
+Então são duas coisas diferentes aqui nesse caso.
+
+13
+00:01:05.760 --> 00:01:12.040
+Então aqui, só pra você saber, eu já gerei uma versão 3 aqui e essa versão 3
+
+14
+00:01:12.040 --> 00:01:15.440
+já está rodando com a porta 8000, não mais com a porta 80.
+
+15
+00:01:15.440 --> 00:01:20.160
+Então agora se eu for aqui no meu cluster e mudar e deixar a porta 80, o
+
+16
+00:01:20.160 --> 00:01:23.960
+que vai acontecer? Provavelmente a gente vai ter um erro,
+
+17
+00:01:23.960 --> 00:01:29.280
+porque a gente vai acessar o serviço para a porta 80 e ele vai
+
+18
+00:01:29.280 --> 00:01:35.240
+tentar redirecionar o tráfego para a porta 80 do meu container, que não tem
+
+19
+00:01:35.240 --> 00:01:39.400
+nada funcionando. Vamos tentar fazer isso para ver esse erro acontecendo?
+
+20
+00:01:39.400 --> 00:01:46.160
+Vamos! Porém eu vou ter que dar um port forward, eu vou colocar a porta
+
+21
+00:01:46.520 --> 00:01:52.000
+eu vou fazer diferente, port
+
+22
+00:01:55.480 --> 00:02:01.520
+port traço forward, eu vou fazer o seguinte então, eu vou fazer que quando eu
+
+23
+00:02:01.520 --> 00:02:07.000
+acessar a porta, só para não misturar, a porta 9000 da minha máquina, ele vai
+
+24
+00:02:07.000 --> 00:02:13.440
+acessar o meu serviço, o go service na porta 80, só pra você saber, quando
+
+25
+00:02:13.440 --> 00:02:18.480
+acessar a porta 9000 do meu computador, ele vai mandar para a porta 80 do meu
+
+26
+00:02:18.480 --> 00:02:25.920
+serviço, vou dar um enter e está aqui, se eu chegar agora aqui e acessar
+
+27
+00:02:25.920 --> 00:02:34.920
+a minha porta 9000, eu vou colocar aqui a porta 9000, ele vai me
+
+28
+00:02:34.920 --> 00:02:42.040
+mandar para a porta 80 do meu serviço, porém o que acontece? A porta 80 do meu
+
+29
+00:02:42.040 --> 00:02:50.960
+serviço está apontando para a porta 80 do meu container, e a porta 80 do meu
+
+30
+00:02:50.960 --> 00:02:56.600
+container não existe, por quê? Porque o meu container está rodando na porta 8000.
+
+31
+00:02:56.600 --> 00:03:02.560
+Como que eu resolvo esse problema? Poder acessar um serviço na porta 80 e fazer
+
+32
+00:03:02.560 --> 00:03:06.680
+com que o meu serviço redirecione para a porta que eu queira dentro do meu
+
+33
+00:03:06.680 --> 00:03:13.160
+container, e é pra isso que nós temos algo que a gente chama de target port, o
+
+34
+00:03:13.160 --> 00:03:19.640
+target port é a porta do nosso container, então todas as vezes que eu acessar o
+
+35
+00:03:19.640 --> 00:03:25.520
+meu serviço na porta 80, ele vai redirecionar para a porta 8000 do meu
+
+36
+00:03:25.520 --> 00:03:31.960
+container, quando eu não ponho nada, ele fala que o meu target port é igual a
+
+37
+00:03:31.960 --> 00:03:36.760
+minha porta, ok? Então por isso que agora eu estou setando ele aqui, então vou fazer o
+
+38
+00:03:36.760 --> 00:03:46.520
+seguinte, eu vou dar um kubectl apply "-f k8s service", e eu vou mudar esse
+
+39
+00:03:46.520 --> 00:03:54.040
+nosso serviço agora aqui, para o target port dele ser a porta 8000, legal?
+
+40
+00:03:54.040 --> 00:03:58.760
+Então vamos lá agora, vamos dar de novo um port forward, porta 9000, o que
+
+41
+00:03:58.760 --> 00:04:03.800
+acontece? Quando eu acessar a porta 9000 do computador, ele vai ter que apontar
+
+42
+00:04:03.800 --> 00:04:09.920
+para a porta 80 do meu serviço, e quando eu acessar a porta 80 do meu serviço,
+
+43
+00:04:09.920 --> 00:04:14.520
+ele vai me jogar para a porta 8000 do meu container, onde eu tenho a minha
+
+44
+00:04:14.520 --> 00:04:21.200
+aplicação, vamos lá, ele até atualizou o meu chrome aqui, então está funcionando,
+
+45
+00:04:21.200 --> 00:04:28.560
+então lembre-se galera, port e target port, port é a porta do serviço, não é a
+
+46
+00:04:28.560 --> 00:04:33.280
+porta do seu container, então eu posso criar um serviço na porta 443,
+
+47
+00:04:33.280 --> 00:04:38.920
+quando alguém acessa, eu escolho qual é a porta que aquele serviço vai acessar o
+
+48
+00:04:38.920 --> 00:04:46.080
+container, e essa porta é a chamada de target port, muita gente faz confusão com
+
+49
+00:04:46.080 --> 00:04:50.600
+isso, acaba não entendendo direito, então novamente eu vou explicar somente
+
+50
+00:04:50.920 --> 00:04:58.200
+para garantir, legal? Essa é a porta do meu serviço,
+
+51
+00:04:58.200 --> 00:05:05.280
+esse é a porta do meu container, eu acesso o meu serviço pela porta 80 e
+
+52
+00:05:05.280 --> 00:05:11.840
+ele me redireciona para a porta 8000 de qualquer um daqueles 10 pods que estão
+
+53
+00:05:11.840 --> 00:05:16.680
+rodando aqui pra mim, legal? Se você entender bem essa diferença, você nunca
+
+54
+00:05:16.720 --> 00:05:21.880
+mais vai ter dúvida em relação a esses pontos, isso aí sempre vai acontecer.
+
+55
+00:05:21.880 --> 00:05:25.760
+Agora no próximo vídeo eu quero passar algumas curiosidades para você, para a
+
+56
+00:05:25.760 --> 00:05:30.560
+gente navegar pela API do Kubernetes e ter um pouco mais desses detalhes,
+
+57
+00:05:30.560 --> 00:05:33.040
+vamos lá?
+

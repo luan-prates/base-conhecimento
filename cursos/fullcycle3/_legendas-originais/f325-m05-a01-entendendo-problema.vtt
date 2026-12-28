@@ -1,0 +1,190 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Bom pessoal, agora que a gente tem essa parte da transação funcionando, falta um
+
+2
+00:00:06.000 --> 00:00:11.400
+detalhe muito simples. Na realidade é um dos principais detalhes aqui que a gente
+
+3
+00:00:11.400 --> 00:00:17.400
+está fazendo, que no final das contas é o seguinte, aqui eu realmente realizo a
+
+4
+00:00:17.400 --> 00:00:23.840
+transação, porém, o que acontece? Eu não estou subtraindo o saldo de alguém e
+
+5
+00:00:23.840 --> 00:00:31.160
+adicionando algo nesse saldo aqui pra gente. Então nós temos que fazer esses
+
+6
+00:00:31.160 --> 00:00:37.520
+ajustes aqui, isso envolve mudanças em regra de negócio, mas também uma espécie
+
+7
+00:00:37.520 --> 00:00:42.560
+de uma atomicidade na hora que a gente vai executar toda essa transação. Por quê?
+
+8
+00:00:42.560 --> 00:00:48.240
+Porque aqui ele está apenas realizando uma transação no banco de dados. E quando
+
+9
+00:00:48.240 --> 00:00:54.640
+nós tivermos mais transações. Então vamos começar aos poucos aqui pra
+
+10
+00:00:54.640 --> 00:00:59.360
+gente começar a trabalhar. Olha só que interessante, se eu for aqui na minha
+
+11
+00:00:59.360 --> 00:01:04.640
+gateway e a gente chegar aqui nessa minha gateway, eu tenho a parte de
+
+12
+00:01:04.640 --> 00:01:12.040
+transaction, eu tenho uma criação de uma nova transaction. E está tudo ok com
+
+13
+00:01:12.040 --> 00:01:19.320
+isso, legal? Se a gente for na parte de account, legal? A gente pode salvar uma
+
+14
+00:01:19.320 --> 00:01:25.200
+account, a gente pode buscar uma account aqui, porém, o que nós precisamos
+
+15
+00:01:25.200 --> 00:01:31.200
+adicionar aqui nesse momento também é conseguir alterar o saldo dessa conta
+
+16
+00:01:31.200 --> 00:01:37.400
+aqui pra gente, legal? Então o que nós podemos fazer aqui nesse caso? Eu vou
+
+17
+00:01:37.400 --> 00:01:43.280
+trabalhar de uma forma bem tranquila, a gente vai fazer simplesmente a mudança
+
+18
+00:01:43.280 --> 00:01:48.500
+de saldo. E essa mudança de saldo, obviamente, ela vai estar atrelada a essa
+
+19
+00:01:48.500 --> 00:01:53.560
+nossa transação. Então olha só o que eu vou fazer para facilitar nossa vida, eu
+
+20
+00:01:53.560 --> 00:01:58.920
+vou criar um método aqui chamado update balance, e esse update balance ele vai
+
+21
+00:01:58.920 --> 00:02:04.740
+receber uma account, e com essa account a gente vai fazer essa nossa
+
+22
+00:02:04.780 --> 00:02:10.900
+mudança, legal? Então olha só que interessante agora aqui o que a gente vai
+
+23
+00:02:10.900 --> 00:02:16.380
+realizar. Se a gente for aqui no nosso, nessa parte de database, e a gente for
+
+24
+00:02:16.380 --> 00:02:23.020
+aqui em account, nessa parte aqui de account, no final das contas, nós vamos
+
+25
+00:02:23.020 --> 00:02:30.660
+simplesmente fazer essas mudanças que a gente está precisando fazer, tá? Então eu
+
+26
+00:02:30.660 --> 00:02:36.420
+tenho o find by ID e eu tenho o meu método save. Esse save aqui no final das
+
+27
+00:02:36.420 --> 00:02:43.180
+contas, o que ele está fazendo? Ele simplesmente está salvando o dado
+
+28
+00:02:43.180 --> 00:02:51.580
+atual da conta, criando então um novo registro. O que a gente quer aqui é um
+
+29
+00:02:51.580 --> 00:02:56.780
+pouco diferente, eu quero alterar o saldo do cara, legal? Então como que eu vou
+
+30
+00:02:56.780 --> 00:03:02.300
+fazer isso aqui? Eu simplesmente vou adicionar um novo método aqui, tá? Eu vou
+
+31
+00:03:02.300 --> 00:03:10.700
+colocar assim, funk a account DB, e eu vou colocar update balance, onde eu vou
+
+32
+00:03:10.700 --> 00:03:18.940
+receber uma account, entity.account, e um erro. Não vou olhar para o copilot aqui,
+
+33
+00:03:18.940 --> 00:03:24.180
+que ele está querendo me ajudar, mas eu quero pensar em outro ponto agora aqui
+
+34
+00:03:24.180 --> 00:03:29.460
+para mim. Como que eu vou fazer a alteração desse balance? Basicamente eu
+
+35
+00:03:29.460 --> 00:03:35.180
+vou executar uma alteração nesse banco de dados. Então eu vou fazer o seguinte,
+
+36
+00:03:35.180 --> 00:03:41.540
+stmt, vírgula erro, dois pontos igual, deixa eu dar um, vamos ver se o copilot
+
+37
+00:03:41.540 --> 00:03:47.060
+ele consegue me ajudar aqui. Eu tenho um prepare, onde eu dou um update, accounts,
+
+38
+00:03:47.060 --> 00:03:55.820
+set balance, e onde o account id é igual ao account id, que é o id da nossa
+
+39
+00:03:55.820 --> 00:04:02.020
+account. Se der algum problema, beleza, e agora eu dou um executar com o account
+
+40
+00:04:02.020 --> 00:04:08.140
+balance e com o id da nossa conta aqui. Isso aqui pra gente é importante, porque
+
+41
+00:04:08.140 --> 00:04:14.060
+a gente tem que efetuar essa mudança aqui pra gente, concordam comigo?
+
+42
+00:04:14.060 --> 00:04:19.900
+Então, uma vez que a gente já tem esse cara, se nós formos aqui na parte de
+
+43
+00:04:19.900 --> 00:04:26.900
+transação, nós temos que simplesmente fazer a mudança desse cara aqui no meio
+
+44
+00:04:26.900 --> 00:04:34.980
+da minha transação, ou seja, eu realizo a transação e depois mudo o balance das
+
+45
+00:04:34.980 --> 00:04:41.140
+minhas accounts aqui pra mim, legal? Porém, nós vamos começar a entrar num
+
+46
+00:04:41.140 --> 00:04:46.900
+problema, um problema de consistência de dados, e isso a gente vai ver no nosso
+
+47
+00:04:46.900 --> 00:04:50.580
+próximo vídeo. Vamos nessa!
+

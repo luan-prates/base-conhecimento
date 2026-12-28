@@ -1,0 +1,402 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.200
+Bom pessoal, no vídeo anterior a gente viu sobre métricas, a gente fez as primeiras
+
+2
+00:00:06.200 --> 00:00:08.480
+configurações do Prometheus sobre métricas.
+
+3
+00:00:08.480 --> 00:00:14.680
+Nesse vídeo a gente vai falar um pouco sobre logging, como que o Kong exporta o logging
+
+4
+00:00:14.680 --> 00:00:19.400
+dos requests para você fazer algum tipo de agregação.
+
+5
+00:00:19.400 --> 00:00:26.960
+E da mesma forma com que a gente trabalhou nas techs de métricas, a gente também fez
+
+6
+00:00:26.960 --> 00:00:33.720
+algumas alterações aqui para a gente conseguir colocar a nossa tech de observabilidade.
+
+7
+00:00:33.720 --> 00:00:38.760
+Na nossa tech de observabilidade basicamente a gente vai usar o Fluent Bits, que é uma
+
+8
+00:00:38.760 --> 00:00:45.800
+ferramenta que entrega logs, ela coleta de algum lugar, ela recebe de algum lugar e encaminha
+
+9
+00:00:45.800 --> 00:00:46.800
+para algum lugar.
+
+10
+00:00:46.800 --> 00:00:52.760
+Aqui tem o AlaskSearch, que é o nosso banco de dados dos nossos logs, o AlaskSearch permite
+
+11
+00:00:52.880 --> 00:01:00.880
+que a gente faça buscas bastante usando uma espécie de regular expression, usando likes,
+
+12
+00:01:00.880 --> 00:01:05.600
+enfim, é um banco de dados bem interessante para fazer esse tipo de atividade.
+
+13
+00:01:05.600 --> 00:01:14.600
+E por último o Kibana, que é uma ferramenta que vai mostrar visualmente para a gente buscar
+
+14
+00:01:14.600 --> 00:01:19.760
+trabalhar no resultado dessa coleta de logs.
+
+15
+00:01:19.760 --> 00:01:26.760
+Então basicamente é uma tech bastante padrão de coleta de logs, com um coletor aqui, com
+
+16
+00:01:26.760 --> 00:01:32.760
+um banco de dados e com uma ferramenta visual, então eu subi aqui no Docker Compose, a parte
+
+17
+00:01:32.760 --> 00:01:38.960
+importante aqui é que eu vou, essa porta aqui, eu estou usando a ferramenta Fluent Bits,
+
+18
+00:01:38.960 --> 00:01:46.320
+e o Fluent Bits expõe a configuração da porta 5170 para a gente fazer envio de logs
+
+19
+00:01:46.320 --> 00:01:48.720
+via TCP.
+
+20
+00:01:48.720 --> 00:01:55.080
+Então isso é importante, esse é um detalhe importante, a gente saber que na porta 5170
+
+21
+00:01:55.080 --> 00:01:58.080
+eu posso enviar logs via TCP.
+
+22
+00:01:58.080 --> 00:02:02.400
+Aqui também, da mesma maneira que a gente fez o Prometheus, tem algumas configurações
+
+23
+00:02:02.400 --> 00:02:09.280
+aqui, então se você olhar aqui, é aqui que eu falo que eu vou fazer a coleta de logs,
+
+24
+00:02:09.280 --> 00:02:19.280
+é o input de logs na porta 5170, com alguns detalhes aqui, e o formato JSON usando o
+
+25
+00:02:19.280 --> 00:02:20.280
+input TCP.
+
+26
+00:02:20.280 --> 00:02:26.600
+Tem algumas configurações aqui, mas o importante é a gente saber que na porta 5170 vai receber
+
+27
+00:02:26.600 --> 00:02:27.600
+o dado.
+
+28
+00:02:27.600 --> 00:02:35.120
+E ele vai jogar a saída, lembra que é uma ferramenta que coleta e joga para algum lugar,
+
+29
+00:02:35.120 --> 00:02:41.760
+e vai jogar no Elasticsearch na porta 9200, se a gente olhar aqui, Elasticsearch, porta
+
+30
+00:02:41.760 --> 00:02:42.760
+9200.
+
+31
+00:02:42.760 --> 00:02:50.200
+Isso potencialmente vai atrapalhar, você vai ter essa estética em algum momento nas
+
+32
+00:02:50.200 --> 00:02:58.280
+suas aplicações, então você pode usar ela, aqui eu compose para a gente poder simular
+
+33
+00:02:58.280 --> 00:03:01.160
+essa atividade de coleta de logs.
+
+34
+00:03:01.160 --> 00:03:06.440
+Então, vamos lá no nosso Conga, dessa vez a gente vai habilitar por serviço, então
+
+35
+00:03:06.440 --> 00:03:13.760
+a gente vai lá, a gente vai colocar a ferramenta de log lá, de coleta de log, o plugin de
+
+36
+00:03:13.760 --> 00:03:20.840
+coleta de log lá dentro do Conga, no serviço, então a gente vai no serviço Betis aqui,
+
+37
+00:03:20.840 --> 00:03:24.680
+que a gente previamente tinha cadastrado, a gente vai colocar plugins aqui, não tem
+
+38
+00:03:24.680 --> 00:03:27.240
+nenhum deles, a gente vai colocar.
+
+39
+00:03:27.240 --> 00:03:33.120
+Então, vamos lá, a gente está falando de log, TCP log, então, beleza, eu tenho aqui
+
+40
+00:03:33.120 --> 00:03:37.520
+algumas informações para o consumer, eu não quero colocar para o consumer, o host
+
+41
+00:03:37.520 --> 00:03:44.680
+aqui é o endereço do meu coletor de log, no nosso caso aqui, lembra, quando você está
+
+42
+00:03:44.680 --> 00:03:50.760
+usando o Docker Compose, isso aqui vira uma entrada hostname na sua rede lá, então você
+
+43
+00:03:50.760 --> 00:03:55.880
+vai colocar aqui o nome do container, fluentbit, lembra a porta, a porta que a gente estava
+
+44
+00:03:55.880 --> 00:04:00.840
+falando, na porta TCP, eu estou usando, a parte importante aqui, é que eu estou usando
+
+45
+00:04:00.840 --> 00:04:06.960
+o plugin TCP, tem o plugin de UDP, HTTP, então depende do jeito que você for fazer as suas
+
+46
+00:04:06.960 --> 00:04:12.200
+configurações, que você coleta o log, você pode trabalhar com ele, beleza, no nosso
+
+47
+00:04:12.200 --> 00:04:18.240
+caso a gente está fazendo TCP, então eu vou adicionar o plugin aqui e simples assim,
+
+48
+00:04:18.240 --> 00:04:25.280
+qualquer host, porta e tudo aqui está configurado certinho, é tudo que eu preciso, então,
+
+49
+00:04:25.680 --> 00:04:31.080
+vamos dar uma olhada na porta do Kibana, que é a ferramenta lá, para a gente visualizar,
+
+50
+00:04:31.080 --> 00:04:41.080
+então 5601, então 5601, é isso que você vai ver na hora que você entrar no seu Kibana,
+
+51
+00:04:41.080 --> 00:04:45.880
+ele não tem usuário aqui, eu já coloquei para cdme, lógico que no ambiente produtivo
+
+52
+00:04:45.880 --> 00:04:51.840
+isso vai ter usuário, tudo mais, tudo controle, então, vamos dar uma analisada no que aconteceu
+
+53
+00:04:51.840 --> 00:04:58.120
+com aqueles logs lá, vamos ver se estão chegando os logs, bom, beleza, eu tinha desabilitado
+
+54
+00:04:58.120 --> 00:05:02.560
+aqui em um momento, para a gente simular a configuração lá, e eu estava coletando
+
+55
+00:05:02.560 --> 00:05:12.040
+antes, mas veja que já tem, 7.5, veja que já tem uma série de entradas de logs, colocando
+
+56
+00:05:12.040 --> 00:05:21.000
+qual é o índex aqui, qual é o tempo de latência, qual que é o tempo, alguns headers,
+
+57
+00:05:21.000 --> 00:05:28.840
+vejam quantos de configuração, o método, qual que é o size, qual que é a URL da chamada
+
+58
+00:05:28.840 --> 00:05:35.360
+do meu serviço, vejam quantas informações eu tenho aqui, para eu trabalhar com agregações
+
+59
+00:05:35.360 --> 00:05:44.200
+desses logs, eu quero, sei lá, ver quanto teve de procurar quantos headers mandaram
+
+60
+00:05:44.200 --> 00:05:52.120
+para uma determinada, por exemplo, API key, eu consigo fazer várias agregações com
+
+61
+00:05:52.120 --> 00:05:57.560
+esse log, esse log oferece, como vocês podem ver aqui, ele oferece uma série de dados
+
+62
+00:05:57.560 --> 00:06:07.640
+aqui, ele não tentou nenhuma vez fazer retry, que mais aqui, qual foi o upstream, qual foi
+
+63
+00:06:07.640 --> 00:06:15.360
+o upstream, qual porta que ele tentou, então veja que aqui eu tenho uma série de dados
+
+64
+00:06:15.360 --> 00:06:22.320
+que eu posso fazer agregações, já está subindo aqui, o tempo está aumentando, está
+
+65
+00:06:22.320 --> 00:06:27.640
+aumentando o número de coleta de logs, veja que com uma simples configuração, eu já
+
+66
+00:06:27.640 --> 00:06:33.480
+tenho uma série de informações que eu posso trabalhar agregação, por exemplo, que hora
+
+67
+00:06:33.480 --> 00:06:41.120
+aconteceu, o IP do cliente, quantas vezes ele tentou, qual foi o tempo de latência,
+
+68
+00:06:41.120 --> 00:06:46.960
+quais headers estavam incluídos na requisição, uma parte importante é que, por padrão,
+
+69
+00:06:46.960 --> 00:06:53.600
+nenhum log do Cong API Gateway loga o body da requisição, por que?
+
+70
+00:06:53.600 --> 00:06:58.440
+Porque isso, em geral, vai trazer problemas de performance, porque você vai ter que analisar
+
+71
+00:06:58.440 --> 00:07:04.920
+e parciar o body da requisição para enviar para o seu sistema de log, então nenhum plugin
+
+72
+00:07:04.920 --> 00:07:12.160
+open source do Cong faz a coleta do body para o envio em um sistema de log, até porque
+
+73
+00:07:12.160 --> 00:07:16.840
+em alguns casos, dependendo do que você está passando na sua aplicação, podem ter informações
+
+74
+00:07:16.840 --> 00:07:22.520
+sensíveis, podem ter informações que, por exemplo, você vai trabalhar por conta da
+
+75
+00:07:22.520 --> 00:07:29.720
+série GPD, então é bastante importante que nenhuma ferramenta, pelo menos o plugin
+
+76
+00:07:29.720 --> 00:07:37.600
+open source do Cong, faz o repasse do body na configuração de log, tanto HTTP, quanto
+
+77
+00:07:37.600 --> 00:07:43.520
+TCP, quanto UDP, como vocês podem ver, aí a gente só está trabalhando com request
+
+78
+00:07:43.520 --> 00:07:49.600
+headers e response headers, porque potencialmente a gente não tem informação sensível, a
+
+79
+00:07:49.680 --> 00:07:55.680
+gente não tem informação que vai demandar a gente lidar com os dados.
+
+80
+00:07:55.680 --> 00:08:03.680
+E também, o maior problema quando a gente está falando de body, na verdade, é o tempo
+
+81
+00:08:03.680 --> 00:08:11.880
+do API Gateway processar esse body para enviar para um sistema de coleta de logs, o que aumentaria
+
+82
+00:08:11.880 --> 00:08:19.080
+significativamente o tempo de processamento e o consumo de recurso computacional, porque
+
+83
+00:08:19.080 --> 00:08:23.640
+você vai ter que parar a processar o body para fazer o envio para uma coleta, então
+
+84
+00:08:23.640 --> 00:08:28.360
+isso não é legal, pode ser que você tenha problemas de performance.
+
+85
+00:08:28.360 --> 00:08:33.520
+Com isso a gente consegue fazer muita coisa, a gente consegue trabalhar com muitas agregações
+
+86
+00:08:33.520 --> 00:08:42.160
+aqui, eu estou mostrando basicamente o funcionamento e depois você pode colocar os gráficos,
+
+87
+00:08:42.160 --> 00:08:44.920
+as pesquisas que você quiser.
+
+88
+00:08:44.920 --> 00:08:49.760
+Então aqui também tem os campos, como vocês podem ver, a gente tem tanto o request quanto
+
+89
+00:08:49.760 --> 00:08:56.360
+o dados do response, pode ser que o Congue colocou algum header, por exemplo, de modificação,
+
+90
+00:08:56.360 --> 00:09:00.400
+então você veria o que você conseguiria encontrar aqui.
+
+91
+00:09:00.400 --> 00:09:07.800
+Então é bastante simples, fazer a configuração de log usando a TCP, eu só informei o host,
+
+92
+00:09:07.800 --> 00:09:11.960
+só informei a porta e pronto, o Congue já está mandando para lá e eu já tenho uma
+
+93
+00:09:11.960 --> 00:09:21.120
+técnica de coleta de logs para eu trabalhar ali em manter esse ambiente em produção.
+
+94
+00:09:21.120 --> 00:09:25.760
+Então tem o métrica, que já é o primeiro ponto que eu vou olhar para ver se tudo dá
+
+95
+00:09:25.760 --> 00:09:31.280
+certo, depois eu tenho uma parte um pouco mais analítica, que é o log, então a gente
+
+96
+00:09:31.280 --> 00:09:36.200
+fez a configuração do plugin de log, então isso também vai ajudar no monitoramento,
+
+97
+00:09:36.200 --> 00:09:42.200
+vai ajudar muito você a trabalhar com o Congue em ambiente produtivo.
+
+98
+00:09:42.200 --> 00:09:47.160
+Então é isso pessoal, a configuração, a gente fez a configuração do plugin TCP,
+
+99
+00:09:47.160 --> 00:09:52.040
+a gente já está coletando logs e no próximo vídeo a gente vai ver como trabalhar um pouco
+
+100
+00:09:52.040 --> 00:09:55.880
+com o sistema distribuído usando o tracing distribuído, então até lá pessoal.
+

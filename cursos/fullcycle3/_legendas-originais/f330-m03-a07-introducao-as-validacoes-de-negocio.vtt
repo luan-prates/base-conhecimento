@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.160
+Fala pessoal, sejam muito bem-vindos a mais uma aula e na aula passada a gente conseguiu
+
+2
+00:00:05.160 --> 00:00:12.080
+converter com sucesso a nossa categoria em um agregado e começamos a implementar o comportamento
+
+3
+00:00:12.080 --> 00:00:19.240
+e as especificações, a modelagem estratégica do DDD aqui no nosso modelo de categoria.
+
+4
+00:00:19.240 --> 00:00:24.800
+Agora a gente pode começar a avançar no tema, então o primeiro de tudo é que, voltando
+
+5
+00:00:24.800 --> 00:00:32.200
+ao código, a gente ainda não está validando as informações, a gente só fez um teste
+
+6
+00:00:32.200 --> 00:00:38.960
+dummy criando uma instância no cenário feliz, mas aqui na regra de negócio a gente tem
+
+7
+00:00:38.960 --> 00:00:46.360
+algumas boas validações a serem feitas e como que essas validações vão ser feitas
+
+8
+00:00:46.360 --> 00:00:52.840
+dentro do nosso DDD.
+
+9
+00:00:52.840 --> 00:00:57.800
+Vamos aqui para o nosso diagrama de classes para eu explicar para vocês a forma que será
+
+10
+00:00:57.800 --> 00:01:06.160
+validado, então basicamente o DDD ele dá várias abordagens para que você possa fazer
+
+11
+00:01:06.160 --> 00:01:14.040
+validação de regra de negócio na sua entidade, a ideia é que a entidade contenha um método
+
+12
+00:01:14.040 --> 00:01:21.240
+dentro dela, pode ser chamado de validate por exemplo, o qual ela vai dizer as pessoas
+
+13
+00:01:21.240 --> 00:01:27.440
+que estão manipulando ela se ela está válida ou não, porque a validação de uma entidade
+
+14
+00:01:27.440 --> 00:01:34.080
+não depende exclusivamente se um atributo está válido ou não, se um atributo é nulo
+
+15
+00:01:34.080 --> 00:01:38.840
+ou não, a validação ela pode depender de uma combinação de atributos, ela pode depender
+
+16
+00:01:38.840 --> 00:01:43.760
+de várias coisas, então normalmente validações não é algo tão simples, não é algo tão
+
+17
+00:01:43.760 --> 00:01:49.800
+trivial, além de que as validações elas mudam constantemente no decorrer da vida do
+
+18
+00:01:49.800 --> 00:01:56.600
+projeto e é por isso que no microserviço aqui do administrador do catálogo a gente
+
+19
+00:01:56.600 --> 00:02:02.920
+vai implementar a validação separada da entidade, no mesmo pacote, mas numa classe
+
+20
+00:02:02.920 --> 00:02:12.680
+separada, então a gente vai ter um CategoryValidator focado na validação da categoria, dentro
+
+21
+00:02:12.680 --> 00:02:17.960
+da entidade Validator obviamente a gente vai ter um método validate que vai chamar o
+
+22
+00:02:17.960 --> 00:02:24.720
+CategoryValidator, então sabendo como validar e ainda assim acoplado a nosso modelo, perfeito,
+
+23
+00:02:24.720 --> 00:02:31.000
+e como é que vai ser esse CategoryValidator, então a grosso modo a gente vai ter uma classe
+
+24
+00:02:31.000 --> 00:02:37.800
+abstrata chamada Validator que todos os validadores vão estender dela, e essa classe abstrata
+
+25
+00:02:37.800 --> 00:02:42.960
+é justamente para que a gente possa dar um comportamento em comum pra ela, então primeiro
+
+26
+00:02:42.960 --> 00:02:50.120
+ela vai receber como parâmetro um ValidationHandler, esse ValidationHandler ele é uma interface
+
+27
+00:02:50.120 --> 00:02:56.440
+que contém alguns métodos desses descritos aqui, então apende, ele vai adicionar um
+
+28
+00:02:56.440 --> 00:03:00.760
+erro, apende a ValidationHandler, então ele vai adicionar todos os erros de um outro
+
+29
+00:03:00.760 --> 00:03:06.840
+handler, Validation, então ele vai receber uma implementação, uma Validation é uma
+
+30
+00:03:06.840 --> 00:03:12.560
+interface, ele vai receber então uma lambda e fazer um catch de uma possível exceção,
+
+31
+00:03:12.560 --> 00:03:18.640
+e ele vai ter outros métodos como por exemplo um GetErrors da vida, então esse cara ele
+
+32
+00:03:18.640 --> 00:03:24.720
+vai ser uma interface que vai ligar as implementações, como a implementação do Notification, então
+
+33
+00:03:24.720 --> 00:03:29.160
+aqui a gente vai incluir um outro padrão, que é o padrão do NotificationPattern, que
+
+34
+00:03:29.160 --> 00:03:33.840
+é uma forma da gente ir incluindo todos os erros e armazenando em uma lista, para que
+
+35
+00:03:33.840 --> 00:03:37.720
+a gente devolva todos os erros de uma vez para o usuário e não lance uma exceção
+
+36
+00:03:37.720 --> 00:03:42.440
+a cada erro, então a gente vai dar uma informação mais completa do que uma informação quebrada,
+
+37
+00:03:42.440 --> 00:03:46.800
+só que é claro, esse ValidationHandler por ser uma interface, ela vai ser dinâmica,
+
+38
+00:03:46.800 --> 00:03:52.520
+então para os testes a gente pode colocar uma implementação aonde ele lance uma excepção,
+
+39
+00:03:52.520 --> 00:03:58.800
+ou então uma implementação do Notification mesmo, então essa interface, esse jogo de
+
+40
+00:03:58.800 --> 00:04:02.560
+interfaces e classes nos permite esse dinamismo, combinado?
+
+41
+00:04:02.560 --> 00:04:10.520
+Então bora pôr a mão na massa e vamos começar primeiro com os TDD dos testes, antes de sair
+
+42
+00:04:10.520 --> 00:04:20.520
+implementando tudo isso que foi passado, então nós vamos criar aqui um método Given, Uninvalid,
+
+43
+00:04:20.520 --> 00:04:39.840
+NullName, when called newCategory and validate, then shouldReceiveError, como é que vai ser
+
+44
+00:04:39.840 --> 00:04:40.840
+isso então?
+
+45
+00:04:40.840 --> 00:04:48.000
+Se a gente passar aqui NULL, a gente viu lá nas regras de negócio que não pode ser
+
+46
+00:04:48.000 --> 00:04:55.160
+NULL, então se a gente passar NULL aqui e criar uma categoria com NULL e logo depois
+
+47
+00:04:55.160 --> 00:05:03.400
+chamar o Validate, que a gente ainda não tem, a gente deveria observar uma excepção,
+
+48
+00:05:03.400 --> 00:05:15.000
+então vamos colocar aqui Assert, AssertTrolls, e aí vamos colocar Illegal, ou melhor, a
+
+49
+00:05:15.000 --> 00:05:25.440
+gente vai criar uma exceção específica, DomainException.class, ao chamar o Validate,
+
+50
+00:05:25.440 --> 00:05:33.360
+então a gente vai receber esse cara, e ainda o AssertTrolls retorna a exceção, então
+
+51
+00:05:33.360 --> 00:05:52.080
+a gente vai receber FinalVar here, actualException, e a gente vai fazer um Assert, um AssertEquals,
+
+52
+00:05:52.080 --> 00:06:08.920
+FinalVar, actualException.getErrors.get o primeiro, ele deve ser igual a um descritivo,
+
+53
+00:06:08.920 --> 00:06:29.680
+então que será NameShouldNotBeNull, inclusive a gente pode colocar isso aqui para uma ExpectedErrorMessage,
+
+54
+00:06:29.680 --> 00:06:35.520
+para que fique mais semântico o que a gente está esperando aqui de ErrorMessage, inclusive
+
+55
+00:06:35.520 --> 00:06:44.440
+também a gente pode colocar AssertEquals, ExpectErrorCount igual a 1, a gente espera
+
+56
+00:06:44.440 --> 00:06:55.520
+que só tenha um único erro aqui na nossa getErrors.size, então aqui a gente já tem
+
+57
+00:06:55.520 --> 00:07:02.080
+um primeiro TDD simulando a chamada para o método Validate do ActualCategory, que ainda
+
+58
+00:07:02.080 --> 00:07:10.040
+não existe, mas quando ele existir, a gente espera que a gente receba uma DomainException
+
+59
+00:07:10.040 --> 00:07:16.280
+com uma lista de erros, com o tamanho de um erro, que vai ser o único erro que a gente
+
+60
+00:07:16.280 --> 00:07:26.400
+tem aqui, e que a mensagem do erro, aqui faltou um .getMessage, que a mensagem do erro contenha
+
+61
+00:07:26.440 --> 00:07:35.560
+essa descrição aqui, combinado? Vamos rodar o teste para ver que o TDD vai falhar, e ele
+
+62
+00:07:35.560 --> 00:07:39.600
+falhou, é claro, porque a gente não tem essas implementações, e na próxima aula
+
+63
+00:07:39.600 --> 00:07:44.760
+a gente vai começar a implementar para corrigir, para o próximo Lifecycle desse TDD, que é
+
+64
+00:07:44.760 --> 00:07:49.520
+a correção do teste, e depois ver o que tudo está passando, combinado? Vejo vocês
+
+65
+00:07:49.520 --> 00:07:50.680
+na próxima aula.
+

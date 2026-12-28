@@ -1,0 +1,422 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai
+
+2
+00:00:06.000 --> 00:00:13.680
+fazer, a gente vai criar a implementação do Default Video Media Gateway, na
+
+3
+00:00:13.680 --> 00:00:20.560
+verdade é Default Media Resource Gateway e nesse cara a gente vai integrar
+
+4
+00:00:20.560 --> 00:00:26.520
+finalmente a parte do nosso caso de uso dos resources para o Storage Service
+
+5
+00:00:26.520 --> 00:00:31.400
+que foi a passagem que a gente andou criando nas últimas aulas. E antes de
+
+6
+00:00:31.400 --> 00:00:35.920
+começar a pôr a mão no código, se você está achando estranho esse meu
+
+7
+00:00:35.920 --> 00:00:41.800
+ambiente, a cara do meu IntelJ, não se preocupe, é normal, é que o
+
+8
+00:00:41.800 --> 00:00:47.320
+Macbook, o qual eu usava para gravar, deu problema, ele de repente não quis
+
+9
+00:00:47.320 --> 00:00:51.920
+ligar mais e ele foi pra assistência técnica e aí enquanto eu não tenho ele de
+
+10
+00:00:51.920 --> 00:00:58.440
+volta eu estou usando o meu PC, que eu uso para jogos, aqui para gravar as
+
+11
+00:00:58.440 --> 00:01:04.360
+aulas com vocês. Então, bom, fazendo um pequeno disclaimer, eu ainda estou
+
+12
+00:01:04.360 --> 00:01:09.840
+aprendendo os comandinhos, os macetinhos, os atalhos aqui no meu Windows, que é o PC
+
+13
+00:01:09.840 --> 00:01:13.520
+que eu estou gravando, então a gente vai aprendendo juntos os comandinhos, eu
+
+14
+00:01:13.520 --> 00:01:17.640
+sempre fui falando os comandos no Mac, agora vou falar os comandos no Windows
+
+15
+00:01:17.640 --> 00:01:23.000
+conforme eu for aprendendo com vocês. Então, é isso aí, vamos lá, vamos expandir
+
+16
+00:01:23.000 --> 00:01:28.360
+esse caso, a gente precisa trabalhar aqui na parte de Infrastructure e a gente vai
+
+17
+00:01:28.360 --> 00:01:38.720
+criar dentro aqui de vídeo o primeiro arquivinho, que é, deixa eu ver
+
+18
+00:01:38.720 --> 00:01:45.560
+como é que o comando de criar uma nova classe,
+
+19
+00:01:45.560 --> 00:01:52.320
+bom, não está, não está muito claro aqui, mas vamos criar na mão então aqui, a gente vai
+
+20
+00:01:52.320 --> 00:02:09.320
+criar o default media resource gateway e implementa o nosso media resource
+
+21
+00:02:09.320 --> 00:02:18.080
+gateway, alt enter, implement method, legal, e aí aqui em cima a gente sabe que a gente
+
+22
+00:02:18.080 --> 00:02:22.080
+precisa do nosso querido arroba component, para que esse cara seja um
+
+23
+00:02:22.080 --> 00:02:28.720
+bin autogerenciado pelo string, beleza, e o que a gente vai precisar aqui? A gente vai precisar de
+
+24
+00:02:28.720 --> 00:02:38.200
+private final string, a gente vai precisar de um filename pattern, que vai ser o padrão
+
+25
+00:02:38.200 --> 00:02:50.320
+de nome de arquivo, além disso, a gente vai precisar também de location pattern, que é o
+
+26
+00:02:50.320 --> 00:02:58.320
+caminho até esse nosso arquivo, e por último, como vocês já podem imaginar, a
+
+27
+00:02:58.320 --> 00:03:04.000
+gente vai precisar do storage service, que é a nossa façade de comunicação
+
+28
+00:03:04.000 --> 00:03:13.640
+com o querido storage, bom, eu vim aqui até onde está vermelho, apertei alt enter,
+
+29
+00:03:13.640 --> 00:03:18.240
+add constructor para me, vou selecionar os três, ele vai criar um construtor pra mim,
+
+30
+00:03:18.240 --> 00:03:27.600
+estes caras aqui, eles não vão vir assim direto, esses caras eles vão vir de um
+
+31
+00:03:27.600 --> 00:03:32.320
+properties novo, que a gente vai criar juntos aqui agora, então vamos dar uma
+
+32
+00:03:32.440 --> 00:03:45.640
+pausa nesse cara, e vamos criar o storage properties, vamos lá, então configuration
+
+33
+00:03:45.640 --> 00:03:51.280
+properties, aqui a gente tem o properties do google, eu acho que na aula nem tinha
+
+34
+00:03:51.280 --> 00:03:56.000
+essa package de google, mas eu separei aqui num pacotezinho o google dessa vez,
+
+35
+00:03:56.000 --> 00:04:00.040
+a gente vai criar aqui então um novo pacote, que ele não fica sobre o google,
+
+36
+00:04:00.040 --> 00:04:09.440
+ele fica sobre o storage, beleza, e aqui vai ser um novo javaclass chamado
+
+37
+00:04:09.440 --> 00:04:19.560
+storage properties, estou de bola, assim como nesses outros aqui, a gente vai fazer o
+
+38
+00:04:19.560 --> 00:04:24.680
+mesmo esquema, a gente vai definir as propriedades, o construtor vazio, os getters e os setters,
+
+39
+00:04:24.880 --> 00:04:29.080
+então bora lá, quem que a gente vai precisar aqui?
+
+40
+00:04:29.080 --> 00:04:41.280
+Bom, claramente a gente vai precisar do location pattern, e vamos precisar do filename pattern,
+
+41
+00:04:41.280 --> 00:04:54.760
+ok, agora a gente vai criar aqui um, vamos ver aqui como é que, como que faz para, cadê
+
+42
+00:04:54.760 --> 00:05:07.880
+implementations, não, effector, generate, ah é o alt insert, cadê, alt insert, legal,
+
+43
+00:05:07.880 --> 00:05:18.320
+a gente vai criar um construtor vazio, alt insert, getter e setter para esses dois caboclos
+
+44
+00:05:18.320 --> 00:05:24.440
+aqui, legal, então ctrl f4 para a gente fechar esse cara, e agora a gente vai no storage
+
+45
+00:05:24.440 --> 00:05:30.400
+config, e a gente vai declarar esses bins que a gente acabou de criar aí, então public
+
+46
+00:05:30.400 --> 00:05:45.040
+storage properties, é, storage properties, e aí storage, opa, storage properties, return
+
+47
+00:05:45.040 --> 00:05:56.080
+new storage properties aqui, e aí a gente tem a notation de arroba bin aqui, além disso
+
+48
+00:05:56.080 --> 00:06:06.080
+esse cara também demanda um configuration properties, que é, no caminho, né, arroba
+
+49
+00:06:06.080 --> 00:06:19.840
+storage ponto, catálogo vídeos, e aí isso aqui, a gente vai colocar lá nos nossos
+
+50
+00:06:19.840 --> 00:06:28.600
+resources, vamos deixar aqui no application YAML mesmo, criar uma nova linha aqui, colado
+
+51
+00:06:28.600 --> 00:06:32.600
+no final, no começo do arquivo, e a gente vai colocar esses caras, e a gente vai colocar
+
+52
+00:06:32.600 --> 00:06:51.400
+aqui então, location pattern, que será vídeo id, vídeo id e file name pattern, que será
+
+53
+00:06:51.400 --> 00:07:06.400
+pipe, pipe aqui, é, opa, pera aí que eu acho que eu fiz cagadinha aqui, deixa eu arrumar,
+
+54
+00:07:06.400 --> 00:07:13.800
+aí agora foi, beleza, então esse cara a gente pode passar ele pra cima, como é que será
+
+55
+00:07:13.800 --> 00:07:27.800
+que eu passo ele pra cima, aqui, alt e shift, beleza, bom, file name pattern, location pattern,
+
+56
+00:07:27.800 --> 00:07:32.800
+ctrl f4 pra gente fechar aqui, se a gente vier aqui, tá certo, a gente até pode fazer aquele
+
+57
+00:07:32.800 --> 00:07:39.800
+esquema que eu ensinei pra vocês, né, então implementa, initialize in bin, alt enter,
+
+58
+00:07:39.800 --> 00:07:47.800
+implement methods, e aí a gente pode trazer aqui pra dentro, né, private static final
+
+59
+00:07:47.800 --> 00:08:01.800
+logger do sl4j, log igual a logger factory.getlogger, storageproperties.class, e aqui embaixo, alt
+
+60
+00:08:01.800 --> 00:08:11.800
+insert to string, selecionando os dois caras, e aqui a gente vai log debug to string, e aí
+
+61
+00:08:11.800 --> 00:08:16.800
+esse cara não precisa, a gente pode remover com sucesso, beleza, então temos o nosso
+
+62
+00:08:16.800 --> 00:08:23.800
+storage properties configurado, e a gente vai vir aqui e injetar o storage properties,
+
+63
+00:08:24.800 --> 00:08:36.800
+e aí aqui a gente vai trazer o final, legal, aqui vão vir props.get filename, props.get
+
+64
+00:08:36.800 --> 00:08:43.800
+location pattern, perfeito, agora vamos para as implementações, né, então a implementação
+
+65
+00:08:43.800 --> 00:08:51.800
+é bastante simples, vamos colocar aqui, final, final, e aqui também, final, legal,
+
+66
+00:08:51.800 --> 00:09:02.800
+pro store audio, vídeo, mídia, né, esse cara, a gente vai fazer o seguinte, a gente vai
+
+67
+00:09:02.800 --> 00:09:09.800
+declarar aqui a variável chamada filename, e vamos criar inclusive um método que vai
+
+68
+00:09:09.800 --> 00:09:17.800
+facilitar e gerar o nome do arquivo para a gente, o qual a gente vai reutilizar aqui
+
+69
+00:09:17.800 --> 00:09:23.800
+para o de baixo, mas depois a gente passa tudo para cá, deixa eu ver se a gente consegue
+
+70
+00:09:23.800 --> 00:09:31.800
+aqui, para esse cara ele simplesmente não está conseguindo criar, então a gente cria
+
+71
+00:09:31.800 --> 00:09:41.800
+aqui na raça, vamos criar um método privado que retorna uma string e chama filename, certo,
+
+72
+00:09:41.800 --> 00:09:49.800
+esse cara ele recebe então estes dois parâmetros aqui, vamos copiar e vamos colar, e aí desse
+
+73
+00:09:49.800 --> 00:09:56.800
+método, dois novos métodos a gente vai gerar, o primeiro é, mentira esse cara nem se chama
+
+74
+00:09:56.800 --> 00:10:05.800
+filename, esse cara se chama filepath, é o filepath, aqui também filepath, aqui também
+
+75
+00:10:05.800 --> 00:10:13.800
+filepath, o filename ele recebe apenas o type, que é o que a gente precisa hoje, é o vídeo
+
+76
+00:10:13.800 --> 00:10:26.800
+media type, e o folder, que é o segundo cara, ele recebe apenas o id, é o que ele precisa
+
+77
+00:10:26.800 --> 00:10:36.800
+hoje, então vamos lá, filename return, filename pattern.replace, e aí a gente vai mudar o
+
+78
+00:10:36.800 --> 00:10:48.800
+e aí chama só type, e type.name, e aqui o folder a gente vai retornar location pattern.replace
+
+79
+00:10:48.800 --> 00:10:59.800
+video id, anid.getValue, legal, e aqui vai ser basicamente, a gente vai chamar o folder, passando
+
+80
+00:10:59.800 --> 00:11:13.800
+anid, concat, uma barra, e aí ponto concat, filename, aresource, ponto type, e aqui um ponto e
+
+81
+00:11:13.800 --> 00:11:20.800
+vírgula, perfeito, então voltando aqui em cima, a gente já tem o nosso filepath, agora vamos usar
+
+82
+00:11:20.800 --> 00:11:26.800
+o aresource, e pegar o resource dentro dele, e aí vamos até mudar o nome aqui, para ser
+
+83
+00:11:26.800 --> 00:11:36.800
+videoresource, e não confundir, então videoresource, e aí esse cara é o aresource de fato, é o
+
+84
+00:11:36.800 --> 00:11:43.800
+resource dentro do vídeo, e aí aqui a gente vai chamar o dito cujo, que é o método store, para de
+
+85
+00:11:43.800 --> 00:11:52.800
+fato armazenar o nosso querido recurso, ele vai receber dois parâmetros, o filepath e o aresource
+
+86
+00:11:52.800 --> 00:12:03.800
+ponto, na verdade e o aresource, a gente vai receber esses dois caras, alt, enter, createMethod,
+
+87
+00:12:03.800 --> 00:12:11.800
+enter, enter, enter, beleza, e aí aqui o nosso método vai ser basicamente, storeService.store,
+
+88
+00:12:11.800 --> 00:12:22.800
+filepath e aresource, quase que a gente nem precisa desse método, mas vamos deixar aqui, vai lá para baixo,
+
+89
+00:12:22.800 --> 00:12:32.800
+trazer para cá, e aí a gente vai por fim retornar a audio, vídeo e mídia, with aresource.checksum,
+
+90
+00:12:33.800 --> 00:12:43.800
+aresource.name, e por último o filepath. Ficou de bola, vamos aproveitar, copiar isso aqui, colar no
+
+91
+00:12:43.800 --> 00:12:54.800
+storeImage, e aí a diferença é que aqui a gente retorna um imageMedia, e não um audio, vídeo, simples assim.
+
+92
+00:12:54.800 --> 00:13:03.800
+O clearResources é basicamente disStorageService.list com o prefix, e aí o prefix é basicamente a folder,
+
+93
+00:13:03.800 --> 00:13:15.800
+e aí esse cara retorna para a gente o finalvar.ids, e a gente vai basicamente disStorageService.deleteAll,
+
+94
+00:13:15.800 --> 00:13:30.800
+recebendo os ids aqui. Perfeito, bom, é isso, essa é a implementação do nosso Gateway, ela é bastante simples,
+
+95
+00:13:30.800 --> 00:13:35.800
+então aqui temos a implementação do storeAudio e vídeo, a implementação do image, que é muito parecido,
+
+96
+00:13:35.800 --> 00:13:42.800
+a única coisa que muda é só o resultado final, até dava para criar uma abstração em cima disso aqui, mas não sei se vale a pena,
+
+97
+00:13:42.800 --> 00:13:50.800
+e o delete aqui também. Além disso, a gente criou a nossa property aqui, então storage, catálogo vídeos,
+
+98
+00:13:50.800 --> 00:14:00.800
+fileNamePattern e locationPattern, esse cara aqui eu deixei isolado desse aqui de cima, porque este aqui de cima
+
+99
+00:14:00.800 --> 00:14:10.800
+é pertinente ao bucket na Google Cloud. Poderíamos, acho que isso aqui também está diferente, catálogo vídeos.
+
+100
+00:14:11.800 --> 00:14:21.800
+Vamos aproveitar para corrigir isso aqui, Google Cloud, cadê, Google Cloud, investeADMVideos, catálogo vídeos,
+
+101
+00:14:21.800 --> 00:14:30.800
+acho que o de vocês está catálogo vídeo, então aproveita para corrigir também, catálogo vídeos, fechando aqui, fechando aqui.
+
+102
+00:14:30.800 --> 00:14:39.800
+Então, eu não quis deixar aqui porque isso aqui é pertinente ao bucket, o recurso do cloud que é com estes nomes e com estes parâmetros.
+
+103
+00:14:39.800 --> 00:14:48.800
+Eu poderia ter um outro bucket na AWS, por exemplo, ou na Azure, e aí isso aqui ia mudar, mas isso aqui não.
+
+104
+00:14:48.800 --> 00:14:56.800
+A forma como eu crio o nome e o location não deveria mudar, e por isso que eu optei por deixar separado.
+
+105
+00:14:57.800 --> 00:15:03.800
+Bom, é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

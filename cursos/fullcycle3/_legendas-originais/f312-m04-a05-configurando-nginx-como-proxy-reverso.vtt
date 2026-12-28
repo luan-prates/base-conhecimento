@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.440
+Olá pessoal, tudo bem? No nosso vídeo anterior, a gente conseguiu botar a nossa aplicação
+
+2
+00:00:07.440 --> 00:00:14.260
+para rodar, botamos a nossa aplicação no Systemd, rodamos a nossa aplicação em si
+
+3
+00:00:14.260 --> 00:00:19.080
+e está tudo funcionando. Nosso objetivo agora é conseguir trabalhar com o Nginx. A gente
+
+4
+00:00:19.080 --> 00:00:26.040
+já tem o Nginx rodando na nossa porta 80, então se eu cair aqui, eu tenho o Welcome
+
+5
+00:00:26.040 --> 00:00:32.360
+to Nginx, a gente quer substituir isso, fazendo o Nginx fazer realmente o papel de proxy reverso.
+
+6
+00:00:32.360 --> 00:00:38.760
+Ou seja, quando a gente bater no Nginx, o Nginx bate na nossa aplicação. Legal? Como
+
+7
+00:00:38.760 --> 00:00:44.820
+que a gente vai fazer? A primeira coisa que nós vamos precisar é criar o nosso arquivo
+
+8
+00:00:44.820 --> 00:00:56.420
+de configuração. Eu vou deixar esse arquivo de configuração o mais flexível possível,
+
+9
+00:00:56.420 --> 00:01:06.600
+então eu vou colocar ele aqui dentro do meu template, nginx.conf. E aqui dentro do meu
+
+10
+00:01:06.600 --> 00:01:12.540
+nginx.conf, eu vou fazer algumas configurações básicas, que são muito simples na realidade.
+
+11
+00:01:12.540 --> 00:01:25.980
+Eu vou fazer o seguinte, todo mundo que acessar o servidor e escutar a porta 80, quando o
+
+12
+00:01:25.980 --> 00:01:44.820
+cara entrar nessa url, ou seja, na url barra pra frente, eu vou fazer um proxy pass. E
+
+13
+00:01:44.820 --> 00:01:53.980
+olha só, eu vou colocar aqui o url app. Por que eu estou colocando url app? Porque
+
+14
+00:01:53.980 --> 00:02:02.620
+agora aqui, eu consigo colocar como variável, qual que vai ser a nossa aplicação. O location
+
+15
+00:02:02.620 --> 00:02:09.340
+aqui, o proxy app, ele vai buscar qual que é a nossa variável aqui nessa nossa pasta
+
+16
+00:02:09.340 --> 00:02:21.020
+vars. Então na minha pasta vars, agora aqui, eu vou ter um url app, e essa nossa url vai
+
+17
+00:02:21.020 --> 00:02:31.180
+ser um localhost 2 pontos, opa, localhost não, http://localhost 2.3002. Então o que
+
+18
+00:02:31.180 --> 00:02:38.420
+que acontece? Todas as vezes que ele for copiar esse arquivo de configuração do nginx,
+
+19
+00:02:38.420 --> 00:02:46.100
+o nginx vai bater aqui, o ansible vai bater aqui, vai ver que tem uma variável, aí ele vai bater no
+
+20
+00:02:46.100 --> 00:02:52.580
+arquivo de variável e vai substituir por esse valor. Legal? Então agora nós voltamos aqui
+
+21
+00:02:52.580 --> 00:02:59.780
+o nosso arquivo de configuração, aqui tudo bonitão, e nesse nosso arquivo para fazer o setup,
+
+22
+00:02:59.780 --> 00:03:09.020
+ele vai fazer exatamente essa pegada. Então o que que acontece? Eu vou copiar esse arquivo aqui do
+
+23
+00:03:09.020 --> 00:03:19.980
+nginx para dentro. Então vou fazer o seguinte, copy nginx.conf, então ele vai copiar nginx.conf.ginja2
+
+24
+00:03:19.980 --> 00:03:33.700
+para etc, barra nginx, nginx.conf, opa, eu tinha esquecido de colocar o .j2, aqui para mim. Legal?
+
+25
+00:03:33.700 --> 00:03:41.740
+Então agora quando esse cara copiar, ele vai copiar esse cara para o nginx. Mas, porém, contudo,
+
+26
+00:03:41.740 --> 00:03:49.300
+todavia, entretanto, tem uma coisa bem interessante que eu não sei se você percebeu. Quando eu copiar
+
+27
+00:03:49.300 --> 00:03:57.620
+aqui para o nginx, essa ação de copiar, eu quero que assim que ele copiar, ele restart o nginx.
+
+28
+00:03:57.620 --> 00:04:05.380
+E existem algumas coisas bem interessantes. Eu vou dar um exemplo para você. Eu poderia chegar aqui,
+
+29
+00:04:07.020 --> 00:04:12.580
+na parte onde eu falo para reiniciar o nginx, poderia dar um reload no nginx da seguinte forma.
+
+30
+00:04:12.580 --> 00:04:23.020
+Eu poderia colocar assim, reload nginx, e aqui eu poderia chegar aqui no systemd também,
+
+31
+00:04:23.020 --> 00:04:31.700
+colocar name nginx e reloaded. O problema, não digo que é um problema, vamos imaginar que eu estou
+
+32
+00:04:31.700 --> 00:04:38.380
+fazendo essas configurações um monte de vez. Cada vez que eu mexo no nginx, eu tenho que executar
+
+33
+00:04:38.380 --> 00:04:43.540
+um reload. Concorda comigo? Toda vez que eu mexer no nginx, eu tenho que dar um reload.
+
+34
+00:04:43.540 --> 00:04:49.500
+Toda vez que eu mexer no nginx, eu tenho que dar um reload. Vamos imaginar que eu tivesse um monte
+
+35
+00:04:49.500 --> 00:04:53.700
+de coisa para fazer no nginx. Toda vez que eu fosse fazendo, eu ia ter que dar um reload.
+
+36
+00:04:53.700 --> 00:05:01.620
+Então você consegue perceber que esse tipo de função, esse tipo de chamada, ela é uma chamada
+
+37
+00:05:01.620 --> 00:05:07.100
+de uma espécie de uma chamada coringa, vamos dizer assim. E por que eu digo coringa? Porque
+
+38
+00:05:07.100 --> 00:05:16.780
+toda vez que eu faço algo, essa chamada precisa ser executada. Então, por conta disso, o nosso
+
+39
+00:05:16.780 --> 00:05:26.220
+querido Ansible, ele tem uma forma de nos ajudar, que é a parte de handlers. O que é o handler? É
+
+40
+00:05:26.220 --> 00:05:33.660
+um cara que ele vai sempre ser executado quando alguma coisa acontece. Então eu posso chegar aqui
+
+41
+00:05:33.660 --> 00:05:41.060
+no meu handler, nesse main que está vazio agora aqui, e eu posso, por exemplo, tirar esse cara daqui,
+
+42
+00:05:41.060 --> 00:05:47.300
+colocar esse no meu handler, certo? Olha só que legal. Então eu estou colocando esse cara no
+
+43
+00:05:47.300 --> 00:05:55.980
+handler. E agora, o que eu vou fazer? Aqui no meu copy nginx, eu vou colocar o seguinte, eu vou
+
+44
+00:05:55.980 --> 00:06:03.020
+fazer o seguinte, eu vou colocar esse cara para notificar o handler que ele precisa rebutar o
+
+45
+00:06:03.140 --> 00:06:13.020
+nginx. Então aqui embaixo, eu vou colocar um notify, e esse notify aqui, eu vou dar um reload
+
+46
+00:06:13.020 --> 00:06:21.060
+nginx. Eu vou até colocar aqui em cima, tá? Reload nginx. Por que reload nginx? Porque
+
+47
+00:06:21.060 --> 00:06:29.740
+exatamente, tem que ser exatamente o nome que está aqui. Reload nginx. Então, quando esse
+
+48
+00:06:29.740 --> 00:06:39.660
+cara copiar o arquivo do nginx, ele vai chamar o handler chamado reload nginx, e esse handler vai
+
+49
+00:06:39.660 --> 00:06:46.460
+executar. Legal? Então isso que é a parte mais legal. Então agora, qualquer coisa que eu precisar
+
+50
+00:06:46.460 --> 00:06:54.940
+executar em relação ao nginx, eu simplesmente posso dar um notify reload. E daí vai estar tudo
+
+51
+00:06:54.940 --> 00:06:59.860
+legal. Se eu tiver que copiar outro arquivo, mudar um outro arquivo de configuração, fazer qualquer
+
+52
+00:06:59.860 --> 00:07:04.980
+coisa no nginx, eu não preciso mais ficar tendo aquele trecho de reload nginx. Eu simplesmente
+
+53
+00:07:04.980 --> 00:07:12.140
+boto um notify, e aqui automaticamente ele roda esse handler aqui para gente. Legal? Então isso
+
+54
+00:07:12.140 --> 00:07:17.900
+aí é uma das coisas mais legais. Então se você perceber, a gente já está usando o handler, a gente
+
+55
+00:07:17.900 --> 00:07:22.620
+já está usando o task, a gente está usando o template, a gente está usando o vars, tá? A gente
+
+56
+00:07:22.620 --> 00:07:28.260
+está utilizando esses recursos do nosso playbook para facilitar a nossa vida. E sendo bem honesto
+
+57
+00:07:28.260 --> 00:07:35.100
+contigo, é exatamente esses principais caras que você vai utilizar no dia a dia quando você está
+
+58
+00:07:35.100 --> 00:07:41.100
+trabalhando com o nginx. Então vamos ver se isso aqui realmente funciona, ou eu só tô de conversinha
+
+59
+00:07:41.100 --> 00:07:48.580
+aqui para vocês. Então vamos lá, vamos botar tudo isso aqui para rodar. Vamos esperar também que eu
+
+60
+00:07:48.580 --> 00:07:57.940
+não tenha digitado nada errado, obviamente. Então copiando o package, rodando o npm, copiando o index, copiando o
+
+61
+00:07:57.940 --> 00:08:07.100
+appservice, enable appservice, run appservice, copiando o nginx.conf, e olha só, ele teve que fazer o
+
+62
+00:08:07.100 --> 00:08:15.380
+reload. Mas olha só, ele conseguiu copiar o nginx. E aqui ó, tá vendo aqui agora? Essa aqui era uma
+
+63
+00:08:15.380 --> 00:08:24.820
+task, tá vendo? E isso aqui é um handler, tá? Ou seja, esse handler ele foi executado, tá? Por conta
+
+64
+00:08:24.820 --> 00:08:31.900
+que essa task chamou, tá? Mas deu erro. Então como ele deu erro, vamos tentar entender o porquê que esse
+
+65
+00:08:31.900 --> 00:08:37.780
+erro aconteceu. Provavelmente eu fiz alguma besteira aqui pra gente. Então primeira coisa, deixa eu ver
+
+66
+00:08:37.780 --> 00:08:47.620
+se o nginx tá certo, nginx.conf, tá? Então esse é o meu handler, é o meu nginx, um reloaded, isso aqui eu sei que tá
+
+67
+00:08:47.620 --> 00:08:54.420
+tudo certinho. Então provavelmente eu posso ter feito uma besteira no meu arquivo de template. Vamos dar uma
+
+68
+00:08:54.420 --> 00:09:02.140
+olhada no meu arquivo de template? Então vamos lá, no meu arquivo de template, no meu nginx.conf, eu
+
+69
+00:09:02.140 --> 00:09:20.300
+coloquei server, listen, porta 80, ponte vírgula. Aí eu dei um location, barra, proxy pass, espaço, url, app. E aí eu
+
+70
+00:09:20.300 --> 00:09:42.300
+fechei, fechei o location e fechei o server. Bom, tenho certeza que isso tá certo também. Então, url, app, url, app, aqui pra mim
+
+71
+00:09:42.300 --> 00:09:52.300
+então um teste e esse camarada tá certo, gente. Onde foi que eu errei? Localhost 2.3002. Galera, vamos entrar lá no
+
+72
+00:09:52.300 --> 00:10:01.900
+servidor. Melhor forma de ver agora nesse momento é entrando, opa, não é pra rodar. Vamos entrar lá no server e ver o que tá
+
+73
+00:10:01.900 --> 00:10:22.900
+acontecendo. Sudo suo, service-nginx-reload, deixa eu ver uma coisa. Restart.
+
+74
+00:10:31.900 --> 00:10:49.900
+O processo saiu e ele não tá conseguindo colocar. Vamos ver, vamos entrar aqui nesse nosso camarada, barra etc, barra nginx.
+
+75
+00:10:49.900 --> 00:11:08.900
+Onde que eu mandei copiar o nosso nginx? Deixa eu olhar aqui. Vamos lá no task, template, copiar o nginx, etc, barra nginx, barra nginx.conf
+
+76
+00:11:08.900 --> 00:11:23.900
+E foi aqui que eu errei. Foi exatamente aqui que eu errei. Nós deveríamos, no final das contas, ter copiado o nginx, etc, barra nginx,
+
+77
+00:11:23.900 --> 00:11:45.900
+nginx-sites-available, barra default. É isso aí, nginx-sites-available, barra default. E agora nós temos um problema.
+
+78
+00:11:45.900 --> 00:11:59.900
+Porque eu, Wesley, querido Wesley, o que eu fiz no final das contas? Eu substituí o nosso arquivo do nginx.conf que tinha realmente informações importantes aqui pra gente.
+
+79
+00:11:59.900 --> 00:12:18.900
+Agora a gente vai ter que rebolar pra conseguir esse arquivo de volta. Deixa eu ver só uma coisa, cd, barra, etc, nginx, cat nginx.conf, exatamente esse arquivo que a gente acabou perdendo.
+
+80
+00:12:18.900 --> 00:12:34.900
+Eu vou tentar fazer um negócio, galera, e eu espero que funcione. Eu vou dar um rm-rf nginx, vou dar um apt-get remove nginx, vou pedir pra ele remover o nginx daqui.
+
+81
+00:12:34.900 --> 00:12:56.900
+E vamos ver se ele vai voltar àqueles nossos diretórios. apt install nginx de volta, tá? cd, barra, etc, cd, barra, nginx.
+
+82
+00:12:56.900 --> 00:13:16.900
+Ele não criou a nossa pastinha do nginx, cd, barra, etc, barra nginx, ele não criou. Então o que eu vou fazer, galera?
+
+83
+00:13:16.900 --> 00:13:32.900
+A gente já descobriu qual é o problema aqui nesse momento, que eu deveria ter copiado esse cara pra esse caminho do nginx ao invés de substituir o nginx.conf. Eu não sei aonde que eu botei a minha cabeça na hora que eu fui copiar.
+
+84
+00:13:32.900 --> 00:13:50.900
+Então o que eu vou fazer, pra vocês não verem eu ficar apanhando nesse momento aqui na frente de vocês, vai ser o seguinte. Eu vou ajustar isso aqui primeiro, e daí no próximo vídeo a gente continua partindo do princípio que a pastinha do nginx está aqui tudo bonitinho pra gente. Maravilha?
+
+85
+00:13:50.900 --> 00:13:57.900
+Então um grande abraço e a gente já se vê no nosso próximo vídeo com a pasta do nginx certinha aí pra gente. Vamos lá!
+

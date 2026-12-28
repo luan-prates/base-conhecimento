@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.440
+Olá, sejam bem-vindos a mais uma aula e na aula de hoje a gente vai finalizar o
+
+2
+00:00:05.440 --> 00:00:10.720
+módulo de infraestrutura de categoria e vamos finalizar, né, conectando as
+
+3
+00:00:10.720 --> 00:00:15.720
+peças, né, então a gente criou, começou, começamos, né, o nosso projeto
+
+4
+00:00:15.720 --> 00:00:20.080
+trabalhando no domain, né, que são, que é o nosso agregado de categoria, depois a
+
+5
+00:00:20.080 --> 00:00:24.440
+gente migrou para trabalhar na camada de application, que são os casos de uso, né,
+
+6
+00:00:24.440 --> 00:00:29.040
+e sem framework algum, tudo de maneira independente, depois viemos agora pra
+
+7
+00:00:29.040 --> 00:00:33.600
+parte de infraestrutura, onde a gente fez a parte do MySQL, né, a implementação do
+
+8
+00:00:33.600 --> 00:00:37.880
+Gator e agora a gente vai fazer a última perninha de infraestrutura, né, que é
+
+9
+00:00:37.880 --> 00:00:42.960
+basicamente conectar o caso de uso ao nosso Gator via injeção de
+
+10
+00:00:42.960 --> 00:00:47.960
+independência, né, inversão de controle com o framework Spring, beleza? O que a
+
+11
+00:00:47.960 --> 00:00:52.560
+gente vai fazer então? Primeiro de tudo, vamos fazer um teste, né, vou mostrar pra
+
+12
+00:00:52.560 --> 00:00:57.000
+vocês e ele não está funcionando, o porquê que ele não funciona e como que a
+
+13
+00:00:57.000 --> 00:01:02.320
+gente vai adequar, tá? E pra testar, a gente vai vir aqui, basicamente, no nosso
+
+14
+00:01:02.320 --> 00:01:07.440
+NEM, eu vou criar um cara aqui, ó, bem dummy mesmo, que é um application runner,
+
+15
+00:01:07.440 --> 00:01:13.240
+runner, métodozinho runner, que é basicamente pra, esse cara funciona pra
+
+16
+00:01:13.240 --> 00:01:19.280
+gente testar alguma injeção, vou fazer um teste, é, um teste simples, né, então ele
+
+17
+00:01:19.280 --> 00:01:24.240
+basicamente vai executar esse cara depois que o contexto do Spring subir, tá, vamos
+
+18
+00:01:24.240 --> 00:01:28.640
+colocar aqui que depends on database initialization e aí a gente vai injetar
+
+19
+00:01:28.640 --> 00:01:36.000
+aqui, ó, o create use case, né, create category use case, return args e aí a gente só
+
+20
+00:01:36.000 --> 00:01:43.000
+vai testar isso aqui, né, então ele vai fazer o autoide desse cara pra gente, tá, não
+
+21
+00:01:43.000 --> 00:01:46.840
+precisa desse autoide, é implícito, mas eu vou deixar pra vocês verem. Se a gente
+
+22
+00:01:47.000 --> 00:01:55.120
+tentar executar a aplicação, né, vocês vão ver que vai aparecer um erro falando
+
+23
+00:01:55.120 --> 00:02:01.280
+que eu não conheço o create category use case, né, então, ó, ele deu o erro aqui,
+
+24
+00:02:01.280 --> 00:02:09.040
+ele vai falar, ó, application failed to start, parameter zero of method runner, tá vendo
+
+25
+00:02:09.040 --> 00:02:17.560
+o método que a gente declarou aqui, vamos mais pra lá, não foi encontrado, ó, o parâmetro
+
+26
+00:02:17.560 --> 00:02:23.880
+zero não foi encontrado, consider defining a bin of type create category use case, ou
+
+27
+00:02:23.880 --> 00:02:29.960
+seja, ele tá falando que o Spring não tem um bin create category use case, e é verdade,
+
+28
+00:02:29.960 --> 00:02:35.720
+porque a gente, o Spring, né, ele só encontra as classes que tem as anotações que ele
+
+29
+00:02:35.720 --> 00:02:41.360
+sabe ler para converter elas em bins, então, por exemplo, arroba-service, arroba-component,
+
+30
+00:02:41.360 --> 00:02:47.520
+rest-controller, controller, repository e assim por diante. No nosso caso de uso aqui,
+
+31
+00:02:47.520 --> 00:02:52.240
+a gente não tem framework, então o que a gente tem que fazer? Eles tem duas abordagens,
+
+32
+00:02:52.240 --> 00:02:59.240
+a abordagem raiz e a abordagem Nutella. A abordagem raiz é você vir aqui em configuration
+
+33
+00:02:59.240 --> 00:03:09.880
+e criar uma nova classe chamada use case config, e aqui é uma classe de configuration
+
+34
+00:03:09.880 --> 00:03:17.920
+que a gente vai configurar todos os bins pertinentes ao nosso caso de uso. Então, vamos começar
+
+35
+00:03:17.920 --> 00:03:25.880
+aqui com o primeiro, que é o nosso test, ele vai retornar new default create category
+
+36
+00:03:25.880 --> 00:03:31.480
+use case, e aí ele precisa, né, vamos fazer uma injeção global, porque todos os nossos
+
+37
+00:03:31.480 --> 00:03:40.400
+carinhas vão precisar do category gateway, né, então, category gateway aqui, e ele
+
+38
+00:03:40.400 --> 00:03:46.520
+vai precisar de um construtor injetando esse cara. Beleza, e agora sim a gente pode passar
+
+39
+00:03:46.520 --> 00:03:54.520
+para o category gateway aqui. Essa é a primeira maneira e a maneira raiz, a maneira, eu diria,
+
+40
+00:03:54.520 --> 00:04:00.560
+bastante correta, né, então agora ele vai funcionar, não vai dar mais nenhum erro,
+
+41
+00:04:00.560 --> 00:04:06.160
+tá vendo? A aplicação subiu e ele injetou o caso de uso pra gente, porque agora a gente
+
+42
+00:04:06.160 --> 00:04:13.040
+definiu na mão. A segunda maneira, que é uma maneira um pouquinho mais Nutella, é
+
+43
+00:04:13.040 --> 00:04:20.760
+isso aqui, ó, a gente vir aqui no application, né, a gente vai usar aqui um cara chamado,
+
+44
+00:04:20.760 --> 00:04:32.120
+deixa eu até procurar aqui no Google, que é o javax inject, esse cara aqui, javax inject
+
+45
+00:04:32.120 --> 00:04:43.400
+1, beleza, esse cara, a gente usaria ele aqui, quem que é esse cara? Esse aqui é basicamente
+
+46
+00:04:43.400 --> 00:04:52.160
+a especificação do próprio Java para injeção de dependência, e aí esse cara, ele é um
+
+47
+00:04:52.160 --> 00:04:57.240
+cara que a gente já considera ser da linguagem, né, como se fosse algo integrado à linguagem,
+
+48
+00:04:57.240 --> 00:05:04.520
+então ele faz uma vista grossa. E aí, lá no nosso create category use case, a gente
+
+49
+00:05:04.520 --> 00:05:11.720
+coloca arroba name aqui, ó, do javax inject, aí aqui a gente comenta o configuration dele,
+
+50
+00:05:11.720 --> 00:05:16.840
+né, pra gente não usar mais essa classe como uma configuração, e a gente vai rodar
+
+51
+00:05:16.840 --> 00:05:22.960
+a aplicação e vamos ver que vai funcionar, ele vai injetar da mesma forma. Por que? Porque
+
+52
+00:05:22.960 --> 00:05:33.520
+o Spring consegue interpretar, né, essa anotação, arroba named, da especificação do javax inject,
+
+53
+00:05:33.520 --> 00:05:38.240
+ok? Então é como se fosse um hackzinho, né, a gente faz uma vista grossa porque isso
+
+54
+00:05:38.240 --> 00:05:44.080
+aqui é da linguagem mesmo, mas a gente não vai fazer dessa forma, a gente vai fazer da
+
+55
+00:05:44.080 --> 00:05:52.840
+forma raiz, né, não misturando nada de qualquer biblioteca duvidosa ali, e a gente vai configurar
+
+56
+00:05:52.840 --> 00:06:00.960
+na mão os nossos casos de uso, tá? Então vamos lá, eu vou criar aqui os outros, né,
+
+57
+00:06:00.960 --> 00:06:09.480
+então tem o create, agora a gente pode fazer o update, category use case, default, update
+
+58
+00:06:09.480 --> 00:06:19.560
+category use case, e aqui a gente vai mudar o nome também. Além disso, temos aqui, é,
+
+59
+00:06:20.560 --> 00:06:35.040
+qual o próximo mais? Find by id, ou get, category by id, vou copiar e colar aqui, beleza, default,
+
+60
+00:06:35.040 --> 00:06:49.240
+get category by id use case, agora a gente pode pôr o find all use case default, cadê?
+
+61
+00:06:50.440 --> 00:06:59.440
+Get all, get categories, cadê? Como é que chama? Vamos expandir aqui, minha cabeça é fraca,
+
+62
+00:06:59.440 --> 00:07:12.160
+vamos ver se aqui, retrieve, ah, é list, beleza, list categories use case, default list categories use
+
+63
+00:07:12.160 --> 00:07:26.040
+case, e por último, o public delete category use case, retornando um new default delete category
+
+64
+00:07:26.040 --> 00:07:31.040
+use case, passando aqui esse cara. Beleza, dessa forma a gente configura todos os casos de uso,
+
+65
+00:07:31.040 --> 00:07:37.280
+vamos só fazer uma adequação aqui, dentro de configuration, a gente vai criar um package novo
+
+66
+00:07:37.280 --> 00:07:45.160
+chamado use cases, e aí a gente vai mover pra cá, tá? Por quê? Porque daí a gente vai renomear esse
+
+67
+00:07:45.160 --> 00:07:55.240
+cara para category use case config, beleza? E aqui vai ficar as configurações de injeção de
+
+68
+00:07:55.240 --> 00:08:02.720
+referência do categoria, que são esses aqui, e depois a gente vai ter de genre, do gênero, vídeo, e assim
+
+69
+00:08:02.720 --> 00:08:09.240
+por diante, pra não ficar muito bin em uma classe só. Opa, e aqui faltou anotar com arroba bin, beleza?
+
+70
+00:08:09.240 --> 00:08:17.240
+E aí agora a gente até pode fazer um teste aqui, tentar injetar todos os nossos queridos casos de uso,
+
+71
+00:08:17.240 --> 00:08:44.240
+vamos começar aqui, update category use case, delete category use case, list category use case, e por último
+
+72
+00:08:44.240 --> 00:08:57.240
+o get category by id use case. Então, vamos subir novamente a aplicação, e agora sim a gente garante que os nossos casos de uso,
+
+73
+00:08:57.240 --> 00:09:06.240
+todos os nossos casos de uso, já possuem um bin e a aplicação tá subindo corretamente. Ficou de bola? Eu vou apagar isso aqui,
+
+74
+00:09:06.240 --> 00:09:12.240
+porque a gente não vai usar, foi apenas para demonstração, e é isso, vejo vocês na próxima aula.
+

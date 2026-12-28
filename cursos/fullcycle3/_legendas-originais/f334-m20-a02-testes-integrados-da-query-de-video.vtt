@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.940
+Bom, agora que a gente tem o nosso GraphQL configurado, precisamos fazer os resolvers,
+
+2
+00:00:08.260 --> 00:00:14.660
+para resolver cada um dos atributos e também das associações.
+
+3
+00:00:15.320 --> 00:00:17.300
+Mas antes vamos começar com os testes.
+
+4
+00:00:17.600 --> 00:00:21.200
+Nada melhor do que começar com os testes, garantir que a camada de teste está bem feita,
+
+5
+00:00:21.240 --> 00:00:26.000
+para depois fazer a implementação e o ciclo até ficar verde
+
+6
+00:00:26.000 --> 00:00:30.920
+então vamos lá vou copiar o gênero aqui gente e vou chamar de
+
+7
+00:00:30.920 --> 00:00:34.940
+videoGraphQL eu vou aproveitar lá no controller e já
+
+8
+00:00:34.940 --> 00:00:40.940
+vou pegar esse link e já vou criar um controller aqui pro videoGraphQL também só que
+
+9
+00:00:40.940 --> 00:00:46.000
+daí eu vou limpar ele vou deixar ele ele sem nada, depois a gente trabalha aqui.
+
+10
+00:00:46.000 --> 00:00:53.000
+É só pra já deixar o link certo aqui, o Video GraphQL Controller.
+
+11
+00:00:53.000 --> 00:00:55.000
+Beleza.
+
+12
+00:00:55.000 --> 00:01:09.240
+Categories Types. Beleza, isso aqui eu já até posso deixar aqui, e na verdade não vai ser só categorias, vai ser relations type
+
+13
+00:01:09.240 --> 00:01:19.660
+mockbin, então list, video, use case e o resto eu vou tirar, tá? Vou deixar só o list video aqui
+
+14
+00:01:19.660 --> 00:01:25.340
+list video use case. given default arguments, when called listVideos,
+
+15
+00:01:25.420 --> 00:01:26.580
+should return.
+
+16
+00:01:27.220 --> 00:01:29.420
+E given custom arguments,
+
+17
+00:01:29.720 --> 00:01:31.480
+beleza? Esse aqui já é
+
+18
+00:01:31.480 --> 00:01:33.280
+mutation, vou apagar as mutations.
+
+19
+00:01:34.000 --> 00:01:35.800
+A gente vai focar nas consultas
+
+20
+00:01:35.800 --> 00:01:36.240
+agora.
+
+21
+00:01:37.740 --> 00:01:39.260
+Então, given default arguments,
+
+22
+00:01:39.260 --> 00:01:41.260
+when called listVideos,
+
+23
+00:01:42.400 --> 00:01:43.980
+should return.
+
+24
+00:01:44.380 --> 00:01:52.480
+Expected videos. Tá, vamos lá vamos lá então list video use case output
+
+25
+00:01:52.480 --> 00:02:00.040
+deixa eu ver o que que ele tem id title description published year launched rating video trailer
+
+26
+00:02:00.040 --> 00:02:07.700
+banner também papapa tudo que a gente precisa. Só faltou aqui eu acho o createdAt, o updatedAt
+
+27
+00:02:07.700 --> 00:02:26.260
+e o opened. Vamos dar uma olhada aqui no que a gente colocou na query. Fazer splitWrite, aqui ó id, title, description year launched
+
+28
+00:02:26.260 --> 00:02:28.980
+rating
+
+29
+00:02:28.980 --> 00:02:31.920
+vou colocar do mesmo jeito ali
+
+30
+00:02:31.920 --> 00:02:34.060
+só pra ser mais fácil
+
+31
+00:02:34.060 --> 00:02:35.800
+então year launched, rating
+
+32
+00:02:35.800 --> 00:02:38.120
+duration
+
+33
+00:02:38.120 --> 00:02:39.900
+faltou duration aqui
+
+34
+00:02:39.900 --> 00:02:40.400
+então
+
+35
+00:02:40.400 --> 00:02:44.360
+load duration
+
+36
+00:02:44.360 --> 00:03:08.580
+e o year launched não é obrigatório, então vou convertir ele para integer, open ed published vídeo trailer banner também também ralph cast members na
+
+37
+00:03:08.580 --> 00:03:26.900
+catagora e catagora e sair de cast members aí chamas aí e aí por último createdAds e updatedAds
+
+38
+00:03:28.900 --> 00:03:30.440
+show de bola, agora sim
+
+39
+00:03:30.440 --> 00:03:32.060
+agora vamos só arrumar aqui, então
+
+40
+00:03:32.060 --> 00:03:33.680
+id title description
+
+41
+00:03:33.680 --> 00:03:35.640
+year launched
+
+42
+00:03:35.640 --> 00:03:38.700
+o year launched
+
+43
+00:03:38.700 --> 00:03:40.280
+na verdade o year launched
+
+44
+00:03:40.280 --> 00:03:42.180
+ele é sim obrigatório, porque
+
+45
+00:03:42.180 --> 00:03:44.500
+a gente só está exibindo
+
+46
+00:03:44.500 --> 00:03:48.920
+os que estão como publicado e para publicar é uma regra de negócio.
+
+47
+00:03:49.120 --> 00:03:52.860
+Então o year launched ele é sim obrigatório.
+
+48
+00:03:53.060 --> 00:03:55.200
+Então a gente pode deixar assim.
+
+49
+00:03:56.880 --> 00:04:00.740
+Year launched rating.
+
+50
+00:04:01.580 --> 00:04:03.500
+Cadê? Rating.
+
+51
+00:04:26.320 --> 00:04:31.040
+Published, na verdade, Year Launched, Rating, Duration, ah tá, então eu tenho aqui o Duration, Published, na verdade o Opened primeiro, que o duration está reclamando aqui ele é do tipo double aqui está float double
+
+52
+00:04:31.040 --> 00:04:33.360
+duration
+
+53
+00:04:33.360 --> 00:04:34.580
+open the published
+
+54
+00:04:34.580 --> 00:04:37.140
+vídeo, categoria
+
+55
+00:04:37.140 --> 00:04:39.980
+aí vem o vídeo.createdjet
+
+56
+00:04:39.980 --> 00:04:42.020
+vídeo.updatedjet
+
+57
+00:04:42.020 --> 00:04:42.840
+beleza, então
+
+58
+00:04:42.840 --> 00:04:45.560
+ajustado, já estamos devolvendo tudo
+
+59
+00:04:45.560 --> 00:04:47.380
+que a gente precisa
+
+60
+00:04:47.380 --> 00:04:49.680
+deixa eu abrir esse aqui, vou manter
+
+61
+00:04:49.680 --> 00:04:52.220
+esse aqui na lateral pra nos ajudar
+
+62
+00:04:52.220 --> 00:04:53.780
+na construção do teste
+
+63
+00:04:53.780 --> 00:04:55.180
+então
+
+64
+00:04:55.180 --> 00:04:57.740
+renomear aqui pra expected
+
+65
+00:04:57.740 --> 00:04:59.940
+vídeos
+
+66
+00:04:59.940 --> 00:05:02.040
+vídeos
+
+67
+00:05:02.040 --> 00:05:03.560
+vídeos
+
+68
+00:05:03.560 --> 00:05:55.000
+e aí a gente vai ter aqui ó, Java 21 e System vai ser nulo, ele é do tipo Integer, cadê? year launch, aí vem o cast members, cast members, categories e por fim, gêneras.
+
+69
+00:05:55.000 --> 00:06:07.000
+Beleza, temos tudo aqui, list, vídeo, vai retornar esses caras, aqui vai ser vídeos e a gente vai fazer a query inteira aqui.
+
+70
+00:06:07.000 --> 00:06:33.000
+Então, id, title, description, na verdade é mais fácil fazer isso aqui, copiar, colar aqui, dar os tabs e eu vou selecionar dois pontos, boa.
+
+71
+00:06:33.000 --> 00:06:54.640
+Então agora a gente já tem tudo aqui, vamos executar a query, vamos buscar os vídeos, converter para list video use case output e chamar de actual videos beleza
+
+72
+00:06:54.640 --> 00:07:49.340
+size contains all aqui é list video use case e aqui é list, video, use case capture, é que a gente está verificando que o page veio igual, o per page, oêneras, temos que verificar esse cara aqui, ah tá, beleza, tá nulo ali
+
+73
+00:07:49.340 --> 00:07:54.860
+e qualquer um outro
+
+74
+00:07:54.860 --> 00:07:58.640
+o Rating, faltou o Rating só, então vamos verificar o Rating
+
+75
+00:07:58.640 --> 00:08:02.900
+Rating, show de bola
+
+76
+00:08:02.900 --> 00:08:08.240
+e aí a diferença aqui embaixo na verdade é que a gente tem os parâmetros então
+
+77
+00:08:08.240 --> 00:08:46.000
+tá então deixa eu copiar esses casos aqui e vou atualizar isso baixo e o category eu vou colocar como cenário 12
+
+78
+00:08:46.000 --> 00:08:48.000
+2012
+
+79
+00:08:52.000 --> 00:08:54.000
+is already defined
+
+80
+00:08:54.000 --> 00:08:56.000
+aqui é o expected videos
+
+81
+00:08:56.000 --> 00:08:58.000
+deixa eu trazer esse
+
+82
+00:09:00.000 --> 00:09:02.000
+beleza
+
+83
+00:09:02.000 --> 00:09:04.000
+e o rating vou trazer o livre
+
+84
+00:09:13.320 --> 00:09:36.080
+beleza, beleza beleza beleza aqui list video use case expected videos aqui agora a query modifica então uma coisa que faltou foi passar esses caras não faltou beleza vamos trazer então essa qual é ele em ter aqui aqui é vídeos qual é o vídeo deixa eu parar aqui porque
+
+85
+00:09:36.080 --> 00:10:12.000
+acho que não vai precisar mais ou talvez vamos só trazer em plantinha bem plantinho aqui. Search, page, per page, search, direction. Aí vem categories, mas antes de categories vem na verdade virgula vem os gêneros depois quer dizer antes vem o rating e o yearlaunched
+
+86
+00:10:12.000 --> 00:11:02.600
+então rating e yearlaunched só que ele é do tipoza. Então vamos trazer aqui, ó. Rating. Rating é igual a isso. por fim castMembers é igual a variável e gêneros é igual a variável
+
+87
+00:11:02.600 --> 00:11:03.800
+aqui, beleza.
+
+88
+00:11:03.800 --> 00:11:07.000
+Então estamos passando tudo.
+
+89
+00:11:07.000 --> 00:11:32.000
+Depois, variable, então, genres, expected genres e expected cast members, cast members, e aí tem também o RATING, EXPECTED RATING e tem também o YEAR LAUNCHED
+
+90
+00:11:32.000 --> 00:11:50.400
+EXPECTED YEAR LAUNCHED, é isso, deixa eu ver aqui, RATING, é, acho que é isso, aqui então é vídeos, list video use case
+
+91
+00:11:50.400 --> 00:12:02.080
+output, vamos anuminar esse aqui para actual videos, e comparar com o expected videos,
+
+92
+00:12:02.060 --> 00:12:04.280
+o expected videos list video
+
+93
+00:12:04.280 --> 00:12:05.240
+use case
+
+94
+00:12:05.240 --> 00:12:07.200
+do list video use case
+
+95
+00:12:07.200 --> 00:12:09.760
+e beleza, então
+
+96
+00:12:09.760 --> 00:12:12.080
+é isso, acho que fizemos
+
+97
+00:12:12.080 --> 00:12:14.080
+o TDD corretamente
+
+98
+00:12:14.080 --> 00:12:16.240
+o objetivo dos dois testes
+
+99
+00:12:16.240 --> 00:12:18.360
+era garantir contrato basicamente
+
+100
+00:12:18.360 --> 00:12:19.920
+que o que a gente está passando
+
+101
+00:12:19.920 --> 00:12:21.640
+primeiro garantir os valores default
+
+102
+00:12:21.640 --> 00:12:22.780
+depois garantir os valores
+
+103
+00:12:22.780 --> 00:12:27.180
+que a gente está passando customizados por variáveis,
+
+104
+00:12:27.380 --> 00:12:31.980
+e também ver as respostas, né, fazer um buscar todas as propriedades,
+
+105
+00:12:32.060 --> 00:12:36.700
+garantir que está sendo feito o bind correto porque o output está retornando.
+
+106
+00:12:37.260 --> 00:12:37.760
+Show de bola?
+
+107
+00:12:39.060 --> 00:12:44.100
+Então agora na próxima aula a gente vai fazer a implementação mesmo,
+
+108
+00:12:44.100 --> 00:12:48.280
+e garantir que de fato tudo está passando.
+
+109
+00:12:48.360 --> 00:12:50.620
+Isso aqui aparentemente a gente nem está usando, então né?
+
+110
+00:12:53.900 --> 00:12:55.720
+Tirar daqui. É isso então.
+

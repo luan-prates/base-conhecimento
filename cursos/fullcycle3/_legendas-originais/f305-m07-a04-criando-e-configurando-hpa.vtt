@@ -1,0 +1,394 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.600
+Olá pessoal, tudo bem? Agora a gente vai chegar naquele ponto super importante.
+
+2
+00:00:06.600 --> 00:00:11.600
+Como que eu faço para escalar, afinal de contas? E é por isso que nós vamos
+
+3
+00:00:11.600 --> 00:00:17.680
+utilizar um camarada muito bacana chamado de HPA, Horizontal Pod Outscaler.
+
+4
+00:00:17.680 --> 00:00:24.180
+Esse camarada é o responsável por ficar pegando aquelas métricas, verificando
+
+5
+00:00:24.180 --> 00:00:29.120
+como que está o tráfego e como que está o CPU, como que está a memória e baseado
+
+6
+00:00:29.120 --> 00:00:34.300
+nesse caso que a gente vai falar sobre CPU, esse camarada vai olhar e ele vai
+
+7
+00:00:34.300 --> 00:00:38.620
+começar a provisionar novas réplicas para a gente, para a gente conseguir
+
+8
+00:00:38.620 --> 00:00:46.500
+trabalhar. Então isso aí para a gente é muito, mas muito importante mesmo.
+
+9
+00:00:46.500 --> 00:00:53.460
+Então HPA, Horizontal Pod Outscaler. Agora um grande, eu derrubei até as coisas aqui.
+
+10
+00:00:53.460 --> 00:01:01.240
+Agora um ponto importante para você saber, o HPA ele não usa apenas a CPU
+
+11
+00:01:01.240 --> 00:01:07.320
+como ponto de escala ou não, você pode utilizar mais métricas ao mesmo tempo
+
+12
+00:01:07.320 --> 00:01:12.760
+inclusive métricas customizadas. Por outro lado, isso aí vai depender muito do
+
+13
+00:01:12.760 --> 00:01:17.080
+tipo de aplicação e eu vou dizer pra você que na maioria das vezes apenas o
+
+14
+00:01:17.140 --> 00:01:23.420
+HPA de CPU vai funcionar, a não ser que você tenha um caso muito especial.
+
+15
+00:01:23.420 --> 00:01:29.060
+De qualquer forma, o que eu quero mostrar pra você hoje aqui é em relação ao HPA
+
+16
+00:01:29.060 --> 00:01:33.620
+que a gente vai trabalhar com utilização de CPU. Se algum dia você
+
+17
+00:01:33.620 --> 00:01:38.600
+precisar utilizar outras formas, saiba que existe, a documentação do
+
+18
+00:01:38.600 --> 00:01:43.100
+kubernetes dá diversos exemplos, inclusive como você consegue criar
+
+19
+00:01:43.280 --> 00:01:49.240
+métricas personalizáveis, customizadas para você juntar aí no seu HPA.
+
+20
+00:01:49.240 --> 00:01:54.080
+De qualquer forma, eu quero mostrar pra você agora aqui na prática como que você
+
+21
+00:01:54.080 --> 00:02:00.800
+vai fazer para utilizar o HPA e ajudar em todos esses aspectos para o seu
+
+22
+00:02:00.800 --> 00:02:05.560
+processo de escala. E a partir de agora então nós vamos fazer algo muito
+
+23
+00:02:05.560 --> 00:02:10.320
+complexo. Eu vou criar um novo arquivo chamado HPA.
+
+24
+00:02:10.320 --> 00:02:14.940
+Estou brincando em relação ao complexo, porque você vai verificar que é mais
+
+25
+00:02:14.940 --> 00:02:19.740
+fácil do que você imagina. Eu vou colocar a API version e agora que a API
+
+26
+00:02:19.740 --> 00:02:33.060
+version é autoscaling barra v1, o kind é horizontal pod autoscaler.
+
+27
+00:02:33.060 --> 00:02:41.240
+Esse é o HPA, horizontal pod autoscaler. Vou dar um nome para o meu HPA, que eu vou
+
+28
+00:02:41.240 --> 00:02:47.940
+chamar de go-server-hpa. Vou fazer agora a especificação. E nessa
+
+29
+00:02:47.940 --> 00:02:51.240
+especificação é bem interessante e eu gostaria que você prestasse muito
+
+30
+00:02:51.240 --> 00:02:56.160
+atenção. Por quê? Porque o primeiro ponto dessa especificação a gente vai falar em
+
+31
+00:02:56.160 --> 00:03:00.800
+qual é o alvo que a gente está mirando para esse HPA funcionar. E nesse nosso
+
+32
+00:03:00.800 --> 00:03:05.820
+caso é o nosso deployment. É isso mesmo, a gente vai trabalhar com o nosso
+
+33
+00:03:05.820 --> 00:03:10.660
+deployment. Eu não vou mirar no pod, eu vou fazer no deployment que gerencia a
+
+34
+00:03:10.660 --> 00:03:15.700
+réplica 7, que gerencia a quantidade de pods que eu vou manter funcionando.
+
+35
+00:03:15.700 --> 00:03:23.980
+Então para isso eu vou colocar scale target ref aqui pra mim. E esse cara
+
+36
+00:03:23.980 --> 00:03:28.700
+aqui eu vou falar qual é o cara que eu quero targetar, vamos dizer assim,
+
+37
+00:03:28.760 --> 00:03:33.080
+para a gente escalar esse camarada. Então nesse caso aqui eu vou colocar API
+
+38
+00:03:33.080 --> 00:03:38.300
+version apps barra v1. Estou falando aqui qual que é a API que a gente está
+
+39
+00:03:38.300 --> 00:03:43.360
+utilizando desse cara. Eu vou falar o name desse cara, que eu vou falar que é o
+
+40
+00:03:43.360 --> 00:03:50.480
+go-server. Eu vou falar o tipo desse cara, que ele é um deployment aqui para
+
+41
+00:03:50.480 --> 00:03:55.640
+mim. E agora que eu já falei qual é o cara que eu vou utilizar para escalar,
+
+42
+00:03:55.640 --> 00:04:01.340
+qual é o cara que eu quero escalar, eu vou colocar o seguinte, min réplicas. Eu
+
+43
+00:04:01.340 --> 00:04:05.580
+vou falar qual que é o número mínimo de réplicas que o HPA vai utilizar.
+
+44
+00:04:05.580 --> 00:04:10.500
+Então se eu colocar um, ele vai deixar pelo menos eu utilizar uma réplica. Na
+
+45
+00:04:10.500 --> 00:04:14.580
+prática, em produção, você nunca vai trabalhar apenas com uma réplica nos
+
+46
+00:04:14.580 --> 00:04:19.780
+seus pods. Vai trabalhar no mínimo duas, porque se uma cair a outra está no ar.
+
+47
+00:04:20.040 --> 00:04:25.780
+Mas normalmente eu recomendo mais. Então de qualquer forma você nunca vai
+
+48
+00:04:25.780 --> 00:04:35.640
+utilizar menos que duas réplicas. Agora aqui eu vou colocar max réplicas.
+
+49
+00:04:35.640 --> 00:04:41.120
+E aqui eu vou colocar, por exemplo, 5. Então o que significa? O meu HPA começa a
+
+50
+00:04:41.120 --> 00:04:45.680
+escalar, escalar, escalar, mas quando der 5 réplicas, ele não escala mais. Eu
+
+51
+00:04:45.680 --> 00:04:49.780
+coloco um limite, senão ele vai sair criando desenfreadamente um trilhão de
+
+52
+00:04:49.780 --> 00:04:55.100
+réplicas e eu não quero que ele faça isso. O HPA utiliza inclusive um
+
+53
+00:04:55.100 --> 00:04:58.340
+algoritmo, está bem descrito esse algoritmo lá na documentação do
+
+54
+00:04:58.340 --> 00:05:03.060
+Kubernetes, de como que ele trabalha para adicionar e remover de acordo conforme
+
+55
+00:05:03.060 --> 00:05:07.260
+ele vai chegando na métrica que ele quer trabalhar. Então isso é nível de
+
+56
+00:05:07.260 --> 00:05:11.380
+curiosidade, saiba que no site do Kubernetes está isso. No nosso caso eu quero ver
+
+57
+00:05:11.380 --> 00:05:16.040
+isso mais na prática aqui com a gente. Então o que eu vou fazer? Eu vou
+
+58
+00:05:16.040 --> 00:05:24.600
+colocar aqui, Target CPU Utilization Percentage.
+
+59
+00:05:24.600 --> 00:05:29.840
+Então aqui eu vou falar quando ele chegar, por exemplo, na utilização de
+
+60
+00:05:29.840 --> 00:05:35.080
+CPU, por exemplo, de 30%, eu vou começar o processo de escala.
+
+61
+00:05:35.080 --> 00:05:39.220
+Se ele tiver menos e eu tiver escalado, ele vai diminuir meus pods. Se ele tiver
+
+62
+00:05:39.220 --> 00:05:44.760
+mais de 30% e ele vai perceber que está ficando um tempinho ali 30%, o que ele
+
+63
+00:05:44.760 --> 00:05:50.040
+vai fazer? Ele vai começar a escalar. Eu estou colocando esse número baixo aqui de
+
+64
+00:05:50.040 --> 00:05:56.640
+30% no final das contas, porque é exemplo, normalmente eu trabalho em torno de 75%,
+
+65
+00:05:56.640 --> 00:06:02.720
+80%, depende muito do tempo que o seu pod demora para subir.
+
+66
+00:06:02.720 --> 00:06:08.840
+Porque se você colocar, por exemplo, 90%, até ele gerar um novo pod, até esse pod
+
+67
+00:06:08.940 --> 00:06:13.700
+ficar pronto para ele estar no ar, às vezes já não deu muito tempo. Então, por
+
+68
+00:06:13.700 --> 00:06:19.660
+conta disso, eu sempre coloco 75%, 80% para que quando ele atingir esse limite,
+
+69
+00:06:19.660 --> 00:06:25.020
+o Kubernetes já vai criando um novo pod para a gente e o pod vai ficar pronto
+
+70
+00:06:25.020 --> 00:06:30.100
+mais na hora, mais cedo, para que a gente consiga trabalhar. Legal? Então essa é uma
+
+71
+00:06:30.100 --> 00:06:35.420
+dica também aí para você. Bom, eu acho que é isso para a gente
+
+72
+00:06:35.600 --> 00:06:39.720
+conseguir trabalhar com o HPA. O que eu vou fazer agora? Eu vou dar um kubectl
+
+73
+00:06:39.720 --> 00:06:49.120
+apply-f k8s hpa. Vou criar aqui o nosso HPA. Opa, eu acho que eu fiz alguma
+
+74
+00:06:49.120 --> 00:06:59.320
+besteira. Foi algum erro de typo. Horizontal Pod Auto Scaler.
+
+75
+00:06:59.900 --> 00:07:07.340
+Prontinho. Criou o nosso HPA. Agora eu vou dar um kubectl get-hpa.
+
+76
+00:07:07.340 --> 00:07:12.620
+E nesse momento ele vai trazer aqui o nosso HPA criado. Agora preste bem
+
+77
+00:07:12.620 --> 00:07:16.620
+atenção. Aqui é o nome do HPA. Ele está falando aqui que ele vai utilizar o
+
+78
+00:07:16.620 --> 00:07:21.300
+GoServer, o deployment GoServer como referência. E o target, esse aqui é um
+
+79
+00:07:21.300 --> 00:07:28.420
+ponto importante. Aqui ele vai falar, olha, o 75% é aonde que eu vou começar a agir.
+
+80
+00:07:28.420 --> 00:07:32.640
+E nesse momento ele vai falar quanto que a gente está utilizando de CPU nesse
+
+81
+00:07:32.640 --> 00:07:37.840
+momento, para a gente ter uma ideia. Quando esse número passar de 75, ele vai
+
+82
+00:07:37.840 --> 00:07:42.680
+adicionar mais pods. Aqui ele fala o mínimo de réplicas, uma, máximo de réplicas e
+
+83
+00:07:42.680 --> 00:07:49.360
+quantas réplicas ele está utilizando no momento. Wesley, por que está num non?
+
+84
+00:07:49.360 --> 00:07:53.760
+Porque a gente acabou de criar. Ele demora às vezes um, dois minutos para ele
+
+85
+00:07:53.760 --> 00:07:59.180
+conseguir pegar aquelas métricas do metric server, para conseguir botar aí
+
+86
+00:07:59.180 --> 00:08:05.820
+para dentro do Kubernetes. Legal? Então vou dar um get-hpa aí. Agora sim, a gente já
+
+87
+00:08:05.820 --> 00:08:09.820
+tem, ele já está conseguindo pegar as métricas e nesse momento ele fala, olha,
+
+88
+00:08:09.820 --> 00:08:14.500
+está usando 0% de CPU, então vou manter aqui com uma réplica.
+
+89
+00:08:14.500 --> 00:08:20.900
+Então esse é o ponto. Eu coloquei 75, eu vou colocar aqui 30 ou 25%
+
+90
+00:08:21.040 --> 00:08:24.440
+somente para não ficar um número muito alto, senão a gente não vai conseguir
+
+91
+00:08:24.440 --> 00:08:29.960
+fazer a nossa aplicação Go a trabalhar. Legal?
+
+92
+00:08:29.960 --> 00:08:35.920
+Go é muito rápido, então a gente não quer que ele utilize tanto o CPU. Bacana?
+
+93
+00:08:35.920 --> 00:08:42.080
+Então essa aqui é a ideia, galera. Nosso próximo vídeo, o que eu vou fazer?
+
+94
+00:08:42.080 --> 00:08:46.560
+Eu vou utilizar uma ferramenta para a gente fazer um teste de estresse no nosso
+
+95
+00:08:46.560 --> 00:08:51.500
+pod, no nosso service que vai ficar acessando a nossa aplicação e daí
+
+96
+00:08:51.500 --> 00:08:56.380
+adivinha o que vai acontecer? A gente vai começar a usar a CPU e eu
+
+97
+00:08:56.380 --> 00:09:02.340
+quero mostrar para você o HPA funcionando. Maravilha? Então te vejo aí
+
+98
+00:09:02.340 --> 00:09:11.340
+no nosso próximo vídeo.
+

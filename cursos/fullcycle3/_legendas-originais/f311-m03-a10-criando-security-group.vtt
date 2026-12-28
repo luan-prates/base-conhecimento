@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.620
+Olá pessoal, tudo bem? Agora que a gente deixou a parte de rede do lado, a gente
+
+2
+00:00:06.620 --> 00:00:13.620
+vai começar a mexer e preparar o nosso ambiente para o EKS funcionar, o Elastic
+
+3
+00:00:13.620 --> 00:00:18.640
+Kubernetes Service, legal? Como que a gente vai fazer isso, meu povo? A gente tem
+
+4
+00:00:18.640 --> 00:00:24.280
+algumas tarefas e algumas tarefas dessas realmente não são muito triviais, tá?
+
+5
+00:00:24.280 --> 00:00:29.880
+Inclusive, sem documentação é muito difícil conseguir executar essa parada,
+
+6
+00:00:29.880 --> 00:00:34.360
+mas a gente vai seguir, vamos passo a passo, para que você consiga entender.
+
+7
+00:00:34.360 --> 00:00:38.080
+Primeira coisa que a gente tem que entender é o seguinte, o nosso cluster,
+
+8
+00:00:38.080 --> 00:00:43.040
+ele precisa de uma determinada proteção, porque ele precisa ter acesso à
+
+9
+00:00:43.040 --> 00:00:47.960
+internet para que ele consiga, por exemplo, fazer instalação, para que ele
+
+10
+00:00:47.960 --> 00:00:52.920
+consiga acessar determinadas coisas, ou se você tem uma API que ele precisa
+
+11
+00:00:52.920 --> 00:00:57.720
+fazer consulta, ou seja, ele precisa ter acesso à internet, mas eu não vou deixar
+
+12
+00:00:57.720 --> 00:01:02.800
+ninguém acessar os nossos nós, o nosso cluster, para quem tem internet, então eu
+
+13
+00:01:02.800 --> 00:01:06.520
+tenho que proteger o nosso cluster, por quê? Porque quando alguém for acessar, vai
+
+14
+00:01:06.520 --> 00:01:10.520
+acessar de um load balancer, daí é uma outra história, tá?
+
+15
+00:01:10.520 --> 00:01:14.320
+Então, nesse nosso ponto, o que a gente vai fazer? Nós vamos ter que criar um
+
+16
+00:01:14.320 --> 00:01:20.320
+grupo de segurança, um security group, para garantir que ninguém vai acessar esse
+
+17
+00:01:20.320 --> 00:01:23.040
+camarada, legal? Então, vamos lá, o que eu vou fazer é o
+
+18
+00:01:23.040 --> 00:01:30.020
+seguinte, galera, eu vou criar um arquivo aqui chamado de cluster.tf, que é o
+
+19
+00:01:30.020 --> 00:01:34.400
+nosso cluster do Kubernetes, que a gente vai trabalhar, tá?
+
+20
+00:01:34.400 --> 00:01:41.680
+Vamos lá, olha só, então, acabei de criar aqui o meu cluster.tf, e nesse meu
+
+21
+00:01:41.680 --> 00:01:47.240
+cluster.tf, eu tenho que fazer o meu resource, tá? Então, olha só que
+
+22
+00:01:47.240 --> 00:01:54.920
+interessante também, se você olhar aqui na minha AWS, e se você for aqui em
+
+23
+00:01:54.920 --> 00:02:02.160
+security groups, você vai perceber aqui que eu tenho dois security groups, etc, e
+
+24
+00:02:02.160 --> 00:02:07.520
+um desses security groups aqui, inclusive, é o principal, tá? Ele tem aqui default e
+
+25
+00:02:07.520 --> 00:02:12.320
+etc, então, o que eu posso fazer? Eu posso criar um security group, deixa eu ver se
+
+26
+00:02:12.320 --> 00:02:17.160
+um deles aqui mostra qual que é o principal e qual que não é, deixa eu ver,
+
+27
+00:02:17.160 --> 00:02:26.280
+owner, deixa eu olhar aqui, inbound rules, deixa eu ver o outro aqui, acho que esse aqui é o
+
+28
+00:02:26.280 --> 00:02:30.840
+principal que ele já vem. Então, o que acontece, galera? A gente tem que pegar um
+
+29
+00:02:30.840 --> 00:02:35.880
+desses security groups e fazer o que? E dar as permissões exatamente para aquilo
+
+30
+00:02:35.880 --> 00:02:40.560
+que a gente precisa. Então, a gente tem duas opções aqui, uma é criar um novo
+
+31
+00:02:40.560 --> 00:02:47.400
+security group, tá? E utilizar esse cara, e a outra opção é utilizar o security
+
+32
+00:02:47.400 --> 00:02:50.480
+group que é default ali, que ele utiliza. Então, vou fazer o seguinte, olha só,
+
+33
+00:02:50.480 --> 00:02:58.480
+resource, e aqui eu posso colocar AWS security group, legal? E aqui eu posso
+
+34
+00:02:58.480 --> 00:03:03.400
+chamar de SG, que é security group, aqui pra mim. Nesse security group, eu tenho que
+
+35
+00:03:03.400 --> 00:03:07.800
+falar qual que é a VPC dele, legal? E aí, a gente tem qual que é aquela grande
+
+36
+00:03:07.920 --> 00:03:17.120
+parada, né? Que é a nossa AWS vpc.newvpc.id. E agora, aqui nesse camarada também,
+
+37
+00:03:17.120 --> 00:03:23.120
+eu tenho que taguear, então vou colocar minha tag, e aqui a minha tag com o meu
+
+38
+00:03:23.120 --> 00:03:35.920
+name, opa, tá? Vou colocar aqui, name, tá difícil, hein? E o meu name aqui, eu vou
+
+39
+00:03:35.920 --> 00:03:40.920
+fazer o seguinte, eu vou pegar aqui,
+
+40
+00:03:44.000 --> 00:03:52.200
+não aqui, colocar aqui, e aqui eu vou chamar de SG, de security group, legal?
+
+41
+00:03:52.200 --> 00:03:57.720
+Então, agora que eu tenho esse cara, eu tenho que adicionar algumas regras pra
+
+42
+00:03:57.720 --> 00:04:03.080
+gente, tá? E a gente tem dois tipos de regras, lembra? A gente tem regra de ingress, e
+
+43
+00:04:03.080 --> 00:04:10.200
+regra de egress, lembra? Ingress e de egress. O que eu quero configurar agora,
+
+44
+00:04:10.200 --> 00:04:15.320
+nesse momento, pra esse cara, é minha regra de egress, pra permitir com que o
+
+45
+00:04:15.320 --> 00:04:20.520
+meu cluster, ele tenha acesso à internet, e não pra que as pessoas acessem ele, tá?
+
+46
+00:04:20.520 --> 00:04:26.840
+Então vamos lá, como é que eu faço? Eu coloco assim, egress, e agora aqui, nossa
+
+47
+00:04:26.840 --> 00:04:32.760
+meu deus do céu, eu não quero assustar você, com esse monte de coisa aqui ainda,
+
+48
+00:04:32.760 --> 00:04:38.320
+pera aí, tem hora que ajuda, tem hora que atrapalha, então vamos lá, o que eu vou
+
+49
+00:04:38.320 --> 00:04:43.880
+fazer? Eu vou colocar assim, from port 0 to port 0, quando eu faço isso, eu tô
+
+50
+00:04:43.880 --> 00:04:50.240
+falando todas as portas estão liberadas, e quais protocolos? Todos, quando eu coloco
+
+51
+00:04:50.240 --> 00:04:56.000
+protocolo menos um, é que todos os protocolos estão liberados, e quais IPs
+
+52
+00:04:56.000 --> 00:05:04.120
+que tem acesso? Todos os IPs, legal? Então, basicamente, é essa pegada aqui, que a
+
+53
+00:05:04.120 --> 00:05:08.520
+gente acaba trabalhando, legal? E uma outra coisa que ele tem aqui, que é prefix
+
+54
+00:05:08.520 --> 00:05:13.200
+list ID, eu vou colocar, se ele tiver alguma lista, qualquer coisa, tipo, eu quero
+
+55
+00:05:13.200 --> 00:05:17.720
+zerar isso aqui, eu quero que basicamente, o meu cluster, ele tenha acesso a 100%
+
+56
+00:05:17.720 --> 00:05:23.760
+de tudo, legal? Ou seja, ele pode acessar qualquer site, legal? Então essa
+
+57
+00:05:23.760 --> 00:05:27.600
+que é a minha grande sacada, aqui, que eu vou fazer, deixa eu jogar o meu tags aqui
+
+58
+00:05:27.600 --> 00:05:33.520
+para baixo, só para seguir meio que o padrão que a gente vem fazendo, tá? Então
+
+59
+00:05:33.520 --> 00:05:39.800
+vamos colocar aqui, show de bola aqui pra gente. Então, tá aqui o nosso security
+
+60
+00:05:39.800 --> 00:05:47.400
+group, que a gente criou, com a política de egresso, basicamente, liberadinha. Agora,
+
+61
+00:05:47.400 --> 00:05:53.720
+o que eu vou fazer? Vou rodar essa parada aqui, e vamos ver se ele vai criar esse
+
+62
+00:05:53.720 --> 00:06:00.960
+cara aqui pra gente, ele tem que criar um security group, criou o security group
+
+63
+00:06:00.960 --> 00:06:08.400
+aqui pra gente, então vamos ver agora aqui, vamos lá, security groups, e olha só,
+
+64
+00:06:08.400 --> 00:06:17.680
+full cycle security group, legal? E agora, eu vou entrar, agora, aqui nesse security
+
+65
+00:06:17.680 --> 00:06:23.240
+group, e você vai ver a seguinte, inbound rules, ou seja, regras de entrada, ou
+
+66
+00:06:23.240 --> 00:06:27.560
+seja, quando eu quero acessar, não tem nenhuma regra, o cara não pode fazer
+
+67
+00:06:27.560 --> 00:06:35.640
+nada, tá tudo bloqueado. Agora, outbound rules, é aqui ó, todo tráfego, com todo
+
+68
+00:06:35.640 --> 00:06:41.080
+protocolo, com todas as portas, independente do destino, podem ter
+
+69
+00:06:41.080 --> 00:06:47.240
+acesso, tá? Era basicamente isso que eu queria fazer agora aqui, porque fazendo
+
+70
+00:06:47.240 --> 00:06:51.240
+isso, galera, já começa a ficar mais fácil, porque a gente já vai ter o
+
+71
+00:06:51.240 --> 00:06:55.720
+security group, que a gente vai aplicar, quando a gente subir o nosso cluster.
+
+72
+00:06:55.720 --> 00:07:01.000
+Maravilha? Então, até o nosso próximo vídeo, porque esse próximo vídeo vai ser
+
+73
+00:07:01.000 --> 00:07:03.840
+pesado, vamos lá.
+

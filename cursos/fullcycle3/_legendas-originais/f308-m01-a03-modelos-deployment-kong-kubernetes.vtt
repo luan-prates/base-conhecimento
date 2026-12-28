@@ -1,0 +1,390 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Bom, pessoal, na aula anterior a gente viu um pouco de como o Kong ingressa e começa
+
+2
+00:00:07.000 --> 00:00:12.080
+a trabalhar com elementos do Kubernetes, agora a gente vai ver um pouquinho como a gente
+
+3
+00:00:12.080 --> 00:00:16.240
+pode fazer o deployment do Kong API Gateway no Kubernetes.
+
+4
+00:00:16.240 --> 00:00:23.480
+Então o primeiro modelo que a gente pode ver, é importante a gente saber alguns modelos,
+
+5
+00:00:23.480 --> 00:00:28.120
+os dois modelos principais do Kubernetes, para que você escolha o que faça mais sentido
+
+6
+00:00:28.120 --> 00:00:30.240
+para a sua companhia.
+
+7
+00:00:30.240 --> 00:00:35.520
+Então entender os deployments é bem importante para que você consiga, na hora de colocar
+
+8
+00:00:35.520 --> 00:00:42.640
+o Kong API Gateway em produção, você entender o que isso afeta e o que não afeta.
+
+9
+00:00:42.640 --> 00:00:48.600
+Então o primeiro módulo, o primeiro módulo que a gente vai falar do deployment do Kubernetes,
+
+10
+00:00:48.600 --> 00:00:52.240
+do Kong API Gateway no Kubernetes, é usando o banco de dados.
+
+11
+00:00:52.240 --> 00:01:01.280
+Então a primeira parte, lembrando que como o banco de dados está instalado, aí depende
+
+12
+00:01:01.280 --> 00:01:02.280
+da sua empresa.
+
+13
+00:01:02.280 --> 00:01:08.360
+Tem, em geral, a recomendação é para não usar deployments do tipo Stateful no Kubernetes,
+
+14
+00:01:08.360 --> 00:01:14.280
+por exemplo o banco de dados, poder colocar esse elemento fora do ambiente containerizado,
+
+15
+00:01:14.280 --> 00:01:18.320
+depende da empresa e como você trabalha com o banco de dados.
+
+16
+00:01:18.320 --> 00:01:22.200
+A gente não recomenda nada relacionado ao banco de dados, porque depende muito da sua
+
+17
+00:01:22.200 --> 00:01:25.880
+empresa, como você trabalha com o banco de dados.
+
+18
+00:01:25.880 --> 00:01:32.960
+Então é a primeira parada, a gente vai fazer, lembra do Kubernetes API Server, então nesse
+
+19
+00:01:32.960 --> 00:01:40.480
+caso o API Server está lá, dentro do Kubernetes, e você tem os pods de controle do Kong, ou
+
+20
+00:01:40.480 --> 00:01:47.000
+Control Plane, lembra no primeiro módulo lá a gente falou um pouco de modelos de deployment
+
+21
+00:01:47.000 --> 00:01:49.640
+relacionado a Control Plane e Data Plane.
+
+22
+00:01:49.640 --> 00:01:55.240
+Então nesse módulo do banco de dados, você vai fazer a configuração através de Ingress,
+
+23
+00:01:55.240 --> 00:02:00.040
+por exemplo, configurar um Ingress que vai se transformar em uma rota, o Ingress Controller
+
+24
+00:02:00.040 --> 00:02:05.040
+vai receber essa configuração do API Server, o objetivo do Ingress Controller aqui, você
+
+25
+00:02:05.040 --> 00:02:11.560
+vai ter um pod de Control Plane, lembra que aqui um ou mais, em geral mais, pods de Control
+
+26
+00:02:11.560 --> 00:02:17.320
+Plane, que ele vai receber essa configuração, vai receber esse evento do Kubernetes e fazer
+
+27
+00:02:17.320 --> 00:02:19.400
+a configuração no Control Plane.
+
+28
+00:02:19.400 --> 00:02:25.800
+O Control Plane, a sua tarefa aqui, é fazer a escrita dessa configuração, daí já em
+
+29
+00:02:25.800 --> 00:02:32.280
+objeto Kong, do objeto que o Kong entende, por exemplo, rota, plugins e tudo mais, ele
+
+30
+00:02:32.280 --> 00:02:38.680
+vai pegar essa configuração e vai aplicar no banco de dados.
+
+31
+00:02:38.680 --> 00:02:45.160
+Do outro lado, você tem os proxys de Data Plane, os pods de Data Plane, que na real
+
+32
+00:02:45.160 --> 00:02:50.520
+são os pods que vão receber fluxo de requisição de clientes, aqui denotado pela seta verde,
+
+33
+00:02:50.520 --> 00:02:55.080
+então a gente está falando de dados aqui, onde chega o request, quando a gente está
+
+34
+00:02:55.080 --> 00:03:00.320
+falando da seta verde, e a seta vermelha, ela representa configurações de controle
+
+35
+00:03:00.320 --> 00:03:01.320
+na real.
+
+36
+00:03:01.320 --> 00:03:05.880
+Então, uma vez que o Control Plane fez a escrita aqui no banco de dados, o Data Plane
+
+37
+00:03:05.880 --> 00:03:12.840
+é capaz de ler do banco de dados a configuração e subir o runtime do Kong com todas as configurações
+
+38
+00:03:12.840 --> 00:03:17.400
+realizadas, vindas lá do Kubernetes, que passaram por Windows Controller, que chegou
+
+39
+00:03:17.400 --> 00:03:20.160
+no Control Plane e que escreveu no banco.
+
+40
+00:03:20.160 --> 00:03:26.320
+Então a parte importante que a gente tem que lembrar aqui, que a gente vai ter os pods
+
+41
+00:03:26.320 --> 00:03:32.760
+aqui de Control Plane, que vão fazer a escrita no banco de dados, e os pods de Data Plane,
+
+42
+00:03:32.760 --> 00:03:38.440
+que vão fazer, na real, a leitura das informações do Kong do banco de dados, subir com o runtime
+
+43
+00:03:38.440 --> 00:03:39.440
+e tudo certo.
+
+44
+00:03:39.440 --> 00:03:46.000
+É importante lembrar que os pods de controle, eles têm dois containers, então você pode
+
+45
+00:03:46.000 --> 00:03:53.960
+ver aqui o container do Windows Controller e o container do Kong, do Control Plane, então
+
+46
+00:03:53.960 --> 00:04:00.080
+aqui a gente tem um pod com dois containers, por outro lado o Data Plane, ele não tem
+
+47
+00:04:00.080 --> 00:04:05.200
+dois containers, ele só tem o runtime do Kong, ele só tem o Kong API Gateway aqui
+
+48
+00:04:05.200 --> 00:04:11.320
+para receber o tráfego de fora e fazer a distribuição de requests aqui baseado em
+
+49
+00:04:11.320 --> 00:04:14.560
+alguma rota que o Kong foi configurado.
+
+50
+00:04:14.560 --> 00:04:15.840
+Então lembra disso.
+
+51
+00:04:15.840 --> 00:04:22.600
+Outra parte importante, todos os elementos desses, tanto os pods de controle quanto os
+
+52
+00:04:22.600 --> 00:04:30.640
+pods de Data Plane, necessitam de ter a configuração habilitada de rede para o banco de dados,
+
+53
+00:04:30.640 --> 00:04:38.080
+ou seja, qualquer lugar que esses pods de Data Plane subirem, ele tem que ter acesso
+
+54
+00:04:38.080 --> 00:04:42.680
+ao banco de dados, o mesmo para o Control Plane e para o Windows Controller, isso é
+
+55
+00:04:42.680 --> 00:04:47.440
+bem importante, que esse banco de dados tem que ser atingível tanto pelo Control Plane
+
+56
+00:04:47.440 --> 00:04:50.000
+quanto pelo Data Plane.
+
+57
+00:04:50.000 --> 00:04:53.480
+Então esse é o modelo com banco de dados.
+
+58
+00:04:53.480 --> 00:05:00.600
+Só que também tem um modelo que já é mais um approach baseado para o Kubernetes, lembra
+
+59
+00:05:00.600 --> 00:05:06.400
+o Kubernetes ele funciona muito bem para rodar workloads que não tem tanto estado, que tem
+
+60
+00:05:06.400 --> 00:05:13.200
+um pouco estado ou nenhum estado, então isso já é uma filosofia do Kubernetes.
+
+61
+00:05:13.200 --> 00:05:22.000
+Então o Kong API Gateway também permite o deployment usando o DBLS, usando o Kubernetes.
+
+62
+00:05:22.000 --> 00:05:23.840
+Isso é bem legal.
+
+63
+00:05:23.840 --> 00:05:30.920
+Uma parte importante é que quando você faz a configuração do ingresso no API Server,
+
+64
+00:05:30.920 --> 00:05:38.720
+o Controller vai receber esse evento e vai configurar o Data Plane.
+
+65
+00:05:38.720 --> 00:05:42.120
+Lembra uma parte importante desse fluxo.
+
+66
+00:05:42.120 --> 00:05:53.560
+Todo Data Plane vai ter um Controller, então os pods do Kong sempre vão ter dois containers,
+
+67
+00:05:53.560 --> 00:05:56.320
+um do Controller e um do Data Plane.
+
+68
+00:05:56.320 --> 00:05:57.800
+Por que isso?
+
+69
+00:05:57.800 --> 00:06:03.400
+Porque o Controller que vai ficar aqui, do lado, como uma espécie de sidecar do Data
+
+70
+00:06:03.400 --> 00:06:10.280
+Plane, ele vai receber as aquisições do Kubernetes, o Kubernetes lembra, quando a gente enviar
+
+71
+00:06:10.280 --> 00:06:14.520
+um objeto ingresso para o Kubernetes, o Kubernetes vai publicar um evento assim e fala, opa,
+
+72
+00:06:14.520 --> 00:06:16.400
+chegou o objeto ingresso.
+
+73
+00:06:16.400 --> 00:06:21.960
+Aí, como o Data Plane tem um Controller e esse Controller está interessado em objetos
+
+74
+00:06:21.960 --> 00:06:27.160
+ingressos que tem a classe do Kong, que são para o Kong, ele vai fazer essa configuração
+
+75
+00:06:27.160 --> 00:06:31.320
+em uma espécie de local host aqui para o Data Plane.
+
+76
+00:06:31.320 --> 00:06:36.560
+Então ele vai pegar esse objeto, transformar esse objeto do Kong e vai fazer a chamada
+
+77
+00:06:36.560 --> 00:06:43.840
+aqui, local host por API do Kong, para fazer a configuração do Data Plane.
+
+78
+00:06:43.840 --> 00:06:47.520
+Perceba que pode ser uma boa requisição, por que?
+
+79
+00:06:47.520 --> 00:06:56.800
+Uma boa situação, porque eu não tenho estado do Kong em nenhum banco de dados e caso aconteça
+
+80
+00:06:56.800 --> 00:07:02.160
+algum problema no Kubernetes e eu tenha que recriar esse ingresso, o Controller vai fazer
+
+81
+00:07:02.160 --> 00:07:07.160
+toda a configuração necessária no Data Plane, porque o Controller fica do lado do
+
+82
+00:07:07.160 --> 00:07:08.160
+Data Plane.
+
+83
+00:07:08.160 --> 00:07:16.800
+Então, você vai ter muitos pods, todos eles com dois containers, um container relacionado
+
+84
+00:07:16.800 --> 00:07:24.280
+a fazer a configuração do Kong API Gator e o outro API Gator representado pelo Data
+
+85
+00:07:24.280 --> 00:07:25.280
+Plane.
+
+86
+00:07:25.280 --> 00:07:31.840
+O fluxo de dados sempre vai vir, lembra que nunca vai vir para o Controller, o fluxo de
+
+87
+00:07:31.960 --> 00:07:37.160
+requisição do cliente sempre vai vir pelo Data Plane, sempre vai vir pelo Kong API Gator
+
+88
+00:07:37.160 --> 00:07:40.360
+e vai fazer o despacho aqui para os serviços.
+
+89
+00:07:40.360 --> 00:07:45.720
+Então o fluxo de requisição é a seta verdinha aqui, o fluxo de configuração e de controle
+
+90
+00:07:45.720 --> 00:07:54.720
+é a setinha vermelhinha que quando a gente despacha um objeto ingress, a gente cria lá
+
+91
+00:07:54.720 --> 00:08:01.480
+no Kubernetes e o Kubernetes vai avisar o Controller do Kong, vai ser avisado que tem um ingresso
+
+92
+00:08:01.480 --> 00:08:02.480
+para você trabalhar.
+
+93
+00:08:02.480 --> 00:08:03.480
+Beleza?
+
+94
+00:08:03.480 --> 00:08:10.240
+Na próxima aula a gente vai ver um pouquinho de como fazer esse primeiro deployment usando
+
+95
+00:08:10.240 --> 00:08:16.160
+as ferramentas Open Source na nossa máquina, para a gente começar a brincar um pouco com
+
+96
+00:08:16.160 --> 00:08:18.640
+o Kong API Gator usando o Kubernetes.
+
+97
+00:08:18.640 --> 00:08:19.880
+Então, até lá pessoal!
+

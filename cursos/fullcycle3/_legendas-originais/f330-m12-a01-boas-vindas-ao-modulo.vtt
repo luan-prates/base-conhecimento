@@ -1,0 +1,202 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.120
+Olá, sejam todos muito bem-vindos a mais uma aula e bem-vindos ao módulo 10, o novo
+
+2
+00:00:06.120 --> 00:00:10.440
+módulo que a gente vai trabalhar com a infraestrutura de gênero.
+
+3
+00:00:10.440 --> 00:00:15.400
+Apenas para vocês recordarem, quando a gente fala de camada de infraestrutura, o que a
+
+4
+00:00:15.400 --> 00:00:16.400
+gente está falando?
+
+5
+00:00:16.400 --> 00:00:22.480
+Estamos falando da camada que tem as implementações dos gators e as implementações podem ser
+
+6
+00:00:22.480 --> 00:00:23.480
+variadas.
+
+7
+00:00:23.480 --> 00:00:32.040
+Normalmente a gente usa repository para acessar um banco de dados, um data source persistente,
+
+8
+00:00:32.040 --> 00:00:39.760
+a gente pode usar o sufixo client, que normalmente é um client HTTP, a gente pode usar filesystem,
+
+9
+00:00:39.760 --> 00:00:48.040
+que normalmente lê alguma coisa que está no próprio servidor, como se fosse um arquivo.
+
+10
+00:00:48.040 --> 00:00:52.440
+Existem várias implementações de gators, que é o que fica na infraestrutura, assim
+
+11
+00:00:52.440 --> 00:00:59.840
+como as camadas de entradas também, web interfaces, message brokers, toda essa camada
+
+12
+00:00:59.840 --> 00:01:06.720
+de entrada fica na infraestrutura, passa por interface adapter, vai para a camada de caso
+
+13
+00:01:06.720 --> 00:01:13.600
+de uso, que pode passar por outra interface adapter para ir para uma camada de gateway.
+
+14
+00:01:13.600 --> 00:01:18.760
+Então isso tudo fica dentro da infraestrutura e eu gostaria de ressaltar aqui que na camada
+
+15
+00:01:18.760 --> 00:01:25.000
+de gênero a gente tem o nosso primeiro relacionamento com outro agregado, então gênero se relaciona
+
+16
+00:01:25.000 --> 00:01:33.240
+com categoria, são dois agregados raiz que temos aqui no nosso domínio dentro dos WDD,
+
+17
+00:01:33.240 --> 00:01:39.400
+então o relacionamento entre eles se dá de muitos para muitos, então um gênero pode
+
+18
+00:01:39.400 --> 00:01:45.960
+ter muitas categorias, assim como uma categoria pode ter muitos gêneros, então o que seria
+
+19
+00:01:45.960 --> 00:01:46.960
+isso?
+
+20
+00:01:46.960 --> 00:01:54.960
+Então, por exemplo, gênero ação pode estar dentro da categoria filmes, assim como documentários
+
+21
+00:01:54.960 --> 00:02:04.280
+também pode estar dentro do gênero ação, e aí o gênero ação logo tem duas categorias,
+
+22
+00:02:04.280 --> 00:02:10.600
+então um gênero com muitas categorias, mas eu também posso ter um outro gênero, não
+
+23
+00:02:10.600 --> 00:02:18.520
+só serial killers, dentro de documentários, dentro de séries, então eu começo a ter
+
+24
+00:02:18.520 --> 00:02:23.320
+uma categoria para muitos gêneros também, esse é um relacionamento many-to-many.
+
+25
+00:02:23.320 --> 00:02:28.520
+E como que a gente faz para mapear dentro de um ORM, ou até mesmo no banco de dados,
+
+26
+00:02:28.520 --> 00:02:31.480
+um relacionamento de many-to-many?
+
+27
+00:02:31.480 --> 00:02:36.440
+Seria adicionando uma tabela categoria e de uma coluna categoria e de dentro da tabela
+
+28
+00:02:36.440 --> 00:02:44.080
+de gênero, seria adicionando então uma coluna gênero e de na tabela de categorias?
+
+29
+00:02:44.080 --> 00:02:48.560
+Não é possível, porque como é muitos para muitos, não dá para ter uma única coluna
+
+30
+00:02:48.560 --> 00:02:52.960
+categoria e de, e também não dá para ficar criando coluna dinâmica, categoria e de 1,
+
+31
+00:02:52.960 --> 00:02:55.680
+categoria e de 2, categoria e de 3, não é viável.
+
+32
+00:02:55.680 --> 00:03:01.360
+Então, para fazer isso acontecer, precisamos de uma tabela intermediária, que chamamos
+
+33
+00:03:01.360 --> 00:03:06.520
+de uma tabela pivô, que faz o meio de campo entre o relacionamento das duas tabelas, que
+
+34
+00:03:06.520 --> 00:03:10.480
+a gente vai chamar de gêneros-categorias.
+
+35
+00:03:10.480 --> 00:03:18.400
+Então, a grosso modo, na visão de gênero para categoria, é um muitos para muitos,
+
+36
+00:03:18.400 --> 00:03:24.520
+mas na tabela pivô o relacionamento muda, na tabela pivô o relacionamento é de 1 gênero
+
+37
+00:03:24.520 --> 00:03:32.480
+para muitas categorias, mas é de 1 para N na tabela de categorias.
+
+38
+00:03:32.480 --> 00:03:38.360
+Então, nessa tabela de gêneros-categorias, a gente vai ter, por exemplo, gênero e de
+
+39
+00:03:38.360 --> 00:03:49.040
+1, que seria o gênero ação, mapeado para categoria e de 1, que seria a categoria filmes.
+
+40
+00:03:49.040 --> 00:03:56.640
+Gênero e de 1, novamente, ação, mapeando para a categoria e de 2, que seria documentários.
+
+41
+00:03:56.640 --> 00:04:01.640
+Gênero e de 1 para 3, que seria séries.
+
+42
+00:04:01.640 --> 00:04:08.520
+E aí depois eu teria o gênero 2, que é aventura para filmes, aventura para séries,
+
+43
+00:04:08.520 --> 00:04:09.520
+aventura para documentário.
+
+44
+00:04:09.520 --> 00:04:16.000
+Então, isso tudo fica na tabela pivô, e da tabela gênero-categorias, é 1 para muitos.
+
+45
+00:04:16.000 --> 00:04:21.360
+Assim como a tabela gênero-categorias para categoria, é muitos para 1, porque eu tenho
+
+46
+00:04:21.360 --> 00:04:27.040
+aqui na tabela de categorias ação, filme e séries para o mesmo gênero, e vamos ter
+
+47
+00:04:27.040 --> 00:04:31.640
+gênero, gênero, gênero para uma categoria.
+
+48
+00:04:31.640 --> 00:04:35.680
+Então, temos essa diferença aí.
+
+49
+00:04:35.680 --> 00:04:36.680
+Bacana?
+
+50
+00:04:36.680 --> 00:04:44.080
+Então, vamos lá pôr a mão na massa e começar a codificar essa nossa aula.
+

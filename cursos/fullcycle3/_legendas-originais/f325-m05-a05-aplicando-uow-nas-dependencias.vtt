@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.760
+Bom pessoal, agora vamos ajustar os nossos efeitos colaterais, os nossos efeitos colaterais.
+
+2
+00:00:07.760 --> 00:00:12.120
+Olha pessoal como é importante a gente ter teste, sem teste a gente não chega em lugar
+
+3
+00:00:12.120 --> 00:00:13.400
+nenhum né.
+
+4
+00:00:13.400 --> 00:00:18.580
+Então aqui ó, o nosso teste de createAccount ele quebrou, por quê?
+
+5
+00:00:18.580 --> 00:00:24.200
+Porque provavelmente esse mock ele não tá mais fazendo parte da nossa interface, lembra
+
+6
+00:00:24.200 --> 00:00:26.380
+que a gente adicionou um novo método?
+
+7
+00:00:26.380 --> 00:00:32.440
+Então a gente vai ter que acessar esse mock aqui e botar o nosso método updateBalance.
+
+8
+00:00:32.440 --> 00:00:38.540
+Então tá aqui o nosso updateBalance, com esse mock aqui a gente resolve esse problema.
+
+9
+00:00:38.540 --> 00:00:43.060
+Vamos ver se a nossa aplicação tá passando aqui galera.
+
+10
+00:00:43.060 --> 00:00:55.800
+Vamos lá, go test e passou, mas aqui na parte web, beleza não tem problema, tá funcionando
+
+11
+00:00:55.800 --> 00:01:06.280
+de outra forma, porque a gente vai ter que ajustar também essa parada lá na execução
+
+12
+00:01:06.280 --> 00:01:16.560
+do nosso servidor web e no nosso método main ali, onde a gente registra todas as nossas
+
+13
+00:01:16.560 --> 00:01:17.800
+dependências.
+
+14
+00:01:17.800 --> 00:01:23.600
+Então olha só que interessante aqui, vamos lá no nosso método main aqui pra gente conseguir
+
+15
+00:01:23.600 --> 00:01:25.280
+fazer esse ajuste.
+
+16
+00:01:25.280 --> 00:01:32.800
+Olha só, a gente inicia criando uma conexão com um banco de dados, aí a gente cria um
+
+17
+00:01:32.800 --> 00:01:41.640
+event dispatcher, um transactionCreateEvent, beleza, pra gente definir qual que é o nosso
+
+18
+00:01:41.640 --> 00:01:49.800
+evento e depois a gente vai aqui ó, clientDB e depois a gente tem o accountDB, o transactionDB
+
+19
+00:01:49.800 --> 00:01:51.680
+com os caras que a gente precisa.
+
+20
+00:01:51.680 --> 00:01:57.920
+E baseado nesses caras, a gente vai entrar com essas informações no nosso use case
+
+21
+00:01:57.920 --> 00:01:59.760
+conforme a gente precisa.
+
+22
+00:01:59.760 --> 00:02:07.960
+O grande ponto em todos esses aspectos aqui, é que a gente tem o Unit of Work agora, que
+
+23
+00:02:07.960 --> 00:02:13.400
+muda completamente as coisas e é isso que eu quero fazer agora aqui.
+
+24
+00:02:13.400 --> 00:02:19.960
+Primeira coisa pra gente trabalhar com ele, a gente precisa de um contexto, beleza, context.background
+
+25
+00:02:19.960 --> 00:02:22.440
+e o Unit of Work.
+
+26
+00:02:22.440 --> 00:02:27.680
+Eu vou precisar de uma nova instância do Unit of Work aqui, legal, que é o meu contexto
+
+27
+00:02:27.680 --> 00:02:29.720
+e eu tenho que passar o meu banco de dados.
+
+28
+00:02:29.720 --> 00:02:35.840
+E agora eu vou registrar os caras que eu tô querendo, legal, ou seja, eu vou registrar
+
+29
+00:02:35.840 --> 00:02:40.760
+a minha account e eu vou registrar a minha transaction.
+
+30
+00:02:40.760 --> 00:02:52.280
+Então vamos lá, olha só, uo.register, qual que vai ser o nome, accountDB e aqui eu vou
+
+31
+00:02:52.280 --> 00:02:58.560
+passar, como eu vou trabalhar com transação, eu vou passar um tx aqui, que é o sql.tx
+
+32
+00:02:58.560 --> 00:03:02.680
+pra gente conseguir fazer as nossas transações.
+
+33
+00:03:02.680 --> 00:03:12.800
+E esse cara aqui, ele retorna uma interface vazia aqui pra gente.
+
+34
+00:03:12.800 --> 00:03:14.280
+E como que a gente vai fazer agora aqui?
+
+35
+00:03:14.280 --> 00:03:21.720
+Eu vou dar um return, database, new account, passando o tx pra esse cara aqui.
+
+36
+00:03:22.720 --> 00:03:32.360
+É assim, dando um pouquinho, Unit of Work, né, dessa forma aqui e o cara que eu vou
+
+37
+00:03:32.360 --> 00:03:38.240
+passar, obviamente, não é o tx, é o banco de dados aqui pra mim, beleza?
+
+38
+00:03:38.240 --> 00:03:44.760
+E agora eu vou fazer a mesma coisa com o meu transactionDB, legal, onde eu vou retornar
+
+39
+00:03:44.760 --> 00:03:47.160
+o meu transactionDB aqui.
+
+40
+00:03:47.280 --> 00:03:54.840
+Feito isso, galera, olha só que interessante, vamos lá pro createTransactionUseCase, perceba
+
+41
+00:03:54.840 --> 00:03:57.280
+aqui que ele tá todo quebrado, por quê?
+
+42
+00:03:57.280 --> 00:04:01.400
+Porque a gente não tem mais transactionDB e nem accountDB, a gente tem aqui o nosso
+
+43
+00:04:01.400 --> 00:04:04.160
+Unit of Work, legal?
+
+44
+00:04:04.160 --> 00:04:09.280
+E agora aqui, o restante, por enquanto, são transações normais, a gente não precisa
+
+45
+00:04:09.280 --> 00:04:11.760
+do Unit of Work, legal?
+
+46
+00:04:11.760 --> 00:04:21.520
+Então com isso, de forma geral, a gente conseguiu resolver alguns desses caras aqui.
+
+47
+00:04:21.520 --> 00:04:26.880
+Eu não preciso chamar esse transactionDB mais aqui diretamente, por enquanto, porque
+
+48
+00:04:26.880 --> 00:04:29.760
+eu tô usando o Unit of Work, beleza?
+
+49
+00:04:29.760 --> 00:04:37.040
+Então o meu main aqui tá passando, mas provavelmente a gente tem um problema aqui na parte de web
+
+50
+00:04:37.040 --> 00:04:40.820
+pra gente rodar o nosso transaction handler, tá?
+
+51
+00:04:40.880 --> 00:04:43.780
+Então vamos tentar resolver esse cara aqui.
+
+52
+00:04:43.780 --> 00:04:51.340
+Bom, o que acontece quando nós vamos rodar o nosso transaction handler aqui no nosso
+
+53
+00:04:51.340 --> 00:04:54.060
+banco de dados, no final das contas?
+
+54
+00:04:54.060 --> 00:04:59.660
+O grande ponto é que mudou um pouco a nossa assinatura, né?
+
+55
+00:04:59.660 --> 00:05:00.660
+Por quê?
+
+56
+00:05:00.660 --> 00:05:07.140
+Olha só, eu tenho o createTransaction, beleza, recebi os dados da minha transaction e eu
+
+57
+00:05:07.140 --> 00:05:09.340
+vou retornar meu output.
+
+58
+00:05:09.340 --> 00:05:14.340
+Mas lembra, pra eu chamar esse cara, eu preciso de um contexto, lembra?
+
+59
+00:05:14.340 --> 00:05:21.020
+E o meu contexto, eu vou fazer o seguinte, ó, contexto, dois pontos igual, r.context,
+
+60
+00:05:21.020 --> 00:05:26.060
+eu tô pegando o contexto, inclusive, da minha própria request e aqui eu vou colocar esse
+
+61
+00:05:26.060 --> 00:05:28.020
+contexto aqui dentro.
+
+62
+00:05:28.020 --> 00:05:31.980
+E aí a gente resolveu esse tipo de problema também.
+
+63
+00:05:31.980 --> 00:05:35.820
+Em tese, galera, se você olhar aqui, a gente não tem nenhum erro.
+
+64
+00:05:35.820 --> 00:05:36.820
+O que nós vamos fazer?
+
+65
+00:05:36.980 --> 00:05:42.460
+No nosso próximo vídeo, a gente vai botar tudo isso aqui pra rodar, pra ver se realmente
+
+66
+00:05:42.460 --> 00:05:45.260
+os dados estão legais aqui pra gente.
+
+67
+00:05:45.260 --> 00:05:46.260
+Legal?
+
+68
+00:05:46.260 --> 00:05:47.900
+Então, vamos lá, até o nosso próximo vídeo.
+

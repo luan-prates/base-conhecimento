@@ -1,0 +1,202 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.000
+Bom, com o primeiro método feito, a gente já pode partir para o próximo, que é o save, né?
+
+2
+00:00:08.000 --> 00:00:18.000
+Então, bora lá. O que a gente vai fazer aqui? Eu vou copiar esse cara, vou trazer ele aqui pra baixo, e aí a gente vai fazer o save aqui.
+
+3
+00:00:18.000 --> 00:00:38.000
+Então, given empty table when insert is successful should be persisted.
+
+4
+00:00:38.000 --> 00:00:53.000
+Então, aqui a gente vai estar zerado, a gente não tem sql, a gente espera isso, o id não tem como a gente esperar, porque o id vai ser aleatório,
+
+5
+00:00:53.000 --> 00:01:06.000
+o que a gente vai chamar é o plan.new plan, passando o plan id como empty, e aí a gente espera basicamente o que mais?
+
+6
+00:01:06.000 --> 00:01:18.000
+Name, description, price, a gente até pode, na verdade, fazer o seguinte, ao invés de chamar o new, a gente pode chamar o if.
+
+7
+00:01:19.000 --> 00:01:39.000
+Então, plan.with expected id, expected version, só que eu vou passar o zero pra ele criar, expected name, expected description, expected action, expected price,
+
+8
+00:01:39.000 --> 00:02:03.000
+created yet, updated yet, deleted yet. Então, var plan. Beleza, aí a gente vai chamar aqui o save plan, actual plan, nossa, aqui ficou como actual account,
+
+9
+00:02:03.000 --> 00:02:21.000
+vamos até mudar, actual plan, a gente até pode utilizar aqui pra verificar que nada foi mudado, o expected version aqui é zero,
+
+10
+00:02:21.000 --> 00:02:47.000
+mas o que a gente quer realmente verificar é o dis.plan repository.planofid, new plan id, ou melhor, expected id, .get, e var actual plan, e aqui a gente vai retornar o response plan.
+
+11
+00:02:48.000 --> 00:03:00.000
+Vamos verificar aqui, beleza, e o actual plan deve ter todas as informações conforme o esperado ali, é o que foi inserido aqui.
+
+12
+00:03:00.000 --> 00:03:29.000
+Beleza, então, vamos lá no nosso jdbc e vamos fazer a implementação aqui do nosso save, a gente vai fazer basicamente, return plan, a gente vai ter if plan.version == 0, create plan else update plan.
+
+13
+00:03:30.000 --> 00:03:50.000
+E aí vamos criar aqui embaixo esses caras, então, private void create, recebendo um plan, e o update aqui, então, o update recebendo o plan também.
+
+14
+00:03:50.000 --> 00:04:14.000
+O create, final var sql == insert into plans, basicamente o mesmo que a gente tem aqui, e aí a gente até pode fazer de múltipla linha,
+
+15
+00:04:20.000 --> 00:04:43.000
+.values, .id, .version, .name, .description, .active, .currency, .amount, .created at,
+
+16
+00:04:43.000 --> 00:05:05.000
+.updated at, .deleted at, execute update passando sql plan, vamos criar o método aqui, e retorna um int.
+
+17
+00:05:05.000 --> 00:05:32.000
+E aí, esse aqui de update, a gente já sabe, database.update sql params, e o params é final var params igual new HashMap de string com object.
+
+18
+00:05:33.000 --> 00:05:56.000
+E aí a gente simplesmente dá um return nesse cara, e o params.put a gente coloca aqui, então id, na verdade o id, a gente tem que verificar, if plan.id diferente de plan id.empty
+
+19
+00:05:56.000 --> 00:06:25.000
+o plan id.empty, ele tá nulo, pá pá pá, a gente até pode fazer a verificação, é, na verdade vamos fazer com equals, se não for equals, a gente coloca o id aqui.
+
+20
+00:06:26.000 --> 00:06:44.000
+plan id.value, podemos até deixar por último esse cara, não vai ter problema, params.put version igual a plan.version
+
+21
+00:06:44.000 --> 00:07:09.000
+params.put name, description, active, currency, .amount, .created at, .updated at, .deleted at,
+
+22
+00:07:09.000 --> 00:07:25.000
+então version, name, description, active, price.currency, .get value, .get, currency code,
+
+23
+00:07:25.000 --> 00:07:48.000
+price.amount, .created at, .updated at, .deleted at, pá pá pá, beleza, update, show de bola,
+
+24
+00:07:49.000 --> 00:08:04.000
+e aí a gente vai chamar basicamente o executeUpdate, e aí aqui a gente vai fazer o nosso update também diferente aqui, então ao invés de insert, é um update, plans,
+
+25
+00:08:05.000 --> 00:08:24.000
+vamos, deixa eu, é bom, posso até usar esse cara aqui, set, vou selecionar, selecionar, quebrar linha,
+
+26
+00:08:25.000 --> 00:08:45.000
+então, dois pontos aqui, dois pontos id, id não, porque o id a gente não edita, aqui quebra linha, o version, ele é esse cara aqui,
+
+27
+00:08:45.000 --> 00:09:03.000
+name, muda só esses, .created, .updated, .deleted, e por fim, where id é igual a dois pontos id, and version é igual a dois pontos version,
+
+28
+00:09:03.000 --> 00:09:23.000
+e aí a gente tem que verificar aqui, if, igual a zero, throw new illegal argument, zero rules affected, na verdade, o que a gente colocou no outro, deixa eu ver,
+
+29
+00:09:23.000 --> 00:09:41.000
+no account repository, a gente lançou um illegal argument, beleza, tenho dúvidas quanto ao illegal argument aqui, mas beleza, plan with id and version was not found,
+
+30
+00:09:41.000 --> 00:10:01.000
+plan.id.value, plan.version, e show de bola, temos o nosso create e o nosso update aqui implementado, vamos lá para o nosso testezinho,
+
+31
+00:10:01.000 --> 00:10:21.000
+então, empty table, deveria insertar a informação, vamos ver o que deu aqui, no value supply created, no value registered for key, created at, dentro aqui do nosso,
+
+32
+00:10:21.000 --> 00:10:43.000
+aqui, aqui, aqui, deixa eu ver como é que tá lá em cima, tá tudo sim, beleza, vamos lá, agora vai, show de bola, então o nosso create funcionou, já armazenou e já fizemos a verificação,
+
+33
+00:10:43.000 --> 00:11:09.000
+agora vamos fazer o mesmo para o update, a gente já verifica também o update, given persisted plan when update successfully should be persisted também, enfim,
+
+34
+00:11:09.000 --> 00:11:27.000
+a gente vai esperar que tenha 1, a gente vai esperar que seja esse carinha, vou usar o mesmo, se equal aqui, beleza, então vai ter 1, eu acho que é a mesma informação, deixa eu trazer aqui,
+
+35
+00:11:27.000 --> 00:11:47.000
+mesma informação, só que a gente vai mexer, então a gente vai esperar que o version seja 2, vou esperar que seja plus, o plano plus, eu vou deixar como active true,
+
+36
+00:11:47.000 --> 00:12:11.000
+eu vou deixar como money, vou mudar também, USD, e vai ser 5, eu vou mudar a data para dia, sei lá, 27, passado mesmo, não tem problema, 27, vou deixar ele ter dead mesmo que fique inconsistente aqui,
+
+37
+00:12:11.000 --> 00:12:35.000
+mas para garantir que ele está atualizando corretamente a informação, esse plano, deixa eu pensar, é save expected version, na verdade é 1, que é o que está lá no banco, a gente vai obter a informação,
+
+38
+00:12:36.000 --> 00:12:48.000
+beleza, atualizar, expected version 1, expected version aqui, show de bola, então vamos rodar o nosso teste,
+
+39
+00:12:48.000 --> 00:13:13.000
+e aí ele caiu aqui no update, no metodo update, ele ficou aqui, e opa, alguma coisa não mudou, então bad sql grammar,
+
+40
+00:13:14.000 --> 00:13:34.000
+vamos ver o que eu fiz de cagadinho aqui, que eu não reparei, update plans, set version, where id and version,
+
+41
+00:13:35.000 --> 00:13:47.000
+version mais um, name, description, act, está faltando as vírgulas, vírgula, vírgula, vírgula, vírgula, vírgula, vírgula, vírgula,
+
+42
+00:13:48.000 --> 00:14:06.000
+vamos ver de novo, agora sim, show de bola, muito bom, e só para ter aqui a certeza, a gente pode fazer o seguinte, vou copiar isso aqui,
+
+43
+00:14:06.000 --> 00:14:18.000
+e vou, ao invés de ter essa verificação aqui, a gente pode até ter ela também né, mas a gente pode fazer o seguinte,
+
+44
+00:14:18.000 --> 00:14:47.000
+vamos verificar aqui, dis.plan repository, plan of id, vou utilizar esse cara, expected id.get, var persisted plan,
+
+45
+00:14:48.000 --> 00:15:01.000
+e aí a gente pode colocar todos os assertions aqui, só para ter certeza de que a gente está de fato alterando as informações,
+
+46
+00:15:01.000 --> 00:15:27.000
+expected name, expected description, expected active, expected price, expected age, expected, expected,
+
+47
+00:15:31.000 --> 00:15:49.000
+e aí a gente usa esses carinhas aqui, então, active, esse cara pode ser assert false, show de bola.
+
+48
+00:15:49.000 --> 00:15:59.000
+Então, o que é isso, a gente está verificando que a informação do banco é de fato a que a gente imagina, e depois a gente está passando os novos valores,
+
+49
+00:15:59.000 --> 00:16:07.000
+e verificando que os novos valores estão de fato persistindo, então isso aqui é um teste bem completo, a gente sabe que qualquer mudança agora vai estar coberto.
+
+50
+00:16:07.000 --> 00:16:11.000
+Então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

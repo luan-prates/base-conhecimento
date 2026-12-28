@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.120
+Olá pessoal, tudo bem? Agora a gente vai fazer uma brincadeira aqui, para a gente começar
+
+2
+00:00:08.120 --> 00:00:13.440
+a entender alguns pontos importantes quando a gente está trabalhando com o Istio. Legal?
+
+3
+00:00:13.440 --> 00:00:18.880
+Então o que eu quero fazer aqui é o seguinte, criar um deployment muito simples e com esse
+
+4
+00:00:18.880 --> 00:00:24.520
+deployment simplão aí funcionando, a gente vai fazer uma brincadeira para a gente entender
+
+5
+00:00:24.520 --> 00:00:31.400
+como que o Istio consegue injetar aquele sidecar proxy quando a gente está trabalhando. Beleza?
+
+6
+00:00:31.400 --> 00:00:36.480
+Então vamos lá aqui para o meu Visual Studio Code para a gente trabalhar aí num deployment.
+
+7
+00:00:36.480 --> 00:00:45.080
+Seguinte, vou criar um arquivo aqui chamado de deployment.yaml, só para você saber eu
+
+8
+00:00:45.080 --> 00:00:51.320
+estou criando um deployment qualquer, não me interessa nesse momento qual o software
+
+9
+00:00:51.320 --> 00:00:56.960
+que vai rodar atrás desse deployment. Vou utilizar até o assistente aqui do Visual Studio Code
+
+10
+00:00:56.960 --> 00:01:05.240
+para já me ajudar aqui com o auto preenchimento. Então vou mudar esse cara aqui para nginx,
+
+11
+00:01:05.240 --> 00:01:11.600
+então a gente vai fazer um deploy de um nginx da vida, image aqui eu vou colocar nginx,
+
+12
+00:01:11.600 --> 00:01:19.800
+resources aqui eu não vou nem, não preciso nem colocar, container port eu vou colocar aqui na porta 80
+
+13
+00:01:20.280 --> 00:01:27.120
+e está tudo bem, já tenho um deployment bonitão aqui para rodar. Legal? Agora o que eu vou fazer,
+
+14
+00:01:27.120 --> 00:01:36.400
+eu tendo esse meu arquivo aqui, eu vou dar um kubectl apply-f, o meu deployment.yaml,
+
+15
+00:01:36.400 --> 00:01:46.680
+vou fazer a minha instalação aqui do nginx, vou dar um kubectl get pods e ele está criando agora
+
+16
+00:01:46.840 --> 00:01:54.440
+o meu deployment do meu kubernetes, do meu kubernetes não, do meu nginx. Então eu tenho
+
+17
+00:01:54.440 --> 00:02:00.240
+um nginx funcionando aqui, todo bonitão para mim, tudo certinho aqui para a gente conseguir trabalhar.
+
+18
+00:02:00.240 --> 00:02:06.800
+Wesley, mas qual que é a novidade disso? No final das contas eu estou cansado de fazer isso,
+
+19
+00:02:06.800 --> 00:02:13.440
+na realidade não tem novidade mesmo, só queria mostrar que quando a gente criou um deploy,
+
+20
+00:02:13.680 --> 00:02:19.840
+acontece isso, mas se você perceber aqui no ready, eu tenho um de um, o que significa?
+
+21
+00:02:19.840 --> 00:02:27.400
+Eu tenho um container rodando de um container que tem configurado nesse deployment, porque é claro,
+
+22
+00:02:27.400 --> 00:02:34.960
+eu só tenho um container mesmo, se eu chegar aqui no meu deployment e olhar em containers,
+
+23
+00:02:34.960 --> 00:02:40.640
+eu tenho apenas um container mesmo funcionando, poderia colocar mais, mas lembre-se, não é
+
+24
+00:02:40.640 --> 00:02:46.480
+necessário a gente fazer, mas o que acontece? Quando a gente está trabalhando com isso,
+
+25
+00:02:46.480 --> 00:02:52.320
+a gente tem aquele conceito que eu falei para vocês de sidecar proxy, ou seja,
+
+26
+00:02:52.320 --> 00:02:59.400
+a gente precisa de um outro container rodando nesse deployment, para que toda a comunicação
+
+27
+00:02:59.400 --> 00:03:06.080
+que aconteça dentro desse nosso container, passe por esse proxy e as regras que a gente quer que
+
+28
+00:03:06.160 --> 00:03:14.040
+trabalhe para a gente, elas vão ser aplicadas nesses proxies que ficam do lado no nosso container.
+
+29
+00:03:14.040 --> 00:03:20.240
+Wesley, como é que eu faço a instalação desse cara? Como que eu instalo um sidecar proxy? Eu
+
+30
+00:03:20.240 --> 00:03:27.040
+tenho que chegar aqui e aprender a adicionar um proxy do Istio aqui, eu tenho que chegar aqui e
+
+31
+00:03:27.040 --> 00:03:35.200
+colocar um nome do proxy do Istio? Na realidade não, o Istio tem uma facilidade muito grande na
+
+32
+00:03:35.360 --> 00:03:44.400
+maneira de ele fazer a instalação do sidecar, como assim? O Kubernetes essencialmente trabalha
+
+33
+00:03:44.400 --> 00:03:51.360
+utilizando o que no final das contas? O Kubernetes trabalha muito utilizando labels, então se você
+
+34
+00:03:51.360 --> 00:03:59.880
+olhar aqui a gente tem uma label chamada app igual indirex. O Istio também utiliza labels para muita
+
+35
+00:03:59.880 --> 00:04:11.520
+coisa. Uma dessas labels que ele utiliza é para saber quais namespaces você quer que ele injete
+
+36
+00:04:11.520 --> 00:04:21.040
+o sidecar proxy ali nos nossos pods. Então o que vai acontecer aqui no nosso caso? Nós vamos criar
+
+37
+00:04:21.040 --> 00:04:28.080
+uma label que o Istio vai utilizar e para cada deployment, para cada pod que a gente subir, ele
+
+38
+00:04:28.080 --> 00:04:33.880
+sabe que aquele pod, que aquele deployment tem aquela label, então ele vai fazer o que? Ele vai
+
+39
+00:04:33.880 --> 00:04:41.880
+subir o sidecar proxy junto aqui pra gente. Vamos ver como é que ele faz aqui. Então se você olhar
+
+40
+00:04:41.880 --> 00:04:48.520
+aqui, eu vou criar uma label chamada Kubernetes label namespace default, eu tô falando que é um
+
+41
+00:04:48.520 --> 00:04:53.480
+namespace default, se você tá criando outros namespaces você não pode esquecer de fazer isso.
+
+42
+00:04:53.480 --> 00:05:02.040
+E aqui, é aqui da label, que é Istio injection é igual a enable. O que isso significa no final das
+
+43
+00:05:02.040 --> 00:05:09.120
+contas? Que ele tá aplicando essa label no nosso namespace default e todos os pods que a gente
+
+44
+00:05:09.120 --> 00:05:14.320
+criar na namespace default, ele vai ver, opa, tá no default, deixa eu injetar então aqui o meu
+
+45
+00:05:14.320 --> 00:05:20.200
+proxy. Então vou copiar essa paradinha aqui, vou colocar aqui no meu próprio Visual Studio Code,
+
+46
+00:05:20.200 --> 00:05:29.760
+vou colar, vou dar um enter e ele criou a label. Vamos ver agora como é que tá o nosso deployment?
+
+47
+00:05:29.760 --> 00:05:38.640
+Vamos lá, kubectl get pods, opa, não mudou nada. Sim, porque já foi criado, essa parada funciona só
+
+48
+00:05:38.640 --> 00:05:48.520
+dos caras que a gente já criou. Então vou fazer o seguinte, kubectl delete deploy nginx.
+
+49
+00:05:49.480 --> 00:06:01.720
+E agora eu vou dar um kubectl, opa, kubectl apply-f deployment e vou criar agora aqui.
+
+50
+00:06:01.720 --> 00:06:09.480
+Vamos ver se teve alguma diferença? Vou dar um kubectl get pods aqui pra gente e olha só o que
+
+51
+00:06:09.480 --> 00:06:16.720
+que está acontecendo agora aqui. Perceba que ele tá esperando aqui que eu tenha no final das contas
+
+52
+00:06:16.960 --> 00:06:23.800
+dois containers rodando dentro desse meu pod. E isso aqui que realmente a gente estava esperando.
+
+53
+00:06:23.800 --> 00:06:32.920
+Um container é o nosso nginx e o outro container é o nosso envoi, que é o envoi proxy que ele utiliza.
+
+54
+00:06:32.920 --> 00:06:41.200
+Então vou dar um kubectl describe pod, vou colocar aqui esse nosso camarada e aqui tem todos os
+
+55
+00:06:41.320 --> 00:06:49.520
+detalhes aqui. Se você olhar aqui, created container is to proxy, rodando aqui pra gente.
+
+56
+00:06:49.520 --> 00:06:56.920
+Então quando a gente cria esse cara, ele faz essa criação e você vai perceber que é isso que a
+
+57
+00:06:56.920 --> 00:07:02.600
+gente precisa no final das contas para trabalhar. Então ele mostra criando aqui o nosso nginx e
+
+58
+00:07:02.600 --> 00:07:10.600
+mostra criando aqui o nosso envoi, que na realidade vai ser o nosso proxy que a gente vai trabalhar.
+
+59
+00:07:10.600 --> 00:07:17.080
+Então com isso galera, a partir de agora, tudo que a gente for trabalhar utilizando isso,
+
+60
+00:07:17.080 --> 00:07:24.680
+o que vai acontecer simplesmente, vai ser passado aí por esse proxy. E a partir de agora a gente
+
+61
+00:07:24.680 --> 00:07:32.080
+já começa a ter e entrar num outro nível de monitoramento aí das nossas aplicações. Maravilha?
+
+62
+00:07:32.080 --> 00:07:36.640
+Então espero que você tenha gostado desse vídeo. Eu sei que eu tô fazendo bem passo a passo porque
+
+63
+00:07:36.640 --> 00:07:41.440
+eu não quero apenas ficar copiando e colando o comando para você. Se eu precisasse fazer isso,
+
+64
+00:07:41.440 --> 00:07:45.720
+eu já tinha feito isso num vídeo só, mas eu quero pelo menos passar alguns conceitos,
+
+65
+00:07:45.720 --> 00:07:50.680
+alguns fundamentos para que você entenda de verdade o que está acontecendo aí em cada ponto.
+
+66
+00:07:50.680 --> 00:07:53.480
+Maravilha? Então até o nosso próximo vídeo.
+

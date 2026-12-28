@@ -1,0 +1,1430 @@
+WEBVTT
+
+1
+00:00:00.120 --> 00:00:04.520
+Bom pessoal, na aula de hoje nós iremos subir o nosso banco de dados lá no EKS, tá?
+
+2
+00:00:05.060 --> 00:00:07.900
+E pra isso nós vamos utilizar o exemplo que o próprio Wesley criou
+
+3
+00:00:07.900 --> 00:00:11.540
+enquanto ele explicava sobre StatefulSet lá no módulo de Kubernetes.
+
+4
+00:00:11.680 --> 00:00:16.980
+Então você já conhece esse exemplo, você acompanhou toda a criação desse StatefulSet.
+
+5
+00:00:17.120 --> 00:00:20.840
+Então nós vamos simplesmente pegar aqui no repositório da Fullcycle,
+
+6
+00:00:21.420 --> 00:00:28.760
+o repositório UFC-K8S, a pasta K8S o arquivo statefulset.eml nós vamos copiar
+
+7
+00:00:28.760 --> 00:00:35.960
+todo o conteúdo deste arquivo eu vou navegar aqui até o meu projeto e eu vou criar um novo
+
+8
+00:00:35.960 --> 00:00:42.920
+arquivo chamado db.eml e eu vou colocar aqui toda a especificação do nosso statefulset tá nós temos
+
+9
+00:00:42.920 --> 00:00:45.500
+o nome aqui do nosso statefulset, mais rico, vou manter o mesmo,
+
+10
+00:00:46.040 --> 00:00:47.980
+só que agora eu vou colocar aqui a namespace
+
+11
+00:00:47.980 --> 00:00:49.320
+como sendo o CodeFlix.
+
+12
+00:00:50.280 --> 00:00:52.020
+Além disso, nós iremos ter uma única
+
+13
+00:00:52.020 --> 00:00:53.660
+réplica, uma única instância
+
+14
+00:00:53.660 --> 00:00:56.020
+será utilizada
+
+15
+00:00:56.020 --> 00:00:57.940
+tanto para nós escrevermos quanto para nós
+
+16
+00:00:57.940 --> 00:01:00.260
+dermos. Aqui nós tínhamos quatro réplicas
+
+17
+00:01:00.260 --> 00:01:02.080
+porque o Wesley deu o exemplo ali de um
+
+18
+00:01:02.080 --> 00:01:03.920
+padrão muito conhecido,
+
+19
+00:01:05.420 --> 00:01:09.880
+o MasterS porque o Wesley deu o exemplo ali de um padrão muito conhecido, o master-slave, onde a gente teria, por exemplo, uma instância para escrita e leitura
+
+20
+00:01:09.880 --> 00:01:13.020
+e as outras instâncias seriam simplesmente para leitura.
+
+21
+00:01:13.100 --> 00:01:16.440
+Nós vamos simplificar aqui, iremos utilizar uma única instância.
+
+22
+00:01:17.380 --> 00:01:22.040
+Temos o service name mySQL-h de headless service.
+
+23
+00:01:22.580 --> 00:01:26.220
+Nós iremos criar o nosso service ainda mas vamos manter aqui
+
+24
+00:01:26.220 --> 00:01:27.840
+esse mesmo nome por enquanto
+
+25
+00:01:27.840 --> 00:01:30.440
+nós temos o nosso selector, deixa eu só ajustar
+
+26
+00:01:30.440 --> 00:01:32.180
+aqui a indentação, beleza
+
+27
+00:01:32.180 --> 00:01:34.720
+template, a especificação dos containers
+
+28
+00:01:34.720 --> 00:01:36.520
+aqui em containers eu gostaria
+
+29
+00:01:36.520 --> 00:01:38.800
+simplesmente de expor aqui de forma explícita
+
+30
+00:01:38.800 --> 00:01:41.100
+a porta 3306
+
+31
+00:01:41.100 --> 00:01:42.440
+beleza
+
+32
+00:01:42.440 --> 00:01:46.320
+a porta exposta é a porta 3306, porta padrão do MySQL,
+
+33
+00:01:46.800 --> 00:01:47.960
+volume mounts, ok.
+
+34
+00:01:48.480 --> 00:01:50.240
+Temos aqui agora o nosso volume claim
+
+35
+00:01:50.240 --> 00:01:52.380
+templates, onde ele está solicitando
+
+36
+00:01:52.380 --> 00:01:54.340
+5 GB de storage, tá? Eu vou colocar
+
+37
+00:01:54.340 --> 00:01:55.700
+aqui somente 1 GB
+
+38
+00:01:55.700 --> 00:01:58.140
+para nós termos um volume
+
+39
+00:01:58.140 --> 00:02:00.120
+menor provisionado lá na AWS.
+
+40
+00:02:00.540 --> 00:02:02.020
+E aqui já vem algo interessante, tá?
+
+41
+00:02:02.420 --> 00:02:04.020
+Então, quando nós estamos trabalhando na AWS,
+
+42
+00:02:04.020 --> 00:02:07.960
+nós queremos utilizar um serviço nativo deles ali de storage,
+
+43
+00:02:08.340 --> 00:02:10.500
+seja na verdade em qualquer cloud provider.
+
+44
+00:02:11.540 --> 00:02:16.880
+Bom, nós temos a opção de fazer o provisionamento de volumes tanto no EBS quanto no EFS.
+
+45
+00:02:17.080 --> 00:02:26.680
+O EBS são discos virtuais, tá? Basicamente isso, o ideal para o nosso caso aqui então quando nós subimos ali o nosso pode nós
+
+46
+00:02:26.680 --> 00:02:33.800
+solicitamos esse volume será provisionado um volume lá no ebs e será anexado ao nosso nó
+
+47
+00:02:33.800 --> 00:02:40.520
+ao nome o nosso pode estar rodando tá e aqui nós temos um problema já que é o seguinte nós não
+
+48
+00:02:40.520 --> 00:02:45.560
+conseguimos trabalhar com o ebs utilizando o Fargate. Então, se nós subirmos aqui o nosso pod no Fargate,
+
+49
+00:02:45.680 --> 00:02:52.580
+nós não vamos conseguir fazer a integração do Fargate com o EBS.
+
+50
+00:02:52.760 --> 00:02:56.500
+Nós poderíamos utilizar para isso, então, o EFS, o FileShare,
+
+51
+00:02:56.900 --> 00:02:59.620
+e nesse caso nós conseguimos fazer a integração com o Fargate,
+
+52
+00:02:59.820 --> 00:03:03.640
+porém, o FileShare não é ideal para nós trabalharmos com bancos de dados.
+
+53
+00:03:03.640 --> 00:03:06.480
+Então, nós vamos fazer um ajuste
+
+54
+00:03:06.480 --> 00:03:08.460
+ali no nosso cluster daqui a pouco.
+
+55
+00:03:08.880 --> 00:03:10.900
+Mas vamos aqui por partes, tá?
+
+56
+00:03:12.180 --> 00:03:14.340
+Bom, para que a gente consiga fazer isso
+
+57
+00:03:14.340 --> 00:03:16.180
+nós precisamos de um storage class.
+
+58
+00:03:16.660 --> 00:03:18.140
+Existe um storage class default
+
+59
+00:03:18.140 --> 00:03:20.940
+que vai criar ali, depois de nós habilitarmos,
+
+60
+00:03:20.980 --> 00:03:22.640
+de nós criarmos todas as policies, enfim.
+
+61
+00:03:23.120 --> 00:03:29.400
+Ele vai criar o nosso volume do EBS, porém ele cria com todas as propriedades padrões desse volume.
+
+62
+00:03:29.540 --> 00:03:32.540
+Inclusive ele vai criar ali um volume do tipo GP2,
+
+63
+00:03:32.860 --> 00:03:38.620
+que é um volume do tipo de propósito geral na versão 2, na geração 2.
+
+64
+00:03:38.620 --> 00:03:42.660
+E nós queremos utilizar uma versão mais nova, uma versão atual, que é a geração 3.
+
+65
+00:03:43.080 --> 00:03:50.740
+Para que a gente consiga então customizar todos esses detalhes relacionados ao provisionamento do nosso volume nós vamos
+
+66
+00:03:50.740 --> 00:03:56.020
+precisar criar um história de Clássica Então nós faremos isso aqui através de um arquivo
+
+67
+00:03:56.020 --> 00:04:05.500
+de configuração o nome desse arquivo será história de o pés. E meu e eu vou copiar aqui todo
+
+68
+00:04:05.500 --> 00:04:08.080
+vou copiar aqui, vou colar
+
+69
+00:04:08.080 --> 00:04:09.960
+na verdade a definição do nosso
+
+70
+00:04:09.960 --> 00:04:12.120
+storage class, primeiro simplesmente colocando
+
+71
+00:04:12.120 --> 00:04:13.720
+aqui o nome do nosso storage class
+
+72
+00:04:13.720 --> 00:04:16.020
+beleza, agora nós vamos colocar uma
+
+73
+00:04:16.020 --> 00:04:18.120
+flag que é para permitir que o nosso volume
+
+74
+00:04:18.120 --> 00:04:19.940
+se expanda caso a gente precise
+
+75
+00:04:19.940 --> 00:04:21.620
+de mais armazenamento
+
+76
+00:04:21.620 --> 00:04:23.780
+nós vamos colocar qual que é o provision
+
+77
+00:04:23.780 --> 00:04:27.920
+então quem que é o cara responsável, qual que é o driver que fará o provisionamento
+
+78
+00:04:27.920 --> 00:04:29.880
+desse volume quando nós precisarmos dele.
+
+79
+00:04:30.320 --> 00:04:36.180
+E aqui nós vamos especificar ebscsi.aws.com, se a gente fosse utilizar o FileShare,
+
+80
+00:04:36.260 --> 00:04:41.380
+nós utilizaríamos o EFS, mas nós vamos aqui utilizar o EBS.
+
+81
+00:04:41.800 --> 00:04:48.160
+Beleza, nós temos aqui Volume binding mode, nós vamos colocar como sendo wait for first consumer,
+
+82
+00:04:48.300 --> 00:04:54.160
+então ele não vai provisionar de imediato, ele vai esperar primeiro que um pod solicite um volume aqui
+
+83
+00:04:54.160 --> 00:04:57.440
+utilizando esse storage class para então fazer o provisionamento do volume.
+
+84
+00:04:58.040 --> 00:05:03.260
+Além disso, nós vamos colocar aqui o reclaim policy como sendo retain,
+
+85
+00:05:03.760 --> 00:05:06.100
+então mesmo depois de nós excluirmos todos os nossos
+
+86
+00:05:06.100 --> 00:05:08.000
+recursos aqui, esse volume
+
+87
+00:05:08.000 --> 00:05:09.820
+será mantido. Caso contrário,
+
+88
+00:05:10.320 --> 00:05:12.220
+quando a gente coloca aqui delete,
+
+89
+00:05:12.660 --> 00:05:14.080
+que é a opção default, se eu não me engano,
+
+90
+00:05:14.360 --> 00:05:16.120
+no momento em que nós excluímos ali o PVC,
+
+91
+00:05:16.940 --> 00:05:18.240
+o persistent volume claim,
+
+92
+00:05:18.680 --> 00:05:20.140
+ele vai excluir
+
+93
+00:05:20.140 --> 00:05:21.980
+automaticamente o nosso volume, tá? Então
+
+94
+00:05:21.980 --> 00:05:23.880
+para banco de dados, a gente costuma
+
+95
+00:05:23.880 --> 00:05:25.040
+utilizar aqui o
+
+96
+00:05:25.040 --> 00:05:30.340
+item. A questão é que nós estamos trabalhando com testes, então nós precisamos nos lembrar que sempre
+
+97
+00:05:30.340 --> 00:05:36.520
+que nós excluímos o nosso cluster, os nossos recursos, nós precisamos ir lá manualmente e excluir também
+
+98
+00:05:36.520 --> 00:05:41.400
+o nosso volume, tá? Caso você queira, para facilitar a sua vida, você pode colocar aqui como delete,
+
+99
+00:05:45.860 --> 00:05:46.440
+para não correr o risco de deixar um volume lá sem ser excluído.
+
+100
+00:05:52.980 --> 00:05:53.120
+Beleza? E agora nós vamos colocar aqui os parâmetros, e o único parâmetro que nós vamos ter é o tipo do nosso volume.
+
+101
+00:05:59.300 --> 00:06:08.600
+Nós teremos aqui um volume do tipo GP3, General Purpose, ou seja, propósito geral, na versão 3. Então tem algumas melhorias em relação à versão 2, e nós poderíamos também escolher alguns outros tipos de armazenamento mais específicos,
+
+102
+00:06:08.700 --> 00:06:10.700
+como por exemplo, IOPs provisionado.
+
+103
+00:06:11.100 --> 00:06:14.400
+Mas não vamos falar sobre isso, não vamos entrar em detalhes aqui,
+
+104
+00:06:14.560 --> 00:06:19.840
+vamos só mostrar que é possível customizar a forma de provisionamento dos nossos recursos
+
+105
+00:06:19.840 --> 00:06:25.400
+e aqui nós estamos mostrando como por exemplo trocar o nosso volume para um tipo GP3.
+
+106
+00:06:26.000 --> 00:06:30.500
+Beleza, temos o nosso Storage Class, porém aqui no nosso Stateful Set,
+
+107
+00:06:31.220 --> 00:06:35.060
+no nosso Volume Clean Template, ou Volume Clean Templates, melhor dizendo,
+
+108
+00:06:35.060 --> 00:06:39.040
+nós precisamos dizer que nós queremos utilizar esse Storage Class.
+
+109
+00:06:39.500 --> 00:06:44.260
+Então, aqui nas especificações nós vamos colocar aqui, deixa eu colocar aqui,
+
+110
+00:06:41.920 --> 00:06:44.300
+especificações nós vamos colocar aqui deixa eu colocar aqui
+
+111
+00:06:44.300 --> 00:06:45.720
+storage class name
+
+112
+00:06:45.720 --> 00:06:48.000
+gp3-storage class que é justamente
+
+113
+00:06:48.000 --> 00:06:49.240
+o nome que nós colocamos
+
+114
+00:06:49.240 --> 00:06:51.760
+para o nosso storage class
+
+115
+00:06:51.760 --> 00:06:53.960
+certo? então agora sim, agora nós
+
+116
+00:06:53.960 --> 00:06:55.980
+já temos o nosso stateful set definido
+
+117
+00:06:55.980 --> 00:06:57.580
+nós já temos o nosso storage class
+
+118
+00:06:57.580 --> 00:06:59.900
+porém se nós subirmos dessa forma como
+
+119
+00:06:59.900 --> 00:07:02.040
+eu já expliquei, nós vamos ter um problema
+
+120
+00:07:02.040 --> 00:07:03.920
+já que no nosso cluster nós estamos
+
+121
+00:07:03.920 --> 00:07:07.340
+trabalhando somente com node Groups no Fargate.
+
+122
+00:07:07.620 --> 00:07:09.940
+Agora nós precisamos de trabalhar com EC2.
+
+123
+00:07:10.060 --> 00:07:14.760
+Então vamos lá, nós vamos especificar aqui um Node Group gerenciado.
+
+124
+00:07:14.960 --> 00:07:17.280
+Então para isso nós vamos utilizar um Manage Node Groups.
+
+125
+00:07:17.280 --> 00:07:19.840
+Então nós vamos deixar que o EKS gerencie esse Node Group.
+
+126
+00:07:20.400 --> 00:07:25.100
+Nós vamos aqui especificar um único Node Group com as seguintes configurações.
+
+127
+00:07:25.380 --> 00:07:29.400
+O nome desse Node Group será ngdb de Node Group db de banco de dados.
+
+128
+00:07:29.920 --> 00:07:32.440
+O nosso Instance Type será um t3 small.
+
+129
+00:07:32.760 --> 00:07:37.020
+Eu procurei aqui uma das versões mais baratas, com menos recursos, tá?
+
+130
+00:07:37.540 --> 00:07:42.720
+Mas eu utilizei uma versão ainda menor do que essa, mas eu tive um problema ali com falta de recursos.
+
+131
+00:07:42.720 --> 00:07:46.760
+Então, após eu trocar para T3 Small eu não tive mais problemas,
+
+132
+00:07:47.080 --> 00:07:50.420
+eu recomendo que você utilize para os seus testes, portanto T3 Small,
+
+133
+00:07:50.620 --> 00:07:55.460
+porém essa máquina, esse Instance Type se eu não me engano, não está dentro da Free Tier,
+
+134
+00:07:55.620 --> 00:07:57.920
+então utilize aí de forma consciente.
+
+135
+00:07:57.920 --> 00:08:04.220
+O Desire de Capacity será 1 por enquanto, não vamos mexer aqui, não vamos ser mais nós nesse momento,
+
+136
+00:08:04.220 --> 00:08:05.180
+1 por enquanto, não vamos mexer aqui, não vamos ser mais nós nesse momento.
+
+137
+00:08:11.360 --> 00:08:11.520
+E perfeito, teríamos aqui, temos aqui o nosso NodeGroup, mas pode surgir a dúvida, né?
+
+138
+00:08:13.100 --> 00:08:13.720
+Talvez você já tenha percebido isso.
+
+139
+00:08:18.000 --> 00:08:26.160
+Como nós vamos dizer para o EKS que no momento em que eu fizer o deploy do nosso StatefulSet, eu quero que os meus pods rodem no EC2 ao invés de rodarem aqui no profile do Fargate. Até porque
+
+140
+00:08:26.160 --> 00:08:28.380
+nós vamos especificar a namespace codeflix,
+
+141
+00:08:28.480 --> 00:08:30.060
+nós colocamos aqui a
+
+142
+00:08:30.060 --> 00:08:31.560
+namespace codeflix
+
+143
+00:08:31.560 --> 00:08:34.220
+e aqui no selector do nosso profile
+
+144
+00:08:34.220 --> 00:08:36.120
+ele está colocando aqui,
+
+145
+00:08:36.220 --> 00:08:37.920
+ele tem aqui a namespace codeflix. Então,
+
+146
+00:08:38.040 --> 00:08:39.720
+por default, os pods serão
+
+147
+00:08:39.720 --> 00:08:41.940
+esquedulados no Fargate.
+
+148
+00:08:42.520 --> 00:08:44.480
+Bom, como eu faço para mudar esse comportamento?
+
+149
+00:08:45.080 --> 00:08:46.100
+É bem simples. A forma mais
+
+150
+00:08:46.100 --> 00:08:48.040
+simples, na verdade, que nós temos de fazer isso
+
+151
+00:08:48.040 --> 00:08:50.140
+é utilizando labels. Então nós podemos colocar
+
+152
+00:08:50.140 --> 00:08:52.180
+labels aqui nos nossos
+
+153
+00:08:52.180 --> 00:08:54.320
+NodeGroups. Eu vou colocar aqui labels,
+
+154
+00:08:54.780 --> 00:08:56.140
+uma label, na verdade, só nesse
+
+155
+00:08:56.140 --> 00:08:57.700
+NodeGroup, que será a label row
+
+156
+00:08:57.700 --> 00:09:00.020
+DB. Então nós vamos
+
+157
+00:09:00.020 --> 00:09:02.340
+identificar todos os nós dentro desse NodeGroup
+
+158
+00:09:02.340 --> 00:09:04.020
+com essa label.
+
+159
+00:09:04.160 --> 00:09:06.540
+E nós conseguimos aqui no nosso
+
+160
+00:09:06.540 --> 00:09:08.500
+no nosso StatefulSet
+
+161
+00:09:08.500 --> 00:09:10.180
+definir aqui um negócio bem
+
+162
+00:09:10.180 --> 00:09:12.000
+interessante que é o nosso
+
+163
+00:09:12.000 --> 00:09:14.380
+NodeSelector, tá? Nas especificações
+
+164
+00:09:14.380 --> 00:09:15.560
+nós podemos colocar aqui
+
+165
+00:09:15.560 --> 00:09:18.600
+NodeSelector
+
+166
+00:09:18.600 --> 00:09:19.920
+e podemos colocar
+
+167
+00:09:19.920 --> 00:09:21.340
+row db
+
+168
+00:09:21.340 --> 00:09:24.180
+então ele vai simplesmente fazer um schedule
+
+169
+00:09:24.180 --> 00:09:25.920
+nos nós que
+
+170
+00:09:25.920 --> 00:09:28.260
+contiverem essa row específica
+
+171
+00:09:28.260 --> 00:09:30.140
+aqui. Beleza? Dessa forma, a gente
+
+172
+00:09:30.140 --> 00:09:32.080
+deixa determinado aí onde nós
+
+173
+00:09:32.080 --> 00:09:34.180
+queremos que os nossos pods sejam
+
+174
+00:09:34.180 --> 00:09:36.080
+esquedulados. E para que a gente não tenha
+
+175
+00:09:36.080 --> 00:09:38.280
+confusão, nós vamos especificar labels
+
+176
+00:09:38.280 --> 00:09:40.120
+aqui também para os
+
+177
+00:09:40.120 --> 00:09:41.540
+nossos...
+
+178
+00:09:41.540 --> 00:09:43.620
+para os pods que vão rodar no Fargate.
+
+179
+00:09:44.060 --> 00:09:48.920
+Aqui, ao invés de rowDB nós teremos rowApp, vou deixar dessa forma.
+
+180
+00:09:49.660 --> 00:09:53.720
+Bom, agora nós já entendemos como nós fazemos ali a seleção dos nossos nós,
+
+181
+00:09:54.460 --> 00:09:58.000
+porém nós temos algumas outras coisas que nós precisamos adicionar aqui no nosso cluster, tá?
+
+182
+00:09:58.640 --> 00:10:01.800
+Lembra quando eu estava explicando sobre estratégias de load balancing
+
+183
+00:10:01.800 --> 00:10:07.740
+e eu falei ali que nós precisaríamos provisionar um application
+
+184
+00:10:07.740 --> 00:10:13.080
+load balancer ou então network load balancer para isso nós precisávamos de uma policy nós
+
+185
+00:10:13.080 --> 00:10:20.320
+precisávamos de um driver específico nós precisávamos instalar né esse plugin específico
+
+186
+00:10:20.320 --> 00:10:26.620
+para que acontecesse esse provisionamento enfim nós tínhamos ali alguns passos que precisavam ser executados antes.
+
+187
+00:10:27.400 --> 00:10:29.920
+Quando nós trabalhamos com EBS, com provisionamento do EBS,
+
+188
+00:10:30.240 --> 00:10:31.860
+é exatamente a mesma coisa, tá?
+
+189
+00:10:31.880 --> 00:10:37.580
+Nós precisamos ter essas policies que vão permitir o provisionamento desses volumes.
+
+190
+00:10:37.580 --> 00:10:42.280
+Mas tem uma forma de nós fazermos isso através do nosso arquivo de configurações, tá?
+
+191
+00:10:42.700 --> 00:10:45.120
+Nós podemos utilizar esse carinha aqui,
+
+192
+00:10:46.140 --> 00:10:47.480
+o nosso próprio Node Group.
+
+193
+00:10:48.660 --> 00:10:51.660
+E automaticamente ele vai habilitar aqui as policies
+
+194
+00:10:51.660 --> 00:10:54.780
+para que o nosso driver responsável pela criação dos volumes
+
+195
+00:10:54.780 --> 00:10:57.160
+consiga fazer o provisionamento dos volumes
+
+196
+00:10:57.160 --> 00:11:00.040
+neste serviço, no serviço do OBS, beleza?
+
+197
+00:11:00.500 --> 00:11:02.940
+Então, simplifica bastante a nossa vida.
+
+198
+00:11:03.460 --> 00:11:04.660
+Uma outra coisa que nós fizemos
+
+199
+00:11:04.660 --> 00:11:08.060
+foi também habilitar o OpenID Connect no nosso cluster,
+
+200
+00:11:08.600 --> 00:11:12.540
+o que nós conseguimos também fazer aqui no nosso arquivo de configurações, tá?
+
+201
+00:11:13.080 --> 00:11:18.020
+Então, na raiz do projeto, nós podemos colocar aqui IAM com OpenID Connect
+
+202
+00:11:18.020 --> 00:11:21.560
+e nós colocamos aqui a flag de true, beleza?
+
+203
+00:11:22.280 --> 00:11:27.080
+Mas, além disso, nós precisamos de ter o nosso driver instalado tá aqui nós
+
+204
+00:11:27.080 --> 00:11:32.300
+simplesmente criamos as policies para permitir que o nosso driver trabalho para permitir que
+
+205
+00:11:32.300 --> 00:11:37.280
+o nosso driver faço provisionamento habilitamos o openadconnect porém não instalamos o driver ainda
+
+206
+00:11:37.280 --> 00:11:48.080
+nós fizemos isso quando nós estávamos trabalhando ali com o aws load balancer através do Realm. Mas nós conseguimos simplificar a nossa vida utilizando aqui esse carinha, ó.
+
+207
+00:11:49.060 --> 00:11:49.780
+ADONS.
+
+208
+00:11:49.780 --> 00:11:55.160
+E ele vai automaticamente fazer a instalação dos plugins aqui que nós especificamos, tá?
+
+209
+00:11:55.320 --> 00:11:57.860
+Porém, não são todos os plugins que estão disponíveis.
+
+210
+00:11:58.440 --> 00:12:00.840
+O AWS Load Balancer, por exemplo, não está disponível.
+
+211
+00:12:01.100 --> 00:12:05.760
+Mas o driver do EBS, o EBS CSI está disponível, nós vamos
+
+212
+00:12:05.760 --> 00:12:07.800
+utilizar a última versão e é isso
+
+213
+00:12:07.800 --> 00:12:09.780
+nós já temos agora o nosso cluster
+
+214
+00:12:09.780 --> 00:12:11.720
+definido e pronto
+
+215
+00:12:11.720 --> 00:12:13.500
+para ser utilizado
+
+216
+00:12:13.500 --> 00:12:15.860
+bom, você pode excluir o seu
+
+217
+00:12:15.860 --> 00:12:17.860
+cluster, caso você já tenha
+
+218
+00:12:17.860 --> 00:12:19.920
+feito o deploy do seu cluster, excluir para agora
+
+219
+00:12:19.920 --> 00:12:21.980
+ter esse novo manage node group, essas novas
+
+220
+00:12:21.980 --> 00:12:23.800
+configurações ou então simplesmente
+
+221
+00:12:23.800 --> 00:12:27.860
+criar novamente caso você tenha excluído após a última aula.
+
+222
+00:12:28.420 --> 00:12:32.460
+Bom, eu já tenho o meu cluster criado, na verdade eu já tenho esse Managed Node Group aqui
+
+223
+00:12:32.460 --> 00:12:34.980
+que eu já havia provisionado anteriormente, antes dessa aula.
+
+224
+00:12:35.420 --> 00:12:42.380
+Então agora eu vou simplesmente executar aqui o Apply no nosso arquivo de configurações,
+
+225
+00:12:42.800 --> 00:12:45.380
+porém nós esquecemos de um detalhe, eu esqueci de um detalhe.
+
+226
+00:12:45.800 --> 00:12:47.860
+Temos aqui o nosso statefulset, porém nós precisamos
+
+227
+00:12:47.860 --> 00:12:49.820
+do nosso service, e nós temos
+
+228
+00:12:49.820 --> 00:12:52.140
+isso aqui também nos exemplos
+
+229
+00:12:52.140 --> 00:12:54.000
+que o Wesley criou, nós podemos verificar
+
+230
+00:12:54.000 --> 00:12:56.240
+aqui esse carinha, a mysql
+
+231
+00:12:56.240 --> 00:12:57.740
+service headless.
+
+232
+00:12:58.440 --> 00:13:00.200
+E nós vamos copiar toda a definição
+
+233
+00:13:00.200 --> 00:13:01.920
+desse arquivo exatamente da mesma forma.
+
+234
+00:13:02.360 --> 00:13:03.200
+Então vamos lá.
+
+235
+00:13:07.260 --> 00:13:08.140
+Vamos aqui a definição desse arquivo exatamente da mesma forma tá vamos lá vamos aqui criar agora a bebê service
+
+236
+00:13:15.680 --> 00:13:20.840
+o ponto e é meu e nós vamos colar aqui exatamente da forma como Wesley criou também beleza eu acho que agora sim nós temos tudo pronto tudo preparado vamos verificar se vai funcionar né deixa eu
+
+237
+00:13:20.840 --> 00:13:25.800
+navegar aqui até a pasta WS beleza? Já estou na pasta AWS.
+
+238
+00:13:29.060 --> 00:13:34.660
+Nós precisamos aqui, claro, de criar a nossa namespace. Então, kubectl, kubectl, apply-f namespace.
+
+239
+00:13:35.260 --> 00:13:37.480
+Vamos aguardar a criação da nossa namespace.
+
+240
+00:13:38.400 --> 00:13:41.480
+Eu já tinha essa namespace aqui criada, então não alterou nada.
+
+241
+00:13:41.880 --> 00:13:44.260
+Nós vamos criar agora o nosso storage class.
+
+242
+00:13:48.460 --> 00:13:52.100
+Storage class, beleza agora nós vamos criar
+
+243
+00:13:52.100 --> 00:13:55.420
+vamos criar o nosso service, tá, criar o nosso service aqui primeiro
+
+244
+00:13:55.420 --> 00:13:59.020
+apply-f db service
+
+245
+00:13:59.020 --> 00:14:07.100
+então nós criaremos o nosso banco de dados em si, tá?
+
+246
+00:14:08.220 --> 00:14:10.300
+O nosso StatefulSet, beleza?
+
+247
+00:14:11.120 --> 00:14:12.960
+Apply, e é claro que demora um pouquinho
+
+248
+00:14:12.960 --> 00:14:16.780
+até que o provisionamento de todos os recursos aconteçam, tá?
+
+249
+00:14:17.140 --> 00:14:20.080
+Algo que nós podemos verificar é o seguinte,
+
+250
+00:14:20.740 --> 00:14:22.300
+nós podemos verificar o status, né,
+
+251
+00:14:22.500 --> 00:14:24.280
+de todos esses recursos criados,
+
+252
+00:14:24.360 --> 00:14:26.340
+porém eu acabei de perceber aqui um probleminha
+
+253
+00:14:26.340 --> 00:14:27.940
+eu não me atentei que
+
+254
+00:14:27.940 --> 00:14:30.020
+esse service ele deveria ter sido criado
+
+255
+00:14:30.020 --> 00:14:31.520
+na namespace codeflix também
+
+256
+00:14:31.520 --> 00:14:33.860
+então nós vamos excluir o service
+
+257
+00:14:33.860 --> 00:14:34.580
+eu vou
+
+258
+00:14:34.580 --> 00:14:38.040
+voltar aqui, na verdade eu vou executar aqui
+
+259
+00:14:38.040 --> 00:14:39.760
+antes de salvar, kubectl
+
+260
+00:14:39.760 --> 00:14:40.700
+delete
+
+261
+00:14:40.700 --> 00:14:43.820
+menos f bbservice
+
+262
+00:14:43.820 --> 00:14:45.260
+porque por padrão,
+
+263
+00:14:45.820 --> 00:14:47.440
+todos os recursos criados vão para
+
+264
+00:14:47.440 --> 00:14:49.600
+namespace default. Então nós acabamos
+
+265
+00:14:49.600 --> 00:14:51.740
+de excluir, agora nós vamos, eu vou salvar
+
+266
+00:14:51.740 --> 00:14:54.020
+o arquivo agora com essa namespace codeflix
+
+267
+00:14:54.020 --> 00:14:55.940
+e agora sim eu posso aplicar
+
+268
+00:14:55.940 --> 00:14:57.660
+novamente, então o nosso
+
+269
+00:14:57.660 --> 00:14:59.320
+serviço será criado corretamente
+
+270
+00:14:59.320 --> 00:15:00.780
+na namespace codeflix.
+
+271
+00:15:01.600 --> 00:15:03.780
+Perfeito, vamos dar uma olhada aqui nos nossos recursos,
+
+272
+00:15:04.060 --> 00:15:04.960
+kubectl
+
+273
+00:15:04.960 --> 00:15:05.980
+get all menos n code space codeflix. Perfeito, vamos dar uma olhada aqui nos nossos recursos, kubectl get
+
+274
+00:15:05.980 --> 00:15:08.280
+all-n codeflix,
+
+275
+00:15:09.580 --> 00:15:12.000
+vamos aguardar aqui que execute,
+
+276
+00:15:13.200 --> 00:15:14.080
+beleza, temos
+
+277
+00:15:14.080 --> 00:15:15.900
+aqui os nossos pods, eu estava
+
+278
+00:15:15.900 --> 00:15:17.960
+fazendo um teste também com o keycloak aqui, mas
+
+279
+00:15:17.960 --> 00:15:19.760
+nós podemos ignorar isso por enquanto,
+
+280
+00:15:20.580 --> 00:15:21.780
+o nosso pod do
+
+281
+00:15:21.780 --> 00:15:23.860
+MySQL já está rodando,
+
+282
+00:15:23.980 --> 00:15:25.580
+sem nenhum problema.
+
+283
+00:15:28.300 --> 00:15:28.940
+Nós podemos dar uma olhada também no nosso PVC.
+
+284
+00:15:34.260 --> 00:15:34.580
+Então, nós vamos executar aqui kubectl get pvc,
+
+285
+00:15:38.900 --> 00:15:41.040
+menos n e codeflix.
+
+286
+00:15:44.260 --> 00:15:44.800
+E beleza, temos aqui os nossos volumes.
+
+287
+00:15:46.780 --> 00:15:47.840
+Temos dois volumes, na verdade também o outro teste, tá
+
+288
+00:15:47.840 --> 00:15:51.000
+esse PVC aqui foi de um teste que eu havia criado anteriormente
+
+289
+00:15:51.000 --> 00:15:52.760
+mas o nome aqui, você pode
+
+290
+00:15:52.760 --> 00:15:54.780
+observar que é diferente do nome que nós temos
+
+291
+00:15:54.780 --> 00:15:56.860
+aqui em MySQL Volume, tá
+
+292
+00:15:56.860 --> 00:15:59.000
+o nosso PVC é esse
+
+293
+00:15:59.000 --> 00:16:00.700
+que nós acabamos de criar e nós
+
+294
+00:16:00.700 --> 00:16:01.720
+podemos verificar
+
+295
+00:16:01.720 --> 00:16:04.380
+algumas informações que ele nos traz, tá
+
+296
+00:16:04.380 --> 00:16:05.900
+nós podemos dar um describe aqui
+
+297
+00:16:05.900 --> 00:16:08.220
+describe
+
+298
+00:16:08.220 --> 00:16:09.160
+pvc
+
+299
+00:16:09.160 --> 00:16:11.360
+menos n codeflix
+
+300
+00:16:11.360 --> 00:16:14.000
+e nós
+
+301
+00:16:14.000 --> 00:16:15.920
+verificaremos aqui todos os
+
+302
+00:16:15.920 --> 00:16:17.560
+eventos, então
+
+303
+00:16:17.560 --> 00:16:19.860
+dois minutos atrás nós
+
+304
+00:16:19.860 --> 00:16:22.280
+verificamos que foi provisionado com sucesso
+
+305
+00:16:22.280 --> 00:16:23.660
+o nosso volume
+
+306
+00:16:23.660 --> 00:16:27.480
+no console da AWS nós conseguimos verificar os volumes que foram criados.
+
+307
+00:16:27.580 --> 00:16:30.200
+Então, nós podemos acessar aqui o serviço EC2,
+
+308
+00:16:30.820 --> 00:16:33.200
+navegar até volumes, em Elastic Block Store,
+
+309
+00:16:33.600 --> 00:16:35.600
+e nós teremos acesso a todos os volumes criados.
+
+310
+00:16:35.900 --> 00:16:39.380
+Eu aqui tenho quatro volumes porque eu criei dois nós.
+
+311
+00:16:39.440 --> 00:16:43.740
+Eu estava fazendo um teste, então eu subi mais um nó no meu cluster,
+
+312
+00:16:43.900 --> 00:16:45.940
+e é por isso que eu tenho esses quatro
+
+313
+00:16:45.940 --> 00:16:51.760
+volumes esse volume de 80gb aqui é um volume que é criado automaticamente para armazenamento
+
+314
+00:16:51.760 --> 00:16:58.000
+efêmero né armazenamento que é que é perdido assim que um que um nó cai e ele é feito automaticamente
+
+315
+00:16:58.000 --> 00:17:07.240
+provisionado automaticamente pelo e caesse nós podemos ignorar tá? O que nos importa mesmo são esses volumes dinâmicos aqui. Então, o nome dele é Full Cycle Dynamic VPC
+
+316
+00:17:07.240 --> 00:17:11.280
+e tem aqui um sufixo com um valor aleatório
+
+317
+00:17:11.280 --> 00:17:13.860
+de 1 GB conforme nós especificamos, tá?
+
+318
+00:17:14.340 --> 00:17:17.040
+Um desses volumes é aquele volume que havia criado anteriormente
+
+319
+00:17:17.040 --> 00:17:18.860
+para a test, que eu mostrei ali nos logs,
+
+320
+00:17:19.360 --> 00:17:22.240
+e o outro volume criado posteriormente
+
+321
+00:17:22.240 --> 00:17:24.300
+foi o volume que nós criamos durante a aula, tá?
+
+322
+00:17:25.520 --> 00:17:33.560
+Inclusive, nós podemos verificar aqui a data de criação um foi criado as 10 e 42 e o outro foi criado as 8 e 43 beleza
+
+323
+00:17:33.560 --> 00:17:38.840
+inclusive você pode observar aqui que esse volume ele está no status available porque porque eu
+
+324
+00:17:38.840 --> 00:17:46.640
+exclui os recursos exclui os podes exclui o VPC que eu havia criado anteriormente, e nesse momento esse volume foi retido,
+
+325
+00:17:46.720 --> 00:17:50.640
+porque na nossa política de retenção nós colocamos para o volume ser retido
+
+326
+00:17:50.640 --> 00:17:53.300
+mesmo após a exclusão do PVC.
+
+327
+00:17:53.820 --> 00:17:57.840
+E é por isso que ele está aqui disponível, está aqui com status available.
+
+328
+00:17:58.520 --> 00:17:58.900
+Perfeito?
+
+329
+00:17:59.100 --> 00:18:01.380
+Então, quando você for excluir o seu cluster,
+
+330
+00:18:01.740 --> 00:18:08.700
+lembre-se também de excluir esses volumes que foram criados ou então altere o seu reclaim policy para delete.
+
+331
+00:18:09.220 --> 00:18:09.640
+Perfeito?
+
+332
+00:18:10.680 --> 00:18:12.920
+E agora para verificar se tudo está funcionando mesmo,
+
+333
+00:18:13.440 --> 00:18:17.720
+eu irei fazer um port forward aqui do nosso serviço, tá?
+
+334
+00:18:17.720 --> 00:18:24.080
+Da seguinte forma, vou executar aqui o pctl port forward service-my-circle-h,
+
+335
+00:18:25.260 --> 00:18:25.720
+que é o nome do nosso serviço.
+
+336
+00:18:29.060 --> 00:18:29.160
+Porta 3306 e a namespace codeflix.
+
+337
+00:18:32.300 --> 00:18:32.780
+Vamos verificar se vai dar tudo certo, se nós vamos conseguir, beleza.
+
+338
+00:18:38.540 --> 00:18:41.120
+Já estamos fazendo aqui o forward de todo o tráfego na nossa porta localhost 3306 para o nosso service lá no EKS.
+
+339
+00:18:41.580 --> 00:18:44.620
+Eu vou executar aqui, eu vou utilizar o data grip.
+
+340
+00:18:47.820 --> 00:18:47.940
+Eu já tenho, na verdade, configurado uma instância local aqui,
+
+341
+00:18:51.640 --> 00:18:56.100
+vamos dar uma olhada nas propriedades, local host 3306, usuário root, password root também, como nós
+
+342
+00:18:56.100 --> 00:18:59.780
+definimos lá no arquivo de configurações, eu sei que isso daqui não é o ideal
+
+343
+00:18:59.780 --> 00:19:04.100
+e é claro que depois nós trabalharemos com segredos, mas vamos aqui um passo por vez.
+
+344
+00:19:04.640 --> 00:19:05.840
+Vamos testar a conexão.
+
+345
+00:19:07.380 --> 00:19:08.340
+Aguardar alguns instantes.
+
+346
+00:19:08.440 --> 00:19:09.980
+Beleza, conexão bem sucedida.
+
+347
+00:19:10.040 --> 00:19:11.480
+Nós podemos dar um OK aqui.
+
+348
+00:19:12.200 --> 00:19:12.780
+Ah, yes.
+
+349
+00:19:13.680 --> 00:19:17.980
+E aqui ele vai fazer o refresh, verificando quais são os esquemas criados, tá?
+
+350
+00:19:17.980 --> 00:19:20.560
+Esse esquema aqui é um teste que eu estava fazendo localmente.
+
+351
+00:19:20.660 --> 00:19:22.720
+Aqui você pode observar que ele já não existe mais.
+
+352
+00:19:26.920 --> 00:19:27.000
+E que localmente, aqui você pode observar que ele já não existe mais, e que nós temos na verdade somente esses esquemas aqui,
+
+353
+00:19:29.240 --> 00:19:29.820
+que são os esquemas de fuso, esquemas padrão,
+
+354
+00:19:33.860 --> 00:19:34.320
+padrões que nós temos assim que nós instalamos o MySQL, certo?
+
+355
+00:19:38.780 --> 00:19:39.020
+Então, nós já temos o MySQL rodando e disponível no nosso cluster.
+
+356
+00:19:40.620 --> 00:19:41.140
+Eu espero que você tenha gostado dessa aula,
+
+357
+00:19:42.540 --> 00:19:43.000
+vejo você na nossa próxima aula.
+

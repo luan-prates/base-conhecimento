@@ -1,0 +1,962 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Olá, sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:04.000 --> 00:00:10.000
+E na aula de hoje, eu gostaria de introduzir o GraphQL a vocês.
+
+3
+00:00:10.000 --> 00:00:16.000
+A gente já passa aqui pelos conceitos básicos, pra ficar todo mundo na mesma página sobre o que é essa ferramenta,
+
+4
+00:00:16.000 --> 00:00:22.000
+pra que ela serve, pra que eu posso usá-la, como, onde eu posso usá-la, da onde ela veio.
+
+5
+00:00:22.000 --> 00:00:25.000
+Vamos ficar aqui, todo mundo na mesma página.
+
+6
+00:00:26.000 --> 00:00:29.000
+Bom, apresento pra vocês o GraphQL.
+
+7
+00:00:29.000 --> 00:00:34.000
+O GraphQL é uma ferramenta de Query Language.
+
+8
+00:00:34.000 --> 00:00:37.000
+É uma Query Language para a nossa API.
+
+9
+00:00:37.000 --> 00:00:47.000
+É uma forma da gente expor uma API, aonde ela é, vamos chamar de dinâmica.
+
+10
+00:00:47.000 --> 00:00:54.000
+Onde cada cliente pode solicitar o campo que ele quer, contanto que respeite o esquema que a gente está expondo.
+
+11
+00:00:54.000 --> 00:01:00.000
+A gente vai fazer um exercício prático aqui, pra entender todos os conceitos.
+
+12
+00:01:00.000 --> 00:01:03.000
+Mas é justamente pra isso.
+
+13
+00:01:03.000 --> 00:01:10.000
+Ela nasceu, não sei quantos anos, já não lembro qual ano que foi, mas antes de 2015, já se falava muito no GraphQL.
+
+14
+00:01:10.000 --> 00:01:18.000
+Ela veio lá do Facebook, pra resolver uma dor deles, que era expor uma única API.
+
+15
+00:01:19.000 --> 00:01:35.000
+Na época da referenciadora, eles precisavam expor vários Endpoints, para que clientes diferentes possam montar a sua UI, a sua interface, com dados diferentes.
+
+16
+00:01:35.000 --> 00:01:38.000
+Como assim, pra ficar um pouco mais claro.
+
+17
+00:01:39.000 --> 00:01:51.000
+Vamos supor que lá na página web do Facebook, quando você entra no Index, na página inicial, ele carrega, por exemplo, as informações da Timeline,
+
+18
+00:01:51.000 --> 00:02:02.000
+ele carrega as informações do usuário, carrega as informações de comunidades que você participa, carrega as informações das suas últimas fotos postadas, carrega um monte de informação.
+
+19
+00:02:03.000 --> 00:02:11.000
+Lá no aplicativo mobile, no iOS, por exemplo, na verdade a página inicial é diferente.
+
+20
+00:02:11.000 --> 00:02:15.000
+Ela não carrega a foto, ela só carrega os seus posts, por exemplo.
+
+21
+00:02:15.000 --> 00:02:22.000
+E no Android, ele tem uma interface diferente, ele carrega as fotos e os amigos.
+
+22
+00:02:23.000 --> 00:02:33.000
+Pro Facebook, tava ficando muito complexo gerenciar a experiência de cada uma das interfaces, sendo diferentes, provendo informações diferentes.
+
+23
+00:02:33.000 --> 00:02:43.000
+Tava ficando improdutivo criar vários Endpoints, um para cada interface, improdutivo você criar vários BFS para responder esse cara.
+
+24
+00:02:44.000 --> 00:02:46.000
+E aí então veio o GraphQL.
+
+25
+00:02:46.000 --> 00:02:57.000
+Uma forma de você expor a sua API uma única vez, de uma única forma, e o GraphQL, com o GraphQL, cada cliente solicitar de fato quais campos ele quer,
+
+26
+00:02:57.000 --> 00:03:00.000
+e aí o GraphQL devolver somente esses campos para o cliente.
+
+27
+00:03:00.000 --> 00:03:08.000
+E além disso também, os problemas de múltiplas requests, fica tudo no server-side, tudo no back-end.
+
+28
+00:03:08.000 --> 00:03:17.000
+O back-end recebe o front-end, as telas, as UIs, mandam uma única request com o esquema que ela quer,
+
+29
+00:03:17.000 --> 00:03:27.000
+e aí o GraphQL sabe como pegar esse cara e paralelizar em múltiplas consultas, para que seja mais ágil isso,
+
+30
+00:03:27.000 --> 00:03:33.000
+e aí também poder adicionar cache, poder adicionar várias coisas que a gente vai ver aqui.
+
+31
+00:03:34.000 --> 00:03:40.000
+Hoje o GraphQL não é mais da Facebook, ela foi passada para a GraphQL Foundation,
+
+32
+00:03:40.000 --> 00:03:45.000
+então é uma fundação com várias empresas, e o Facebook ainda faz parte lá.
+
+33
+00:03:45.000 --> 00:03:49.000
+Bom, vamos dar uma exploradinha aqui.
+
+34
+00:03:49.000 --> 00:03:54.000
+Aqui na parte do Learn, vai contar bastante sobre o GraphQL.
+
+35
+00:03:54.000 --> 00:04:03.000
+Como eu falei, o básico do GraphQL é com base nos esquemas, então você vai declarar o seu esquema com todos os tipos.
+
+36
+00:04:03.000 --> 00:04:13.000
+Então, através da palavra reservada, type, você declara, por exemplo, as suas entidades, os seus tipos.
+
+37
+00:04:13.000 --> 00:04:21.000
+Aqui a gente está declarando o tipo usuário, com o campo id, identificador, e com o campo nome do tipo string.
+
+38
+00:04:21.000 --> 00:04:27.000
+Esses tipos aqui são especiais do GraphQL, a gente consegue declarar alguns tipos customizados,
+
+39
+00:04:27.000 --> 00:04:30.000
+mas isso aqui a gente já trabalha com os especiais.
+
+40
+00:04:30.000 --> 00:04:34.000
+E aí a gente tem um type aqui, como vocês podem ver, que é um type especial.
+
+41
+00:04:34.000 --> 00:04:41.000
+É um type que ganha o nome de query, que é através desse type que o GraphQL vai ler os métodos.
+
+42
+00:04:42.000 --> 00:04:52.000
+Aqui ele declara como campo, mas esses caras são métodos que você está expondo para o cliente.
+
+43
+00:04:52.000 --> 00:04:55.000
+Então aqui, por exemplo, ele vai chamar o método me.
+
+44
+00:04:55.000 --> 00:05:01.000
+O método me devolve o tipo usuário, e aí o cliente pode solicitar os campos do tipo usuário que ele quer.
+
+45
+00:05:01.000 --> 00:05:04.000
+Então, eu quero só o id, eu quero o id e o nome.
+
+46
+00:05:05.000 --> 00:05:11.000
+E o GraphQL, por exemplo, ele vai chamar um método, que a gente precisa expor para ele, chamado me,
+
+47
+00:05:11.000 --> 00:05:18.000
+que é o método que vai descobrir esse usuário e devolver o JSON, a informação, o payload do usuário.
+
+48
+00:05:18.000 --> 00:05:25.000
+Então aqui, por exemplo, tem um exemplo com JavaScript, ele está declarando a função query underline me.
+
+49
+00:05:25.000 --> 00:05:33.000
+Aqui, se você está estranhando esse nome de método, é basicamente para responder um padrão, vamos assim dizer,
+
+50
+00:05:33.000 --> 00:05:45.000
+que o GraphQL meio que diz que é o nome do tipo, o tipo, underline, o atributo, para você definir um resolver.
+
+51
+00:05:45.000 --> 00:05:55.000
+Os métodos que o GraphQL chama para descobrir a informação que está devolvida para o cliente são chamados de resolvers.
+
+52
+00:05:55.000 --> 00:06:00.000
+Então aqui, por exemplo, é o resolver para o método me do tipo query.
+
+53
+00:06:00.000 --> 00:06:05.000
+Aqui embaixo é o resolver para o atributo name do tipo user.
+
+54
+00:06:05.000 --> 00:06:14.000
+Então, quando eu pedir, quando eu lançar a query me e eu pedir o user e eu pedir o name,
+
+55
+00:06:14.000 --> 00:06:18.000
+ele vai cair daqui e daqui vai vir para cá.
+
+56
+00:06:18.000 --> 00:06:22.000
+Vai chamar dois métodos para resolver esse meu atributo.
+
+57
+00:06:23.000 --> 00:06:29.000
+Aqui está um exemplo, então aqui ele está chamando a query me e está pedindo o name.
+
+58
+00:06:29.000 --> 00:06:36.000
+E aí o GraphQL vai produzir, vai dar para mim esse cara.
+
+59
+00:06:36.000 --> 00:06:44.000
+Bom, já contei um pouquinho do que é o GraphQL, agora a gente vem aqui para entender mais sobre as funcionalidades,
+
+60
+00:06:44.000 --> 00:06:47.000
+tudo que o GraphQL oferece, vamos passar rapidamente.
+
+61
+00:06:47.000 --> 00:06:50.000
+E aqui a gente consegue fazer até um exemplo prático.
+
+62
+00:06:50.000 --> 00:07:00.000
+Então, aqui no GraphQL, como a gente chama a nossa API do GraphQL?
+
+63
+00:07:00.000 --> 00:07:10.000
+Normalmente através da notation de JSON, vamos assim dizer, o esquema dele é através das chaves.
+
+64
+00:07:10.000 --> 00:07:13.000
+E aqui a gente consegue passar, por exemplo, tem várias coisas.
+
+65
+00:07:14.000 --> 00:07:19.000
+Inclusive ele está me dando esse autocomplete fantástico de todas as queries,
+
+66
+00:07:19.000 --> 00:07:23.000
+de todos os métodos que me dão informação.
+
+67
+00:07:23.000 --> 00:07:27.000
+Então, por exemplo, eu posso usar a query heroes.
+
+68
+00:07:27.000 --> 00:07:38.000
+O hero, aqui ele está me falando que o hero é do tipo character, que é do tipo personagem,
+
+69
+00:07:38.000 --> 00:07:42.000
+e eu preciso especificar quais atributos do tipo personagem eu quero.
+
+70
+00:07:42.000 --> 00:07:45.000
+Então, por exemplo, vamos usar o autocomplete aqui.
+
+71
+00:07:45.000 --> 00:07:56.000
+Ele está falando que o tipo personagem tem id, name, amigos, friends, as conexões dos meus amigos,
+
+72
+00:07:56.000 --> 00:07:59.000
+e aparece em qual episódio.
+
+73
+00:07:59.000 --> 00:08:02.000
+Está me falando aqui o tipo episódio.
+
+74
+00:08:02.000 --> 00:08:05.000
+Friends connection, vamos ver o que é o friends connection.
+
+75
+00:08:05.000 --> 00:08:15.000
+Opa, id é do tipo id, name, string, friends é do tipo character, lista, lista de characters.
+
+76
+00:08:15.000 --> 00:08:17.000
+Está vendo que aqui tem o colchetes?
+
+77
+00:08:17.000 --> 00:08:25.000
+Friends connection, são as conexões e aparece em uma lista de episódios.
+
+78
+00:08:25.000 --> 00:08:28.000
+Então vamos lá, vamos falar que eu quero name.
+
+79
+00:08:28.000 --> 00:08:32.000
+Ele já até refresca o JSON em tempo real para mim.
+
+80
+00:08:33.000 --> 00:08:42.000
+Eu quero friends, e aí novamente, o friends é um type.
+
+81
+00:08:42.000 --> 00:08:45.000
+Então eu preciso especificar quais atributos do friends.
+
+82
+00:08:45.000 --> 00:08:49.000
+Eu quero id e quero name também.
+
+83
+00:08:49.000 --> 00:08:54.000
+Então aqui, hero r2z2, quem são os amigos dele?
+
+84
+00:08:54.000 --> 00:08:56.000
+Luke Skywalker, Han Solo, Leia.
+
+85
+00:08:56.000 --> 00:08:58.000
+Então eu só tenho um herói aqui.
+
+86
+00:08:59.000 --> 00:09:05.000
+Eu posso pedir também aqui, friends connection, total count.
+
+87
+00:09:05.000 --> 00:09:07.000
+Então quantos amigos ele tem?
+
+88
+00:09:07.000 --> 00:09:12.000
+Ele tem três, edges, edges é novamente um tipo.
+
+89
+00:09:12.000 --> 00:09:17.000
+Então eu preciso especificar cursor, por exemplo, para buscar esses caras.
+
+90
+00:09:17.000 --> 00:09:19.000
+Então aí começa a viajar.
+
+91
+00:09:19.000 --> 00:09:21.000
+Mas está vendo como é legal?
+
+92
+00:09:21.000 --> 00:09:23.000
+Eu posso fazer ainda múltiplas queries.
+
+93
+00:09:23.000 --> 00:09:28.000
+Então eu busquei os heróis, mas eu também quero as reviews.
+
+94
+00:09:28.000 --> 00:09:31.000
+E aí as reviews eu quero os comentários.
+
+95
+00:09:37.000 --> 00:09:44.000
+Eu preciso especificar aqui um argumento qual episódio que eu quero.
+
+96
+00:09:44.000 --> 00:09:47.000
+Eu quero o episódio New Hope.
+
+97
+00:09:47.000 --> 00:09:51.000
+E aí ele vai me trazer aqui que não tem review.
+
+98
+00:09:51.000 --> 00:09:54.000
+Então Jedi, não tem também.
+
+99
+00:09:54.000 --> 00:09:57.000
+Empire, não tem, nada tem.
+
+100
+00:09:57.000 --> 00:10:03.000
+Beleza, não tem review de nada.
+
+101
+00:10:03.000 --> 00:10:06.000
+Mas está vendo como eu posso fazer múltiplas queries aqui?
+
+102
+00:10:06.000 --> 00:10:10.000
+Então o GraphQL é uma ferramenta fantástica para isso.
+
+103
+00:10:10.000 --> 00:10:13.000
+Eu passo o campo que eu quero e ele me dá.
+
+104
+00:10:13.000 --> 00:10:15.000
+Aqui já era.
+
+105
+00:10:15.000 --> 00:10:17.000
+O que mais ele oferece?
+
+106
+00:10:17.000 --> 00:10:19.000
+Vamos lá, vamos feature por feature.
+
+107
+00:10:19.000 --> 00:10:21.000
+Queries can have comments.
+
+108
+00:10:21.000 --> 00:10:23.000
+Ele está comentando.
+
+109
+00:10:23.000 --> 00:10:29.000
+Argumentos, isso a gente já viu as variáveis aqui em cima.
+
+110
+00:10:29.000 --> 00:10:33.000
+Mas a gente pode passar argumentos por campo.
+
+111
+00:10:33.000 --> 00:10:37.000
+Então aqui ele dá um exemplo que está buscando o atributo human.
+
+112
+00:10:37.000 --> 00:10:40.000
+E está devolvendo nome e altura.
+
+113
+00:10:40.000 --> 00:10:44.000
+E altura no valor padrão em metros.
+
+114
+00:10:44.000 --> 00:10:47.000
+Então Luke Skywalker tem 1,72m.
+
+115
+00:10:47.000 --> 00:10:50.000
+Ele não é tão alto, quase a minha altura.
+
+116
+00:10:50.000 --> 00:10:53.000
+Mas eu posso passar o argumento unidade.
+
+117
+00:10:53.000 --> 00:10:58.000
+Então aqui é unidade de medida em foot, em pés.
+
+118
+00:10:58.000 --> 00:11:04.000
+E aí ele me dá aqui qual é a altura do Luke Skywalker em foot.
+
+119
+00:11:04.000 --> 00:11:06.000
+A gente pode definir aliases.
+
+120
+00:11:06.000 --> 00:11:10.000
+Então lembra que aqui, por exemplo, na query,
+
+121
+00:11:10.000 --> 00:11:14.000
+eu não estou falando de paras de atributos.
+
+122
+00:11:14.000 --> 00:11:16.000
+Eu estou chamando a query human.
+
+123
+00:11:16.000 --> 00:11:18.000
+E ele me devolve esse JSON com o atributo data.
+
+124
+00:11:18.000 --> 00:11:20.000
+O data sempre volta.
+
+125
+00:11:20.000 --> 00:11:23.000
+E aí vem o nome da query, human.
+
+126
+00:11:23.000 --> 00:11:27.000
+Mas também é possível declarar aliases.
+
+127
+00:11:27.000 --> 00:11:31.000
+Então, por exemplo, como eu estou aqui neste exemplo,
+
+128
+00:11:31.000 --> 00:11:35.000
+eu estou chamando duas vezes a query hero.
+
+129
+00:11:35.000 --> 00:11:41.000
+Só que um passando o episódio empire e um passando o episódio jedi.
+
+130
+00:11:41.000 --> 00:11:43.000
+E aí ele está me trazendo aqui.
+
+131
+00:11:43.000 --> 00:11:45.000
+E eu estou fazendo um alias.
+
+132
+00:11:45.000 --> 00:11:48.000
+Esse aqui vai se chamar empire hero.
+
+133
+00:11:48.000 --> 00:11:50.000
+E esse aqui vai se chamar jedi hero.
+
+134
+00:11:50.000 --> 00:11:55.000
+Porque senão não seria possível eu fazer a query duas vezes.
+
+135
+00:11:55.000 --> 00:11:57.000
+Ele ia reclamar.
+
+136
+00:11:57.000 --> 00:11:59.000
+Ele está falando que eu não posso fazer a query com o mesmo nome.
+
+137
+00:11:59.000 --> 00:12:00.000
+Dá conflito.
+
+138
+00:12:00.000 --> 00:12:05.000
+Por isso que existe este cara que é o alias.
+
+139
+00:12:05.000 --> 00:12:07.000
+Eu posso definir fragments.
+
+140
+00:12:07.000 --> 00:12:10.000
+Então fragments é uma parada muito legal.
+
+141
+00:12:10.000 --> 00:12:12.000
+Para que eu posso usar o fragments?
+
+142
+00:12:12.000 --> 00:12:15.000
+O fragmento é assim.
+
+143
+00:12:15.000 --> 00:12:19.000
+Por enquanto eu ensinei para vocês que a gente precisa especificar aqui os atributos que eu quero.
+
+144
+00:12:19.000 --> 00:12:25.000
+Name, id, friends e dos friends eu quero name e id também.
+
+145
+00:12:25.000 --> 00:12:28.000
+Neste exemplo aqui é um bom exemplo.
+
+146
+00:12:28.000 --> 00:12:30.000
+Eu estou fazendo a mesma query duas vezes.
+
+147
+00:12:30.000 --> 00:12:33.000
+Um para buscar o do empire e um para buscar o do jedi.
+
+148
+00:12:34.000 --> 00:12:42.000
+Como a query é igual, eu preciso neste cenário ficar duplicando os atributos.
+
+149
+00:12:42.000 --> 00:12:56.000
+Se eu adicionar um atributo novo aqui, por exemplo, appears in, ele já é um cara auto-explicativo.
+
+150
+00:12:56.000 --> 00:12:58.000
+Ele é um array de strings.
+
+151
+00:12:58.000 --> 00:13:00.000
+Então eu precisaria adicionar aqui também.
+
+152
+00:13:00.000 --> 00:13:04.000
+Começa a ficar ruim, concorda?
+
+153
+00:13:04.000 --> 00:13:07.000
+Tudo que eu preciso manipular aqui eu preciso também colocar aqui de atributo.
+
+154
+00:13:07.000 --> 00:13:14.000
+O fragmento é um cara legal porque eu consigo externalizar os atributos aqui em um fragmento.
+
+155
+00:13:14.000 --> 00:13:20.000
+Então, por exemplo, eu consigo definir um fragment, o nome.
+
+156
+00:13:20.000 --> 00:13:30.000
+Então, custom fields on character.
+
+157
+00:13:30.000 --> 00:13:33.000
+E aí eu consigo declarar aqui estes cantos.
+
+158
+00:13:33.000 --> 00:13:36.000
+E aí eu uso o custom fields aqui dentro.
+
+159
+00:13:36.000 --> 00:13:44.000
+Então, com o spread operator aqui, do javascript para quem conhece, reticências, aqui também.
+
+160
+00:13:45.000 --> 00:13:51.000
+E agora eu continuo retornando todos os atributos, mas eu declaro os atributos uma única vez.
+
+161
+00:13:51.000 --> 00:13:57.000
+Então, isso aqui é fantástico para facilitar queries que começam a ficar muito longas.
+
+162
+00:13:57.000 --> 00:13:59.000
+Então, estes são os fragmentos.
+
+163
+00:13:59.000 --> 00:14:03.000
+Além disso, a gente pode usar variáveis.
+
+164
+00:14:03.000 --> 00:14:07.000
+Então, por exemplo, neste nosso exemplo aqui.
+
+165
+00:14:07.000 --> 00:14:14.000
+Aqui eu estou passando hardcoded o meu empire.
+
+166
+00:14:14.000 --> 00:14:17.000
+E aqui embaixo eu estou passando hardcoded o meu jedi.
+
+167
+00:14:17.000 --> 00:14:23.000
+Mas ao invés de fazer hardcoded e a interpolação do empire e a interpolação jedi,
+
+168
+00:14:23.000 --> 00:14:26.000
+eu posso usar o conceito de variáveis.
+
+169
+00:14:26.000 --> 00:14:27.000
+Vamos aqui para baixo.
+
+170
+00:14:27.000 --> 00:14:32.000
+Aqui, por exemplo, eu passo uma variable first do tipo inteiro.
+
+171
+00:14:32.000 --> 00:14:35.000
+E aqui eu inicializo ela com o valor default 3.
+
+172
+00:14:35.000 --> 00:14:41.000
+E aí embaixo a gente precisa passar, por exemplo, aqui, suporta as variáveis.
+
+173
+00:14:41.000 --> 00:14:46.000
+Então, eu passaria first 4, por exemplo.
+
+174
+00:14:46.000 --> 00:14:50.000
+E aí, ao invés de vir 3, ele traz 4.
+
+175
+00:14:50.000 --> 00:14:52.000
+Então, eu consigo passar a variável.
+
+176
+00:14:52.000 --> 00:14:55.000
+E eu não preciso ficar fazendo interpolação desse cara toda hora.
+
+177
+00:14:55.000 --> 00:14:58.000
+É uma parada bastante útil.
+
+178
+00:14:59.000 --> 00:15:01.000
+Operation name.
+
+179
+00:15:01.000 --> 00:15:02.000
+Support também.
+
+180
+00:15:02.000 --> 00:15:04.000
+As variáveis aqui.
+
+181
+00:15:04.000 --> 00:15:06.000
+O que mais?
+
+182
+00:15:06.000 --> 00:15:07.000
+Diretivas.
+
+183
+00:15:07.000 --> 00:15:10.000
+Então, da mesma forma como eu disse que tem variáveis que eu posso passar
+
+184
+00:15:10.000 --> 00:15:12.000
+pra não ter que ficar fazendo interpolação,
+
+185
+00:15:12.000 --> 00:15:17.000
+as diretivas é uma maneira de eu fazer uma query ainda mais dinâmica
+
+186
+00:15:17.000 --> 00:15:22.000
+sem que eu precise ficar fazendo a interpolação desses campos
+
+187
+00:15:22.000 --> 00:15:24.000
+pra manipular a query.
+
+188
+00:15:24.000 --> 00:15:27.000
+Então, por exemplo, eu consigo usar a diretiva include
+
+189
+00:15:27.000 --> 00:15:32.000
+somente se vier um parâmetro with friends, que é um boolean.
+
+190
+00:15:32.000 --> 00:15:35.000
+Então, aqui embaixo no json, eu passo jedi.
+
+191
+00:15:35.000 --> 00:15:36.000
+Está passando false.
+
+192
+00:15:36.000 --> 00:15:40.000
+Se eu passar true, ele passa a retornar os friends.
+
+193
+00:15:40.000 --> 00:15:44.000
+Então, ele manipula pra minha query com base num parâmetro.
+
+194
+00:15:44.000 --> 00:15:46.000
+Então, essas são as diretivas.
+
+195
+00:15:46.000 --> 00:15:48.000
+Essa aqui é a diretiva include.
+
+196
+00:15:48.000 --> 00:15:50.000
+Tem também a diretiva skip.
+
+197
+00:15:50.000 --> 00:15:52.000
+E a gente pode definir mais.
+
+198
+00:15:53.000 --> 00:15:56.000
+E, bom, por último, a gente falou muito de queries,
+
+199
+00:15:56.000 --> 00:15:58.000
+mas também suporta mutations.
+
+200
+00:15:58.000 --> 00:16:03.000
+Assim como get pra recuperar dado está para rest
+
+201
+00:16:03.000 --> 00:16:08.000
+e as queries estão para GraphQL,
+
+202
+00:16:08.000 --> 00:16:10.000
+a gente tem o conceito de mutations.
+
+203
+00:16:10.000 --> 00:16:13.000
+Assim como post, patch, put está para rest,
+
+204
+00:16:13.000 --> 00:16:16.000
+as mutations estão para GraphQL.
+
+205
+00:16:16.000 --> 00:16:19.000
+Aqui a mutation a gente define, por exemplo,
+
+206
+00:16:19.000 --> 00:16:23.000
+métodos que você consegue chamar.
+
+207
+00:16:23.000 --> 00:16:27.000
+Então, aqui a gente está chamando o método createReview.
+
+208
+00:16:27.000 --> 00:16:31.000
+Ao invés de eu passar a query, eu passo a mutation.
+
+209
+00:16:31.000 --> 00:16:34.000
+Eu passo o nome do método que eu quero chamar,
+
+210
+00:16:34.000 --> 00:16:35.000
+os parâmetros pra ela.
+
+211
+00:16:35.000 --> 00:16:36.000
+Então, está vendo?
+
+212
+00:16:36.000 --> 00:16:38.000
+Normalmente a mutation também tem um type
+
+213
+00:16:38.000 --> 00:16:42.000
+e ele carrega a semântica do sufixo input.
+
+214
+00:16:42.000 --> 00:16:46.000
+E aqui eu falo qual é o retorno que eu gostaria.
+
+215
+00:16:46.000 --> 00:16:47.000
+Então, é o melhor.
+
+216
+00:16:47.000 --> 00:16:53.000
+Qual é o retorno que eu gostaria que ele voltasse.
+
+217
+00:16:53.000 --> 00:16:56.000
+E aí, justamente, eu estou passando aqui pra ele.
+
+218
+00:16:56.000 --> 00:17:01.000
+E passando o payload dentro do meu review input aqui.
+
+219
+00:17:04.000 --> 00:17:05.000
+O que mais?
+
+220
+00:17:05.000 --> 00:17:06.000
+Inline fragment.
+
+221
+00:17:06.000 --> 00:17:08.000
+Dá pra criar fragmentos em linha,
+
+222
+00:17:08.000 --> 00:17:12.000
+dá pra também ter os metadados de cada campo.
+
+223
+00:17:12.000 --> 00:17:14.000
+Dá pra ter muita coisa.
+
+224
+00:17:14.000 --> 00:17:19.000
+O GraphQL normalmente é exposto através do protocolo HTTP,
+
+225
+00:17:19.000 --> 00:17:21.000
+mas não fica só nisso, né?
+
+226
+00:17:21.000 --> 00:17:25.000
+Posso expor através de RPC, posso expor através de outros protocolos.
+
+227
+00:17:25.000 --> 00:17:28.000
+Ele é muito usado, a gente manda pra HTTP.
+
+228
+00:17:28.000 --> 00:17:32.000
+O GraphQL suporta, por exemplo, o conceito de subscription.
+
+229
+00:17:32.000 --> 00:17:36.000
+Ele suporta a query, pra você obter uma informação.
+
+230
+00:17:36.000 --> 00:17:41.000
+Ele suporta uma mutation, pra você manipular a informação.
+
+231
+00:17:41.000 --> 00:17:43.000
+E suporta o conceito de subscription,
+
+232
+00:17:43.000 --> 00:17:46.000
+que é basicamente você se inscreve numa informação
+
+233
+00:17:46.000 --> 00:17:50.000
+e o servidor fica te mandando na server-side even,
+
+234
+00:17:50.000 --> 00:17:53.000
+ou através de WebSocket, quando tem atualização.
+
+235
+00:17:53.000 --> 00:17:56.000
+Então, você consegue receber em tempo real.
+
+236
+00:17:56.000 --> 00:18:01.000
+Suporta enumerados, suporta listas, interfaces,
+
+237
+00:18:01.000 --> 00:18:06.000
+união de tipos, implementação e extensão de interfaces.
+
+238
+00:18:06.000 --> 00:18:10.000
+Assim, o GraphQL é uma ferramenta completíssima pra você expor sua API
+
+239
+00:18:10.000 --> 00:18:13.000
+e a gente vai ver isso na prática.
+
+240
+00:18:13.000 --> 00:18:16.000
+Então, bora pôr a mão no código, te vejo lá!
+

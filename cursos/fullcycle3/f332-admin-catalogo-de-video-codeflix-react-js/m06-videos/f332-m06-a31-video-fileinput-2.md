@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - React.js (Front-end)"
+modulo: "Videos"
+aula: 31
+titulo: "Vídeo FileInput 2"
+duracao: "07:40"
+status: transcrita
+conteudo_id: 10323
+video_id: "4e61f4f0-829d-4138-9109-d246dac3f164"
+temas: []
+---
+
+# Vídeo FileInput 2
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - React.js (Front-end)](../f332-admin-catalogo-de-video-codeflix-react-js.md) › [Videos](f332-m06-videos.md)
+
+← [Vídeo FileInput 1](../m06-videos/f332-m06-a30-video-fileinput-1.md) · [Video FileInput 3](../m06-videos/f332-m06-a32-video-fileinput-3.md) →
+
+## Transcrição
+
+**[00:00]** Fala pessoal, como é que vocês estão? Eu espero que vocês estejam muito bem, eu estou muito bem, sejam muito bem-vindos, sejam muito bem-vindas a mais uma das nossas aulas. Então, pessoal, agora a gente vai pegar aqui o nosso input que nós fizemos na aula anterior e nós vamos conectar ele ali com a API do browser para que a gente consiga fazer a seleção de arquivos, beleza? Então, o objetivo aqui, só lembrando, é que a gente tem um componente genérico que a gente possa reutilizar ele em qualquer outra aplicação se você quiser, qualquer outra aplicação que use o Material UI, e aí a gente vai de pouquinho em pouquinho montando as funcionalidades dele, beleza? Então, vem aqui comigo, bora lá codar. A gente parou aqui na última aula, onde a gente tinha aqui o nosso botão, eu não estou fazendo muita coisa, tá? Mas eu queria lembrar que isso é de dois pontos importantes, porque a gente colocou aqui no nosso input file que ele é read-only, e a razão é, eu quero ter o input aqui, mas eu não quero que você possa escrever nada, e por isso o nosso read-only aqui é mega importante, tá? E aqui a gente tem um botão como label, daqui a pouco a gente vai mudar isso aqui. Então, beleza, beleza, beleza. O que a gente vai fazer agora, a gente tem que fazer duas coisas.
+
+**[01:11]** Primeiro, a gente tem que, quando eu selecionar aqui no meu handle change, né, eu quero que agora eu tenha uma função que vá abrir o file pick ali para a gente selecionar arquivos, né? Então, vamos fazer isso agora. Vou ter aqui um, se eu vou fazer a verificação de eventos, tá? E aí, dentro dessa verificação, a gente vai ter aqui, eu vou até tipar esse change, pra gente abrir o nosso input aqui. E pra fazer isso, a gente precisa ter uma referência pra ele, né? Porque quem está com o poder de abrir no browser, é esse input aqui e não o nosso text-field, tá?
+
+**[02:00]** Então, dito isso, vamos fazer o seguinte. A primeira coisa que eu vou fazer aqui agora é adicionar uma referência. Por quê? Eu poderia selecionar por id? Poderia, poderia, mas no React, isso fica muito mais fácil, porque a gente consegue criar referências para componentes, tá? Então, a gente vai vir aqui, eu vou criar um use-have, vou chamar de file input-have, tá? E eu vou adicionar aqui, beleza. O que vai acontecer agora? A gente vai ter aqui, quando eu clicar, por exemplo, eu vou colocar um click aqui, só pra gente conseguir abrir, é, só pra gente fazer essa relação de que quando eu clicar no meu text-field, eu vou estar acionando esse input. Então, vamos fazer o seguinte, eu vou fazer um const handler file input, vai ser uma função aqui, e aí eu vou verificar, né, se o meu, minha referência existe, e eu vou adicionar essa referência aqui. Olha só que legal. E aí, o que eu vou fazer logo em seguida, só pra gente demonstrar, quando eu clicar aqui no meu text-field, né, a gente vai ter um click, eu vou simplesmente chamar essa função, ou seja, quando eu clicar dentro do meu text-field agora, é como se eu estivesse clicando dentro do meu input que está invisível. E por que que isso é legal? Porque ao clicar nele, a gente tem aqui, já chamando a API do browser para fazer a questão de selecionar os inputs. Então, aqui a gente está selecionando, mas olha só, por enquanto, a gente não tem nenhum controle, né, a gente não está adicionando ou está removendo esse input. Então, o próximo
+
+**[03:45]** passo que eu queria fazer com vocês, era que a gente conseguisse lidar com a parte de estado, a gente conseguisse adicionar e remover elementos. Então, pra isso, pra isso, a gente vai ter que usar o state. Então, eu vou vir aqui, vou chamar de const selected, e eu vou chamar de selected files, e já vou explicar isso aqui por que. Porque aqui a gente pode ter uma lista de arquivos, pode ser que eu queira que esse meu input, ele me permita selecionar vários deles, né, e pra isso a gente teria até que mudar a UI, mas quando eu quero deixar genérico, eu já vou deixar mais ou menos preparado pra isso. Aqui, no meu useState, a gente vai ter um fileList, que é o tipo pra isso, ou no caso, nu. E agora a gente faz o import do useState.
+
+**[04:44]** Belezinha, maravilhoso, olha só, tá ficando muito bom. E aí, aqui, o nosso selected files, né, ele vai servir agora como, pra gente lidar com o nosso estado. Então, eu vou ter um aqui no meu handleChange agora, eu posso simplesmente passar, né, esse target aqui, event.target.files, pro meu selected file, e com isso, eu conseguiria já setar aqui esse arquivo, né, esse arquivo dentro do meu useState. Não só isso, eu quero também criar uma maneira de agora, de poder ver o título do arquivo, porque eu acho que isso é muito importante. E pra isso, a gente vai fazer algumas modificações, a gente vai pegar o value aqui do meu inputField, e aí eu vou fazer algumas verificações, por quê? Porque como eu falei pra vocês, eu poderia passar o nome direto, poderia, mas eu posso também ter o caso aqui, onde eu vou ter vários arquivos, tá, e aí esse, como poderia ser um array, né, a gente vai fazer o seguinte, vamos fazer aqui, independente se vai ser um array de arquivos ou um arquivo só, a gente vai sempre fazer o display do primeiro, do nome do primeiro, ou vazio. E com isso, né, vamos ver aqui agora, a gente tem aqui o nosso handleChange, olha só, e aí, quando eu fizer isso aqui, a gente passa o nome do arquivo. E eu posso fazer o payload de outro arquivo aqui, vocês
+
+**[06:25]** vão ver que é a minha própria, ela vai renderizar também da mesma forma, então, opa, fechei aqui, então, toda vez que eu fazer um payload aqui pra dentro desse arquivo, olha só, a gente vai estar selecionando um diferente, beleza? Então, com isso, agora a gente já tem o mecanismo de adição, né, e aí a gente pode, agora, pensar como é que a gente deixa ele ainda melhor, porque ainda falta, né, a gente chegar e fazer uma remoção, por exemplo, por enquanto a gente tá só fazendo adições, mas pra não deixar essa aula muito grande, a gente encerra esse pensamento por aqui, porque na próxima aula a gente vai cuidar da parte de remoção de arquivos, né, por enquanto a gente tá só adicionando, e aí a gente vai fazer a parte de remoção de arquivos e vai chamar aqui o nosso on-change, beleza? Então é isso, galera, eu espero que você tenha gostado dessa aula, se ficou algum dúvida, me manda essa dúvida, por favor, me adiciona nas redes sociais, é vitormlnk, em todas elas, instagram, github, linkedin, todas elas, tá certo? Manda lá nos comentários se você tá curtindo essas aulas, se você tá achando essas aulas muito boas, manda pra gente, a gente fica muito feliz de saber o feedback de vocês, eu vou ficando por aqui, mas eu vejo você na próxima, até mais.
+
+---
+
+← [Vídeo FileInput 1](../m06-videos/f332-m06-a30-video-fileinput-1.md) · [Video FileInput 3](../m06-videos/f332-m06-a32-video-fileinput-3.md) →

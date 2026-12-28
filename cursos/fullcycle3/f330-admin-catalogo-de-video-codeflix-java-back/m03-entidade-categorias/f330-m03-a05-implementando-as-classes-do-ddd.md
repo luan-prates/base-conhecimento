@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - Java (Back-end)"
+modulo: "Entidade categorias"
+aula: 5
+titulo: "Implementando as classes do DDD"
+duracao: "08:36"
+status: transcrita
+conteudo_id: 8270
+video_id: "191231d4-0182-43e1-a27d-d0c438c95086"
+temas: []
+---
+
+# Implementando as classes do DDD
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - Java (Back-end)](../f330-admin-catalogo-de-video-codeflix-java-back.md) › [Entidade categorias](f330-m03-entidade-categorias.md)
+
+← [Criando a entidade category com TDD](../m03-entidade-categorias/f330-m03-a04-criando-a-entidade-category-com-tdd.md) · [Tornando a classe category um AggregateRoot](../m03-entidade-categorias/f330-m03-a06-tornando-a-classe-category-um-aggregateroot.md) →
+
+## Transcrição
+
+**[00:00]** Fala pessoal, seja bem-vindo seja bem-vinda a mais uma aula e na aula passada a gente criou com o TDD a nossa entidade de categoria, o nosso agregado categoria e na aula de hoje a gente vai começar a implementar o DDD aqui no nosso projeto, perfeito? Então só recapitulando, se você se lembra do que a gente comentou sobre o DDD, vamos voltar aqui, os agregados que temos é a categoria, então categoria é um agregado, então quais são os tipos dos padrões táticos do DDD, a gente tem os objetos de valor, a gente tem os agregados e as entidades, os domain services e os factors, combinado?
+
+**[00:45]** O que que a gente vai implementar aqui então, vamos começar a implementar o DDD no nosso projeto, a gente vai trazer o comportamento do value object, do aggregate root e do entity, então esses caras vão ajudar a modelar o nosso domínio perfeitamente, mais facilmente, então o que que a gente quer fazer, vamos criar aqui 4 classes abstratas que vão ditar o comportamento das nossas entidades dentro do nosso domínio, quais são elas? Então vamos começar primeiro com a value object, o value object ele é uma classe abstrata, todos esses caras são classes abstratas, e por que?
+
+**[01:32]** Porque se fosse interface haveria a possibilidade, essa é uma das razões, mas haveria a possibilidade de um modelo implementar value object e implementar entity, o que não é verdade, o que não pode ser, ou ele é um, ou ele é definido pelo seu id, então ele é uma entidade, ou ele é definido pelos seus atributos, então ele é um value object, então por isso esses caras são classes abstratas, então a gente tem aqui o nosso value object, e o value object não tem nada, ele é bem simples, e a gente tem então aqui o próximo cara que é a entity, a entidade propriamente dita, vamos colocar ela como uma classe abstrata aqui também, e lembra que eu comentei, aqui a gente já começa a colocar a parte do comportamento e das definições do ddd, lembra que eu comentei que a entidade era definida pelo seu identificador, então aqui a gente já pode sobrescrever o equals, o hashcode e inclusive definir a propriedade id, então vamos lá, o que a gente vai fazer, vamos primeiro declarar a nossa propriedade, então protected, final, porque é imutável esse nosso identificador, id, esse tipo id ele ainda não existe, e como a gente está mapeando uma classe genérica, esse tipo id ele precisa ser genérico, então vamos declarar aqui em cima, com o genetics do java, o id, e não só isso, como a gente gostaria, a gente precisa fazer essa constraint para que
+
+**[03:18]** esse id estenda de identifier, então ele estenda esse identifier, e quem que é esse identifier que a gente também não conhece ainda, o identifier é o nosso primeiro objeto de valor, então a gente já começa a trazer um pouquinho da característica do objeto de valor aqui dentro, o que que é objeto de valor, objeto de valor é algo definido pelos seus atributos, o identifier ele é um identificador, isso existe no nosso mundo real, então a categoria tem o seu identificador, e o identificador ele vai ser uma classe abstrata, que estende de objeto de valor, tá vendo, e a gente consegue utilizá-lo aqui agora, então a gente quer receber qualquer tipo, contanto que esse tipo estenda do tipo identificador, então a gente começa a criar umas constraints, uma proteção para que não saia sendo feito qualquer coisa aqui na nossa modelagem do domínio de negócio, então beleza, o que que a gente precisa colocar aqui, como é final, a gente precisa criar o nosso construtor, então Option Enter, Add Constructor Parameter, e vamos marcar como final aqui, tá, qual é uma outra vantagem de a gente estar utilizando uma modelagem seguindo o DDD, uma outra vantagem é que a gente ganha o poder do encapsulamento e o poder de construir um objeto de maneira correta, apenas validando nos seus construtores, então, por exemplo, vamos colocar aqui que
+
+**[05:03]** o object.requireNonNumId, e vamos colocar a mensagem id, is, should, not, be, null, então a gente já começa a encapsular aqui, e a gente não vai deixar essa nossa entidade ser construída com um valor indevido, com um valor nulo, então já temos uma proteção aqui, a gente sabe que toda vez que a gente tem uma entidade, o valor do id tem que estar preenchido, combinado? Então, o que mais que a gente vai colocar aqui dentro, a gente vai colocar o getId, para devolver esse identificador, e vamos começar a sobrecrever os comportamentos do equals e do hashCode, lembra que eu comentei pra vocês? Então vamos colocar equals, e vamos selecionar esse de baixo aqui, generate via wizard, que seria o que? O IntelJ vai gerar pra gente o equals e o hashCode utilizando os templates dele, então vamos marcar essa opção aqui de baixo, use getters, então, next, seleciona id, next, seleciona id pra ser comparado no hashCode, next, e a gente fala qual fields não podem ser nulos, então vamos colocar aqui que o id, ele é um campo que não é nullable, então ele vai gerar esse smart equals aqui, e esse smart hashCode pra gente, e basicamente o que ele faz? Primeiro de tudo ele verifica se a referência do dis é a mesma referência pro objeto que está vindo, e se for a mesma referência, a gente sabe que é o mesmo cara, então ele é true, ele é igual, depois ele verifica se o cara que tá vindo é nulo, ou então a minha classe
+
+**[06:47]** é igual a classe do cara que tá vindo, se for diferente é falso, se for nulo é falso, do contrário, a gente vai converter o o pra int, porque é a mesma classe, e vamos comparar o equals, vamos comparar os ids, lembra, entidade é definida pelo seu identificador, é um valor único e constante por todo o ciclo de vida dessa nossa entidade, os atributos podem ser alterados, mas o id é constante, então por isso que a gente tem que sobrescrever o equals e o hashCode aqui, combinado? Beleza, então agora que a gente tem esses 3 caras, quem que falta a gente criar? Falta criar o aggregateRoot, que esse cara indica que ele é o nosso agregado raiz, o nosso agregado, então a nossa categoria, por exemplo, estenderá do nosso agregado raiz, e o nosso agregado raiz estende de entidade, então da mesma forma como a gente declarou lá, a gente vai declarar aqui, changeIdentifier, e da mesma forma como a gente tem o construtor lá, a gente precisa criar um construtor aqui, então um construtor protegido que ele vai receber esse identificador. A partir daqui, galera, a gente já tem a base, tá? A base pra gente definir os nossos objetos, né, nas nossas classes, sendo ela objeto de valor, sendo ela uma entidade, sendo ela um agregado, e começar a implementar o DDD dentro dos nossos modelos, principalmente do primeiro modelo, que é o modelo de categoria,
+
+**[08:29]** terminado? Então a gente vai fazer isso na próxima aula. Obrigado, vejo vocês lá!
+
+---
+
+← [Criando a entidade category com TDD](../m03-entidade-categorias/f330-m03-a04-criando-a-entidade-category-com-tdd.md) · [Tornando a classe category um AggregateRoot](../m03-entidade-categorias/f330-m03-a06-tornando-a-classe-category-um-aggregateroot.md) →

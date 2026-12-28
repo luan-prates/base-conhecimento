@@ -1,0 +1,454 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.600
+Olá pessoal, tudo bem? Agora a gente está chegando em uma parte bem empolgante desse
+
+2
+00:00:04.600 --> 00:00:10.080
+nosso módulo aqui de Docker. Por quê? Porque até agora a gente começou a utilizar exemplos
+
+3
+00:00:10.080 --> 00:00:15.120
+do Ubuntu, do Nginx, a gente alterou arquivos, a gente gerou imagens, mas a gente não colocou
+
+4
+00:00:15.120 --> 00:00:22.480
+nada pra rodar de concreto realmente. E agora eu quero mostrar pra vocês como eu, o Wesley,
+
+5
+00:00:22.480 --> 00:00:27.880
+faço pra criar uma nova imagem baseada numa aplicação, num framework ou em qualquer
+
+6
+00:00:27.880 --> 00:00:32.560
+coisa. Então, primeira coisa que eu quero fazer um disclaimer aqui, o exemplo que eu
+
+7
+00:00:32.560 --> 00:00:38.800
+vou dar pode ser feito com qualquer linguagem de programação e com qualquer framework,
+
+8
+00:00:38.800 --> 00:00:43.840
+mas eu tenho que escolher uma aqui pra gente, um framework pra gente exemplificar. Nesse
+
+9
+00:00:43.840 --> 00:00:49.960
+caso aqui, eu vou utilizar o Laravel, que é um framework PHP, e o nosso objetivo no
+
+10
+00:00:49.960 --> 00:00:56.520
+final das contas é gerar uma imagem Docker com o Laravel dentro, funcionando quando?
+
+11
+00:00:56.520 --> 00:01:02.200
+Que qualquer pessoa que rodar essa nossa imagem vai poder ver a tela inicial do Laravel.
+
+12
+00:01:02.200 --> 00:01:08.040
+E se você não entende nada de PHP, relaxa, uma das coisas principais que todo desenvolvedor
+
+13
+00:01:08.040 --> 00:01:15.080
+tem que aprender nos dias de hoje é se virar em relação a conseguir fazer o deploy independente
+
+14
+00:01:15.080 --> 00:01:20.240
+da tecnologia. Hoje pode ser o Laravel, amanhã uma aplicação em Go, depois uma aplicação
+
+15
+00:01:20.240 --> 00:01:24.760
+em Java, outra aplicação em Javascript. Então perceba aqui que eu não estou querendo
+
+16
+00:01:24.760 --> 00:01:29.000
+colocar e fazer você aprender uma nova linguagem nesse momento. Eu estou querendo
+
+17
+00:01:29.000 --> 00:01:35.080
+te ensinar como empacotar qualquer framework, qualquer linguagem de programação dentro
+
+18
+00:01:35.080 --> 00:01:39.480
+de uma imagem Docker. Basicamente é isso que eu estou querendo te mostrar e eu quero
+
+19
+00:01:39.480 --> 00:01:44.200
+começar agora com isso. E daí você fica na liberdade pra fazer na linguagem que você
+
+20
+00:01:44.200 --> 00:01:50.840
+quiser ou você segue o exemplo que eu estou fazendo. Mas, novamente, é importante eu
+
+21
+00:01:50.840 --> 00:01:55.400
+colocar isso. Isso pode ser feito com qualquer linguagem, eu tinha que escolher uma e escolhi
+
+22
+00:01:55.400 --> 00:02:01.480
+aqui o PHP com Laravel. Já estou acostumado, pra mim é tranquilo. Beleza? Ah, uma outra
+
+23
+00:02:01.480 --> 00:02:06.120
+coisa importante pelo fato de eu ter escolhido o Laravel é que, por exemplo, se eu tivesse
+
+24
+00:02:06.120 --> 00:02:12.000
+escolhido a linguagem Go, o Go gera só um binário. Então a gente não tem tantas operações
+
+25
+00:02:12.000 --> 00:02:16.560
+que a gente rodaria como a gente roda no PHP, que tem que baixar pacote, instalar um monte
+
+26
+00:02:16.560 --> 00:02:21.920
+de coisa. Então nesse ponto aí, trabalhar com o Laravel também é uma boa. Poderia
+
+27
+00:02:21.920 --> 00:02:25.920
+ser também com o Javascript, dando um NPM ou qualquer coisa desse tipo.
+
+28
+00:02:25.920 --> 00:02:35.560
+Então vamos lá. Primeira coisa que a gente tem que se ligar aqui é que eu fui aqui no
+
+29
+00:02:35.560 --> 00:02:45.000
+Docker Hub, legal? E aqui no Docker Hub eu tive que escolher uma imagem base. Nesse caso
+
+30
+00:02:45.120 --> 00:02:54.360
+eu estou escolhendo uma linguagem base, baseado aqui na imagem do PHP oficial. Existem muitas
+
+31
+00:02:54.360 --> 00:03:00.680
+outras imagens baseadas no PHP no Docker Hub, mas aqui no nosso caso a gente só está querendo
+
+32
+00:03:00.680 --> 00:03:05.360
+exibir o Laravel rodando, a gente não vai precisar nem de botar um proxy na frente,
+
+33
+00:03:05.360 --> 00:03:12.120
+nada disso. Então vou deixar o servidor embutido lá, funcionando somente para aparecer a cara
+
+34
+00:03:12.280 --> 00:03:18.840
+do Laravel. Então nesse caso aqui, eu vou escolher algumas versões, algumas linguagens,
+
+35
+00:03:18.840 --> 00:03:25.240
+algumas linguagens não, alguma distribuição, alguma versão aqui da nossa imagem. E eu
+
+36
+00:03:25.240 --> 00:03:31.760
+vou escolher uma aqui, no final das contas, que é a versão 7.4 do PHP, baseada no command
+
+37
+00:03:31.760 --> 00:03:43.560
+line interface. Então é a versão 7.4, 7.4, deixa eu só pegar aqui nas descrições,
+
+38
+00:03:43.560 --> 00:03:51.040
+aqui tem a linguagem, etc. Então tem tudo quando a gente coloca, aqui tem PHP, eu vou
+
+39
+00:03:51.040 --> 00:03:56.840
+colocar a versão 7.4 CLI, legal? Eu poderia estar fazendo isso com Apache e tudo mais,
+
+40
+00:03:56.840 --> 00:04:02.640
+mas eu vou fazer da forma mais simples possível aqui pra gente. E agora, o que eu vou fazer
+
+41
+00:04:02.640 --> 00:04:08.120
+aqui pra facilitar nossa vida? Ao invés de eu já sair criando um Dockerfile e sair utilizando
+
+42
+00:04:08.120 --> 00:04:14.480
+e mexendo e tentando adivinhar todos os passos que eu vou fazer dentro da minha imagem pra
+
+43
+00:04:14.480 --> 00:04:19.640
+criar meu Dockerfile, eu vou querer instalar o Laravel dentro de um container e ver todos
+
+44
+00:04:19.640 --> 00:04:25.080
+os passos que eu utilizo. E depois eu vou pegar esses passos e vou colocar esses passos
+
+45
+00:04:25.080 --> 00:04:30.200
+lá no meu Dockerfile. Eu acho que vai ficar mais fácil se eu mostrar aqui pra você.
+
+46
+00:04:30.200 --> 00:04:39.800
+Então o que eu vou fazer aqui? Eu vou dar um docker run, "-it", "-name", vou chamar
+
+47
+00:04:39.800 --> 00:04:52.960
+de PHP, o nome do meu container, e eu vou colocar aqui o nome da minha imagem, PHP7.4-cli-base.
+
+48
+00:04:52.960 --> 00:05:00.120
+Então entrei aqui pra mim e de cara eu tenho que ver algumas coisas aqui. Ah, eu tô trabalhando
+
+49
+00:05:00.120 --> 00:05:05.840
+com uma versão do Boom, do Debian, beleza. Então a primeira coisa que de cara eu vou
+
+50
+00:05:05.840 --> 00:05:11.160
+ter que fazer, e eu não tenho dúvidas disso, é o seguinte, eu vou ter que dar um apt-get
+
+51
+00:05:11.160 --> 00:05:17.680
+update, legal? Ó, tá trabalhando com o Debian aqui. Eu vou até fazer o seguinte, galera,
+
+52
+00:05:17.680 --> 00:05:24.240
+pra não dar ruim, eu vou criar uma pastinha aqui chamada Laravel, vou criar aqui uma pastinha,
+
+53
+00:05:24.240 --> 00:05:30.200
+um arquivinho chamado Dockerfile, tá? E eu só vou anotar os comandos aqui por enquanto,
+
+54
+00:05:30.200 --> 00:05:36.680
+tá? Somente pra gente não ficar perdido e não esquecer. Agora, o que acontece aqui
+
+55
+00:05:36.680 --> 00:05:41.640
+pra gente? Provavelmente eu vou querer instalar o Laravel dentro de algum diretório. Então
+
+56
+00:05:41.640 --> 00:05:46.880
+eu vou fazer o seguinte, eu vou criar um diretório aqui chamado de makedir-var-www.
+
+57
+00:05:47.360 --> 00:05:53.480
+Legal? Ah, já existe esse diretório. Legal, então até melhor, eu vou colocar o seguinte,
+
+58
+00:05:53.480 --> 00:05:58.760
+eu vou lembrar então aqui pra mim que eu vou ter um workdir chamado var-var-www. Maravilha,
+
+59
+00:05:58.760 --> 00:06:05.080
+esse diretório já existe, então eu vou acessar var-var-www, ele tem uma pasta HTML aqui, tudo
+
+60
+00:06:05.080 --> 00:06:11.120
+bem, eu posso ignorar essa pasta, não tem problema. Agora, o que que acontece? Quando
+
+61
+00:06:11.120 --> 00:06:16.080
+eu tô trabalhando com PHP, ó, vou dar até um PHP-V, a gente vê que a gente tá aqui na versão
+
+62
+00:06:16.280 --> 00:06:23.440
+1.4. E eu tenho que instalar o que? Esse meu querido framework chamado Laravel, tá? Esse
+
+63
+00:06:23.440 --> 00:06:29.360
+é o framework PHP chamado Laravel, laravel.com, e eu vou entrar aqui na documentação desse cara
+
+64
+00:06:29.360 --> 00:06:34.040
+e ver o processo de instalação. Isso, galera, você tem que saber fazer independente da linguagem
+
+65
+00:06:34.040 --> 00:06:40.520
+de programação, ok? Então eu vou colocar aqui, ó, instala em Laravel, ele dá uma opção, tá,
+
+66
+00:06:40.520 --> 00:06:51.320
+pra você instalar via Composer, tá? O Composer, ele é um, é um gerenciador de pacotes, tá, é, do
+
+67
+00:06:51.320 --> 00:07:01.400
+PHP, ok? Tipo um Maven e etc. Mas um NPM e etc. Mas aqui, ó, ele tem instalação via o Laravel
+
+68
+00:07:01.400 --> 00:07:07.960
+Installer, ele pede pra você instalar um Installer Laravel, então você pode rodar Laravel new,
+
+69
+00:07:07.960 --> 00:07:13.360
+eu não quero fazer isso, eu quero usar o Composer mesmo, e eu quero usar esse Composer Create Project,
+
+70
+00:07:13.360 --> 00:07:19.080
+porque eu não preciso instalar mais nada a não ser o Composer. Mas o que que acontece? Se eu chegar
+
+71
+00:07:19.080 --> 00:07:26.480
+aqui, ó, eu vou digitar Composer, vamos ver. Eu não tenho o Composer aqui nessa imagem. Então, de cara,
+
+72
+00:07:26.480 --> 00:07:32.800
+uma das coisas que eu sei que eu vou ter que fazer é instalar o Composer. Como que eu baixo o Composer,
+
+73
+00:07:33.080 --> 00:07:40.520
+tá? Então eu vou chegar aqui, vou colocar aqui, ó, Get Composer, se eu não me engano, aqui, ó, Get Composer
+
+74
+00:07:40.520 --> 00:07:46.760
+Download. E aqui tem um comandão aqui pra gente baixar o Composer. Então, eu vou fazer o seguinte,
+
+75
+00:07:46.760 --> 00:07:52.040
+eu vou copiar esse comando e eu vou colocar aqui, ó, vamos ver o que que acontece. Ele baixou um
+
+76
+00:07:52.040 --> 00:08:00.200
+arquivo, Composer Setup, ele coloca aqui pra fazer um if, somente pra ver se baixou a instalação
+
+77
+00:08:00.200 --> 00:08:07.400
+completa. Ó, baixou, instala, Installer Verified. Mas isso aqui é só pra verificação mesmo. E agora
+
+78
+00:08:07.400 --> 00:08:14.080
+aqui que ele vai baixar o Composer, provavelmente, phpComposer.php. Então, ele tá download no
+
+79
+00:08:14.080 --> 00:08:22.640
+Composer. E agora, se eu der um ls aqui, você vai ver que ele já tem o Composer.far, que é esse arquivo
+
+80
+00:08:22.640 --> 00:08:29.040
+aqui que a gente vai utilizar pra gerenciar os pacotes PHP. Legal? Então, o que que eu vou fazer
+
+81
+00:08:29.040 --> 00:08:38.400
+aqui? Eu vou rodar esse comandinho pra ele remover esse Composer Setup.php. Legal? Então, agora, eu já
+
+82
+00:08:38.400 --> 00:08:45.360
+tenho o Composer.far. Então, se eu coloco aqui, Composer.far, eu já tenho aqui o Composer bonitão.
+
+83
+00:08:45.360 --> 00:08:50.240
+Então, o que que eu vou fazer? Basicamente, eu vou copiar esses comandos aqui, que eu sei que eu vou
+
+84
+00:08:50.240 --> 00:08:55.880
+precisar desse cara, tá? Depois a gente vai organizar tudo bonitinho no Dockerfile, tá, galera?
+
+85
+00:08:56.880 --> 00:09:03.760
+Agora que eu sei disso, eu quero poder instalar o projeto que nem colocou aqui, né? Composer,
+
+86
+00:09:03.760 --> 00:09:10.320
+Create Project e etc. Então, o que que eu vou fazer? A única coisa que o meu é diferente, porque eu baixei o
+
+87
+00:09:10.320 --> 00:09:18.080
+arquivo, né, do Composer.far. Então, eu vou colocar phpComposer.far, vou colocar o endereço, eu não
+
+88
+00:09:18.080 --> 00:09:23.280
+vou chamar o diretório, né, do projeto de blog, eu vou chamar de Laravel mesmo. Então, eu vou dar um enter
+
+89
+00:09:24.280 --> 00:09:31.000
+e vamos ver o que acontece. Esse caso aqui é um caso muito ruim. Olha só o que está acontecendo.
+
+90
+00:09:31.000 --> 00:09:36.240
+Ele está tentando instalar o Laravel, mas ele está falando que ele está com um problema, faltando uma
+
+91
+00:09:36.240 --> 00:09:41.800
+extensão zip e, por conta disso, ele está tentando clonar do GitHub e o GitHub, às vezes, pede um
+
+92
+00:09:41.800 --> 00:09:49.160
+token. E eu não quero ter que baixar um token do GitHub, eu prefiro instalar a extensão zip aqui
+
+93
+00:09:49.160 --> 00:09:55.240
+para mim, tá? Então, para mim, é muito melhor fazer isso nesse caso. Então, como que eu posso instalar a
+
+94
+00:09:55.240 --> 00:10:05.000
+extensão zip aqui, no caso, numa máquina Debian? Eu, simplesmente, posso dar um apt-get, install, lib,
+
+95
+00:10:07.000 --> 00:10:17.480
+libzip, traço dev, libzip, traço dev aqui para mim, tá? Menos zip, então, somente para ele já instalar
+
+96
+00:10:17.480 --> 00:10:23.720
+direto aqui para mim. Maravilha! Então, agora, eu estou com a libzip instalada aqui na minha máquina.
+
+97
+00:10:23.720 --> 00:10:31.760
+Será que isso vai resolver? Não sei, hein? Vamos ver. Então, deixa eu anotar esse comando aqui para a gente
+
+98
+00:10:31.760 --> 00:10:42.320
+não perder, tá? Cadê o nosso queridinho dockerfire? Vou colocar aqui embaixo. Libzip. Show de bola.
+
+99
+00:10:42.320 --> 00:10:53.120
+Agora que eu tenho isso instalado, vamos tentar rodar o composer novamente. Vou dar um enter, e ele deu o mesmo
+
+100
+00:10:53.120 --> 00:11:02.720
+problema, porque a extensão zip do PHP não está instalada. E aqui, ele fala que existe o composer, só para...
+
+101
+00:11:02.720 --> 00:11:09.120
+Quando você trabalha com PHP no docker, ele tem uma peculiaridade. A galera do PHP fez um esquema fácil de
+
+102
+00:11:09.120 --> 00:11:18.320
+se instalar em extensão do PHP, tá? Isso aí é uma sacada. Os caras criaram um programa chamado docker-php-xt-install,
+
+103
+00:11:18.320 --> 00:11:24.720
+legal? E aqui, eu posso colocar a extensão do PHP que eu quero instalar, tá? Isso aqui é uma peculiaridade
+
+104
+00:11:24.720 --> 00:11:31.520
+dessa imagem do PHP. Então, eu vou dar um enter aqui para ele instalar o zip aqui para mim. Então, ele vai compilar
+
+105
+00:11:32.120 --> 00:11:43.520
+a biblioteca zip para o PHP. Então, novamente, eu não posso esquecer de adicionar esse cara aqui na minha receitinha,
+
+106
+00:11:45.520 --> 00:11:54.120
+tá? Aqui. Porque se eu esquecer, vai dar ruim na minha imagem. Agora, vamos ver se ele vai conseguir instalar o Laravel
+
+107
+00:11:54.120 --> 00:12:03.120
+depois de tudo isso. Então, a gente teve que instalar libzip no Debian, e depois, a gente teve que instalar a extensão zip do PHP.
+
+108
+00:12:03.120 --> 00:12:07.120
+Então, vamos lá. Vou dar um enter. E agora, está funcionando. Olha que maravilha.
+
+109
+00:12:10.120 --> 00:12:16.120
+Show de bola. Está instalando aqui, cara. Composer 2 ficou muito bom. Inclusive, ele é muito mais rápido.
+
+110
+00:12:16.120 --> 00:12:30.120
+Show de bola. Então, se eu entrar agora aqui, CD Laravel, eu estou com o Laravel Framework instaladinho e bonitinho aqui para mim.
+
+111
+00:12:30.120 --> 00:12:36.120
+Legal? O que eu vou fazer agora, galera? Eu vou parar esse vídeo e a gente continua no próximo,
+
+112
+00:12:36.120 --> 00:12:40.120
+somente para ele não ficar muito grande para você. Um grande abraço e a gente se vê.
+
+113
+00:12:46.120 --> 00:12:49.120
+Legendas pela comunidade Amara.org
+

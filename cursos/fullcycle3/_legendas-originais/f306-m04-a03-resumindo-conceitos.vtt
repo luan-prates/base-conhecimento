@@ -1,0 +1,226 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.360
+Olá pessoal, tudo bem? No nosso vídeo anterior, a gente falou como que funciona
+
+2
+00:00:07.360 --> 00:00:12.000
+essa jornada, desde quando uma requisição bate e entra através do Ingress Gateway,
+
+3
+00:00:12.000 --> 00:00:19.360
+até essa requisição, no final das contas, ser enviada até o seu destino,
+
+4
+00:00:19.360 --> 00:00:23.280
+passando pelos virtual services, pelo Destination U, até batendo o nosso
+
+5
+00:00:23.280 --> 00:00:27.680
+workload. Legal? Agora, o que eu quero fazer aqui com você? Eu quero
+
+6
+00:00:27.680 --> 00:00:32.520
+simplesmente reforçar esses conceitos para a gente entender como é que eles
+
+7
+00:00:32.520 --> 00:00:36.680
+são, como que esses caras funcionam de forma geral. Legal?
+
+8
+00:00:36.680 --> 00:00:43.160
+Então, o seguinte, o primeiro conceito é o Gateway. O que acontece? O Istio tem
+
+9
+00:00:43.160 --> 00:00:47.200
+dois tipos de Gateway. Ele tem o Ingress Gateway e ele tem o
+
+10
+00:00:47.200 --> 00:00:52.200
+Egress Gateway. Ambos são formatos de Gateway, mas um
+
+11
+00:00:52.200 --> 00:00:56.720
+controla o tráfego que vai entrar na nossa aplicação e outro controla o
+
+12
+00:00:56.720 --> 00:01:03.000
+tráfego que vai sair da nossa aplicação. Legal? Então, o que é um Gateway?
+
+13
+00:01:03.000 --> 00:01:07.880
+Ele gerencia a entrada e saída do tráfego, trabalha nos layers de 4 a 6,
+
+14
+00:01:07.880 --> 00:01:16.040
+garantindo o gerenciamento de portas, host e TLS. Ele é conectado diretamente a um
+
+15
+00:01:16.040 --> 00:01:22.080
+virtual service que será responsável pelo roteamento. É isso mesmo, galera.
+
+16
+00:01:22.080 --> 00:01:28.800
+Então, como ele fica ali nos layers 4 a 6, o que acontece? Ele vai ser
+
+17
+00:01:28.800 --> 00:01:35.240
+responsável por o dado cru que vai estar chegando, como ele vai se
+
+18
+00:01:35.240 --> 00:01:39.920
+comunicar, toda aquela parte de transporte, mas não vai ser ele que vai
+
+19
+00:01:39.920 --> 00:01:46.040
+processar essa informação. Legal? Então, essa que é a nossa ideia de quando a
+
+20
+00:01:46.040 --> 00:01:50.160
+gente está falando de Gateway. Lembrando, a gente tem o Ingress Gateway e o
+
+21
+00:01:50.400 --> 00:01:57.720
+Ingress Gateway aí no Istio. Legal? O outro camarada que a gente falou também é o
+
+22
+00:01:57.720 --> 00:02:03.240
+nosso virtual service. O que é o nosso virtual service? Um virtual service
+
+23
+00:02:03.240 --> 00:02:11.400
+permite você configurar as requisições, como as requisições serão roteadas para
+
+24
+00:02:11.400 --> 00:02:18.000
+um serviço. Ela possui uma série de regras que, quando aplicadas, farão com
+
+25
+00:02:18.000 --> 00:02:26.200
+que a requisição seja direcionada ao destino correto.
+
+26
+00:02:26.200 --> 00:02:32.440
+Então, lembre-se pessoal, o virtual service é um roteador. Ele não é o
+
+27
+00:02:32.440 --> 00:02:37.240
+serviço do Kubernetes. É super importante você entender. Quando você está
+
+28
+00:02:37.240 --> 00:02:41.040
+trabalhando com o Istio, você ainda está trabalhando com o serviço do
+
+29
+00:02:41.040 --> 00:02:46.040
+Kubernetes, porque é a partir do serviço que você vai conseguir fazer aquela
+
+30
+00:02:46.040 --> 00:02:52.480
+conexão entre os pods e o serviço. Mas o virtual service, ele aplica uma
+
+31
+00:02:52.480 --> 00:02:56.080
+camada em cima disso, consegue mudar esse processo de
+
+32
+00:02:56.080 --> 00:03:01.800
+comunicação para enviar essas requisições para um destino. Legal?
+
+33
+00:03:01.800 --> 00:03:05.880
+Então, esse é o nosso ponto principal de quando a gente está falando do
+
+34
+00:03:05.880 --> 00:03:09.480
+virtual service. Então, o que ele consegue fazer? Rotear
+
+35
+00:03:09.480 --> 00:03:13.360
+tráfego, ele consegue trabalhar com subsets, ele consegue trabalhar com
+
+36
+00:03:13.360 --> 00:03:19.200
+fault injection, com retries e com timeout. Legal? E aí, finalmente, nós
+
+37
+00:03:19.200 --> 00:03:25.280
+chegamos nas nossas destination rules. São regras de destino.
+
+38
+00:03:25.280 --> 00:03:28.840
+Então, o que são as destination rules? Inclusive, eu dei uma traduzida aqui da
+
+39
+00:03:28.840 --> 00:03:34.480
+documentação oficial do site do Istio. Então, vamos lá. Você pode pensar nos
+
+40
+00:03:34.480 --> 00:03:40.080
+virtual services como uma forma que você tem para rotear o tráfego para um
+
+41
+00:03:40.200 --> 00:03:45.160
+destino. Então, você usa as destination rules para
+
+42
+00:03:45.160 --> 00:03:52.640
+configurar o que acontece quando o tráfego chega naquele destino. O que
+
+43
+00:03:52.640 --> 00:03:57.360
+acontece com o tráfego quando ele chega naquele destino. Então, o virtual service
+
+44
+00:03:57.360 --> 00:04:02.480
+manda isso para um destino, as destination rules fazem essas
+
+45
+00:04:02.480 --> 00:04:07.960
+configurações para, então, a requisição chegar no destino final. Maravilha?
+
+46
+00:04:07.960 --> 00:04:14.080
+Então, esses são os principais pilares quando a gente está falando ali em
+
+47
+00:04:14.080 --> 00:04:23.320
+gerenciamento de tráfego com o Istio. Gateway, destination rules e também a
+
+48
+00:04:23.320 --> 00:04:28.640
+virtual service. Tem mais alguns camaradas, mas esses são os principais e eu acho que
+
+49
+00:04:28.640 --> 00:04:34.400
+são com esses caras aí, de forma geral, que você precisa entender. Maravilha?
+
+50
+00:04:34.400 --> 00:04:39.680
+Agora, que esses conceitos estão um pouco mais claros e eu acredito,
+
+51
+00:04:39.680 --> 00:04:44.480
+obviamente, que quando a gente colocar a mão na massa, tudo vai ficar mais claro
+
+52
+00:04:44.480 --> 00:04:49.200
+ainda, tá? O nosso ponto agora é que chegou a hora de botar a mão na massa.
+
+53
+00:04:49.200 --> 00:04:53.000
+Beleza? Então, vamos lá para o próximo vídeo, que eu tô louco para colocar a mão
+
+54
+00:04:53.000 --> 00:04:57.400
+na massa e a gente vai fazer bem passo a passo aqui, para que a gente consiga, sim,
+
+55
+00:04:57.400 --> 00:05:01.240
+trabalhar com virtual service, que a gente consiga trabalhar com as nossas
+
+56
+00:05:01.240 --> 00:05:06.520
+destination rules. Maravilha? Então, vamos que vamos!
+

@@ -1,0 +1,1786 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.020
+Bom pessoal, na aula de hoje nós iremos finalizar o nosso back-end, agora criando o ingress para permitir o acesso público aos nossos recursos.
+
+2
+00:00:07.380 --> 00:00:12.480
+Nós iremos, assim como eu já mostrei em aulas anteriores, criar o ingress do tipo Application Load Balancer,
+
+3
+00:00:12.600 --> 00:00:19.680
+então dessa forma nós não precisamos nos preocupar com os detalhes de provisionamento, os detalhes de infraestrutura.
+
+4
+00:00:19.740 --> 00:00:25.600
+No momento em que nós criarmos o nosso ingress, o Application Load balancer será provisionado, os target groups serão criados,
+
+5
+00:00:25.720 --> 00:00:27.920
+os listeners serão criados e as regras
+
+6
+00:00:27.920 --> 00:00:29.760
+serão criadas para nós, beleza?
+
+7
+00:00:30.400 --> 00:00:31.760
+Quando eu mostrei a forma de nós
+
+8
+00:00:31.760 --> 00:00:33.600
+criarmos aqui um ingress desse tipo,
+
+9
+00:00:33.940 --> 00:00:35.780
+nós fizemos vários passos manuais,
+
+10
+00:00:35.960 --> 00:00:38.360
+inclusive eu tenho aqui um arquivo install.sh
+
+11
+00:00:38.360 --> 00:00:39.940
+no nosso repositório,
+
+12
+00:00:40.380 --> 00:00:41.980
+dentro da pasta AWS LB
+
+13
+00:00:41.980 --> 00:00:45.960
+Controller, com as instruções que nós devemos seguir aqui
+
+14
+00:00:45.960 --> 00:00:49.700
+para criar o nosso AWS Load Balancer Controller.
+
+15
+00:00:50.060 --> 00:00:54.040
+E aqui primeiro nós setamos algumas variáveis, habilitamos o OpenID Connect,
+
+16
+00:00:54.600 --> 00:00:58.840
+criamos uma policy a partir de um arquivo JSON com as definições dessa policy,
+
+17
+00:00:59.340 --> 00:01:04.420
+nós criamos uma service account associada a uma determinada role que possui essa policy
+
+18
+00:01:04.420 --> 00:01:05.680
+que nós acabamos de criar
+
+19
+00:01:05.680 --> 00:01:07.920
+depois nós utilizamos aqui o Helm
+
+20
+00:01:07.920 --> 00:01:10.100
+para adicionar um repositório
+
+21
+00:01:10.100 --> 00:01:11.340
+do EKS
+
+22
+00:01:11.340 --> 00:01:14.240
+e nós então fazemos a instalação
+
+23
+00:01:14.240 --> 00:01:16.100
+de fato do nosso AWS Load Balancer
+
+24
+00:01:16.100 --> 00:01:18.000
+Controller e verificamos
+
+25
+00:01:18.000 --> 00:01:19.780
+aqui se foi instalado com sucesso
+
+26
+00:01:19.780 --> 00:01:21.900
+então são vários passos manuais
+
+27
+00:01:21.900 --> 00:01:23.900
+porém, utilizando o EKS
+
+28
+00:01:23.900 --> 00:01:27.300
+CTL nós conseguimos facilitar um pouco a nossa vida.
+
+29
+00:01:27.420 --> 00:01:32.380
+Nós conseguimos colocar algumas definições dentro do nosso arquivo cluster.eml.
+
+30
+00:01:32.880 --> 00:01:36.780
+A primeira coisa que nós fizemos aqui, que nós já havíamos feito, na verdade, em aulas anteriores,
+
+31
+00:01:37.160 --> 00:01:38.360
+foi habilitar o OpenID Connect.
+
+32
+00:01:38.720 --> 00:01:42.260
+Então, nós colocamos aqui im with OpenID Connect igual a true.
+
+33
+00:01:42.440 --> 00:01:45.100
+E dessa forma, nós não precisamos mais executar este comando.
+
+34
+00:01:45.640 --> 00:01:48.380
+Em seguida nós criamos uma service account.
+
+35
+00:01:48.800 --> 00:01:52.020
+Então nós temos aqui esse trecho de código
+
+36
+00:01:52.020 --> 00:01:54.900
+onde nós temos a nossa service account com o nome
+
+37
+00:01:54.900 --> 00:01:56.380
+AWS Load Balancer Controller
+
+38
+00:01:56.380 --> 00:02:00.060
+que será criada na namespace kubesystem
+
+39
+00:02:00.060 --> 00:02:03.540
+com a policy AWS Load Balancer Controller.
+
+40
+00:02:03.780 --> 00:02:05.720
+Então nós não precisamos passar a definição aqui
+
+41
+00:02:05.720 --> 00:02:08.320
+porque essa daqui é uma policy já bem conhecida
+
+42
+00:02:08.320 --> 00:02:09.320
+e já está disponível.
+
+43
+00:02:09.860 --> 00:02:12.500
+Para você verificar quais são as policies disponíveis aqui,
+
+44
+00:02:13.000 --> 00:02:14.340
+basta você consultar a documentação.
+
+45
+00:02:14.340 --> 00:02:16.140
+São várias policies, não faz muito sentido
+
+46
+00:02:16.140 --> 00:02:18.660
+eu passar aqui cada uma delas.
+
+47
+00:02:18.800 --> 00:02:21.620
+Nós iremos utilizar aqui a AWS Load Balancer Controller
+
+48
+00:02:21.620 --> 00:02:23.680
+e dessa forma, toda essa parte aqui
+
+49
+00:02:23.680 --> 00:02:25.080
+onde nós criamos uma policy,
+
+50
+00:02:25.540 --> 00:02:31.720
+criamos essa Service Account associando a uma role que tem atribuída essa role à nossa policy,
+
+51
+00:02:31.720 --> 00:02:38.580
+nós já não precisamos mais executar, tudo será feito a partir dessa parte aqui, beleza?
+
+52
+00:02:39.280 --> 00:02:43.180
+Bom, eu fiz alguns outros ajustes aqui também, que é o seguinte,
+
+53
+00:02:43.180 --> 00:02:44.160
+Eu fiz alguns outros ajustes aqui também, que é o seguinte.
+
+54
+00:02:48.160 --> 00:02:51.060
+No nosso Node Group gerenciado, eu adicionei aqui a AWS Controller True dentro das nossas policies dos plugins.
+
+55
+00:02:51.440 --> 00:02:55.140
+Então, é importante que as máquinas que estão no nosso Node Group
+
+56
+00:02:55.140 --> 00:02:59.260
+possuem a permissão para a criação, para o provisionamento
+
+57
+00:02:59.260 --> 00:03:00.500
+de um Node Balancer Controller.
+
+58
+00:03:00.740 --> 00:03:05.880
+Quando nós fazemos isso daqui, automaticamente o EKS CTL
+
+59
+00:03:05.880 --> 00:03:07.740
+irá atribuir
+
+60
+00:03:07.740 --> 00:03:09.860
+as rows de cada uma das nossas máquinas,
+
+61
+00:03:09.940 --> 00:03:11.860
+de cada uma das instâncias EC2 rodando nesse
+
+62
+00:03:11.860 --> 00:03:13.980
+grupo, vai atribuir a essa row
+
+63
+00:03:13.980 --> 00:03:15.880
+essa policy aqui
+
+64
+00:03:15.880 --> 00:03:17.840
+que permite o provisionamento
+
+65
+00:03:17.840 --> 00:03:19.860
+de um load balancer, tá bom? Então, esse
+
+66
+00:03:19.860 --> 00:03:21.860
+daqui foi outro ajuste que eu fiz, e você
+
+67
+00:03:21.860 --> 00:03:25.260
+pode observar também que eu aumentei o desire de capacity para 4,
+
+68
+00:03:30.460 --> 00:03:37.220
+e o instance type, eu não sei se eu havia mencionado em aulas anteriores, eu coloquei como sendo o T3 medium, beleza? E também excluí os nossos Fargate Profiles, porque eu já expliquei como um Fargate Profile funciona,
+
+69
+00:03:37.560 --> 00:03:46.140
+nós já fizemos o schedule de vários pods rodando aí no Fargate, mostrei como nós utilizamos Aliás, labels pra fazer esse schedule
+
+70
+00:03:46.140 --> 00:03:47.760
+Então acho que já ficou claro
+
+71
+00:03:47.760 --> 00:03:50.420
+E agora removendo esses
+
+72
+00:03:50.420 --> 00:03:51.660
+Profiles
+
+73
+00:03:51.660 --> 00:03:53.720
+Nós vamos ganhar um pouco de tempo
+
+74
+00:03:53.720 --> 00:03:56.000
+No momento de criar o nosso cluster, de destruir
+
+75
+00:03:56.000 --> 00:03:58.220
+Então vai facilitar aqui um pouco a nossa vida
+
+76
+00:03:58.220 --> 00:03:59.920
+Então por isso que eu vou trabalhar somente
+
+77
+00:03:59.920 --> 00:04:02.140
+Com Node Groups gerenciados
+
+78
+00:04:02.140 --> 00:04:04.000
+Beleza? O demais aqui
+
+79
+00:04:04.000 --> 00:04:06.500
+Esse plugin nós já havíamos colocado.
+
+80
+00:04:06.680 --> 00:04:08.300
+Aqui facilita bastante a nossa vida, né?
+
+81
+00:04:08.360 --> 00:04:11.560
+Ter esse plugin do EBS disponível para nós,
+
+82
+00:04:12.000 --> 00:04:14.820
+mas, no caso, para o Load Balancer,
+
+83
+00:04:15.260 --> 00:04:17.340
+nós ainda assim vamos precisar, no final,
+
+84
+00:04:18.080 --> 00:04:21.920
+de fazer esse Realm aqui, AWS,
+
+85
+00:04:21.920 --> 00:04:23.120
+esse Realm Install, né?
+
+86
+00:04:23.160 --> 00:04:26.040
+Nós vamos precisar criar o nosso load balancer
+
+87
+00:04:26.040 --> 00:04:28.040
+controller a partir do realm. Somente essa
+
+88
+00:04:28.040 --> 00:04:30.060
+primeira parte aqui de criação de policy,
+
+89
+00:04:30.180 --> 00:04:30.860
+service account,
+
+90
+00:04:31.620 --> 00:04:33.960
+que agora vai ser feito
+
+91
+00:04:33.960 --> 00:04:36.000
+automaticamente. Eu já criei o meu cluster
+
+92
+00:04:36.000 --> 00:04:37.920
+com todas essas alterações, então não preciso
+
+93
+00:04:37.920 --> 00:04:39.620
+mais alterar nada aqui no nosso cluster.
+
+94
+00:04:40.560 --> 00:04:42.100
+E bom, o nosso ingress, ele precisa
+
+95
+00:04:42.100 --> 00:04:44.140
+permitir acesso ao
+
+96
+00:04:44.140 --> 00:04:44.780
+nosso backend,
+
+97
+00:05:08.020 --> 00:05:08.120
+a nossa API, e precisa permitir acesso também ao Key Cloak, porque no momento em que nós tentarmos fazer login na nossa aplicação, o Key Cloak é que nos fornece todo o fluxo de autenticação, inclusive nos fornece o front-end para a realização do fluxo de autenticação, tá bom? Então o nosso Key Cloak também precisa estar disponível no nosso ingresso.
+
+98
+00:05:10.660 --> 00:05:10.780
+Além disso, nós teremos, claro, o nosso front-end disponível,
+
+99
+00:05:14.180 --> 00:05:14.820
+porém nós falaremos do front-end nas próximas aulas.
+
+100
+00:05:17.500 --> 00:05:17.600
+Mas primeiro, para que a gente consiga expor o nosso back-end,
+
+101
+00:05:20.560 --> 00:05:21.060
+para que a gente consiga expor o nosso microserviço do admin do catálogo de vídeos,
+
+102
+00:05:25.840 --> 00:05:28.160
+nós precisamos de ter um service, nós temos simplesmente aqui a definição do nosso deployment porém nós ainda não temos um service
+
+103
+00:05:28.160 --> 00:05:30.060
+nós já vimos como criar services, é muito
+
+104
+00:05:30.060 --> 00:05:32.060
+simples, então não vou demorar muito
+
+105
+00:05:32.060 --> 00:05:33.640
+aqui, nós teremos admin
+
+106
+00:05:33.640 --> 00:05:34.480
+catalog
+
+107
+00:05:34.480 --> 00:05:37.580
+service.eml
+
+108
+00:05:37.580 --> 00:05:39.780
+e nós teremos aqui a definição do nosso
+
+109
+00:05:39.780 --> 00:05:41.820
+service da seguinte forma, o nome do service
+
+110
+00:05:41.820 --> 00:05:44.100
+será admin catalog, o selector
+
+111
+00:05:44.100 --> 00:05:52.180
+será admin catalog, admin catalog e nós teremos aqui a porta 80 sendo exposta e é isso simples
+
+112
+00:05:52.180 --> 00:05:59.980
+assim esse aqui será o nosso serviço do tipo cluster IP beleza vamos salvar aqui nós inclusive
+
+113
+00:05:59.980 --> 00:06:05.540
+já podemos rodar né então vamos dar aqui um tempo cl Apply-f admin Catalog service
+
+114
+00:06:05.540 --> 00:06:08.220
+Beleza, vamos aguardar aqui
+
+115
+00:06:08.220 --> 00:06:10.080
+Que rode, serviço foi criado
+
+116
+00:06:10.080 --> 00:06:12.460
+Agora nós vamos fazer a parte de instalação
+
+117
+00:06:12.460 --> 00:06:14.260
+Do nosso controller, né, nós já temos as nossas
+
+118
+00:06:14.260 --> 00:06:15.880
+Policies, a nossa service account
+
+119
+00:06:15.880 --> 00:06:17.900
+Então basta nós executarmos aqui o
+
+120
+00:06:17.900 --> 00:06:18.340
+Helm
+
+121
+00:06:18.340 --> 00:06:21.580
+AppleEdge para nós adicionarmos
+
+122
+00:06:21.580 --> 00:06:23.440
+Todos os charts aqui do EKS
+
+123
+00:06:23.440 --> 00:06:25.840
+Vamos fazer a atualização, beleza
+
+124
+00:06:25.840 --> 00:06:28.180
+Tudo certo, agora nós vamos
+
+125
+00:06:28.180 --> 00:06:30.100
+Definir algumas variáveis, tá
+
+126
+00:06:30.100 --> 00:06:32.120
+Eu vou colocar aqui o Cluster Name
+
+127
+00:06:32.120 --> 00:06:34.180
+A minha conta e também
+
+128
+00:06:34.180 --> 00:06:36.080
+O ID da VPC
+
+129
+00:06:36.080 --> 00:06:38.220
+Deixa eu só verificar se a minha conta é essa
+
+130
+00:06:38.220 --> 00:06:40.080
+Mesma, se eu não peguei a conta errada
+
+131
+00:06:40.080 --> 00:06:42.260
+E eu havia pegado a conta
+
+132
+00:06:42.260 --> 00:06:44.220
+Errada, então deixa eu alterar aqui
+
+133
+00:06:44.220 --> 00:06:44.860
+A minha conta
+
+134
+00:06:44.860 --> 00:06:45.220
+Hum errada e eu havia pegado a conta errada então deixou alterar aqui a minha conta
+
+135
+00:06:45.220 --> 00:06:53.500
+apesar que essa conta que ela não é necessária tá acabei de verificar aqui que eu não preciso
+
+136
+00:06:53.500 --> 00:06:58.840
+desta conta deixa eu voltar aqui no meu install e fazer os ajustes aqui esse acalme que eu não
+
+137
+00:06:58.840 --> 00:07:05.640
+preciso e a minha VPC deixa eu verificar se ela está atualizada, beleza tem aqui minha VPC atualizada, eu preciso
+
+138
+00:07:05.640 --> 00:07:08.120
+somente do cluster name da region e da VPC
+
+139
+00:07:08.120 --> 00:07:10.000
+ID e é claro que pra você vai ser
+
+140
+00:07:10.000 --> 00:07:11.940
+diferente, né, se você estiver trabalhando da mesma
+
+141
+00:07:11.940 --> 00:07:13.400
+region, você vai usar
+
+142
+00:07:13.400 --> 00:07:16.140
+o S-H2 também, caso contrário
+
+143
+00:07:16.140 --> 00:07:17.960
+você coloque aí o código da sua região
+
+144
+00:07:17.960 --> 00:07:20.160
+e a VPC pra você vai ser um código
+
+145
+00:07:20.160 --> 00:07:25.640
+diferente, então altere conforme você precisar tá bom e agora nós faremos a instalação
+
+146
+00:07:25.640 --> 00:07:32.900
+do nosso AWS load balancer controller passando cluster passando aqui o nome da nossa service
+
+147
+00:07:32.900 --> 00:07:38.540
+account que já foi criada passando region e VPC tá é importante você tentar o nome dessa service
+
+148
+00:07:38.540 --> 00:07:42.680
+account que deve ser exatamente igual ao nome da service account que nós definimos aqui no
+
+149
+00:07:42.680 --> 00:07:48.540
+arquivo cluster.enl tá bom então temos aqui agora o nosso AWS Load Balancer Controller instalado,
+
+150
+00:07:48.620 --> 00:07:53.080
+nós inclusive podemos verificar se tudo deu certo rodando aqui este comando,
+
+151
+00:07:53.200 --> 00:07:58.200
+get deployment, menos n, kubesystem, ainda nós estamos em processo de deployment, tá?
+
+152
+00:07:58.300 --> 00:08:02.060
+Mas geralmente não demora, inclusive já temos aqui tudo pronto, tá?
+
+153
+00:08:02.800 --> 00:08:06.760
+Perfeito, agora nós vamos trabalhar de fato no nosso ingress, né?
+
+154
+00:08:06.760 --> 00:08:10.240
+Vamos criar aqui então o nosso arquivo ingress.eml.
+
+155
+00:08:10.260 --> 00:08:13.140
+Na verdade nós já temos o ingress aqui que nós havíamos criado
+
+156
+00:08:13.140 --> 00:08:16.740
+para nós testarmos, nós vamos simplesmente alterá-lo, tá?
+
+157
+00:08:16.960 --> 00:08:20.400
+Eu tenho a definição aqui, então eu já vou copiar a definição
+
+158
+00:08:20.400 --> 00:08:23.940
+com todos os nossos paths, tá?
+
+159
+00:08:24.920 --> 00:08:25.400
+Beleza.
+
+160
+00:08:25.660 --> 00:08:27.200
+Não vamos perder tempo aqui porque
+
+161
+00:08:27.200 --> 00:08:29.440
+nós já sabemos mais ou menos como funciona,
+
+162
+00:08:29.560 --> 00:08:31.360
+tá? Deixa eu só remover
+
+163
+00:08:31.360 --> 00:08:33.280
+essa annotation aqui porque nós falaremos sobre ela
+
+164
+00:08:33.280 --> 00:08:35.180
+daqui a pouco, tá? O nosso
+
+165
+00:08:35.180 --> 00:08:36.900
+ingress se chama ingress.
+
+166
+00:08:38.120 --> 00:08:39.460
+Não tem tanta criatividade
+
+167
+00:08:39.460 --> 00:08:41.160
+assim. Vamos manter ingress por enquanto.
+
+168
+00:08:41.300 --> 00:08:43.200
+Depois você pode alterar aí o nome
+
+169
+00:08:43.200 --> 00:08:44.620
+desse ingress.
+
+170
+00:08:45.160 --> 00:08:50.800
+Aqui em label eu coloquei engine de nex mas nós inclusive nem precisamos dessa lei book tá
+
+171
+00:08:50.800 --> 00:08:58.540
+vamos remover aqui beleza temos que ter aqui o internet face e IP perfeito ingresso é muito
+
+172
+00:08:58.540 --> 00:09:02.140
+importante para mostrar qual é o tipo de ingresso nós estamos trabalhando com aplicação de bala ser
+
+173
+00:09:02.140 --> 00:09:05.940
+e temos agora os nossos pés, as nossas regras.
+
+174
+00:09:06.460 --> 00:09:09.520
+Primeiro, nós precisamos habilitar a path realms aqui
+
+175
+00:09:09.520 --> 00:09:15.700
+para direcionar todos os requests nessa rota para o nosso Key Cloak Service.
+
+176
+00:09:15.700 --> 00:09:19.180
+Então, todo o processo de autenticação, de obtenção de token
+
+177
+00:09:19.180 --> 00:09:26.900
+é realizado a partir de chamadas em rotas que tem esse prefixo de url beleza então temos aqui
+
+178
+00:09:26.900 --> 00:09:33.000
+agora essa parte de um é um som que a parte de admin para permitir nós acessarmos o console de
+
+179
+00:09:33.000 --> 00:09:37.780
+administração do que clou que então nós estamos colocando aqui também e a parte de resource está
+
+180
+00:09:37.780 --> 00:09:46.040
+que é onde ficam os arquivos estáticos arquivos CSS arquivos HTML que serão necessários ali para o front-end do Keycloak. Então temos essas
+
+181
+00:09:46.040 --> 00:09:47.600
+três rotas e agora
+
+182
+00:09:47.600 --> 00:09:50.320
+nós temos a rota do nosso back-end
+
+183
+00:09:50.320 --> 00:09:51.560
+tá? E aí
+
+184
+00:09:51.560 --> 00:09:54.220
+você pode estranhar porque eu mostrei
+
+185
+00:09:54.220 --> 00:09:55.940
+na aula anterior
+
+186
+00:09:55.940 --> 00:09:58.000
+se eu não me engano, as rotas do nosso
+
+187
+00:09:58.000 --> 00:09:59.480
+back-end, não na aula anterior, mas
+
+188
+00:09:59.480 --> 00:10:01.940
+nas aulas anteriores aí quando nós fizemos
+
+189
+00:10:01.940 --> 00:10:04.000
+o deploy do nosso microservice
+
+190
+00:10:04.000 --> 00:10:08.760
+eu mostrei ali as nossas rotas, e as nossas rotas elas não começam com API.
+
+191
+00:10:09.300 --> 00:10:13.320
+As nossas rotas são, eu acho que é algo do tipo categories,
+
+192
+00:10:14.600 --> 00:10:18.600
+depois nós tínhamos cast members, e assim por diante, tá?
+
+193
+00:10:18.600 --> 00:10:23.680
+Nós não tínhamos ali um prefixo, nós não tínhamos uma rota comum
+
+194
+00:10:23.680 --> 00:10:32.260
+para nós chamarmos o nosso back-end, mas eu fiz a alteração do microserviço e coloquei em todas as rotas o prefixo de API, tá?
+
+195
+00:10:32.900 --> 00:10:45.940
+Porque é um padrão e vai ficar muito mais simples aqui de nós criarmos a nossa regra, basta nós criarmos agora essa regra API que todas as requisições para a nossa API serão direcionadas corretamente para o nosso micro
+
+196
+00:10:45.940 --> 00:10:52.180
+serviço tá também é bastante comum ter uma versão aqui mas nós vamos manter aqui mais simples a
+
+197
+00:10:52.180 --> 00:10:57.460
+imagem que eu que eu gerei que está lá no docker Hub já está atualizada já então todas as rotas
+
+198
+00:10:57.460 --> 00:11:05.840
+possuem esse API e dessa forma fica muito simples nós direcionarmos para o nosso serviço admin catalog, beleza? Agora
+
+199
+00:11:05.840 --> 00:11:08.220
+nós podemos então dar um apply nesse ingress
+
+200
+00:11:08.220 --> 00:11:09.960
+vamos lá então, vamos só dar aqui
+
+201
+00:11:09.960 --> 00:11:11.980
+qctl apply menos f
+
+202
+00:11:11.980 --> 00:11:14.120
+passando o nosso arquivo
+
+203
+00:11:14.120 --> 00:11:15.680
+ingress ponto
+
+204
+00:11:15.680 --> 00:11:16.780
+email
+
+205
+00:11:16.780 --> 00:11:20.320
+vamos aguardar alguns instantes e esse processo
+
+206
+00:11:20.320 --> 00:11:21.940
+é um processo um pouquinho mais demorado
+
+207
+00:11:21.940 --> 00:11:24.220
+porque ele precisa ali de provisionar
+
+208
+00:11:24.220 --> 00:11:26.040
+o nosso load balancer, mas
+
+209
+00:11:26.040 --> 00:11:27.820
+se nós observarmos aqui que o ctl
+
+210
+00:11:27.820 --> 00:11:29.760
+get ingress
+
+211
+00:11:29.760 --> 00:11:31.980
+na nossa namespace code
+
+212
+00:11:31.980 --> 00:11:34.020
+flix, eu acho que nós já vamos ter aqui o nosso
+
+213
+00:11:34.020 --> 00:11:35.180
+hostname, beleza,
+
+214
+00:11:35.860 --> 00:11:37.600
+temos aqui já o nosso
+
+215
+00:11:37.600 --> 00:11:39.100
+hostname,
+
+216
+00:11:39.900 --> 00:11:41.900
+e nós podemos utilizar esse hostname,
+
+217
+00:11:42.600 --> 00:11:43.960
+agora, nós
+
+218
+00:11:43.960 --> 00:11:45.980
+enquanto está acontecendo ali o provisionamento,
+
+219
+00:11:46.060 --> 00:11:47.140
+porque se nós chamarmos aqui agora,
+
+220
+00:11:47.240 --> 00:11:49.700
+provavelmente nós não teremos um status de sucesso,
+
+221
+00:11:50.120 --> 00:11:51.500
+porque o load balancer não está pronto,
+
+222
+00:11:51.960 --> 00:11:54.980
+mas nós vamos pegar aqui o nosso hostname,
+
+223
+00:11:55.020 --> 00:11:57.480
+o hostname do nosso load balancer,
+
+224
+00:11:57.920 --> 00:11:59.700
+e vamos alterar aqui o seguinte,
+
+225
+00:11:59.700 --> 00:12:02.280
+nós vamos até o nosso admin catalog,
+
+226
+00:12:02.620 --> 00:12:04.480
+a definição do nosso microserviço,
+
+227
+00:12:12.000 --> 00:12:13.020
+e aqui em keyclo-server-url nós vamos utilizar a URL do nosso load balancer.
+
+228
+00:12:17.700 --> 00:12:17.860
+Isso aqui não é muito legal porque sempre que nós precisarmos criar um novo load balancer,
+
+229
+00:12:20.520 --> 00:12:25.800
+algo que em produção na vida real não vai acontecer, nós vamos criar uma única vez e provavelmente manter esse load balancer por bastante tempo, mas
+
+230
+00:12:25.800 --> 00:12:27.840
+em ambiente de teste, sempre que nós
+
+231
+00:12:27.840 --> 00:12:29.920
+destruirmos e criarmos novamente
+
+232
+00:12:29.920 --> 00:12:31.760
+o load balancer através do nosso ingress,
+
+233
+00:12:31.840 --> 00:12:33.660
+nós teremos um outro hostname,
+
+234
+00:12:33.760 --> 00:12:35.220
+e nós precisamos alterar.
+
+235
+00:12:35.780 --> 00:12:37.900
+Existem formas de melhorar isso daqui, nós poderíamos
+
+236
+00:12:37.900 --> 00:12:40.000
+por exemplo, depois de criar
+
+237
+00:12:40.000 --> 00:12:40.800
+o nosso
+
+238
+00:12:40.800 --> 00:12:43.420
+load balancer,
+
+239
+00:12:43.900 --> 00:12:46.080
+o nosso ingress, nós poderíamos obter aqui
+
+240
+00:12:46.080 --> 00:12:47.580
+o nosso hostname,
+
+241
+00:12:47.940 --> 00:12:50.020
+salvar num parâmetro lá do parameter
+
+242
+00:12:50.020 --> 00:12:52.020
+store e depois referenciar aqui
+
+243
+00:12:52.020 --> 00:12:54.060
+dentro, claro, tudo isso sendo
+
+244
+00:12:54.060 --> 00:12:56.220
+ajudado pelo terraform, nós falaremos
+
+245
+00:12:56.220 --> 00:12:58.160
+sobre terraform um pouco mais adiante, mas
+
+246
+00:12:58.160 --> 00:12:59.980
+vamos um passo de cada vez
+
+247
+00:12:59.980 --> 00:13:01.960
+e aqui para esse exemplo, para essa
+
+248
+00:13:01.960 --> 00:13:03.800
+variável de ambiente específica,
+
+249
+00:13:04.100 --> 00:13:07.260
+nós podemos sempre lembrar de alterar aqui na mão, tá bom?
+
+250
+00:13:07.620 --> 00:13:10.380
+Então eu vou fazer essa alteração na mão, já está aqui.
+
+251
+00:13:10.780 --> 00:13:17.380
+Agora no nosso Key Cloak, nós teremos algumas alterações aqui também, porque agora nós não temos mais esse host name.
+
+252
+00:13:17.740 --> 00:13:20.000
+Na verdade nós não precisamos mais dele, tá?
+
+253
+00:13:20.420 --> 00:13:31.660
+Porque agora todo o acesso ao Key Cloak será feito através do nosso Load Balancer, nós poderíamos manter aqui o nosso service, mas nós vamos acessar agora através do Load Balancer, beleza?
+
+254
+00:13:31.840 --> 00:13:33.940
+Então não precisamos mais daquilo.
+
+255
+00:13:34.600 --> 00:13:45.680
+E agora temos alguns outros ajustes que é o seguinte, agora nós temos ali um Load Balancer que envia aqui, encaminha as requisições para o Key Cloak, então nós temos como se fosse um proxy
+
+256
+00:13:45.680 --> 00:13:48.240
+nós precisamos agora, quando trabalhamos
+
+257
+00:13:48.240 --> 00:13:50.080
+com proxies, nós precisamos fazer alguns
+
+258
+00:13:50.080 --> 00:13:52.300
+ajustes aqui, tá? E é um ajuste
+
+259
+00:13:52.300 --> 00:13:53.460
+bem simples, mas
+
+260
+00:13:53.460 --> 00:13:56.260
+que se não for feito, pode dar aí uma certa
+
+261
+00:13:56.260 --> 00:13:57.880
+dor de cabeça, tá bom?
+
+262
+00:13:58.120 --> 00:13:59.980
+Nós vamos precisar adicionar este carinha
+
+263
+00:13:59.980 --> 00:14:02.140
+deixa eu colocar aqui, proxy
+
+264
+00:14:02.140 --> 00:14:04.140
+e eu vou colocar
+
+265
+00:14:04.140 --> 00:14:07.520
+aqui headers x forwarded.
+
+266
+00:14:08.880 --> 00:14:10.420
+E por que nós fazemos isso?
+
+267
+00:14:10.540 --> 00:14:14.980
+Bom, quando nós trabalhamos com proxy ou com load balancer,
+
+268
+00:14:15.100 --> 00:14:19.980
+esse load balancer vai obter a nossa requisição e vai encaminhar ali para o keyclock.
+
+269
+00:14:20.140 --> 00:14:23.140
+Portanto, vai mascarar quem de fato fez aquela chamada.
+
+270
+00:14:24.240 --> 00:14:27.560
+Mas, porém, quando nós trabalhamos com o Load Balancer,
+
+271
+00:14:27.700 --> 00:14:31.680
+automaticamente ele adiciona alguns headers nas nossas requisições,
+
+272
+00:14:32.120 --> 00:14:39.060
+como, por exemplo, ele adiciona ali x for worded proto, por exemplo,
+
+273
+00:14:39.340 --> 00:14:44.540
+e coloca http ou https caso o nosso protocolo seja https.
+
+274
+00:14:44.540 --> 00:14:46.240
+Ele coloca
+
+275
+00:14:46.240 --> 00:14:48.100
+também ali um outro carinha que é
+
+276
+00:14:48.100 --> 00:14:49.640
+o host, que indica
+
+277
+00:14:49.640 --> 00:14:52.100
+qual é o host original,
+
+278
+00:14:52.280 --> 00:14:54.200
+quem fez aquela requisição a partir de qual
+
+279
+00:14:54.200 --> 00:14:56.040
+host. Então dessa forma
+
+280
+00:14:56.040 --> 00:14:58.100
+o Keycloak para saber quem
+
+281
+00:14:58.100 --> 00:15:00.500
+está fazendo a requisição através de qual protocolo
+
+282
+00:15:00.500 --> 00:15:02.260
+ele precisa consultar
+
+283
+00:15:02.260 --> 00:15:03.760
+agora esses
+
+284
+00:15:03.760 --> 00:15:07.220
+headers e não mais ali o cabeçalho da requisição.
+
+285
+00:15:07.520 --> 00:15:14.340
+Então, nós colocamos proxy headers para indicar para ele que ele precisa ler os headers do tipo X forwarded
+
+286
+00:15:14.340 --> 00:15:19.980
+para saber qual é a requisição original, de onde está vindo aquela requisição
+
+287
+00:15:19.980 --> 00:15:27.760
+e qual é o protocolo que o nosso client está utilizando, tá bom? Então, nós fizemos aqui o ajuste de proxy agora.
+
+288
+00:15:28.620 --> 00:15:33.320
+Eu acho que nós não precisamos fazer nenhum outro ajuste por enquanto, tá?
+
+289
+00:15:33.620 --> 00:15:36.500
+Vamos aqui dar um apply antes que a gente se esqueça, né?
+
+290
+00:15:36.500 --> 00:15:44.240
+Então, aqui o ctl apply menos f e nós vamos passar aqui agora o nosso keycloak,
+
+291
+00:15:44.380 --> 00:15:46.220
+keycloak.eml
+
+292
+00:15:47.020 --> 00:15:49.640
+e é claro que nós precisamos
+
+293
+00:15:49.640 --> 00:15:51.980
+esperar que o nosso
+
+294
+00:15:51.980 --> 00:15:53.940
+keycloak fique disponível até, vamos dar uma
+
+295
+00:15:53.940 --> 00:15:55.900
+olhada aqui nos nossos recursos, getAll
+
+296
+00:15:55.900 --> 00:15:57.320
+menos nCodeFlix
+
+297
+00:15:57.320 --> 00:16:00.140
+para nós verificarmos como estão os nossos
+
+298
+00:16:00.140 --> 00:16:00.560
+pods
+
+299
+00:16:00.560 --> 00:16:04.160
+beleza, temos aqui
+
+300
+00:16:04.160 --> 00:16:08.160
+todos os nossos pods, aqui nós já vemos aqui a importação
+
+301
+00:16:08.160 --> 00:16:13.500
+do Realm foi feita com sucesso tá por isso que tá ready aqui 0 barra 1 mas aqui nós precisamos
+
+302
+00:16:13.500 --> 00:16:25.440
+esperar agora o keycloak então nós podemos voltar aqui em get deixa eu ajustar aqui get pod errei de novo aqui pod, beleza
+
+303
+00:16:25.440 --> 00:16:28.000
+e podemos passar aqui a nossa
+
+304
+00:16:28.000 --> 00:16:29.360
+namespace
+
+305
+00:16:29.360 --> 00:16:31.380
+e agora nós temos aqui
+
+306
+00:16:31.380 --> 00:16:33.940
+o status
+
+307
+00:16:33.940 --> 00:16:36.080
+do nosso pod, nós precisamos
+
+308
+00:16:36.080 --> 00:16:37.900
+aguardar que fique ready, por isso
+
+309
+00:16:37.900 --> 00:16:39.820
+eu vou pausar a aula e quando estiver disponível
+
+310
+00:16:39.820 --> 00:16:41.240
+eu volto com a gravação da aula
+
+311
+00:16:41.240 --> 00:16:44.100
+o nosso pod aqui já está ready, então nós podemos
+
+312
+00:16:44.100 --> 00:16:45.400
+sair daqui e nós vamos testar ready, então nós podemos sair daqui,
+
+313
+00:16:49.880 --> 00:16:55.080
+e nós vamos testar agora, então deixa eu acessar o meu navegador, beleza? E nós vamos acessar aqui admin, que é a rota para acesso ao nosso console, tá?
+
+314
+00:16:55.840 --> 00:17:02.560
+Beleza, ele já está carregando aqui, perfeito, temos aqui a tela de login,
+
+315
+00:17:02.820 --> 00:17:06.920
+deixa eu aumentar um pouco o zoom E fazer o redimensionamento
+
+316
+00:17:06.920 --> 00:17:08.920
+Dessa tela pra facilitar um pouco
+
+317
+00:17:08.920 --> 00:17:09.820
+A nossa visualização
+
+318
+00:17:09.820 --> 00:17:12.900
+Eu vou pegar aqui as credenciais
+
+319
+00:17:12.900 --> 00:17:14.480
+De acesso, eu já mostrei pra vocês
+
+320
+00:17:14.480 --> 00:17:16.640
+Como nós conseguimos fazer isso
+
+321
+00:17:16.640 --> 00:17:18.220
+Beleza, eu tenho aqui a minha password
+
+322
+00:17:18.220 --> 00:17:20.900
+E vamos verificar se tudo
+
+323
+00:17:20.900 --> 00:17:21.560
+Deu certo
+
+324
+00:17:21.560 --> 00:17:24.900
+Beleza, acessei aqui
+
+325
+00:17:24.900 --> 00:17:25.820
+Tudo deu certo Porém,za. Acessei aqui.
+
+326
+00:17:26.560 --> 00:17:26.720
+Tudo deu certo.
+
+327
+00:17:29.980 --> 00:17:30.080
+Porém, pode ser que você tente aí e que não dê certo para você, tá?
+
+328
+00:17:34.080 --> 00:17:34.600
+Pode ser que você receba uma mensagem de HTTPS required.
+
+329
+00:17:36.300 --> 00:17:38.740
+Mas, nesse caso, não se preocupe, tá? Que tem uma solução para isso, que é o seguinte.
+
+330
+00:17:39.660 --> 00:17:43.420
+Eu vou simular aí esse cenário que provavelmente você vai ter, tá?
+
+331
+00:17:49.180 --> 00:17:49.880
+Por padrão, quando nós criamos ali, quando nós fazemos o deploy do nosso Key Cloak,
+
+332
+00:17:53.680 --> 00:17:58.800
+ele cria essa Realm Master aqui, essa Realm Key Cloak, através dela que nós acessamos o admin, que nós acessamos esse console,
+
+333
+00:17:59.140 --> 00:18:04.040
+porém ele bloqueia aqui todas as requisições para permitir somente aquelas requisições
+
+334
+00:18:04.040 --> 00:18:05.240
+que estão utilizando
+
+335
+00:18:05.240 --> 00:18:14.160
+SSL ou seja https então ele vem dessa forma aqui ó ele exige SSL para request externos então inclusive
+
+336
+00:18:14.160 --> 00:18:21.300
+vou salvar dessa forma aqui beleza aqui e aí pronto eu já me deu um erro aqui de https required
+
+337
+00:18:21.300 --> 00:18:25.900
+talvez seja o erro que você esteja enfrentando, tá? E bom, como nós ajustamos isso?
+
+338
+00:18:26.040 --> 00:18:27.540
+Como eu acesso o meu Realm
+
+339
+00:18:27.540 --> 00:18:29.620
+sem conseguir acessar aqui
+
+340
+00:18:29.620 --> 00:18:31.340
+o admin?
+
+341
+00:18:31.980 --> 00:18:34.080
+Tem uma forma que é a seguinte, nós podemos
+
+342
+00:18:34.080 --> 00:18:35.540
+simplesmente fazer um port forward
+
+343
+00:18:35.540 --> 00:18:38.220
+para o nosso service, então eu vou pegar
+
+344
+00:18:38.220 --> 00:18:40.380
+aqui o comando para realizar o port forward
+
+345
+00:18:40.380 --> 00:18:42.500
+aqui, close service
+
+346
+00:18:42.500 --> 00:18:45.080
+beleza,
+
+347
+00:18:45.580 --> 00:18:47.600
+vou fazer aqui o port forward pra
+
+348
+00:18:47.600 --> 00:18:48.900
+porta 8080,
+
+349
+00:18:49.640 --> 00:18:51.220
+e quando eu acessar aqui
+
+350
+00:18:51.220 --> 00:18:53.460
+localhost 8080,
+
+351
+00:18:54.120 --> 00:18:55.300
+ele não vai bloquear, tá?
+
+352
+00:18:56.140 --> 00:18:57.340
+Então vamos aguardar aqui,
+
+353
+00:18:58.040 --> 00:18:59.080
+beleza, admin,
+
+354
+00:18:59.080 --> 00:19:01.040
+de novo, deixa eu pegar minha
+
+355
+00:19:01.040 --> 00:19:02.540
+senha, novamente,
+
+356
+00:19:03.700 --> 00:19:06.740
+perfeito, Deixe eu pegar minha senha novamente.
+
+357
+00:19:07.180 --> 00:19:10.680
+Perfeito.
+
+358
+00:19:13.020 --> 00:19:13.480
+E aqui ele permitiu que eu acessasse, tá?
+
+359
+00:19:14.480 --> 00:19:14.600
+E por que isso acontece?
+
+360
+00:19:15.880 --> 00:19:15.900
+É um comportamento bem estranho, né?
+
+361
+00:19:20.960 --> 00:19:21.100
+Por que acessando a partir de local host, utilizando o nosso port forward, ele não deu problema,
+
+362
+00:19:23.260 --> 00:19:23.700
+porém utilizando o load balancer ele deu problema?
+
+363
+00:19:26.440 --> 00:19:27.120
+Bom, simplesmente pelo fato de que quando nós fazemos um port forward,
+
+364
+00:19:31.140 --> 00:19:31.420
+as nossas requisições não possuem aqueles headers x forwarded.
+
+365
+00:19:33.880 --> 00:19:35.000
+Então, o Key Cloak não sabe se, de fato,
+
+366
+00:19:39.420 --> 00:19:39.580
+aquela requisição está vindo de uma comunicação segura ou não, tá bom?
+
+367
+00:19:46.040 --> 00:19:47.460
+Quando nós utilizamos o load balancer, aqueles headers são adicionados e o Keycloak sabe que nós não estamos utilizando HTTPS e simplesmente HTTP.
+
+368
+00:19:48.060 --> 00:19:49.420
+Beleza? E aí por aqui
+
+369
+00:19:49.420 --> 00:19:51.540
+você consegue fazer aquele ajuste, tá?
+
+370
+00:19:51.600 --> 00:19:53.800
+Você vai até Realm Settings, você vai até
+
+371
+00:19:53.800 --> 00:19:56.060
+Required SSL,
+
+372
+00:19:56.440 --> 00:19:57.660
+coloca como sendo None,
+
+373
+00:19:58.220 --> 00:19:59.220
+você salva,
+
+374
+00:20:00.760 --> 00:20:01.240
+beleza?
+
+375
+00:20:01.760 --> 00:20:03.800
+E aqui você faz a mesma coisa também pra o nosso
+
+376
+00:20:03.800 --> 00:20:07.600
+Realm, tá? Eu ajustei lá na importação do nosso Realm,
+
+377
+00:20:07.780 --> 00:20:15.100
+porém, caso você já tenha importado aí, você não tenha ajustado, faça esse ajuste aqui,
+
+378
+00:20:15.500 --> 00:20:21.700
+então já tem aqui none, já havia ajustado anteriormente, mas você precisa também conferir no Realm que você está utilizando,
+
+379
+00:20:22.020 --> 00:20:26.180
+beleza, então acessamos aqui agora o nosso Key Cloak com sucesso.
+
+380
+00:20:26.300 --> 00:20:27.380
+O que nós podemos fazer
+
+381
+00:20:27.380 --> 00:20:29.780
+é verificar no nosso Postman
+
+382
+00:20:29.780 --> 00:20:32.100
+se nós...
+
+383
+00:20:32.100 --> 00:20:34.120
+se vai funcionar tudo certinho, tá? Eu vou pegar
+
+384
+00:20:34.120 --> 00:20:34.820
+aqui de novo
+
+385
+00:20:34.820 --> 00:20:38.060
+o nosso Hostname.
+
+386
+00:20:38.200 --> 00:20:39.640
+Deixa eu parar esse Part Forward.
+
+387
+00:20:40.420 --> 00:20:42.100
+Deixa eu pegar aqui o Hostname.
+
+388
+00:20:42.340 --> 00:20:44.060
+Beleza. E vou
+
+389
+00:20:44.060 --> 00:20:47.140
+atualizar aqui no meu postman.
+
+390
+00:20:47.980 --> 00:20:56.380
+Tem aqui essa variável de ambiente, beleza, ajustado, deixa eu enviar aqui, verificar se agora eu tenho meu Axis Token, perfeito, está aqui.
+
+391
+00:20:56.940 --> 00:21:07.180
+E agora eu vou ajustar também aqui a minha requisição para a API, então eu estou fazendo uma chamada agora até o endpoint de categorias,
+
+392
+00:21:07.180 --> 00:21:15.500
+vou pegar aqui o Axis Token que eu acabei de obter, beleza, vou colar ele aqui e vou verificar se a minha API está de pé,
+
+393
+00:21:15.720 --> 00:21:22.600
+eu recebi um anautorized, provavelmente porque eu não apliquei as alterações,
+
+394
+00:21:23.160 --> 00:21:25.120
+então deixa eu voltar aqui, isso pode acontecer com você,
+
+395
+00:21:25.240 --> 00:21:28.140
+então não vou nem editar aqui a aula, vou manter dessa forma,
+
+396
+00:21:28.240 --> 00:21:32.520
+porque são problemas que com certeza podem acontecer aí com muita gente.
+
+397
+00:21:32.520 --> 00:21:37.300
+Eu vou dar um apply novamente no admin catalog, beleza,
+
+398
+00:21:38.860 --> 00:21:45.200
+e agora eu vou continuar aqui fazendo as chamadas até que ele me retorne 200, tá?
+
+399
+00:21:45.640 --> 00:21:50.420
+Aqui ele vai demorar agora porque ele está matando aquela pod antiga que nós estávamos utilizando,
+
+400
+00:21:50.460 --> 00:21:54.620
+na verdade as pods antigas, e ele vai adicionar as novas pods aqui.
+
+401
+00:21:54.840 --> 00:21:59.740
+Temos um timeout, ok, porque o nosso target group está sendo atualizado.
+
+402
+00:21:59.740 --> 00:22:02.840
+E agora nós temos o nosso resultado de 200, ok.
+
+403
+00:22:05.420 --> 00:22:09.400
+Então ele fez a query, verificou que não há nenhum registro e nos retornou um response de sucesso, tá bom?
+
+404
+00:22:10.000 --> 00:22:11.580
+E agora como último detalhe,
+
+405
+00:22:11.640 --> 00:22:14.560
+eu gostaria de mostrar para você somente isso daqui, tá?
+
+406
+00:22:15.080 --> 00:22:17.220
+Eu vou voltar aqui na AWS
+
+407
+00:22:17.220 --> 00:22:19.900
+e aqui em Load Balancers nós veremos
+
+408
+00:22:19.900 --> 00:22:21.800
+o nosso Load Balancer provisionado.
+
+409
+00:22:21.900 --> 00:22:23.080
+Então se eu der um refresh aqui,
+
+410
+00:22:23.620 --> 00:22:24.860
+eu tenho o Load Balancer.
+
+411
+00:22:29.520 --> 00:22:30.100
+Temos aqui o nosso load balancer provisionado, então se eu der um refresh aqui, eu tenho o load balancer, temos aqui o nosso listener com todos os nossos target groups, tá?
+
+412
+00:22:34.260 --> 00:22:34.820
+Se nós verificarmos aqui em API, no target group da nossa API,
+
+413
+00:22:36.700 --> 00:22:39.900
+nós verificaremos que ele está como unhealth. Então ele ainda assim continua encaminhando as requisições sem nenhum problema,
+
+414
+00:22:40.060 --> 00:22:45.360
+porém status fica como unhealth, porque ele está fazendo health check aqui na porta,
+
+415
+00:22:46.140 --> 00:22:48.240
+ou melhor dizendo, no path raiz, tá?
+
+416
+00:22:48.280 --> 00:22:51.160
+E no path raiz nós vamos receber um retorno de 404,
+
+417
+00:22:51.800 --> 00:22:56.100
+e ele faz a mesma coisa também para o target group do key cloak,
+
+418
+00:22:56.260 --> 00:22:58.280
+mas vamos ver se ele retorna alguma coisa,
+
+419
+00:22:58.340 --> 00:23:01.340
+ou retorna, ele também deu unhealth aqui,
+
+420
+00:23:01.340 --> 00:23:05.080
+então nós não temos aqui um status de sucesso.
+
+421
+00:23:05.180 --> 00:23:06.420
+Nós podemos alterar isso, tá?
+
+422
+00:23:06.440 --> 00:23:12.740
+Nós podemos alterar o success code, nós podemos dizer aí que sempre que der 404 é um status de sucesso,
+
+423
+00:23:12.840 --> 00:23:18.260
+quer dizer que a nossa API está de pé, porém nós não temos nenhuma rota definida aqui em raiz,
+
+424
+00:23:18.360 --> 00:23:19.900
+então é por isso que ele retorna 404.
+
+425
+00:23:20.240 --> 00:23:22.020
+E nós podemos também alterar o path, tá?
+
+426
+00:23:22.460 --> 00:23:33.060
+Então o path também é uma das possibilidades. Nós podemos vir aqui no nosso ingress e através de annotations nós especificamos qual é o path do health check.
+
+427
+00:23:33.820 --> 00:23:38.720
+A questão é que esse health check path aqui ele se aplica a todos os target groups, tá bom?
+
+428
+00:23:39.260 --> 00:23:46.120
+E nesse caso você precisa ter aí os seus target grupos com um único path sempre o mesmo path
+
+429
+00:23:46.120 --> 00:23:53.620
+para que funcione corretamente beleza eu adicionei na API esse path de health aqui então quando eu
+
+430
+00:23:53.620 --> 00:24:01.840
+der um apply aqui os nossos pods da nossa aplicação do nosso microserviços estarão ok porém para o
+
+431
+00:24:01.840 --> 00:24:06.220
+keycloak por default ele não expõe os paths de health check, tá bom?
+
+432
+00:24:06.700 --> 00:24:11.020
+Ele até fala que tem a opção de expor, porém eu não consegui de fato fazer a exposição,
+
+433
+00:24:11.160 --> 00:24:13.400
+também não pesquisei muito, mas você pode dar uma olhada aí.
+
+434
+00:24:13.840 --> 00:24:17.700
+De qualquer forma, mesmo sem esse health check aqui com sucesso,
+
+435
+00:24:17.780 --> 00:24:20.080
+retornando o status code diferente de 200,
+
+436
+00:24:20.860 --> 00:24:26.780
+o nosso load balancer continua funcionando e continua fazendo os redirecionamentos corretamente, tá bom?
+
+437
+00:24:27.660 --> 00:24:28.300
+E dessa forma
+
+438
+00:24:28.300 --> 00:24:30.380
+nós finalizamos aqui
+
+439
+00:24:30.380 --> 00:24:32.440
+o nosso back-end, tá? Na próxima aula
+
+440
+00:24:32.440 --> 00:24:34.940
+a partir da próxima aula nós falaremos um pouco sobre o front-end
+
+441
+00:24:34.940 --> 00:24:36.320
+de uma forma também
+
+442
+00:24:36.320 --> 00:24:39.000
+bem objetiva e depois nós falaremos
+
+443
+00:24:39.000 --> 00:24:40.620
+sobre integração
+
+444
+00:24:40.620 --> 00:24:42.960
+contínua, sobre CI e CD
+
+445
+00:24:42.960 --> 00:24:44.560
+Espero que você tenha gostado
+
+446
+00:24:44.560 --> 00:24:46.040
+vejo você na nossa próxima aula
+

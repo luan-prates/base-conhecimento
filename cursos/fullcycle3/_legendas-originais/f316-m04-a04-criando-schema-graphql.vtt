@@ -1,0 +1,426 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.600
+Bom pessoal, no vídeo anterior nós tivemos a oportunidade de subir o nosso servidor GraphQL.
+
+2
+00:00:07.940 --> 00:00:16.940
+Agora a gente vai começar a brincar com a nossa aplicação utilizando o GraphQL, obviamente.
+
+3
+00:00:17.760 --> 00:00:24.600
+Então, uma coisa que você tem que perceber, independente da linguagem de programação que você for usar com o GraphQL,
+
+4
+00:00:25.120 --> 00:00:29.460
+GraphQL é só uma forma de você expor a sua aplicação.
+
+5
+00:00:30.440 --> 00:00:33.680
+REST é só uma forma de você expor a sua aplicação.
+
+6
+00:00:34.480 --> 00:00:38.040
+gRPC é só uma forma de você expor a sua aplicação.
+
+7
+00:00:38.620 --> 00:00:43.680
+Command Line Interface é só uma outra forma de você expor a sua aplicação.
+
+8
+00:00:43.680 --> 00:00:46.480
+Então existe o que é o centro
+
+9
+00:00:46.480 --> 00:00:51.900
+da sua aplicação e as portas os adaptadores que você coloca pra você
+
+10
+00:00:51.900 --> 00:00:57.500
+acessar sua aplicação de fora então o que a gente vai fazer inclusive a partir
+
+11
+00:00:57.500 --> 00:01:03.220
+daqui vai ser o que nós vamos criar uma aplicação simples internamente essa
+
+12
+00:01:03.220 --> 00:01:05.820
+nossa aplicação só vai ter modoódulo de banco de dados.
+
+13
+00:01:05.900 --> 00:01:07.320
+Ela vai ser burrona mesmo, tá?
+
+14
+00:01:07.580 --> 00:01:10.440
+A gente não vai criar camada de domínio, a gente não vai fazer nada,
+
+15
+00:01:10.500 --> 00:01:15.500
+porque o nosso objetivo aqui é só mostrar essa utilização do GraphQL.
+
+16
+00:01:16.060 --> 00:01:16.320
+Legal?
+
+17
+00:01:16.980 --> 00:01:18.320
+Então, vamos lá, pessoal.
+
+18
+00:01:18.840 --> 00:01:20.960
+O grande ponto agora que eu quero fazer é o seguinte.
+
+19
+00:01:21.100 --> 00:01:31.840
+Se você abrir essa pastinha aqui, Graph, você vai ver que nós temos aqui um local onde nós temos um model, tá?
+
+20
+00:01:32.160 --> 00:01:34.820
+Model e model generated, legal?
+
+21
+00:01:35.340 --> 00:01:52.360
+Esse nosso model generated aqui é, são um conjunto de structs que foram geradas a partir daquele esqueleto. Mas o grande ponto de tudo isso é que para que esse módulo ter sido gerado,
+
+22
+00:01:53.100 --> 00:01:56.880
+nós precisamos de um esquema do GraphQL.
+
+23
+00:01:57.640 --> 00:02:04.900
+Que é esse arquivo aqui, olha só que interessante, chama esquema.graphqls.
+
+24
+00:02:04.900 --> 00:02:05.440
+Então eu vou abrir aqui, lembrando também uma coisa muito importante, olha só que interessante, chama esquema.graphqls, legal?
+
+25
+00:02:06.020 --> 00:02:09.800
+Então, eu vou abrir aqui, lembrando também uma coisa muito importante,
+
+26
+00:02:10.200 --> 00:02:13.740
+se você está no Visual Studio Code e não está colorido certinho,
+
+27
+00:02:13.860 --> 00:02:20.960
+vai nas extensões, digita graphql, vai ter essa opção aqui, esse pacote aqui.
+
+28
+00:02:21.560 --> 00:02:31.280
+Espera um pouquinho, esse está em preview, espera um pouquinho, GraphQL Language, GraphQL Language Features.
+
+29
+00:02:31.680 --> 00:02:34.740
+Ele tem aqui da GraphQL Foundation, legal?
+
+30
+00:02:35.240 --> 00:02:44.860
+Então isso aqui é importante para você baixar, somente para ele ficar coloridinho, você ter um suporte melhor, inclusive do seu VS Code, legal?
+
+31
+00:02:48.000 --> 00:02:56.380
+Então o que acontece nesse nosso caso aqui eu vou apagar tudo legal e agora eu vou criar simplesmente a dois
+
+32
+00:02:56.380 --> 00:03:04.120
+camaradas categoria e cursos legal imaginar que eu tenho ali é um tem um
+
+33
+00:03:04.120 --> 00:03:06.840
+curso que faz parte de uma categoria, eu tenho uma
+
+34
+00:03:06.840 --> 00:03:11.620
+categoria que pode ter vários cursos, legal? Pelo menos a gente trabalha com relacionamento aqui.
+
+35
+00:03:12.020 --> 00:03:18.520
+Então, o que a gente vai fazer? Eu vou criar um type aqui chamado category, esse type category vai ter um id,
+
+36
+00:03:19.220 --> 00:03:26.800
+tá? E onde o id aqui, o resultado desse id aqui, ele vai ser do tipo ID, mas obrigatório.
+
+37
+00:03:27.180 --> 00:03:30.960
+Eu vou colocar que o name dele é uma string, obrigatório.
+
+38
+00:03:31.380 --> 00:03:33.500
+O description não é obrigatório.
+
+39
+00:03:33.940 --> 00:03:37.660
+E ele vai ter aqui para a gente, courses,
+
+40
+00:03:38.040 --> 00:03:41.940
+que vai ser uma lista de cursos aqui que ele vai ter que trazer
+
+41
+00:03:41.940 --> 00:03:43.800
+quando nós formos...
+
+42
+00:03:43.800 --> 00:03:48.040
+Ele tem que ter essa lista para mostrar que a gente precisa desse relacionamento.
+
+43
+00:03:48.280 --> 00:03:48.500
+Legal?
+
+44
+00:03:49.180 --> 00:03:50.620
+Agora, o que eu vou fazer?
+
+45
+00:03:50.780 --> 00:03:53.420
+Eu vou criar um type chamado course aqui para a gente.
+
+46
+00:03:53.980 --> 00:03:55.160
+Nesse course eu tenho o id.
+
+47
+00:03:56.220 --> 00:03:59.800
+Eu tenho o name, que vai ser uma string aqui para a gente.
+
+48
+00:04:00.340 --> 00:04:03.460
+Tenho description e eu vou ter, adivinha quem?
+
+49
+00:04:03.460 --> 00:04:05.140
+A minha categoria. Legal? Tenho description e eu vou ter, adivinha quem?
+
+50
+00:04:06.180 --> 00:04:06.580
+A minha categoria.
+
+51
+00:04:06.800 --> 00:04:07.300
+Legal?
+
+52
+00:04:12.100 --> 00:04:12.320
+Então, a categoria tem vários cursos e um curso tem uma categoria.
+
+53
+00:04:14.700 --> 00:04:15.420
+Tem um belongs to e has many, basicamente.
+
+54
+00:04:16.680 --> 00:04:17.500
+Agora, o que acontece?
+
+55
+00:04:23.820 --> 00:04:24.300
+Quais são as informações que eu preciso criar para gerar uma nova categoria?
+
+56
+00:04:28.060 --> 00:04:28.420
+Então, aqui no GraphQL, a gente tem um conceito que a gente chama de inputs.
+
+57
+00:04:32.700 --> 00:04:33.140
+Os inputs, basicamente, eles nos ajudam a fazer entrada de dados.
+
+58
+00:04:37.700 --> 00:04:43.700
+Então, eu vou criar um input aqui, chamado de new category. E esse input aqui, ele vai falar para mim quais são os campos que eu preciso para criar uma nova categoria.
+
+59
+00:04:44.080 --> 00:04:47.300
+Que é uma string, um name e uma description.
+
+60
+00:04:47.800 --> 00:04:51.700
+E eu vou fazer a mesma coisa para o nosso new course.
+
+61
+00:04:52.100 --> 00:04:54.720
+Então, eu vou colocar aqui e olha só que interessante.
+
+62
+00:04:55.320 --> 00:04:58.280
+Name, que é uma string, description, que é uma string,
+
+63
+00:04:58.460 --> 00:05:02.740
+e o category ID, que ele é um ID aqui para a gente.
+
+64
+00:05:02.740 --> 00:05:03.300
+Legal?
+
+65
+00:05:03.820 --> 00:05:06.840
+Com isso, pessoal, eu já tenho as nossas
+
+66
+00:05:06.840 --> 00:05:14.160
+entradas de dados porém o que acontece o greco que o el ele permite que nós
+
+67
+00:05:14.160 --> 00:05:20.820
+façamos o que consultas legal olha só que interessante eu posso fazer
+
+68
+00:05:20.820 --> 00:05:25.480
+consultas utilizando o greco é eu vou criar um type aqui chamado query.
+
+69
+00:05:26.540 --> 00:05:29.480
+E nesse type query, o que eu vou querer fazer aqui?
+
+70
+00:05:30.540 --> 00:05:33.660
+Eu vou fazer apenas a listagem, não vou fazer o by ID.
+
+71
+00:05:34.200 --> 00:05:36.000
+Então, eu vou colocar assim, apenas,
+
+72
+00:05:36.760 --> 00:05:39.580
+eu quero fazer uma consulta de categorias e de cursos.
+
+73
+00:05:39.580 --> 00:05:42.580
+Ou seja, eu vou trazer as categorias e eu vou trazer os cursos.
+
+74
+00:05:43.740 --> 00:05:45.400
+Então, toda vez que eu quiser fazer uma busca, eu falo, eu quero buscar por categorias e vou trazer os cursos a então toda vez que eu quiser
+
+75
+00:05:45.400 --> 00:05:48.820
+fazer uma busca falou quero buscar por categorias quais são os campos que eu
+
+76
+00:05:48.820 --> 00:05:55.420
+quero trazer e ele vai trazer ali pra mim então percebo o seguinte ó input são os
+
+77
+00:05:55.420 --> 00:06:03.940
+dados de entrada a gente tem o nosso modelo aqui e a gente tem algo no greco
+
+78
+00:06:03.940 --> 00:06:07.320
+que o é o que a gente chama de mutation o que é uma
+
+79
+00:06:07.320 --> 00:06:12.300
+mutation mutation é quando você vai fazer uma alteração naqueles modelos você vai
+
+80
+00:06:12.300 --> 00:06:16.500
+adicionar dados você vai mudar dados não interessa o que você vai fazer
+
+81
+00:06:16.500 --> 00:06:21.420
+então nesse caso a gente vai criar duas mutações uma mutation para criar uma
+
+82
+00:06:21.420 --> 00:06:25.720
+nova categoria e uma mutation para criar um novo curso. Basicamente é isso.
+
+83
+00:06:26.080 --> 00:06:29.320
+Então eu vou colocar assim, type mutation.
+
+84
+00:06:30.260 --> 00:06:30.560
+Legal?
+
+85
+00:06:31.520 --> 00:06:32.920
+E aqui, olha só que legal.
+
+86
+00:06:33.440 --> 00:06:41.320
+Create category, que vai ter um input do tipo new category, que é esse input aqui.
+
+87
+00:06:41.320 --> 00:06:45.560
+E ele vai retornar aqui para a gente uma categoria.
+
+88
+00:06:46.280 --> 00:06:48.900
+Eu vou ter um curso que recebe um new curso
+
+89
+00:06:48.900 --> 00:06:51.240
+que retorna um curso aqui para a gente.
+
+90
+00:06:51.600 --> 00:06:53.680
+Então, essa que é a nossa ideia
+
+91
+00:06:53.680 --> 00:06:56.280
+para a gente conseguir criar o nosso esquema.
+
+92
+00:06:56.660 --> 00:07:00.300
+Isso aqui, galera, é um esquema próprio para GraphQL.
+
+93
+00:07:00.800 --> 00:07:01.040
+Legal?
+
+94
+00:07:01.600 --> 00:07:03.640
+Se você perceber, não tem muito segredo, né?
+
+95
+00:07:03.960 --> 00:07:06.240
+Você tem a query, você tem a mutation.
+
+96
+00:07:06.400 --> 00:07:07.940
+A query são todos os tipos de
+
+97
+00:07:07.940 --> 00:07:10.020
+consulta que você vai querer e a mutation
+
+98
+00:07:10.020 --> 00:07:11.880
+são todos os tipos de intenção
+
+99
+00:07:11.880 --> 00:07:14.020
+de mutação, de mudança.
+
+100
+00:07:14.180 --> 00:07:16.120
+Pode ser criação ou qualquer coisa
+
+101
+00:07:16.120 --> 00:07:17.960
+que você vai alterar
+
+102
+00:07:17.960 --> 00:07:19.900
+ali na hora que você vai
+
+103
+00:07:19.900 --> 00:07:21.820
+trabalhar em cima dos
+
+104
+00:07:21.820 --> 00:07:24.020
+registros dos modelos que a gente
+
+105
+00:07:24.020 --> 00:07:27.740
+tem. Beleza beleza no próximo vídeo a gente
+
+106
+00:07:27.740 --> 00:07:35.760
+vai ver como que nós vamos conseguir fazer essas mudanças aqui beleza então vamos nessa
+

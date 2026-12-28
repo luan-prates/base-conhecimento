@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.340
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula. E bom, na aula de hoje eu
+
+2
+00:00:07.340 --> 00:00:15.460
+vou ensinar para vocês a como fazer a configuração dos testes integrados com o Kafka, o Kafka
+
+3
+00:00:15.460 --> 00:00:20.940
+embedado, tá? Então, vamos lá. Tô com o projeto aberto aqui, a gente vai abrir aqui
+
+4
+00:00:20.940 --> 00:00:26.620
+na parte dos testes e o primeiro que a gente vai mexer, na verdade, é aqui, o test-integration.
+
+5
+00:00:27.620 --> 00:00:34.620
+Nele, a gente vai adicionar, tem aqui umas coisas de Cloak, vamos tirar por enquanto,
+
+6
+00:00:34.620 --> 00:00:46.620
+a gente não tem nada configurado. Kafka bootstrap servers localhost 9092, sem segredo.
+
+7
+00:00:46.620 --> 00:00:55.620
+Por hora é só, mas a gente também pode adicionar aqui, na verdade, já colocar o
+
+8
+00:00:55.620 --> 00:01:08.620
+Spring Kafka bootstrap servers, apontando para ele Kafka. Deixa eu copiar aqui, porque
+
+9
+00:01:08.620 --> 00:01:18.620
+eu vou ficar digitando isso aqui toda hora. Opa, bootstrap servers, ok? Beleza, depois
+
+10
+00:01:18.620 --> 00:01:28.620
+disso a gente vai adicionar aqui então uma nova classe chamada abstract Kafka test, igual
+
+11
+00:01:28.620 --> 00:01:33.620
+a gente fez aqui para o Elasticsearch, a gente vai ter um para o Kafka também, porque a
+
+12
+00:01:33.620 --> 00:01:37.620
+gente vai ter algumas configurações aqui que a gente quer reaproveitar. O primeiro
+
+13
+00:01:37.620 --> 00:01:54.620
+deles, Embedded Kafka, tá? A gente até poderia colocar aqui, Abstract Kafka IT e o Abstract
+
+14
+00:01:54.620 --> 00:02:02.620
+Kafka End-to-End, talvez fique mais claro, deixa eu só ver como é que tá aqui. Esse
+
+15
+00:02:02.620 --> 00:02:07.620
+aqui a gente tá usando o container runner, então talvez, acho que vai ficar um pouco
+
+16
+00:02:07.620 --> 00:02:18.620
+menos confuso, porque aqui a gente tá usando Embedded Kafka, acho que fica menos confuso,
+
+17
+00:02:18.620 --> 00:02:24.620
+porque esse aqui tá usando o testcontainers, então aqui a gente tá usando o Embedded
+
+18
+00:02:24.620 --> 00:02:38.620
+Kafka. Partitions, vou colocar uma só, Active Profiles, Test Integration, vamos colocar
+
+19
+00:02:38.620 --> 00:02:49.620
+aqui, Enable Autoconfiguration, e aí a gente vai dar um Exclude no Elasticsearch Repositories
+
+20
+00:02:49.620 --> 00:02:57.620
+Autoconfiguration, a gente não quer nada de configuração de Elasticsearch aqui, Spring
+
+21
+00:02:57.620 --> 00:03:09.620
+Boot Tests, deixa eu até ver se tem algum tipo, Kafka test, não tem, Spring Boot Tests,
+
+22
+00:03:09.620 --> 00:03:15.620
+e a gente vai fazer algumas configurações aqui, classes, vamos trazer o WebServer Config
+
+23
+00:03:15.620 --> 00:03:25.620
+e o Integration Test Configuration. Beleza, dá até pra deixar numa única linha, vamos
+
+24
+00:03:25.620 --> 00:03:33.620
+colocar aqui uma tag, então é a mesma tag, Integration Test, e a gente vai colocar aqui
+
+25
+00:03:33.620 --> 00:04:01.620
+o testinstance.lifecycle.perclass. Beleza, protected, producer, não, eu quero um producer
+
+26
+00:04:01.620 --> 00:04:09.620
+do Kafka mesmo, Kafka Properties, Producer, deixa eu ver se é esse cara, não, não é
+
+27
+00:04:09.620 --> 00:04:25.620
+esse cara, deixa eu ver qual é o cara certo, é o producer padrão, producer aqui, agora
+
+28
+00:04:25.620 --> 00:04:33.620
+vamos colocar o string, e ele vai se chamar producer mesmo, esse cara até pode deixar
+
+29
+00:04:33.620 --> 00:04:45.620
+privado, e a gente adiciona um getter aqui pra ele, só pra ficar semanticamente interessante,
+
+30
+00:04:45.620 --> 00:04:53.620
+como quem tá chamando, e aqui a gente pode deixar claro protected. Beleza, quem mais?
+
+31
+00:04:53.620 --> 00:05:05.620
+Protected Embedded Kafka Broker, Kafka Broker, esse cara ele vai ser na verdade injetado,
+
+32
+00:05:05.620 --> 00:05:15.620
+a gente vai ter um init, que é um before all, e é inicializar esse producer com o
+
+33
+00:05:15.620 --> 00:05:25.620
+new default KafkaProducerFactory, e aí a gente vai passar as props aqui, producer
+
+34
+00:05:25.620 --> 00:05:43.620
+props, e vamos passar aqui um newStringSerializer do Apache Kafka, e o terceiro parâmetro que é
+
+35
+00:05:43.620 --> 00:05:51.620
+newStringSerializer do Apache Kafka de novo, e por último createProducer, e aí basicamente
+
+36
+00:05:51.620 --> 00:06:09.620
+esse producer props aqui, um createMethod, ele vai devolver um, cadê, ele vai devolver um, ele não vai
+
+37
+00:06:09.620 --> 00:06:25.620
+devolver um nada, na verdade esse producer ele já é um método Kafka, cadê, Kafka, testUtils aqui,
+
+38
+00:06:25.620 --> 00:06:33.620
+producer props passando o broker, agora sim, deixa eu colapsar pra vocês enxergarem melhor aqui então,
+
+39
+00:06:33.620 --> 00:06:39.620
+instanciando o producerFactory, vai passar as properties com base no broker que foi embedado,
+
+40
+00:06:39.620 --> 00:06:47.620
+que foi injetado aqui, e passar os serializers que a gente quer, string, string, e aí no fim a gente chama o
+
+41
+00:06:47.620 --> 00:06:57.620
+createProducer, beleza, show de bola, agora o que a gente precisa também, a gente precisa também um void
+
+42
+00:06:57.620 --> 00:07:19.620
+down, arroba after all, producer.close, e a gente, bom, e por hora, por hora é só, agora pra gente testar
+
+43
+00:07:19.620 --> 00:07:25.620
+esse cara, a gente pode criar um simples teste dummy aqui só pra ver se tá funcionando né, então vamos
+
+44
+00:07:25.620 --> 00:07:41.620
+criar aqui a lente de infrastructure, vamos criar um insertPackage Kafka, insertCategoryListenerTest,
+
+45
+00:07:41.620 --> 00:07:55.620
+extendsAbstractEmbedKafka, e basicamente acho que é isso que a gente precisa, então public void testDummy,
+
+46
+00:07:55.620 --> 00:08:11.620
+e a gente pode verificar, assertions, assertNotNull, producer, podemos verificar que o producer não é nulo,
+
+47
+00:08:11.620 --> 00:08:25.620
+vamos rodar esse nosso teste para ver o que acontece, pode ter um breakpoint aqui, um breakpoint aqui, adoro breakpoints,
+
+48
+00:08:25.620 --> 00:08:47.620
+para garantir que tudo está ocorrendo, opa, olha lá, Kafka, pá pá pá, ah, pera aí, eu acho que eu já sei o que pode estar acontecendo,
+
+49
+00:08:47.620 --> 00:09:01.620
+ah não, keycloak host, onde tá esperando esse cara, keycloak realms, deixa eu voltar isso, acabei estragando o teste por conta de besteira,
+
+50
+00:09:01.620 --> 00:09:13.620
+e uma coisa na verdade que eu acho que faltou aqui é a configuração das propriedades, seguinte, aqui a gente precisa colocar
+
+51
+00:09:13.620 --> 00:09:33.620
+os Nuke Custom Properties, uma propriedade que é Kafka.bootstrapServers="interpolation",
+
+52
+00:09:33.620 --> 00:09:57.620
+e a gente vai utilizar o Spring.embedded.kafka.brokers, beleza, e aí na real, acho que a gente nem precisa disso aqui,
+
+53
+00:09:57.620 --> 00:10:13.620
+esse aqui obviamente não precisaria mesmo, deixa eu pensar se, bom, vamos aí, vamos rodar para ver, em tese, em tese isso aqui também nem precisaria,
+
+54
+00:10:13.620 --> 00:10:33.620
+porque o Spring já tem aqui embedado né, opa, apertei o botão errado, não, F9, F9, tá vendo, o teste passou, ele gerou um producer para o cluster que inicializou embedado,
+
+55
+00:10:33.620 --> 00:10:54.620
+ou seja, essas configurações de fato elas não precisam, mas como podemos rodar o embedado, deixa eu pensar, não é, vamos fazer o seguinte, por enquanto vamos tirar elas,
+
+56
+00:10:54.620 --> 00:11:14.620
+quando precisar a gente coloca, por enquanto não está precisando, justamente porque o Spring ele, como a gente está subindo embedado, ele mesmo já injeta o embedado aqui e é com base nisso aqui que a gente constrói tudo,
+
+57
+00:11:14.620 --> 00:11:35.620
+se bem que na verdade a gente vai precisar aqui, como a gente está colocando aqui, do properties, a gente vai precisar justamente desse cara aqui, perfeito, esse cara precisa ser setado justamente para ter aqui e inicializar o consumer,
+
+58
+00:11:36.620 --> 00:11:58.620
+que justamente não falhou o teste por conta disso, porque a gente não está com nenhum casca listener lá e ele não tentou consumir desse broker embedado, porque senão ele teria quebrado, olha a importância né, mas tranquilo, a gente vai fazer esses testes já já, por enquanto é só o setup da classe e já está pronto aqui o setup da classezinha,
+
+59
+00:11:58.620 --> 00:12:17.620
+espero que vocês tenham gostado, inclusive esse listener dummy aqui, já vou excluir, depois a gente vai criar ele com força, então é isso, configuração do Kafka embedado para integration test, com o Kafka embedado,
+
+60
+00:12:17.620 --> 00:12:44.620
+eu acho que até a gente pode colocar aqui no nome né, test, Abstract Embedded Kafka Test, ok, ficou até do mesmo tamanho que o de cima, gostei, depois a gente vai fazer o Abstract Test Container Kafka Test, sei lá, ou só Kafka Test e é isso, então espero que vocês tenham gostado, vejo vocês na próxima aula.
+

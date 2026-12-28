@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - Java (Back-end)"
+modulo: "Usecases categoria"
+aula: 11
+titulo: "Implementando o caso de uso de atualizacao de categoria"
+duracao: "10:33"
+status: transcrita
+conteudo_id: 8345
+video_id: "251290a3-4e75-4be2-ade2-90b9f8b57332"
+temas: []
+---
+
+# Implementando o caso de uso de atualizacao de categoria
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - Java (Back-end)](../f330-admin-catalogo-de-video-codeflix-java-back.md) › [Usecases categoria](f330-m04-usecases-categoria.md)
+
+← [Testes unitários do caso de uso de atualização de categoria](../m04-usecases-categoria/f330-m04-a10-testes-unitarios-do-caso-de-uso-de-atualizacao-de.md) · [Corrigindo a comparação do updatedAt com clone](../m04-usecases-categoria/f330-m04-a12-corrigindo-a-comparacao-do-updatedat-com-clone.md) →
+
+## Transcrição
+
+**[00:00]** Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai começar implementando agora o nosso caso de uso de atualizar uma categoria. Na aula passada a gente fez o primeiro teste, começando com o TDD, então agora vamos implementar ele de fato. Vamos vir aqui até o nosso pacote main.java, vou criar um novo package aqui e não vou criar em create, tá vendo que ele me sugere aqui o create, vou voltar uma casa e update. E aí a gente vai começar igual a gente fez com a criação, a gente vai começar primeiro criando o command, update category command, ele é do tipo record, e aí ele vai receber um StringId, StringName, StringDescription e o boolean is text. E aí ele tem um FactoryMethod, igual o outro, chamado with, e recebe todos os parâmetros.
+
+**[01:04]** FinalStringId, FinalStringName, FinalStringDescription e FinalBooleanIsText. E aí como implementação do body, ele retorna um NewUpdateCategory passando tudo aqui, show de bola. Então já temos esse cara, agora a gente vai criar o segundo que é o retorno, então ele também é um record, UpdateCategoryOutput. E o retorno vai ser só um CategoryId, e aqui vai ser um id, faltou o FactoryMethod, public static UpdateCategoryOutput from, e aí ele vai ser o from de uma categoria, então a gente converte a categoria nesse output aqui, que é basicamente chamar o NewUpdate passando o GetId. Beleza, pronto. Agora a gente pode começar a criar o caso de uso, então primeira abstração, sempre trabalhe com abstração, lembre-se disso. Então UpdateCategoryUseCase, ele estende de UseCase, ele recebe o UpdateCommand e retorna
+
+**[02:50]** um Either de Notification ou de UpdateCategoryOutput. Ele é do tipo abstrato, então essa é a nossa abstração. Agora a gente vai criar a implementação padrão, então Default, que estende dele aqui. Beleza. Você pode estar se perguntando, o Output é muito parecido com o do Create, será que não faz sentido usar o mesmo cara? E eu te digo que pode fazer sentido, mas é melhor não. Por quê? Porque senão a gente cria um acoplamento entre os dois casos de uso que um não tem nada a ver com o outro. Um é a atualização, um é a criação, então é melhor a gente não manter. Porque se futuramente, agora a gente quiser retornar um novo cara no Create, a gente também vai ter que mexer no Update, então eles modificam por razões diferentes, responsabilidade única. Então beleza, vamos continuar aqui então. O que que a gente vai fazer aqui, deixa eu colapsar aqui pra ficar mais claro o nosso código principal. Aqui é a command, e assim como a gente fez o destructuring lá no Create, a gente vai fazer aqui também. Então .name, .description, .isactive, e aí tem o id, que vai ser diferente. Então finalvar anId igual a CategoryId.from, passando aí comand.id,
+
+**[04:35]** e aqui vai ser finalvar aName, igual a gente já está acostumado, aDescription, e finalvar isActive. Ok, fizemos o destructuring, já temos a cópia definitiva de todos os valores aqui. Agora o que a gente vai fazer? Bom, a gente precisa do nosso Gateway, então vamos injetá-lo aqui. private finalCategoryGateway, ele vai precisar de um construtor, final, aqui ObjectsRequiredNonNull, então a gente não receita um nulo aqui. E agora sim, a gente aqui vai chamar disCategoryGateway.findById, recebendo aqui um id. E o nosso findById, ele retorna um opcional, esse cara pode não existir no banco de dados. Quando não existir no banco de dados, a gente pode já lançar uma exceção. Então aqui, a gente pode lançar um new DomainException, e aí o nosso DomainException, vamos ver só o que ele recebe. Ah, é privado, então vamos utilizar o if, passando um newError aqui, categoryWithId%s was not found, e a gente usa o formatted, passando aqui o nid.getValue. Esse cara, como ele ficou muito grande, a
+
+**[06:19]** gente até pode mover para um método. Então vamos selecionar ele aqui, vou apertar Command Option M, e aí o nome vai ser getOrElseThrownNotFound. Beleza, aqui a gente quebra uma linha, esse cara importou o erro errado, beleza, agora sim. Final, então beleza. Aqui a gente agora está pegando e colocando a categoria, pegando esse cara do banco de dados, pegando esse cara do Gateway, da persistência, que a gente não está se importando ainda com esse detalhe, a gente só está se importando que é uma interface, alguém em algum momento vai plugar alguma implementação e vai nos retornar. E aí beleza, tem uma categoria aqui, a gente vai chamar o método update, passando todos os três parâmetros, e aí a gente já pode chamar o validate, inclusive. Então vamos criar aqui o nosso notification, final var, vamos passar aqui para ele, e aí beleza. Então aqui a gente já chamou o update, já chamamos o validate, e agora a gente vai fazer a mesma coisa que no anterior. Então, return notification.hasErrors, left, api.br.left, notification, a gente estaticamente importa, se não a gente chama o update, que vai ser um método privado, que ele vai receber a categoria aqui. Então a gente vai criar um método, ok, recebe, retorna, final, e aqui
+
+**[08:09]** a gente vai fazer a mesma coisa. Então, try, passando uma lâmpada, discategorGateUpdate, passando a categoria, toEither, bmap, e aí a gente vai passar o notification, create, se não o updateCategoryOutputFrom. Perfeito? Aqui, mesma coisa, não tem muito segredo, vamos importar estaticamente, e agora sim. Então a gente tem o nosso comportamento de update pronto aqui. Vamos voltar lá para o nosso cenário de teste, e a gente vai executar esse teste. Mas, tem um pequeno detalhe antes de eu executar, que eu preciso contar pra vocês, do porquê que esse teste possivelmente vai falhar, que é justamente na comparação do update aqui. Mas vamos rodar pra ver o que ele fala. Beleza, ele falhou justamente contra o update, como eu comentei. E por quê? Porque esse update aqui, ele está falando que essa categoria, ela tem um updateJet que é antes desta daqui. O problema é que a gente justamente está utilizando o moquito aqui. No findById, a gente está retornando essa mesma instância. E como ela é uma instância mutável, lá no loopDate, a gente está atualizando o loopDated dela. Então eu estou atualizando o mesmo objeto em memória. O problema é
+
+**[09:52]** com a mutabilidade aí. Então por isso que isso aqui não vai funcionar. Agora se eu mudasse pra equals, ele funcionaria. Realmente é igual o updateJet. Como é que eu faço pra arrumar? Vou te contar na próxima aula. Combinado? Nessa aula a gente vai deixar aqui, ou até por o toDo, fixAssertion. E agora na próxima aula a gente vai entender como que a gente vai corrigir esse comportamento. Então, vejo vocês lá.
+
+---
+
+← [Testes unitários do caso de uso de atualização de categoria](../m04-usecases-categoria/f330-m04-a10-testes-unitarios-do-caso-de-uso-de-atualizacao-de.md) · [Corrigindo a comparação do updatedAt com clone](../m04-usecases-categoria/f330-m04-a12-corrigindo-a-comparacao-do-updatedat-com-clone.md) →

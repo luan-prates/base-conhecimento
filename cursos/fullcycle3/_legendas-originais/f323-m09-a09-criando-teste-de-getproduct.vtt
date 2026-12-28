@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.240
+Bom, pessoal, agora a gente vai para a nossa outra etapa, que é recuperar os dados do
+
+2
+00:00:08.240 --> 00:00:09.240
+produto.
+
+3
+00:00:09.240 --> 00:00:14.040
+Primeiro a gente verificou se o produto existe, se ele tem produto no estoque e agora a gente
+
+4
+00:00:14.040 --> 00:00:16.680
+vai pegar os dados do produto aqui.
+
+5
+00:00:16.680 --> 00:00:23.080
+Para isso nós vamos criar mais testes para nos ajudar aqui com essa nossa saga.
+
+6
+00:00:23.080 --> 00:00:26.960
+Deixa eu deixar aqui que daí fica melhor para a gente ver.
+
+7
+00:00:26.960 --> 00:00:51.480
+Para isso eu vou dar um describe, e nesse describe eu vou chamar getProductMethod, que
+
+8
+00:00:51.480 --> 00:00:55.600
+a gente vai testar aqui para gente, porque a gente vai criar um método específico
+
+9
+00:00:55.600 --> 00:00:56.600
+para isso.
+
+10
+00:00:56.600 --> 00:00:59.200
+E agora, o que eu vou fazer?
+
+11
+00:00:59.200 --> 00:01:08.040
+Antes de tudo, eu quero trabalhar com datas e horas, com timers, e a gente vai ter que
+
+12
+00:01:08.040 --> 00:01:09.560
+mexer com bastante coisa.
+
+13
+00:01:09.560 --> 00:01:11.640
+Eu vou mostrar para você o porquê.
+
+14
+00:01:11.640 --> 00:01:25.240
+Então eu vou colocar aqui um BeforeAll, e nesse BeforeAll eu vou colocar um Jest.useFakeTimes,
+
+15
+00:01:25.240 --> 00:01:31.920
+e aqui ele tem uma opção, que é o Modern, legal?
+
+16
+00:01:31.920 --> 00:01:45.440
+E eu tenho também um Jest.setSystemTime para a nossa MockDate, e a gente já vai falar
+
+17
+00:01:45.440 --> 00:01:54.640
+sobre isso aqui para a gente, e depois nós temos esse cara aqui para a gente conseguir
+
+18
+00:01:54.640 --> 00:01:57.320
+trabalhar.
+
+19
+00:01:57.320 --> 00:02:01.600
+E o porquê que eu estou dizendo isso aqui, galera?
+
+20
+00:02:01.600 --> 00:02:07.680
+Porque eu acho que a grande sacada aqui é que na hora de a gente contratar, na hora
+
+21
+00:02:07.680 --> 00:02:14.000
+de a gente pegar produto, etc, a gente precisa setar data, senão as coisas vão dar ruim.
+
+22
+00:02:14.000 --> 00:02:17.680
+Então para nos ajudar aqui com isso, de cara, o que eu vou fazer?
+
+23
+00:02:17.680 --> 00:02:27.160
+Eu vou criar uma constante aqui chamada de MockDate, e eu vou colocar um NewDate de 2000,1,1
+
+24
+00:02:27.160 --> 00:02:30.160
+aqui para a gente conseguir trabalhar, legal?
+
+25
+00:02:30.160 --> 00:02:35.680
+Então agora eu consigo brincar aqui com as datas e ter um pouco mais de controle sobre
+
+26
+00:02:35.680 --> 00:02:38.800
+o meu programa, então isso é um ponto importante.
+
+27
+00:02:38.800 --> 00:02:47.800
+E depois que acontecer tudo isso, after all, eu vou falar para o Jest utilizar real timers
+
+28
+00:02:47.800 --> 00:02:49.160
+aqui para a gente.
+
+29
+00:02:49.160 --> 00:02:54.160
+Então aqui a gente consegue trabalhar um pouco mais com datas e não ter essa loucura
+
+30
+00:02:54.160 --> 00:02:59.960
+da data e hora ficar se mexendo e coisas desse tipo, legal?
+
+31
+00:02:59.960 --> 00:03:08.520
+E novamente nós precisamos fazer o seguinte, criar o nosso use case aqui.
+
+32
+00:03:08.520 --> 00:03:15.360
+Então eu já vou colocar aqui o expectError, const placeOrder useCase igual a new placeOrder
+
+33
+00:03:15.360 --> 00:03:28.600
+useCase, e agora sim nós vamos para o nosso it, e esse it vai ser o seguinte, should throw
+
+34
+00:03:28.600 --> 00:03:38.120
+an error when product not found aqui para a gente.
+
+35
+00:03:38.120 --> 00:03:43.240
+Porque apesar de já ter feito essa verificação, a gente antes de recuperar o produto tem que
+
+36
+00:03:43.240 --> 00:03:46.680
+verificar se realmente o produto existe ali para a gente.
+
+37
+00:03:46.680 --> 00:03:48.720
+Então nesse momento o que eu vou fazer?
+
+38
+00:03:48.720 --> 00:03:56.120
+Eu vou criar um MockCatalogFacade, porque é daí que eu vou pegar os dados do produto.
+
+39
+00:03:56.120 --> 00:03:58.280
+Olha só que muito louco, galera.
+
+40
+00:03:58.960 --> 00:04:01.720
+Então olha como é que é interessante a gente trabalhar com as façades que são outras
+
+41
+00:04:01.720 --> 00:04:06.440
+áreas do sistema e nesse momento eu consigo isolar no meu teste.
+
+42
+00:04:06.440 --> 00:04:13.640
+E aqui eu vou dar um find Jest, vamos ver se o nosso camarada nos ajudou, na realidade
+
+43
+00:04:13.640 --> 00:04:16.640
+não, deixa eu tirar daqui senão ele vai mais nos atrapalhar.
+
+44
+00:04:16.640 --> 00:04:28.400
+Então eu vou colocar assim, find, dois pontos Jest, ponto Fn e aqui eu vou dar um MockResolvedValue
+
+45
+00:04:28.400 --> 00:04:32.320
+NULL, legal?
+
+46
+00:04:32.320 --> 00:04:36.040
+Ou seja, como se ele não tivesse encontrado nenhum produto aqui para mim.
+
+47
+00:04:36.040 --> 00:04:44.680
+E aí nesse momento que eu vou colocar aqui também um testExpectError porque eu vou falar
+
+48
+00:04:44.680 --> 00:04:49.080
+o seguinte, olha só.
+
+49
+00:04:49.080 --> 00:04:57.760
+Eu vou falar que o PlaceOrderUseCase está recebendo o CatalogFacade e esse cara aqui
+
+50
+00:04:57.760 --> 00:05:02.120
+é um CatalogFacade aqui mesmo, mas ele é um Mock que a gente vai trabalhar.
+
+51
+00:05:02.120 --> 00:05:04.040
+E agora o que eu vou fazer?
+
+52
+00:05:04.040 --> 00:05:12.840
+Eu vou fazer um await expect aqui para mim e eu vou colocar um PlaceOrderUseCase, get
+
+53
+00:05:12.840 --> 00:05:19.840
+products, vamos colocar aqui a versão do meu product, não precisa estar no objeto,
+
+54
+00:05:19.840 --> 00:05:26.920
+esse cara aqui, reject to throw e aqui eu vou dar um newErrorProductNotFound aqui para
+
+55
+00:05:26.920 --> 00:05:39.640
+mim e aqui eu estou feliz e contente, vamos ver, PlaceOrderUseCase, get products, recebi
+
+56
+00:05:39.640 --> 00:05:51.640
+esse cara aqui, to throw newErrorProductNotFound, recebi esse cara aqui e esse cara aqui.
+
+57
+00:05:51.640 --> 00:05:57.000
+Está certo isso aqui, a única coisa que está estranho é o porquê que esse cara está
+
+58
+00:05:57.000 --> 00:06:08.360
+dando ruim aqui para mim, vamos lá, PlaceOrderUseCase, PlaceOrderUseCase, get products, ah é get
+
+59
+00:06:08.360 --> 00:06:18.400
+products, já começa por aqui e esse zero aqui é uma string, é isso, o id do meu produto,
+
+60
+00:06:18.400 --> 00:06:27.800
+aí assim a gente começa a olhar, PlaceOrderUseCase, get products, recebe o zero, reject to throw
+
+61
+00:06:27.800 --> 00:06:33.160
+newErrorProductNotFound aqui para mim.
+
+62
+00:06:33.160 --> 00:06:37.800
+Vamos tentar entender o porquê que ele não está conseguindo receber aqui o nosso get
+
+63
+00:06:37.800 --> 00:06:45.880
+product aqui, ele está reclamando do meu get product e isso aqui deixa eu dar uma olhada,
+
+64
+00:06:45.880 --> 00:06:52.400
+provavelmente eu estou fazendo alguma besteira, vamos olhar com calma agora aqui, PlaceOrderUseCase,
+
+65
+00:06:52.400 --> 00:07:03.640
+underline catalogueFaçade igual mock catalogueFaçade, perfeito, await, expect, PlaceOrderUseCase,
+
+66
+00:07:03.640 --> 00:07:15.160
+get products, abri esse cara, fechei, reject to throw newError, e esse cara aqui, ele fecha
+
+67
+00:07:15.160 --> 00:07:27.880
+e terminou, deixa eu dar esse cara aqui somente para ver o que ele vai colocar, é ele está
+
+68
+00:07:27.880 --> 00:07:31.680
+trabalhando galera, eu vou deixar isso aqui por enquanto, porque eu não estou vendo erro
+
+69
+00:07:31.680 --> 00:07:38.840
+muito grande nisso aqui, em tese está certo, o que a gente tem que fazer é implementar
+
+70
+00:07:38.840 --> 00:07:46.400
+o nosso método de get product, inclusive lá no nosso PlaceOrderUseCase, para que nós
+
+71
+00:07:46.400 --> 00:07:54.160
+possamos no final das contas, botar essa parada aqui para rodar, beleza, então no próximo
+
+72
+00:07:54.160 --> 00:08:00.880
+vídeo a gente vai fazer, e se esse erro aqui a gente descobrir, a gente seta lá, é alguma
+
+73
+00:08:00.880 --> 00:08:05.640
+coisa de tipagem, a gente olha com calma essa parada aqui, um grande abraço e até o nosso
+
+74
+00:08:05.640 --> 00:08:06.440
+próximo vídeo.
+

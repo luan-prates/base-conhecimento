@@ -1,0 +1,378 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.120
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje é uma aula
+
+2
+00:00:06.120 --> 00:00:10.200
+muito especial porque a gente vai fazer uma mudança lá na estrutura inicial que
+
+3
+00:00:10.200 --> 00:00:16.040
+a gente fez lá no comecinho da nossa entidade para que ela possa suportar
+
+4
+00:00:16.040 --> 00:00:23.080
+domain events e publique os domain events de uma maneira bem inteligente, de uma
+
+5
+00:00:23.080 --> 00:00:27.040
+maneira bem desacoplada para que todos os nossos agregados, ou melhor, todas as
+
+6
+00:00:27.040 --> 00:00:32.400
+entidades possam trabalhar com domain events, inclusive. Uma coisa bem
+
+7
+00:00:32.400 --> 00:00:37.520
+interessante é aqui que no conceito do DDD, na literatura, a gente
+
+8
+00:00:37.520 --> 00:00:44.800
+encontra muito falar sobre domain events sendo algo, um dispatcher, um handler
+
+9
+00:00:44.800 --> 00:00:49.800
+interno da aplicação e integration events como algo externo, que a gente
+
+10
+00:00:49.800 --> 00:00:55.680
+publica eventos externos, mas aqui vamos tratar sendo tudo a mesma coisa.
+
+11
+00:00:55.680 --> 00:01:00.640
+Então, o domain event aqui, na verdade, ele não vai utilizar um event dispatcher
+
+12
+00:01:00.640 --> 00:01:08.680
+interno, um mediator em memória, e sim já vai publicar direto para o RabbitMQ,
+
+13
+00:01:08.680 --> 00:01:14.720
+ok? Então, bora lá. O que a gente vai fazer? A gente vai abrir aqui o package domain,
+
+14
+00:01:14.720 --> 00:01:21.920
+src, main, e vamos trabalhar aqui dentro dele. Dentro aqui do cara do vídeo,
+
+15
+00:01:21.920 --> 00:01:25.640
+melhor, antes de partir para o vídeo, a gente vai criar um package novo aqui fora,
+
+16
+00:01:25.640 --> 00:01:33.040
+então ctrl-alt-insert. A gente vai criar um package chamado event, beleza.
+
+17
+00:01:33.040 --> 00:01:38.560
+Dentro desse package, a gente vai criar, ctrl-alt-insert, uma nova interface
+
+18
+00:01:38.560 --> 00:01:47.840
+chamada domain event. Essa interface, a gente vai falar que ela
+
+19
+00:01:47.840 --> 00:01:52.000
+estende de Serializable, que é basicamente para informar que toda a classe que
+
+20
+00:01:52.000 --> 00:01:58.440
+implementa esse cara pode ser convertida em algo que vai ser transferido pela
+
+21
+00:01:58.440 --> 00:02:03.880
+rede, vai ser transferido em algo binário e enviado, mas esse é um mero detalhe, e a
+
+22
+00:02:03.880 --> 00:02:13.000
+gente vai colocar aqui, instant occurred on, vamos criar este método padrão, que é a
+
+23
+00:02:13.040 --> 00:02:20.280
+data que este domain event aconteceu. Depois, ctrl-alt-insert de novo, vamos criar uma
+
+24
+00:02:20.280 --> 00:02:32.880
+outra interface chamada de domain event publisher, que é uma interface, ela vai ter um
+
+25
+00:02:32.880 --> 00:02:38.640
+único método que recebe um parâmetro do tipo t, que estende de domain event,
+
+26
+00:02:39.360 --> 00:02:51.320
+esse método é void, e ele se chama publish event, e ele recebe o t como um event.
+
+27
+00:02:51.320 --> 00:02:56.840
+E a gente até pode colocar a anotação de functional interface, que é uma
+
+28
+00:02:56.840 --> 00:03:01.400
+constraint para dizer que só tem um único método aqui, que é uma interface
+
+29
+00:03:01.400 --> 00:03:05.600
+funcional. Beleza, estamos quase lá, então agora o
+
+30
+00:03:05.600 --> 00:03:11.280
+que a gente vai fazer? A gente vai mexer no nosso entity, exatamente, aqui no nosso entity a
+
+31
+00:03:11.280 --> 00:03:21.280
+gente vai incluir um cara novo chamado de domain event, então a gente vai colocar
+
+32
+00:03:21.280 --> 00:03:39.840
+aqui, protected, final, list, domain event, e a gente vai chamar aqui de domain event, beleza.
+
+33
+00:03:39.840 --> 00:03:49.800
+A gente vai receber esse cara aqui como parâmetro, esse cara, ele não tem
+
+34
+00:03:49.800 --> 00:03:52.040
+problema de ser nulo, a gente não precisa fazer uma validação de
+
+35
+00:03:52.040 --> 00:03:55.720
+constraint nele agora, porque a gente vai validar ele aqui dentro, então domain event
+
+36
+00:03:55.720 --> 00:04:05.080
+igual igual a nulo, então empty list, dois pontos, domain event, ou seja, toda vez que
+
+37
+00:04:05.080 --> 00:04:10.840
+a gente está instanciando uma entity, a gente faz um clone do domain event, nunca
+
+38
+00:04:10.840 --> 00:04:16.360
+usa o mesmo, isso é importantíssimo para evitar side effects.
+
+39
+00:04:16.360 --> 00:04:25.280
+Depois, public, vamos criar o getter, então aqui, get to domain event, e esse cara a
+
+40
+00:04:25.280 --> 00:04:34.440
+gente vai devolver sempre com um unmodifiable list, e aqui como a
+
+41
+00:04:34.440 --> 00:04:40.320
+gente tem até um getter aqui, ele é final, vamos deixar ele privado
+
+42
+00:04:40.320 --> 00:04:46.680
+por padrão mesmo. Beleza, tá bom, então já temos o nosso
+
+43
+00:04:46.680 --> 00:04:51.040
+getter, agora a gente precisa de alguns outros métodos helpers, a gente vai ter um
+
+44
+00:04:51.040 --> 00:05:00.960
+método chamado, método do tipo void, chamado publish domain event, que ele recebe um
+
+45
+00:05:00.960 --> 00:05:11.880
+domain event publisher, e aí é basicamente, get domain event, ponto, for each, publisher,
+
+46
+00:05:11.880 --> 00:05:22.720
+dois pontos, dois pontos, publish event, e depois, dis.domain event, ponto, clear, e é isso.
+
+47
+00:05:22.720 --> 00:05:29.600
+E aí vamos ter um outro metodozinho helper aqui, aí claro, é sempre bom, if
+
+48
+00:05:29.600 --> 00:05:39.640
+publisher igual a nulo, return direto, ou seja, se for nulo, é um if guard, se for
+
+49
+00:05:39.640 --> 00:05:44.080
+nulo a gente retorna, não faz nada, você não vai dar no point.
+
+50
+00:05:44.080 --> 00:05:56.480
+E aí um outro métodozinho helper aqui, que é o publish void register event,
+
+51
+00:05:56.480 --> 00:06:09.200
+que recebe um domain event, e aí if event igual a nulo, ou melhor, se for diferente
+
+52
+00:06:09.200 --> 00:06:21.120
+de nulo, dis.domain event, ponto, add event, ou de bola, beleza, então já estamos quase
+
+53
+00:06:21.120 --> 00:06:22.120
+lá.
+
+54
+00:06:22.120 --> 00:06:35.240
+Neste exato momento, a nossa entidade já está pronta, vamos rodar aqui os testes,
+
+55
+00:06:35.240 --> 00:06:40.200
+apenas os do domain, dentro do guarda-domain, vamos rodar esses testes, para garantir que
+
+56
+00:06:40.200 --> 00:06:46.840
+não tem nenhum teste quebrando, que os nossos agregados, que têm entidade, continuam funcionando
+
+57
+00:06:46.840 --> 00:06:56.000
+normal, e é mentira, o que a gente vai fazer é o seguinte, a gente vai vir até a entidade
+
+58
+00:06:56.000 --> 00:07:06.960
+aqui agora, e a gente vai criar um segundo construtor, que recebe apenas id, e aí ele
+
+59
+00:07:06.960 --> 00:07:18.160
+chama o construtor de baixo, passando id e passando empty list, ou de bola, agora sim,
+
+60
+00:07:18.160 --> 00:07:25.400
+vamos rodar o teste, então esse construtor aqui vai garantir que os seus filhos, quem
+
+61
+00:07:25.400 --> 00:07:30.440
+já estende hoje, não vai quebrar, então é importante, garantir a retrocompatibilidade,
+
+62
+00:07:30.440 --> 00:07:31.440
+beleza.
+
+63
+00:07:31.880 --> 00:07:45.760
+Agora, aqui no aggregate root, a mesma coisa, a gente precisa suportar, a gente precisa suportar
+
+64
+00:07:45.760 --> 00:07:55.160
+aqui os nossos domain events, então se tiver, passa para cima, se não tiver, passa com
+
+65
+00:07:55.160 --> 00:08:08.680
+dis, id, empty list, então a gente é reutilizando, então os agregados lá, vídeo, genre, cast
+
+66
+00:08:08.680 --> 00:08:14.160
+member, eles estendem de aggregate root, hoje eles estão usando esse construtor aqui, que
+
+67
+00:08:14.160 --> 00:08:19.440
+passa o empty list para cá, e vai subir para cá, e passa o empty list, esse cara inclusive
+
+68
+00:08:19.440 --> 00:08:24.440
+a gente até pode tirar, na verdade, se não me engano, não tem nenhum, nenhuma classe
+
+69
+00:08:24.440 --> 00:08:29.080
+que estend gente direto, a não ser através do aggregate root, e a gente já adequou o
+
+70
+00:08:29.080 --> 00:08:35.320
+aggregate root, menos uma margem aí de erro, esse cara aqui, eu acho que a gente também
+
+71
+00:08:35.320 --> 00:08:41.840
+não usa ele em nenhum lugar, eu vou deixar ele privado também, deixa, vamos ver se vai
+
+72
+00:08:41.840 --> 00:08:48.840
+continuar passando o teste aqui, e daí os dois ficam privados aqui, tá bom, não, na
+
+73
+00:08:48.840 --> 00:08:59.560
+verdade eles encapsulam aqui o, eles encapsulam o id aqui, então ok, não tem problema, ah
+
+74
+00:08:59.560 --> 00:09:06.240
+mas tem esse outro getid aqui, mas ok, esse aqui então nem precisava, tá tudo bem.
+
+75
+00:09:06.240 --> 00:09:12.920
+Agora vamos lá então, agora que o nosso empty já está preparado para receber e publicar
+
+76
+00:09:12.920 --> 00:09:19.880
+domain events, a gente vai no nosso vídeo, aqui no nosso vídeo, e a gente vai até o
+
+77
+00:09:19.880 --> 00:09:27.400
+construtor do nosso vídeo, e a gente vai passar a receber aqui uma lista de domain
+
+78
+00:09:27.400 --> 00:09:39.240
+events, domain events, perfeito, e aí o que vier aqui, a gente vai passar assim, e aí
+
+79
+00:09:39.240 --> 00:09:48.080
+lá embaixo, no new vídeo, por exemplo, aqui no new vídeo, a gente pode passar nu, direto,
+
+80
+00:09:48.080 --> 00:09:55.080
+não vai ter nenhum evento, aqui a gente vai passar a, aqui é o clone né, de uma outra
+
+81
+00:09:55.120 --> 00:10:05.120
+classe, então a video.getDomainEvents, e aqui, que também é um, abre aspas, clone né,
+
+82
+00:10:05.120 --> 00:10:12.120
+mas esse cara é usado principalmente de fora, de quem está vindo do JPA, e aqui a gente
+
+83
+00:10:12.120 --> 00:10:21.120
+vai receber uma, na verdade esse cara aqui, por hora a gente pode deixar passando nu também,
+
+84
+00:10:21.160 --> 00:10:29.160
+que é indiferente, que é como se fosse uma instanciação nova né, com todos os atributos,
+
+85
+00:10:29.160 --> 00:10:38.160
+beleza, então vamos rodar aqui ó, vamos rodar todos os testes, taskVerificationTests,
+
+86
+00:10:38.160 --> 00:10:44.160
+vamos rodar todos os testes dessa vez, pra ver se não tem algum outro módulo quebrando
+
+87
+00:10:44.200 --> 00:10:55.200
+em compilação, mas em tese, já estamos quase prontos, é, quase prontos, é, porque
+
+88
+00:10:55.200 --> 00:11:04.200
+ainda falta, ainda falta algumas coisinhas, mas essa, essa, tô de bola, parece que tá
+
+89
+00:11:04.200 --> 00:11:13.200
+tudo já passando praticamente né, é, esse cara, ele é exclusivo, pra suportar domain
+
+90
+00:11:13.240 --> 00:11:17.240
+events dentro aqui dos nossos domains, né, agora tá, então agora quem quiser suportar
+
+91
+00:11:17.240 --> 00:11:23.240
+domain events, é basicamente mudar o seu construtor, pra adicionar uma lista de domain
+
+92
+00:11:23.240 --> 00:11:29.240
+events, e eles já vão passar, é, a suportar aqui esse cara.
+
+93
+00:11:31.240 --> 00:11:38.240
+Bom, beleza, já praticamente, já até rodou os end-to-end aqui então, já tá tudo certo.
+
+94
+00:11:38.240 --> 00:11:46.280
+Bom, é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

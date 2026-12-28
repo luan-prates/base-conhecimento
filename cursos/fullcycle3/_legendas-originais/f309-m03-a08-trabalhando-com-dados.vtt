@@ -1,0 +1,278 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.560
+Olá pessoal, tudo bem? No nosso vídeo anterior a gente entendeu um pouco
+
+2
+00:00:04.560 --> 00:00:09.480
+melhor a arquitetura do Prometheus e agora eu quero falar um pouco mais com
+
+3
+00:00:09.480 --> 00:00:14.960
+você sobre os dados, sobre o processo de armazenamento dele e também quais
+
+4
+00:00:14.960 --> 00:00:21.520
+são os tipos de dados e as dimensões desses dados ali pra você. Bacana? Então
+
+5
+00:00:21.520 --> 00:00:25.800
+vamos lá, vamos entender um pouco melhor como esse camarada aqui funciona.
+
+6
+00:00:25.800 --> 00:00:29.200
+Então primeiramente vamos entender um pouco mais sobre o armazenamento e a
+
+7
+00:00:29.200 --> 00:00:33.760
+forma como que isso é realizado. Então o Prometheus ele utiliza um
+
+8
+00:00:33.760 --> 00:00:40.160
+time series database, ou seja, um banco de dados baseado em séries e quando eu
+
+9
+00:00:40.160 --> 00:00:45.760
+falo que ele é em séries é porque ele faz, ele guarda uma informação uma atrás da
+
+10
+00:00:45.760 --> 00:00:50.120
+outra conforme o tempo passa. A gente vai entender um pouco melhor sobre isso
+
+11
+00:00:50.120 --> 00:00:54.960
+daqui a pouco. Um outro ponto importante é que
+
+12
+00:00:54.960 --> 00:01:02.720
+conforme os dados mudam e o tempo passa, ele consegue fazer um armazenamento um
+
+13
+00:01:02.720 --> 00:01:07.840
+pouco mais eficiente. E uma coisa bem interessante em relação a isso é que
+
+14
+00:01:07.840 --> 00:01:15.000
+às vezes, mesmo que o serviço do Prometheus restart, a máquina restart e
+
+15
+00:01:15.000 --> 00:01:19.920
+ele vai começar entre aspas com o dado zero, ele consegue se ligar da onde que
+
+16
+00:01:19.920 --> 00:01:24.320
+ele parou para ele conseguir fazer esses ajustes. Porque olha só que
+
+17
+00:01:24.320 --> 00:01:29.600
+interessante, imagina que é uma hora da tarde e o Prometheus estava pegando esses
+
+18
+00:01:29.600 --> 00:01:37.240
+dados, aí ele saiu do ar e ele voltou a 1h15 e vai ficar um buraco ali no meio.
+
+19
+00:01:37.240 --> 00:01:44.160
+E o mais interessante é como que a gente vai, nesse caso, mostrar essas
+
+20
+00:01:44.160 --> 00:01:48.160
+métricas, como que ele vai fazer os cálculos de forma estatística para que
+
+21
+00:01:48.160 --> 00:01:53.280
+esses dados sejam mostrados de uma forma um pouco menos distorcida.
+
+22
+00:01:53.280 --> 00:01:58.160
+Então ele consegue fazer isso, é realmente genial a forma como o pessoal
+
+23
+00:01:58.160 --> 00:02:05.320
+trabalhou. Uma coisa bem interessante e que isso é muito comum, mas é muito
+
+24
+00:02:05.320 --> 00:02:12.240
+comum mesmo, é que ele trabalha com labels para setar propriedades daquela
+
+25
+00:02:12.240 --> 00:02:19.120
+métrica. Então eu tenho uma métrica específica e para essa métrica
+
+26
+00:02:19.120 --> 00:02:23.360
+específica eu consigo adicionar propriedades que
+
+27
+00:02:23.360 --> 00:02:27.080
+acabam virando submétricas dessa métrica principal.
+
+28
+00:02:27.080 --> 00:02:32.400
+Então vamos imaginar o seguinte, eu tenho uma métrica que vai ficar mostrando
+
+29
+00:02:32.400 --> 00:02:41.040
+para mim diversos erros, o erro 500, 501, 502, 503, 404 e tudo mais.
+
+30
+00:02:41.040 --> 00:02:46.320
+Então eu tenho essa métrica de erro, mas na hora que acontece o erro eu
+
+31
+00:02:46.320 --> 00:02:50.880
+quero guardar o tipo de erro que isso tem. Então ele vai ter uma label onde ele
+
+32
+00:02:50.880 --> 00:02:54.800
+vai falar qual é o tipo de erro e ele vai guardar essa informação.
+
+33
+00:02:54.800 --> 00:02:59.440
+Então isso aí é algo muito bacana, porque daí na hora que a gente
+
+34
+00:02:59.440 --> 00:03:05.600
+precisar dessa informação, a gente consegue filtrar por aquela label que a
+
+35
+00:03:05.640 --> 00:03:11.840
+gente colocou ao invés de sair criando uma métrica para cada tipo de erro.
+
+36
+00:03:11.840 --> 00:03:20.880
+Uma outra coisa bem interessante aqui é o seguinte, como ele só faz isso,
+
+37
+00:03:20.880 --> 00:03:26.240
+ele tem uma otimização muito específica para esse tipo de caso.
+
+38
+00:03:26.240 --> 00:03:31.640
+Então ele garante uma performance muito animal para esses tipos de perguntas,
+
+39
+00:03:31.640 --> 00:03:36.760
+para esses tipos de pontos, do que muitos bancos de dados convencionais que
+
+40
+00:03:36.760 --> 00:03:42.480
+tem que ter muito caso de uso. No caso do Prometheus, ele tem exatamente esse
+
+41
+00:03:42.480 --> 00:03:46.440
+caso de uso que ele vai trabalhar, então ele acaba sendo extremamente otimizado
+
+42
+00:03:46.440 --> 00:03:53.960
+para isso. E quanto mais nova é a informação, mais precisão ele vai mostrar,
+
+43
+00:03:53.960 --> 00:03:59.840
+quanto mais antiga essa informação, ele vai diminuir um pouco a precisão.
+
+44
+00:03:59.840 --> 00:04:04.400
+Ele consegue ter os dados muito bem apurados, mas aí conforme os dados vão
+
+45
+00:04:04.400 --> 00:04:10.080
+ficando mais antigos, ele consegue comprimir os dados, ele consegue trabalhar
+
+46
+00:04:10.080 --> 00:04:15.080
+com esses dados de uma forma bem interessante, para que ele não consuma
+
+47
+00:04:15.080 --> 00:04:20.720
+tanto o processamento para trabalhar. Como esses dados não são tão acessados,
+
+48
+00:04:20.720 --> 00:04:24.640
+eles vão instalar, mas eles estão comprimidos, então ele consegue trabalhar
+
+49
+00:04:24.960 --> 00:04:32.040
+no formato de CodeData. Então essa que é a grande pegada desse cara.
+
+50
+00:04:32.040 --> 00:04:37.480
+Então deixa eu mostrar aqui para vocês, por exemplo, de como ele poderia armazenar
+
+51
+00:04:37.480 --> 00:04:40.560
+o tipo de dado, quando eu falei que o tempo vai passando.
+
+52
+00:04:40.560 --> 00:04:47.000
+Então vamos imaginar que eu tenho uma tabela, como se eu tivesse um timestamp e
+
+53
+00:04:47.000 --> 00:04:58.000
+o erro, e aí eu coloco o timestamp. Naquele timestamp eu tive 12 erros 500.
+
+54
+00:04:58.000 --> 00:05:04.440
+Naquele timestamp eu tive 15, naquele timestamp eu tive 17.
+
+55
+00:05:04.440 --> 00:05:11.680
+E agora a grande sacada aqui é o seguinte, quando você olha isso, você pensa
+
+56
+00:05:11.680 --> 00:05:16.640
+quantos erros no final das contas ele teve, e daí a gente tende a querer somar
+
+57
+00:05:16.640 --> 00:05:21.120
+12 mais 15 mais 17, mas não é muito bem por aí.
+
+58
+00:05:21.120 --> 00:05:29.920
+Essa que é a pegadinha. Ele está mostrando aqui que até o timestamp 30
+
+59
+00:05:29.920 --> 00:05:38.720
+tinha 12 erros, mas até entre o 12 e o 36,
+
+60
+00:05:38.720 --> 00:05:44.760
+até o primeiro timestamp que termina com 30, até o segundo timestamp
+
+61
+00:05:44.760 --> 00:05:52.360
+que termina com 36, entre o 12 e o 15, ele teve 3 novos erros.
+
+62
+00:05:52.360 --> 00:05:57.560
+Entende? Porque ele vai acumulando essa informação.
+
+63
+00:05:57.560 --> 00:06:05.320
+Entre o 36 e o 50 teve 17, ou seja, teve mais dois erros que acabaram acontecendo.
+
+64
+00:06:05.320 --> 00:06:11.640
+Então quando a gente fala em tempos, nesse caso ele botou um contador ali
+
+65
+00:06:11.640 --> 00:06:17.000
+e ele vai somando a quantidade de erros, e aí entre esses períodos você consegue
+
+66
+00:06:17.000 --> 00:06:22.680
+ver quantos erros aconteceram, e aí ele consegue tomar essas informações
+
+67
+00:06:22.680 --> 00:06:26.480
+para que a gente consiga realizar uma grande série de cálculos.
+
+68
+00:06:26.480 --> 00:06:35.120
+Legal? Então agora vamos entender um pouco mais sobre as métricas no nosso próximo vídeo.
+
+69
+00:06:35.120 --> 00:06:38.200
+Bora lá galera!
+

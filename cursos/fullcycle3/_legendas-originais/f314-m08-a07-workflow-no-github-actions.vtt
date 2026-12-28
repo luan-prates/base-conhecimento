@@ -1,0 +1,1106 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:27.900
+Bom, para que a gente consiga então criar o nosso workflow lá no GitHub Actions e executar o Terraform e Apply em cada um dos nossos módulos, nós precisamos primeiro de um Service Account que possui as permissões necessárias e utilizando esse Service Account nós faremos a autenticação, então nós consegu service account, vamos verificar aqui se nós já encontramos, beleza?
+
+2
+00:00:28.060 --> 00:00:36.100
+Temos aqui service accounts dentro de IAM e admin e agora nós iremos clicar aqui em create service account e nós daremos um nome aqui qualquer,
+
+3
+00:00:36.100 --> 00:00:46.120
+eu vou chamar de terraform, beleza? Vamos aqui clicar em create and continue e agora nós vamos colocar as permissões que essa service account terá.
+
+4
+00:00:46.640 --> 00:00:53.320
+Bom, o ideal é que a gente coloque o mínimo de permissões necessárias ou o mínimo de permissões necessário
+
+5
+00:00:53.320 --> 00:00:57.300
+que nós precisamos para subir ali os nossos recursos.
+
+6
+00:00:57.760 --> 00:01:02.480
+Mas para simplificar eu vou escolher aqui como Owner, mas não é algo recomendado, tá?
+
+7
+00:01:03.300 --> 00:01:06.120
+Escolha aí as permissões que realmente você precisa.
+
+8
+00:01:06.740 --> 00:01:08.520
+Vamos clicar aqui em continue, beleza?
+
+9
+00:01:08.740 --> 00:01:11.820
+Aqui nós vamos deixar em branco e agora nós vamos clicar em Done.
+
+10
+00:01:12.240 --> 00:01:15.500
+Nós já temos aqui então o nosso Service Account.
+
+11
+00:01:15.700 --> 00:01:22.320
+Agora nós iremos acessar essa Service Account que nós acabamos de criar, beleza?
+
+12
+00:01:23.100 --> 00:01:24.900
+E nós temos aqui a parte de Keys.
+
+13
+00:01:26.560 --> 00:01:28.480
+Nós iremos gerar uma key para essa service account
+
+14
+00:01:28.480 --> 00:01:30.340
+então vamos aqui em create new key
+
+15
+00:01:30.340 --> 00:01:32.640
+beleza, e nós vamos agora criar
+
+16
+00:01:32.640 --> 00:01:33.840
+aqui no formato JSON
+
+17
+00:01:33.840 --> 00:01:36.900
+depois de alguns instantes
+
+18
+00:01:36.900 --> 00:01:38.800
+nós temos aqui o arquivo já baixado
+
+19
+00:01:38.800 --> 00:01:40.680
+na nossa máquina, este arquivo
+
+20
+00:01:40.680 --> 00:01:43.280
+possui as credenciais dessa service account
+
+21
+00:01:43.280 --> 00:01:43.740
+ou seja
+
+22
+00:01:43.740 --> 00:01:46.480
+é um arquivo com informações sensíveis caso esse arquivo possui as credenciais dessa Service Account, ou seja, é um arquivo com informações sensíveis,
+
+23
+00:01:46.480 --> 00:01:51.660
+caso esse arquivo, por algum motivo, alguém tenha acesso a este arquivo,
+
+24
+00:01:52.080 --> 00:01:58.340
+essa pessoa terá todas as permissões que a nossa Service Account possui, no nosso caso, as permissões de Owner.
+
+25
+00:01:58.800 --> 00:02:01.340
+Beleza? Então, precisamos ter cuidado com esse arquivo.
+
+26
+00:02:02.020 --> 00:02:05.920
+Agora, nós iremos fazer o seguinte, nós vamos até o nosso repositório,
+
+27
+00:02:06.020 --> 00:02:12.740
+então eu tenho aqui o meu repositório já, CodeFlix K8s, vamos até Settings e nós vamos navegar até Actions,
+
+28
+00:02:12.880 --> 00:02:20.900
+porque aqui nós precisamos criar o nosso Secret, tá? Nós vamos clicar aqui em New Repository Secret
+
+29
+00:02:20.900 --> 00:02:28.520
+e nós vamos criar o Secret GCP Credentials com as informações que nós temos no nosso arquivo JSON.
+
+30
+00:02:28.680 --> 00:02:37.360
+Então, eu vou obter aqui o arquivo, deixa eu abrir ele, deixa eu navegar aqui até o Finder e aqui eu vou abrir ele no Visual Studio Code.
+
+31
+00:02:39.860 --> 00:02:47.980
+Beleza, deixa eu verificar aqui se abriu. Ele está abrindo aqui no Firefox, deixa eu pegar por aqui mesmo, beleza.
+
+32
+00:02:48.580 --> 00:02:52.360
+E agora sim, nós podemos colocar aqui as informações do arquivo nesse secret.
+
+33
+00:02:53.200 --> 00:02:55.660
+Vamos adicionar o segredo ao nosso repositório.
+
+34
+00:02:57.160 --> 00:03:00.940
+E beleza, agora nós temos aqui já as credenciais do nosso service account
+
+35
+00:03:00.940 --> 00:03:07.040
+disponível aqui para o nosso repositório, nós podemos referenciar essas credenciais no nosso workflow.
+
+36
+00:03:07.520 --> 00:03:12.560
+Agora nós vamos navegar até o Visual Studio Code e aqui nós vamos criar um novo arquivo, tá?
+
+37
+00:03:12.560 --> 00:03:16.740
+Na verdade eu vou criar uma cópia do arquivo azure.eml, beleza?
+
+38
+00:03:17.360 --> 00:03:23.240
+Deixa eu mudar aqui o nome para gcp e agora nós iremos fazer as alterações necessárias.
+
+39
+00:03:23.720 --> 00:03:25.940
+Primeiro que nós estamos fazendo o deploy no GCP,
+
+40
+00:03:26.440 --> 00:03:30.500
+eu vou colocar aqui a branch na qual eu estou trabalhando exatamente agora,
+
+41
+00:03:31.060 --> 00:03:38.040
+que é gpc, eu coloquei o nome errado aqui, mas eu quero dizer gcp, tá?
+
+42
+00:03:38.100 --> 00:03:40.700
+Mas o nome da branch aqui é esse daqui.
+
+43
+00:03:41.580 --> 00:03:44.760
+Nós temos aqui algumas variáveis de ambiente que nós não precisamos,
+
+44
+00:03:44.880 --> 00:03:48.360
+eu vou manter aqui simplesmente cluster name, tá?
+
+45
+00:03:49.120 --> 00:03:53.300
+E eu vou criar uma outra variável, que será a variável de location,
+
+46
+00:03:53.500 --> 00:03:55.720
+para nós não precisarmos colocar aqui hardcodes, tá?
+
+47
+00:03:55.720 --> 00:03:58.720
+Então, eu vou colocar aqui cluster location permissions.
+
+48
+00:03:59.440 --> 00:04:00.840
+Aqui permanecem as mesmas.
+
+49
+00:04:01.440 --> 00:04:04.620
+Agora, nós temos aqui a nossa matrix,
+
+50
+00:04:04.800 --> 00:04:07.580
+porque nós precisamos executar a mesma sequência de passos
+
+51
+00:04:07.580 --> 00:04:15.180
+para cada um dos nossos módulos, para cada um dos diretórios aqui dentro da pasta gcp barra terraform,
+
+52
+00:04:15.260 --> 00:04:21.600
+nós temos aqui o módulo de cluster, crds e manifestos, para que a gente não tenha que duplicar todos esses steps,
+
+53
+00:04:22.420 --> 00:04:27.740
+todas essas ações aqui, basta nós criarmos uma Matrix e aí um job
+
+54
+00:04:27.740 --> 00:04:34.280
+será criado para cada valor que nós temos aqui dentro dessa variável directory tá bom nós vamos
+
+55
+00:04:34.280 --> 00:04:41.720
+manter aqui a execução como sendo no bash nós vamos executar o step de check out aqui nós temos a
+
+56
+00:04:41.720 --> 00:04:46.480
+instalação do CLI nós não precisamosamos disso daqui, nós vamos remover, tá?
+
+57
+00:04:47.060 --> 00:04:53.340
+Essa parte aqui também é para nós atualizarmos o kubiconfig, nós estávamos utilizando aqui o AKS, tá?
+
+58
+00:04:53.500 --> 00:05:00.460
+Nós não vamos utilizar esse carinha aqui também, nós vamos adicionar agora os steps específicos para o GCP.
+
+59
+00:05:00.900 --> 00:05:03.200
+Primeiro, nós precisamos de nos autenticar.
+
+60
+00:05:03.200 --> 00:05:06.080
+Já existe uma action já, que nós
+
+61
+00:05:06.080 --> 00:05:07.960
+temos disponível para isso, então
+
+62
+00:05:07.960 --> 00:05:10.360
+a utilização dela é bem simples
+
+63
+00:05:10.360 --> 00:05:12.140
+nós vamos colocar aqui o id de alf
+
+64
+00:05:12.140 --> 00:05:14.100
+e nós temos a utilização
+
+65
+00:05:14.100 --> 00:05:16.200
+dessa action google github actions
+
+66
+00:05:16.200 --> 00:05:17.980
+alf v2
+
+67
+00:05:17.980 --> 00:05:20.100
+e nós vamos passar aqui as nossas
+
+68
+00:05:20.100 --> 00:05:22.100
+credenciais, e essas credenciais são
+
+69
+00:05:22.100 --> 00:05:24.060
+justamente aquelas que nós colocamos lá
+
+70
+00:05:24.060 --> 00:05:25.880
+no nosso secret, o secret
+
+71
+00:05:25.880 --> 00:05:27.280
+gcp credentials.
+
+72
+00:05:27.820 --> 00:05:30.080
+Então agora nós já temos a autenticação já acontecendo
+
+73
+00:05:30.080 --> 00:05:31.860
+aqui nessa action,
+
+74
+00:05:31.980 --> 00:05:34.140
+nesse step, tá? Depois nós fazemos
+
+75
+00:05:34.140 --> 00:05:35.920
+o setup do gcloud,
+
+76
+00:05:36.080 --> 00:05:36.480
+né, do
+
+77
+00:05:36.480 --> 00:05:39.200
+cloud sdk,
+
+78
+00:05:39.560 --> 00:05:41.920
+setup cloud sdk, utilizando uma outra
+
+79
+00:05:41.920 --> 00:05:43.720
+action já disponível pra nós,
+
+80
+00:05:44.080 --> 00:05:45.880
+chamada setup gcloud, também na
+
+81
+00:05:45.880 --> 00:05:47.820
+versão 2. Logo depois,
+
+82
+00:05:48.280 --> 00:05:49.420
+nós faremos o seguinte,
+
+83
+00:05:49.900 --> 00:05:51.380
+nós vamos instalar
+
+84
+00:05:51.380 --> 00:05:53.560
+o GKE Gcloud
+
+85
+00:05:53.560 --> 00:05:55.920
+Auth Plugin. Nós precisamos desse carinha
+
+86
+00:05:55.920 --> 00:05:57.880
+aqui, quando nós fazemos o nosso
+
+87
+00:05:57.880 --> 00:06:00.020
+teste, eu mostrei para vocês que nós precisamos
+
+88
+00:06:00.020 --> 00:06:01.880
+de ter esse plugin aqui na nossa
+
+89
+00:06:01.880 --> 00:06:03.960
+máquina para realizar a autenticação, e a
+
+90
+00:06:03.960 --> 00:06:08.020
+mesma coisa vai acontecer aqui também no nosso workflow.
+
+91
+00:06:08.240 --> 00:06:14.020
+Porém, basta nós fazermos essa instalação quando nós não estivermos rodando o cluster,
+
+92
+00:06:14.020 --> 00:06:20.220
+porque no momento de nós rodarmos o nosso módulo de cluster,
+
+93
+00:06:20.320 --> 00:06:23.440
+nós ainda não precisamos nos autenticar no cluster,
+
+94
+00:06:23.560 --> 00:06:28.360
+até porque nós ainda não temos um cluster, o cluster está sendo criado exatamente naquele momento,
+
+95
+00:06:28.360 --> 00:06:34.160
+então nós não iremos executar esse step quando nós estivermos subindo o nosso cluster.
+
+96
+00:06:34.560 --> 00:06:38.980
+Basicamente nós estamos instalando aqui o GKEG Cloud Auth Plugin.
+
+97
+00:06:39.520 --> 00:06:44.080
+E depois nós teremos um último step aqui que é de fato a atualização do build config,
+
+98
+00:06:44.100 --> 00:06:50.580
+nós teremos um último step aqui, que é de fato a atualização do kubectl config, que também vai acontecer quando nós estivermos executando o módulo de cluster, tá?
+
+99
+00:06:50.720 --> 00:06:52.940
+Deixa eu só ajustar aqui a imitação.
+
+100
+00:06:55.560 --> 00:06:58.060
+Assim, essa parte aqui que está incorreta, beleza.
+
+101
+00:06:58.620 --> 00:07:03.060
+Então, temos o update kubectl config for gke, diferente de cluster,
+
+102
+00:07:03.180 --> 00:07:05.160
+e aqui nós rodamos aquele comando que nós já conhecemos,
+
+103
+00:07:05.240 --> 00:07:07.680
+que eu mostrei para vocês que nós sempre precisamos executar.
+
+104
+00:07:08.360 --> 00:07:11.400
+Em location aqui nós estamos referenciando a nossa variável de ambiente,
+
+105
+00:07:11.500 --> 00:07:13.300
+a mesma coisa para o nome do nosso cluster.
+
+106
+00:07:13.820 --> 00:07:17.260
+E depois é a mesma coisa, nós temos o setup do Terraform,
+
+107
+00:07:17.740 --> 00:07:19.900
+temos a inicialização do nosso projeto,
+
+108
+00:07:20.240 --> 00:07:27.520
+e observe que nós estamos apontando para o diretório que está dentro de matrix directory, então cada um dos jobs, quando eles são executados,
+
+109
+00:07:28.100 --> 00:07:32.360
+eles disponibilizam aqui a sua respectiva variável dentro de directory,
+
+110
+00:07:32.480 --> 00:07:34.300
+é por isso que nós conseguimos referenciar aqui,
+
+111
+00:07:34.400 --> 00:07:38.640
+então nós teremos primeiro sendo executado para cluster,
+
+112
+00:07:38.740 --> 00:07:40.400
+depois para CRDs, depois para manifest,
+
+113
+00:07:40.880 --> 00:07:43.900
+e observe também que nós temos um max paralelo,
+
+114
+00:07:43.900 --> 00:07:47.040
+porque por default esses jobs são executados de forma paralela,
+
+115
+00:07:47.460 --> 00:07:51.760
+porém nós não queremos que isso aconteça, nós não podemos permitir que isso aconteça,
+
+116
+00:07:51.840 --> 00:07:56.680
+porque nós precisamos que sejam executados de forma sequencial todos esses jobs.
+
+117
+00:07:56.680 --> 00:08:04.000
+Então nós colocamos aqui que o max paralelo, a quantidade máxima de paralelismo que nós teremos é igual a 1,
+
+118
+00:08:04.040 --> 00:08:07.460
+e dessa forma nós temos os nossos jobs sendo executados de forma sequencial.
+
+119
+00:08:08.360 --> 00:08:10.940
+Beleza? Nós temos aqui o formato, é importante que você verifique
+
+120
+00:08:10.940 --> 00:08:12.840
+se os seus arquivos estão formatados corretamente,
+
+121
+00:08:13.000 --> 00:08:15.420
+caso contrário você terá um erro aqui nesse step.
+
+122
+00:08:16.180 --> 00:08:20.260
+Nós teremos aqui o plan e por fim teremos o nosso apply.
+
+123
+00:08:20.560 --> 00:08:21.800
+E é basicamente isso.
+
+124
+00:08:28.000 --> 00:08:28.320
+Esse daqui é o nosso arquivo gcp.eml com a definição do nosso workflow.
+
+125
+00:08:33.100 --> 00:08:33.720
+Existem algumas alterações que na verdade eu vou precisar executar aqui dentro do nosso projeto,
+
+126
+00:08:40.240 --> 00:08:44.020
+que é na parte de manifestos, já que nós teremos um probleminha caso a gente não coloque esse computed fields para alguns dos nossos manifestos.
+
+127
+00:08:44.220 --> 00:08:47.720
+O primeiro deles é para o nosso banco de dados.
+
+128
+00:08:47.980 --> 00:08:48.980
+Então, deixa eu verificar aqui.
+
+129
+00:08:49.400 --> 00:08:51.340
+É o manifesto Kubernetes Manifest DB,
+
+130
+00:08:52.000 --> 00:08:55.600
+onde nós vamos precisar adicionar esse computed fields.
+
+131
+00:08:56.320 --> 00:08:57.220
+Vamos colocar aqui.
+
+132
+00:08:57.760 --> 00:09:01.140
+Pelo seguinte, sempre que nós estamos trabalhando no modo autopilot,
+
+133
+00:09:01.500 --> 00:09:05.820
+automaticamente o GKE adiciona ao template,
+
+134
+00:09:06.020 --> 00:09:12.220
+adiciona ao nosso manifesto, na parte de resources, requests e limits,
+
+135
+00:09:12.860 --> 00:09:15.040
+também a parte de ephemeral storage.
+
+136
+00:09:15.220 --> 00:09:18.320
+E nós não colocamos isso ali no nosso arquivo em email,
+
+137
+00:09:18.640 --> 00:09:20.040
+por isso dá essa divergência.
+
+138
+00:09:20.180 --> 00:09:27.560
+Após o deploy, o provider do Kubernetes tenta comparar o que subiu com o nosso manifesto inicial
+
+139
+00:09:27.560 --> 00:09:33.060
+e ele verifica ali que existe o ephemeral storage que foi adicionado depois, então ele acaba dando erro.
+
+140
+00:09:33.560 --> 00:09:38.080
+Colocando esse computed fields spec.template spec, ele vai ignorar.
+
+141
+00:09:38.180 --> 00:09:47.380
+Então independente do que estiver dentro da especificação, ele vai concluir ali que foi feito de pó e com sucesso desde que
+
+142
+00:09:47.380 --> 00:09:53.680
+status ready réplicas seja igual a um tá sempre respeitando as condições aqui do nosso o e a
+
+143
+00:09:53.680 --> 00:10:00.280
+mesma coisa também para o nosso admin tá então vamos aqui para o admin catalogo nosso beck
+
+144
+00:10:00.280 --> 00:10:06.160
+and nós vamos colocar aqui também esse com que, beleza? temos aqui o nosso service
+
+145
+00:10:06.160 --> 00:10:07.960
+temos a parte do fonte, vamos comentar
+
+146
+00:10:07.960 --> 00:10:09.880
+essa parte aqui, eu havia comentado mas
+
+147
+00:10:09.880 --> 00:10:11.940
+depois eu acabei removendo, agora eu vou
+
+148
+00:10:11.940 --> 00:10:13.880
+comentar novamente
+
+149
+00:10:13.880 --> 00:10:16.060
+e eu acho que agora sim nós conseguimos
+
+150
+00:10:16.060 --> 00:10:18.260
+aqui executar o nosso teste
+
+151
+00:10:18.260 --> 00:10:19.520
+então nós vamos subir
+
+152
+00:10:19.520 --> 00:10:21.000
+essa
+
+153
+00:10:21.000 --> 00:10:24.120
+essa parte, vamos colocar aqui
+
+154
+00:10:24.120 --> 00:10:26.900
+estamos na aula, se eu não me engano, na aula 7,
+
+155
+00:10:27.580 --> 00:10:33.520
+e nós iremos então colocar aqui o commit como sendo create workflow.
+
+156
+00:10:34.540 --> 00:10:39.140
+Vamos adicionar todas essas alterações, vamos dar aqui um commit,
+
+157
+00:10:39.800 --> 00:10:45.100
+vamos subir aqui as nossas alterações, e agora nós vamos navegar até
+
+158
+00:10:45.100 --> 00:10:48.160
+actions dentro do
+
+159
+00:10:48.160 --> 00:10:49.280
+nosso repositório.
+
+160
+00:10:50.140 --> 00:10:51.160
+Temos aqui já
+
+161
+00:10:51.160 --> 00:10:53.880
+o nosso workflow sendo
+
+162
+00:10:53.880 --> 00:10:55.900
+executado e agora basta nós
+
+163
+00:10:55.900 --> 00:10:57.860
+aguardarmos. Nós temos aqui já os três
+
+164
+00:10:57.860 --> 00:11:00.160
+jobs que estão
+
+165
+00:11:00.160 --> 00:11:02.160
+sendo executados. Na verdade somente o primeiro está sendo
+
+166
+00:11:02.160 --> 00:11:03.840
+executado. Uma vez que ele termine
+
+167
+00:11:03.840 --> 00:11:07.520
+o segundo será executado e então o terceiro, tá bom?
+
+168
+00:11:07.520 --> 00:11:16.620
+Então eu vou pausar a aula aqui e quando eu tiver algum erro ou então quando finalizar a execução com sucesso, eu volto e mostro para vocês e nós já temos aqui um erro, tá?
+
+169
+00:11:17.140 --> 00:11:21.920
+Então deixa eu verificar aqui o que está acontecendo.
+
+170
+00:11:33.140 --> 00:11:40.280
+está acontecendo a nós não temos permissão neste usuário beleza bom deixa eu verificar aqui se eu esqueci de adicionar se eu esqueci de adicionar a roll as permissões é esse a esse usuário tá
+
+171
+00:11:51.980 --> 00:12:01.880
+deixa eu verificar aqui na parte de IAM, terraform, está como owner, nós não deveríamos ter nenhum problema aqui, deixa eu entender aqui o que pode estar acontecendo, cluster location, ah sim, o meu cluster name aqui eu coloquei com o nome correto,
+
+172
+00:12:01.880 --> 00:12:02.000
+eu coloquei um nome correto,
+
+173
+00:12:04.040 --> 00:12:06.200
+mantive o mesmo nome que nós havíamos definido ali para o AKS
+
+174
+00:12:06.200 --> 00:12:08.060
+e nós precisamos alterar, eu vou colocar
+
+175
+00:12:08.060 --> 00:12:10.240
+aqui como sendo FC3
+
+176
+00:12:10.240 --> 00:12:11.820
+porque em outros lugares nós estamos
+
+177
+00:12:11.820 --> 00:12:14.340
+referenciando como sendo FC3.
+
+178
+00:12:14.420 --> 00:12:15.940
+Deixa eu verificar aqui, beleza,
+
+179
+00:12:16.120 --> 00:12:16.820
+cluster,
+
+180
+00:12:18.560 --> 00:12:20.400
+não sei exatamente se vai ser isto,
+
+181
+00:12:21.800 --> 00:12:22.180
+não entendi
+
+182
+00:12:22.180 --> 00:12:23.900
+muito bem aqui o que aconteceu, mas eu
+
+183
+00:12:23.900 --> 00:12:25.300
+excluí o meu usuário,
+
+184
+00:12:25.460 --> 00:12:28.100
+meu service account anterior, que eu havia criado anteriormente,
+
+185
+00:12:28.560 --> 00:12:32.620
+criei um outro service account com o nome de terraform-fc3,
+
+186
+00:12:33.300 --> 00:12:42.280
+criei ali a nossa key, fiz o download, alterei o secret gcp credentials com essas novas credenciais,
+
+187
+00:12:42.840 --> 00:12:44.360
+e agora sim eu não tive nenhum problema, tá?
+
+188
+00:12:44.740 --> 00:13:05.060
+Imagino que seja alguma coisa relacionada a cache, uma vez que eu tinha um service principal com o mesmo nome anteriormente, que eu havia acabado de excluir para mostrar aqui todo o processo de criação do service account e assim por diante, então talvez houve algum cache ali dessa chave de alguma forma e a autenticação não aconteceu com sucesso, tá bom?
+
+189
+00:13:05.380 --> 00:13:07.200
+Mas agora criando esse novo usuário,
+
+190
+00:13:07.600 --> 00:13:08.420
+eu não tive nenhum problema,
+
+191
+00:13:08.560 --> 00:13:11.320
+então seguindo os mesmos passos que eu já mostrei para vocês,
+
+192
+00:13:11.760 --> 00:13:14.140
+vocês com certeza não terão também nenhum problema
+
+193
+00:13:14.140 --> 00:13:16.560
+e é possível observar aqui que o nosso cluster
+
+194
+00:13:16.560 --> 00:13:18.480
+já está sendo criado, tá bom?
+
+195
+00:13:19.000 --> 00:13:21.260
+Quando todos os nossos jobs finalizarem,
+
+196
+00:13:21.680 --> 00:13:24.460
+eu volto novamente para mostrar para vocês o resultado.
+
+197
+00:13:26.320 --> 00:13:27.960
+Acabei de ter um erro aqui no nosso
+
+198
+00:13:27.960 --> 00:13:29.640
+último job, no job de
+
+199
+00:13:29.640 --> 00:13:32.060
+manifestos, justamente na parte
+
+200
+00:13:32.060 --> 00:13:34.060
+de formatação. Eu pensei que eu havia formatado
+
+201
+00:13:34.060 --> 00:13:35.520
+anteriormente, mas
+
+202
+00:13:35.520 --> 00:13:37.900
+não havia formatado. Então, se
+
+203
+00:13:37.900 --> 00:13:39.940
+nós voltarmos aqui, é bom que eu já mostro
+
+204
+00:13:39.940 --> 00:13:41.980
+para vocês como nós
+
+205
+00:13:41.980 --> 00:13:45.040
+executamos o comando de formataçãoatação acredito que eu não tenha mostrado
+
+206
+00:13:45.040 --> 00:13:54.640
+aqui nessa sessão ainda nós iremos então aqui dentro de gcp terraforme manifesto ou dar o
+
+207
+00:13:54.640 --> 00:14:05.280
+terraforme fmt beleza nós temos aqui o nosso arquivo main.tf já ajustado, tá? Então nós vamos agora colocar aqui fixformat,
+
+208
+00:14:06.880 --> 00:14:08.140
+beleza, vamos fazer
+
+209
+00:14:08.140 --> 00:14:10.220
+o commit, vamos subir aqui
+
+210
+00:14:10.220 --> 00:14:11.840
+a nossa alteração
+
+211
+00:14:11.840 --> 00:14:13.960
+e agora o nosso job
+
+212
+00:14:13.960 --> 00:14:15.760
+começará a rodar aqui novamente, tá?
+
+213
+00:14:15.920 --> 00:14:16.840
+O nosso workflow,
+
+214
+00:14:17.980 --> 00:14:20.140
+vamos verificar aqui, beleza,
+
+215
+00:14:20.640 --> 00:14:22.160
+e agora vai ser um pouquinho mais
+
+216
+00:14:22.160 --> 00:14:23.900
+rápido, porque ele simplesmente vai verificar
+
+217
+00:14:23.900 --> 00:14:33.420
+que o nosso cluster já está ok, o nosso modo de CRD já está ok também, e logo em seguida ele já vai executar o módulo de manifestos, tá?
+
+218
+00:14:46.340 --> 00:14:53.220
+aqui o WrappedMQ, porém já deu para entender que o nosso workflow está funcionando, então ele fez a aplicação aqui dos manifestos, subiu o nosso banco de dados, já estava subindo também o Keycloak, o Keycloak Import,
+
+219
+00:14:53.220 --> 00:15:00.340
+porém ele deu aqui um timeout no WrappedMQ, provavelmente se nós tentássemos novamente, ele já concluiria
+
+220
+00:15:00.340 --> 00:15:05.840
+aqui o deploy com sucesso, tá? Inclusive, como nós temos o nosso
+
+221
+00:15:05.840 --> 00:15:07.500
+o nosso state
+
+222
+00:15:07.500 --> 00:15:09.700
+de forma remota, nós estamos trabalhando com
+
+223
+00:15:09.700 --> 00:15:11.400
+back-end remoto,
+
+224
+00:15:11.880 --> 00:15:13.940
+nós conseguimos aqui fazer o
+
+225
+00:15:13.940 --> 00:15:15.840
+seguinte, tá? Nós vamos executar
+
+226
+00:15:15.840 --> 00:15:17.940
+um comando para obter as credenciais
+
+227
+00:15:17.940 --> 00:15:19.380
+que é aquele gcloud
+
+228
+00:15:19.380 --> 00:15:21.380
+container clusters
+
+229
+00:15:21.380 --> 00:15:24.100
+get credentials
+
+230
+00:15:24.100 --> 00:15:25.060
+credentials e aqui nós passamos o nome do nosso cluster fc3 location container clusters, get credentials,
+
+231
+00:15:25.620 --> 00:15:26.040
+credentials,
+
+232
+00:15:27.700 --> 00:15:27.800
+e aqui nós passamos o nome do nosso cluster,
+
+233
+00:15:29.540 --> 00:15:31.240
+fc3, location igual ao s, centro,
+
+234
+00:15:31.980 --> 00:15:33.860
+1, opa, esqueci
+
+235
+00:15:33.860 --> 00:15:34.940
+aqui de colocar 1, né,
+
+236
+00:15:36.000 --> 00:15:37.740
+beleza, agora deixa eu colocar aqui 1
+
+237
+00:15:37.740 --> 00:15:39.860
+para verificar se nós encontramos, e perfeito,
+
+238
+00:15:39.960 --> 00:15:41.440
+o nosso kubectl config foi atualizado,
+
+239
+00:15:41.780 --> 00:15:43.000
+e agora nós podemos aqui
+
+240
+00:15:43.000 --> 00:15:45.840
+fazer o seguinte, kubectl get all, menos code atualizado, e agora nós podemos aqui fazer o seguinte, QBCTL
+
+241
+00:15:45.840 --> 00:15:47.820
+getAll menos
+
+242
+00:15:47.820 --> 00:15:49.940
+CodeFlix, e nós
+
+243
+00:15:49.940 --> 00:15:51.940
+veremos os pods que já subiram,
+
+244
+00:15:52.020 --> 00:15:53.880
+nós veremos aqui o que
+
+245
+00:15:53.880 --> 00:15:55.700
+já foi concluído, temos aqui o QClone,
+
+246
+00:15:55.820 --> 00:15:57.360
+temos o MySQL, agora nós temos
+
+247
+00:15:57.360 --> 00:15:59.860
+o WrappedMQ, que
+
+248
+00:15:59.860 --> 00:16:02.220
+de fato já está rodando, o CodeFlix
+
+249
+00:16:02.220 --> 00:16:04.120
+aqui já foi
+
+250
+00:16:04.120 --> 00:16:06.320
+importado, o nosso Realm o CodeFlix aqui já foi importado, né, o nosso
+
+251
+00:16:06.320 --> 00:16:08.280
+Realm do CodeFlix já foi importado
+
+252
+00:16:08.280 --> 00:16:10.520
+lá no Keycloak, então nós verificamos
+
+253
+00:16:10.520 --> 00:16:12.320
+que o nosso workflow está funcionando
+
+254
+00:16:12.320 --> 00:16:14.380
+sem nenhum problema, tá? É claro que
+
+255
+00:16:14.380 --> 00:16:16.380
+idealmente nós aumentaríamos aquele
+
+256
+00:16:16.380 --> 00:16:18.340
+timeout, porque nós estamos trabalhando ali
+
+257
+00:16:18.340 --> 00:16:20.520
+com o modo autopilot, com aquela limitação
+
+258
+00:16:20.520 --> 00:16:21.820
+de
+
+259
+00:16:21.820 --> 00:16:24.340
+VCPUs que eu tenho aqui na minha conta,
+
+260
+00:16:29.240 --> 00:16:29.780
+então é por isso que nós temos ali esse deployment acontecendo de uma forma um pouco mais lenta.
+
+261
+00:16:39.940 --> 00:16:40.000
+Bom, novamente, como nós temos o backend remoto, nós podemos inclusive fazer o seguinte, nós vamos até manifestos e nós podemos excluir,
+
+262
+00:16:50.600 --> 00:16:50.720
+nós podemos destruir a nossa infraestrutura aqui mesmo através do nosso projeto local. Então, nós vamos executar terraform, destroy e vamos colocar um altaprove aqui,
+
+263
+00:16:54.600 --> 00:16:55.040
+simplesmente para que ele não solicite a confirmação.
+
+264
+00:17:01.820 --> 00:17:04.600
+Ele vai fazer o refresh state, consultando o state lá no GCS, beleza? Ele está verificando aqui aquilo que subiu, aquilo que ainda não subiu,
+
+265
+00:17:05.020 --> 00:17:08.020
+e ele vai destruir aquilo que nós já subimos, tá?
+
+266
+00:17:08.460 --> 00:17:12.580
+E o processo é esse, vamos fazer isso para o Manifest, faremos isso também para o CRDs,
+
+267
+00:17:12.840 --> 00:17:16.500
+e por fim, para o módulo de cluster, para destruir a nossa infraestrutura,
+
+268
+00:17:16.500 --> 00:17:20.860
+e nós não termos nada lá consumindo recursos de forma desnecessária.
+
+269
+00:17:25.880 --> 00:17:28.100
+E dessa forma, nós finalizamos aqui a nossa sessão sobre o GCP. Eu espero que
+
+270
+00:17:28.100 --> 00:17:30.060
+você tenha gostado, eu espero que você tenha aprendido.
+
+271
+00:17:30.720 --> 00:17:31.720
+Todo o código fonte
+
+272
+00:17:31.720 --> 00:17:34.220
+estará disponível lá no nosso
+
+273
+00:17:34.220 --> 00:17:36.320
+repositório e você pode consultar
+
+274
+00:17:36.320 --> 00:17:38.460
+a qualquer momento. Vejo você
+
+275
+00:17:38.460 --> 00:17:40.160
+na nossa próxima sessão
+
+276
+00:17:40.160 --> 00:17:41.560
+ou no nosso próximo curso.
+

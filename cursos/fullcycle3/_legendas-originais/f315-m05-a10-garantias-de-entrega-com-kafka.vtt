@@ -1,0 +1,518 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.400
+Bom pessoal, no nosso vídeo anterior a gente falou bastante sobre garantias de entrega
+
+2
+00:00:07.400 --> 00:00:10.520
+utilizando políticas de retry.
+
+3
+00:00:10.520 --> 00:00:14.880
+Aqui eu quero dar um exemplo sobre garantias de entrega quando você está trabalhando
+
+4
+00:00:14.880 --> 00:00:16.280
+com um broker.
+
+5
+00:00:16.280 --> 00:00:23.400
+Nesse caso aqui é o Kafka, mas você vai ver que muitos trabalham de forma muito parecida.
+
+6
+00:00:23.400 --> 00:00:29.360
+E o que eu estou querendo trazer aqui não é necessariamente o comportamento do Kafka,
+
+7
+00:00:29.360 --> 00:00:36.840
+mas sim o quão longe vai a possibilidade de você garantir a entrega de uma informação.
+
+8
+00:00:36.840 --> 00:00:38.720
+E o porquê que eu estou dizendo isso?
+
+9
+00:00:38.720 --> 00:00:44.320
+Lembra que eu estava falando aqui com você sobre comunicação assíncrona e como a comunicação
+
+10
+00:00:44.320 --> 00:00:50.800
+assíncrona nos ajuda a conseguir lidar com mais informações do que a gente pode porque
+
+11
+00:00:50.800 --> 00:00:55.640
+você tem um message broker que aguarda essas requisições?
+
+12
+00:00:55.640 --> 00:01:01.400
+Então quando a gente está falando de resiliência, a gente está falando de algo que é o seguinte,
+
+13
+00:01:01.400 --> 00:01:06.160
+como que eu consigo garantir que eu não vou perder informação e que essas informações
+
+14
+00:01:06.160 --> 00:01:11.080
+não vão ser perdidas e que isso aí vai ser processado e tudo mais?
+
+15
+00:01:11.080 --> 00:01:14.080
+Uma dessas formas é a garantia de entrega.
+
+16
+00:01:14.080 --> 00:01:15.080
+Por quê?
+
+17
+00:01:15.080 --> 00:01:20.080
+Hoje em dia a gente vai trabalhar com um message broker, ou seja, um sistema que armazena essas
+
+18
+00:01:20.080 --> 00:01:27.360
+nossas soluções e que depois essas requisições vão ser lidas em outros sistemas.
+
+19
+00:01:27.360 --> 00:01:39.140
+E aí nesse caso a gente tem que pensar no seguinte, como que eu tenho a certeza de que
+
+20
+00:01:39.140 --> 00:01:46.400
+a informação que eu estou mandando para o Kafka, para um RabbitMQ, para um SQS, essas
+
+21
+00:01:46.400 --> 00:01:49.840
+informações estão chegando lá.
+
+22
+00:01:49.840 --> 00:01:54.920
+Como que eu tenho certeza que essa informação que eu mandei, ela não vai ser perdida no
+
+23
+00:01:54.920 --> 00:01:57.400
+meio do caminho?
+
+24
+00:01:57.400 --> 00:02:02.480
+Normalmente eu gosto de brincar que cada transação que eu envio é uma transação de um milhão
+
+25
+00:02:02.480 --> 00:02:06.120
+de dólares e que você não pode perder de forma alguma.
+
+26
+00:02:06.120 --> 00:02:09.160
+Então como que a gente consegue fazer com isso?
+
+27
+00:02:09.160 --> 00:02:13.600
+Eu vou dar um exemplo aqui de garantia de entrega, como o Kafka funciona, se você não
+
+28
+00:02:13.600 --> 00:02:17.880
+sabe o que é o Kafka, como é que ele funciona ou qualquer coisa desse tipo, não tem problema
+
+29
+00:02:17.880 --> 00:02:24.880
+nenhum, eu só quero que você entenda a ideia por trás de resiliência e como tudo
+
+30
+00:02:24.880 --> 00:02:28.840
+tem um lado bom e um lado não tão bom, tá bom?
+
+31
+00:02:28.840 --> 00:02:33.200
+Então vamos ao seguinte, só para você entender um ponto importante, partindo do princípio
+
+32
+00:02:33.200 --> 00:02:35.680
+que você não sabe nada de Apache Kafka.
+
+33
+00:02:35.680 --> 00:02:40.920
+O que que acontece, quando eu vou mandar uma mensagem e essa mensagem vai ser processada
+
+34
+00:02:40.920 --> 00:02:45.960
+depois por um outro sistema, eu vou mandar esse sistema para um broker, um broker é
+
+35
+00:02:45.960 --> 00:02:50.240
+um sistema que armazena a minha mensagem para que o outro sistema pegue essa mensagem
+
+36
+00:02:50.240 --> 00:02:52.640
+depois, legal?
+
+37
+00:02:52.640 --> 00:02:57.080
+O grande ponto é que quando a gente está falando de alta disponibilidade, você forma
+
+38
+00:02:57.080 --> 00:03:00.800
+um cluster, um cluster é um conjunto de brokers, tá?
+
+39
+00:03:00.800 --> 00:03:05.040
+Então nesse caso aqui, falando por exemplo do Kafka, eu tenho três brokers aí, broker
+
+40
+00:03:05.040 --> 00:03:08.200
+A, broker B, broker C, legal?
+
+41
+00:03:08.200 --> 00:03:14.360
+E o que que acontece, eu vou mandar essa mensagem e essa mensagem vai cair num broker, tá?
+
+42
+00:03:14.360 --> 00:03:19.520
+E aí o que que acontece, a gente vai ter um broker aí chamado de líder, esse líder
+
+43
+00:03:19.520 --> 00:03:24.600
+vai ser o broker que realmente ele vai receber a mensagem, legal?
+
+44
+00:03:24.600 --> 00:03:29.480
+E aí eu tenho alguns pontos em relação a garantia de entrega, então vamos imaginar
+
+45
+00:03:29.480 --> 00:03:34.360
+o seguinte, olha só que interessante, eu vou mandar uma mensagem, tá?
+
+46
+00:03:34.360 --> 00:03:39.120
+E essa mensagem vai cair no broker líder, e aí adivinha só o que eu vou falar, eu
+
+47
+00:03:39.120 --> 00:03:43.760
+vou falar para ele o seguinte, ó meu amigo, eu não quero saber de garantia de entrega
+
+48
+00:03:43.760 --> 00:03:51.200
+nada, espero que você tenha recebido a mensagem e fui, é isso que ele faz.
+
+49
+00:03:51.200 --> 00:03:56.800
+Wesley, por que que alguém não gostaria de receber a confirmação de entrega?
+
+50
+00:03:56.800 --> 00:04:03.920
+Normalmente isso aí acontece por quão importante é a mensagem, né?
+
+51
+00:04:03.920 --> 00:04:08.320
+Eu vou dar um exemplo, eu acho que todo mundo algum dia já usou o correio, e às vezes
+
+52
+00:04:08.320 --> 00:04:13.440
+você vai mandar uma cartinha, alguma coisa não tão importante, e você manda a mensagem
+
+53
+00:04:13.440 --> 00:04:19.320
+e espera que o correio entregue, mas como que você tem certeza que o correio entregou?
+
+54
+00:04:19.320 --> 00:04:24.800
+Aí se você pagar um pouquinho mais caro, você tem uma parada chamada de garantia de
+
+55
+00:04:24.800 --> 00:04:29.800
+recebimento, que o correio vai lá e fala, olha, recebi mesmo a mensagem e toda aquela
+
+56
+00:04:29.800 --> 00:04:30.800
+parada.
+
+57
+00:04:30.800 --> 00:04:33.840
+Então o que que acontece ali?
+
+58
+00:04:33.840 --> 00:04:38.440
+Quando eu vou enviar uma mensagem, eu tenho a opção de não querer garantia de entrega,
+
+59
+00:04:38.440 --> 00:04:39.440
+tá?
+
+60
+00:04:39.440 --> 00:04:44.760
+Vamos imaginar o seguinte, a gente tá ali com o Uber, né, e a cada momento, a cada
+
+61
+00:04:44.760 --> 00:04:51.920
+segundo vai mostrando a posição que tá o motorista e o passageiro, né?
+
+62
+00:04:51.920 --> 00:04:56.920
+A minha pergunta que fica é, o que que acontece se eu perder algumas dessas posições?
+
+63
+00:04:56.920 --> 00:05:01.320
+Você acha que vai ser um problema gravíssimo no negócio?
+
+64
+00:05:01.320 --> 00:05:06.280
+Eu acredito que não, não sei como é que o Uber funciona, mas eu acredito que não,
+
+65
+00:05:06.280 --> 00:05:07.520
+tá?
+
+66
+00:05:07.520 --> 00:05:14.960
+Então eu posso fazer o seguinte, eu vou mandar o quanto mais possível posições que eu
+
+67
+00:05:14.960 --> 00:05:19.960
+possa, e se eu perder um pouco de posição, não tem problema, o importante é eu mandar
+
+68
+00:05:19.960 --> 00:05:22.520
+o máximo possível.
+
+69
+00:05:22.520 --> 00:05:28.420
+Como eu não tô pedindo, né, como eu não tô pedindo confirmação, esse cara ele fica
+
+70
+00:05:28.420 --> 00:05:33.220
+mais rápido porque ele só fica recebendo e não fica mandando a confirmação que ele
+
+71
+00:05:33.220 --> 00:05:34.220
+recebeu.
+
+72
+00:05:34.220 --> 00:05:40.020
+Então toda vez que você não pede garantia de entrega, você ganha velocidade pra entregar,
+
+73
+00:05:40.020 --> 00:05:42.900
+porém pode ser que você perca uma mensagem ou outra.
+
+74
+00:05:42.900 --> 00:05:50.700
+Isso é chamado de fire and forget, ou seja, você dispara e esquece e torce pra que a
+
+75
+00:05:50.700 --> 00:05:52.460
+mensagem tenha chegado.
+
+76
+00:05:52.460 --> 00:05:58.300
+Porém, existem alguns casos que a coisa não pode ficar necessariamente dessa forma.
+
+77
+00:05:59.180 --> 00:06:05.380
+Eu envio, mas eu quero ter certeza que o broker recebeu porque, sei lá, eu tô mandando,
+
+78
+00:06:05.380 --> 00:06:11.660
+sei lá, um real, e eu não quero perder ali esse um real, eu quero ter uma certeza pelo
+
+79
+00:06:11.660 --> 00:06:15.540
+menos que o cara ali, o líder, recebeu a mensagem.
+
+80
+00:06:15.540 --> 00:06:17.140
+Então o que que acontece?
+
+81
+00:06:17.140 --> 00:06:23.020
+Eu mando a mensagem e o líder fala, olha, eu tô dando um EC1, ou seja, olha, quando
+
+82
+00:06:23.020 --> 00:06:28.540
+eu receber a mensagem, eu retorno pra você falando, oh Wesley, recebi um real aqui.
+
+83
+00:06:28.540 --> 00:06:31.780
+E daí você fala, ufa, esse cara recebeu.
+
+84
+00:06:31.780 --> 00:06:32.780
+Legal?
+
+85
+00:06:32.780 --> 00:06:39.060
+Porém, galera, a vida é uma caixinha de surpresas.
+
+86
+00:06:39.060 --> 00:06:41.740
+E o porquê que eu tô dizendo isso?
+
+87
+00:06:41.740 --> 00:06:46.260
+Vamos imaginar o seguinte, eu tenho três brokers e essas informações nesses brokers
+
+88
+00:06:46.260 --> 00:06:48.940
+elas ficam replicadas, tá?
+
+89
+00:06:48.940 --> 00:06:52.700
+Por caso um broker caia, um outro pode assumir.
+
+90
+00:06:53.380 --> 00:06:58.980
+Agora, olha só que interessante, vamos imaginar que eu mandei a requisição pro broker A,
+
+91
+00:06:58.980 --> 00:07:06.260
+o broker A respondeu pra mim, Wesley, recebi, você fala, tô tranquilo, mas logo em seguida
+
+92
+00:07:06.260 --> 00:07:13.380
+que ele falou que ele respondeu, a máquina cai, queimou o HD, aconteceu qualquer coisa
+
+93
+00:07:13.380 --> 00:07:14.380
+desse tipo.
+
+94
+00:07:14.380 --> 00:07:16.860
+Adivinha o que aconteceu?
+
+95
+00:07:16.860 --> 00:07:24.220
+Eu Wesley, vou ficar pensando que a mensagem chegou, mas como a mensagem estava apenas
+
+96
+00:07:24.220 --> 00:07:30.100
+no broker A, e esse broker caiu, eu perdi a mensagem.
+
+97
+00:07:30.100 --> 00:07:36.660
+Ou seja, por alguns momentos, a mensagem, ela não teve alta disponibilidade.
+
+98
+00:07:36.660 --> 00:07:43.380
+E quando a gente não tem alta disponibilidade, pode ser que eu perca alguma mensagem.
+
+99
+00:07:43.380 --> 00:07:44.380
+Legal?
+
+100
+00:07:44.700 --> 00:07:53.100
+Agora, existe uma outra forma que a gente fala, que é o AEC-1OUEC-OU, o que que isso
+
+101
+00:07:53.100 --> 00:07:54.100
+significa?
+
+102
+00:07:54.100 --> 00:08:00.820
+Significa o seguinte, eu mando a mensagem, o broker A fala que recebe, mas antes dele
+
+103
+00:08:00.820 --> 00:08:08.340
+me retornar que recebe, ele manda essa mensagem pro broker B, ele manda a mensagem pro broker
+
+104
+00:08:08.340 --> 00:08:16.540
+C, aí o broker C e o broker B falam que recebeu, que os três brokers agora têm essa
+
+105
+00:08:16.540 --> 00:08:23.860
+mensagem replicada, e aí ele retorna pra mim falando, Wesley, não apenas eu recebi,
+
+106
+00:08:23.860 --> 00:08:28.220
+mas essa mensagem, ela já está sincronizada nos outros brokers.
+
+107
+00:08:28.220 --> 00:08:34.740
+Aí eu fico feliz, porque eu tenho certeza que todo mundo tem, e mesmo que um desses
+
+108
+00:08:34.740 --> 00:08:39.940
+brokers caia, eu sei que os outros ainda têm a minha mensagem.
+
+109
+00:08:39.940 --> 00:08:45.940
+Então galera, olha só, o grande trade-off aí, ou seja, nada é de graça, né?
+
+110
+00:08:45.940 --> 00:08:51.900
+Se eu quero ter alta velocidade de mandar as mensagens, eu vou querer o AEC-0, mas eu
+
+111
+00:08:51.900 --> 00:08:53.140
+posso perder.
+
+112
+00:08:53.140 --> 00:08:58.220
+Se eu quero moderado, eu mando com AEC-1, ou seja, confirmação do líder.
+
+113
+00:08:58.220 --> 00:09:08.980
+E se eu quiser receber, ter menos velocidade, mas mais garantia, eu trabalho com AEC-0.
+
+114
+00:09:08.980 --> 00:09:12.540
+Então olha só que interessante galera, isso não é só pro Kafka, o que eu estou querendo
+
+115
+00:09:12.540 --> 00:09:20.500
+dizer aqui, é que pra você ter uma noção do nível que as coisas chegam em relação
+
+116
+00:09:20.500 --> 00:09:24.860
+à garantia, quando a gente está trabalhando de forma assíncrona.
+
+117
+00:09:25.100 --> 00:09:29.500
+Porque não é só mandar mensagem, você tem que ter um grau e entender com nível
+
+118
+00:09:29.500 --> 00:09:34.540
+de profundidade o message broker que você está trabalhando, pra você garantir realmente
+
+119
+00:09:34.540 --> 00:09:36.260
+que a sua mensagem está chegando.
+
+120
+00:09:36.260 --> 00:09:40.500
+Como eu disse, imagina uma transação de um milhão de dólares que você não pode
+
+121
+00:09:40.500 --> 00:09:46.660
+perder, você iria usar AEC-0 ou AEC-1?
+
+122
+00:09:46.660 --> 00:09:50.460
+Então esse aí é o ponto que eu quero que você entenda.
+
+123
+00:09:50.460 --> 00:09:54.820
+E lembre-se, eu não estou falando isso por conta do Kafka, esse é o exemplo do Kafka,
+
+124
+00:09:54.820 --> 00:09:57.980
+existem outros sistemas que trabalham de forma similar.
+
+125
+00:09:57.980 --> 00:10:02.060
+Mas o grande ponto que está aqui é, se você quer garantir resiliência, você tem que
+
+126
+00:10:02.060 --> 00:10:09.500
+entender e ver o custo-benefício dessa resiliência, tanto em relação à performance, quanto
+
+127
+00:10:09.500 --> 00:10:12.060
+à segurança dos dados que você vai tendo.
+
+128
+00:10:12.060 --> 00:10:13.060
+Maravilha?
+
+129
+00:10:13.060 --> 00:10:14.700
+Um grande abraço e é isso aí!
+

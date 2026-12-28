@@ -1,0 +1,346 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.520
+Olá, sejam todos muito bem-vindos a mais uma aula. E na hora de hoje a gente vai
+
+2
+00:00:05.520 --> 00:00:10.600
+terminar as configurações dos bins que a gente vai usar para se conectar com o
+
+3
+00:00:10.600 --> 00:00:16.400
+storage do Google e revisar o que a gente fez também, né, pra caso você não
+
+4
+00:00:16.400 --> 00:00:22.840
+entendeu muito bem, agora é a hora. Então, abrindo aqui a linha de project, né, temos
+
+5
+00:00:22.840 --> 00:00:27.200
+aqui nossos sub-módulos dentro de infraestrutura, no package principal a
+
+6
+00:00:27.200 --> 00:00:33.320
+gente criou dois arquivinhos de properties e criamos também uma classe
+
+7
+00:00:33.320 --> 00:00:40.720
+de configuração que, no momento, só está configurando o property.
+
+8
+00:00:40.720 --> 00:00:45.920
+Ponto 1, que eu vou explicar aqui agora, mas eu também vou explicar quando fizeram
+
+9
+00:00:45.920 --> 00:00:52.040
+o outro exemplo, tá, mas neste exemplo daqui eu coloquei o configuration
+
+10
+00:00:52.040 --> 00:01:00.000
+com properties na declaração do bin desta forma aqui, tá, ou seja, eu configurei
+
+11
+00:01:00.000 --> 00:01:06.800
+qual a property que será feita o bind na hora de declarar e instanciar o bin.
+
+12
+00:01:06.800 --> 00:01:12.040
+Uma outra maneira de fazer isso é colocar este cara aqui direto aqui
+
+13
+00:01:12.040 --> 00:01:16.200
+dentro. Então, eu posso colocar ele aqui, colocar
+
+14
+00:01:16.200 --> 00:01:22.880
+arroba component e aí eu nem precisaria declarar esse cara aqui, por exemplo, que
+
+15
+00:01:22.880 --> 00:01:29.120
+ele vai estar declarado direto aqui na classe. É possível fazer isso também, e aí
+
+16
+00:01:29.120 --> 00:01:35.400
+tem os trade-offs, né, fazer aqui direto na classe tem uma vantagem de que, ao
+
+17
+00:01:35.400 --> 00:01:42.400
+entrar na classe de properties, fica mais claro o que é feito o bind, né, mas tem a
+
+18
+00:01:42.440 --> 00:01:48.920
+desvantagem que essa classe fica 100% acoplada àquele bind. Então, se eu quiser,
+
+19
+00:01:48.920 --> 00:01:53.440
+por exemplo, conectar com duas contas diferentes da Google Cloud, eu precisaria
+
+20
+00:01:53.440 --> 00:01:58.480
+duplicar essa classe e colocar um outro nome, o que não é muito legal.
+
+21
+00:01:58.480 --> 00:02:02.800
+Então, para estes casos, onde existe a possibilidade de eu ter um segundo
+
+22
+00:02:02.800 --> 00:02:09.720
+cara, eu prefiro já deixar desta maneira. Enfim, bom, dando continuidade então aqui,
+
+23
+00:02:09.720 --> 00:02:13.520
+o que a gente precisa fazer agora para se conectar com o storage? Primeiro de
+
+24
+00:02:13.520 --> 00:02:20.160
+tudo, a gente precisa definir, ou melhor, configurar um bind que vai expor
+
+25
+00:02:20.160 --> 00:02:27.720
+credentials, que vai expor essa classe aqui do Google, que é
+
+26
+00:02:27.720 --> 00:02:38.560
+com.google.alphcredentials. Então, vamos declarar ela aqui, e aí ela vai
+
+27
+00:02:38.560 --> 00:02:46.880
+receber como parâmetro o Google Cloud Properties, que é para
+
+28
+00:02:46.880 --> 00:02:50.520
+que a gente possa utilizá-lo na hora de instanciar as credentials, porque a gente
+
+29
+00:02:50.520 --> 00:02:54.040
+vai precisar das credentials que a gente configurou lá no nosso YAML, né?
+
+30
+00:02:54.040 --> 00:02:58.160
+Lembra rapidamente aqui, configuramos aqui as credentials no YAML, que está
+
+31
+00:02:58.160 --> 00:03:02.720
+vendo sobre Environment Variables, e esse cara está vendo como um id, esse cara está
+
+32
+00:03:02.720 --> 00:03:08.360
+vendo como uma base64 do arquivo em JSON, exatamente. Então, isso aqui, galera, é de
+
+33
+00:03:08.560 --> 00:03:12.800
+suma importância que vocês coloquem em variáveis de ambiente, e não deixe aqui
+
+34
+00:03:12.800 --> 00:03:19.320
+hardcodes no projeto, né? Respeitando aí também um pouquinho do que o Hiroko
+
+35
+00:03:19.320 --> 00:03:25.600
+compartilhou de boas práticas lá no 12-Factor Apps. Então, voltando aqui, agora
+
+36
+00:03:25.600 --> 00:03:30.800
+como é que a gente vai declarar? Bom, se a gente vier em properties.getCredentials,
+
+37
+00:03:30.800 --> 00:03:36.320
+aqui a gente tem o nosso arquivo de credenciais, só que ele está em base64,
+
+38
+00:03:36.320 --> 00:03:46.320
+então a gente tem que desconverter de base64.getDecoder.decode.
+
+39
+00:03:46.320 --> 00:03:51.880
+Beleza, então, finalvar, deixa eu colapsar aqui pra gente focar no centro da tela,
+
+40
+00:03:51.880 --> 00:03:59.120
+finalvar, jsonContent. Beleza, então aqui a gente já tem o arquivinho em JSON.
+
+41
+00:03:59.120 --> 00:04:11.360
+Agora, a gente vai usar um cara chamado google.credentials.fromString, e aí vamos
+
+42
+00:04:11.360 --> 00:04:19.560
+passar new ByteArray.inputString, passando o jsonContent aqui.
+
+43
+00:04:20.560 --> 00:04:32.800
+Ah tá, ele está dentro de um, ele lança um IOException, então a gente tem que, a gente
+
+44
+00:04:32.800 --> 00:04:36.560
+precisa ficar esperto com isso, e aí o que a gente pode fazer é isso aqui,
+
+45
+00:04:36.560 --> 00:04:53.560
+try, vamos colocar esse cara no try with resources, então finalvar byteArray.inputString.
+
+46
+00:04:53.560 --> 00:05:04.560
+Ah tá, agora a gente vai lidar com o IOException, e a gente vai passar esse cara aqui pra dentro
+
+47
+00:05:04.560 --> 00:05:12.560
+e vamos retornar ele aqui. Se der algum tipo de exception, a gente vai encapsular numa
+
+48
+00:05:12.560 --> 00:05:21.560
+runtime e vamos lançar também. Daí o bin vai falhar a criação e o contexto do Spring
+
+49
+00:05:21.560 --> 00:05:26.560
+não vai subir, a aplicação não vai subir. Pronto, declaramos como um bin também, agora
+
+50
+00:05:26.560 --> 00:05:33.560
+a gente tem acesso às credenciais que vamos usar pra se conectar ao Google Cloud Storage.
+
+51
+00:05:33.560 --> 00:05:43.560
+Agora, por último, vamos declarar de fato o Storage, essa classe aqui, Storage do Google,
+
+52
+00:05:43.560 --> 00:05:48.560
+que é justamente o Storage, é a classe que a gente vai usar pra manipular os itens do
+
+53
+00:05:48.560 --> 00:05:54.560
+bucket, e aí a gente vai injetar aqui, credentials, vamos precisar usar, que a gente acabou de
+
+54
+00:05:54.560 --> 00:06:10.560
+criar lá em cima, Google Cloud Properties, GCP Properties, e também o Google Storage
+
+55
+00:06:10.560 --> 00:06:21.560
+Properties. E aí finalzada aqui, pra não perder o costume. Bom, já vamos colocar o
+
+56
+00:06:21.560 --> 00:06:25.560
+costume aqui em cima, porque ele vai ser um bin que a gente vai utilizar. E aqui, galera,
+
+57
+00:06:25.560 --> 00:06:30.560
+prestem bastante atenção, porque aqui começa a ter umas coisas um pouquinho mais baixo
+
+58
+00:06:30.560 --> 00:06:36.560
+de nível, que é fundamental que vocês iluminem também. Pra quem tá vindo pela primeira
+
+59
+00:06:36.560 --> 00:06:42.560
+vez, ver algo do gênero, se ficar com dúvida, não hesite em perguntar lá na plataforma.
+
+60
+00:06:43.560 --> 00:06:52.560
+Então, vamos lá. Primeiro de tudo, a gente vai declarar o artefato final, que é o Storage.
+
+61
+00:06:52.560 --> 00:07:03.560
+Então, StorageOptions.NewBuilder.Build, aí aqui a gente tem as options, então aqui
+
+62
+00:07:03.560 --> 00:07:12.560
+seria Options, vai inovar, Options, e aí a gente vai chamar este dito cujo chamado
+
+63
+00:07:12.560 --> 00:07:24.560
+GetService, e esse GetService, ele vai ser de fato o produto final que a gente quer utilizar.
+
+64
+00:07:25.560 --> 00:07:36.560
+Beleza. No Options, a gente vai setar alguns caras importantes, como por exemplo o SetCredentials.
+
+65
+00:07:36.560 --> 00:07:44.560
+O SetCredentials aqui, ele vai ler o arquivo de credenciais, se for um ServiceAccountCredentials,
+
+66
+00:07:44.560 --> 00:07:51.560
+ele vai até pegar o ProjectID aqui, e se a gente for dar uma olhada aqui nele, ele
+
+67
+00:07:51.560 --> 00:07:59.560
+tá gerando um ServiceAccount. Ele gera um ServiceAccount que foi o que a gente passou
+
+68
+00:07:59.560 --> 00:08:04.560
+pra ele, como um arquivo. Então, como ele já gera um ServiceAccount, de fato, a gente
+
+69
+00:08:04.560 --> 00:08:10.560
+não precisa desse cara pra setar o ProjectID, já vai vir no arquivo JSON. Então a gente
+
+70
+00:08:10.560 --> 00:08:16.560
+não precisa dele. Depois disso, a gente quer configurar quem? A gente vai configurar o
+
+71
+00:08:16.560 --> 00:08:26.560
+TransportOptions, e depois a gente vai configurar o RetrySettings. Então, a gente vai configurar
+
+72
+00:08:26.560 --> 00:08:34.560
+estes dois caras. Vamos começar com o Transport. Então, FinalVar, TransportOptions, igual
+
+73
+00:08:34.560 --> 00:08:44.560
+a HTTPTransportOptions.NewBuilder.Build. Esse cara vamos passar aqui pra baixo, e aí
+
+74
+00:08:44.560 --> 00:09:00.560
+já vamos instanciar também o FinalVarRetrySettings, igual a RetrySettings.NewBuilder.Build, e vamos
+
+75
+00:09:00.560 --> 00:09:08.560
+passar aqui pra baixo. Configurações de Transport. Quem que a gente vai setar aqui?
+
+76
+00:09:08.560 --> 00:09:24.560
+Bom, setConnectTimeoutStorageProperties.ConnectTimeout, setReadTimeoutStorageProperties.GetReadTimeout.
+
+77
+00:09:24.560 --> 00:09:38.560
+Aqui agora no Retry, InitialRetryDelayStorageProperties.GetRetryDelay mesmo. Ele tá como que tipo aqui.
+
+78
+00:09:38.560 --> 00:09:52.560
+Ah tá, é um Duration. Então, Duration.milis, passando esse cara. Agora, setMaxRetryDelayDuration.of
+
+79
+00:09:52.560 --> 00:10:06.560
+milis, passando esse cara. setMaxAttemptStorageProperties.GetMaxAttempts. E esse aqui é GetMaxRetryDelay.
+
+80
+00:10:06.560 --> 00:10:20.560
+E aí, por último, setRetryDelayMultiplierStorageProperties.GetRetryMultiplier. Vamos ver aqui se todos eles foram usados.
+
+81
+00:10:20.560 --> 00:10:50.560
+Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get,
+
+82
+00:10:50.560 --> 00:11:20.560
+Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get,
+
+83
+00:11:20.560 --> 00:11:50.560
+Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get,
+
+84
+00:11:50.560 --> 00:12:20.560
+Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get,
+
+85
+00:12:20.560 --> 00:12:50.560
+Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get,
+
+86
+00:12:50.560 --> 00:12:57.000
+Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get, Get,
+

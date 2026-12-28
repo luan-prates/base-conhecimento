@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.280
+Bom pessoal, uma das coisas que você vai perceber é que nós vamos trabalhar com
+
+2
+00:00:07.280 --> 00:00:13.560
+tudo isso de uma forma escalável. E o que que nesse caso é escalável?
+
+3
+00:00:13.560 --> 00:00:19.000
+Escalável é diferente de performático. Escalável significa que quando eu aumento
+
+4
+00:00:19.000 --> 00:00:25.920
+mais a minha capacidade computacional, maior o meu throughput e vice-versa.
+
+5
+00:00:26.440 --> 00:00:31.400
+E pra gente conseguir trabalhar dessa forma, nós vamos utilizar uma escala no
+
+6
+00:00:31.400 --> 00:00:35.920
+formato horizontal. Ou seja, ao invés de a gente ficar aumentando o recurso
+
+7
+00:00:35.920 --> 00:00:40.560
+computacional ali na nossa mesma máquina, nós vamos fazer isso de forma
+
+8
+00:00:40.560 --> 00:00:45.440
+horizontal. E por padrão, todo esse nosso processo que a gente vai trabalhar, a
+
+9
+00:00:45.440 --> 00:00:49.600
+gente vai utilizar um orquestrador de containers chamado Kubernetes, onde ele
+
+10
+00:00:49.600 --> 00:00:54.440
+vai gerando mais containers pra gente conforme o aumento do tráfego.
+
+11
+00:00:54.440 --> 00:00:58.800
+Porém, para que nós possamos fazer esses tipos de escala, a gente vai ter
+
+12
+00:00:58.800 --> 00:01:03.720
+alguns requisitos importantes que a gente sempre vai ter que ter em mente aí.
+
+13
+00:01:03.720 --> 00:01:08.200
+Então vamos falar, entender um pouquinho mais sobre isso aqui.
+
+14
+00:01:08.200 --> 00:01:13.240
+Então o que acontece é o seguinte, o processo de escala vai poder ser
+
+15
+00:01:13.240 --> 00:01:20.560
+configurado a nível de microserviço. Ou seja, eu vou poder escalar mais ou menos
+
+16
+00:01:20.560 --> 00:01:26.080
+um microserviço em específico. E essa é a grande beleza de eu trabalhar
+
+17
+00:01:26.080 --> 00:01:29.680
+com esse tipo de arquitetura. Eu não preciso escalar todo o meu
+
+18
+00:01:29.680 --> 00:01:34.480
+ecossistema se eu estou recebendo uma grande carga somente em um microserviço
+
+19
+00:01:34.480 --> 00:01:42.880
+em específico. Um outro ponto aí que é fundamental é que todos os
+
+20
+00:01:42.880 --> 00:01:49.240
+nossos microserviços trabalhem de forma stateless, ou seja, sem estado.
+
+21
+00:01:49.640 --> 00:01:54.280
+Tudo, todos os arquivos, qualquer coisa que é gerado dentro do próprio
+
+22
+00:01:54.280 --> 00:02:00.200
+microserviço, dentro do nosso próprio container, é totalmente efêmero.
+
+23
+00:02:00.200 --> 00:02:05.480
+Ou seja, a gente vai poder destruir rapidamente esses containers e criar
+
+24
+00:02:05.480 --> 00:02:10.760
+novos containers sem perder novos dados. E pra fazer isso, você tem que partir do
+
+25
+00:02:10.760 --> 00:02:16.880
+princípio que tudo que você está fazendo é efêmero. Ou seja, pode ser perdido a
+
+26
+00:02:16.880 --> 00:02:22.280
+qualquer momento, porque os dados do banco de dados estarão em outro sistema,
+
+27
+00:02:22.280 --> 00:02:26.640
+os dados do bucket, dos vídeos, vão estar em outro local.
+
+28
+00:02:26.640 --> 00:02:31.600
+Então eu vou poder ter essa possibilidade. Outro ponto importante,
+
+29
+00:02:31.600 --> 00:02:36.080
+sessões de usuários, coisas desse tipo, é tudo stateless. Esses dados não
+
+30
+00:02:36.080 --> 00:02:41.640
+ficam gravados dentro da minha aplicação. Uma grande dificuldade que muitos sistemas
+
+31
+00:02:41.640 --> 00:02:46.720
+têm nos dias de hoje é conseguir escalar horizontalmente, porque eles gravam muita
+
+32
+00:02:46.880 --> 00:02:52.400
+informação dentro do próprio sistema, dentro da própria aplicação. E daí,
+
+33
+00:02:52.400 --> 00:02:56.640
+quando isso acontece, você não tem o poder de destruir aquela aplicação sem
+
+34
+00:02:56.640 --> 00:03:01.680
+perder dados. E quando eu falo dados, eu falo qualquer dado, inclusive os logs que
+
+35
+00:03:01.680 --> 00:03:06.560
+estão sendo gerados ali pela sua aplicação. Bacana?
+
+36
+00:03:06.560 --> 00:03:11.120
+Um outro ponto importante aqui é o seguinte, quando a gente vai utilizar o
+
+37
+00:03:11.120 --> 00:03:16.240
+upload de qualquer tipo de asset, ou seja, pode ser uma imagem, pode ser o vídeo,
+
+38
+00:03:16.240 --> 00:03:20.920
+pode ser qualquer coisa, isso aí vai ser gravado no storage. Pode ser no S3, no
+
+39
+00:03:20.920 --> 00:03:25.240
+Google Cloud Storage. Nosso caso a gente vai utilizar o Google Cloud Storage, mas o
+
+40
+00:03:25.240 --> 00:03:32.240
+grande ponto aí é que esses dados, se eles ficarem totalmente presos,
+
+41
+00:03:32.240 --> 00:03:38.800
+o que vai acontecer? Você não vai conseguir escalar novamente a
+
+42
+00:03:38.800 --> 00:03:43.120
+aplicação. Um outro ponto importante aí vai ser o
+
+43
+00:03:43.120 --> 00:03:48.320
+seguinte, o nosso processo de escala, para que a nossa aplicação e os nossos
+
+44
+00:03:48.320 --> 00:03:52.360
+microserviços possam suportar mais requisição,
+
+45
+00:03:52.360 --> 00:03:56.800
+eles vão acontecer dessa forma, porque a gente vai utilizar o Kubernetes, um
+
+46
+00:03:56.800 --> 00:04:03.080
+orquestrador de containers, e conforme a gente tiver mais volume, quanto maior o
+
+47
+00:04:03.080 --> 00:04:07.960
+throughput que a gente vai ter, quanto mais CPU a gente utilizar dentro de todo
+
+48
+00:04:07.960 --> 00:04:13.440
+nosso processo, mais pods, que vamos dizer, uma unidade do Kubernetes que roda
+
+49
+00:04:13.440 --> 00:04:17.120
+os nossos containers, a gente vai adicionando para aumentar o
+
+50
+00:04:17.120 --> 00:04:22.680
+nosso poder computacional. Por outro lado, para que a gente faça isso de forma
+
+51
+00:04:22.680 --> 00:04:27.480
+automática, a gente vai utilizar um recurso do
+
+52
+00:04:27.480 --> 00:04:34.280
+Kubernetes chamado de HPA, que significa Horizontal Pod Auto Scaler, e fique
+
+53
+00:04:34.280 --> 00:04:38.520
+tranquilo com isso, porque é mais fácil do que você imagina, e inclusive se você
+
+54
+00:04:38.520 --> 00:04:42.800
+fizer o nosso módulo de Kubernetes, vai estar mamão com açúcar para você
+
+55
+00:04:42.800 --> 00:04:49.880
+entender todo esse nosso processo. Bacana? Então essas são decisões específicas
+
+56
+00:04:49.880 --> 00:04:55.760
+que a gente vai estar tomando, para que nós possamos deixar o nosso sistema
+
+57
+00:04:55.760 --> 00:05:02.400
+escalável e de forma horizontal. Lembrando sempre, escalabilidade é
+
+58
+00:05:02.400 --> 00:05:08.120
+diferente, tem diferença entre escalabilidade e performance.
+
+59
+00:05:08.120 --> 00:05:12.680
+Bacana? E no nosso próximo vídeo, a gente vai falar sobre Service Discovery e o
+
+60
+00:05:12.680 --> 00:05:16.960
+porquê que a gente vai usar ou não vai utilizar esse camarada aí no nosso dia a
+
+61
+00:05:16.960 --> 00:05:19.480
+dia. Maravilha? Um grande abraço e até o
+
+62
+00:05:19.480 --> 00:05:22.440
+nosso próximo vídeo.
+

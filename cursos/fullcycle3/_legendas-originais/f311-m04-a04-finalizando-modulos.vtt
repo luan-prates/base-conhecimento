@@ -1,0 +1,554 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.660
+Olá pessoal, tudo bem? No nosso vídeo anterior, a gente iniciou o nosso processo
+
+2
+00:00:06.660 --> 00:00:12.480
+de criação do nosso módulo do EKS, para a gente criar o nosso cluster Kubernetes.
+
+3
+00:00:12.480 --> 00:00:17.600
+Legal? Porém, esse módulo não está completo, a gente precisa acertar alguns
+
+4
+00:00:17.600 --> 00:00:23.920
+detalhes e também o módulo anterior, que a gente criou da VPC, a gente vai
+
+5
+00:00:23.920 --> 00:00:28.040
+precisar fazer alguns ajustes, então vamos nessa lá.
+
+6
+00:00:28.040 --> 00:00:33.320
+Seguinte galera, vamos lá, a gente tem aqui os arquivos que a gente estava
+
+7
+00:00:33.320 --> 00:00:38.120
+querendo trabalhar do EKS, mas eu quero mostrar pra vocês como é que
+
+8
+00:00:38.120 --> 00:00:45.280
+funciona toda essa pegada. Deixa eu clicar aqui no meu nodes.tf, vou apagá-lo
+
+9
+00:00:45.280 --> 00:00:52.000
+pra gente não gerar nenhuma confusão, legal? E agora, o que a gente vai fazer no
+
+10
+00:00:52.000 --> 00:00:58.160
+final das contas aqui? Vamos deixar esse output aqui por último, porque a
+
+11
+00:00:58.160 --> 00:01:03.600
+gente vai ainda precisar trabalhar com esse cara aqui, legal? Então, o que vai
+
+12
+00:01:03.600 --> 00:01:11.560
+acontecer aqui pessoal? Eu tenho esses dois módulos, EKS e VPC, legal? E eu
+
+13
+00:01:11.560 --> 00:01:16.520
+preciso utilizar esses módulos na hora que eu for trabalhar, então o que eu vou
+
+14
+00:01:16.520 --> 00:01:20.600
+fazer? Primeira coisa que eu vou fazer aqui, eu vou criar até mesmo aqui pra
+
+15
+00:01:20.600 --> 00:01:26.120
+gente, para o nosso projeto, um main.tf. Entenda que esse main.tf não está
+
+16
+00:01:26.120 --> 00:01:31.680
+sendo criado dentro da nossa pastinha de módulos, tá? O nosso main.tf está na
+
+17
+00:01:31.680 --> 00:01:37.160
+nossa pasta raiz, porque é nele que a gente vai utilizar a nossa criação de
+
+18
+00:01:37.160 --> 00:01:41.960
+módulos. Então, olha só que interessante, eu vou fazer o seguinte, eu vou criar aqui
+
+19
+00:01:41.960 --> 00:01:46.040
+o módulo, olha só, e eu vou colocar o nome do
+
+20
+00:01:46.040 --> 00:01:49.000
+módulo que eu quero chamar, eu posso chamar o nome que eu quiser,
+
+21
+00:01:49.000 --> 00:01:55.600
+eu vou chamar ele de new vpc, tá? E agora, aqui que está o segredo, eu vou
+
+22
+00:01:55.600 --> 00:02:02.880
+colocar o source, e aqui no source, eu vou falar que eu quero acessar esse
+
+23
+00:02:02.880 --> 00:02:07.280
+módulos vpc, então vou colocar o seguinte, ponto
+
+24
+00:02:07.280 --> 00:02:11.760
+barra, tem que ter o ponto barra nesse caso, porque a gente não está pegando o
+
+25
+00:02:11.760 --> 00:02:15.400
+módulo do registry, a gente está pegando um módulo da nossa pasta,
+
+26
+00:02:15.400 --> 00:02:21.040
+tá? Então, vou colocar módulos barra vpc, que foi aqui que a gente colocou.
+
+27
+00:02:21.040 --> 00:02:26.560
+Agora, você deve estar pensando, o que que a gente vai precisar tanto, tá? Para a
+
+28
+00:02:26.560 --> 00:02:32.400
+gente trabalhar com esse módulo da vpc. Vamos lá, eu vou precisar, por exemplo,
+
+29
+00:02:32.400 --> 00:02:38.120
+passar o meu prefixo, legal? Porque o nosso módulo da vpc precisa de um
+
+30
+00:02:38.120 --> 00:02:44.640
+prefixo, olha só, vpc main.tf, eu tenho var.prefix, então eu tenho que
+
+31
+00:02:44.640 --> 00:02:49.440
+passar o meu prefixo, legal? O mais interessante é que a gente já tem esse
+
+32
+00:02:49.440 --> 00:02:54.920
+arquivo variables.tf, que tem o prefixo, né? Então, o que eu vou passar aqui? Eu vou
+
+33
+00:02:54.920 --> 00:03:03.240
+colocar o seguinte, eu vou colocar prefix é igual a var.prefix, legal?
+
+34
+00:03:03.240 --> 00:03:09.960
+Então, olha só que interessante, galera, olha só que interessante, aqui, de forma
+
+35
+00:03:09.960 --> 00:03:16.440
+geral, eu simplesmente começo a imputar as variáveis que eu estou utilizando no
+
+36
+00:03:16.440 --> 00:03:24.560
+módulo. O que mais que eu estou utilizando? Aqui, prefixo, aqui eu tô num outro cara,
+
+37
+00:03:24.560 --> 00:03:27.320
+pera um pouquinho,
+
+38
+00:03:27.640 --> 00:03:39.240
+aqui, prefixo que eu estou trabalhando, o count, o gateway, o prefixo da route table,
+
+39
+00:03:39.240 --> 00:03:43.720
+ele vai gerar esse cara aqui pra mim, ó, tô ficando contente aqui também pra mim,
+
+40
+00:03:43.720 --> 00:03:49.920
+aparentemente é só isso, tá? Aparentemente é só isso que eu preciso.
+
+41
+00:03:49.920 --> 00:03:55.880
+O cider block aqui, eu poderia até fazer isso aí virar uma variável aqui pra
+
+42
+00:03:55.880 --> 00:04:00.320
+gente, mas eu não sei se eu vou fazer isso, eu poderia até colocar aqui esse
+
+43
+00:04:00.320 --> 00:04:05.480
+cider block virar aqui também uma variável, tá? Vamos fazer esse cara virar
+
+44
+00:04:05.480 --> 00:04:14.040
+uma variável? Então, vamos, eu vou chegar aqui, eu vou colocar aqui, ó, var.vpc
+
+45
+00:04:14.040 --> 00:04:23.080
+underline cider block aqui pra mim. E pra eu fazer isso, obviamente, eu vou ter que ir em
+
+46
+00:04:23.080 --> 00:04:32.240
+variables e vou colocar aqui, ó, variables vpc cider block aqui pra mim. E por
+
+47
+00:04:32.240 --> 00:04:37.440
+conta disso, o que que eu vou ter que fazer? Aqui nesse main principal, eu vou
+
+48
+00:04:37.440 --> 00:04:46.120
+ter que colocar, né, vpc cider block é igual var.vpc cider block. E eu tenho esse
+
+49
+00:04:46.120 --> 00:04:51.360
+cara aqui nos meus variables? Não tenho, então vou ter que colocar aqui pra mim,
+
+50
+00:04:51.360 --> 00:05:03.480
+ó, var.vpc cider block aqui pra mim. Show de bola? Então, agora aqui, ó, eu tenho o
+
+51
+00:05:03.480 --> 00:05:08.920
+meu módulo configuradinho, bonitinho, aqui pra mim. Show de bola?
+
+52
+00:05:08.920 --> 00:05:13.760
+Tô tranquilo? Tô feliz? Tô contente? Tô. Somente de eu rodar isso, eu já vou
+
+53
+00:05:13.760 --> 00:05:19.680
+criar a minha vpc. E agora, a gente vai para o nosso próximo módulo, tá? E o
+
+54
+00:05:19.680 --> 00:05:24.520
+nosso módulo é o do EKS. Então, vou colocar aqui o módulo, eu vou chamar esse
+
+55
+00:05:24.520 --> 00:05:30.000
+cara aqui de EKS mesmo. Lembrando que o nome, eu dou o nome que eu quiser nesse
+
+56
+00:05:30.000 --> 00:05:36.240
+momento. Eu vou colocar source aqui, barra módulos, barra EKS aqui pra mim.
+
+57
+00:05:36.240 --> 00:05:42.360
+Agora, no EKS, eu preciso de algumas coisas interessantes, tá? Vamos fechar
+
+58
+00:05:42.360 --> 00:05:56.920
+esse cara aqui, e vamos abrir o nosso main.tf do EKS, tá? Opa, do EKS. Deixa eu fechar o VPC aqui.
+
+59
+00:05:56.920 --> 00:06:05.880
+EKS, main aqui no EKS. Primeiramente, ele precisa do vpcid, tá? Então, quando eu
+
+60
+00:06:05.880 --> 00:06:15.240
+chegar aqui, eu vou precisar passar aqui pra ele o vpcid aqui. E na hora que eu
+
+61
+00:06:15.240 --> 00:06:20.680
+precisar do vpcid, da onde que eu vou pegar esse vpcid? Eu vou ter que pegar
+
+62
+00:06:20.680 --> 00:06:29.520
+daqui, do módulo .new vpc .vpcid. Aqui tá certo, porque eu preciso do vpcid
+
+63
+00:06:29.520 --> 00:06:36.080
+partindo daqui. Mas como que eu consigo pegar o vpcid daqui? A única forma de eu
+
+64
+00:06:36.080 --> 00:06:41.680
+fazer isso é trabalhando com o output, tá? Então, o que vai acontecer? Quando eu
+
+65
+00:06:41.680 --> 00:06:48.680
+chegar no meu vpc aqui, eu vou entrar no output desse cara, tá? E no output
+
+66
+00:06:48.680 --> 00:06:54.120
+desse cara, o que eu vou colocar? Eu vou colocar aqui, output vpc
+
+67
+00:06:54.120 --> 00:07:08.400
+underline id. E aqui, eu vou colocar o value como aws underline vpc .new traço
+
+68
+00:07:08.400 --> 00:07:18.080
+vpc .id. Legal? Por quê? Porque eu tô pegando, né, o id da nossa vpc que tá
+
+69
+00:07:18.080 --> 00:07:24.400
+aqui. Então, se eu chegar aqui, vpc .new traço vpc e o id que está saindo desse
+
+70
+00:07:24.400 --> 00:07:31.560
+resource que ele está dando aqui pra mim, tá? Então, com isso, eu tenho essa minha
+
+71
+00:07:31.560 --> 00:07:38.080
+opção. Legal? Então, agora eu tenho o meu vpcid. Show de bola?
+
+72
+00:07:38.080 --> 00:07:43.640
+Agora que eu já tenho esse meu vpcid, deixa eu fechar esse cara novamente aqui
+
+73
+00:07:43.640 --> 00:07:49.600
+por enquanto, tá? E agora, nós vamos precisar de mais caras aqui pra nos
+
+74
+00:07:49.600 --> 00:07:56.320
+ajudar nesse nosso processo. O que mais que eu preciso aqui no nosso EKS pra
+
+75
+00:07:56.320 --> 00:08:00.880
+gente conseguir trabalhar? Vamos abrir ele novamente aqui pra gente ver. Então, eu
+
+76
+00:08:00.880 --> 00:08:07.320
+tenho vpcid. Opa, eu preciso do prefixo também, né? E será que eu tinha
+
+77
+00:08:07.320 --> 00:08:14.280
+colocado, inclusive, o prefixo aqui, ó. Variables. Tinha o prefixo. Então, eu preciso
+
+78
+00:08:14.280 --> 00:08:18.600
+pegar o meu prefixo. Então, vamos lá. O main aqui.
+
+79
+00:08:18.600 --> 00:08:23.880
+Esse cara aqui. E eu preciso passar o meu prefixo. Deixa eu colocar até o
+
+80
+00:08:23.880 --> 00:08:31.360
+prefixo antes, ó. var.prefixo. Perfeito. Tô feliz aqui. var.prefix
+
+81
+00:08:31.360 --> 00:08:38.800
+AWS Security Group. O que mais que eu preciso passar aqui pro meu EKS que eu
+
+82
+00:08:38.800 --> 00:08:44.080
+vou precisar utilizar? Vamos lá. ClusterName. Eu preciso de um
+
+83
+00:08:44.080 --> 00:08:50.280
+ClusterName aqui pra eu utilizar. Então, eu vou ter que passar aqui, ó.
+
+84
+00:08:50.640 --> 00:08:59.160
+ClusterName é igual a var.clusterName. Legal? E agora, se a gente for olhar
+
+85
+00:08:59.160 --> 00:09:03.720
+aqui as nossas variáveis, a gente tem uma variável chamada ClusterName.
+
+86
+00:09:03.720 --> 00:09:08.560
+Verbos. ClusterName. Tá aqui. Então, tá ótimo.
+
+87
+00:09:08.560 --> 00:09:15.400
+Tudo tranquilo aqui. O que mais que nós precisamos passar aqui no nosso EKS?
+
+88
+00:09:15.400 --> 00:09:19.000
+Vamos lá. Eu tenho o ClusterName. Eu tenho o
+
+89
+00:09:19.000 --> 00:09:25.440
+prefixo. ClusterName. RetentionDays. Eu preciso passar essa
+
+90
+00:09:25.440 --> 00:09:31.160
+informação aqui também. Legal? Então, vou ter que chegar aqui. Vou colocar
+
+91
+00:09:31.160 --> 00:09:38.960
+RetentionInDays é igual a var.retentionInDays. Legal?
+
+92
+00:09:38.960 --> 00:09:44.320
+Então, isso aqui pra gente é importante. Só vamos lembrar. É RetentionInDays ou
+
+93
+00:09:44.320 --> 00:09:52.760
+RetentionDays? É RetentionDays. Sabia que tinha uma coisa estranha aqui, ó. Show?
+
+94
+00:09:52.760 --> 00:09:57.560
+Então, já tenho aqui o tempo de retenção. O que mais que eu preciso
+
+95
+00:09:57.560 --> 00:10:05.520
+passar aqui também pra mim? SubnetIDs. Então, olha só que interessante.
+
+96
+00:10:05.520 --> 00:10:09.720
+Como que eu consigo os IDs da minha subnet? Então, aqui que a gente tem que
+
+97
+00:10:09.720 --> 00:10:16.640
+pensar, né? Eu preciso colocar aqui, ó. SubnetIDs. E esses IDs aqui vem da onde?
+
+98
+00:10:16.640 --> 00:10:22.440
+Vem da minha VPC, do meu módulo de VPC. Então, olha só o que ele já está me
+
+99
+00:10:22.440 --> 00:10:29.640
+sugerindo, inclusive, o Autopilot. Módulo, que é esse módulo. NewVPC.SubnetIDs.
+
+100
+00:10:29.640 --> 00:10:37.920
+Mas, se eu for aqui pra mim, né? No meu VPC e for aqui, como que eu
+
+101
+00:10:37.920 --> 00:10:43.560
+consigo pegar a SubnetIDs? Eu preciso exportar. E pra exportar, eu tenho que ir
+
+102
+00:10:43.560 --> 00:10:49.600
+aqui no Output. Legal? Então, eu tenho que chegar aqui, colocar um Output chamado
+
+103
+00:10:49.600 --> 00:11:00.400
+de SubnetIDs aqui pra gente. E o velho aqui pra gente... Opa! E o velho aqui pra
+
+104
+00:11:00.400 --> 00:11:07.040
+gente, no SubnetIDs, adivinha o que vai ser? Vamos lá aqui, ó. Velho é igual a
+
+105
+00:11:07.040 --> 00:11:22.800
+AWS.AWS.Subnet. Aí ele tem aqui, ó. Subnets asterisco ponto ID. Que é o que a
+
+106
+00:11:22.800 --> 00:11:28.640
+gente estava utilizando o tempo todo pra pegar a lista das nossas Subnets. Legal?
+
+107
+00:11:28.640 --> 00:11:35.280
+Então, é basicamente isso. Então, agora, dessa forma, assim, eu consigo fazer com
+
+108
+00:11:35.280 --> 00:11:42.440
+que o cara do EKS tenha acesso à minha lista de Subnets. Porque eu tô me
+
+109
+00:11:42.440 --> 00:11:46.680
+conectando nesse módulo que está exportando pra mim a minha lista de
+
+110
+00:11:46.680 --> 00:11:53.520
+Subnets. Legal? E o exportar, entre aspas, aqui pra gente é o nosso Output. Legal?
+
+111
+00:11:53.520 --> 00:11:59.120
+Então, isso aqui pra gente é super, mas super importante. Legal?
+
+112
+00:11:59.120 --> 00:12:06.720
+Que mais que nós precisamos agora aqui pra conseguir trabalhar? Vamos lá.
+
+113
+00:12:06.720 --> 00:12:17.800
+Tô aqui, SubnetIDs, os logs, prefixo, NodeName, etc. E agora a coisa aqui vai
+
+114
+00:12:17.800 --> 00:12:23.360
+começar a pegar, ó. Eu tenho o DesiredSize, MaxSize e MinSize. Então, eu já vou até
+
+115
+00:12:23.360 --> 00:12:28.880
+copiar esses caras aqui pra colocar aqui no nosso módulo, tá? Então, eu vou ter
+
+116
+00:12:28.880 --> 00:12:34.880
+SubnetIDs, DesiredSize, MinSize, ClusterName e etc. Eu acho que são somente
+
+117
+00:12:34.880 --> 00:12:41.240
+essas informações aqui pra gente. Legal? Então, com isso aqui, galera, o que que a
+
+118
+00:12:41.240 --> 00:12:46.680
+gente consegue fazer, simplesmente? Com essas linhas aqui, a partir do momento
+
+119
+00:12:46.680 --> 00:12:51.040
+que eu tenho os meus módulos, eu já consigo trabalhar. Uma outra coisa que eu
+
+120
+00:12:51.040 --> 00:12:57.400
+vou fazer aqui, ó. Esse Outputs aqui, que ele estava trabalhando e tudo mais,
+
+121
+00:12:58.200 --> 00:13:13.840
+eu vou deixar esse Outputs aqui dentro desse cara aqui, ó. Vamos lá. Dentro do meu EKS.
+
+122
+00:13:18.640 --> 00:13:23.240
+Espera um pouquinho, deixa eu ver se eu não tenho Outputs. Isso mesmo. Eu vou pegar esse Outputs,
+
+123
+00:13:23.240 --> 00:13:29.320
+eu vou pegar aqui, eu vou dar um Replace e agora eu tenho o meu Outputs aqui dentro
+
+124
+00:13:29.320 --> 00:13:35.400
+pra eu conseguir gerar o meu arquivo. Então, vamos revisar um pouquinho isso aqui, né?
+
+125
+00:13:35.400 --> 00:13:41.960
+Então, eu tenho o meu Main, que chama todos os meus módulos aqui que eu preciso, tá?
+
+126
+00:13:41.960 --> 00:13:48.440
+Basicamente, todos os módulos aqui, os meus dois módulos que eu criei. Esses módulos
+
+127
+00:13:48.440 --> 00:13:53.320
+são essas variáveis. Essas variáveis, eventualmente, um aponta para o outro,
+
+128
+00:13:53.320 --> 00:14:01.880
+um módulo aponta para o outro, desde que esse módulo exporte a variável utilizando o Outputs,
+
+129
+00:14:01.880 --> 00:14:09.680
+tá? Então, isso aí pra gente é importante, né? Então, eu tenho essa listagem e essa exportação
+
+130
+00:14:09.680 --> 00:14:17.400
+de Outputs. Legal? Então, tá aqui, galera, o nosso módulo feito bonitinho, tá? Os nossos dois
+
+131
+00:14:17.520 --> 00:14:25.120
+módulos e agora eu só tenho esse main.tf aqui pra gente, o meu arquivo de variáveis que eu vou
+
+132
+00:14:25.120 --> 00:14:31.360
+utilizar ainda pra eu passar e deixar isso aqui variável. Ou, se eu quisesse, eu poderia colocar
+
+133
+00:14:31.360 --> 00:14:36.200
+na mão aqui, não teria problema. Esse aqui eu não posso colocar na mão, né? Esse aqui tem que vir
+
+134
+00:14:36.200 --> 00:14:41.920
+daqui, mas eu poderia passar o prefixo na mão, eu poderia passar o que eu quisesse aqui na mão,
+
+135
+00:14:41.920 --> 00:14:48.760
+em geral, né? Mas nesse nosso caso, eu tô deixando ainda assim como variáveis. No nosso
+
+136
+00:14:48.760 --> 00:14:54.680
+próximo vídeo, o que que a gente vai fazer? A gente vai pegar toda essa transformação,
+
+137
+00:14:54.680 --> 00:15:00.120
+a gente vai inicializar o nosso projeto e vamos ver se essa parada funciona. Show de bola? Então,
+
+138
+00:15:00.120 --> 00:15:01.200
+vamos nessa!
+

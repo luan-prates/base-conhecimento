@@ -1,0 +1,674 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.280
+Olá pessoal, tudo bem? Agora que você já teve uma ideia básica sobre o Terraform,
+
+2
+00:00:08.280 --> 00:00:13.680
+a gente vai começar a colocar a mão na massa. E quando eu digo colocar a mão na
+
+3
+00:00:13.680 --> 00:00:19.680
+massa, eu estou dizendo que nós vamos criar algo realmente prático, realmente
+
+4
+00:00:19.680 --> 00:00:22.800
+algo que você vai poder utilizar no seu dia a dia.
+
+5
+00:00:22.800 --> 00:00:30.240
+A nossa ideia aqui vai ser simplesmente criar um cluster Kubernetes na AWS, mas
+
+6
+00:00:30.240 --> 00:00:33.840
+quando eu falo criar um cluster Kubernetes, não é só chegar e botar o
+
+7
+00:00:33.840 --> 00:00:38.120
+cluster para rodar. Eu estou dizendo que a gente vai criar isso desde os
+
+8
+00:00:38.120 --> 00:00:43.560
+principais fundamentos, ou seja, desde criar uma VPC, que é uma Virtual
+
+9
+00:00:43.560 --> 00:00:50.320
+Private Cloud, criar a subnet, fazer toda essa configuração básica, para depois sim
+
+10
+00:00:50.320 --> 00:00:53.680
+botar o nosso cluster para rodar em cima disso.
+
+11
+00:00:53.680 --> 00:00:59.920
+Então, eu quero que você me acompanhe aí do zero, para que a gente possa trabalhar
+
+12
+00:00:59.920 --> 00:01:06.000
+e desenvolver, gerar uma experiência realmente marcante para você, para que
+
+13
+00:01:06.000 --> 00:01:10.840
+você realmente consiga organizar as coisas e entendam como que tudo funciona.
+
+14
+00:01:10.840 --> 00:01:15.880
+Maravilha então? Então, meu povo, vamos nessa jornada, porque olha só o que eu
+
+15
+00:01:15.880 --> 00:01:24.240
+tenho pra gente nesse exato momento. Olha só, eu tenho uma folha em branco e
+
+16
+00:01:24.240 --> 00:01:28.360
+quando eu falo pra você que eu tenho uma folha em branco, é que basicamente eu
+
+17
+00:01:28.360 --> 00:01:33.760
+quero mostrar o nosso plano de ação aqui pra você desenhando do zero.
+
+18
+00:01:33.760 --> 00:01:37.200
+Eu quero que você tenha uma experiência bem bacana realmente, para que você
+
+19
+00:01:37.200 --> 00:01:41.360
+consiga entender principalmente os conceitos que a gente vai trabalhar.
+
+20
+00:01:41.360 --> 00:01:44.680
+Maravilha? Estou tentando dar uma aumentadinha no zoom aqui, para facilitar
+
+21
+00:01:44.680 --> 00:01:48.920
+um pouco a nossa vida. Se não der muito certo, a gente ajusta aqui.
+
+22
+00:01:48.920 --> 00:01:53.720
+Pessoal, é o seguinte, uma das coisas mais comuns, principalmente para quem está
+
+23
+00:01:53.720 --> 00:01:59.880
+habituado a trabalhar com a AWS, é que quando essa pessoa chega para utilizar,
+
+24
+00:01:59.880 --> 00:02:05.200
+ela vai lá, cria uma máquina, cria um cluster, mas ela não se preocupa com
+
+25
+00:02:05.200 --> 00:02:10.080
+alguns fundamentos. Quais são esses fundamentos? Criar a sua
+
+26
+00:02:10.080 --> 00:02:13.360
+própria rede. Quando a gente está falando da AWS e
+
+27
+00:02:13.360 --> 00:02:18.000
+muitas outras clouds, a gente tem um conceito de VPC. Então vamos fazer isso
+
+28
+00:02:18.000 --> 00:02:25.080
+aqui junto, aqui para a gente entender. Vamos lá, VPC. Vamos lá, olha só, vamos
+
+29
+00:02:25.080 --> 00:02:28.520
+imaginar aqui que eu tenho algo que a gente chama de VPC.
+
+30
+00:02:28.520 --> 00:02:36.200
+Vou colocar bem aqui em cima para ficar melhor. VPC. O que é uma VPC? É uma
+
+31
+00:02:36.200 --> 00:02:42.600
+Virtual Private Cloud. Legal? Vamos imaginar que você está na
+
+32
+00:02:42.600 --> 00:02:47.600
+sua empresa e a sua empresa tem uma rede. É uma rede que ninguém consegue entrar.
+
+33
+00:02:47.600 --> 00:02:54.320
+Legal? Então essa rede é a famosa VPC, quando a gente está trabalhando na cloud.
+
+34
+00:02:54.320 --> 00:03:00.480
+É uma rede que somente a gente tem acesso aqui. E é isso que eu quero que
+
+35
+00:03:00.480 --> 00:03:04.880
+você entenda. Você não pode simplesmente sair criando qualquer máquina, qualquer
+
+36
+00:03:04.880 --> 00:03:09.760
+coisa, por exemplo uma AWS, utilizando simplesmente a VPC padrão. Você não
+
+37
+00:03:09.760 --> 00:03:14.560
+sabe como estão todas as configurações ali, todas as políticas. Então por isso
+
+38
+00:03:14.560 --> 00:03:21.160
+que é boa prática a gente criar sempre tudo isso quando nós vamos utilizar a
+
+39
+00:03:21.160 --> 00:03:24.360
+Amazon. Então como que funciona essa tal da
+
+40
+00:03:24.360 --> 00:03:30.000
+nossa VPC? Vamos lá. Imagina que eu tenho uma rede e é aqui que a gente vai
+
+41
+00:03:30.000 --> 00:03:35.760
+trabalhar. A gente vai trabalhar nesse buraco branco aqui. E uma coisa
+
+42
+00:03:35.760 --> 00:03:44.240
+interessante na VPC é que você vai perceber que essa VPC é uma rede e
+
+43
+00:03:44.240 --> 00:03:49.920
+dentro dessa rede a gente vai configurar subredes.
+
+44
+00:03:49.920 --> 00:03:56.080
+É isso mesmo. Então essas subredes elas ficam configuradas aqui e o mais
+
+45
+00:03:56.080 --> 00:04:01.680
+interessante é que essas subredes a gente pode colocá-las em
+
+46
+00:04:01.680 --> 00:04:09.080
+zona de disponibilidades diferentes. Então vamos imaginar aqui que eu vou
+
+47
+00:04:09.080 --> 00:04:13.600
+fazer o seguinte. Eu vou pegar um outro camarada desse aqui. Deixa eu até
+
+48
+00:04:13.600 --> 00:04:17.120
+pintar. Deixa eu diminuir um pouquinho o zoom, para ficar um pouquinho melhor.
+
+49
+00:04:17.120 --> 00:04:24.280
+Depois eu só ajusto aqui. Então vamos aprender a lidar com esse cara aqui.
+
+50
+00:04:24.280 --> 00:04:30.480
+Bonitinho, tudo certinho aqui. Vamos lá. Então eu vou trabalhar com esse cara
+
+51
+00:04:30.480 --> 00:04:34.480
+aqui. Então vamos aumentar aqui o zoom, para ficar melhor para você ver agora.
+
+52
+00:04:34.480 --> 00:04:41.560
+Então vamos lá. Aqui aumentando o zoom. Então aqui, quando a gente for trabalhar
+
+53
+00:04:41.560 --> 00:04:46.560
+aqui no meio, basicamente o que a gente vai fazer é a gente vai utilizar algo
+
+54
+00:04:46.560 --> 00:04:53.480
+que a gente chama de subnet. Essa subnet basicamente o que ela vai fazer? Vai ser
+
+55
+00:04:53.480 --> 00:04:59.360
+a rede que nós vamos trabalhar. Então a gente tem uma rede maior, que é a
+
+56
+00:04:59.360 --> 00:05:04.840
+nossa Virtual Private Cloud, e a gente tem uma rede menor, que é a nossa subnet.
+
+57
+00:05:04.840 --> 00:05:11.480
+Então vou colocar aqui subnet 1. E eu vou criar uma outra subnet, nesse nosso caso
+
+58
+00:05:11.480 --> 00:05:19.360
+aqui, que vai ser a nossa subnet 2. Legal? Agora, para que eu preciso disso
+
+59
+00:05:19.360 --> 00:05:25.400
+galera? Porque quando eu estou dentro de uma VPC, eu posso ter, vamos dizer, infinitos...
+
+60
+00:05:25.400 --> 00:05:30.840
+Infinitos não, a gente está muito além de ter infinitos. Mas a gente tem uma
+
+61
+00:05:30.840 --> 00:05:35.840
+liberdade de criar nossa classe de IPs aqui. E com a subnet a gente consegue
+
+62
+00:05:35.840 --> 00:05:41.280
+reaproveitar melhor esses IPs e conseguir dividir esses IPs em subcategorias, que
+
+63
+00:05:41.280 --> 00:05:44.520
+são as nossas subredes. Essas subredes, elas podem ser
+
+64
+00:05:44.520 --> 00:05:50.120
+configuradas, focadas. Nessa subrede eu vou ter esses caras, nessa subrede eu vou
+
+65
+00:05:50.120 --> 00:05:54.720
+ter esses caras. Ou eu posso fazer uma subrede e poder falar com a
+
+66
+00:05:54.720 --> 00:05:58.960
+outra subrede. Essa subrede ela vai ter acesso à internet.
+
+67
+00:05:58.960 --> 00:06:03.680
+Onde que vai ficar, por exemplo, essa subrede? Então isso é um ponto
+
+68
+00:06:03.680 --> 00:06:10.640
+importante. Então o que acontece? Quando eu crio essa subrede aqui, essa subnet,
+
+69
+00:06:10.640 --> 00:06:17.400
+eu vou falar pra ela, inclusive, que ela fica numa zona de disponibilidade.
+
+70
+00:06:17.400 --> 00:06:24.680
+Então eu vou colocar AZ, Availability Zone, uma zona de disponibilidade.
+
+71
+00:06:24.680 --> 00:06:28.160
+Então o que acontece? Vamos imaginar que eu tenho um datacenter na Amazon.
+
+72
+00:06:28.160 --> 00:06:33.000
+Esse datacenter é separado por zonas de disponibilidade, que no
+
+73
+00:06:33.000 --> 00:06:36.840
+final das contas são vários datacenters. Então imagina que eu tenho um datacenter em
+
+74
+00:06:36.840 --> 00:06:41.520
+São Paulo e eu tenho duas zonas de disponibilidade. Uma zona fica em São
+
+75
+00:06:41.520 --> 00:06:46.520
+Paulo, num lugar, e outro fica em outra zona de disponibilidade. Se um cair, você
+
+76
+00:06:46.520 --> 00:06:49.680
+tem outro local em São Paulo pra você trabalhar.
+
+77
+00:06:49.680 --> 00:06:55.680
+Então vamos colocar AZA, Zona de Disponibilidade A, e aqui eu vou
+
+78
+00:06:55.680 --> 00:07:01.680
+colocar em Zona de Disponibilidade B, AZB, aqui pra mim. Então esses
+
+79
+00:07:01.680 --> 00:07:07.320
+caras estão separados em locais fisicamente diferentes.
+
+80
+00:07:07.320 --> 00:07:13.080
+Agora, uma coisa que a gente pode fazer, por exemplo, é deixar esses caras privados.
+
+81
+00:07:13.080 --> 00:07:16.520
+Então o que acontece? Quando eu deixo esses privados, quer dizer que eu não
+
+82
+00:07:16.520 --> 00:07:22.080
+consigo, da internet, acessar essa minha rede. Então, por exemplo, se eu colocar um
+
+83
+00:07:22.080 --> 00:07:26.640
+servidor aqui, eu não consigo, da internet, acessar
+
+84
+00:07:26.640 --> 00:07:32.520
+esse servidor. A não ser que eu crie uma VPN, e aí é
+
+85
+00:07:32.520 --> 00:07:37.200
+uma outra história. Mas nesse caso eu posso deixar ninguém acessar esse
+
+86
+00:07:37.200 --> 00:07:40.000
+servidor. No nosso caso, a gente vai criar um cluster
+
+87
+00:07:40.000 --> 00:07:43.640
+Kubernetes, e esse nosso cluster Kubernetes vai estar disponível para a
+
+88
+00:07:43.640 --> 00:07:45.840
+internet. Então a gente vai ter que deixar esse
+
+89
+00:07:45.840 --> 00:07:50.560
+cara público. Então o que acontece? Para que a gente
+
+90
+00:07:50.560 --> 00:07:55.480
+deixe esse cara público, quando a gente tem uma VPC aqui na AWS, a gente tem um
+
+91
+00:07:55.480 --> 00:08:01.400
+outro conceito. Olha só que interessante. E esse conceito aqui,
+
+92
+00:08:01.400 --> 00:08:08.120
+eu vou colocar bem no meio, que a gente chama de Route Table.
+
+93
+00:08:08.120 --> 00:08:12.040
+O que é um Route Table aqui no meio da história?
+
+94
+00:08:12.040 --> 00:08:19.320
+O Route Table, no final das contas, é uma tabela de roteamento que eu crio para
+
+95
+00:08:19.320 --> 00:08:24.760
+essa minha VPC. Na realidade eu posso ter mais de uma tabela, mas o que acontece?
+
+96
+00:08:24.760 --> 00:08:32.020
+Eu falo quais subnets estão cadastradas aqui. Ou seja, quais
+
+97
+00:08:32.020 --> 00:08:39.760
+subnets estão associadas a essa minha Route Table. E o mais interessante
+
+98
+00:08:39.760 --> 00:08:48.160
+de tudo aqui, é que eu falo que nessa Route Table eu posso, por exemplo,
+
+99
+00:08:48.320 --> 00:08:58.840
+atachar algo que eu chamo de IGT, que é Internet Gateway.
+
+100
+00:09:00.480 --> 00:09:07.440
+Internet Gateway. Vou colocar só IGT. O que isso aqui faz?
+
+101
+00:09:07.440 --> 00:09:12.800
+Esse cara aqui, uma vez que a gente coloca uma Internet Gateway aqui, a gente
+
+102
+00:09:13.040 --> 00:09:22.880
+permite o acesso público da internet para esse cara aqui.
+
+103
+00:09:22.880 --> 00:09:27.880
+Então essa que é a nossa ideia básica quando a gente está trabalhando aqui com
+
+104
+00:09:27.880 --> 00:09:33.440
+a AWS. Então eu tenho as minhas subnets, eu associo essas minhas subnets
+
+105
+00:09:33.440 --> 00:09:40.040
+nessa minha tabela. Nessa minha tabela aqui, o que eu faço? Eu dou acesso à
+
+106
+00:09:40.040 --> 00:09:45.640
+internet, então as pessoas vão poder acessar essa minha rede aqui.
+
+107
+00:09:45.640 --> 00:09:51.920
+Porém, o que acontece? Eu tenho que também fazer algo muito importante aqui no
+
+108
+00:09:51.920 --> 00:09:57.320
+meio dessa história. Adivinha o que? Eu vou criar algo que eu
+
+109
+00:09:57.320 --> 00:10:11.400
+chamo de SG ou Security Group. Nesse Security Group, ele vai agir aqui
+
+110
+00:10:11.400 --> 00:10:17.920
+pra mim como se fosse um firewall. E ele não vai deixar requisições
+
+111
+00:10:17.920 --> 00:10:23.280
+baterem, por exemplo, no nosso cluster, na nossa rede e etc.
+
+112
+00:10:23.280 --> 00:10:29.760
+Então nesse caso, eu vou ter que ter políticas de ingress e políticas de
+
+113
+00:10:29.760 --> 00:10:39.680
+egress. Quais são as diferenças de egress e egress? O ingress é quando
+
+114
+00:10:39.680 --> 00:10:45.280
+alguém tenta acessar a nossa máquina, acessar a nossa rede, acessar algum
+
+115
+00:10:45.280 --> 00:10:51.280
+recurso que a gente tem na nossa VPC. O egress é um pouco diferente, ele
+
+116
+00:10:51.280 --> 00:10:58.160
+faz com que quais são os recursos que as máquinas da nossa rede possam acessar
+
+117
+00:10:58.160 --> 00:11:02.400
+redes externas, ou seja, possa acessar, por exemplo, a internet.
+
+118
+00:11:02.400 --> 00:11:09.280
+Às vezes, eu não quero deixar a minha rede poder ir pra fora, ou eu não quero
+
+119
+00:11:09.280 --> 00:11:15.120
+que, por exemplo, da máquina que está nessa minha subrede, eu acesse a
+
+120
+00:11:15.120 --> 00:11:19.440
+porta 80 da internet. Ou seja, a pessoa não pode fazer um
+
+121
+00:11:19.440 --> 00:11:24.840
+curl num website qualquer. Por quê? Porque eu não quero, é a minha regra e eu
+
+122
+00:11:24.840 --> 00:11:32.640
+escolho como que essas coisas funcionam. Legal? Então, uma vez que eu crio esses
+
+123
+00:11:32.640 --> 00:11:37.920
+caras aqui funcionando bonitinhos pra mim, adivinha o que eu vou fazer?
+
+124
+00:11:37.920 --> 00:11:44.240
+Ali sim, eu vou criar as minhas máquinas. Legal? E quando eu crio as minhas máquinas
+
+125
+00:11:44.240 --> 00:11:50.400
+aqui, eu vou falar se essa minha máquina faz parte da subnet 1 ou se
+
+126
+00:11:50.400 --> 00:11:57.680
+ela faz parte da minha subnet 2. Legal? Então, isso aqui é o importante e o mais
+
+127
+00:11:57.680 --> 00:12:03.120
+legal de tudo. Quando eu crio um cluster, por exemplo, eu posso falar que esse
+
+128
+00:12:03.120 --> 00:12:08.400
+meu cluster faz parte tanto da subnet 1 quanto na subnet 2, por exemplo,
+
+129
+00:12:08.400 --> 00:12:14.000
+meu kubernetes. Aí, por exemplo, se uma máquina morre ou cai totalmente a
+
+130
+00:12:14.000 --> 00:12:19.360
+minha subnet 1, a minha zona de disponibilidade A aqui, por exemplo, eu
+
+131
+00:12:19.360 --> 00:12:25.240
+tenho essa zona e eu consigo rodar aqui nesse outro data center que eu estou
+
+132
+00:12:25.240 --> 00:12:30.440
+funcionando. Legal? Então, essa que é a nossa ideia de quando a gente tem que
+
+133
+00:12:30.440 --> 00:12:37.440
+fazer essas configurações da nossa VPC. Sem isso, galera, sem isso, qualquer coisa
+
+134
+00:12:37.440 --> 00:12:41.560
+que você for criar na AWS, você está usando configuração padrão, você não
+
+135
+00:12:41.560 --> 00:12:47.480
+sabe se alguém ou alguma outra rede que está, por exemplo, lá na própria AWS pode
+
+136
+00:12:47.480 --> 00:12:52.360
+acessar suas máquinas. Por padrão não, a AWS vem com uma VPC padrão, mas a
+
+137
+00:12:52.360 --> 00:12:57.680
+gente não usa logo de cara. A gente não usa, a gente cria a nossa, a gente
+
+138
+00:12:57.680 --> 00:13:02.440
+configura a nossa e você vai cada vez mais entender como que essas coisas
+
+139
+00:13:02.440 --> 00:13:07.480
+funcionam. E o mais legal de tudo é que vamos imaginar o seguinte, galera, vamos
+
+140
+00:13:07.480 --> 00:13:12.360
+imaginar que eu deixo esse subnet 1 público e esse subnet privado, mas por
+
+141
+00:13:12.360 --> 00:13:16.600
+que eu deixaria uma subnet privada? Olha só que interessante, vamos imaginar que
+
+142
+00:13:16.600 --> 00:13:21.480
+eu coloque uma máquina aqui e ela é um servidor web, legal? E esse servidor web
+
+143
+00:13:21.480 --> 00:13:26.080
+tem uma aplicação rodando e ele precisa acessar um banco de dados, sei lá, o MySQL,
+
+144
+00:13:26.080 --> 00:13:31.800
+mas eu não quero deixar meu MySQL público aqui, tá? Então, o que eu faço?
+
+145
+00:13:32.040 --> 00:13:38.120
+Eu deixo o meu MySQL numa zona, numa subnet privada e aí a minha aplicação
+
+146
+00:13:38.120 --> 00:13:44.840
+consegue acessar essa minha subnet privada, mas ninguém da internet vai
+
+147
+00:13:44.840 --> 00:13:50.240
+conseguir acessar somente essa minha máquina aqui. Então entendeu como que é
+
+148
+00:13:50.240 --> 00:13:55.160
+importante você conseguir deixar algo público, algo privado, porque algo
+
+149
+00:13:55.160 --> 00:14:00.760
+privado você simplesmente é uma rede sua, os seus serviços falam e etc, mas
+
+150
+00:14:00.760 --> 00:14:05.520
+ninguém vai ter acesso de fora. Já no caso, se ele for público vai ter,
+
+151
+00:14:05.520 --> 00:14:09.720
+legal? Então é muito importante. Se eu não me engano, quando você está
+
+152
+00:14:09.720 --> 00:14:15.240
+trabalhando com a AWS e a subnet que ele cria ali por padrão pra gente,
+
+153
+00:14:15.240 --> 00:14:18.760
+se não me engano, todas são públicas, então de cara você já está fazendo as
+
+154
+00:14:18.760 --> 00:14:23.640
+coisas expondo 100% tudo pela internet. E não é isso que a gente quer no final
+
+155
+00:14:23.640 --> 00:14:29.080
+das contas, né? No final das contas o que a gente quer é deixar mais, a maior
+
+156
+00:14:29.080 --> 00:14:34.480
+quantidade de recursos que a gente pode dentro de uma rede privada pra ninguém
+
+157
+00:14:34.480 --> 00:14:39.120
+acessar, pra gente evitar qualquer tipo de invasão ou qualquer coisa desse tipo.
+
+158
+00:14:39.120 --> 00:14:46.240
+Então a gente coloca apenas como público o que realmente a gente precisa, legal?
+
+159
+00:14:46.240 --> 00:14:50.720
+Então galera, isso aqui só foi uma introdução pra gente entender como que
+
+160
+00:14:50.720 --> 00:14:54.280
+funciona mais ou menos a estrutura que a gente vai trabalhar. Então a gente vai
+
+161
+00:14:54.280 --> 00:15:00.240
+criar uma VPC nossa, legal? A gente vai criar nossa VPC, aí a gente vai criar duas
+
+162
+00:15:00.240 --> 00:15:05.760
+subnets, aí a gente vai criar uma route table e a gente vai criar um security group, legal?
+
+163
+00:15:05.760 --> 00:15:10.160
+Eu poderia criar, por exemplo, quatro subnets, duas públicas e duas privadas,
+
+164
+00:15:10.160 --> 00:15:13.920
+mas no nosso caso a gente não precisa, a gente só vai fazer como exemplo e eu
+
+165
+00:15:13.920 --> 00:15:17.800
+acredito que com a informação que eu vou passar aqui pra você vai ficar mais
+
+166
+00:15:17.800 --> 00:15:23.480
+fácil pra você entender como que você vai poder fazer isso. Não é nenhum bicho
+
+167
+00:15:23.480 --> 00:15:29.640
+de sete cabeças, maravilha? Então vamos lá até o nosso próximo vídeo pra gente
+
+168
+00:15:29.640 --> 00:15:34.120
+ver como é que essa parada funciona. Um grande abraço!
+

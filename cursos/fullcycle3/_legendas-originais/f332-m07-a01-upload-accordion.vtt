@@ -1,0 +1,374 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.880
+Olá pessoal, como é que vocês estão? Espero que vocês estejam muito bem.
+
+2
+00:00:03.880 --> 00:00:07.560
+Eu estou muito bem. Sejam muito bem-vindos, sejam muito bem-vindas a mais uma das
+
+3
+00:00:07.560 --> 00:00:12.080
+nossas aulas. Então, galera, vamos dar continuidade agora falando de Upload,
+
+4
+00:00:12.080 --> 00:00:16.360
+o nosso próximo módulo, depois de vídeos. O que a gente vai fazer agora, a gente vai
+
+5
+00:00:16.360 --> 00:00:21.440
+olhar a interface do módulo de Upload, porque a gente vai controlar ali o que
+
+6
+00:00:21.440 --> 00:00:26.480
+vai acontecer quando a gente enviar um vídeo. Até então, a criação de vídeos,
+
+7
+00:00:26.480 --> 00:00:31.520
+a edição, a delegação de vídeos, está tudo certo, mas cada vez que eu acessar
+
+8
+00:00:31.520 --> 00:00:35.320
+uma entidade dessa, ou que eu estiver criando um vídeo, por exemplo, eu tenho que
+
+9
+00:00:35.320 --> 00:00:39.520
+enviar um Upload. Esse Upload vai ser feito de forma que a gente vai enviar
+
+10
+00:00:39.520 --> 00:00:44.880
+arquivos para uma lista e essa lista vai tentar chamar o nosso servidor e fazer
+
+11
+00:00:44.880 --> 00:00:50.080
+o Upload de cada um desses arquivos para o nosso back-end. Dito isso, o que a gente
+
+12
+00:00:50.080 --> 00:00:52.960
+vai fazer, primeiramente, a gente vai cuidar da interface, que é uma parte mais
+
+13
+00:00:53.000 --> 00:00:58.760
+simples, e depois a gente vai tratar o nosso módulo, nossa entidade Upload, para
+
+14
+00:00:58.760 --> 00:01:03.560
+que a gente consiga fazer esse tratamento de adicionar itens, de fazer
+
+15
+00:01:03.560 --> 00:01:09.200
+um retrial, de conseguir ter o progresso do Upload. Então, vem aqui comigo
+
+16
+00:01:09.200 --> 00:01:12.320
+que eu quero te mostrar o resultado final, mais ou menos, de como é que vai
+
+17
+00:01:12.320 --> 00:01:15.280
+ficar a UI e aí a gente vai passo a passo criar ela.
+
+18
+00:01:15.280 --> 00:01:19.160
+Beleza? Então, olha só, deixa eu compartilhar minha tela com vocês.
+
+19
+00:01:19.760 --> 00:01:24.160
+Esse aqui é o nosso formulario, a gente pode, na verdade,
+
+20
+00:01:24.160 --> 00:01:28.320
+navegar para qualquer outra página e, olha só, está vendo esse componente aqui
+
+21
+00:01:28.320 --> 00:01:32.320
+embaixo? Se você não está vendo, eu vou dar um zoom aqui, olha só, olha só que
+
+22
+00:01:32.320 --> 00:01:37.400
+legal. Ele funciona como uma gaveta, é um acordeon, na verdade, é como se fosse
+
+23
+00:01:37.400 --> 00:01:41.920
+uma sanfona ali, que a gente vai ter uma lista de elementos aqui e essa lista de
+
+24
+00:01:41.920 --> 00:01:45.640
+elementos, olha só, a gente tem um progresso em cada um deles. Caso algum dê
+
+25
+00:01:45.720 --> 00:01:49.360
+erro, a gente vai fazer o display disso, caso a gente possa pausar ou fazer um
+
+26
+00:01:49.360 --> 00:01:53.160
+retry, essas features aí, a gente vai conseguir ter isso também e, caso eu
+
+27
+00:01:53.160 --> 00:01:58.640
+queira tirar ele do lugar, olha só, a gente vai poder fazer o dismiss dele aqui, tá
+
+28
+00:01:58.640 --> 00:02:03.520
+certo? Então, é isso que a gente vai estar implementando agora, porque os Uploads,
+
+29
+00:02:03.520 --> 00:02:07.360
+cada entidade dessa vai meio que contribuir no final para que a gente
+
+30
+00:02:07.360 --> 00:02:11.560
+tenha um vídeo e, em cada vídeo, a gente vai ter um Upload de arquivo no qual você
+
+31
+00:02:11.560 --> 00:02:15.040
+vai poder acompanhar o progresso, como a gente no Google Drive. Então, essa é
+
+32
+00:02:15.040 --> 00:02:19.000
+uma prática bem simples, bem comum e bem utilizada na indústria. Dito isso, vamos
+
+33
+00:02:19.000 --> 00:02:24.440
+aqui comigo, vamos começar a criar essa interface agora, beleza?
+
+34
+00:02:24.440 --> 00:02:28.840
+Então, show de bola, eu venho aqui, olha só, primeira coisa que a gente vai fazer, olha, onde é que eu vou
+
+35
+00:02:28.840 --> 00:02:34.900
+pôr inicialmente esse componente, certo? Aqui no nosso app.tsx a gente tem o
+
+36
+00:02:34.900 --> 00:02:38.560
+nosso layout, eu não vou colocar dentro de rotas, porque rotas apenas recebe o
+
+37
+00:02:38.560 --> 00:02:43.160
+elemento tipo roda, mas nas rotas, quando eu quero que esse elemento esteja
+
+38
+00:02:43.160 --> 00:02:46.960
+presente em todas elas, eu poderia colocar aqui. Dando um exemplo disso, eu posso vir
+
+39
+00:02:46.960 --> 00:02:53.880
+aqui e ter um box, por exemplo, e dentro desse box eu posso ter aqui um codeflix, vou
+
+40
+00:02:53.880 --> 00:02:57.360
+colocar esse texto aqui. Olha só, independente da rota, como está
+
+41
+00:02:57.360 --> 00:03:01.280
+acima ali dentro do meu layout, meu layout é repetido, esse componente vai estar
+
+42
+00:03:01.280 --> 00:03:04.920
+renderizando aqui. Então, é basicamente isso que eu quero, eu vou ter um
+
+43
+00:03:04.920 --> 00:03:10.640
+componente aqui que vai ser o nosso UploadList. Então, vamos começar criando
+
+44
+00:03:10.640 --> 00:03:17.600
+esse elemento, eu vou chamar de UploadList, e ele vai viver aqui. Por enquanto está assim, e aí eu
+
+45
+00:03:17.600 --> 00:03:22.440
+criei já uma pastinha aqui de Upload, dentro das nossas features aqui, e a primeira
+
+46
+00:03:22.440 --> 00:03:27.440
+coisa que eu vou fazer, eu já criei um arquivo chamado UploadList.tsx, eu vou
+
+47
+00:03:27.440 --> 00:03:32.640
+criar só um componente simplão mesmo, vou tirar esse default, ou der teste, import
+
+48
+00:03:32.640 --> 00:03:37.040
+default aqui, por enquanto a gente não vai utilizar nenhum deles, ainda bem, isso
+
+49
+00:03:37.040 --> 00:03:40.560
+torna muito difícil para a gente testar as coisas no final das contas, e aqui a
+
+50
+00:03:40.560 --> 00:03:46.160
+gente importa ele, já para fazer essa conexão. Dito isso, vou vir aqui agora e a
+
+51
+00:03:46.160 --> 00:03:49.720
+gente vai começar a pensar como é que esse componente vai se comportar. Então,
+
+52
+00:03:49.720 --> 00:03:56.960
+vamos vir aqui no Material UI, a gente tem aqui no Material UI um componente
+
+53
+00:03:56.960 --> 00:04:04.000
+acordeon. Olha só, aqui ele vai me dar exatamente o componente da forma que
+
+54
+00:04:04.000 --> 00:04:07.920
+vocês estavam vendo, que a gente tem ali uma lista que eu posso, simplesmente, eu
+
+55
+00:04:07.920 --> 00:04:12.280
+posso expandir e eu posso retrair esse componente. O código do componente em si está muito
+
+56
+00:04:12.280 --> 00:04:16.320
+simples, ele está aqui, então a gente vai começar trazendo esses importes para cá.
+
+57
+00:04:16.320 --> 00:04:20.960
+Então, a primeira coisa que eu vou começar a fazer é pegar tudo que eu vou
+
+58
+00:04:20.960 --> 00:04:24.640
+precisar do Material UI. Então, a gente vai precisar de um box, de list, de list item,
+
+59
+00:04:24.640 --> 00:04:29.400
+tooltip, tipografia e tudo mais, mas a gente vai precisar inicialmente do
+
+60
+00:04:29.400 --> 00:04:35.400
+acordeon em si. A forma como ele funciona, são três componentes juntos
+
+61
+00:04:35.400 --> 00:04:39.720
+para fazer um som. Então, a gente tem um container, que é o acordeon, que vai ter aqui.
+
+62
+00:04:39.720 --> 00:04:45.960
+Dentro desse, a gente tem o summary. Então, a gente tem aqui, olha só, a gente tem os
+
+63
+00:04:45.960 --> 00:04:51.240
+ícones. Então, ele está me dando um exemplo aqui de ícone, desse expand more.
+
+64
+00:04:51.240 --> 00:04:59.240
+Então, a gente tem esse expand more aqui, um area control, se você quiser
+
+65
+00:04:59.240 --> 00:05:05.160
+dar ali a acessibilidade para esse elemento e um id. Então, vamos fazer isso.
+
+66
+00:05:05.160 --> 00:05:12.520
+Vamos pegar, vamos criar esse carinha aqui. Eu vou, literalmente, copiar esse
+
+67
+00:05:12.520 --> 00:05:18.520
+acordeon 1 aqui para a gente e isso já deve ser o suficiente, na verdade, para o que
+
+68
+00:05:18.520 --> 00:05:24.360
+a gente quer fazer. Então, olha só, eu vou vir aqui, a gente vai criar, eu vou voltar aqui
+
+69
+00:05:24.360 --> 00:05:29.000
+o componente que estava antes, que pelo menos a gente tinha já a estrutura aqui, e agora a
+
+70
+00:05:29.000 --> 00:05:34.760
+gente vai criar ele aqui e vamos fazer os nossos importes. Então, vou importar o
+
+71
+00:05:34.760 --> 00:05:42.200
+acordeon, o summary, o item aqui também, por que não?
+
+72
+00:05:42.200 --> 00:05:55.720
+A gente vai ter os details aqui também. Olha só que legal, beleza. Vou salvar aqui e o que eu vou fazer agora,
+
+73
+00:05:55.720 --> 00:06:04.200
+eu vou vir aqui no meu app, ele já está me permitindo, olha só, a gente tem aqui o nosso acordeon
+
+74
+00:06:04.200 --> 00:06:11.160
+já funcionando lindamente com um texto. Beleza, o primeiro passo já está feito,
+
+75
+00:06:11.160 --> 00:06:17.560
+já está mais ou menos pronto, a gente adicionou aqui o nosso acordeon, pegando ali da
+
+76
+00:06:17.560 --> 00:06:22.600
+nossa documentação. O que a gente pode fazer para finalizar, para ficar bem feito
+
+77
+00:06:22.600 --> 00:06:30.520
+aqui, é o seguinte, a gente pode colocar um wrapper nele, um box aqui, e esse box
+
+78
+00:06:30.520 --> 00:06:36.680
+a gente pode posicionar ele. Então, vou colocar aqui esse box, a gente vai colocar ele aqui, e a gente vai
+
+79
+00:06:36.680 --> 00:06:43.240
+vir aqui e, feito isso, eu vou colocar algumas propriedades. Está vendo esses X aqui?
+
+80
+00:06:43.240 --> 00:06:50.120
+Então, a gente vai fazer o seguinte, eu vou rapidamente prototipar aqui um CSS para ele, que eu quero que ele tenha um tamanho 100%.
+
+81
+00:06:50.120 --> 00:06:59.720
+A gente vai colocar um tamanho máximo, eu acho muito legal botar uns 450 pixels aqui, é um tamanho legal.
+
+82
+00:06:59.720 --> 00:07:09.640
+O posicionamento dele vai ser fixado, não vai ser absoluto não, vai ser fixo, a gente vai ter o top zero,
+
+83
+00:07:09.640 --> 00:07:19.720
+bottom zero, na verdade, eu quero botar aqui o bottom zero, e a gente vai ter aqui o nosso direito zero,
+
+84
+00:07:19.720 --> 00:07:24.840
+eu poderia botar um z-índex aqui, para ter certeza, esse aqui não é extremamente necessário,
+
+85
+00:07:24.840 --> 00:07:30.520
+por enquanto eu vou colocar só 9, não é ideal que você coloque números extravagantes no z-índex,
+
+86
+00:07:30.520 --> 00:07:36.200
+isso dificulta muito também a parte de debug e teste. E, por enquanto é isso, vamos ver como é que ele está agora,
+
+87
+00:07:36.200 --> 00:07:42.760
+olha só, ele já veio para o lugar dele, e a gente aqui tem um componente agora pronto para ser editado,
+
+88
+00:07:42.760 --> 00:07:47.000
+com as informações aqui que a gente vai passar para dentro dele, beleza?
+
+89
+00:07:48.760 --> 00:07:52.760
+Então é isso galera, eu espero que você tenha curtido essa aula, se ficou alguma dúvida, deixe aí,
+
+90
+00:07:52.760 --> 00:07:59.080
+e adicione em todas as redes sociais, vitormlk, manda lá suas dúvidas, é muito importante saber o seu feedback,
+
+91
+00:07:59.080 --> 00:08:03.480
+ele é extremamente precioso para a gente, a gente gosta muito de estar fazendo conteúdo das aulas,
+
+92
+00:08:03.480 --> 00:08:07.480
+então vai lá, me diz se você está gostando, me diz se a gente pode melhorar em alguma coisa,
+
+93
+00:08:07.480 --> 00:08:11.480
+eu vou ficando por aqui, eu vejo você na próxima aula, até mais.
+

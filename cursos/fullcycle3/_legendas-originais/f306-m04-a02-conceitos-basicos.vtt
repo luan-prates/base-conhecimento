@@ -1,0 +1,798 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.240
+Bom pessoal, agora a gente vai falar sobre gerenciamento de tráfego e eu acho
+
+2
+00:00:06.240 --> 00:00:11.200
+que a melhor forma de a gente fazer isso é dar uma lembrada de como que o
+
+3
+00:00:11.200 --> 00:00:17.520
+Kubernetes trabalha de forma geral, até ele conseguir entregar, vamos dizer, a
+
+4
+00:00:17.520 --> 00:00:21.840
+aplicação para o usuário final, para o client final de forma geral.
+
+5
+00:00:21.840 --> 00:00:26.580
+Então vamos dar uma olhada nesse camarada aqui. Seguinte, a gente tem um
+
+6
+00:00:26.580 --> 00:00:31.620
+funcionamento padrão aí do Kubernetes. Qual que é esse funcionamento? Eu tenho um
+
+7
+00:00:31.620 --> 00:00:39.260
+serviço, esse serviço ele é delimitado através de uma de uma label, então a
+
+8
+00:00:39.260 --> 00:00:45.460
+gente tem uma label app, indinex, então o que vai acontecer? Todos os nossos pods
+
+9
+00:00:45.460 --> 00:00:51.620
+cuja ele tenha label app indinex, esse serviço vai apontar para esses
+
+10
+00:00:51.620 --> 00:00:54.500
+caras. Então nesse caso aqui, nós temos os
+
+11
+00:00:54.500 --> 00:00:59.340
+nossos workloads, os nossos pods rodando aqui e a gente tem um serviço. Então
+
+12
+00:00:59.340 --> 00:01:06.260
+todas as vezes que a gente fizer uma chamada para esse serviço, automaticamente
+
+13
+00:01:06.260 --> 00:01:11.580
+através de um algoritmo round robin, ou seja, a cada hora ele distribui de uma
+
+14
+00:01:11.580 --> 00:01:17.380
+forma mais igual possível, vamos dizer, para cada workload, a gente vai entregar o
+
+15
+00:01:17.380 --> 00:01:21.180
+serviço de forma geral para o usuário. Então essa é a forma que a gente já
+
+16
+00:01:21.180 --> 00:01:27.660
+está totalmente acostumado a mexer com o Kubernetes. Porém, se você pensar bem,
+
+17
+00:01:27.660 --> 00:01:35.220
+isso aí acaba tendo algumas limitações. Por exemplo, e se eu quisesse que aquele
+
+18
+00:01:35.220 --> 00:01:40.420
+pod número 1, aquele workload ali de cima, ele recebesse 50% do
+
+19
+00:01:40.420 --> 00:01:45.380
+tráfego, porque eu quero testar uma versão diferente. E se eu quisesse, por
+
+20
+00:01:45.380 --> 00:01:50.180
+exemplo, se aquele cara não respondesse em 10 segundos, já retornasse um erro
+
+21
+00:01:50.180 --> 00:01:55.900
+500. Então a gente tem diversas situações que, de forma geral, a gente
+
+22
+00:01:55.900 --> 00:02:01.820
+tem que se contornar totalmente pela aplicação e não pela rede. E a nossa
+
+23
+00:02:01.820 --> 00:02:05.900
+ideia aqui é, quando a gente está trabalhando com o service mesh, a gente
+
+24
+00:02:05.900 --> 00:02:11.260
+conseguir tomar decisões estratégicas de como que a gente entrega software, de
+
+25
+00:02:11.260 --> 00:02:18.220
+como que a gente lida com o balanceamento dos serviços, mas pela rede e
+
+26
+00:02:18.220 --> 00:02:25.180
+não necessariamente pela aplicação em si. Então nesse nosso caso aqui, se a
+
+27
+00:02:25.180 --> 00:02:29.500
+gente for fazer um paralelo de como que a gente poderia mudar um pouco essa
+
+28
+00:02:29.500 --> 00:02:32.220
+dinâmica, a gente poderia pensar como que o
+
+29
+00:02:32.220 --> 00:02:36.460
+Istio, de forma geral, ele poderia trabalhar em conjunto com o Kubernetes para
+
+30
+00:02:36.460 --> 00:02:42.420
+gerar isso aí. Então o que acontece aqui com a gente?
+
+31
+00:02:42.420 --> 00:02:50.180
+Quando eu tenho esse cara aqui, eu vou adicionar e colocar esse cara
+
+32
+00:02:50.180 --> 00:02:54.660
+para um próximo passo, que é o ponto de tráfego, quando eu estou trabalhando com
+
+33
+00:02:54.660 --> 00:03:01.060
+Istio. Então, de cara, o Istio tem um componente que é chamado de ingress
+
+34
+00:03:01.060 --> 00:03:08.700
+gateway. O que o ingress gateway faz basicamente? Ele recebe requisições de
+
+35
+00:03:08.700 --> 00:03:16.980
+fora do nosso cluster, muito parecido inclusive com o ingress do Kubernetes, mas
+
+36
+00:03:16.980 --> 00:03:23.540
+o ingress do Kubernetes, ele tem algumas funcionalidades que deixam a parada muito
+
+37
+00:03:23.540 --> 00:03:26.900
+simples. Já no caso do ingress do Istio, ele
+
+38
+00:03:26.900 --> 00:03:32.940
+trabalha do layer 4 ao layer 6 da rede e basicamente o que ele faz é
+
+39
+00:03:32.940 --> 00:03:38.540
+o seguinte, eu vou deixar todas as solicitações chegarem através desse IP,
+
+40
+00:03:38.540 --> 00:03:45.220
+pela porta 80 e pela porta 443, por exemplo. Então é isso que o ingress vai
+
+41
+00:03:45.220 --> 00:03:50.060
+fazer, ou ele pode trabalhar com SSL, ele pode fazer um monte de coisas, mas de
+
+42
+00:03:50.060 --> 00:03:57.140
+forma geral, ele não é responsável por rotear o tráfego. Quando você está
+
+43
+00:03:57.140 --> 00:04:01.380
+trabalhando com o ingress controller do Nginx, você coloca, quando o
+
+44
+00:04:01.380 --> 00:04:06.020
+cara acessar o RL tal, manda para um serviço, quando o cara acessar tal RL, manda
+
+45
+00:04:06.020 --> 00:04:10.260
+para um outro serviço. Não, o ingress gateway, ele não faz esse
+
+46
+00:04:10.260 --> 00:04:14.060
+tipo de coisa, esse tipo de resolução de borda aí pra gente.
+
+47
+00:04:14.060 --> 00:04:21.500
+Legal? O ingress gateway do Istio, ele trabalha de forma geral, apenas liberando
+
+48
+00:04:21.500 --> 00:04:26.820
+as portas, trabalhando com certificados, para que o tráfego acabe entrando.
+
+49
+00:04:26.820 --> 00:04:31.540
+Wesley, mas se ele não tem essa opção, como que a gente consegue gerenciar e
+
+50
+00:04:31.540 --> 00:04:37.380
+rotear o tráfego para dentro da nossa aplicação? E é por isso que esse cara,
+
+51
+00:04:37.380 --> 00:04:44.980
+ele é ligado diretamente a um virtual service. E agora que começa a
+
+52
+00:04:44.980 --> 00:04:50.020
+confusão que muita gente acaba tendo, a gente começa a ter algumas
+
+53
+00:04:50.020 --> 00:04:53.300
+complicações. Muitas pessoas acabam confundindo o
+
+54
+00:04:53.300 --> 00:04:59.780
+serviço do Kubernetes com o virtual service do Istio. E na realidade, esses
+
+55
+00:04:59.780 --> 00:05:06.100
+caras, eles são complementares. Por quê? O virtual service, ele é uma espécie de
+
+56
+00:05:06.100 --> 00:05:12.100
+roteador, ou seja, quando ele recebe uma requisição de um ingress gateway, ou até
+
+57
+00:05:12.100 --> 00:05:16.740
+mesmo quando alguma coisa bate no serviço, o que o virtual service vai
+
+58
+00:05:16.740 --> 00:05:23.060
+fazer? Ele vai tomar algumas decisões de roteamento desse tráfego e
+
+59
+00:05:23.060 --> 00:05:29.540
+mandar esse tráfego até um destino. Esse é o principal ponto de quando a
+
+60
+00:05:29.540 --> 00:05:33.780
+gente está trabalhando com virtual service. Então, o ingress gateway, o que esse
+
+61
+00:05:33.780 --> 00:05:39.540
+cara faz? Libera a entrada do tráfego. O virtual service, ele faz o roteamento de
+
+62
+00:05:39.540 --> 00:05:44.580
+tráfego e, obviamente, ele utiliza o service para fazer esse encaminhamento.
+
+63
+00:05:44.580 --> 00:05:47.820
+Então, de acordo com as regras que ele vai trabalhar,
+
+64
+00:05:47.820 --> 00:05:55.940
+manda para o service do Kubernetes, XPTO, por exemplo. E aí, o que acontece?
+
+65
+00:05:55.940 --> 00:06:01.220
+A gente tem os nossos workloads aqui. Então, workload v1, v2, v3.
+
+66
+00:06:01.220 --> 00:06:06.740
+Então, vamos imaginar que nesse momento, por exemplo, eu tenha algumas decisões
+
+67
+00:06:06.740 --> 00:06:15.180
+que eu preciso tomar. Eu tenho aqui sistemas com três versões diferentes e
+
+68
+00:06:15.180 --> 00:06:19.380
+eu quero testar essas três versões para ver qual versão é melhor. Como eu
+
+69
+00:06:19.380 --> 00:06:24.900
+faria isso no Kubernetes? Eu criaria três pods e mandaria o meu
+
+70
+00:06:24.900 --> 00:06:29.380
+serviço fazer esse balanceamento ali igual para mim. É uma forma que
+
+71
+00:06:29.380 --> 00:06:34.580
+praticamente todo mundo teria, de forma geral, é meio que senso comum fazer isso
+
+72
+00:06:34.580 --> 00:06:40.540
+no Kubernetes. Mas o virtual service, ele consegue trazer recursos a mais aí para
+
+73
+00:06:40.540 --> 00:06:44.940
+a gente. Então, o que acontece? O ingress gateway bate no virtual
+
+74
+00:06:44.940 --> 00:06:48.660
+service e o virtual service, ele tem alguns recursos.
+
+75
+00:06:48.660 --> 00:06:55.100
+Quais são os recursos? Dimatch e URL, é praticamente igual, bem parecido com o
+
+76
+00:06:55.100 --> 00:06:59.700
+ingress ali, do ingress nginx. Que eu falo, se o cara acessar pelo domínio tal
+
+77
+00:06:59.700 --> 00:07:05.420
+barra XPTO, manda para o serviço tal. Se ele acessar naquele padrão, manda para o
+
+78
+00:07:05.420 --> 00:07:10.980
+serviço tal. Se ele acessar naquele formato, manda para o destino tal.
+
+79
+00:07:10.980 --> 00:07:14.940
+Lembrando sempre galera, o virtual service, ele sempre, de forma geral, vai
+
+80
+00:07:14.940 --> 00:07:20.580
+apontar para um destino. E a gente já vai falar sobre destino daqui a pouco aqui.
+
+81
+00:07:20.580 --> 00:07:24.820
+Então, a gente tem esses recursos Dimatch quando a gente está trabalhando com
+
+82
+00:07:24.820 --> 00:07:28.300
+virtual service. Mas a gente tem mais coisas ainda.
+
+83
+00:07:28.300 --> 00:07:34.540
+Nós temos retries. Então, por exemplo, eu tenho a minha requisição que bateu no
+
+84
+00:07:34.540 --> 00:07:39.420
+meu virtual service. Eu falo, olha, eu quero que você tenha uma política de
+
+85
+00:07:39.420 --> 00:07:43.020
+retry de três vezes. Então, isso significa que quando ele
+
+86
+00:07:43.020 --> 00:07:47.220
+mandar uma requisição, essa requisição cair no pod, e o pod não responder, ou
+
+87
+00:07:47.220 --> 00:07:50.940
+deu algum problema, quando ele vai tentar chamar outro serviço uma vez,
+
+88
+00:07:50.940 --> 00:07:56.100
+ele vai retentar automaticamente três vezes. Então, eu não preciso configurar o
+
+89
+00:07:56.100 --> 00:08:00.900
+meu software, para o meu software precisar fazer um retry. O próprio virtual service,
+
+90
+00:08:00.900 --> 00:08:04.580
+ele já está configurando isso aí para mim.
+
+91
+00:08:04.580 --> 00:08:09.500
+Obviamente que o virtual service, ele é um cara que configura os proxys.
+
+92
+00:08:09.500 --> 00:08:16.100
+Essa linha que eu estou colocando aqui, de ingress, virtual service, etc.
+
+93
+00:08:16.100 --> 00:08:21.820
+Esse virtual service, ele é virtual mesmo. Esse cara configura os proxys para a
+
+94
+00:08:21.820 --> 00:08:26.740
+gente conseguir modificar o nosso trato. O que mais que esse cara faz?
+
+95
+00:08:26.740 --> 00:08:32.780
+Fault injection. Vamos imaginar que eu quero fazer com que 70% dos meus
+
+96
+00:08:32.780 --> 00:08:38.340
+serviços estejam ok, uma requisição esteja ok, e as outras 30 dê problemas,
+
+97
+00:08:38.340 --> 00:08:42.340
+porque eu quero ver como que o meu serviço se comporta dando erro.
+
+98
+00:08:42.340 --> 00:08:47.660
+Então, eu consigo fazer isso aqui também no meu virtual service, porque ele é o
+
+99
+00:08:47.660 --> 00:08:51.580
+cara que recebe a requisição e ele vai rotear a requisição.
+
+100
+00:08:51.580 --> 00:08:57.020
+Então, antes dele rotear, ele sabe quantas vezes ele já fez isso, quantas vezes
+
+101
+00:08:57.020 --> 00:09:01.540
+se eu posso fazer fault injection, ele consegue fazer tudo isso pra gente,
+
+102
+00:09:01.540 --> 00:09:06.020
+porque a requisição está batendo nele. Outra coisa também é que eu posso fazer
+
+103
+00:09:06.020 --> 00:09:11.260
+um processo de timeout. Eu faço um chamado e se demorar tanto tempo,
+
+104
+00:09:11.260 --> 00:09:16.260
+ele já desiste da requisição ali pra mim, porque eu não quero ficar, basicamente,
+
+105
+00:09:16.260 --> 00:09:21.260
+fazendo com que a minha aplicação fique segurando a conexão, porque é um
+
+106
+00:09:21.260 --> 00:09:24.820
+serviço talento. Isso pode fazer o meu serviço cair.
+
+107
+00:09:24.820 --> 00:09:29.020
+Imagina que eu faço uma conexão, um serviço demora 30 segundos para responder e o
+
+108
+00:09:29.020 --> 00:09:33.580
+meu sistema está travando uma requisição por 30 segundos. Eu falo 10 segundos,
+
+109
+00:09:33.580 --> 00:09:38.380
+passou de 10 segundos, dá um 504 ali pra mim, um gateway timeout e está tudo certo.
+
+110
+00:09:38.380 --> 00:09:44.300
+E outra coisa muito interessante aqui também que o nosso virtual service
+
+111
+00:09:44.300 --> 00:09:50.660
+faz, ele trabalha com definição de subsets. E agora que vem a grande
+
+112
+00:09:50.660 --> 00:09:56.540
+pergunta, Wesley, o que são subsets? Subsets, basicamente, são como se fossem
+
+113
+00:09:56.540 --> 00:10:02.260
+categorias de destino. Como assim? Lembra que eu falei pra vocês que o virtual
+
+114
+00:10:02.260 --> 00:10:07.780
+service trabalha como um roteador? Então, o virtual service, ele recebe as
+
+115
+00:10:07.780 --> 00:10:12.500
+requisições e ele trabalha com um roteador para entregar essa requisição
+
+116
+00:10:12.500 --> 00:10:20.060
+num destino. E o destino, basicamente, é algo que a gente vai chamar de destination rule.
+
+117
+00:10:20.060 --> 00:10:25.580
+O que isso significa? Significa que quando o virtual service
+
+118
+00:10:25.580 --> 00:10:31.900
+termina de rotear aquela requisição, essa requisição bate nesse destination rule.
+
+119
+00:10:31.900 --> 00:10:39.900
+E essa destination rule vai aplicar configurações para fazer com que essa
+
+120
+00:10:39.900 --> 00:10:44.660
+requisição bate no pódio final. Então, olha só que
+
+121
+00:10:44.660 --> 00:10:49.660
+interessante aqui, por exemplo, eu tenho uma destination rule chamada v1 e uma
+
+122
+00:10:49.780 --> 00:10:56.140
+destination rule chamada v2, mas esse v1 e v2 não é o nome da minha
+
+123
+00:10:56.140 --> 00:11:01.300
+destination rule. Adivinha o que ele é? São subsets.
+
+124
+00:11:01.300 --> 00:11:05.740
+Legal? Olha só que maneiro. Então, eu posso falar o seguinte, olha, todos os
+
+125
+00:11:05.740 --> 00:11:11.100
+serviços que chegarem aqui, se ele chegar nessa condição, eu quero que você
+
+126
+00:11:11.100 --> 00:11:17.180
+mande para o subset v1. Então, ele vai bater na minha destination rule v1 e
+
+127
+00:11:17.180 --> 00:11:21.900
+todas as requisições que baterem nessas condições aqui, você manda para o
+
+128
+00:11:21.900 --> 00:11:29.900
+subset v2. E ali, o subset v2 vai cair na destination rule v2 ali pra gente e
+
+129
+00:11:29.900 --> 00:11:35.860
+esses caras vão fazer o que no final das contas? Tomar algumas decisões e
+
+130
+00:11:35.860 --> 00:11:41.940
+configurar alguns pontos importantes antes de encaminhar o tráfego ali para o
+
+131
+00:11:41.940 --> 00:11:46.380
+destino final, que é o nosso workload, que são ali nos nossos pods.
+
+132
+00:11:46.380 --> 00:11:51.180
+Então, nesse caso aqui, o que vai acontecer? Chegou a minha requisição, bateu no
+
+133
+00:11:51.180 --> 00:11:56.940
+Ingress Gateway, vai estar aplicado as regras do meu virtual service, o meu
+
+134
+00:11:56.940 --> 00:12:01.620
+virtual service vai ter lá uma regra falando, olha, nesse padrão manda para o
+
+135
+00:12:01.620 --> 00:12:07.020
+subset v1 e nesse padrão manda para o subset v2. E aí, isso é encaminhado para
+
+136
+00:12:07.020 --> 00:12:12.220
+as nossas destination rules. E o que essas destination rules podem
+
+137
+00:12:12.260 --> 00:12:18.140
+fazer, Wesley? O que esse cara pode fazer? Eu posso trabalhar da seguinte forma, eu
+
+138
+00:12:18.140 --> 00:12:23.900
+posso fazer o seguinte, quando eu mando o meu virtual service bater na minha
+
+139
+00:12:23.900 --> 00:12:28.780
+destination rule, eu posso falar, olha, mas quando ele for bater naquela destination rule,
+
+140
+00:12:28.780 --> 00:12:35.020
+manda 30% do tráfego pra lá e os 70% do tráfego manda pra destination rule
+
+141
+00:12:35.020 --> 00:12:40.060
+número 2. Olha só que interessante aqui que a gente já tem nesse momento.
+
+142
+00:12:40.060 --> 00:12:45.260
+Então, a partir de agora, eu já consigo fazer processos de deploy utilizando o
+
+143
+00:12:45.260 --> 00:12:50.740
+peso de prioridade que eu quero dar de acordo com as minhas destination rules.
+
+144
+00:12:50.740 --> 00:12:59.100
+Ok? Então, eu posso falar que na minha destination rule, eu vou mandar os dados
+
+145
+00:12:59.100 --> 00:13:04.060
+para a versão 1 do meu sistema e a minha destination rule 2, eu vou mandar para a
+
+146
+00:13:04.060 --> 00:13:10.540
+versão 2 do meu sistema, por exemplo. Eu posso fazer. Então, eu consigo resolver
+
+147
+00:13:10.540 --> 00:13:15.220
+todo esse caminho que a gente acabou de trilhar agora. Então, olha só que
+
+148
+00:13:15.220 --> 00:13:20.020
+interessante. Se o cara bater na destination rule 2, ele manda para aqueles
+
+149
+00:13:20.020 --> 00:13:25.580
+dois workloads ali, para aqueles dois pods. Se bater na versão 1, manda somente naquele
+
+150
+00:13:25.580 --> 00:13:29.980
+cara. E aquele cara só vai receber 30% das requisições.
+
+151
+00:13:30.140 --> 00:13:35.620
+Então, galera, olha só como que é lindo, de forma geral, a gente conseguir trabalhar
+
+152
+00:13:35.620 --> 00:13:40.740
+com isso e ter tantos recursos. Mas, olha só que interessante, a destination rule,
+
+153
+00:13:40.740 --> 00:13:47.300
+ela não serve apenas para falar que a destination rule 1 vai para a versão 1 e a
+
+154
+00:13:47.300 --> 00:13:53.140
+destination rule 2 vai para a versão 2. Ela pode fazer mais do que isso.
+
+155
+00:13:53.140 --> 00:13:57.140
+A gente consegue trabalhar com o selector, foi exatamente isso que eu acabei de
+
+156
+00:13:57.180 --> 00:14:02.660
+falar. Ou seja, eu filtro qual é a versão do sistema que eu quero trabalhar para eu
+
+157
+00:14:02.660 --> 00:14:07.380
+mandar as minhas requisições. Mas, por exemplo, eu posso trabalhar com
+
+158
+00:14:07.380 --> 00:14:13.140
+diversos tipos de load balancer. Então, por exemplo, nessa destination rule de v2
+
+159
+00:14:13.140 --> 00:14:18.340
+que a gente tem aqui, a gente tem dois pods. Como que o tráfego é enviado para
+
+160
+00:14:18.340 --> 00:14:23.980
+cada cara? Por padrão, ele vai ali via round robin, que é aquele algoritmo padrão.
+
+161
+00:14:24.420 --> 00:14:29.620
+Mas, eu posso, nesse caso, fazer que ele trabalhe com algoritmo randômico e não
+
+162
+00:14:29.620 --> 00:14:35.460
+necessariamente vai ser dessa forma certinho como ele está trabalhando.
+
+163
+00:14:35.460 --> 00:14:40.580
+Então, perceba, eu consigo, inclusive, mudar o tipo de load balancing que eu estou
+
+164
+00:14:40.580 --> 00:14:45.140
+fazendo entre os meus pods. Olha só que bacana.
+
+165
+00:14:45.140 --> 00:14:49.940
+Outra coisa, eu consigo fazer o balanceamento também de acordo com a
+
+166
+00:14:49.940 --> 00:14:54.540
+localidade. Então, eu consigo ter algumas configurações que, se o cara estiver na
+
+167
+00:14:54.540 --> 00:15:01.780
+Europa, eu vou mandar para um pod que está rodando no meu cluster, que está
+
+168
+00:15:01.780 --> 00:15:06.180
+distribuído também num data center da Europa. Se o cara está na América Latina,
+
+169
+00:15:06.180 --> 00:15:11.300
+eu vou mandar esse pod rodar num cluster mais perto de mim. Então, esses tipos de
+
+170
+00:15:11.300 --> 00:15:17.500
+coisa, baseado em localidade, eu consigo fazer. Por quê? Porque, lembre-se, o virtual
+
+171
+00:15:17.580 --> 00:15:23.380
+service roteia, a destination configura para onde e como ele vai mandar a
+
+172
+00:15:23.380 --> 00:15:27.860
+requisição para o nosso pod. Então, ele consegue escolher para quais pods ele vai
+
+173
+00:15:27.860 --> 00:15:34.020
+mandar, como ele vai mandar, de onde ele vai mandar e ele consegue também adicionar
+
+174
+00:15:34.020 --> 00:15:38.340
+recursos como um circuit breaker. Por exemplo, que a gente vai ver exemplos
+
+175
+00:15:38.340 --> 00:15:43.100
+claros de circuit breaker que a gente vai fazer aqui no curso. Se você não
+
+176
+00:15:43.100 --> 00:15:47.500
+sabe o que é circuit breaker, basicamente a ideia é, eu começo a mandar uma
+
+177
+00:15:47.500 --> 00:15:53.180
+requisição para um sistema e se o sistema começa a ficar lento ou se o sistema cai, eu
+
+178
+00:15:53.180 --> 00:15:57.420
+paro de mandar imediatamente tráfego para ele e redireciono para
+
+179
+00:15:57.420 --> 00:16:01.900
+outro lugar, esperando aquele sistema se recuperar, para daí eu voltar a mandar
+
+180
+00:16:01.900 --> 00:16:05.020
+tráfego para ele. Tudo isso, esses conceitos de
+
+181
+00:16:05.020 --> 00:16:11.300
+destination rule, também são configuráveis para a parte de circuit breaking.
+
+182
+00:16:11.300 --> 00:16:17.540
+Então, olha só que bacana como que o Istio consegue trabalhar aqui pra gente.
+
+183
+00:16:17.540 --> 00:16:23.540
+Obviamente, se você comparar com o service batendo nos pods do Kubernetes,
+
+184
+00:16:23.540 --> 00:16:28.860
+isso aqui é bem mais complexo de forma geral. Porém, a gente tem muito mais
+
+185
+00:16:28.860 --> 00:16:35.060
+opções para a gente conseguir gerenciar o nosso tráfego. Desde o tráfego batendo
+
+186
+00:16:35.060 --> 00:16:40.540
+na entrada para a gente, até ele bater no virtual service, a gente conseguir
+
+187
+00:16:40.540 --> 00:16:46.460
+processar tudo e ele vai falar assim, tem esse match, tem tanto de retry, tem
+
+188
+00:16:46.460 --> 00:16:50.940
+tanto de timeout, tem tanto de fault injection e esses são os subsets.
+
+189
+00:16:50.940 --> 00:16:55.820
+Legal, agora que ele processou isso, ele fala, então nesse caso você vai pra tal
+
+190
+00:16:55.820 --> 00:17:00.060
+destination rule, aí essa destination rule, o que ela vai fazer no final das
+
+191
+00:17:00.060 --> 00:17:03.660
+contas pra gente? Ela vai fazer, opa, de acordo com essa
+
+192
+00:17:03.660 --> 00:17:10.180
+destination rule, eu vou mandar você para a versão 1 do meu sistema,
+
+193
+00:17:10.180 --> 00:17:15.540
+e a versão 1 tem vários pods, então eu vou fazer round robin aí pra você e
+
+194
+00:17:15.540 --> 00:17:20.260
+aplicar um circuit breaking ali também, caso algum pod tenha problema, eu paro de
+
+195
+00:17:20.260 --> 00:17:25.220
+mandar tráfego pra esse cara também. Então, olha só que maneiro que a
+
+196
+00:17:25.220 --> 00:17:29.580
+gente consegue fazer. Então, pessoal, é muito importante você
+
+197
+00:17:29.740 --> 00:17:35.020
+entender esses conceitos básicos, legal? Então, no próximo vídeo, eu apenas vou
+
+198
+00:17:35.020 --> 00:17:39.300
+repassar esses conceitos pra você, somente pra garantir que tenha ficado
+
+199
+00:17:39.300 --> 00:17:44.260
+claro aí. Maravilha? Então é isso.
+

@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:14.000
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai fazer o teste, o teste integrado, o TDD, do upload de mídia individual.
+
+2
+00:00:14.000 --> 00:00:22.000
+Exatamente, lembra que a gente fez os casos de uso pra ele? Então agora a gente vai fazer a entrada, a API pra fazer o upload de uma única mídia.
+
+3
+00:00:22.000 --> 00:00:32.000
+Não quero fazer o upload apenas do vídeo, apenas do banner. Então, bora lá. Vamos, como é o teste, shift, shift, vídeo API test.
+
+4
+00:00:32.000 --> 00:00:58.000
+Então, vamos começar aqui embaixo, criando um novo teste, public void, given a padded video ID and file, when calls uploadMidia, should store it.
+
+5
+00:00:58.000 --> 00:01:13.000
+Teste, given when then, isso aqui a gente já sabe de core, saltado, beleza. Então, o que a gente vai precisar aqui?
+
+6
+00:01:13.000 --> 00:01:29.000
+Final var expected type. Então, qual que é o tipo que a gente vai fazer o upload. Então, vamos usar aqui, vídeoMediaType.video.
+
+7
+00:01:29.000 --> 00:01:51.000
+Show de bola. Agora, o resource, final var expectedResource. Então, vamos aqui, fixture.videos.resource. Show de bola.
+
+8
+00:01:51.000 --> 00:02:08.000
+Agora, final var, a gente pode instanciar um mock, igual a gente fez aqui em cima. Então, vamos lá em cima, multipart. Então, vídeo, vamos lá pra baixo agora.
+
+9
+00:02:08.000 --> 00:02:20.000
+Pode fazer isso, só que a gente deve mudar, né. Então, name é o parâmetro, vídeo é o file, mas vai ser diferente. Mas, de qualquer forma, vamos deixar esse cara aí.
+
+10
+00:02:20.000 --> 00:02:37.000
+ExpectedResource.name, expectedResource.contentType, expectedResource.content. Beleza, já temos aqui o nosso vídeo.
+
+11
+00:02:38.000 --> 00:02:53.000
+Agora, a gente tem que ir lá em cima de novo. Vamos trazer o novo caso de uso. UploadMediaUseCase. Mockbin aqui.
+
+12
+00:02:54.000 --> 00:03:12.000
+Vamos aqui, mockar esse cara. Então, when uploadMediaUseCase.execute com N. A gente vai, then, return new uploadMediaOutput.
+
+13
+00:03:13.000 --> 00:03:37.000
+Expected, a gente ainda não tem, né. Então, vamos criar aqui em cima, final var, expectedId igual vídeo.unique. Então, expectedId.value e o tipo, expectedType. Perfeito.
+
+14
+00:03:38.000 --> 00:03:55.000
+Beleza, vamos agora partir para a request. Então, a gente vai fazer multi-part, igual a gente já aprendeu. Vai ser para var vídeos, id, medias, e aqui o type.
+
+15
+00:03:55.000 --> 00:04:10.000
+Então, expectedVideo.getValue, expectedType.name. Vai ser um multi-part para esta URL com o file expectedVideo. Bastante simples.
+
+16
+00:04:10.000 --> 00:04:24.000
+Accept. MediaType.application.json. ContentType.mediaType.formData.
+
+17
+00:04:25.000 --> 00:04:26.000
+Estou de bola.
+
+18
+00:04:29.000 --> 00:04:44.000
+FinalVarRequest. Aqui embaixo, vocês já sabem, finalVarResponse.mvc.performARequest. Vamos adicionar o throwsException ali.
+
+19
+00:04:45.000 --> 00:05:02.000
+E aqui embaixo, a gente começa a incluir as verificações. Então, unexpectedStatus.isCreated, unexpectedReader.string.
+
+20
+00:05:03.000 --> 00:05:06.000
+Vamos usar o HTTP Readers ao invés de fazer na mão.
+
+21
+00:05:06.000 --> 00:05:34.000
+Então, location, basicamente, barra vídeos, barra %s, barra medias, barra %s, e a gente formata aqui para expectedId.value, virgula expectedType.name.
+
+22
+00:05:34.000 --> 00:05:43.000
+Ou seja, ele vai devolver o location desse cara, que é basicamente vídeos, medias, que é basicamente o endpoint que a gente fez na aula anterior.
+
+23
+00:05:43.000 --> 00:06:07.000
+Então, expectedReader.string.contentType igual a mediaType.application.json.
+
+24
+00:06:08.000 --> 00:06:09.000
+Estou de bola.
+
+25
+00:06:09.000 --> 00:06:17.000
+E aí, por último, jsonPath. A gente espera que ele retorne, por exemplo, vídeoId.
+
+26
+00:06:18.000 --> 00:06:30.000
+E quoteTo expectedId.value. E aí, vamos duplicar essa linha e a gente espera que ele retorne também o mediaType.
+
+27
+00:06:31.000 --> 00:06:34.000
+expectedType.name.
+
+28
+00:06:35.000 --> 00:06:36.000
+Estou de bola.
+
+29
+00:06:36.000 --> 00:06:45.000
+Por último, mas não menos importante, vamos trazer aqui de cima o captor. Vamos colocar aqui para baixo.
+
+30
+00:06:46.000 --> 00:06:48.000
+E aí, a gente só vai mudar o seguinte.
+
+31
+00:06:48.000 --> 00:07:10.000
+Agora é uploadCmd, uploadMedia, e aqui expectedType.name é igual ao vídeoResource, que a gente deve comparar.
+
+32
+00:07:10.000 --> 00:07:20.000
+Aqui o vídeoResource, ele tem o resource, que deveria ser basicamente igual ao nosso resource aqui.
+
+33
+00:07:21.000 --> 00:07:33.000
+E o, qual que é o outro parâmetro, que é basicamente o type, que aí sim é igual ao nosso type aqui.
+
+34
+00:07:33.000 --> 00:07:36.000
+Vamos ver o que a gente tem de resource. Beleza, é isso mesmo.
+
+35
+00:07:37.000 --> 00:07:47.000
+Perfeito. Então, para esse teste é isso. Vamos fazer a implementação na próxima aula e aí voltar aqui para executar e ver se está tudo conforme o esperado.
+
+36
+00:07:48.000 --> 00:07:51.000
+Espero que vocês tenham gostado. Vejo vocês na próxima aula.
+

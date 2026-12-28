@@ -1,0 +1,490 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.520
+Olá pessoal, tudo bem? Agora chegou a hora de a gente otimizar as nossas imagens.
+
+2
+00:00:05.520 --> 00:00:11.480
+Como assim? A parada é a seguinte galera, quando a gente está trabalhando normalmente em
+
+3
+00:00:11.480 --> 00:00:17.640
+modo de desenvolvimento, nós vamos sempre utilizar uma imagem docker que a
+
+4
+00:00:17.640 --> 00:00:22.120
+gente tem um monte de recurso instalado. No nosso caso aqui do PHP, a gente está
+
+5
+00:00:22.120 --> 00:00:26.640
+trabalhando com uma imagem Debian, onde nós podemos instalar os pacotes via
+
+6
+00:00:26.640 --> 00:00:31.440
+ptrget, a gente baixou um monte de programa aqui, a gente instalou o laravel,
+
+7
+00:00:31.440 --> 00:00:34.720
+baixou o composer, a gente fez um monte de coisa.
+
+8
+00:00:34.720 --> 00:00:38.640
+Agora, se a gente fosse colocar essa imagem para a produção, eu iria querer com
+
+9
+00:00:38.640 --> 00:00:43.320
+certeza uma imagem mais enxuta. Quanto menor a imagem, melhor. É mais rápido para
+
+10
+00:00:43.320 --> 00:00:48.080
+subir a imagem, é mais rápido para baixar a imagem, e quanto menor, menos chance de
+
+11
+00:00:48.080 --> 00:00:52.280
+ter um monte de coisa para ter vulnerabilidade de segurança. E
+
+12
+00:00:52.280 --> 00:00:56.120
+normalmente, quando a gente está trabalhando com docker, uma imagem que
+
+13
+00:00:56.120 --> 00:01:01.680
+é muito comum de nós utilizarmos são imagens baseadas no Alpine Linux, que é
+
+14
+00:01:01.680 --> 00:01:07.200
+um Linux bem pequenininho, bem enxuto, mas dá conta do recado para a gente.
+
+15
+00:01:07.200 --> 00:01:12.760
+Então, qual é o nosso objetivo agora aqui nesse, vamos dizer, capítulo?
+
+16
+00:01:12.760 --> 00:01:17.720
+O nosso objetivo é gerar uma imagem para a produção do nosso laravel, que nem a
+
+17
+00:01:17.720 --> 00:01:26.200
+gente fez agora há pouco. E essa imagem de produção vai ter dois pontos
+
+18
+00:01:26.200 --> 00:01:29.800
+importantes. Um ponto é que nós vamos colocar o
+
+19
+00:01:29.800 --> 00:01:35.600
+Nginx na frente, como um servidor de proxy reverso, ou seja, toda a requisição
+
+20
+00:01:35.600 --> 00:01:42.240
+vai bater no Nginx, e o Nginx vai fazer o que? Vai chamar um outro container
+
+21
+00:01:42.240 --> 00:01:47.920
+nosso PHP, executar o PHP, o PHP vai retornar para o Nginx, o Nginx vai
+
+22
+00:01:47.920 --> 00:01:52.160
+retornar para o usuário final. Então, isso é uma das funções
+
+23
+00:01:52.160 --> 00:01:58.480
+principais que o Nginx faz com maestria, vamos dizer assim. E para a
+
+24
+00:01:58.480 --> 00:02:03.920
+gente fazer isso, a gente vai rodar o PHP no modo FastCGI. O que acontece?
+
+25
+00:02:03.920 --> 00:02:11.160
+O Nginx vai conseguir se conectar facilmente ali com o PHP, vai conseguir
+
+26
+00:02:11.160 --> 00:02:19.200
+mandar as requisições ali via TCP, e daí vai retornar o resultado. Mas, isso não é
+
+27
+00:02:19.200 --> 00:02:25.120
+apenas o que nós vamos fazer. Nós vamos utilizar o Alpine Linux para
+
+28
+00:02:25.120 --> 00:02:30.200
+conseguir reduzir o tamanho da imagem. E você deve estar pensando, nossa Wesley, mas
+
+29
+00:02:30.200 --> 00:02:34.760
+agora a gente vai ter que gerar todo esse Dockerfile baseado no Alpine Linux.
+
+30
+00:02:34.760 --> 00:02:40.640
+O Alpine não tem nem a PT-GET. Relaxa, que agora é a hora que você vai
+
+31
+00:02:40.640 --> 00:02:47.360
+aprender a trabalhar com multistage building. A ideia do multistage building é
+
+32
+00:02:47.360 --> 00:02:54.080
+que você faça o processo de build da sua imagem em duas ou mais etapas, ou
+
+33
+00:02:54.080 --> 00:02:59.360
+seja, eu tenho o estágio inicial onde a gente está rodando, onde a gente gera a
+
+34
+00:02:59.360 --> 00:03:04.640
+imagem, e a gente tem um próximo estágio que a gente otimiza a nossa
+
+35
+00:03:04.640 --> 00:03:09.280
+imagem. Ao invés de eu ficar falando aqui que nem uma matraca, eu quero mostrar pra
+
+36
+00:03:09.280 --> 00:03:14.000
+você, vai ficar muito mais intuitivo. O que eu vou fazer aqui agora vai ser o
+
+37
+00:03:14.000 --> 00:03:18.720
+seguinte, eu vou duplicar essa imagem docker e eu vou botar essa imagem aqui
+
+38
+00:03:18.720 --> 00:03:23.200
+chamada dockerfile.prod. Somente para você saber, inclusive, que nós
+
+39
+00:03:23.200 --> 00:03:27.280
+podemos renomear os nossos dockerfiles e a gente pode fazer um monte de
+
+40
+00:03:27.280 --> 00:03:31.880
+coisas para separar um dockerfile de desenvolvimento, um de produção, da
+
+41
+00:03:31.880 --> 00:03:37.840
+forma como você quiser. E agora que nós temos isso aqui, a minha ideia é
+
+42
+00:03:37.840 --> 00:03:43.040
+trabalhar com multistage build. Então o que eu vou fazer? Ao invés de eu
+
+43
+00:03:43.040 --> 00:03:47.720
+acabar minha imagem por aqui, aqui eu vou começar um outro processo. Eu vou
+
+44
+00:03:47.720 --> 00:03:54.600
+colocar PHP 2.7.4 e aqui eu vou
+
+45
+00:03:54.600 --> 00:03:59.840
+colocar o FPM alpine. Eu estou colocando o FPM porque eu vou
+
+46
+00:03:59.840 --> 00:04:06.200
+rodar o PHP aqui agora com o indinex. Mas agora o que acontece? Já que eu vou
+
+47
+00:04:06.200 --> 00:04:10.680
+fazer isso, eu vou escolher aonde eu vou guardar o meu arquivo. Eu vou colocar
+
+48
+00:04:10.680 --> 00:04:16.920
+barra var barra www. Normalmente dentro da pasta barra var
+
+49
+00:04:16.920 --> 00:04:22.080
+www tem aquela pastinha html. Eu não quero ela lá. Então o que eu vou
+
+50
+00:04:22.080 --> 00:04:29.520
+fazer? Eu vou dar um rm menos rf barra var barra www barra html para matar essa
+
+51
+00:04:29.520 --> 00:04:32.880
+pasta e para eu não ter nenhum problema com ela.
+
+52
+00:04:32.880 --> 00:04:39.360
+Agora é o grande ponto. Eu preciso pegar o nosso laravel que a gente instalou
+
+53
+00:04:39.360 --> 00:04:45.200
+desse build anterior aqui. A gente deu um create laravel project, desse
+
+54
+00:04:45.200 --> 00:04:54.400
+projeto para esse estágio desse build, desse build para esse build aqui.
+
+55
+00:04:54.400 --> 00:05:00.280
+Como que eu faço? Primeira coisa que eu vou fazer aqui é, eu vou renomear, eu vou
+
+56
+00:05:00.280 --> 00:05:05.760
+nomear esse estágio desse build para ficar mais fácil para a gente trabalhar.
+
+57
+00:05:05.760 --> 00:05:11.520
+Então vou colocar assim, sbuilder. Dei um apelido aqui, poderia ser Joãozinho.
+
+58
+00:05:12.320 --> 00:05:17.360
+E agora o que vai acontecer? Eu quero copiar todo o conteúdo que a gente fez
+
+59
+00:05:17.360 --> 00:05:22.200
+do laravel para dentro desse nosso build. Então como que eu vou fazer? Eu vou dar
+
+60
+00:05:22.200 --> 00:05:29.440
+um copy e agora que vem a sacada. Eu vou dar um menos menos from, tá vendo que ele
+
+61
+00:05:29.440 --> 00:05:34.360
+já coloca stage aqui pra mim, e eu vou colocar builder. Ou seja, eu quero copiar
+
+62
+00:05:34.640 --> 00:05:42.280
+desse estágio aqui, builder, ou seja, from builder, pra onde? Pra barra var barra
+
+63
+00:05:42.280 --> 00:05:49.640
+www barra laravel ponto. Então isso significa o seguinte, olha, do builder eu vou
+
+64
+00:05:49.640 --> 00:05:55.840
+buscar na pasta barra var barra www barra laravel e eu vou copiar para a
+
+65
+00:05:55.840 --> 00:06:01.560
+pasta www desse estágio aqui, legal? Então basicamente o que está acontecendo é o
+
+66
+00:06:01.560 --> 00:06:08.480
+seguinte, esse copy vai copiar da pasta barra var barra www barra laravel que a
+
+67
+00:06:08.480 --> 00:06:16.920
+gente instalou nesse estágio aqui. E ele vai jogar o conteúdo pra ponto, que é
+
+68
+00:06:16.920 --> 00:06:24.440
+essa pasta aqui, desse estágio, legal? Então a gente tem um estágio 1 e um
+
+69
+00:06:24.440 --> 00:06:30.600
+estágio de build 2, onde o estágio de build 1 gerou todo o
+
+70
+00:06:30.600 --> 00:06:36.720
+conteúdo que a gente queria, e agora o estágio de build 2 vai copiar desse
+
+71
+00:06:36.720 --> 00:06:43.160
+estágio, nesse caminho, pra esse caminho aqui ponto, que significa barra var barra
+
+72
+00:06:43.160 --> 00:06:47.640
+www. Eu acho que vai ficar mais claro inclusive pra você quando a gente terminar
+
+73
+00:06:47.640 --> 00:06:53.600
+esse processo. Agora o que acontece é o seguinte, eu não sei se você percebeu né
+
+74
+00:06:53.600 --> 00:07:00.080
+talvez não, o laravel ele tem uma pasta chamada de public, essa pasta public é
+
+75
+00:07:00.080 --> 00:07:05.280
+onde ele guarda as nossas imagens, onde ele guarda o index.php que é o arquivo
+
+76
+00:07:05.280 --> 00:07:11.920
+principal que faz a chamada, ele guarda um monte de coisa, legal? Mas o que que
+
+77
+00:07:11.920 --> 00:07:18.280
+acontece? O que que eu posso fazer aqui pra facilitar a minha vida?
+
+78
+00:07:18.280 --> 00:07:24.240
+Uma convenção muito grande em alguns casos é trabalhar com o nome dessa pasta
+
+79
+00:07:24.240 --> 00:07:31.400
+como html, então eu poderia gerar até um link simbólico nessa pasta aqui pra
+
+80
+00:07:31.400 --> 00:07:37.280
+facilitar a nossa vida, mas não é isso que eu vou fazer no momento, legal? E agora
+
+81
+00:07:37.280 --> 00:07:43.880
+pra dar as permissões certas eu quero dar a permissão chamada o www.data que
+
+82
+00:07:43.880 --> 00:07:51.320
+vai permitir com que o nosso Alpine Linux possa executar comandos, gravar arquivos
+
+83
+00:07:51.320 --> 00:07:55.840
+dentro da nossa pasta, porque senão os arquivos de cache de logs laravel não
+
+84
+00:07:55.840 --> 00:08:02.000
+vão poder ser guardados, então vou rodar o comando aqui xam, que troca o nosso
+
+85
+00:08:02.000 --> 00:08:10.280
+grupo, "-r recursivo www.data", tanto para o nosso usuário quanto para o nosso
+
+86
+00:08:10.280 --> 00:08:18.080
+grupo, legal? Para a barra var barra www. Então agora o que eu fiz? Eu dei permissão
+
+87
+00:08:18.080 --> 00:08:28.360
+tanto para o meu usuário www.data e também para o meu grupo www.data ser dono do
+
+88
+00:08:28.360 --> 00:08:33.400
+conteúdo daqui, ou seja, os donos desses arquivos são esses caras,
+
+89
+00:08:33.400 --> 00:08:38.440
+então agora a gente vai poder gravar, escrever e etc. Então basicamente não é
+
+90
+00:08:38.440 --> 00:08:41.960
+necessariamente permissão, a gente está trocando o dono do grupo,
+
+91
+00:08:41.960 --> 00:08:48.320
+essa que é a nossa ideia aqui. E agora eu vou fazer o seguinte, eu vou expor a
+
+92
+00:08:48.320 --> 00:08:56.560
+porta 9000, que é a porta do php fpm, e eu também vou executar um comando aqui
+
+93
+00:08:56.560 --> 00:09:06.920
+chamado de php-fpm, esse comando aqui é o comando que vai executar o php,
+
+94
+00:09:06.920 --> 00:09:12.440
+então o php vai ficar escutando no php-fpm e o nginx vai fazer essa
+
+95
+00:09:12.440 --> 00:09:18.080
+chamada, legal? Então baseado nisso galera, a gente vai conseguir diminuir
+
+96
+00:09:18.080 --> 00:09:24.000
+pra caramba o tamanho dessa nossa imagem. Vamos fazer um teste aqui? Eu vou fazer o
+
+97
+00:09:24.000 --> 00:09:28.760
+seguinte, eu vou gerar o build dessa nossa imagem agora aqui, então vou dar um
+
+98
+00:09:28.760 --> 00:09:40.560
+docker build-t Wesley Williams barra laravel 2.prod aqui pra mim, em qual
+
+99
+00:09:40.560 --> 00:09:45.760
+pasta que eu tô, será que eu tô na pasta certa? Tem que ser na pasta laravel, então
+
+100
+00:09:45.760 --> 00:09:50.520
+vou colocar aqui dentro da pasta laravel, onde tem o nosso docker file,
+
+101
+00:09:50.520 --> 00:09:56.240
+menos f, e eu tô passando qual é o docker file que eu vou querer utilizar como base
+
+102
+00:09:56.240 --> 00:10:04.240
+antes, vai ser o docker, opa, laravel dockerfile.prod, tá? Então é o seguinte pessoal, isso
+
+103
+00:10:04.240 --> 00:10:08.920
+aqui é importante você aprender, toda vez que você mudar o nome padrão do
+
+104
+00:10:08.920 --> 00:10:14.240
+docker file, você tem que passar o menos f e falar qual é o nome do arquivo que
+
+105
+00:10:14.240 --> 00:10:18.720
+você vai querer utilizar como docker file, legal? E eu coloquei aqui a pasta
+
+106
+00:10:18.720 --> 00:10:23.760
+laravel, porque o nosso docker file está dentro da pasta laravel, legal?
+
+107
+00:10:23.760 --> 00:10:30.560
+Vamos gerar agora esse nosso processo, vamos ver se vai funcionar. Vou dar um enter,
+
+108
+00:10:34.160 --> 00:10:42.320
+ele está gerando, está fazendo o copy agora aqui, se você perceber ele está
+
+109
+00:10:42.320 --> 00:10:46.280
+copiando de um build para o outro,
+
+110
+00:10:46.280 --> 00:11:00.120
+e rodou, e gerou a nossa tag aqui, Wesley Williams laravel 2.prod, legal?
+
+111
+00:11:00.120 --> 00:11:03.920
+E agora eu quero ver se a gente gerou imagem mesmo, então o que eu vou fazer?
+
+112
+00:11:03.920 --> 00:11:11.400
+Eu vou dar um docker images grep laravel, então fica mais fácil eu buscar todas
+
+113
+00:11:11.480 --> 00:11:17.040
+as imagens que tem laravel aqui no meu docker, então vou dar um enter aqui, e olha só
+
+114
+00:11:17.040 --> 00:11:25.280
+que interessante galera, a imagem de produção que a gente gerou, ela tem 152
+
+115
+00:11:25.280 --> 00:11:32.160
+megas, e a imagem que a gente estava trabalhando antes, que é aqui latest, tem
+
+116
+00:11:32.160 --> 00:11:38.400
+479, então o que acontece? Já dá pra perceber que o tamanho diminuiu
+
+117
+00:11:38.400 --> 00:11:44.600
+consideravelmente aqui no caso pra gente, então com certeza valeu muito a
+
+118
+00:11:44.600 --> 00:11:49.560
+gente ter diminuído, otimizado o tamanho dessa imagem pra gente trabalhar com uma
+
+119
+00:11:49.560 --> 00:11:55.000
+imagem mais enxuta, e acaba sendo indiretamente mais segura, beleza? No
+
+120
+00:11:55.000 --> 00:11:59.280
+próximo vídeo você vai aprender a customizar o Endinex para conseguir
+
+121
+00:11:59.280 --> 00:12:04.040
+trabalhar com o Prox Reverso para chamar o PHP e para trazer o resultado final
+
+122
+00:12:04.040 --> 00:12:06.480
+para o usuário.
+

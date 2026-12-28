@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.840
+Olá pessoal, tudo bem? Aqui é o Wesley da Code Education e seja muito bem-vindo a mais um módulo aqui no nosso curso de microserviços.
+
+2
+00:00:09.200 --> 00:00:12.100
+E hoje especificamente a gente vai falar de Golang, tá?
+
+3
+00:00:12.440 --> 00:00:19.620
+Mas por que que a gente vai falar hoje dessa linguagem e alguns aspectos de como que ela funciona por baixo dos panos?
+
+4
+00:00:20.040 --> 00:00:28.060
+O que que acontece é o seguinte, na nossa solução de microservi, a gente tem o nosso micro serviço, vamos dizer assim, principal,
+
+5
+00:00:28.060 --> 00:00:31.420
+do domínio principal da área de vídeos, tá?
+
+6
+00:00:31.720 --> 00:00:41.500
+Ou seja, esse micro serviço de catálogo de vídeos recebe, é feito o upload dos vídeos desse camarada num servidor, legal?
+
+7
+00:00:42.220 --> 00:00:47.480
+Porém, esse vídeo não está pronto para ser lido na web.
+
+8
+00:00:47.560 --> 00:00:50.540
+Ele não está necessariamente pronto para a galera da Play.
+
+9
+00:00:50.840 --> 00:00:54.320
+Ele não está no formato adequado, que normalmente é o formato MP4.
+
+10
+00:00:54.320 --> 00:01:04.220
+A nossa ideia é deixar isso de uma forma muito mais leve e muito mais adequado para os formatos atuais que os navegadores conseguem ler bem.
+
+11
+00:01:04.500 --> 00:01:07.440
+Que nesse caso é o MPEG-DASH que a gente vai trabalhar.
+
+12
+00:01:07.840 --> 00:01:08.060
+Legal?
+
+13
+00:01:08.820 --> 00:01:12.120
+Para isso, a gente vai trabalhar com a Golang.
+
+14
+00:01:12.420 --> 00:01:15.300
+Assim que um vídeo for feito, o upload de um vídeo,
+
+15
+00:01:15.800 --> 00:01:19.200
+esse nosso microserviço desenvolvido em Gol vai pegar esse vídeo,
+
+16
+00:01:19.200 --> 00:01:28.580
+vai fragmentar, transformar esse vídeo em MPEG-DASH e vai devolver ali para o servidor para que o catálogo de vídeo consiga reproduzir, beleza?
+
+17
+00:01:29.180 --> 00:01:41.000
+Porém, o que que acontece, tá? A linguagem Go, ela é extremamente eficiente, extremamente rápida, extremamente divertida e, de forma geral, ela é simples, ok?
+
+18
+00:01:47.200 --> 00:01:53.360
+simples, ok? Mas existem alguns pontos estratégicos, vamos dizer assim, que a gente vai ter que utilizar durante esse micro serviço, que eu quero que você entenda os conceitos, né? Eu sou um cara que eu gosto
+
+19
+00:01:53.360 --> 00:01:59.180
+muito de conceito, para que você não fique chutando comandos e tentando adivinhar o que está acontecendo,
+
+20
+00:01:59.440 --> 00:02:07.240
+eu quero que você entenda as coisas um pouquinho por baixo dos panos, ok? O que eu espero de você nesse momento que está vendo esse vídeo?
+
+21
+00:02:07.580 --> 00:02:12.300
+Que você já tenha uma noção básica de Go, ou seja, eu quero que você já saiba
+
+22
+00:02:12.300 --> 00:02:18.740
+a sintaxe do Go, os principais elementos da linguagem, como é que ele trata variáveis,
+
+23
+00:02:18.740 --> 00:02:23.680
+como é que ele trata constantes, os slides, os maps, as structs, ok?
+
+24
+00:02:24.020 --> 00:02:26.140
+E também um pouquinho de channels, legal?
+
+25
+00:02:26.420 --> 00:02:29.660
+Então eu quero que você tenha esse conhecimento básico,
+
+26
+00:02:29.760 --> 00:02:31.360
+você não precisa ser um expert,
+
+27
+00:02:31.800 --> 00:02:35.360
+mas eu preciso que você saiba disso como um pré-requisito,
+
+28
+00:02:35.500 --> 00:02:37.700
+porque é a partir daí, pensando nisso,
+
+29
+00:02:37.760 --> 00:02:40.600
+que a gente vai começar a desenvolver esse microserviço, legal?
+
+30
+00:02:41.180 --> 00:02:48.080
+Mas, do que a gente vai falar especificamente aqui nesse vídeo? O que eu vou explicar pra você?
+
+31
+00:02:48.500 --> 00:02:57.760
+Eu quero falar um pouquinho sobre memória, ok? E como que o Go trabalha com memória, como que ele aloca memória.
+
+32
+00:02:57.860 --> 00:03:05.040
+Eu não quero ir muito, ok, em baixo nível, falando que ele trabalha com alocador
+
+33
+00:03:05.040 --> 00:03:09.260
+parecido com o TC Maloc, que foi feito pelo Google e etc.
+
+34
+00:03:09.800 --> 00:03:13.540
+Mas, ok? Eu quero que você entenda alguns aspectos
+
+35
+00:03:13.540 --> 00:03:19.320
+fundamentais pra gente falar sobre concorrência e paralelismo.
+
+36
+00:03:19.680 --> 00:03:25.520
+Isso vai ser fundamental pra que a gente consiga trabalhar com o Go,
+
+37
+00:03:25.920 --> 00:03:31.220
+especificamente nessa solução do encoder dos vídeos, ok?
+
+38
+00:03:31.480 --> 00:03:36.980
+Então tudo que eu for falar aqui para você hoje vai ser focado em memória, ok?
+
+39
+00:03:36.980 --> 00:03:42.760
+E como que a gente trabalha com paralelismo, como é que funciona a concorrência
+
+40
+00:03:42.760 --> 00:03:45.740
+e como que o Go trabalha com tudo isso.
+
+41
+00:03:46.020 --> 00:03:52.140
+Então preste muito bem atenção, entenda, você não precisa decorar tudo, mas eu preciso
+
+42
+00:03:52.140 --> 00:03:57.620
+que você tenha uma ideia pra você se ligar o quão bom o Gol é, beleza?
+
+43
+00:03:58.100 --> 00:04:03.320
+Então vamos começar do começo, lembrando, eu vou falar a parte de paralelismo, a parte
+
+44
+00:04:03.320 --> 00:04:05.080
+de memória de uma forma extremamente
+
+45
+00:04:05.080 --> 00:04:06.700
+superficial, legal?
+
+46
+00:04:07.560 --> 00:04:08.660
+mas vale a pena
+
+47
+00:04:08.660 --> 00:04:10.600
+porque eu sei que nem todo mundo
+
+48
+00:04:10.600 --> 00:04:12.720
+teve oportunidade de fazer, por exemplo, ciência da
+
+49
+00:04:12.720 --> 00:04:14.780
+computação, conseguiu estudar
+
+50
+00:04:14.780 --> 00:04:16.300
+a parte de sistemas
+
+51
+00:04:16.300 --> 00:04:18.580
+operacionais e coisas
+
+52
+00:04:18.580 --> 00:04:20.340
+desse tipo, ou seja
+
+53
+00:04:20.340 --> 00:04:22.560
+não tem essa base de
+
+54
+00:04:22.560 --> 00:04:24.580
+entender como é que a gente
+
+55
+00:04:24.580 --> 00:04:26.480
+trabalha com memória no mundo real.
+
+56
+00:04:26.760 --> 00:04:26.960
+Legal?
+
+57
+00:04:27.300 --> 00:04:29.040
+Então, a gente vai falar disso.
+
+58
+00:04:29.240 --> 00:04:34.460
+A gente vai falar sobre memória, paralelismo, concorrência e como que o Gol trata tudo isso.
+
+59
+00:04:34.640 --> 00:04:34.980
+Beleza?
+
+60
+00:04:35.200 --> 00:04:38.420
+A gente vai falar disso especificamente no próximo vídeo.
+
+61
+00:04:38.760 --> 00:04:40.760
+Isso aqui era apenas a nossa introdução.
+
+62
+00:04:41.160 --> 00:04:42.260
+Então, bora lá.
+

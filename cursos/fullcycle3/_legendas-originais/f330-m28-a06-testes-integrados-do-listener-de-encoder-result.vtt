@@ -1,0 +1,206 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.880
+Olá, sejam todos muito bem-vindos a mais uma aula. E na hora de hoje a gente vai fazer
+
+2
+00:00:06.880 --> 00:00:13.720
+os testes integrados do RabbitListener que a gente acabou de criar. Então, bora lá.
+
+3
+00:00:13.720 --> 00:00:19.480
+Vamos, deixa eu colapsar isso aqui, vamos do zero, infrastructure, search, testes, infrastructure,
+
+4
+00:00:19.480 --> 00:00:26.520
+aqui a gente vai inserir um novo pacote chamado amqp, e a gente vai inserir uma nova classe
+
+5
+00:00:26.520 --> 00:00:41.400
+chamada VideoEncoderListenerTest. Esse cara ele recebe a amqp-test e a gente vai começar
+
+6
+00:00:41.400 --> 00:00:53.760
+aqui. Então, vamos precisar do test-rabbit-template, então, rabbit-template, auto-edit, vamos
+
+7
+00:00:53.760 --> 00:01:02.000
+precisar do update-mid-status, que é o use-case, só que esse cara a gente pode usar o arroba
+
+8
+00:01:02.000 --> 00:01:07.080
+mockbin mesmo, porque a gente não precisa da implementação de fato, a gente só precisa
+
+9
+00:01:07.080 --> 00:01:16.680
+dele mockado. A gente deve também trazer aqui o rabbit-listener-hardness, que a gente já
+
+10
+00:01:16.880 --> 00:01:31.320
+viu esse cara, auto-edit, e por último, a gente vai precisar da fila, basicamente, que
+
+11
+00:01:31.320 --> 00:01:45.520
+é o kiwi-properties, auto-edit e video-encoded-kiwi. Perfeito. Vamos lá para o nosso primeiro
+
+12
+00:01:45.520 --> 00:01:50.240
+teste, a gente vai fazer um teste com erro e vamos fazer um teste com sucesso. Vamos
+
+13
+00:01:50.240 --> 00:02:13.920
+começar o teste de erro aqui, então, givenErrorResult, when, false, listener, should, truth, test,
+
+14
+00:02:13.920 --> 00:02:26.720
+given, when, ten. Então, given, vamos instanciar aqui video-encoded-error, vamos instanciar
+
+15
+00:02:26.720 --> 00:02:38.760
+agora aqui um new video-message e uma mensagem de erro, então, video-not-found, e aqui a
+
+16
+00:02:38.760 --> 00:03:04.200
+gente pode passar 1, 2, 3, e abc, é indiferente. FinalBar, expectedError, showDeBola, expectedError.
+
+17
+00:03:04.200 --> 00:03:16.600
+Legal, agora a gente vai converter esse cara para uma string, então, expectedError para
+
+18
+00:03:16.600 --> 00:03:25.800
+string. Beleza, e agora a gente vai ver para o then, ou melhor, antes do when, então isso,
+
+19
+00:03:25.800 --> 00:03:42.200
+when, dis.ravageTemplate.convertAndSend, a gente vai passar aqui basicamente kiwi-properties.getKiwi
+
+20
+00:03:42.200 --> 00:04:09.800
+e expectedMessage, e aí no then, partners.getNextInvocationData, a gente precisa do video-encoder-listener.listenerID
+
+21
+00:04:09.800 --> 00:04:31.800
+e um timeoutSeconds, a mesma coisa que a gente já fez lá, então, invocationData, invocationData, beleza, esse cara lança
+
+22
+00:04:31.800 --> 00:04:45.400
+interruptedException, beleza, agora da mesma forma que a gente fez lá, então, assertions, assertNotTrue, invocationData.getArguments,
+
+23
+00:04:45.400 --> 00:05:05.000
+invocationData.getArguments.0, finalBar, actualMessage, igual, fazer um cache para a string do argumento, e assertions.assertEqualsExpectedMessage
+
+24
+00:05:05.000 --> 00:05:29.000
+igual, actualMessage, vamos rodar esse nosso teste, ou melhor, vou pausar, a gente roda com o modo debug, vou mostrar para vocês caindo aqui, e enquanto está rodando, a gente já pode fazer o do sucesso,
+
+25
+00:05:29.000 --> 00:05:49.000
+vou copiar esse carinha, não, na verdade nem vou copiar, vamos para o do zero, então, public void, opa, o que ele está falando aqui, assertNull, acho que é porque eu passei a kiwi ao invés, é, então, deixa eu ver,
+
+26
+00:05:49.000 --> 00:06:11.000
+convergingSendKiwi, expectedNotNull, tá, a gente já vê isso, enquanto isso vamos preparar o do sucesso,
+
+27
+00:06:11.000 --> 00:06:31.000
+givenCompletedResult, when calls isTenor, should, call, useCase,
+
+28
+00:06:32.000 --> 00:06:57.000
+test, given, when, then, o given, ele tem todos aqueles atributos, então vamos lá no video encoder, resultTest, e vamos copiar isso aqui que a gente vai usar, fazer bom uso disso,
+
+29
+00:06:58.000 --> 00:07:12.000
+perfeito, agora a gente vai no newVideoEncodedCompleted, expectedId, expectedOutput, newEmailArray, expectedMetadata,
+
+30
+00:07:12.000 --> 00:07:34.000
+finalVar, aResult, vamos usar o moquito aqui, então, moquito do nothing, when updateMediaUseCase,
+
+31
+00:07:34.000 --> 00:07:58.000
+execute, passando um moquito, deixa eu fazer o import estático aqui, moquito.n, perfeito, e agora a gente basicamente, finalVar expectedMessage,
+
+32
+00:07:58.000 --> 00:08:10.000
+é igual a json.writeValueAsString, então essa é a mensagem que depois a gente vai comparar que chegou, e agora no end, a mesma coisa,
+
+33
+00:08:10.000 --> 00:08:36.000
+dis.RabbitTemplate.convertAndSend, kiwiProperties.getKiwi, e a gente vai colocar aqui o expectedMessage,
+
+34
+00:08:36.000 --> 00:08:50.000
+ou seja, a gente vai mandar essa string para cair no nosso lister, no then, a mesma coisa aqui em cima, então deixa eu copiar essa partezinha aqui, invocationData,
+
+35
+00:08:50.000 --> 00:09:04.000
+beleza, então basicamente pega o invocation, verifica que não está nulo, pega a string e compara com o que chegou lá, e além disso, vamos usar o nosso queridinho argumentMatcher,
+
+36
+00:09:20.000 --> 00:09:42.000
+actualCommand, melhor, cmdCapture, porque daí a gente vai precisar do verify, o updateMediaStatus, por padrão ele já é times1, execute, cmd.capture,
+
+37
+00:09:43.000 --> 00:09:56.000
+e aí agora, cmd.capture.getValue, finalVar, actualCommand,
+
+38
+00:09:56.000 --> 00:10:19.000
+e aí sim a gente começa a fazer os assertions, equals expectedId, igual actualCommand.videoId, statusResourceId, folderFileName,
+
+39
+00:10:19.000 --> 00:10:43.000
+então status igual a expectedStatus, mediaStatus, vamos usar esse mesmo cara, só que a gente converte ele para mediaStatus.completed,
+
+40
+00:10:49.000 --> 00:11:14.000
+expectedStatus, videoResourceId, folderFileName, então videoResourceId, expectedResourceId, folderExpectedFolder, e filenameExpectedFilePath,
+
+41
+00:11:15.000 --> 00:11:34.000
+então filenameExpectedFilePath, beleza, vamos executar esse teste para ver se vai, mas acho que está com um problema justamente no bind desse cara aqui, do query para o nosso listener que está videoEncodedQuery,
+
+42
+00:11:35.000 --> 00:11:49.000
+deixa eu fechar esse cara aqui que a gente vai precisar dele, fechar esse cara que a gente vai precisar dele, deixa eu ver, é a mesma coisa, ele passou nulo, vamos corrigir esse cara aqui, vamos verificar se é isso mesmo,
+
+43
+00:11:49.000 --> 00:12:08.000
+mas acho que está certo, query, ok, ele vem do encoded, lá no nosso listener está encoded, então está correto, mesmo ele sendo routingKey aqui, tem que ser routingKey,
+
+44
+00:12:08.000 --> 00:12:24.000
+deixa eu passar o nome para dar match com o que a gente declarou aqui, o que será que pode estar com problema, vamos verificar aqui, como no testRabbitTemplate, ele aqui pega os possíveis listeners e chama esse invoke,
+
+45
+00:12:24.000 --> 00:12:43.000
+vamos pôr um breakpoint aqui para ver quais os listeners que ele está enxergando, para a gente ver se tem algum outro que está atrapalhando o nosso teste, às vezes pode acontecer isso, porque senão ele deveria cair lá,
+
+46
+00:12:43.000 --> 00:13:03.000
+bom beleza, ele caiu aqui no listener, vamos ver quem que é esse listener, handlerAdapter e void mainInfrastructureMainDummy, opa, acho que a gente esqueceu aqui, ah, esquecemos esse carinha aqui, perfeito, então era isso que estava verificando,
+
+47
+00:13:04.000 --> 00:13:29.000
+vamos rodar agora de novo com o debug, para ver se vai cair no listener correto, acho que como estava com dois listeners, ele estava caindo naquele primeiro em vez do correto, listenerPublicVoidFullCycleInfrastructureMainDummy,
+
+48
+00:13:30.000 --> 00:13:48.000
+ai, agora sim, estava no listener correto, então vou dar F9, olha lá, caiu no nosso listener, continuar, e o result, um erro, então ele vai cair aqui no erro, vai simplesmente logar o erro e vai passar com sucesso,
+
+49
+00:13:48.000 --> 00:14:09.000
+e agora no cenário de teste, o completed, vamos executar ele como um teste também, para ver se ele também está passando, e é isso, então, testes integrados feitos com sucesso, olha lá, passou também,
+
+50
+00:14:09.000 --> 00:14:30.000
+olha até o logo aqui, olha o nosso logzinho estruturado, que bacana, bonito e bem feito, excelente, então é isso pessoal, espero que vocês tenham gostado, fizemos aqui um teste bonito do RabbitListener, um teste de maneira integrada, usando o ecossistema do Spring Rabbit,
+
+51
+00:14:30.000 --> 00:14:39.000
+aqui dentro do nosso framework, muito completo, então espero que vocês tenham gostado, vejo vocês na próxima aula.
+

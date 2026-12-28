@@ -160,3 +160,16 @@ Mais 171 aulas: use a busca.
 - [None attack](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a04-none-attack.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 06:20, 1 menções
 
 Mais 4 aulas: use a busca.
+
+## Full Cycle 3.0 — 8 aulas
+
+**Comece por estas:**
+
+- [Trocando um authorization code pelos tokens](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m06-fluxo-de-auth-authorization-code/f328-m06-a03-trocando-um-authorization-code-pelos-tokens.md) — Autenticação e Keycloak, 16:43, 0 menções
+- [A importância do JWT no Open ID Connect](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a01-a-importancia-do-jwt-no-open-id-connect.md) — Autenticação e Keycloak, 06:38, 11 menções
+- [Response tranformer](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a11-response-tranformer.md) — API Gateway, 07:59, 8 menções
+- [Teoria do Hybrid Flow](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m09-fluxo-de-auth-hybrid-flow/f328-m09-a01-teoria-do-hybrid-flow.md) — Autenticação e Keycloak, 08:45, 6 menções
+- [Implementando callback da autenticação](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a06-implementando-callback-da-autenticacao.md) — Autenticação e Keycloak, 14:00, 8 menções
+- [Trocando code pelo access e refresh token](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m09-fluxo-de-auth-hybrid-flow/f328-m09-a03-trocando-code-pelo-access-e-refresh-token.md) — Autenticação e Keycloak, 19:29, 8 menções
+- [Teoria do Implicit Flow](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a01-teoria-do-implicit-flow.md) — Autenticação e Keycloak, 09:57, 5 menções
+- [Implementacao do nonce](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m07-ataques-no-authorization-code/f328-m07-a04-implementacao-do-nonce.md) — Autenticação e Keycloak, 12:31, 5 menções

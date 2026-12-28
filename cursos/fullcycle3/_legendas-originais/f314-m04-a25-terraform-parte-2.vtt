@@ -1,0 +1,1814 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:26.480
+Bom pessoal, agora que nós já temos o nosso cluster definido em Terraform, que nós já demos ali um Terraform Apply, já verificamos que o nosso código está funcionando, os recursos são criados corretamente, nós partiremos aqui no Kubernetes nós temos ali nativamente uma série
+
+2
+00:00:26.480 --> 00:00:30.860
+de objetos que nós conseguimos criar que nós conseguimos definir como por exemplo um pode
+
+3
+00:00:30.860 --> 00:00:39.320
+um serviço ou um de plant mas nós podemos estender e esse sete nesse conjunto de objetos criando
+
+4
+00:00:39.320 --> 00:00:46.080
+cansares horas definir está inclusive nós fazemos uso de alguns custom resource definitions como é o caso aqui do keycloak
+
+5
+00:00:46.080 --> 00:00:48.600
+se nós observarmos o arquivo keycloak.yml
+
+6
+00:00:48.600 --> 00:00:52.340
+nós estamos criando, nós estamos definindo aqui um tipo de objeto
+
+7
+00:00:52.340 --> 00:00:58.160
+que é o keycloak e nós não temos esse tipo de objeto aqui nativamente no Kubernetes
+
+8
+00:00:58.160 --> 00:01:08.000
+nós inclusive estamos referenciando aqui o API, ou a API version lá do QCLOQ, certo? E nós só conseguimos fazer isso porque nós
+
+9
+00:01:08.000 --> 00:01:12.920
+havíamos previamente instalado os Custom Resource Definitions. Se nós voltarmos aqui na documentação
+
+10
+00:01:12.920 --> 00:01:19.120
+do QCLOQ, nós temos aqui que primeiro nós precisamos instalar os CRDs e nós fazemos isso
+
+11
+00:01:19.120 --> 00:01:24.880
+utilizando esses arquivos IMO aqui disponibilizados para nós, beleza? Então nós iremos fazer a
+
+12
+00:01:24.880 --> 00:01:26.140
+instalação desses Custom Resource Definitions, iremos fazer a instalação desses custom resource
+
+13
+00:01:26.140 --> 00:01:28.240
+definitions, iremos criar evidentemente
+
+14
+00:01:28.240 --> 00:01:30.300
+a nossa namespace, porque nós precisamos
+
+15
+00:01:30.300 --> 00:01:32.100
+aqui depois de
+
+16
+00:01:32.100 --> 00:01:34.040
+instalar também o nosso operator e nós vamos
+
+17
+00:01:34.040 --> 00:01:36.060
+instalar o operator na nossa namespace,
+
+18
+00:01:36.120 --> 00:01:38.040
+na namespace codeflix, nós
+
+19
+00:01:38.040 --> 00:01:39.500
+iremos criar alguns secrets
+
+20
+00:01:39.500 --> 00:01:41.840
+e iremos também
+
+21
+00:01:41.840 --> 00:01:44.400
+criar ali, definir os operators
+
+22
+00:01:44.400 --> 00:01:45.920
+que nós estamos utilizando,
+
+23
+00:01:46.080 --> 00:01:49.520
+tanto para o RabbitMQ também como para a nossa Elastic Stack.
+
+24
+00:01:50.340 --> 00:01:50.720
+Beleza?
+
+25
+00:01:51.080 --> 00:01:55.300
+E aí você pode se perguntar, por que nós não então aplicamos todos os nossos manifestos,
+
+26
+00:01:55.300 --> 00:02:00.300
+criamos ali tudo aquilo que nós precisamos para a nossa aplicação rodar dentro de um único módulo?
+
+27
+00:02:01.120 --> 00:02:02.560
+A questão é que nós não conseguimos, tá?
+
+28
+00:02:02.920 --> 00:02:07.460
+Isso não é possível porque no momento em que nós vamos rodar um apply e que nós temos ali
+
+29
+00:02:07.460 --> 00:02:11.440
+no nosso projeto Terraform alguns recursos
+
+30
+00:02:11.440 --> 00:02:15.100
+utilizando, definidos ali a partir do Kubernetes provider,
+
+31
+00:02:15.840 --> 00:02:19.700
+acontece uma validação, tá? Então, há uma validação onde
+
+32
+00:02:19.700 --> 00:02:23.680
+o provider verifica se é possível criar um objeto de um determinado
+
+33
+00:02:23.680 --> 00:02:30.160
+tipo. Então, se nós tentarmos criar, por exemplo, um objeto do tipo Key Cloak,
+
+34
+00:02:30.620 --> 00:02:34.300
+primeiro o provider do Kubernetes, ali no nosso Terraform,
+
+35
+00:02:34.640 --> 00:02:39.000
+vai verificar se existe no nosso cluster esse Custom Resource Definition,
+
+36
+00:02:39.100 --> 00:02:41.300
+se existe esse tipo de objeto ali dentro.
+
+37
+00:02:41.940 --> 00:02:44.880
+Caso não exista, ele vai nos dar uma exceção.
+
+38
+00:02:47.060 --> 00:02:50.880
+Mesmo que a instalação do Custom resource definition esteja definido aqui no mesmo módulo.
+
+39
+00:02:51.120 --> 00:02:55.240
+Mesmo que a gente utilize o depends on, não tem como, porque essa validação
+
+40
+00:02:55.240 --> 00:02:59.040
+é feita no momento de planejamento e não no momento do apply.
+
+41
+00:02:59.420 --> 00:03:02.960
+Então nós temos ali que seguir um deployment em duas etapas.
+
+42
+00:03:03.080 --> 00:03:08.660
+Nós precisamos aplicar primeiro todo o módulo de Cluster Resource Definitions.
+
+43
+00:03:08.800 --> 00:03:11.100
+O nosso cluster precisa já ter esses tipos de objetos.
+
+44
+00:03:11.420 --> 00:03:14.500
+Nós vamos aproveitar e instalar também os Operators e os nossos Secrets.
+
+45
+00:03:14.980 --> 00:03:19.520
+Então, nós vamos partir para a parte de aplicação de todos os demais manifestos.
+
+46
+00:03:20.300 --> 00:03:20.640
+Beleza?
+
+47
+00:03:21.020 --> 00:03:22.440
+Espero que tenha ficado clara essa parte.
+
+48
+00:03:22.440 --> 00:03:24.800
+E agora, assim como eu fiz na aula anterior,
+
+49
+00:03:28.820 --> 00:03:28.880
+eu vou mostrar para vocês aqui os arquivos que eu criei para nós não perdermos muito tempo.
+
+50
+00:03:29.360 --> 00:03:30.200
+Então vamos lá.
+
+51
+00:03:35.360 --> 00:03:35.820
+Primeiro eu tenho aqui o arquivo providers.tf dentro do nosso novo módulo CRDs,
+
+52
+00:03:46.140 --> 00:03:46.600
+onde eu especifico aqui os mesmos providers que eu especifiquei para cluster com a adição do provider de HTTP que eu já vou mostrar para vocês porque nós iremos utilizá-lo, tá? Beleza?
+
+53
+00:03:48.060 --> 00:03:50.140
+E agora nós temos a configuração aqui do provider da AWS, referenciando
+
+54
+00:03:50.140 --> 00:03:52.100
+somente a região, uma vez que nós vamos
+
+55
+00:03:52.100 --> 00:03:54.100
+utilizar variáveis de ambiente para definir
+
+56
+00:03:54.100 --> 00:03:55.840
+qual é o profile que nós iremos utilizar.
+
+57
+00:03:56.440 --> 00:03:57.960
+Nós referenciamos aqui também,
+
+58
+00:03:58.080 --> 00:03:59.480
+ou configuramos, melhor dizendo,
+
+59
+00:03:59.940 --> 00:04:07.840
+o provider do Kubernetes, porém agora de uma forma um pouco diferente, nós estamos apontando aqui para o nosso arquivo, para o nosso kubiconfig, tá?
+
+60
+00:04:08.380 --> 00:04:11.680
+Nós fazemos dessa forma porque nós não temos aqui a referência do cluster
+
+61
+00:04:11.680 --> 00:04:13.760
+que nós criamos no módulo anterior, tá?
+
+62
+00:04:14.100 --> 00:04:18.360
+Então no módulo anterior era fácil, bastava nós referenciarmos ali o token
+
+63
+00:04:18.360 --> 00:04:23.540
+que nós temos disponível aqui após a criação do cluster
+
+64
+00:04:23.540 --> 00:04:26.000
+e perfeito, nós não temos nenhum problema, tá?
+
+65
+00:04:26.620 --> 00:04:30.240
+Acontece que em outro módulo nós não conseguimos fazer este tipo de referência,
+
+66
+00:04:30.700 --> 00:04:33.280
+então nós apontamos para o nosso kubiconfig,
+
+67
+00:04:33.280 --> 00:04:37.640
+por isso que é importante, após você criar aqui o seu cluster,
+
+68
+00:04:37.760 --> 00:04:39.880
+após você rodar o terraform apply,
+
+69
+00:04:40.120 --> 00:04:43.580
+no módulo de cluster que você faça a atualização do kubiconfig,
+
+70
+00:04:46.120 --> 00:04:47.740
+utilizando o wsks update kubeconfig, beleza?
+
+71
+00:04:48.140 --> 00:04:49.860
+Então nós temos aqui essa configuração
+
+72
+00:04:49.860 --> 00:04:51.960
+tanto para o Kubernetes quanto para o Helm
+
+73
+00:04:51.960 --> 00:04:53.880
+porque o Helm evidentemente
+
+74
+00:04:53.880 --> 00:04:55.680
+utiliza aqui o provider do Kubernetes
+
+75
+00:04:55.680 --> 00:04:57.880
+e ele precisa de ter
+
+76
+00:04:57.880 --> 00:04:59.800
+também as credenciais
+
+77
+00:04:59.800 --> 00:05:01.300
+para se conectar ao cluster
+
+78
+00:05:01.300 --> 00:05:04.080
+beleza? Então nós temos aqui os nossos providers
+
+79
+00:05:04.080 --> 00:05:06.000
+eu acho que não tem nenhuma dúvida quanto a isso,
+
+80
+00:05:06.500 --> 00:05:09.960
+nós podemos voltar aqui no nosso diretório de CRDs
+
+81
+00:05:09.960 --> 00:05:14.800
+e partir para o main, para o nosso arquivo main.tf,
+
+82
+00:05:15.340 --> 00:05:17.200
+onde o primeiro recurso que nós definimos
+
+83
+00:05:17.200 --> 00:05:19.040
+é o Kubernetes namespace, tá?
+
+84
+00:05:19.420 --> 00:05:21.960
+Então você pode observar aqui, através desse provider,
+
+85
+00:05:22.100 --> 00:05:23.340
+inclusive nós vamos procurar aqui,
+
+86
+00:05:23.360 --> 00:05:26.020
+eu não havia aberto anteriormente, mas nós podemos aqui
+
+87
+00:05:26.020 --> 00:05:27.980
+procurar por Kubernetes
+
+88
+00:05:27.980 --> 00:05:29.180
+provider
+
+89
+00:05:29.180 --> 00:05:31.860
+Terraform e nós veremos que nós
+
+90
+00:05:31.860 --> 00:05:34.340
+conseguimos criar aqui diversos tipos de objetos
+
+91
+00:05:34.340 --> 00:05:36.240
+utilizando o Kubernetes
+
+92
+00:05:36.240 --> 00:05:38.100
+provider, tá bom? Nós temos aqui
+
+93
+00:05:38.100 --> 00:05:39.260
+o Terraform registry,
+
+94
+00:05:40.120 --> 00:05:41.940
+beleza, nós temos aqui diversas
+
+95
+00:05:41.940 --> 00:05:44.180
+funções, nós temos aqui a parte
+
+96
+00:05:44.180 --> 00:05:45.140
+de auto-scaling, e nós podemos aqui verificar a parte de Node, nós temos aqui diversas funções, nós temos aqui a parte de auto-scaling,
+
+97
+00:05:45.800 --> 00:05:49.800
+nós podemos aqui verificar a parte de Node, nós temos aqui a parte de Core,
+
+98
+00:05:50.020 --> 00:05:54.180
+aqui em Core é o mais importante, onde nós podemos criar config maps,
+
+99
+00:05:54.760 --> 00:05:58.660
+deixa eu verificar aqui alguns outros mais comuns, que é como por exemplo um pod,
+
+100
+00:05:58.740 --> 00:06:02.100
+nós podemos criar pods a partir desse tipo de objeto aqui, Kubernetes Pod,
+
+101
+00:06:02.660 --> 00:06:05.520
+então você pode observar aqui que ele tem um metadata,
+
+102
+00:06:05.760 --> 00:06:09.520
+onde você vai especificar ali o nome, por exemplo, do seu objeto.
+
+103
+00:06:09.980 --> 00:06:12.520
+E ele tem a parte de especificação, tá?
+
+104
+00:06:12.720 --> 00:06:15.780
+Então, vai ser ali um objeto mesmo,
+
+105
+00:06:15.880 --> 00:06:19.220
+utilizando a linguagem do Terraform, melhor dizendo, o HCL,
+
+106
+00:06:19.220 --> 00:06:25.400
+onde você vai especificar tudo aquilo que você especificaria em um arquivo .eml, tá?
+
+107
+00:06:25.480 --> 00:06:28.680
+Só que agora utilizando ali o .hcl, beleza?
+
+108
+00:06:29.160 --> 00:06:30.760
+Então, realmente não tem segredo.
+
+109
+00:06:31.160 --> 00:06:35.820
+Aqui, voltando, eu estou utilizando o Kubernetes Namespace,
+
+110
+00:06:36.600 --> 00:06:38.720
+então eu recomendo que você dê uma olhada também na documentação,
+
+111
+00:06:38.880 --> 00:06:42.280
+porém é muito simples esse tipo de recurso aqui.
+
+112
+00:06:42.280 --> 00:06:46.660
+Nós especificamos somente o nosso metadeira, que é o CodeFlix, tá?
+
+113
+00:06:46.900 --> 00:06:51.260
+Mas nós também setamos uma flag que é o wait for the full service account.
+
+114
+00:06:51.380 --> 00:06:53.860
+Nós esperamos que esse service account aqui seja criado,
+
+115
+00:06:54.340 --> 00:07:00.800
+para que então a gente dê esse recurso aqui como criado com sucesso, beleza?
+
+116
+00:07:01.160 --> 00:07:06.780
+Isso aqui é importante porque, caso contr contrário nós podemos observar aqui nós estamos
+
+117
+00:07:06.780 --> 00:07:13.380
+referenciando esse cobernet namespace codeflix e alguns outros recursos tá E aí quando nós quando
+
+118
+00:07:13.380 --> 00:07:17.880
+eu não coloquei esse wait for the full-service account enquanto eu testava eu tinha um erro
+
+119
+00:07:17.880 --> 00:07:24.240
+porque o terraform tentava criar os outros recursos antes mesmo de criar esse cobernet
+
+120
+00:07:24.240 --> 00:07:26.380
+namespace tá mesmo utilizando ali o DependZone.
+
+121
+00:07:26.740 --> 00:07:29.680
+Então, quando eu coloquei essa flag de WaitForTheFullServiceAccount,
+
+122
+00:07:30.200 --> 00:07:32.160
+eu não tive mais nenhum problema, beleza?
+
+123
+00:07:32.600 --> 00:07:35.660
+Temos aqui, então, o nosso primeiro recurso definido.
+
+124
+00:07:36.080 --> 00:07:40.560
+E agora, nós temos uma referência a um Secret lá do Secrets Manager, lá da AWS.
+
+125
+00:07:41.240 --> 00:07:47.840
+Nós referenciamos aqui DB Secret e nós temos uma outra referência que é o RMK Secret, beleza?
+
+126
+00:07:48.640 --> 00:07:53.000
+Esses Secrets aqui eu já havia criado anteriormente, então nós podemos observar aqui que eu tenho dois Secrets, tá?
+
+127
+00:07:53.540 --> 00:07:59.120
+Com os nomes, conforme eu mostrei para vocês ali, conforme definido no nosso projeto Terraform.
+
+128
+00:07:59.820 --> 00:08:05.420
+E você pode observar aqui que esse Secret, ele possui um valor em JSON, nós podemos observar aqui plain esse secret possui um valor em JSON,
+
+129
+00:08:05.520 --> 00:08:07.720
+nós podemos observar aqui plaintext, que é um JSON,
+
+130
+00:08:08.160 --> 00:08:12.860
+onde nós temos username, ADM, vídeos e password 123456,
+
+131
+00:08:13.180 --> 00:08:17.180
+e temos também aqui o secret para o nosso banco de dados,
+
+132
+00:08:17.300 --> 00:08:19.900
+vamos verificar aqui o valor, o valor também é um JSON,
+
+133
+00:08:20.040 --> 00:08:23.360
+username root e password root também, tá?
+
+134
+00:08:23.360 --> 00:08:26.200
+Por que isso? Para que a gente não precise mais definir
+
+135
+00:08:26.200 --> 00:08:28.120
+aqui em algum lugar no nosso
+
+136
+00:08:28.120 --> 00:08:30.000
+código esses segredos, tá?
+
+137
+00:08:30.100 --> 00:08:31.360
+Agora fica muito simples,
+
+138
+00:08:31.920 --> 00:08:33.120
+porque nós podemos aqui
+
+139
+00:08:33.120 --> 00:08:36.180
+simplesmente obter
+
+140
+00:08:36.180 --> 00:08:38.080
+esses secrets utilizando um
+
+141
+00:08:38.080 --> 00:08:39.760
+data source do Terraform,
+
+142
+00:08:39.980 --> 00:08:42.100
+nós referenciamos aqui o nome, e aí
+
+143
+00:08:42.100 --> 00:08:44.140
+depois nós temos aqui uma função,
+
+144
+00:08:44.520 --> 00:08:47.360
+na verdade não é uma função, nós temos um bloco locals aqui,
+
+145
+00:08:47.420 --> 00:08:49.880
+onde nós podemos definir variáveis locais.
+
+146
+00:08:50.380 --> 00:08:52.120
+E aí nós fazemos o JSON decode.
+
+147
+00:08:52.280 --> 00:08:58.320
+Então nós pegamos aqui o nosso secret string e fazemos o decode desse JSON,
+
+148
+00:08:59.020 --> 00:09:02.580
+tanto do db secret data quanto do rmq secret data,
+
+149
+00:09:02.940 --> 00:09:05.780
+porque logo em seguida nós criamos os nossos segredos, então
+
+150
+00:09:05.780 --> 00:09:08.060
+outro tipo de recurso que nós temos utilizando
+
+151
+00:09:08.060 --> 00:09:10.140
+o Kubernetes Provider é o Kubernetes
+
+152
+00:09:10.140 --> 00:09:11.940
+Secret, nós especificamos aqui
+
+153
+00:09:11.940 --> 00:09:13.740
+Meta Data, o nome do nosso segredo
+
+154
+00:09:13.740 --> 00:09:15.300
+a nossa namespace
+
+155
+00:09:15.300 --> 00:09:17.960
+e o Data, que são de fato os valores
+
+156
+00:09:17.960 --> 00:09:19.680
+que nós estamos definindo nesse segredo
+
+157
+00:09:19.680 --> 00:09:22.060
+e basta nós apontarmos aqui para as nossas
+
+158
+00:09:22.060 --> 00:09:25.240
+variáveis locais, DB, SecretData,
+
+159
+00:09:30.160 --> 00:09:30.300
+e utilizando aqui as chaves Username e Password, uma vez que agora nós temos aqui o JSON Decode.
+
+160
+00:09:37.120 --> 00:09:37.520
+Nós já fizemos o decode do valor da nossa string e colocamos um DependZone aqui na nossa namespace.
+
+161
+00:09:44.000 --> 00:09:44.500
+Fazemos isso tanto para o segredo do nosso banco de dados, quanto para o segredo do nosso ReptMQ.
+
+162
+00:09:44.960 --> 00:09:46.040
+Perfeito? Agora,
+
+163
+00:09:46.280 --> 00:09:47.920
+além disso, nós também criamos aqui um
+
+164
+00:09:47.920 --> 00:09:49.880
+Kubernetes Secret para o nosso
+
+165
+00:09:49.880 --> 00:09:51.560
+GCP Credential Secrets, tá?
+
+166
+00:09:52.020 --> 00:09:54.100
+Só que aqui eu estou referenciando
+
+167
+00:09:54.100 --> 00:09:55.440
+ainda um arquivo local, tá?
+
+168
+00:09:55.860 --> 00:09:57.820
+Claro que eu poderia ter criado aqui o Secret
+
+169
+00:09:57.820 --> 00:09:59.720
+lá no AWS Secrets Manager,
+
+170
+00:10:00.160 --> 00:10:02.280
+porém, para facilitar aqui por enquanto,
+
+171
+00:10:02.560 --> 00:10:04.140
+eu defini a partir
+
+172
+00:10:04.140 --> 00:10:07.520
+do próprio arquivo que está aqui no meu projeto, tá?
+
+173
+00:10:07.620 --> 00:10:15.580
+Então, nós temos aqui o data.gcpcredentials.json e nós utilizamos a função file para carregar as informações desse segredo, tá bom?
+
+174
+00:10:15.980 --> 00:10:23.500
+Claro que você, novamente, é o recomendado, inclusive, você pode fazer isso utilizando o gerenciador de segredos como o Secrets Manager.
+
+175
+00:10:24.020 --> 00:10:25.580
+Perfeito?feito então temos todos
+
+176
+00:10:25.580 --> 00:10:32.560
+aqui os nossos secrets já definidos e agora nós estamos instalando aqui nós precisamos na verdade
+
+177
+00:10:32.560 --> 00:10:37.880
+instalar os cursos resorts definitions para o que clube tanto a parte do que colocou em si também
+
+178
+00:10:37.880 --> 00:10:50.040
+como para do que clube importe tá e como os arquivos e-l estão definidos em uma URL específica, que nós temos disponibilizado aqui no GitHub,
+
+179
+00:10:50.820 --> 00:10:53.980
+então nós precisamos primeiro carregar esses arquivos.
+
+180
+00:10:54.040 --> 00:10:59.120
+É claro que nós poderíamos salvar esses arquivos, baixar esses arquivos, salvar aqui na nossa máquina,
+
+181
+00:10:59.420 --> 00:11:04.960
+mas eu quero mostrar para vocês aqui que nós conseguimos utilizar um data source do tipo HTTP.
+
+182
+00:11:04.960 --> 00:11:06.060
+É por isso que nós
+
+183
+00:11:06.060 --> 00:11:07.740
+instalamos ali o HTTP
+
+184
+00:11:07.740 --> 00:11:09.860
+provider no nosso projeto, tá?
+
+185
+00:11:10.240 --> 00:11:11.880
+Então, nós simplesmente apontamos
+
+186
+00:11:11.880 --> 00:11:14.140
+para a URL definida na nossa documentação,
+
+187
+00:11:14.600 --> 00:11:16.260
+fazemos isso para a primeira URL
+
+188
+00:11:16.260 --> 00:11:18.000
+e para a segunda URL, que define
+
+189
+00:11:18.000 --> 00:11:19.820
+aqui o que cloak import,
+
+190
+00:11:20.600 --> 00:11:21.440
+e nós, então,
+
+191
+00:11:22.380 --> 00:11:23.400
+utilizamos aqui
+
+192
+00:11:23.400 --> 00:11:27.960
+um tipo de recurso mais genérico que o Kubernetes nos oferece,
+
+193
+00:11:28.040 --> 00:11:29.200
+que é o Kubernetes Manifest.
+
+194
+00:11:29.720 --> 00:11:32.920
+Aqui nós podemos especificar qualquer manifesto Kubernetes,
+
+195
+00:11:33.400 --> 00:11:36.100
+independente do tipo daquele recurso que está sendo criado.
+
+196
+00:11:36.540 --> 00:11:39.960
+E para isso nós utilizamos aqui o YAML Decode.
+
+197
+00:11:40.500 --> 00:12:06.120
+Então nós precisaríamos definir aqui o nosso manifesto em YAML, mas nós, na verdade não YAML, em HCL novamente, que é a linguagem aqui do Terraform, mas nós temosbemos a partir deste arquivo HTTP, tá?
+
+198
+00:12:06.400 --> 00:12:10.020
+A partir do nosso data provider HTTP, beleza?
+
+199
+00:12:10.640 --> 00:12:13.880
+Então, nós temos esse recurso aqui que nós vamos utilizar bastante,
+
+200
+00:12:13.880 --> 00:12:19.600
+que é simplesmente criar qualquer manifesto Kubernetes, independente do tipo que ele seja, tá?
+
+201
+00:12:19.960 --> 00:12:24.280
+Nós fazemos isso para os nossos dois cluster resource definitions,
+
+202
+00:12:24.440 --> 00:12:30.460
+Nós fazemos isso para os nossos dois Cluster Resource Definitions e nós aqui temos o nosso Kubernetes Manifesto para o Key Cloak Operator, tá?
+
+203
+00:12:30.980 --> 00:12:37.540
+O Key Cloak Operator também está disponibilizado remotamente aqui nesse URL HTTPS.
+
+204
+00:12:37.540 --> 00:12:41.800
+Nós poderíamos fazer a mesma coisa, porém não daria muito certo, tá?
+
+205
+00:12:41.860 --> 00:12:46.720
+Porque nós precisamos de aplicar o nosso operator numa namespace específica.
+
+206
+00:12:47.120 --> 00:12:48.480
+Então, pra esse
+
+207
+00:12:48.480 --> 00:12:50.900
+operator, tá? Pra esse
+
+208
+00:12:50.900 --> 00:12:52.860
+arquivo yaml, eu resolvi
+
+209
+00:12:52.860 --> 00:12:54.700
+baixar. Eu baixei o arquivo
+
+210
+00:12:54.700 --> 00:12:56.560
+yaml e eu coloquei aqui na pasta
+
+211
+00:12:56.560 --> 00:12:58.800
+k8s e nós podemos, inclusive, verificar
+
+212
+00:12:58.800 --> 00:13:00.080
+esse arquivo aqui, tá?
+
+213
+00:13:00.660 --> 00:13:02.420
+Deixa eu só verificar aqui qual que é
+
+214
+00:13:02.420 --> 00:13:04.200
+o diretório que eu estou
+
+215
+00:13:04.200 --> 00:13:07.580
+utilizando, beleza? K8S,
+
+216
+00:13:07.720 --> 00:13:14.200
+Key Cloak Operator, ah, eu havia baixado anteriormente aqui, mas depois eu excluí, mas não tem problema,
+
+217
+00:13:14.340 --> 00:13:18.260
+tá? Depois eu vou pegar o arquivo e vou colocar ele aqui, inclusive eu acho que eu tenho ele aqui
+
+218
+00:13:18.260 --> 00:13:23.680
+bem fácil, já vamos criar aqui esse arquivo Key Cloak Operator, tá? Deixa eu pegar a definição dele,
+
+219
+00:13:28.820 --> 00:13:38.480
+este arquivo que colocou perito tá deixa eu pegar a definição dele beleza vou copiar aqui o arquivo e vou salvar ele aqui dentro tá e clouck para sua operator.com beleza isso daqui eu simplesmente
+
+220
+00:13:38.480 --> 00:13:45.620
+baixei daquela URL tá simplesmente peguei aqui o este esta URL e aqui nós temos toda a definição
+
+221
+00:13:45.620 --> 00:13:47.840
+todos os objetos criados
+
+222
+00:13:47.840 --> 00:13:50.040
+neste arquivo YAML, a questão
+
+223
+00:13:50.040 --> 00:13:52.220
+como eu já disse é que nós precisamos aplicar isso
+
+224
+00:13:52.220 --> 00:13:54.220
+na namespace CodeFlix
+
+225
+00:13:54.220 --> 00:13:56.020
+então a única coisa que eu fiz foi
+
+226
+00:13:56.020 --> 00:13:58.140
+adicionar em cada um dos objetos a namespace
+
+227
+00:13:58.140 --> 00:14:00.320
+CodeFlix, claro, naqueles objetos
+
+228
+00:14:00.320 --> 00:14:01.860
+em que se aplica
+
+229
+00:14:01.860 --> 00:14:04.280
+em que nós temos ali o escopo dentro de um
+
+230
+00:14:04.280 --> 00:14:12.220
+dentro de uma namespace, mas existem objetos, como por exemplo, cluster row, que nós não aplicamos em uma namespace específica, tá?
+
+231
+00:14:12.280 --> 00:14:45.840
+Esses objetos são aplicados a nível de cluster. Então, para aqueles objetos em que existem vários objetos, todos eles separados aqui por esses três traços, tá? Porque nós não conseguimos utilizar o Kubernetes Manifest, como eu estava mostrando aqui pra vocês,
+
+232
+00:14:46.360 --> 00:14:47.840
+nós não conseguimos utilizá-lo
+
+233
+00:14:47.840 --> 00:14:49.960
+para um arquivo
+
+234
+00:14:49.960 --> 00:14:51.900
+em email que possua ali vários
+
+235
+00:14:51.900 --> 00:14:54.120
+objetos, tá? Nós sempre utilizamos
+
+236
+00:14:54.120 --> 00:14:55.720
+o Manifest, o Kubernetes Manifest,
+
+237
+00:14:56.280 --> 00:14:57.860
+pra criar um único recurso,
+
+238
+00:14:57.940 --> 00:14:59.360
+pra criar um único objeto.
+
+239
+00:14:59.920 --> 00:15:01.920
+Então, o que nós fazemos é definir aqui
+
+240
+00:15:01.920 --> 00:15:03.380
+uma outra variável local,
+
+241
+00:15:06.720 --> 00:15:07.580
+você pode observar aqui que eu criei aqui cloak objects, beleza?
+
+242
+00:15:11.980 --> 00:15:19.920
+E eu tenho aqui, primeiro, vou mostrar aqui para vocês que eu estou lendo o arquivo Kubernetes Operator lá dentro da pasta K8s e estou utilizando a função split justamente para quebrar este arquivo aqui
+
+243
+00:15:19.920 --> 00:15:22.060
+em cada um dos seus objetos.
+
+244
+00:15:22.060 --> 00:15:26.200
+Então, cada um dos itens que nós iremos receber no retorno da função split
+
+245
+00:15:26.200 --> 00:15:29.140
+será um objeto único do Kubernetes
+
+246
+00:15:29.140 --> 00:15:32.360
+porque nós estamos quebrando toda essa string
+
+247
+00:15:32.360 --> 00:15:35.480
+a partir desses três tracinhos aqui, beleza?
+
+248
+00:15:35.860 --> 00:15:39.580
+Nós, então, iteramos sobre cada um desses manifestos
+
+249
+00:15:39.580 --> 00:15:41.660
+e fazemos o YAML decode.
+
+250
+00:15:41.920 --> 00:15:44.180
+Então, nós utilizamos aquela função YAML decode aqui
+
+251
+00:15:44.180 --> 00:15:48.020
+e nós já temos o nosso manifesto pronto para ser utilizado.
+
+252
+00:15:48.500 --> 00:15:52.160
+Eu tenho simplesmente um if aqui para garantir que esse objeto vai ser diferente de vazio.
+
+253
+00:15:52.280 --> 00:15:52.760
+Por quê?
+
+254
+00:15:53.360 --> 00:15:55.140
+Porque no momento em que nós fazemos o split.
+
+255
+00:15:55.800 --> 00:15:59.320
+Nós vamos ter aqui um dos itens como sendo uma string vazia.
+
+256
+00:15:59.420 --> 00:16:05.400
+Porque nós temos aqui que a primeira linha são esses três tracinhos aqui, tá?
+
+257
+00:16:05.440 --> 00:16:07.240
+Então, ele vai nos retornar uma string vazia,
+
+258
+00:16:07.740 --> 00:16:08.840
+isso aqui vai nos dar o erro,
+
+259
+00:16:08.980 --> 00:16:12.820
+por isso eu tenho esse if para retirar qualquer manifesto
+
+260
+00:16:12.820 --> 00:16:15.720
+que esteja vazio utilizando o split, beleza?
+
+261
+00:16:16.420 --> 00:16:20.820
+Então, nós temos aqui agora o nosso Kubernetes manifesto
+
+262
+00:16:20.820 --> 00:16:23.280
+e agora nós estamos utilizando um for each, tá?
+
+263
+00:16:23.340 --> 00:16:26.140
+Porque nós precisamos aqui criar um manifesto
+
+264
+00:16:26.140 --> 00:16:27.940
+para cada um dos itens
+
+265
+00:16:27.940 --> 00:16:30.120
+ser tornados naquela função que nós definimos
+
+266
+00:16:30.120 --> 00:16:31.760
+lá em locals, beleza? Então,
+
+267
+00:16:31.840 --> 00:16:34.020
+para cada definição dentro de local
+
+268
+00:16:34.020 --> 00:16:35.800
+que cloak objects,
+
+269
+00:16:36.200 --> 00:16:38.020
+nós estamos definindo uma aqui
+
+270
+00:16:38.020 --> 00:16:39.160
+aqui para o nosso
+
+271
+00:16:39.160 --> 00:16:41.720
+objeto, para o nosso resource
+
+272
+00:16:41.720 --> 00:16:43.900
+e aqui ela vai ser o tipo do
+
+273
+00:16:43.900 --> 00:16:46.060
+objeto traço o nome do objeto, tá?
+
+274
+00:16:46.700 --> 00:16:48.140
+Ah, por que você não colocou aqui
+
+275
+00:16:48.140 --> 00:16:50.140
+somente o nome? Porque nós temos
+
+276
+00:16:50.140 --> 00:16:52.380
+objetos de tipos diferentes com o mesmo nome,
+
+277
+00:16:52.600 --> 00:16:54.100
+beleza? Então, para evitar
+
+278
+00:16:54.100 --> 00:16:56.380
+aqui uma chave duplicada,
+
+279
+00:16:56.800 --> 00:16:58.140
+eu coloquei definition
+
+280
+00:16:58.140 --> 00:17:00.040
+kind traço e o nome,
+
+281
+00:17:00.220 --> 00:17:01.820
+beleza? E aqui
+
+282
+00:17:01.820 --> 00:17:03.840
+eu simplesmente retorno como valor
+
+283
+00:17:03.840 --> 00:17:06.020
+a própria definição, beleza?
+
+284
+00:17:06.500 --> 00:17:08.140
+Agora o nosso manifesto vai
+
+285
+00:17:08.140 --> 00:17:09.980
+ser aqui o valor do nosso for it
+
+286
+00:17:09.980 --> 00:17:12.000
+tá? Então pra cada item dentro
+
+287
+00:17:12.000 --> 00:17:13.440
+do nosso for it nós teremos
+
+288
+00:17:13.440 --> 00:17:16.200
+um recurso especificado aqui a partir
+
+289
+00:17:16.200 --> 00:17:18.360
+do it value, tá? Então o nosso manifesto
+
+290
+00:17:18.360 --> 00:17:19.220
+vai ser o it value
+
+291
+00:17:19.220 --> 00:17:22.040
+nós temos um que é um computed fields
+
+292
+00:17:22.040 --> 00:17:24.180
+eu inclusive vou comentar
+
+293
+00:17:24.180 --> 00:17:27.360
+aqui porque eu acho que faz mais sentido vocês entenderem,
+
+294
+00:17:27.480 --> 00:17:31.340
+eu mostrar para vocês o que é esse computed fields quando nós aplicarmos, tá?
+
+295
+00:17:31.340 --> 00:17:34.960
+Nós teremos um erro, eu vou mostrar para vocês que isso daqui vai corrigir o erro que nós teremos,
+
+296
+00:17:35.560 --> 00:17:38.340
+e eu coloco um depend zone aqui na nossa namespace,
+
+297
+00:17:38.660 --> 00:17:41.240
+que é o Kubernetes namespace code flicks, beleza?
+
+298
+00:17:41.980 --> 00:17:44.860
+Agora, nós utilizamos um realm release aqui,
+
+299
+00:17:46.840 --> 00:17:51.700
+porque para instalar o nosso rap de mim que o operator nós podemos utilizar uma real me release e é muito mais simples do
+
+300
+00:17:51.700 --> 00:17:57.040
+que utilizar esses arquivos e ele tá então nós especificamos aqui o nome da nossa release
+
+301
+00:17:57.040 --> 00:18:05.200
+especificamos o repositório especificamos o chart e especificamos o depende só Se nós tivéssemos aqui outros valores para especificar,
+
+302
+00:18:07.220 --> 00:18:07.500
+nós poderíamos utilizar aquele set, tá?
+
+303
+00:18:12.680 --> 00:18:13.000
+Como nós utilizamos ali para o nosso AWS Load Balancer Controller, beleza?
+
+304
+00:18:17.300 --> 00:18:17.360
+Mas não é o caso do ReptMQ Operator e nem é o caso do ECK, tá?
+
+305
+00:18:18.560 --> 00:18:18.700
+Da nossa Elastic Stack.
+
+306
+00:18:22.740 --> 00:18:23.420
+Então, nós temos aqui ECK Operator, apontamos para o nosso repositório,
+
+307
+00:18:26.380 --> 00:18:28.600
+especificamos o nome do nosso chart e colocamos aqui um dependzone kubernetes namespace
+
+308
+00:18:28.600 --> 00:18:30.000
+codeflix, tá bom?
+
+309
+00:18:30.480 --> 00:18:32.480
+então nós temos agora o nosso arquivo
+
+310
+00:18:32.480 --> 00:18:34.800
+main.df com uma das linhas comentadas
+
+311
+00:18:34.800 --> 00:18:36.620
+para que a gente entenda aqui o que isso
+
+312
+00:18:36.620 --> 00:18:38.580
+significa e agora chegou a hora de
+
+313
+00:18:38.580 --> 00:18:40.320
+nós rodarmos aqui primeiramente
+
+314
+00:18:40.320 --> 00:18:42.020
+nosso terraform init, terraform plain
+
+315
+00:18:42.020 --> 00:18:44.380
+e terraform apply, não podemos nos
+
+316
+00:18:44.380 --> 00:18:47.340
+esquecer de especificaramente o nosso Terraform init, Terraform plane e Terraform apply. Não podemos nos esquecer de especificar aqui o nosso profile.
+
+317
+00:18:47.500 --> 00:18:49.360
+Então, deixa eu especificar aqui o meu profile.
+
+318
+00:18:50.000 --> 00:18:50.520
+Beleza.
+
+319
+00:18:51.140 --> 00:18:59.580
+Nós já temos ali a nossa region configurada, mas eu vou colocar aqui também só por via das dúvidas, tá?
+
+320
+00:18:59.860 --> 00:19:00.940
+Mas não é necessário.
+
+321
+00:19:01.380 --> 00:19:02.220
+O s-ist2.
+
+322
+00:19:02.800 --> 00:19:03.200
+Beleza.
+
+323
+00:19:03.380 --> 00:19:06.160
+Agora nós podemos, então então rodar aqui terraform
+
+324
+00:19:06.160 --> 00:19:06.720
+init
+
+325
+00:19:06.720 --> 00:19:09.880
+opa, eu estou aqui no
+
+326
+00:19:09.880 --> 00:19:11.920
+diretório incorreto
+
+327
+00:19:11.920 --> 00:19:14.060
+estou no diretório cluster, beleza
+
+328
+00:19:14.060 --> 00:19:16.040
+deixa eu
+
+329
+00:19:16.040 --> 00:19:17.800
+voltar aqui
+
+330
+00:19:17.800 --> 00:19:19.520
+deixa eu navegar até
+
+331
+00:19:19.520 --> 00:19:22.120
+crds, beleza
+
+332
+00:19:22.120 --> 00:19:30.640
+e agora nós iremos rodar aqui Terraform init para os nossos cluster resource definitions, tá?
+
+333
+00:19:32.180 --> 00:19:34.240
+Beleza, vamos aguardar aqui.
+
+334
+00:19:37.180 --> 00:19:38.780
+Aguardar alguns segundos.
+
+335
+00:19:42.820 --> 00:19:45.740
+Beleza, o nosso módulo já foi iniciado com sucesso
+
+336
+00:19:45.740 --> 00:19:48.780
+E agora nós vamos rodar um Terraform Plan
+
+337
+00:19:48.780 --> 00:19:51.700
+Só para conferir ali os recursos que serão criados
+
+338
+00:19:51.700 --> 00:19:53.520
+Verificar se nós não temos nenhum problema
+
+339
+00:19:53.520 --> 00:19:59.160
+E aqui ele está dizendo que eu não tenho este segredo
+
+340
+00:19:59.160 --> 00:20:02.660
+Beleza, eu não tenho, então eu preciso criá-lo aqui, tá?
+
+341
+00:20:03.300 --> 00:20:04.340
+Deixa eu verificar
+
+342
+00:20:04.340 --> 00:20:06.060
+Secrets, eu acho que é porque eu preciso colocará-lo aqui, tá? Deixa eu verificar Secrets, eu acho
+
+343
+00:20:06.060 --> 00:20:07.960
+que é porque eu preciso colocar fora
+
+344
+00:20:07.960 --> 00:20:09.260
+da pasta K8S
+
+345
+00:20:09.260 --> 00:20:12.120
+deixa eu voltar aqui pra pasta AWS
+
+346
+00:20:12.120 --> 00:20:14.160
+mover, beleza
+
+347
+00:20:14.160 --> 00:20:15.980
+e eu vou rodar aqui o Terraform
+
+348
+00:20:15.980 --> 00:20:17.680
+Play novamente pra verificar se agora
+
+349
+00:20:17.680 --> 00:20:20.180
+eu vou ter aqui o resultado com sucesso
+
+350
+00:20:20.180 --> 00:20:21.940
+aparentemente tudo tá dando certo, ele está
+
+351
+00:20:21.940 --> 00:20:23.820
+fazendo aqui a leitura dos Data Sources
+
+352
+00:20:23.820 --> 00:20:32.680
+beleza, vamos aguardar aqui, lendo também os nossos segredos lá no Secrets Manager e ele criou aqui todo o planejamento, tá?
+
+353
+00:20:32.680 --> 00:20:40.580
+Então você pode observar todos os recursos que são criados, então você pode observar aqui que nós temos o Kubernetes Manifesto do Kubernetes Operator, tá?
+
+354
+00:20:43.140 --> 00:20:44.780
+temos aqui nesse exemplo um service account com todas as annotations
+
+355
+00:20:44.780 --> 00:20:46.440
+definidas ali no arquivo emel
+
+356
+00:20:46.440 --> 00:20:48.280
+que foi decodado aqui
+
+357
+00:20:48.280 --> 00:20:49.680
+para o hcl
+
+358
+00:20:49.680 --> 00:20:51.700
+temos aqui
+
+359
+00:20:51.700 --> 00:20:54.740
+tudo aquilo que nós precisamos
+
+360
+00:20:54.740 --> 00:20:56.120
+aparentemente tudo certo
+
+361
+00:20:56.120 --> 00:20:59.000
+é claro que você vai conferir com mais detalhes
+
+362
+00:20:59.000 --> 00:21:00.720
+você pode verificar tudo que é criado
+
+363
+00:21:00.720 --> 00:21:02.560
+mas eu não farei isso porque realmente
+
+364
+00:21:02.560 --> 00:21:04.140
+são muitos recursos que são criados
+
+365
+00:21:04.140 --> 00:21:06.380
+e agora nós vamos de fato
+
+366
+00:21:06.380 --> 00:21:07.740
+rodar o nosso apply
+
+367
+00:21:07.740 --> 00:21:09.840
+e como você sabe
+
+368
+00:21:09.840 --> 00:21:11.560
+demora um pouquinho, tá? Então
+
+369
+00:21:11.560 --> 00:21:13.720
+eu vou rodar o apply aqui e deixar rodando
+
+370
+00:21:13.720 --> 00:21:15.880
+quando finalizar o apply
+
+371
+00:21:15.880 --> 00:21:18.080
+de todos os recursos eu mostro pra vocês
+
+372
+00:21:18.080 --> 00:21:19.980
+o resultado. Bom, o nosso
+
+373
+00:21:19.980 --> 00:21:21.700
+terraform apply acabou de ser executado
+
+374
+00:21:21.700 --> 00:21:23.300
+e nós temos aqui um erro, tá? Então
+
+375
+00:21:23.300 --> 00:21:26.260
+o provider produziu um resultado
+
+376
+00:21:26.260 --> 00:21:28.000
+inconsistente após o apply.
+
+377
+00:21:28.760 --> 00:21:30.240
+O que que acontece? Sempre que nós rodamos
+
+378
+00:21:30.240 --> 00:21:32.160
+aqui, ou sempre que nós criamos
+
+379
+00:21:32.160 --> 00:21:33.980
+um recurso utilizando Kubernetes manifest,
+
+380
+00:21:35.020 --> 00:21:35.780
+pra que o nosso,
+
+381
+00:21:36.160 --> 00:21:37.600
+pra que o provider garanta
+
+382
+00:21:37.600 --> 00:21:39.800
+que o recurso foi criado corretamente,
+
+383
+00:21:40.220 --> 00:21:45.360
+após a aplicação, após a criação do recurso, ele faz um get naquele objeto, um get naquele recurso,
+
+384
+00:21:45.760 --> 00:21:51.380
+e verifica se todos os valores estão consistentes com aquilo que nós passamos, com aquilo que nós definimos.
+
+385
+00:21:51.760 --> 00:21:57.920
+E às vezes acontece de ele encontrar uma inconsistência, como é por exemplo aqui o caso desse carinha,
+
+386
+00:21:58.040 --> 00:22:06.120
+do deployment do Kubernetes Operator, onde ele encontrou que nós havíamos definido Resource limits para a nossa CPU Como sendo 1000 mili cores
+
+387
+00:22:06.120 --> 00:22:08.340
+Porém foi retornado aqui
+
+388
+00:22:08.340 --> 00:22:10.540
+Um valor em string como sendo 1
+
+389
+00:22:10.540 --> 00:22:11.940
+Que na verdade é a mesma coisa
+
+390
+00:22:11.940 --> 00:22:14.140
+Só que num formato aqui diferente
+
+391
+00:22:14.140 --> 00:22:16.020
+Então isso as vezes pode acontecer
+
+392
+00:22:16.020 --> 00:22:18.740
+As vezes ali após a criação do objeto
+
+393
+00:22:18.740 --> 00:22:19.980
+São adicionadas labels
+
+394
+00:22:19.980 --> 00:22:22.280
+Ou algumas annotations
+
+395
+00:22:22.280 --> 00:22:24.800
+E para garantir que você não tenha esse erro
+
+396
+00:22:24.800 --> 00:22:26.260
+Porque essa daqui
+
+397
+00:22:26.260 --> 00:22:28.080
+é uma inconsistência de fato
+
+398
+00:22:28.080 --> 00:22:30.100
+porém é uma inconsistência simplesmente
+
+399
+00:22:30.100 --> 00:22:32.460
+por questões de formato, então nós podemos ignorar
+
+400
+00:22:32.460 --> 00:22:34.080
+então para garantir que nós não teremos
+
+401
+00:22:34.080 --> 00:22:35.960
+esse erro, nós utilizamos
+
+402
+00:22:35.960 --> 00:22:38.440
+esse computed fields que é exclusivamente
+
+403
+00:22:38.440 --> 00:22:40.060
+para evitar esse tipo de problema
+
+404
+00:22:40.060 --> 00:22:41.740
+nós colocamos aqui
+
+405
+00:22:41.740 --> 00:22:42.980
+eu já havia definido
+
+406
+00:22:42.980 --> 00:22:47.500
+esses dois campos aqui expect template expect e
+
+407
+00:22:47.500 --> 00:22:52.900
+meta-deira a notícia está bom dessa forma nós não teremos mais nenhum erro porque ele vai ignorar
+
+408
+00:22:52.900 --> 00:22:59.000
+qualquer consistência que esteja dentro desses campos então já após os testes que eu fiz eu
+
+409
+00:22:59.000 --> 00:23:04.240
+verifiquei que haviam várias inconsistências tá várias vezes aconteciam esses erros então
+
+410
+00:23:04.240 --> 00:23:06.420
+eu verifiquei que simplesmente colocando esses dois fields aqui,
+
+411
+00:23:06.800 --> 00:23:09.540
+esses dois campos, nós já não teremos mais problema,
+
+412
+00:23:09.960 --> 00:23:13.140
+e agora nós podemos inclusive rodar aqui no Terraform Apply novamente,
+
+413
+00:23:13.640 --> 00:23:17.540
+e nós veremos que teremos aqui um resultado de sucesso.
+
+414
+00:23:17.680 --> 00:23:19.960
+Inclusive, provavelmente vai ser bem rápido,
+
+415
+00:23:19.960 --> 00:23:21.840
+após ele fazer aqui o refresh do state,
+
+416
+00:23:22.100 --> 00:23:24.440
+rapidamente ele já vai retornar aqui um sucesso,
+
+417
+00:23:27.940 --> 00:23:28.480
+porque o nosso recurso foi criado com sucesso,
+
+418
+00:23:30.840 --> 00:23:31.380
+porém o state ficou inválido simplesmente por questão,
+
+419
+00:23:34.640 --> 00:23:35.940
+ou simplesmente por conta dessa inconsistência, tá bom? Então, ele coloca aqui,
+
+420
+00:23:36.720 --> 00:23:42.080
+ele coloca todos os manifestos que ele precisa aplicar agora,
+
+421
+00:23:42.160 --> 00:23:44.720
+porque houve uma alteração nesse computed field,
+
+422
+00:23:45.680 --> 00:23:46.740
+vamos verificar aqui, beleza.
+
+423
+00:23:47.000 --> 00:23:49.600
+Nós já temos aqui que os nossos recursos foram adicionados, né?
+
+424
+00:23:50.060 --> 00:23:52.300
+Houvem aqui, houveram as alterações,
+
+425
+00:23:52.440 --> 00:23:53.780
+a destruição de alguns recursos,
+
+426
+00:23:53.900 --> 00:23:56.820
+por conta dessas alterações que nós fizemos,
+
+427
+00:23:56.820 --> 00:23:57.880
+porém foi bem rápido,
+
+428
+00:23:58.080 --> 00:24:00.860
+porque os recursos já haviam sido criados, beleza?
+
+429
+00:24:01.380 --> 00:24:03.360
+Nós podemos dar uma olhada agora,
+
+430
+00:24:06.100 --> 00:24:06.760
+utilizando aqui o nosso kubectl,
+
+431
+00:24:08.220 --> 00:24:09.360
+nos recursos, vamos obter aqui um get all
+
+432
+00:24:09.360 --> 00:24:11.500
+dentro do nosso,
+
+433
+00:24:12.920 --> 00:24:13.960
+da nossa namespace
+
+434
+00:24:13.960 --> 00:24:14.720
+kubesystem.
+
+435
+00:24:15.640 --> 00:24:18.000
+Não kubesystem, né? Vamos conferir aqui
+
+436
+00:24:18.000 --> 00:24:20.080
+a CodeFlix, que foi a namespace que nós
+
+437
+00:24:20.080 --> 00:24:22.100
+acabamos de criar a partir
+
+438
+00:24:22.100 --> 00:24:23.720
+do nosso arquivo main.tf,
+
+439
+00:24:24.120 --> 00:24:26.840
+e nós temos aqui, por exemplo, o nosso Kubernetes Operator,
+
+440
+00:24:27.580 --> 00:24:30.040
+que está quase ready, ele está rodando aqui,
+
+441
+00:24:30.140 --> 00:24:33.820
+mas está agora como sendo not ready ainda.
+
+442
+00:24:34.560 --> 00:24:36.660
+As pods estão ficando disponíveis.
+
+443
+00:24:37.200 --> 00:24:41.480
+Inclusive, esse daqui é um tópico que nós falaremos sobre na próxima aula.
+
+444
+00:24:41.480 --> 00:24:46.320
+Nós garantimos que um manifesto, que um recurso somente será criado.
+
+445
+00:24:46.460 --> 00:24:47.820
+O estado daquele recurso.
+
+446
+00:24:48.020 --> 00:24:49.920
+Somente será de sucesso.
+
+447
+00:24:50.360 --> 00:24:52.520
+Após todos os pods estarem disponíveis.
+
+448
+00:24:52.660 --> 00:24:54.140
+Ou alguns pods estarem disponíveis.
+
+449
+00:24:54.360 --> 00:24:56.540
+Porém esse é um assunto para a próxima aula.
+
+450
+00:24:57.140 --> 00:24:57.760
+Para essa aula.
+
+451
+00:24:57.840 --> 00:24:59.060
+Eu creio que nós já vimos o suficiente.
+
+452
+00:24:59.060 --> 00:25:00.560
+Eu espero que você tenha gostado.
+
+453
+00:25:00.980 --> 00:25:01.560
+Vejo você lá.
+

@@ -1,0 +1,990 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.960
+Bom pessoal, agora que nós já temos o secrets, temos o CRDs, temos a nossa namespace, nós podemos então criar um novo módulo para aplicar os demais manifestos, beleza?
+
+2
+00:00:09.420 --> 00:00:17.420
+Porém antes disso, eu gostaria de mostrar para vocês aqui, ou na verdade de fazer junto com vocês aqui uma correção no nosso manifesto do banco de dados, tá bom?
+
+3
+00:00:17.800 --> 00:00:25.980
+Nós temos aqui uma variável de ambiente que define qual é a senha para acesso ao servidor e nós estamos deixando essa senha como sendo um plaintext
+
+4
+00:00:25.980 --> 00:00:27.980
+e isso é um problema, porque qualquer um
+
+5
+00:00:27.980 --> 00:00:30.060
+com acesso a esse repositório vai ter
+
+6
+00:00:30.060 --> 00:00:32.000
+acesso a senha, portanto
+
+7
+00:00:32.000 --> 00:00:33.720
+eu vou alterar aqui
+
+8
+00:00:33.720 --> 00:00:36.040
+para agora referenciar um segredo, um segredo
+
+9
+00:00:36.040 --> 00:00:38.280
+que nós já havíamos criado, que nós já havíamos definido
+
+10
+00:00:38.280 --> 00:00:39.760
+então fica muito fácil
+
+11
+00:00:39.760 --> 00:00:41.980
+nós referenciamos aqui o segredo
+
+12
+00:00:41.980 --> 00:00:45.300
+db secret e apontamos para aqui password.
+
+13
+00:00:45.640 --> 00:00:54.620
+Dessa forma, nós não temos mais aqui nos nossos manifestos nenhuma credencial, nenhum segredo exposto de forma aberta, como um plaintext.
+
+14
+00:00:55.180 --> 00:00:56.960
+Beleza? Temos aqui o nosso arquivo corrigido.
+
+15
+00:00:57.500 --> 00:01:05.800
+Agora, nós vamos navegar até a pasta terraform, onde eu já tenho aqui um módulo de manifestos e eu já criei também os arquivos .tf,
+
+16
+00:01:05.880 --> 00:01:07.200
+para que a gente não perca tempo.
+
+17
+00:01:07.320 --> 00:01:12.780
+Então, aqui no arquivo providers.tf, na verdade, nós temos uma cópia do arquivo providers.tf
+
+18
+00:01:12.780 --> 00:01:16.540
+que nós criamos aqui para os Customer Resources Definition.
+
+19
+00:01:16.720 --> 00:01:19.800
+Se nós olharmos aqui, nós temos praticamente a mesma coisa.
+
+20
+00:01:20.300 --> 00:01:29.360
+A única coisa que nós não temos mais é esse provider aqui, http, uma vez que nós não precisamos mais buscar arquivos que estão disponíveis de forma remota.
+
+21
+00:01:29.800 --> 00:01:34.520
+Então, beleza? Temos aqui o nosso provider e agora nós temos o arquivo main.tf,
+
+22
+00:01:34.620 --> 00:01:38.540
+de fato, aplicando todos os arquivos em email que nós criamos até agora.
+
+23
+00:01:38.540 --> 00:01:43.400
+E o primeiro deles é o arquivo storageclass.email, que não tem nenhum segredo.
+
+24
+00:01:43.460 --> 00:01:48.640
+Nós fazemos o decode aqui do nosso arquivo eml e aplicamos esse manifesto.
+
+25
+00:01:49.240 --> 00:01:52.620
+Agora, nós já temos aqui o manifesto do banco de dados, que é um pouquinho mais complexo.
+
+26
+00:01:52.900 --> 00:01:58.900
+Nós estamos apontando aqui para o arquivo eml, porém, nós temos alguns outros campos.
+
+27
+00:01:59.120 --> 00:02:06.080
+Por quê? Nós precisamos garantir, antes de nós criarmos aqui, por exemplo, o QCLOCK, que o nosso banco
+
+28
+00:02:06.080 --> 00:02:07.980
+de dados foi criado e foi criado com sucesso
+
+29
+00:02:07.980 --> 00:02:09.540
+para que a gente não tenha nenhum problema, tá?
+
+30
+00:02:10.440 --> 00:02:11.880
+E para que a gente garanta isso,
+
+31
+00:02:12.000 --> 00:02:13.500
+nós temos aqui o WAIT,
+
+32
+00:02:13.780 --> 00:02:16.220
+onde nós podemos especificar campos
+
+33
+00:02:16.220 --> 00:02:17.940
+que estão disponíveis aí
+
+34
+00:02:17.940 --> 00:02:20.220
+quando nós criamos cada um desses objetos,
+
+35
+00:02:20.340 --> 00:02:22.340
+quando nós criamos aqui o objeto do banco de dados
+
+36
+00:02:22.340 --> 00:02:27.040
+e esse objeto ele somente será dado como criado,
+
+37
+00:02:27.100 --> 00:02:32.580
+ele somente será considerado criado com sucesso quando os campos que nós especificarmos aqui
+
+38
+00:02:32.580 --> 00:02:35.960
+possuírem esses valores especificados, tá bom?
+
+39
+00:02:36.880 --> 00:02:40.980
+Bom, e de onde que eu tirei esse campo? De onde que eu tirei status.readyReplicas?
+
+40
+00:02:41.420 --> 00:02:44.460
+Como saber quais são os campos que eu tenho disponíveis para um determinado objeto?
+
+41
+00:02:46.080 --> 00:02:46.520
+Bom, isso é muito simples, tá?
+
+42
+00:02:48.260 --> 00:02:50.320
+Eu já tenho aqui, na verdade eu já apliquei Esse projeto, então eu já tenho todos esses recursos
+
+43
+00:02:50.320 --> 00:02:51.700
+Já rodando aqui no meu cluster
+
+44
+00:02:51.700 --> 00:02:54.000
+Justamente para eu conseguir mostrar isso para vocês
+
+45
+00:02:54.000 --> 00:02:56.220
+Então, o que eu farei vai ser o seguinte
+
+46
+00:02:56.220 --> 00:02:57.820
+Eu vou utilizar aqui o kubectl
+
+47
+00:02:57.820 --> 00:03:05.980
+Vou dar um get no meu banco de dados No meu StatefulSet, então é um StatefulSet que nós estamos definindo aqui nesse manifesto, deixa eu inclusive
+
+48
+00:03:05.980 --> 00:03:07.960
+abrir aqui pra vocês, pra que não
+
+49
+00:03:07.960 --> 00:03:10.500
+haja nenhuma dúvida, tá? Temos aqui o StatefulSet,
+
+50
+00:03:10.920 --> 00:03:12.340
+o nome desse StatefulSet
+
+51
+00:03:12.340 --> 00:03:13.940
+é MySQL, nós
+
+52
+00:03:13.940 --> 00:03:15.980
+estamos criando
+
+53
+00:03:15.980 --> 00:03:17.980
+ele, na verdade, na Namespace Code
+
+54
+00:03:17.980 --> 00:03:19.920
+Flix, se nós fizermos somente isso,
+
+55
+00:03:19.980 --> 00:03:22.060
+nós vamos ter aqui algumas informações
+
+56
+00:03:22.060 --> 00:03:23.880
+relacionadas a esse StatefulSet,
+
+57
+00:03:23.860 --> 00:03:24.020
+nós vamos ter aqui algumas informações relacionadas a esse StatefulSet.
+
+58
+00:03:25.420 --> 00:03:25.880
+Temos essas três colunas.
+
+59
+00:03:29.440 --> 00:03:29.880
+Porém, nós temos muitas outras informações relacionadas a esse objeto.
+
+60
+00:03:32.340 --> 00:03:35.700
+Para isso, nós utilizamos aqui um Output em JSON. Então, basta eu colocar aqui "-o JSON",
+
+61
+00:03:35.700 --> 00:03:40.600
+e assim, de fato, eu terei aqui todas as informações relacionadas a esse objeto.
+
+62
+00:03:40.880 --> 00:03:47.740
+E eu posso utilizar qualquer um desses fios aqui no meu no meu campo o eixo então
+
+63
+00:03:47.740 --> 00:03:55.180
+estou referenciando justamente status aqui. L replicas mas eu poderia colocar aqui status. A
+
+64
+00:03:55.180 --> 00:04:01.180
+ver o réplicas então poderia simplesmente duplicar essa linha aqui colocar a velho borréplicas e
+
+65
+00:04:01.180 --> 00:04:05.960
+colocar um também eu colocar dois no caso eu sei que nós teremos somente uma réplica nesse statefulset
+
+66
+00:04:05.960 --> 00:04:08.000
+mas a ideia aqui é que você
+
+67
+00:04:08.000 --> 00:04:09.580
+pode utilizar qualquer campo
+
+68
+00:04:09.580 --> 00:04:11.660
+e quantos campos você quiser, tá bom?
+
+69
+00:04:11.980 --> 00:04:13.900
+então esse recurso ele somente
+
+70
+00:04:13.900 --> 00:04:16.020
+será definido como criado
+
+71
+00:04:16.020 --> 00:04:18.200
+o terraform vai entender que esse recurso foi criado
+
+72
+00:04:18.200 --> 00:04:19.920
+somente quando as
+
+73
+00:04:19.920 --> 00:04:22.020
+condições ou os valores desses campos
+
+74
+00:04:22.020 --> 00:04:25.340
+aqui estiverem de acordo com o que você especificou, tá bom?
+
+75
+00:04:26.100 --> 00:04:28.240
+Porém, é muito importante utilizar
+
+76
+00:04:28.240 --> 00:04:29.860
+aqui junto com o wait sempre
+
+77
+00:04:29.860 --> 00:04:31.680
+esse campo de timeouts, tá?
+
+78
+00:04:32.040 --> 00:04:34.080
+Porque caso haja algum erro ali na sua
+
+79
+00:04:34.080 --> 00:04:35.980
+infraestrutura, algum problema nas configurações
+
+80
+00:04:35.980 --> 00:04:37.980
+do seu objeto, pode ser que você fique
+
+81
+00:04:37.980 --> 00:04:39.940
+esperando indefinidamente até
+
+82
+00:04:39.940 --> 00:04:41.880
+que o objeto seja criado. Então você define
+
+83
+00:04:41.880 --> 00:04:50.960
+aqui um timeout pra que após um determinado tempo o Terraform considere esse objeto como falha, que ele não foi possível ser criado, né?
+
+84
+00:04:51.420 --> 00:04:56.940
+Então nós conseguimos aqui especificar timeouts específicos para create, update e delete,
+
+85
+00:04:56.940 --> 00:05:01.980
+eu coloquei 2 minutos para create e update e 30 segundos para delete, tá?
+
+86
+00:05:02.280 --> 00:05:05.780
+Dependendo aí do recurso você vai precisar alterar esses valores, cada recurso
+
+87
+00:05:05.780 --> 00:05:08.040
+você vai precisar colocar aqui um valor diferente,
+
+88
+00:05:08.140 --> 00:05:10.060
+tá bom? Então, nós já
+
+89
+00:05:10.060 --> 00:05:12.140
+temos aqui a garantia de que esse objeto
+
+90
+00:05:12.140 --> 00:05:14.120
+aqui, ele será criado, ele será considerado
+
+91
+00:05:14.120 --> 00:05:16.260
+criado somente após
+
+92
+00:05:16.260 --> 00:05:18.100
+tivermos uma
+
+93
+00:05:18.100 --> 00:05:20.260
+réplica disponível, tá? Uma réplica pronta,
+
+94
+00:05:20.360 --> 00:05:22.080
+beleza? E dessa forma, nós
+
+95
+00:05:22.080 --> 00:05:25.180
+garantimos que quando nós formos criar aqui o Key Cloak,
+
+96
+00:05:25.660 --> 00:05:27.740
+nós já teremos o banco de dados disponível, tá?
+
+97
+00:05:27.840 --> 00:05:30.180
+Porque eu estou utilizando o Dependence On.
+
+98
+00:05:30.780 --> 00:05:34.880
+Então o Terraform vai aplicar esse recurso aqui do Key Cloak
+
+99
+00:05:34.880 --> 00:05:39.420
+somente quando o banco de dados for criado e estiver já disponível, tá?
+
+100
+00:05:39.420 --> 00:05:42.760
+Então é muito interessante utilizar esse Wait com Timeout
+
+101
+00:05:42.760 --> 00:05:44.700
+e também utilizar o Dependence On.
+
+102
+00:05:45.200 --> 00:05:50.200
+Além disso, nós definimos aqui o dbService, sem nenhum segredo, o keyClock, como eu já mostrei.
+
+103
+00:05:50.720 --> 00:05:53.780
+Aqui nós definimos o nosso keyClock import, tá?
+
+104
+00:05:53.780 --> 00:05:59.960
+E é importante notar aqui que eu estou utilizando esse computed fields, beleza?
+
+105
+00:06:00.120 --> 00:06:08.600
+Como eu já mostrei que às vezes pode haver uma inconsistência após a aplicação de um determinado recurso por questões de formato ou algo do tipo,
+
+106
+00:06:08.900 --> 00:06:13.860
+ou simplesmente porque o operator alterou algum valor ali no momento que criou aquele recurso.
+
+107
+00:06:13.960 --> 00:06:18.240
+Então, nós colocamos esse computed fields aqui para nós não termos erro, tá?
+
+108
+00:06:18.700 --> 00:06:26.000
+E eu vi que os erros acontecem nesses campos, rows e components, então eu já coloquei aqui esses dois campos
+
+109
+00:06:26.000 --> 00:06:33.280
+Beleza eu coloco aqui um depende só no que Clou que porque eu só posso realizar a importação do
+
+110
+00:06:33.280 --> 00:06:39.860
+meu Realme após o que Clou que está disponível tá eu não coloquei aqui nenhum leite nem nem nem
+
+111
+00:06:39.860 --> 00:06:47.020
+timeouts tá mas é o ideal é que você coloca o ideal é que você considere quais os campos que devem ser alterados,
+
+112
+00:06:47.080 --> 00:06:51.060
+que devem estar em um determinado valor para considerar aquele recurso como criado.
+
+113
+00:06:51.360 --> 00:06:56.840
+Nós temos agora aqui o RaptMQ, então nós estamos criando agora o RaptMQ
+
+114
+00:06:56.840 --> 00:07:04.460
+e eu considero que o RaptMQ foi criado somente quando no campo status, na lista conditions, na posição 3,
+
+115
+00:07:07.160 --> 00:07:07.360
+o reason for igual a success.
+
+116
+00:07:11.040 --> 00:07:17.900
+Então, vamos dar uma olhada aqui nesse recurso, eu vou aqui dar um kubectl, vamos abrir o nosso arquivo raptmq.eml, raptmq.eml, beleza,
+
+117
+00:07:18.560 --> 00:07:23.160
+esse aqui é um recurso do tipo raptmq, então eu posso simplesmente utilizar aqui o raptmq cluster,
+
+118
+00:07:23.760 --> 00:07:27.420
+o nome do nosso recurso é raptmQ, está na namespace CodeFlix,
+
+119
+00:07:27.980 --> 00:07:30.260
+e nós queremos visualizar isso aqui como um JSON.
+
+120
+00:07:30.840 --> 00:07:32.060
+Então vamos dar uma olhada aqui,
+
+121
+00:07:32.820 --> 00:07:36.940
+e você pode observar aqui que em todas essas informações retornadas,
+
+122
+00:07:37.560 --> 00:07:41.360
+nós temos aqui, deixa eu descer, nós temos o status,
+
+123
+00:07:41.520 --> 00:07:44.100
+e no status nós temos diversas condições,
+
+124
+00:07:44.260 --> 00:07:45.720
+nós temos aqui todos os pods estão
+
+125
+00:07:45.720 --> 00:07:47.680
+disponíveis, temos aqui
+
+126
+00:07:47.680 --> 00:07:49.820
+pelo menos um endpoint
+
+127
+00:07:49.820 --> 00:07:52.100
+disponível, nós temos nenhum
+
+128
+00:07:52.100 --> 00:07:53.820
+warning e nós temos
+
+129
+00:07:53.820 --> 00:07:56.100
+aqui finalmente o reconcile success
+
+130
+00:07:56.100 --> 00:07:58.360
+ou o finish reconciling
+
+131
+00:07:58.360 --> 00:08:00.000
+e esse daqui é o carinha que nós estamos
+
+132
+00:08:00.000 --> 00:08:01.680
+olhando, tá? Então nós estamos olhando aqui
+
+133
+00:08:01.680 --> 00:08:03.860
+no índice 3 dessa lista de
+
+134
+00:08:03.860 --> 00:08:06.000
+conditions e nós esperamos que o reason
+
+135
+00:08:06.000 --> 00:08:08.480
+seja igual a success pra nós considerarmos
+
+136
+00:08:08.480 --> 00:08:09.920
+esse recurso aqui como criado.
+
+137
+00:08:10.380 --> 00:08:12.040
+Beleza? Então definimos aqui o
+
+138
+00:08:12.040 --> 00:08:13.440
+weight, definimos os timeouts
+
+139
+00:08:13.440 --> 00:08:16.120
+e agora nós estamos utilizando aquela
+
+140
+00:08:16.120 --> 00:08:18.080
+lógica de nós quebrarmos um
+
+141
+00:08:18.080 --> 00:08:19.880
+arquivo que contém várias definições,
+
+142
+00:08:20.020 --> 00:08:22.160
+que contém vários objetos, nós estamos fazendo
+
+143
+00:08:22.160 --> 00:08:25.400
+isso tanto para os objetos do ReptMq,
+
+144
+00:08:30.560 --> 00:08:31.040
+esses objetos aqui do arquivo topologies, então nós podemos observar que aqui dentro de ReptMq-topology,
+
+145
+00:08:34.040 --> 00:08:41.440
+nós temos a definição de vários objetos, tá? Então nós utilizamos essa variável local, fazemos esse split, verificamos ali se o nosso objeto,
+
+146
+00:08:41.580 --> 00:08:47.580
+se a nossa definição é diferente de vazio e atribuímos a essa lista aqui, ReptMQObjects, certo?
+
+147
+00:08:47.980 --> 00:08:51.100
+E aí nós temos aqui o nosso recurso Kubernetes Manifest,
+
+148
+00:08:51.520 --> 00:08:56.980
+ReptMQTopology, para cada um dos objetos que nós extraímos aqui do nosso arquivo,
+
+149
+00:08:57.540 --> 00:08:59.580
+nós colocamos um Dependents on ReptMQ,
+
+150
+00:08:59.580 --> 00:09:03.740
+então ReptMQ precisa estar de pé para que a gente crie ali a topologia do ReptMQ,
+
+151
+00:09:06.380 --> 00:09:07.120
+que consiste em usuários, permissões,
+
+152
+00:09:08.180 --> 00:09:08.340
+bindings, filas,
+
+153
+00:09:10.120 --> 00:09:11.780
+etc. Nós colocamos aqui o weight,
+
+154
+00:09:12.180 --> 00:09:13.980
+nós estamos olhando para o campo conditions,
+
+155
+00:09:14.420 --> 00:09:15.880
+o primeiro item dessa lista
+
+156
+00:09:15.880 --> 00:09:17.400
+é conditions e aqui
+
+157
+00:09:17.400 --> 00:09:19.880
+em reason nós estamos considerando o valor como
+
+158
+00:09:19.880 --> 00:09:21.900
+sendo successful, create or update.
+
+159
+00:09:22.180 --> 00:09:24.000
+Novamente, eu extraí isso aqui
+
+160
+00:09:24.000 --> 00:09:26.100
+fazendo uma consulta,
+
+161
+00:09:26.180 --> 00:09:27.700
+utilizando aqui o QCTL
+
+162
+00:09:27.700 --> 00:09:29.900
+e verificando qual é o campo que me indica
+
+163
+00:09:29.900 --> 00:09:32.220
+que aquele recurso foi criado com sucesso.
+
+164
+00:09:32.720 --> 00:09:33.900
+Também utilizo o Timeouts
+
+165
+00:09:33.900 --> 00:09:35.900
+e também utilizo aqui o Computed Fields
+
+166
+00:09:35.900 --> 00:09:37.680
+passando aqui o Spec
+
+167
+00:09:37.680 --> 00:09:38.880
+Auto Delete, tá?
+
+168
+00:09:39.640 --> 00:09:40.980
+Importante, isso daqui também
+
+169
+00:09:40.980 --> 00:09:43.780
+são campos que eu
+
+170
+00:09:43.780 --> 00:09:47.580
+após testar, identifiquei que eles deram algum determinado problema
+
+171
+00:09:47.580 --> 00:09:49.380
+após rodar o Apply.
+
+172
+00:09:49.580 --> 00:09:52.280
+Então, colocando esses campos aqui, eu já não tive mais nenhum problema.
+
+173
+00:09:53.280 --> 00:09:56.420
+Agora, por fim, nós estamos subindo o nosso back-end.
+
+174
+00:09:56.800 --> 00:09:58.660
+E aqui nós já vemos algo um pouquinho diferente.
+
+175
+00:09:58.820 --> 00:10:00.280
+Nós temos um wait rollout.
+
+176
+00:10:00.700 --> 00:10:03.900
+Então, nós podemos simplesmente utilizar o rollout igual a true
+
+177
+00:10:03.900 --> 00:10:09.880
+para esperar a finalização de determinado deployment, stateful set ou daemon set, beleza?
+
+178
+00:10:10.340 --> 00:10:17.500
+Então temos aqui uma forma simplificada de subir os nossos deployments e esses outros recursos que eu mencionei.
+
+179
+00:10:17.920 --> 00:10:25.400
+Utilizamos o timeouts novamente e utilizamos o depends on aqui, garantindo que nós temos ali pelo menos o usuário do RabbitMQ.
+
+180
+00:10:25.480 --> 00:10:30.780
+No momento que a nossa aplicação subir, nós não teremos nenhum erro para nos conectarmos ao RabbitMQ.
+
+181
+00:10:31.780 --> 00:10:34.000
+Nós estamos criando aqui o nosso service.
+
+182
+00:10:34.100 --> 00:10:36.400
+Você pode observar que para os services é bem tranquilo.
+
+183
+00:10:36.480 --> 00:10:38.360
+Nós simplesmente aplicamos o nosso manifesto.
+
+184
+00:10:39.040 --> 00:10:42.460
+Nós estamos aplicando o Elasticsearch para simplificar aqui.
+
+185
+00:10:42.460 --> 00:10:44.580
+Eu não coloquei nem o wait nem o timeout.
+
+186
+00:10:46.440 --> 00:10:48.280
+A mesma coisa para os objetos
+
+187
+00:10:48.280 --> 00:10:50.020
+aqui do bits, e aqui nós estamos
+
+188
+00:10:50.020 --> 00:10:52.140
+utilizando também a nossa
+
+189
+00:10:52.140 --> 00:10:54.220
+variável local, a mesma coisa que nós fizemos
+
+190
+00:10:54.220 --> 00:10:56.240
+para o RaptorMQObjects, nós estamos fazendo
+
+191
+00:10:56.240 --> 00:10:58.120
+para o bits, para os objetos
+
+192
+00:10:58.120 --> 00:10:59.680
+relacionados ao bits, beleza
+
+193
+00:10:59.680 --> 00:11:02.220
+agora, depois do bits
+
+194
+00:11:02.220 --> 00:11:03.380
+nós temos aqui também
+
+195
+00:11:03.380 --> 00:11:07.660
+o Kibana, per, que depende do Elasticsearch
+
+196
+00:11:07.660 --> 00:11:12.840
+Aqui nós colocamos o bits, eu não mencionei como dependendo do RBAC
+
+197
+00:11:12.840 --> 00:11:15.060
+Na verdade eu falei aqui os objetos relacionados ao bits
+
+198
+00:11:15.060 --> 00:11:20.440
+Mas são os objetos relacionados a parte de autorização, a parte de permissões aqui do bits
+
+199
+00:11:20.440 --> 00:11:22.600
+Então nós criamos depois o bits
+
+200
+00:11:22.600 --> 00:11:25.920
+Esperando antes que essa parte de permissões
+
+201
+00:11:25.920 --> 00:11:27.520
+do bits seja criada com sucesso
+
+202
+00:11:27.520 --> 00:11:29.940
+e também que o Elasticsearch seja criado com
+
+203
+00:11:29.940 --> 00:11:31.840
+sucesso. Depois disso nós criamos
+
+204
+00:11:31.840 --> 00:11:33.880
+o Kibana, que depende também da criação com
+
+205
+00:11:33.880 --> 00:11:36.000
+sucesso do Elasticsearch e nós
+
+206
+00:11:36.000 --> 00:11:38.220
+temos finalmente o nosso front-end
+
+207
+00:11:38.220 --> 00:11:39.800
+onde nós esperamos que o
+
+208
+00:11:39.800 --> 00:11:41.860
+rollout seja concluído, seja realizado com
+
+209
+00:11:41.860 --> 00:11:46.300
+sucesso. Nós temos aqui os timeouts e temos o depend-on no nosso
+
+210
+00:11:46.300 --> 00:11:48.340
+back-end, claro. Criamos também
+
+211
+00:11:48.340 --> 00:11:50.020
+o nosso service e criamos
+
+212
+00:11:50.020 --> 00:11:52.120
+o nosso ingress. Poderíamos
+
+213
+00:11:52.120 --> 00:11:54.120
+utilizar o wait
+
+214
+00:11:54.120 --> 00:11:56.420
+aqui para verificar se o ingress está disponível,
+
+215
+00:11:56.500 --> 00:11:57.980
+se nós temos já um IP,
+
+216
+00:11:58.380 --> 00:12:00.480
+como, por exemplo, nós temos aqui na documentação.
+
+217
+00:12:00.740 --> 00:12:02.220
+Se você observar a documentação
+
+218
+00:12:02.220 --> 00:12:03.600
+do Kubernetes Manifest,
+
+219
+00:12:05.640 --> 00:12:10.980
+nós veremos alguns exemplos de utilização desse campo 8 então é bem legal nós podemos observar aqui todos os campos e podemos
+
+220
+00:12:10.980 --> 00:12:17.220
+ver aqui o nested esquema e abaixo nós temos alguns exemplos tá onde ele mostra como funciona
+
+221
+00:12:17.220 --> 00:12:25.920
+esse weight ele mostra que a utilização em vários campos então ele mostra status.phase status container status 0, read, então
+
+222
+00:12:25.920 --> 00:12:27.740
+ele está verificando se
+
+223
+00:12:27.740 --> 00:12:29.960
+um container específico, o primeiro container
+
+224
+00:12:29.960 --> 00:12:31.780
+está disponível,
+
+225
+00:12:31.900 --> 00:12:33.540
+o status do container está disponível,
+
+226
+00:12:33.820 --> 00:12:35.660
+e aqui ele verifica, inclusive,
+
+227
+00:12:35.980 --> 00:12:38.000
+o IP de um ingresso criado.
+
+228
+00:12:38.000 --> 00:12:39.860
+Então nós conseguimos ali muita
+
+229
+00:12:39.860 --> 00:12:41.960
+flexibilidade na hora de fazer
+
+230
+00:12:41.960 --> 00:12:43.620
+as nossas validações, os nossos
+
+231
+00:12:43.620 --> 00:12:45.420
+waits, melhor dizendo.
+
+232
+00:12:50.520 --> 00:12:50.860
+E aqui você pode observar que ele não considera um valor constante, né?
+
+233
+00:12:55.480 --> 00:13:02.040
+Ele simplesmente especifica uma regex e se essa regex for válida, se der um match, então esse campo aqui é considerado aí como definido da forma como nós esperamos, tá?
+
+234
+00:13:02.900 --> 00:13:05.760
+Beleza, temos aqui o exemplo do rolar o time
+
+235
+00:13:05.760 --> 00:13:10.380
+você pode utilizar condições também onde ele coloca que simplesmente que o tipo da condição
+
+236
+00:13:10.380 --> 00:13:17.940
+containers ver e o status e quatro existem várias condições aí que nós podemos utilizar beleza e
+
+237
+00:13:17.940 --> 00:13:23.400
+dessa forma nós finalizamos a parte do terra forma então nós já definimos tudo aquilo que
+
+238
+00:13:23.400 --> 00:13:25.000
+nós criamos aqui no
+
+239
+00:13:25.000 --> 00:13:30.740
+nosso projeto terraforme simplesmente através desses cobertos manifeste apontando para os
+
+240
+00:13:30.740 --> 00:13:35.960
+arquivos e em que nós já definimos eu já rodei aqui anteriormente antes de começar a gravação
+
+241
+00:13:35.960 --> 00:13:40.520
+da aula eu já havia rodado terraforme apply e é por isso que eu já tenho todos esses recursos
+
+242
+00:13:40.520 --> 00:13:47.140
+aqui definidos como eu posso mostrar para vocês rodando o que você PL get all menos
+
+243
+00:13:47.140 --> 00:13:54.340
+n codeflix e nós veremos aqui todos os nossos container já disponíveis tá vamos vamos subir
+
+244
+00:13:54.340 --> 00:13:59.200
+aqui até pode né não contém na verdade os podes todos eles estão rodando temos aqui pelo menos
+
+245
+00:13:59.200 --> 00:14:11.500
+uma réplica disponível com exceção Claro da, da importação do Realm, do CodeFlix, que simplesmente roda, finaliza e não faz o restart, porque basta ele importar ali uma única vez.
+
+246
+00:14:12.300 --> 00:14:17.700
+Beleza? Então, temos tudo pronto, temos a nossa infraestrutura já definida como código.
+
+247
+00:14:18.100 --> 00:14:21.040
+Eu espero que você tenha gostado. Vejo você na nossa próxima aula.
+

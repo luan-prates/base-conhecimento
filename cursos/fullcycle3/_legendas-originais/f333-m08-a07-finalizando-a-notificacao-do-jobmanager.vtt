@@ -1,0 +1,886 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.800
+Olá pessoal, tudo bem? A gente tá chegando num ponto bem interessante agora aqui no nosso sistema.
+
+2
+00:00:05.960 --> 00:00:12.300
+Por quê? Porque agora que a gente já tá conseguindo disparar as tarefas pros nossos workers,
+
+3
+00:00:12.680 --> 00:00:19.260
+a gente também vai ter que capturar o resultado dos nossos workers e notificar o nosso sistema de filas,
+
+4
+00:00:19.340 --> 00:00:26.100
+falando se tá tudo ok ou se a gente vai rejeitar aquela mensagem porque deu algum erro de processamento. E por conta
+
+5
+00:00:26.100 --> 00:00:28.120
+disso, agora a gente vai ter que tratar
+
+6
+00:00:28.120 --> 00:00:30.000
+e trabalhar com o processo de
+
+7
+00:00:30.000 --> 00:00:32.020
+notificação. O que que isso
+
+8
+00:00:32.020 --> 00:00:34.020
+significa? A gente vai falar e
+
+9
+00:00:34.020 --> 00:00:35.940
+notificar o RabbitMQ falando
+
+10
+00:00:35.940 --> 00:00:38.000
+que deu certo, que não deu, como que a gente pode
+
+11
+00:00:38.000 --> 00:00:40.120
+rejeitar ou qualquer coisa desse tipo.
+
+12
+00:00:54.900 --> 00:01:00.320
+Nós criamos aqui um tratamento para pegar o resultado que a gente teve de qualquer um dos workers e daí baseado nele a gente verifica a parte de erro para rejeitar uma mensagem
+
+13
+00:01:00.320 --> 00:01:03.360
+ou a gente pode notificar isso aqui como sucesso.
+
+14
+00:01:03.360 --> 00:01:08.160
+O grande ponto é que independente dessas implementações,
+
+15
+00:01:08.540 --> 00:01:11.960
+a gente tem que ter de uma forma ou de outra um método
+
+16
+00:01:11.960 --> 00:01:16.960
+para a gente conseguir fazer a notificação em si com esses resultados que a gente está querendo.
+
+17
+00:01:17.240 --> 00:01:20.080
+Então vamos implementar esse cara aqui porque ele não é complexo,
+
+18
+00:01:20.640 --> 00:01:22.160
+ele é bem tranquilo de a gente fazer.
+
+19
+00:01:22.260 --> 00:01:24.380
+Eu vou colocar ele aqui para baixo, tá?
+
+20
+00:01:24.680 --> 00:01:25.780
+Então vamos colocar aqui
+
+21
+00:01:25.780 --> 00:01:27.620
+esse nosso método aqui
+
+22
+00:01:27.620 --> 00:01:29.940
+esse método no final das contas
+
+23
+00:01:29.940 --> 00:01:32.080
+ele vai ser também um job manager
+
+24
+00:01:32.080 --> 00:01:35.520
+vai ser um jota
+
+25
+00:01:35.520 --> 00:01:37.740
+e eu vou criar um método aqui chamado
+
+26
+00:01:37.740 --> 00:01:39.320
+de notify, legal?
+
+27
+00:01:39.780 --> 00:01:42.140
+esse notify ele vai trazer, retornar
+
+28
+00:01:42.140 --> 00:01:43.820
+ele vai receber um job
+
+29
+00:01:43.820 --> 00:01:45.820
+json, lembra que a gente está dando
+
+30
+00:01:45.820 --> 00:01:47.580
+um one marshal em algum lugar aqui
+
+31
+00:01:47.580 --> 00:01:50.080
+para a parte do JSON
+
+32
+00:01:50.080 --> 00:01:52.020
+então a gente vai pegar esse
+
+33
+00:01:52.020 --> 00:01:53.300
+JSON, o job JSON
+
+34
+00:01:53.300 --> 00:01:55.920
+que vai ser um byte, quando a gente
+
+35
+00:01:55.920 --> 00:01:58.060
+dá um one marshal aqui, a gente vai ter um byte
+
+36
+00:01:58.060 --> 00:02:00.120
+e ele vai retornar um erro caso a gente não consiga
+
+37
+00:02:00.120 --> 00:02:02.120
+fazer a notificação, e agora
+
+38
+00:02:02.120 --> 00:02:05.460
+o processo aqui é bem simples no final das contas
+
+39
+00:02:05.460 --> 00:02:10.380
+eu vou pegar o meu erro aqui eu vou falar que j.m que o porque a gente tem
+
+40
+00:02:10.380 --> 00:02:14.840
+hoje o rádio tmq aqui em cima né
+
+41
+00:02:14.840 --> 00:02:20.880
+eu vou falar o seguinte o rádio tmq ponto notificado e aqui que a gente vai
+
+42
+00:02:20.880 --> 00:02:27.300
+notificar realmente a nossa mensagem e como como a gente está recebendo a mensagem em byte,
+
+43
+00:02:27.460 --> 00:02:31.480
+a gente vai ter que converter para string e colocar aqui o nosso job.json.
+
+44
+00:02:32.060 --> 00:02:32.260
+Legal?
+
+45
+00:02:33.180 --> 00:02:36.200
+Agora, fora isso que a gente precisa de notificar,
+
+46
+00:02:36.200 --> 00:02:39.940
+a gente tem que passar outros parâmetros aqui para a gente.
+
+47
+00:02:40.060 --> 00:02:44.040
+Então, deixa eu colocar assim para ficar um pouquinho mais fácil para a gente conseguir visualizar.
+
+48
+00:02:44.420 --> 00:02:45.980
+Qual que é o nosso próximo parâmetro?
+
+49
+00:02:46.080 --> 00:02:47.720
+A gente tem que passar o content type.
+
+50
+00:02:48.240 --> 00:02:54.700
+E nesse nosso caso, o nosso content type é application barra JSON.
+
+51
+00:02:55.560 --> 00:02:56.000
+Perfeito.
+
+52
+00:02:56.820 --> 00:02:59.760
+Qual que é o outro ponto que a gente tem que passar aqui?
+
+53
+00:02:59.760 --> 00:03:01.640
+Deixa eu colocar isso aqui com aspas também.
+
+54
+00:03:03.440 --> 00:03:04.000
+Bonitinho.
+
+55
+00:03:06.440 --> 00:03:08.640
+Qual que é o nosso próximo passo aqui?
+
+56
+00:03:09.080 --> 00:03:10.600
+A exchange, tá?
+
+57
+00:03:10.720 --> 00:03:14.400
+Ou seja, pra qual exchange a gente vai mandar essa nossa mensagem.
+
+58
+00:03:14.720 --> 00:03:19.300
+E obviamente a gente vai trabalhar com uma exchange baseada em uma variável de ambiente.
+
+59
+00:03:19.560 --> 00:03:20.960
+Então eu vou colocar aqui getEnvy.
+
+60
+00:03:20.960 --> 00:03:22.540
+E eu vou colocar aqui, ó.
+
+61
+00:03:22.860 --> 00:03:28.880
+Rabbit MQ Notification notification exchange que é esse
+
+62
+00:03:28.880 --> 00:03:35.600
+cara aqui e também eu vou ter que colocar qual é a routing key da minha exchange tá
+
+63
+00:03:35.600 --> 00:03:40.600
+da minha para eu fazer a minha notificação então vou colocar o s.getenv e aqui eu vou
+
+64
+00:03:40.600 --> 00:03:46.660
+colocar rabbitmq e eu vou colocar a NotificationRoutingKey,
+
+65
+00:03:46.800 --> 00:03:48.600
+que é esse camarada aqui para mim.
+
+66
+00:03:49.660 --> 00:03:54.220
+E cabum! Maravilha, é isso que eu preciso para fazer a minha notificação.
+
+67
+00:03:54.720 --> 00:04:00.220
+E aqui, obviamente, se encontrar erro, eu vou falar que a gente teve algum erro,
+
+68
+00:04:00.220 --> 00:04:01.920
+então eu vou dar aqui um ReturnError.
+
+69
+00:04:02.960 --> 00:04:05.820
+Caso contrário, eu vou retornar em branco
+
+70
+00:04:05.820 --> 00:04:07.760
+pra dizer que não teve nenhum erro. Então
+
+71
+00:04:07.760 --> 00:04:09.920
+é dessa forma como a gente vai conseguir
+
+72
+00:04:09.920 --> 00:04:11.840
+fazer a notificação. Lembrando
+
+73
+00:04:11.840 --> 00:04:13.900
+que esse notify aqui, ele vai
+
+74
+00:04:13.900 --> 00:04:15.520
+chamar o RabbitMQNotify
+
+75
+00:04:15.520 --> 00:04:18.000
+que é esse método aqui que a gente
+
+76
+00:04:18.000 --> 00:04:19.440
+tem naquela nossa
+
+77
+00:04:19.440 --> 00:04:21.720
+biblioteca que a gente criou aqui do
+
+78
+00:04:21.720 --> 00:04:23.560
+Q.go, legal?
+
+79
+00:04:24.100 --> 00:04:25.420
+Então é basicamente isso.
+
+80
+00:04:25.540 --> 00:04:28.680
+Com esse notify a gente já consegue fazer bastante coisa.
+
+81
+00:04:28.960 --> 00:04:29.180
+Legal?
+
+82
+00:04:29.320 --> 00:04:35.220
+Então aqui é para qual é a exchange e qual é a routing key dessa nossa exchange.
+
+83
+00:04:35.640 --> 00:04:36.220
+Maravilha?
+
+84
+00:04:36.220 --> 00:04:40.900
+Então agora com a gente tendo esse nosso processo aqui,
+
+85
+00:04:41.380 --> 00:04:45.860
+vamos começar a trabalhar aqui com o nosso principal ponto.
+
+86
+00:04:46.220 --> 00:04:49.600
+Principal ponto aqui, vamos trabalhar com sucesso, tá?
+
+87
+00:04:49.840 --> 00:04:51.640
+Então vamos colocar aqui, ó, notify success.
+
+88
+00:04:52.140 --> 00:04:57.320
+Então vamos criar esse nosso método aqui pra gente criar essa notificação.
+
+89
+00:04:57.680 --> 00:05:11.640
+Então vamos lá, vou criar um novo método chamado, que é o job manager, que é o nosso job manager com j e eu vou chamar esse cara aqui de notify success legal
+
+90
+00:05:11.640 --> 00:05:19.560
+esse nosso notify success ele vai ter o nosso job result que vai ser um job worker result
+
+91
+00:05:30.340 --> 00:05:31.060
+E ele também vai precisar do nosso channel aqui do amqp.channel aqui pra gente.
+
+92
+00:05:32.720 --> 00:05:32.980
+E ele vai retornar um erro.
+
+93
+00:05:37.140 --> 00:05:37.540
+E por que a gente tem que colocar e a gente precisa desse canal?
+
+94
+00:05:38.560 --> 00:05:38.880
+Você vai entender.
+
+95
+00:05:41.200 --> 00:05:47.620
+Fica vendo só que maneiro que vai ser o que a gente vai fazer. Primeira coisa que a gente precisa é pegar e gerar um JSON, tá?
+
+96
+00:05:48.220 --> 00:05:52.640
+A partir do nosso job result, né?
+
+97
+00:05:52.880 --> 00:05:57.300
+Então eu vou colocar o seguinte, job JSON, vírgula, error,
+
+98
+00:05:57.880 --> 00:06:01.640
+dois pontos igual a JSON, ponto Marshall,
+
+99
+00:06:01.640 --> 00:06:05.920
+e aqui eu vou passar o job result, .job aqui para mim.
+
+100
+00:06:06.280 --> 00:06:09.080
+Opa, .job aqui para mim.
+
+101
+00:06:09.580 --> 00:06:15.720
+Então com isso, com esses caras aqui, agora eu tenho a minha string,
+
+102
+00:06:15.800 --> 00:06:18.640
+o meu resultado do meu job result em JSON,
+
+103
+00:06:18.640 --> 00:06:23.800
+e quando eu faço isso, fica mais fácil para eu trabalhar com meus processos de notificação.
+
+104
+00:06:24.240 --> 00:06:26.000
+Então eu vou fazer o seguinte, se
+
+105
+00:06:26.000 --> 00:06:28.160
+o meu erro for diferente aqui de vazio,
+
+106
+00:06:28.540 --> 00:06:29.780
+eu vou retornar o meu erro
+
+107
+00:06:29.780 --> 00:06:32.200
+aqui para mim, tá? E agora
+
+108
+00:06:32.200 --> 00:06:34.200
+eu vou fazer aquele meu processo
+
+109
+00:06:34.200 --> 00:06:36.020
+de notificação. Então eu vou falar
+
+110
+00:06:36.020 --> 00:06:38.120
+error é igual a j.notify
+
+111
+00:06:39.140 --> 00:06:40.020
+e eu vou
+
+112
+00:06:40.020 --> 00:06:42.100
+passar aqui o meu job.json. Ou seja,
+
+113
+00:06:42.260 --> 00:06:43.880
+nesse momento aqui, eu estou
+
+114
+00:06:43.880 --> 00:06:46.500
+executando esse processo de notificação
+
+115
+00:06:46.500 --> 00:06:48.220
+aqui para o meu RabbitMQ
+
+116
+00:06:48.220 --> 00:06:49.980
+para aquela minha exchange.
+
+117
+00:06:50.280 --> 00:06:52.180
+Legal? E agora, novamente,
+
+118
+00:06:52.380 --> 00:06:54.100
+eu vou verificar. Se eu
+
+119
+00:06:54.100 --> 00:06:56.240
+tive erro, ok. Caso
+
+120
+00:06:56.240 --> 00:06:57.500
+não, eu vou retornar
+
+121
+00:06:57.500 --> 00:06:59.640
+o erro aqui para mim.
+
+122
+00:07:00.200 --> 00:07:02.420
+Beleza? E agora
+
+123
+00:07:02.420 --> 00:07:03.880
+tem um dos momentos
+
+124
+00:07:03.880 --> 00:07:07.120
+mais importantes aqui pra você entender.
+
+125
+00:07:07.680 --> 00:07:08.720
+O que acontece é o seguinte.
+
+126
+00:07:09.380 --> 00:07:14.480
+A gente, quando a gente vai trabalhar com a fila e a gente consome uma mensagem,
+
+127
+00:07:14.480 --> 00:07:18.380
+a gente pode falar que a gente vai dar um acknowledge nessa mensagem,
+
+128
+00:07:18.520 --> 00:07:23.200
+falando, olha, recebi, tá tudo em ordem, ou eu posso dar um reject na mensagem.
+
+129
+00:07:23.620 --> 00:07:26.120
+Quando eu dou um reject na mensagem, essa mensagem
+
+130
+00:07:26.120 --> 00:07:28.000
+vai ser rejeitada pro RabbitMQ
+
+131
+00:07:28.000 --> 00:07:30.080
+e eu tenho a opção de
+
+132
+00:07:30.080 --> 00:07:32.180
+rejeitar completamente, ou eu tenho
+
+133
+00:07:32.180 --> 00:07:33.720
+a opção de rejeitar,
+
+134
+00:07:34.100 --> 00:07:36.020
+mas fazer essa mensagem voltar pra
+
+135
+00:07:36.020 --> 00:07:38.080
+minha fila, legal? Nesse meu
+
+136
+00:07:38.080 --> 00:07:40.200
+caso, a gente tá notificando sucesso.
+
+137
+00:07:40.600 --> 00:07:42.300
+Então, na hora de eu notificar
+
+138
+00:07:42.300 --> 00:07:46.300
+aqui, tá? eu vou ter que dar um acknowledge, porque aqui deu tudo certo.
+
+139
+00:07:46.680 --> 00:07:51.400
+Então, o que eu vou fazer? Eu vou fazer o seguinte, eu vou dar um error, dois pontos igual,
+
+140
+00:07:53.240 --> 00:08:07.600
+dois pontos igual não, né? Igual, e eu vou falar aqui, jobResult.message.ec, tá vendo aqui, ec e aqui se é múltiplo eu coloco o falso, porque é apenas
+
+141
+00:08:07.600 --> 00:08:09.340
+essa mensagem aqui, e
+
+142
+00:08:09.340 --> 00:08:12.200
+aqui eu tô falando ok pro RabbitMQ
+
+143
+00:08:12.200 --> 00:08:13.460
+olha, acknowledge
+
+144
+00:08:13.460 --> 00:08:15.240
+essa mensagem que chegou aqui
+
+145
+00:08:15.240 --> 00:08:17.960
+tá certinha, pode ficar tranquilo
+
+146
+00:08:17.960 --> 00:08:19.620
+com isso aqui, e obviamente
+
+147
+00:08:19.620 --> 00:08:21.260
+que se der algum erro nesse
+
+148
+00:08:21.260 --> 00:08:23.580
+meu processo, eu vou
+
+149
+00:08:23.580 --> 00:08:26.000
+ser notificado aqui novamente.
+
+150
+00:08:26.660 --> 00:08:29.380
+E tudo dando certo, eu vou dar um return new.
+
+151
+00:08:29.820 --> 00:08:30.040
+Legal?
+
+152
+00:08:30.480 --> 00:08:37.320
+Então dessa forma aqui, galera, eu consigo fazer a notificação da minha mensagem aqui pra gente.
+
+153
+00:08:37.800 --> 00:08:38.400
+Fechou?
+
+154
+00:08:38.400 --> 00:08:42.300
+Então isso aí é um ponto aqui importante pra gente.
+
+155
+00:08:44.200 --> 00:08:45.940
+O que mais que a gente
+
+156
+00:08:45.940 --> 00:08:48.100
+precisa nesse momento?
+
+157
+00:08:48.340 --> 00:08:49.320
+Deixa eu colocar aqui.
+
+158
+00:08:51.200 --> 00:08:52.160
+Agora, nós
+
+159
+00:08:52.160 --> 00:08:54.100
+precisamos fazer também
+
+160
+00:08:54.100 --> 00:08:55.980
+o nosso
+
+161
+00:08:55.980 --> 00:08:57.760
+processo aqui
+
+162
+00:08:57.760 --> 00:09:00.020
+desse Check Parts Error, né?
+
+163
+00:09:00.900 --> 00:09:01.660
+Vamos aqui
+
+164
+00:09:01.660 --> 00:09:04.200
+Check Parts Error, que a gente não fez
+
+165
+00:09:04.200 --> 00:09:08.740
+o nosso processo aqui de notificação a terminar, né?
+
+166
+00:09:08.820 --> 00:09:10.860
+Então eu tenho aqui a minha error message.
+
+167
+00:09:13.500 --> 00:09:18.860
+Aqui pra gente é que falta a gente implementar o processo de notificação, legal?
+
+168
+00:09:19.300 --> 00:09:26.900
+Então aqui eu vou fazer error é igual a j.notify e aqui eu vou ter o meu job.json, igualzinho como a gente
+
+169
+00:09:26.900 --> 00:09:29.820
+fez da outra vez, lá no nosso outro caso.
+
+170
+00:09:30.040 --> 00:09:34.720
+A grande diferença agora é que a gente vai notificar e a gente vai rejeitar essa nossa
+
+171
+00:09:34.720 --> 00:09:35.220
+mensagem.
+
+172
+00:09:35.660 --> 00:09:42.420
+Então eu vou colocar o nosso error aqui, caso tenha erro eu vou retornar erro, legal?
+
+173
+00:09:42.420 --> 00:09:46.300
+E agora eu vou simplesmente
+
+174
+00:09:46.300 --> 00:09:47.940
+fazer o nosso
+
+175
+00:09:47.940 --> 00:09:49.860
+reject. Então eu vou colocar error
+
+176
+00:09:49.860 --> 00:09:51.900
+igual a job
+
+177
+00:09:51.900 --> 00:09:53.360
+result
+
+178
+00:09:53.360 --> 00:09:56.000
+ponto message ponto
+
+179
+00:09:56.000 --> 00:09:57.380
+reject, tá?
+
+180
+00:09:57.920 --> 00:10:00.120
+E aqui ele pergunta se eu quero
+
+181
+00:10:00.120 --> 00:10:02.340
+o requeue ou não. O requeue
+
+182
+00:10:02.340 --> 00:10:03.980
+é jogar ele na fila novamente.
+
+183
+00:10:04.300 --> 00:10:06.720
+Eu não quero. se deu um erro nessa
+
+184
+00:10:06.720 --> 00:10:12.420
+mensagem eu vou rejeitar essa mensagem e eu vou falar não quero dar um rio e daí você vai perceber
+
+185
+00:10:12.420 --> 00:10:17.820
+que a gente vai configurar no final uma Dead Letter Exchange que essa mensagem vai ser jogada
+
+186
+00:10:17.820 --> 00:10:25.940
+para uma Dead Letter Exchange a gente vai receber essa mensagem numa Dead letter queue. Legal? Então, a gente vai colocar aqui um falso, aqui pra gente.
+
+187
+00:10:26.560 --> 00:10:27.700
+Ótimo. E a gente
+
+188
+00:10:27.700 --> 00:10:29.140
+vai fazer
+
+189
+00:10:29.140 --> 00:10:31.920
+a verificação do erro
+
+190
+00:10:31.920 --> 00:10:33.400
+caso a gente tenha tido algum problema.
+
+191
+00:10:33.900 --> 00:10:35.660
+Então, nesse momento aqui,
+
+192
+00:10:36.040 --> 00:10:38.100
+vamos lá. Eu tenho meu notify,
+
+193
+00:10:38.340 --> 00:10:39.500
+notify success,
+
+194
+00:10:40.020 --> 00:10:41.700
+o check parse errors,
+
+195
+00:10:41.840 --> 00:10:44.340
+eu já tenho aqui. Então, aparentemente,
+
+196
+00:10:44.340 --> 00:10:46.880
+eu acho que a parada tá indo bem, né?
+
+197
+00:10:47.680 --> 00:10:53.320
+A parada tá indo bem, eu consegui verificar, eu tenho os erros, eu verifico, consigo rodar,
+
+198
+00:10:53.320 --> 00:11:01.060
+eu acho que a gente terminou esse nosso processo dessa nossa implementação aqui do nosso Job Manager.
+
+199
+00:11:01.480 --> 00:11:05.380
+Então olha só que maneiro, galera, a gente tem o nosso Job Manager. Então, olha só que maneiro, galera. A gente tem o nosso Job Manager.
+
+200
+00:11:05.760 --> 00:11:09.100
+Esse Job Manager, ele chama os nossos workers.
+
+201
+00:11:09.380 --> 00:11:11.020
+Os workers rodam, né?
+
+202
+00:11:11.360 --> 00:11:15.940
+Assim que o worker termina, ele retorna um Job Worker Result.
+
+203
+00:11:16.520 --> 00:11:18.900
+Esse Result, a gente verifica o resultado.
+
+204
+00:11:19.280 --> 00:11:23.080
+Se esse Result foi ok, a gente notifica e dá um Akinology.
+
+205
+00:11:23.080 --> 00:11:25.920
+Se o Job não foi ok, a gente notifica e dá um ekinógeno. Se o job não foi ok, a gente notifica
+
+206
+00:11:25.920 --> 00:11:27.440
+e faz o seguinte,
+
+207
+00:11:27.920 --> 00:11:29.820
+dá um reject. E na hora que a gente
+
+208
+00:11:29.820 --> 00:11:31.360
+dá um reject, a gente
+
+209
+00:11:31.360 --> 00:11:33.560
+remove esse camarada da fila
+
+210
+00:11:33.560 --> 00:11:35.760
+e daí ele vai seguir um outro fluxo.
+
+211
+00:11:35.860 --> 00:11:37.560
+Daqui a pouquinho a gente já vai botar
+
+212
+00:11:37.560 --> 00:11:39.700
+e testar toda essa parada pra rodar.
+
+213
+00:11:40.880 --> 00:11:41.940
+Existem alguns pontos
+
+214
+00:11:41.940 --> 00:11:45.020
+que eu vou querer falar com vocês um pouquinho mais pra frente,
+
+215
+00:11:47.000 --> 00:11:47.120
+infelizmente a vida não é tão simples assim,
+
+216
+00:11:48.880 --> 00:11:49.380
+a gente vai ter que voltar nesses arquivos,
+
+217
+00:11:54.500 --> 00:11:54.920
+porque como vão ter vários arquivos e vários processos rodando ao mesmo tempo,
+
+218
+00:11:57.740 --> 00:11:58.160
+a gente vai ter sim problemas de race condition aqui,
+
+219
+00:12:02.120 --> 00:12:05.900
+então a gente vai ter que fazer alguns ajustes pra gente conseguir dar um lock em alguns momentos aqui do nosso processamento. Beleza?
+
+220
+00:12:06.220 --> 00:12:07.840
+Espero que você esteja curtindo,
+
+221
+00:12:08.200 --> 00:12:10.180
+um grande abraço e até o nosso próximo vídeo.
+

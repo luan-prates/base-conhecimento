@@ -111,3 +111,7 @@ Mais 60 aulas: use a busca.
 **Comece por estas:**
 
 - [ReAct](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a11-react.md) — {Bônus} Prompt Engineering para Devs, 08:32, 5 menções
+
+## Full Cycle 3.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

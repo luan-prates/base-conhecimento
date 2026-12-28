@@ -1,0 +1,190 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.000
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai começar finalmente a API de GenRA.
+
+2
+00:00:09.000 --> 00:00:20.000
+Então, vamos lá. O que a gente tem que fazer? Se vocês ainda se lembram, se vocês se recordam como é que a gente expõe um caso de uso, como é que a gente expõe regras de negócio para o mundo externo.
+
+3
+00:00:20.000 --> 00:00:35.000
+Uma das opções é criar uma REST API. Então, a gente vai criar aqui uma nova API que vai se chamar GenRA API. Vai ser uma interface.
+
+4
+00:00:35.000 --> 00:00:43.000
+Lembrem-se, a gente está fazendo um esquema de separar as annotations na interface e a implementação na controller.
+
+5
+00:00:43.000 --> 00:01:01.000
+Então, o que a gente vai pôr aqui? Request mapping, obviamente. Então, o valor vai ser GenRAS, que vai ser o path, o qual a nossa URL vai estar dentro do caminho de uma URL REST.
+
+6
+00:01:01.000 --> 00:01:12.000
+E a gente vai também documentá-lo. Então, vamos colocar aqui uma tag do Swagger V3. Então, vamos colocar aqui que vai ser GenRA.
+
+7
+00:01:12.000 --> 00:01:28.000
+Legal. Agora a gente vai começar a criar os métodos da nossa interface, que vai ter as annotations do Spring, as annotations da documentação e esses caras o Spring vai usar para fazer o bind para uma request HTTP que chegar para o nosso servidor.
+
+8
+00:01:28.000 --> 00:01:43.000
+Sem novidade aqui. Então, vamos começar. Primeiro, ResponseEntity. Vamos deixar de interrogação. Create, que vai ser o método de criar um novo gênero.
+
+9
+00:01:43.000 --> 00:01:53.000
+E ele recebe aqui. Então, RequestBody. E ele recebe um objeto que ainda não tem. Ele vai receber um CreateGeneraRequest.
+
+10
+00:01:53.000 --> 00:02:07.000
+Então, a gente já vai criar esse cara. Para facilitar, a gente aproveita e vamos criar todos os models. Então, vamos vir aqui dentro de Infrastructure ainda. Vamos no package GenRA e vamos criar o package chamado Models.
+
+11
+00:02:07.000 --> 00:02:23.000
+Legal. Aqui nesse cara, a gente vai criar todos igual a gente criou aqui para o Category. Então, vamos só usar aqui para nos basear no nome. Então, é GenRA. Eu vou até copiar esse comecinho porque ele vai ser praticamente para tudo.
+
+12
+00:02:23.000 --> 00:02:47.000
+Então, GenraListResponse. Vamos criar aqui GenraResponse, que vai ser o do GET. A gente vai criar o CreateGenraRequest. E, por último, o UpdateGenraRequest. Legal.
+
+13
+00:02:47.000 --> 00:03:06.000
+Agora, vamos no primeiro aqui, que é o CreateGenraRequest. Ele vai ser um record. E aí, ele vai ter aqui StringName. Então, vamos por aqui o nosso JSONProperty para fazer o bind do JSON que vier é NAME.
+
+14
+00:03:06.000 --> 00:03:26.000
+Como esse cara é uma palavra simples, não é composto, tipo, CategoryIds, por exemplo, eu não precisaria ter o JSONProperty. Mas, como a gente já vai colocar, vamos já deixar para todos, para ficar mais parecido. Então, eu vou duplicar essa linha três vezes.
+
+15
+00:03:26.000 --> 00:03:52.000
+Esse último aqui é o IsActive. E esse aqui é o Categories. Legal. O Categories, ele vai vir num JSON chamado CategoriesUnderlineId. E o IsActive vai ser IsActiveMesmo. Beleza. Então, aqui, na verdade, a gente pode deixar só ActiveMesmo.
+
+16
+00:03:52.000 --> 00:04:12.000
+Beleza. Então, já fizemos o... Faltou só colocar uma listinha aqui. Então, lista de String, que vai ser as nossas categorias. Beleza. Vamos copiar isso aqui, porque o do Update vai ser a mesma coisa. Então, vamos converter para Record. E vamos colar aqui. Beleza.
+
+17
+00:04:12.000 --> 00:04:32.000
+E agora, a gente vai fazer, então, o do Response. Então, converter para Record. E vamos começar a colocar aqui todos os atributos. Então, deixa eu colar esses aqui, porque esses aqui vão ser parecidos. Então, o nome também vai ter. Antes do nome, a gente vai ter o identificador. Então, o ID.
+
+18
+00:04:32.000 --> 00:04:56.000
+Depois, as categorias. Aí, o IsActive. Opa, o IsActive... Eu acabei esquecendo de mudar aqui. Então, o IsActive, ele é do tipo Boolean. No Update, a mesma coisa. Eles são do tipo Boolean. Beleza. Então, ok. Agora tá correto. Então, aqui, vamos corrigir também. BooleanIsActive.
+
+19
+00:04:56.000 --> 00:05:22.000
+E agora, vem as propriedades de auditoria. Então, CreatedAt, que é do tipo Instant. Show de bola. Deleted e o Updated. Então, o UpdatedAt e o DeletedAt. E aqui, a gente precisa também corrigir.
+
+20
+00:05:22.000 --> 00:05:46.000
+Então, CreatedAt, UpdatedAt, DeletedAt. Bacana. Então, eu vou copiar esse cara aqui, porque o do ListResponse vai ser muito parecido. A única diferença é que na lista, a gente não precisa devolver as categorias e também não precisa devolver a última data de atualização.
+
+21
+00:05:46.000 --> 00:06:06.000
+Então, pronto. Vai ser apenas isso. Agora sim, a gente consegue continuar aqui com o nosso cadastro. Então, CreateGeneraRequest. Então, Input. Beleza. Agora, a gente vai documentar esse cara também e anotar que ele é um PostMapping.
+
+22
+00:06:06.000 --> 00:06:28.000
+Então, ele consome MediaTypeApplicationJsonValley e ele produz também o ApplicationJsonValley. Além disso, ele vai ser Operation. Então, vamos colocar aqui o nome, o descritivo do que é esse método. Então, Summary.
+
+23
+00:06:28.000 --> 00:06:50.000
+Create a New Genre, pra ficar bonitinho lá no Swagger. E vamos colocar aqui, então, os tipos de resposta. Desse tipo de resposta, a gente pode copiar o da categoria, porque não vai mudar. Então, pra gente encortar mais o tempo, vamos copiar esses caras aqui.
+
+24
+00:06:50.000 --> 00:07:14.000
+Na verdade, são estes aqui. E vamos trazer pra cá. Então, 201. Opa, eu copiei os errados. Esses aqui. Beleza. Então, 201, CreatedSuccessfully. 422, EvalidationErrorWasThrown e 500, InternalServerErrorWasThrown.
+
+25
+00:07:14.000 --> 00:07:42.000
+Ok. Então, vamos pro próximo. O próximo agora é o List. Então, ele vai retornar um ListGeneraOutput. Opa, na verdade é GeneraListOutput. Beleza. Então, List. E esse cara tem alguns bons parâmetros aqui. Então, vamos começar a colocá-los.
+
+26
+00:07:42.000 --> 00:08:02.000
+O primeiro deles é o Search. Então, vamos lá. Final. A gente nem precisa colocar Final aqui, porque é a interface. A gente vai pôr depois lá. StringSearch. Ah, como esse cara também é a mesma coisa, vamos agilizar e vamos pegar aqui o do próprio de categoria. Vamos copiar os parâmetros, não vai mudar nada e vamos trazer pra cá.
+
+27
+00:08:02.000 --> 00:08:26.000
+Beleza. E aí ele é um GetMapping, a gente não precisa colocar nada nele. Ele também tem um Operation, cuja descrição é ListAllGenerousPageNated. E os tipos de respostas, API Responses, Value igual API Response.
+
+28
+00:08:26.000 --> 00:08:50.000
+Então, o primeiro, ResponseCode, 200, Descrição, ListedSuccessfully. Legal. Vamos pros outros então. Aí depois a gente tem o 422, a InvalidParameterWasReceived.
+
+29
+00:08:51.000 --> 00:09:10.000
+E por último o 500, que é o famoso UninternalServerErrorWasThrown. Então, deu algum erro totalmente inesperado. Beleza. Ah, esse aqui não é Output, é Response. Show de bola.
+
+30
+00:09:11.000 --> 00:09:36.000
+Agora vamos pros demais. Então, GetById, ele vai retornar um GeneralResponse, GetById, e ele vai receber aqui um PathVariable com o nome id e a string id aqui.
+
+31
+00:09:36.000 --> 00:09:54.000
+Então, ele é um GetMapping com o valor id. Legal. Operation. Opa, e aqui a gente pode falar que ele produces MediaType ApplicationJsonValley.
+
+32
+00:09:54.000 --> 00:10:17.000
+Operation, Summary, Get a GenreByItsIdentifier. Show de bola. E o Produces, vamos copiar o Produces aqui do categoria, porque esses caras não variam, não tem muito segredo.
+
+33
+00:10:17.000 --> 00:10:42.000
+Então, copiar aqui e a gente só muda aqui pra Genre. Legal. Agora vamos pro próximo. Então, agora sim é o PutMapping. Então, ResponseEntity de genérico, vai ser UpdateById.
+
+34
+00:10:43.000 --> 00:11:02.000
+Ele vai receber o PathVariable, pra fazer o bind do identificador que veio na rota. E ele vai receber um RequestBody, vai receber no Body um UpdateGeneraRequestBody. Legal.
+
+35
+00:11:03.000 --> 00:11:18.000
+Agora, vamos copiar aqui esses caras também, pra facilitar. Não tem muito segredo, não vai mudar nada. E a gente só muda esse cara pra Genre, e esses dois caras pra Genre. Show de bola.
+
+36
+00:11:18.000 --> 00:11:42.000
+Agora vamos pro último, mas não menos importante, o VoidDeleteById. Então, ele recebe o PathVariable, NameId, StringId. Vamos lá no CategoryApi, copiar esses caras, trazer pra cá.
+
+37
+00:11:43.000 --> 00:11:57.000
+DeleteAidGeneraByIdentifier e GeneraDelete. Ok. Perfeito. Então, trouxemos todos os métodos. Deixa eu só ver se tem alguma coisa não. Beleza.
+
+38
+00:11:57.000 --> 00:12:14.000
+Então, agora a gente pode criar o nosso controller. GenreController, e ele recebe a notation de RESTController, e ele implementa a GenreApi.
+
+39
+00:12:14.000 --> 00:12:26.000
+Vamos colocar todos os métodos aqui, mas por hora, a gente não vai implementar nada. A gente vai começar fazendo os TDDs pra depois implementar.
+
+40
+00:12:26.000 --> 00:12:55.000
+Agora, só vamos finalizar a aula colocando os Finals em tudo.
+
+41
+00:12:56.000 --> 00:13:08.000
+É isso. Por hora, a gente não vai além. Na verdade, o seguinte, tem um cara que é importante a gente já fazer, que é o Presenter.
+
+42
+00:13:08.000 --> 00:13:24.000
+Da mesma forma que a gente fez o de categoria, a gente vai fazer esse cara pro Genre. Então, eu vou copiar e colar ele aqui, que a gente também vai precisar dele.
+
+43
+00:13:24.000 --> 00:13:42.000
+Só vou mudar o nome pra GenreApiPresenter, e aqui vai ser GenreResponse, recebendo um GenreOutput. Vamos corrigir isso aqui, ele não tem esse cara, ele tem categorias.
+
+44
+00:13:42.000 --> 00:13:58.000
+E aqui a gente vai mudar pra GenreListResponse, e ele recebe um GenreListOutput. E aqui a mesma coisa, e aqui a categorias.
+
+45
+00:13:58.000 --> 00:14:17.000
+Ah, o nosso ListOutput não tem o ID, então, importante. Vamos colocar aqui o ID, e aqui a Genre.getID.getValue. Legal. Tá trocado esses caras? Deixa eu só ver.
+
+46
+00:14:17.000 --> 00:14:36.000
+Ah tá, aqui o Response não tem categorias. Beleza, pronto, agora sim. Presenter já criado, a API já criada, o Controller já criado, então estamos prontos pra começar a fazer o TDD e o método individual de cada um dessa nossa API.
+
+47
+00:14:36.000 --> 00:14:40.000
+Espero que vocês tenham gostado, vejo vocês na próxima aula.
+

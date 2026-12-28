@@ -1,0 +1,454 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.280
+Olá pessoal, tudo bem? Espero que você tenha conseguido reproduzir o que a gente
+
+2
+00:00:05.280 --> 00:00:08.600
+fez com o nosso primeiro pod utilizando o Kubernetes.
+
+3
+00:00:08.600 --> 00:00:11.680
+Você viu a paradinha funcionar, deu tudo certo,
+
+4
+00:00:11.680 --> 00:00:17.600
+estamos felizes e contentes, mas você vai perceber que no dia a dia você não vai
+
+5
+00:00:17.600 --> 00:00:23.200
+fazer isso com o Kubernetes. Por quê? Porque a grande sacada do Kubernetes é ele
+
+6
+00:00:23.200 --> 00:00:28.640
+conseguir gerenciar esses pods pra você, garantir a disponibilidade desse cara
+
+7
+00:00:28.640 --> 00:00:36.040
+também pra você. E o mais interessante, ele pode dar a opção pra você conseguir
+
+8
+00:00:36.040 --> 00:00:42.720
+criar vários pods desse aí, pra você conseguir, vamos dizer, escalar a sua
+
+9
+00:00:42.720 --> 00:00:49.800
+aplicação. Quantos mais pods você tiver, o que vai acontecer? Mais vai ser
+
+10
+00:00:49.800 --> 00:00:54.360
+dividido o tráfego entre esses pods e mais vai ser dividido o tráfego da sua
+
+11
+00:00:54.360 --> 00:00:59.760
+aplicação, logo você vai conseguir manter a sua aplicação funcionando de
+
+12
+00:00:59.760 --> 00:01:06.560
+uma forma muito melhor. E pra você ter vários pods iguais, você pode sair
+
+13
+00:01:06.560 --> 00:01:10.880
+criando 1, 2, 3 pods, a gente vai trocando os nomes deles e a gente vai criando, não
+
+14
+00:01:10.880 --> 00:01:15.200
+tem problema. O problema é que quando um cara desse sai do ar, quando um cara desse
+
+15
+00:01:15.200 --> 00:01:20.320
+é deletado por qualquer motivo, você pode perceber que esse pod não é
+
+16
+00:01:20.400 --> 00:01:26.840
+recriado automaticamente. E não é mesmo, porque ele é só um pod. Por conta disso,
+
+17
+00:01:26.840 --> 00:01:30.000
+no Kubernetes, a gente tem um outro tipo de objeto.
+
+18
+00:01:30.000 --> 00:01:34.880
+Esse objeto é chamado de replica set. O que esse objeto faz no final das
+
+19
+00:01:34.880 --> 00:01:41.520
+contas? Ele é um objeto que gerencia os pods pra gente. Então eu falo, quero
+
+20
+00:01:41.520 --> 00:01:47.760
+criar um replica set, nesse replica set eu tenho esse pod, com esse container, com
+
+21
+00:01:47.760 --> 00:01:52.720
+essas informações rodando aqui dentro. O mais legal do replica set é que eu
+
+22
+00:01:52.720 --> 00:01:57.600
+posso falar quantas réplicas de um determinado pod eu tenho.
+
+23
+00:01:57.600 --> 00:02:03.080
+Então com isso, o replica set vai fazer o que? Ele vai criar diversas réplicas.
+
+24
+00:02:03.080 --> 00:02:08.440
+Quantas réplicas eu pedi para aquele pod. E daí, em algum momento, se eu remover um
+
+25
+00:02:08.440 --> 00:02:14.440
+daquele pod, automaticamente a replica set vai recriar esse pod pra gente. Então
+
+26
+00:02:14.440 --> 00:02:19.080
+ele vai ficar sempre monitorando se está tudo ok. Se der algum problema, ele recria.
+
+27
+00:02:19.080 --> 00:02:23.560
+Pode cair alguma coisa, ele mata, cria de novo. Então ele mantém sempre tudo
+
+28
+00:02:23.560 --> 00:02:26.840
+funcionando aí. Como que funciona essa história de
+
+29
+00:02:26.840 --> 00:02:31.760
+replica set? Eu vou fazer o seguinte, vou criar um arquivo aqui chamado de
+
+30
+00:02:31.760 --> 00:02:38.400
+replica set.yaml. E nesse meu replica set.yaml, vamos lá
+
+31
+00:02:38.400 --> 00:02:46.120
+novamente. Criar aqui o API version, eu vou chamar de apps-v1, que é onde fica
+
+32
+00:02:46.120 --> 00:02:52.640
+a API do replica set. Vou colocar aqui kind, é replica set, antes era pod, agora é
+
+33
+00:02:52.640 --> 00:02:59.080
+replica set. Vou colocar aqui metadata, onde o name eu vou chamar de goalserver,
+
+34
+00:02:59.080 --> 00:03:09.520
+o nome do nosso replica set. Labels, mesmo esquema que a gente fez até agora,
+
+35
+00:03:09.520 --> 00:03:16.800
+app2.goalserver. Perceba, galera, que muito louco que é. Muita coisa é tudo
+
+36
+00:03:16.800 --> 00:03:24.320
+repeteco. E agora a gente vai de novo para a parte de especificação. Uma coisa
+
+37
+00:03:24.320 --> 00:03:29.640
+importante que a gente vai colocar, a partir de agora, é algo que a gente
+
+38
+00:03:29.640 --> 00:03:34.600
+chama de selector. Lembra que eu falei pra vocês que quando você consegue
+
+39
+00:03:34.600 --> 00:03:39.800
+colocar uma label, eu posso ter algo que a gente chama de seletor de labels, que ele
+
+40
+00:03:39.800 --> 00:03:44.600
+fala, olha, eu quero selecionar somente as labels que tem essa especificação?
+
+41
+00:03:44.600 --> 00:03:50.680
+Então, eu tô adicionando esse selector aqui, por quê? Porque futuramente você vai
+
+42
+00:03:50.680 --> 00:03:56.080
+perceber que a gente vai precisar filtrar, para conseguir verificar todos
+
+43
+00:03:56.080 --> 00:04:01.240
+esses caras, para encaminhar tráfego para eles, através de services, então é por
+
+44
+00:04:01.240 --> 00:04:04.720
+conta disso que a gente vai trabalhar com esse selector. Então, eu coloco selector,
+
+45
+00:04:04.720 --> 00:04:13.280
+match labels, e aqui eu vou colocar app2.goalserver. Então, esse cara aqui fica
+
+46
+00:04:13.280 --> 00:04:17.520
+ligado que mais pra frente a gente vai fazer bom uso dele.
+
+47
+00:04:17.520 --> 00:04:23.880
+Agora que eu tenho aqui isso feito, eu posso fazer o seguinte, eu posso falar
+
+48
+00:04:23.880 --> 00:04:32.880
+que eu quero duas réplicas em pé, legal? Réplicas do quê, Wesley? Do pod que a
+
+49
+00:04:32.880 --> 00:04:39.240
+gente vai subir. Então, a partir de agora, a gente vai criar um template do pod que
+
+50
+00:04:39.240 --> 00:04:45.000
+a gente quer executar, legal? Lembra que aqui no nosso pod, a gente colocou tudo
+
+51
+00:04:45.040 --> 00:04:55.040
+isso aqui, basicamente? Então, é exatamente isso que a gente vai fazer agora. É mais ou
+
+52
+00:04:55.040 --> 00:05:02.560
+menos como se eu fizesse assim, eu colocasse template, dois pontos, e
+
+53
+00:05:02.560 --> 00:05:11.000
+dentro do meu template, eu colocasse todo esse cara aqui dentro.
+
+54
+00:05:11.520 --> 00:05:17.200
+Entende? Então, eu tenho o meu template, dentro do meu template vai metadata, dentro
+
+55
+00:05:17.200 --> 00:05:24.760
+metadata, aqui vai as minhas labels, dentro das minhas labels, eu tenho aqui o
+
+56
+00:05:24.760 --> 00:05:29.800
+meu goalserver, depois eu tenho a minha especificação, é que aqui o metadata
+
+57
+00:05:29.800 --> 00:05:35.000
+tem que estar pra dentro, metadata, o labels vai aqui pra dentro, e o app vai
+
+58
+00:05:35.000 --> 00:05:41.360
+dentro do labels aqui pra gente. Opa, pera um pouquinho aqui, que agora eu me
+
+59
+00:05:41.360 --> 00:05:49.480
+compliquei com a indentação, vamos lá. Eu tenho o meu metadata, dentro do metadata,
+
+60
+00:05:49.960 --> 00:05:55.840
+deixa eu até colocar aqui pra não confundir, eu tenho labels, dentro da labels, eu tenho
+
+61
+00:05:55.840 --> 00:06:01.400
+o app goalserver, legal? Eu não preciso de name aqui nesse caso,
+
+62
+00:06:01.400 --> 00:06:08.240
+falar bem a verdade, e aqui eu vou querer colocar a especificação desse cara que
+
+63
+00:06:08.240 --> 00:06:15.320
+eu vou rodar, que é esse nosso container. Então, essa que é a ideia principal,
+
+64
+00:06:15.320 --> 00:06:23.360
+basicamente é isso aqui. Então, se você perceber, a especificação de um pod,
+
+65
+00:06:23.360 --> 00:06:31.160
+eu coloquei como um template, aqui pra mim, nesse meu replica 7, e é exatamente
+
+66
+00:06:31.160 --> 00:06:36.640
+isso que está acontecendo. Então, até aqui, é a configuração do meu replica 7,
+
+67
+00:06:36.640 --> 00:06:42.400
+eu quero duas réplicas, replica 7 é uma goalserver, ela tem a label da própria
+
+68
+00:06:42.400 --> 00:06:47.360
+replica 7, mas quando eu tenho aqui template, é o template basicamente do
+
+69
+00:06:47.360 --> 00:06:52.640
+pod que eu quero rodar na replica 7, e se você ver, eu copiei e colei aqui, só me
+
+70
+00:06:52.640 --> 00:06:57.200
+compliquei um pouquinho aqui com as indentações do yemo, mas deu pra você
+
+71
+00:06:57.200 --> 00:07:01.840
+pegar o espírito da coisa. Então, a partir de agora, o que eu estou
+
+72
+00:07:01.840 --> 00:07:08.000
+falando? Olha, replica 7, cria duas réplicas, baseado nesse template que vai
+
+73
+00:07:08.000 --> 00:07:14.400
+subir os nossos pods, basicamente é isso que a gente acabou de fazer.
+
+74
+00:07:14.400 --> 00:07:20.640
+19 linhas, algo de certa forma simples, você não precisa decorar, como eu falei pra
+
+75
+00:07:20.640 --> 00:07:25.560
+você, relaxa com isso, o importante é você entender a ideia principal. No
+
+76
+00:07:25.560 --> 00:07:29.200
+começo, eu assumo pra você, quando eu comecei a aprender esse Kubernetes, tudo me
+
+77
+00:07:29.200 --> 00:07:33.960
+soava muito estranho, e eu achava que eu nunca ia aprender, mas não tem nada a ver,
+
+78
+00:07:33.960 --> 00:07:38.320
+é simplesmente o costume de você sair brincando com tudo isso que a gente
+
+79
+00:07:38.320 --> 00:07:44.680
+acabou falando, beleza? Então, agora, o que eu vou fazer? Eu vou dar um kubectl
+
+80
+00:07:44.680 --> 00:07:57.400
+apply-f k8s replica 7, vou dar um enter, e ele criou o nosso replica 7, legal?
+
+81
+00:07:57.400 --> 00:08:03.720
+Wesley, o que isso significa, que ele criou o nosso replica 7? Significa o
+
+82
+00:08:03.720 --> 00:08:08.760
+seguinte, se eu der agora um kubectl get pods, ele vai trazer agora aqui pra mim
+
+83
+00:08:08.760 --> 00:08:13.800
+dois pods, perceba que um deles ainda o container está sendo criado, tem um que já
+
+84
+00:08:13.800 --> 00:08:20.560
+está de pé, legal? E olha só que interessante, galera, olha só que
+
+85
+00:08:20.560 --> 00:08:26.400
+interessante, tem os meus dois pods rodando aqui, com a mesma idade, tudo
+
+86
+00:08:26.400 --> 00:08:33.840
+funcionando aqui. Agora, tá vendo que esse nome está um pouco bizarro, tá, né?
+
+87
+00:08:33.840 --> 00:08:42.720
+Por que está um pouco bizarro? Porque é o seguinte, esse goalserver aqui, tá, eu vou
+
+88
+00:08:42.720 --> 00:08:48.080
+fazer até assim que vai ficar mais fácil para explicar, eu vou dar um kubectl
+
+89
+00:08:48.080 --> 00:08:57.440
+get replica 7, e olha só que interessante, você vai ver que eu tenho uma
+
+90
+00:08:57.440 --> 00:09:04.680
+replica 7 aqui criada, que é chamada de goalserver, eu precisava de duas réplicas
+
+91
+00:09:04.680 --> 00:09:10.480
+e nesse momento eu tenho duas réplicas e ambas estão prontas, ok?
+
+92
+00:09:10.480 --> 00:09:16.920
+Então se você olhar aqui, esse goalserver é referente à minha réplica 7, e esse
+
+93
+00:09:16.920 --> 00:09:22.000
+tracinho aqui, ele dá um nome aleatório para o nome, para não conflitar o nome do
+
+94
+00:09:22.000 --> 00:09:26.480
+meu pod, então ele gera essa parada, então eu sei que isso vem dessa réplica 7
+
+95
+00:09:26.480 --> 00:09:32.440
+com esses dois nomes aqui. Ficou claro isso? Ficou. Mas Wesley, a
+
+96
+00:09:32.440 --> 00:09:39.480
+réplica 7 só criou um novo pod? Só criou dois pods? Só não, ela não só cria, como
+
+97
+00:09:39.480 --> 00:09:46.320
+ela gerencia esses pods, como assim? Olha só, guarda bem esse número, esse
+
+98
+00:09:46.320 --> 00:09:56.640
+nome aqui ó, 2EBTS, 2EBTS, eu vou copiar, eu vou dar um kubectl, delete pod 2EBTS
+
+99
+00:09:56.640 --> 00:10:00.920
+aqui, esse cara aqui ó, tô deletando o pod, você lembra aquela hora que a gente
+
+100
+00:10:00.920 --> 00:10:07.480
+deletou? O pod morreu e acabou, legal? Foi isso que aconteceu aquela hora.
+
+101
+00:10:07.760 --> 00:10:16.120
+Nesse caso aqui, a parada vai ser um pouco diferente, olha só, eu apaguei um pod, mas
+
+102
+00:10:16.120 --> 00:10:20.560
+eu falei para o réplica 7 que eu quero no mínimo dois pods, então o que vai
+
+103
+00:10:20.560 --> 00:10:26.600
+acontecer? Quando ele viu que eu deletei um, automaticamente ele já começou a
+
+104
+00:10:26.600 --> 00:10:33.600
+criar o outro, legal? Por quê? Porque ele quer garantir manter sempre dois pods em
+
+105
+00:10:33.680 --> 00:10:41.760
+pé funcionando, então pra isso o réplica 7 ele vai adiantar pra caramba, legal?
+
+106
+00:10:41.760 --> 00:10:53.320
+Então isso aí é super interessante aqui pra gente, vamos lá, eu vou chegar aqui,
+
+107
+00:10:53.320 --> 00:10:59.880
+já está rodando, se eu deletar o réplica 7 cria, e o mais legal é que se eu
+
+108
+00:10:59.880 --> 00:11:08.400
+chegar aqui nesse meu réplica 7 e eu falar que eu quero 10 pods aqui pra mim,
+
+109
+00:11:08.400 --> 00:11:20.760
+o que vai acontecer? Eu vou dar um kubectl apply-f, deixa eu coloquei aqui,
+
+110
+00:11:20.760 --> 00:11:36.560
+eu vou colocar, vamos lá, kubectl apply-f k8s réplica 7, eu alterei o réplica 7,
+
+111
+00:11:36.560 --> 00:11:46.680
+kubectl get réplica 7, eu quero 10, eu tenho 10 e os 10 estão prontos, kubectl
+
+112
+00:11:46.680 --> 00:11:52.440
+get pods, você vai ver que eu tenho 10 pods funcionando, legal? Porém, no próximo vídeo
+
+113
+00:11:52.440 --> 00:11:57.920
+eu vou mostrar pra você qual é o carma do réplica 7, então fica ligado!
+

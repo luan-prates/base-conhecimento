@@ -1,0 +1,486 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.280
+Bom pessoal, o nosso primeiro passo aqui então será a exclusão do nosso service para nós fazermos o desprovisionamento do Network Load Balancer.
+
+2
+00:00:07.420 --> 00:00:13.440
+Então nós podemos aqui executar um kubectl delete-f apontando para o arquivo service.eml.
+
+3
+00:00:13.440 --> 00:00:17.240
+Eu vou ter uma mensagem de erro aqui porque eu já fiz a exclusão desse serviço.
+
+4
+00:00:17.800 --> 00:00:26.360
+E agora nós precisamos entender que o nosso ingress vai fazer o roteamento para o nosso service um service do tipo cluster IP
+
+5
+00:00:26.360 --> 00:00:28.060
+que então de fato fará
+
+6
+00:00:28.060 --> 00:00:29.880
+o redirecionamento, o load balancing
+
+7
+00:00:29.880 --> 00:00:32.140
+para os pods que deram
+
+8
+00:00:32.140 --> 00:00:34.240
+match aqui nos nossos
+
+9
+00:00:34.240 --> 00:00:35.200
+selectors, beleza?
+
+10
+00:00:35.980 --> 00:00:38.360
+Então vamos lá, nós vamos não excluir
+
+11
+00:00:38.360 --> 00:00:40.200
+esse arquivo service, nós vamos simplesmente
+
+12
+00:00:40.200 --> 00:00:42.340
+alterá-lo, nós vamos remover
+
+13
+00:00:42.340 --> 00:00:44.300
+essas annotations, nós não
+
+14
+00:00:44.300 --> 00:00:46.560
+precisamos mais delas e o
+
+15
+00:00:46.560 --> 00:00:51.880
+nosso type de load balancer aqui agora melhor dizendo nosso type do service não será mais
+
+16
+00:00:51.880 --> 00:00:58.840
+load balancer e sim cluster IP então nós teremos aqui um cluster IP beleza e agora nós podemos de
+
+17
+00:00:58.840 --> 00:01:07.420
+novo rodar aqui que o ctl apply-f service tá tá? Nós estamos aqui na nossa namespace codeflix, então, beleza.
+
+18
+00:01:07.760 --> 00:01:09.280
+Provavelmente não teremos nenhum problema.
+
+19
+00:01:10.140 --> 00:01:14.240
+E agora, de fato, nós trabalharemos aqui no nosso ingress.
+
+20
+00:01:14.800 --> 00:01:19.220
+E a ideia, novamente, não é trazer detalhes sobre o que é ingress e como ele funciona.
+
+21
+00:01:19.680 --> 00:01:23.120
+Isso o Wesley explica muito bem lá no módulo sobre Kubernetes.
+
+22
+00:01:23.400 --> 00:01:26.300
+Caso você tenha alguma dúvida, você não se recorde muito bem,
+
+23
+00:01:26.740 --> 00:01:28.920
+eu recomendo que você dê uma pesquisada, tá?
+
+24
+00:01:29.360 --> 00:01:32.960
+Eu vou colar aqui a definição do nosso ingress,
+
+25
+00:01:32.960 --> 00:01:36.600
+as especificações, porém só com as informações mais básicas, tá?
+
+26
+00:01:37.120 --> 00:01:39.240
+Então deixa eu colocar aqui o nosso ingress.
+
+27
+00:01:39.920 --> 00:01:44.120
+O API version dele é networking.k8s.io.v1.
+
+28
+00:01:44.320 --> 00:01:45.580
+O tipo é ingress.
+
+29
+00:01:45.800 --> 00:01:47.640
+Nós estamos colocando aqui alguns metadata.
+
+30
+00:01:48.540 --> 00:01:50.140
+O name vai ser nginx ingress.
+
+31
+00:01:50.220 --> 00:01:53.080
+Na nossa namespace code flix com essas labels aqui.
+
+32
+00:01:53.240 --> 00:01:54.640
+App nginx.
+
+33
+00:01:54.840 --> 00:01:57.200
+A especificação muito básica.
+
+34
+00:01:57.280 --> 00:02:00.740
+Nós temos uma única rule para o redirecionamento do tráfego HTTP.
+
+35
+00:02:01.740 --> 00:02:03.660
+E nós temos aqui as nossas paths.
+
+36
+00:02:03.660 --> 00:02:06.080
+Primeiro começando com a raiz, na verdade nós temos
+
+37
+00:02:06.080 --> 00:02:07.880
+uma única path, nós temos aqui a path
+
+38
+00:02:07.880 --> 00:02:09.880
+raiz, o path type é
+
+39
+00:02:09.880 --> 00:02:12.040
+prefixo, ou seja, todos os paths
+
+40
+00:02:12.040 --> 00:02:14.200
+a partir de raiz serão
+
+41
+00:02:14.200 --> 00:02:15.860
+redirecionados para
+
+42
+00:02:15.860 --> 00:02:17.860
+esse back-end específico
+
+43
+00:02:17.860 --> 00:02:20.080
+então a partir da raiz vão ser de fato
+
+44
+00:02:20.080 --> 00:02:21.940
+todos os paths e é claro que
+
+45
+00:02:21.940 --> 00:02:27.260
+mais adiante nós vamos alterar aqui, adicionar novas regras e elas não serão a partir da raiz.
+
+46
+00:02:27.720 --> 00:02:31.840
+E o nosso back-end no caso é um service e esse service é o Nginx Service
+
+47
+00:02:31.840 --> 00:02:36.360
+e nós vamos redirecionar o tráfego para a porta 80, tá?
+
+48
+00:02:36.780 --> 00:02:42.540
+São as definições aqui do nosso service, o nome do nosso service e a porta na qual nós estamos trabalhando.
+
+49
+00:02:43.060 --> 00:02:43.400
+Beleza?
+
+50
+00:02:47.980 --> 00:02:53.700
+Essas daqui são as informações básicas, porém nós precisamos de adicionar aqui algumas annotations para que tudo funcione da forma esperada.
+
+51
+00:02:53.700 --> 00:02:58.000
+Então deixa eu pegar aqui as anotações, só para garantir que tudo está correto
+
+52
+00:02:58.000 --> 00:03:05.240
+e nós teremos somente duas anotações, somente duas annotations aqui no nosso metadata.
+
+53
+00:03:05.560 --> 00:03:08.460
+Então, vamos colocar aqui annotations, beleza.
+
+54
+00:03:09.180 --> 00:03:12.180
+Nós precisamos do esquema, que é o Internet Facing,
+
+55
+00:03:12.180 --> 00:03:15.640
+e do nosso Target Type, que é o Target Type IP.
+
+56
+00:03:15.800 --> 00:03:17.520
+Então, quando nós estamos trabalhando com o cluster IP,
+
+57
+00:03:17.920 --> 00:03:20.780
+nós utilizamos esse carinha aqui, esse Target Type IP,
+
+58
+00:03:21.020 --> 00:03:24.560
+e o esquema precisa ser Internet Facing para acesso público.
+
+59
+00:03:26.380 --> 00:03:28.260
+Além disso, nós precis Também especificar
+
+60
+00:03:28.260 --> 00:03:30.020
+Um outro carinha aqui que é o ingress
+
+61
+00:03:30.020 --> 00:03:32.060
+Class Name dentro das
+
+62
+00:03:32.060 --> 00:03:34.140
+Nossas especificações e colocamos aqui
+
+63
+00:03:34.140 --> 00:03:36.280
+ALB de Application
+
+64
+00:03:36.280 --> 00:03:37.420
+Load Balancer
+
+65
+00:03:37.420 --> 00:03:40.020
+E é basicamente isso, com esse
+
+66
+00:03:40.020 --> 00:03:41.540
+Ingress aqui nós já teremos o nosso
+
+67
+00:03:41.540 --> 00:03:43.440
+Application Load Balancer
+
+68
+00:03:43.440 --> 00:03:46.420
+Fazendo o redirecionamento
+
+69
+00:03:46.420 --> 00:03:51.280
+conforme nós queremos o balanço conforme nós definimos aqui nos nossos pés então vamos
+
+70
+00:03:51.280 --> 00:03:59.560
+aplicar esse arquivo e o cpl apply menos f e aqui ingresso.com e é meu e nós verificaremos
+
+71
+00:03:59.560 --> 00:04:08.820
+aqui o que vai acontecer se vai funcionar ou não é uma beleza nós já temos aqui o nosso ingresso criado deixa eu
+
+72
+00:04:08.820 --> 00:04:15.820
+só verificar aqui como nós conseguimos pegar os logs tá ou melhor dizendo pegar o status de
+
+73
+00:04:15.820 --> 00:04:26.460
+criação desse ingresso a partir do que você tem alighetti nós passamos aqui ingresso barra nginx ingress ponto n barra n, melhor dizendo de namespace codeflix
+
+74
+00:04:26.460 --> 00:04:28.920
+e aqui nós teremos o status
+
+75
+00:04:28.920 --> 00:04:30.640
+de criação do nosso ingress
+
+76
+00:04:30.640 --> 00:04:32.840
+nós temos aqui inclusive o nosso
+
+77
+00:04:32.840 --> 00:04:34.460
+address, o dns name
+
+78
+00:04:34.460 --> 00:04:36.880
+do load balancer que está sendo provisionado
+
+79
+00:04:36.880 --> 00:04:38.660
+agora mesmo lá na nossa conta
+
+80
+00:04:38.660 --> 00:04:40.580
+então vamos dar uma olhada aqui na nossa conta
+
+81
+00:04:40.580 --> 00:04:42.400
+novamente vamos navegar até
+
+82
+00:04:42.400 --> 00:04:44.700
+EC2, vamos até load
+
+83
+00:04:44.700 --> 00:04:47.560
+balancers e aqui nós temos
+
+84
+00:04:47.560 --> 00:04:52.760
+um monte balas crescendo provisionado a diferença é que agora nós estamos falando de um monte de
+
+85
+00:04:52.760 --> 00:05:00.100
+bala ser do tipo application tá então nós vamos aqui esperar que o provisionamento aconteça que
+
+86
+00:05:00.100 --> 00:05:05.880
+o funcionamento finalize e após a finalização eu volto para nós testarmos verificar se tudo está
+
+87
+00:05:05.880 --> 00:05:11.880
+funcionando beleza e pronto pessoal nosso load balança já foi provisionado nós podemos observar
+
+88
+00:05:11.880 --> 00:05:17.160
+aqui o state de active e nós podemos testar nós vamos aqui até os detalhes e nós temos o nosso
+
+89
+00:05:17.160 --> 00:05:25.540
+dns name que nós podemos copiar podemos acessar aqui novamente através do protocolo HTTP e podemos colocar aqui o nosso DNS name
+
+90
+00:05:25.540 --> 00:05:27.780
+e perfeito, estamos aqui já com
+
+91
+00:05:27.780 --> 00:05:29.980
+o nosso Nginx acessível
+
+92
+00:05:29.980 --> 00:05:31.760
+utilizando para isso o load balancer
+
+93
+00:05:31.760 --> 00:05:33.900
+do tipo application, nós podemos
+
+94
+00:05:33.900 --> 00:05:35.820
+aqui verificar as rules, os
+
+95
+00:05:35.820 --> 00:05:37.200
+listeners and rules
+
+96
+00:05:37.200 --> 00:05:39.660
+nós temos aqui um listener na porta 80
+
+97
+00:05:39.660 --> 00:05:41.700
+que é a porta que nós especificamos, ao
+
+98
+00:05:41.700 --> 00:05:43.540
+clicar aqui nós teremos acesso
+
+99
+00:05:43.540 --> 00:05:45.760
+as nossas rules e olha só que
+
+100
+00:05:45.760 --> 00:05:51.640
+interessante nós temos as nossas condições como o apliquei falou de bala se ele trabalha na camada
+
+101
+00:05:51.640 --> 00:05:58.420
+de aplicação na camada 7 do modelo ósseo do modelo ósseo melhor dizendo nós podemos criar essas rules
+
+102
+00:05:58.420 --> 00:06:05.080
+baseadas no pep então nós temos aqui caso o pf pattern seja barra qualquer coisa, né?
+
+103
+00:06:05.080 --> 00:06:08.940
+Nós temos aqui um asterisco indicando qualquer coisa para frente do barra.
+
+104
+00:06:08.940 --> 00:06:13.320
+Nós vamos direcionar o tráfego para esse target group aqui,
+
+105
+00:06:13.460 --> 00:06:18.160
+que são justamente os pods ali que dão match no nosso service.
+
+106
+00:06:18.300 --> 00:06:20.320
+Então, ele vai direcionar para o nosso service.
+
+107
+00:06:20.460 --> 00:06:26.340
+E caso contrário, ele tem uma regra default que vai retornar aqui um status code 404.
+
+108
+00:06:26.460 --> 00:06:28.560
+E é claro que a gente não consegue testar essa regra, né?
+
+109
+00:06:28.560 --> 00:06:33.880
+Porque todos os nossos paths estão caindo nessa primeira condição.
+
+110
+00:06:34.060 --> 00:06:35.160
+Então, olha só que interessante.
+
+111
+00:06:35.400 --> 00:06:47.340
+Nós criamos as regras lá no nosso ingress e essas regras foram mapeadas para o nosso application load balancer. Então, há uma integração aí muito legal, muito interessante
+
+112
+00:06:47.340 --> 00:06:53.440
+entre o Kubernetes e os recursos nativos da própria AWS, tá bom?
+
+113
+00:06:54.160 --> 00:06:57.220
+E esse daqui, ou melhor dizendo, essa estratégia,
+
+114
+00:06:57.560 --> 00:07:00.980
+eu acho bem interessante quando nós falamos em acesso público
+
+115
+00:07:00.980 --> 00:07:04.060
+aos nossos recursos no Kubernetes, beleza?
+
+116
+00:07:04.540 --> 00:07:08.120
+Então, a partir de agora, à medida que nós formos definindo os deployments
+
+117
+00:07:08.120 --> 00:07:12.440
+para os nossos microserviços, nós faremos uso desse ingress
+
+118
+00:07:12.440 --> 00:07:15.040
+e vamos atualizar as regras à medida que nós precisamos.
+
+119
+00:07:15.160 --> 00:07:15.340
+Tá bom?
+
+120
+00:07:15.860 --> 00:07:17.120
+Espero que você tenha gostado.
+
+121
+00:07:17.220 --> 00:07:18.700
+Vejo você na nossa próxima aula.
+

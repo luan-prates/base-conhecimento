@@ -1,0 +1,414 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.200
+Bom pessoal, e agora a gente vai para o nosso último repositório.
+
+2
+00:00:07.200 --> 00:00:14.880
+É isso mesmo, nós vamos aqui criar uma ordem, uma ordem de serviço, e nesse caso você
+
+3
+00:00:14.880 --> 00:00:20.280
+vai perceber que para a gente criar essa ordem, a gente vai ter que criar basicamente uma
+
+4
+00:00:20.280 --> 00:00:25.920
+transação atômica que crie tanto a ordem como o item da ordem.
+
+5
+00:00:25.920 --> 00:00:31.960
+Além disso, a gente vai precisar fazer alguns novos relacionamentos.
+
+6
+00:00:31.960 --> 00:00:34.880
+É isso mesmo, e por que eu estou dizendo isso?
+
+7
+00:00:34.880 --> 00:00:40.360
+Porque uma ordem tem um produto, uma ordem item tem um produto, uma ordem tem um cliente,
+
+8
+00:00:40.360 --> 00:00:45.800
+a gente vai ter que criar esses relacionamentos, e agora esses relacionamentos são realizados
+
+9
+00:00:45.800 --> 00:00:47.920
+no banco de dados.
+
+10
+00:00:47.920 --> 00:00:53.720
+Então vamos lá meu povo, o primeiro ponto que eu quero fazer aqui é a gente pensar
+
+11
+00:00:53.720 --> 00:00:57.040
+aqui nos nossos testes.
+
+12
+00:00:57.040 --> 00:01:05.480
+Vamos aqui criar um teste, vamos lá, em repositório, eu vou aqui do nosso Customer, eu vou duplicar
+
+13
+00:01:05.480 --> 00:01:15.800
+esse cara, somente para facilitar um pouco nossa vida, eu vou dar um rename nesse camarada,
+
+14
+00:01:15.800 --> 00:01:22.040
+e eu vou colocar aqui order.repository, e por que que nesse caso aqui eu não estou
+
+15
+00:01:22.040 --> 00:01:24.960
+copiando tudo e colando?
+
+16
+00:01:24.960 --> 00:01:29.920
+Porque a gente vai ter que fazer algumas modificações um pouco diferentes, por isso que nesse caso
+
+17
+00:01:29.920 --> 00:01:34.680
+aqui eu não estou fazendo como no caso anterior.
+
+18
+00:01:34.680 --> 00:01:47.800
+Então nesse ponto aqui eu vou dar um order.repository.test, a gente vai ter que apagar esses testes todos
+
+19
+00:01:47.800 --> 00:01:55.680
+aqui dentro desse camarada, e aqui dentro você vai perceber que a gente vai ter que
+
+20
+00:01:55.680 --> 00:02:02.480
+passar outros modelos, como o order model que a gente vai criar, o customer e tudo mais.
+
+21
+00:02:02.480 --> 00:02:06.320
+Então esse aqui é um ponto importante.
+
+22
+00:02:06.320 --> 00:02:11.680
+Então pessoal, vamos criar esses modelos aqui para que a gente consiga trabalhar de
+
+23
+00:02:11.680 --> 00:02:14.920
+uma forma mais produtiva aqui.
+
+24
+00:02:14.920 --> 00:02:22.000
+Então aqui eu tenho o customer model e o product model, eu vou duplicar esse camarada,
+
+25
+00:02:22.000 --> 00:02:28.600
+e eu vou renomear esse cara para order model.
+
+26
+00:02:28.600 --> 00:02:31.800
+Olha só que bacana, order model.
+
+27
+00:02:31.800 --> 00:02:40.040
+E nesse nosso order model, no final das contas, o que que a gente vai ter aqui nesse order
+
+28
+00:02:40.040 --> 00:02:41.040
+model?
+
+29
+00:02:41.040 --> 00:02:43.960
+Vamos lá, vamos arrumar esse camarada aqui.
+
+30
+00:02:44.000 --> 00:02:52.000
+O nome da tabela é orders, esse cara aqui eu vou chamar de order model, eu vou ter aqui
+
+31
+00:02:52.000 --> 00:02:59.760
+uma primary key, column, aqui id string, aqui outro cara que a gente vai ter nesse caso
+
+32
+00:02:59.760 --> 00:03:01.280
+aqui, vai ser o que?
+
+33
+00:03:01.280 --> 00:03:06.960
+Um customer model, deixa eu apagar todo esse restante aqui para ficar mais claro agora
+
+34
+00:03:06.960 --> 00:03:08.680
+aqui para a gente.
+
+35
+00:03:08.680 --> 00:03:14.080
+Então primeira coisa é o seguinte, nós vamos ter que ter uma coluna, e aqui a gente
+
+36
+00:03:14.080 --> 00:03:21.560
+vai ter que ter basicamente o nosso customer id, porém esse customer id no final das contas,
+
+37
+00:03:21.560 --> 00:03:25.880
+deixa eu colocar até com underline aqui para ficar mais claro, o que que a gente vai ter
+
+38
+00:03:25.880 --> 00:03:26.880
+que fazer?
+
+39
+00:03:26.880 --> 00:03:31.600
+Ele vai ter que ser uma chave estrangeira, então nesse ponto aqui, o que que eu vou
+
+40
+00:03:31.600 --> 00:03:32.600
+colocar?
+
+41
+00:03:32.600 --> 00:03:40.360
+Eu vou colocar assim, uma form de key, nesse nosso caso, e essa nossa form de key, ela
+
+42
+00:03:40.360 --> 00:03:46.720
+vai apontar para esse nosso customer model, é basicamente isso, então eu estou criando
+
+43
+00:03:46.720 --> 00:03:49.480
+um relacionamento aqui para a gente.
+
+44
+00:03:49.480 --> 00:03:57.040
+Uma outra coisa aqui, e é agora que eu quero que você preste bem atenção, esse customer
+
+45
+00:03:57.040 --> 00:04:04.320
+model aqui, ele está fazendo um relacionamento apenas do id, então preste bem atenção
+
+46
+00:04:04.320 --> 00:04:10.720
+agora, customer model, esse customer id, esse cara aqui está fazendo um relacionamento
+
+47
+00:04:10.720 --> 00:04:17.200
+apenas do id, e daí você deve estar se perguntando, Wesley, e se eu quiser recuperar na hora que
+
+48
+00:04:17.200 --> 00:04:23.680
+eu for fazer uma consulta de uma ordem, os dados completos de um cliente?
+
+49
+00:04:23.680 --> 00:04:29.160
+Isso pode acontecer, se eu recuperar só o id, às vezes não vai me ajudar a trazer
+
+50
+00:04:29.160 --> 00:04:34.520
+os dados completos de um cliente, então nesse caso aqui, o que que eu posso fazer?
+
+51
+00:04:34.520 --> 00:04:40.400
+Eu posso fazer o seguinte, eu posso dar um declare aqui, normal, e eu posso colocar customer,
+
+52
+00:04:40.400 --> 00:04:41.400
+legal?
+
+53
+00:04:41.400 --> 00:04:48.160
+E nesse customer aqui, eu vou falar que esse cara é um customer model, e agora aqui, o
+
+54
+00:04:48.160 --> 00:04:49.440
+que que eu vou falar?
+
+55
+00:04:49.440 --> 00:04:58.600
+Eu vou colocar um cara aqui chamado de belongs to, e nesse belongs to eu vou apontar, então
+
+56
+00:04:58.600 --> 00:05:08.600
+vou falar que esse meu customer, ele representa o nosso customer lá, ou seja, ele pertence
+
+57
+00:05:08.600 --> 00:05:12.120
+àquele nosso cliente do nosso customer model.
+
+58
+00:05:12.120 --> 00:05:17.280
+Então aqui eu recupero o id e crio a chave estrangeira, e aqui caso eu queira recuperar
+
+59
+00:05:17.280 --> 00:05:22.760
+os dados do cliente, eu consigo recuperar esse cara aqui, legal?
+
+60
+00:05:22.760 --> 00:05:28.360
+Então esse aqui é um outro ponto, e uma outra coisa aqui, obviamente, que eu vou criar,
+
+61
+00:05:28.360 --> 00:05:35.400
+que vai ser o nosso total, que vai ser o total da nossa ordem, agora uma outra coisa que a
+
+62
+00:05:35.400 --> 00:05:41.440
+gente vai ter que fazer aqui, vai ser criar o nosso order item, que são os itens da nossa
+
+63
+00:05:41.440 --> 00:05:42.920
+ordem de serviço.
+
+64
+00:05:42.920 --> 00:05:51.800
+Então eu estou duplicando esse cara aqui, eu vou chamar esse cara aqui de order item,
+
+65
+00:05:51.800 --> 00:05:59.400
+e aqui dentro desse camarada, eu vou mudar isso aqui de order items, aqui pra mim, vou
+
+66
+00:05:59.400 --> 00:06:06.400
+chamar de order item model, aqui também, legal?
+
+67
+00:06:06.400 --> 00:06:14.600
+E agora, aqui a gente vai ter mais ou menos o mesmo esquema, eu vou ter o nome da tabela,
+
+68
+00:06:14.600 --> 00:06:21.560
+tudo certinho, eu vou ter o id, agora o meu item, ele faz referência ao que?
+
+69
+00:06:21.560 --> 00:06:25.160
+Ao meu produto, então o que eu vou colocar aqui?
+
+70
+00:06:25.160 --> 00:06:34.360
+Eu vou falar que esse cara faz parte do meu product model, esse aí é um ponto importante,
+
+71
+00:06:34.360 --> 00:06:42.920
+e aqui eu vou colocar o meu product, underline, id, aqui pra mim, da mesma forma que a gente
+
+72
+00:06:42.920 --> 00:06:50.200
+fez no cara antigo, no cara do order, eu vou falar que esse é um order, que ele faz parte
+
+73
+00:06:50.200 --> 00:06:59.120
+do product model, e aqui também é um belongs to product model, legal?
+
+74
+00:06:59.800 --> 00:07:06.800
+Outra coisa que a gente vai ter aqui, é o seguinte, vai ser o nosso order, porque que
+
+75
+00:07:06.800 --> 00:07:09.240
+eu estou colocando aqui o nosso order?
+
+76
+00:07:09.240 --> 00:07:13.920
+Porque o nosso order, ele também tem esse relacionamento, porque?
+
+77
+00:07:13.920 --> 00:07:20.680
+Porque o meu order item, ele faz parte do meu order model, então o que eu vou fazer?
+
+78
+00:07:20.680 --> 00:07:35.400
+Eu vou duplicar esse cara, e eu vou colocar aqui, order model, e eu vou colocar order id,
+
+79
+00:07:35.400 --> 00:07:44.400
+e aqui eu vou colocar o order model, e aqui eu vou colocar apenas order, porque?
+
+80
+00:07:44.400 --> 00:07:49.720
+Porque aqui eu consigo recuperar a ordem inteira, aqui recupero apenas o id e crio
+
+81
+00:07:49.720 --> 00:07:55.880
+o relacionamento no meu banco de dados, fora isso, obviamente, eu preciso de uns outros
+
+82
+00:07:55.880 --> 00:08:05.120
+caras aqui, então vamos pegar aqui a minha coluna, e eu vou precisar do que?
+
+83
+00:08:05.120 --> 00:08:20.480
+A quantidade, eu vou precisar também do nosso column para o nosso name, então vamos
+
+84
+00:08:20.480 --> 00:08:30.240
+colocar declare, que é o name do meu produto, show, e aqui eu também preciso do price do
+
+85
+00:08:30.240 --> 00:08:38.920
+meu produto, show de bola?
+
+86
+00:08:38.920 --> 00:08:45.120
+Até agora está em ordem, então vamos lá, eu tenho a quantidade, o nome e o price,
+
+87
+00:08:45.120 --> 00:08:55.280
+eu tenho o order, o order id, o product, o product id, e o meu id principal aqui, então
+
+88
+00:08:55.280 --> 00:09:04.080
+com isso galera, eu já tenho o meu order item model, porém eu não sei se você percebeu,
+
+89
+00:09:04.080 --> 00:09:12.040
+se eu chegar aqui no meu order item model, eu consigo pegar os dados de qual ordem a
+
+90
+00:09:12.040 --> 00:09:18.720
+gente está falando, mas se eu chegar nas minhas ordens, aqui eu consigo pegar os meus
+
+91
+00:09:18.720 --> 00:09:26.080
+itens, não, do jeito que está aqui, eu não consigo pegar os meus itens, e é por
+
+92
+00:09:26.080 --> 00:09:40.760
+conta disso que eu vou fazer o seguinte, eu vou colocar os meus itens, declare itens,
+
+93
+00:09:40.760 --> 00:09:49.460
+e eu vou falar que esses itens, é um order item model, onde eu tenho que inclusive agora
+
+94
+00:09:49.460 --> 00:09:57.000
+importar esse camarada, porém não adianta eu apenas colocar esse cara dessa forma, eu
+
+95
+00:09:57.000 --> 00:10:03.640
+tenho que colocar uma annotation, e essa annotation aqui não é uma coluna que nem o meu copilot
+
+96
+00:10:03.640 --> 00:10:12.120
+está colocando, eu vou falar que é o seguinte, ele has many, ou seja, esse cara aqui, eu
+
+97
+00:10:12.120 --> 00:10:25.120
+estou falando o seguinte, essa minha ordem, ela tem muitos itens, é basicamente isso,
+
+98
+00:10:25.120 --> 00:10:36.160
+e o meu item pertence a uma ordem, basicamente isso, isso é muito comum nos ORMs, se você
+
+99
+00:10:36.160 --> 00:10:42.220
+já trabalhou com algum ORM, é muito comum, então o que eu estou dizendo é que um item
+
+100
+00:10:42.220 --> 00:10:48.400
+pertence a uma ordem, e uma ordem tem muitos itens, é basicamente isso que a gente está
+
+101
+00:10:48.400 --> 00:10:55.200
+fazendo nesse momento, então agora nós já temos a modelagem de ordem, e a modelagem
+
+102
+00:10:55.200 --> 00:11:01.200
+de item, com todos os seus relacionamentos, no próximo vídeo a gente vai começar a
+
+103
+00:11:01.200 --> 00:11:05.280
+implementar o nosso teste, um grande abraço e até o nosso próximo vídeo.
+

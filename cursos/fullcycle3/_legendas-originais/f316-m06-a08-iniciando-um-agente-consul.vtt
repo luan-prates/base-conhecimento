@@ -1,0 +1,602 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.240
+Olá pessoal, tudo bem? Agora a gente vai começar a colocar a mão na massa com o
+
+2
+00:00:06.240 --> 00:00:11.480
+Consul, para que você consiga entender toda essa parada de Service Discovery na
+
+3
+00:00:11.480 --> 00:00:17.600
+prática. Lembrando que isso aqui não é um curso de Consul, isso aqui é para
+
+4
+00:00:17.600 --> 00:00:21.720
+mostrar o Consul em ação, para que você consiga entender esses conceitos
+
+5
+00:00:21.720 --> 00:00:26.000
+principais. Então fica ligado que todos os exemplos que a gente vai usar
+
+6
+00:00:26.000 --> 00:00:30.880
+aqui, não é para você colocar em produção. Principalmente porque o
+
+7
+00:00:30.880 --> 00:00:35.840
+Consul é formado de clusters, e esses clusters têm que se
+
+8
+00:00:35.840 --> 00:00:42.920
+comunicar de forma encriptada, utilizando certificados TLS e tudo mais, para
+
+9
+00:00:42.920 --> 00:00:47.160
+garantir segurança. A gente não vai fazer esse tipo de implementação, porque eu
+
+10
+00:00:47.160 --> 00:00:52.960
+quero que mostrar aqui para vocês o recurso principal em relação à parte de
+
+11
+00:00:52.960 --> 00:00:57.800
+Service Discovery. Lembrando que o Consul é uma ferramenta também de
+
+12
+00:00:57.800 --> 00:01:02.560
+Service Mesh, então há muito de comunicação,
+
+13
+00:01:02.560 --> 00:01:07.960
+sidecar proxy caso você queira utilizar. O nosso objetivo aqui é
+
+14
+00:01:07.960 --> 00:01:13.960
+trabalhar com Service Discovery. Então vamos lá, vamos colocar a mão na massa
+
+15
+00:01:13.960 --> 00:01:18.960
+aqui, e eu já quero começar mostrando aqui para vocês a documentação da
+
+16
+00:01:18.960 --> 00:01:24.040
+HashCorp. Galera, eu raramente fico navegando por documentação na hora que
+
+17
+00:01:24.040 --> 00:01:30.080
+eu dou aula, porque eu acho algo meio chato, é monótono ficar
+
+18
+00:01:30.080 --> 00:01:35.120
+mostrando documentação, mas eu não posso negar que a documentação dos produtos
+
+19
+00:01:35.120 --> 00:01:40.880
+da HashCorp são muito animais, e eu super encorajo você sempre consultar em
+
+20
+00:01:40.880 --> 00:01:46.200
+essa documentação. Especificamente agora, o que a gente vai fazer?
+
+21
+00:01:46.200 --> 00:01:52.360
+A gente vai utilizar o Docker para subir uma máquina rodando o Consul, a
+
+22
+00:01:52.360 --> 00:01:56.760
+gente vai subir o nosso agente, a gente vai conseguir ver os membros do nosso
+
+23
+00:01:56.760 --> 00:02:05.240
+cluster, a gente vai fazer consulta de DNS, e a gente vai acessar a API do Consul.
+
+24
+00:02:05.240 --> 00:02:11.040
+Tudo nesse vídeo especificamente, para que você consiga ter uma ideia de como
+
+25
+00:02:11.040 --> 00:02:15.520
+tudo isso funciona. Maravilha? Então, já que a gente está com a mão na massa,
+
+26
+00:02:15.520 --> 00:02:21.520
+vamos trabalhar agora aqui, e vamos criar um Docker Compose, legal? Então, vamos lá.
+
+27
+00:02:21.520 --> 00:02:30.760
+Primeira coisa aqui, eu vou colocar aqui, version 3, services, e aqui eu vou
+
+28
+00:02:30.760 --> 00:02:42.480
+colocar Consul 0.1, aí imagem, olha como eu gosto do GitHub Copilot, e a imagem
+
+29
+00:02:42.480 --> 00:02:48.840
+que a gente vai usar é 1.10, tem até a versão 2, mas eu vou deixar 1.10
+
+30
+00:02:48.840 --> 00:02:57.200
+colocada aqui, aí eu vou colocar container name, vai ser Consul 0.1, hostname
+
+31
+00:02:57.200 --> 00:03:06.240
+Consul 0.1 também, e o command que eu vou dar aqui, vai ser basicamente um
+
+32
+00:03:06.240 --> 00:03:14.400
+tail, menos F, barra dev, barra nu aqui, para manter o nosso processo rodando.
+
+33
+00:03:14.400 --> 00:03:18.720
+Então, com isso aqui, a gente vai ter uma máquina Consul para subir, eu vou dar um
+
+34
+00:03:18.720 --> 00:03:27.840
+docker compose app, menos D, vamos lá, deixa ele criar network, deixa ele criar o
+
+35
+00:03:27.840 --> 00:03:35.680
+nosso container, vou dar um docker compose ps, show de bola, e agora você
+
+36
+00:03:35.680 --> 00:03:40.240
+pode ver que a gente está rodando o Consul aqui, e você consegue até ver as
+
+37
+00:03:40.240 --> 00:03:43.880
+portas que ele traz, depois a gente vai falar um pouco sobre as portas também,
+
+38
+00:03:43.880 --> 00:03:49.400
+mas o grande ponto agora aqui, é que eu quero entrar nesse container.
+
+39
+00:03:49.400 --> 00:04:01.920
+Então, eu vou fazer o seguinte, docker exec-it, Consul 0.1, sh, e estou aqui para
+
+40
+00:04:01.920 --> 00:04:07.560
+a gente brincar com o nosso querido Consul. Agora, tem uma coisa muito, mas
+
+41
+00:04:07.560 --> 00:04:12.680
+muito importante mesmo, para você se ligar, todas as vezes que a gente subir o
+
+42
+00:04:12.680 --> 00:04:18.720
+Consul, o Consul, de forma geral, ele vai precisar um modo que a gente vai subir,
+
+43
+00:04:18.720 --> 00:04:24.600
+se a gente vai subir ele em modo server, se a gente vai subir ele em modo client, se a
+
+44
+00:04:24.600 --> 00:04:29.880
+gente vai subir esse cara em modo dev. Nesse nosso caso, a gente vai subir em
+
+45
+00:04:29.880 --> 00:04:33.600
+modo dev, para a gente fazer uma demonstração aqui pra você.
+
+46
+00:04:33.600 --> 00:04:39.520
+Então, eu vou dar aqui, Consul, que é o nome do binário, basicamente, aí eu vou
+
+47
+00:04:39.520 --> 00:04:43.800
+colocar aqui pra gente o nosso comando, e depois a gente tem subcomandos que a
+
+48
+00:04:43.800 --> 00:04:46.720
+gente pode passar. Mas nesse caso, eu vou colocar Consul
+
+49
+00:04:46.720 --> 00:04:52.560
+agent, aqui, menos dev, aqui pra gente, e vamos ver se ele vai subir.
+
+50
+00:04:52.560 --> 00:04:58.240
+O nosso Consul, ele já subiu. Somente com esse nosso comando, a gente tem esse
+
+51
+00:04:58.240 --> 00:05:02.440
+cara. Simples, né? De forma geral, é simples. Esse comando vai
+
+52
+00:05:02.440 --> 00:05:06.460
+aumentar conforme o tempo, mas fica tranquilo, não é nada, nenhum bicho de
+
+53
+00:05:06.460 --> 00:05:09.320
+sete cabeças. Agora que a gente tem o Consul rodando
+
+54
+00:05:09.320 --> 00:05:15.720
+aqui, o que eu vou fazer? Eu vou abrir mais um cara aqui, vou entrar no
+
+55
+00:05:15.720 --> 00:05:20.280
+terminal aqui, entrei no container novamente, e agora eu vou dar um Consul
+
+56
+00:05:20.280 --> 00:05:26.480
+members, e o nosso Consul members, ele vai mostrar que o nosso Node Consul
+
+57
+00:05:26.480 --> 00:05:35.120
+0.1, com o endereço 127.0.0.1, está alive, o tipo dele é server, o build dele
+
+58
+00:05:35.120 --> 00:05:41.800
+que ele está rodando é 1.10.1, protocolo 2, DC é o datacenter que ele
+
+59
+00:05:41.800 --> 00:05:47.400
+vai trabalhar. Agora, o grande ponto aqui que a gente tem que se ligar, é que a
+
+60
+00:05:47.400 --> 00:05:53.400
+gente sabe que esse comando é um dos comandos principais que a gente vai
+
+61
+00:05:53.400 --> 00:05:58.720
+trabalhar no Consul. Por quê? Porque você vai saber todo mundo que faz parte do
+
+62
+00:05:58.720 --> 00:06:04.960
+seu cluster. Esse cara vai ser ou do tipo server ou do tipo client, você vai ver
+
+63
+00:06:04.960 --> 00:06:09.640
+que quando a gente for rodar em produção, sempre vai ser recomendado
+
+64
+00:06:09.960 --> 00:06:18.280
+você rodar com pelo menos três máquinas server, ou depois a partir daí, sempre
+
+65
+00:06:18.280 --> 00:06:21.880
+números ímpares. Essas máquinas, como é que elas
+
+66
+00:06:21.880 --> 00:06:28.440
+funcionam? Elas têm algo que usa um protocolo chamado raft protocol, e o que
+
+67
+00:06:28.440 --> 00:06:34.560
+que acontece? Elas entram num protocolo de consenso, num processo de
+
+68
+00:06:34.560 --> 00:06:38.640
+consenso, que elas falam o seguinte, quem vai ser o nosso líder?
+
+69
+00:06:38.840 --> 00:06:45.080
+Então tem uma votação entre essas máquinas e elas decidem quem é o
+
+70
+00:06:45.080 --> 00:06:49.960
+líder. Se uma da máquina cai, se o líder cair, por exemplo, eles fazem essa
+
+71
+00:06:49.960 --> 00:06:55.880
+votação e falam quem é o líder novamente. O grande ponto, de forma geral, é que o
+
+72
+00:06:55.880 --> 00:07:02.080
+que acontece é que todas as informações que são replicadas para o nosso servidor,
+
+73
+00:07:02.880 --> 00:07:09.240
+para o líder, são automaticamente replicadas também para os
+
+74
+00:07:09.240 --> 00:07:15.200
+outros servidores. E um outro ponto importante também é que se você tiver
+
+75
+00:07:15.200 --> 00:07:21.280
+num client utilizando o consul, e der um consul members, você também vai conseguir
+
+76
+00:07:21.280 --> 00:07:26.640
+ver todos os members aí do seu cluster. Legal? Isso aqui é somente para você se
+
+77
+00:07:26.680 --> 00:07:31.320
+ligar o que nós temos em relação a isso. Show de bola?
+
+78
+00:07:31.320 --> 00:07:37.320
+Agora o que acontece? O consul tem algo muito, mas muito importante mesmo.
+
+79
+00:07:37.320 --> 00:07:44.640
+Ele tem uma API, que você consegue acessar via HTTP, bonitona, trabalha com
+
+80
+00:07:44.640 --> 00:07:50.560
+uma API REST, e ele tem também um servidor de DNS embutido. Então o que
+
+81
+00:07:50.560 --> 00:07:57.840
+isso significa? Se eu quiser pegar informações do consul, ou eu faço uma
+
+82
+00:07:57.840 --> 00:08:04.840
+requisição HTTP, ou eu trabalho com DNS. E no dia a dia, você como
+
+83
+00:08:04.840 --> 00:08:09.320
+desenvolvedor, provavelmente vai trabalhar em um ambiente onde eles vão
+
+84
+00:08:09.320 --> 00:08:15.280
+configurar o DNS do consul, e quando você fizer a chamada do seu serviço, ele já
+
+85
+00:08:15.280 --> 00:08:21.360
+vai indicar o serviço e os IPs para você se conectar.
+
+86
+00:08:21.360 --> 00:08:27.680
+Ou você pode utilizar SDKs do consul, que automaticamente ele faz uma busca no
+
+87
+00:08:27.680 --> 00:08:32.200
+catálogo, guarda um cache na sua aplicação. O Spring tem um ótimo suporte
+
+88
+00:08:32.200 --> 00:08:36.480
+para isso, inclusive. Então o que acontece aqui? Vamos acessar o
+
+89
+00:08:36.480 --> 00:08:42.720
+catálogo somente para você ver. Então eu vou dar um curl localhost, e agora ele
+
+90
+00:08:42.720 --> 00:08:48.080
+tem aqui a porta 8500, que é a porta para a gente fazer acesso à API dele,
+
+91
+00:08:48.080 --> 00:08:57.080
+barra v1, barra catalog, barra nodes. E aqui você vai ver os nodes que eu tenho
+
+92
+00:08:57.080 --> 00:09:00.240
+aqui. Então você vai ver que eu tenho esse
+
+93
+00:09:00.240 --> 00:09:05.200
+cara aqui. Você deve estar se perguntando Wesley, o que é data center?
+
+94
+00:09:05.200 --> 00:09:11.160
+Depois eu vou te explicar baseado numa imagem. Mas data center
+
+95
+00:09:11.160 --> 00:09:17.640
+basicamente é uma separação lógica entre duas redes que a gente faz do consul.
+
+96
+00:09:17.640 --> 00:09:21.960
+Não é que ele tem que estar num data center distante. Normalmente você vai
+
+97
+00:09:21.960 --> 00:09:26.680
+perceber que o consul, para que ele consiga trabalhar rápido,
+
+98
+00:09:26.680 --> 00:09:32.280
+ele utiliza um protocolo que é chamado gossip protocol. Esse protocolo, o que
+
+99
+00:09:32.280 --> 00:09:37.320
+que ele faz? É uma fofoquinha, então ele fica sincronizando os dados entre todo
+
+100
+00:09:37.320 --> 00:09:41.640
+mundo. E esse gossip protocol, por padrão, ele é muito rápido se ele estiver na
+
+101
+00:09:41.640 --> 00:09:46.080
+mesma rede. Ele tem uma latência muito baixa desde que ele esteja na mesma rede.
+
+102
+00:09:46.080 --> 00:09:51.400
+Então quando você forma uma rede com clusters, com cluster consul, você seta
+
+103
+00:09:51.400 --> 00:09:57.600
+que essa rede é um data center. E aí você pode criar uma outra rede, com
+
+104
+00:09:57.600 --> 00:10:03.200
+outro cluster, com outros membros, e você seta que essa rede é um outro data center.
+
+105
+00:10:03.520 --> 00:10:09.280
+E se você quiser que esses caras se comuniquem, você consegue também fazer
+
+106
+00:10:09.280 --> 00:10:14.360
+esses caras se comunicarem, daí você especifica que essa conexão é via
+
+107
+00:10:14.360 --> 00:10:18.240
+UAN, que essa conexão ela vai sair da rede local.
+
+108
+00:10:18.240 --> 00:10:23.680
+Então isso é importante você se ligar. Então eu posso ter vários
+
+109
+00:10:23.680 --> 00:10:28.480
+servers e clients consul de um lado, eu posso ter vários servers e consul do
+
+110
+00:10:28.480 --> 00:10:34.680
+outro lado, cada um é setado ali como um data center, e daí o que acontece no
+
+111
+00:10:34.680 --> 00:10:41.120
+meio dessa história? Esses caras podem se comunicar, mas lembrando que a
+
+112
+00:10:41.120 --> 00:10:45.880
+gente sempre vai tentar utilizar esses caras na mesma rede para ter uma baixa
+
+113
+00:10:45.880 --> 00:10:51.440
+latência, e esse gossip protocol para ele sincronizar os dados, ele funciona muito
+
+114
+00:10:51.440 --> 00:10:56.640
+mais de forma efetiva se ele estiver na mesma rede para ter uma baixa latência.
+
+115
+00:10:56.640 --> 00:10:59.640
+Então essa é a ideia principal.
+
+116
+00:10:59.640 --> 00:11:05.840
+Então como eu falei pra vocês, o consul consegue trabalhar com API e ele
+
+117
+00:11:05.840 --> 00:11:10.680
+também consegue trabalhar como um servidor DNS, então isso aí galera é
+
+118
+00:11:10.680 --> 00:11:16.040
+fantástico, o consul implementa um servidor DNS.
+
+119
+00:11:16.040 --> 00:11:22.240
+O servidor DNS do consul é clássico, ele roda na porta 8600, eu não sei se em
+
+120
+00:11:22.240 --> 00:11:29.240
+algum momento você já teve a chance ou já trabalhou com o DNS, mas para trabalhar
+
+121
+00:11:29.240 --> 00:11:35.360
+com o DNS e fazer consultas no servidor DNS, a gente tem um comando chamado dig,
+
+122
+00:11:35.360 --> 00:11:41.240
+ou dig, depende de como você quer chamar. E pra isso eu vou dar um apk menos
+
+123
+00:11:41.240 --> 00:11:50.560
+o add, eu acho que chama bindtools, pra você instalar o dig aqui no Linux
+
+124
+00:11:50.560 --> 00:11:56.400
+Alpine, legal? E agora o que vai acontecer? Eu consigo fazer a consulta, então vou
+
+125
+00:11:56.400 --> 00:12:03.000
+colocar dig arroba o meu IP, ou aqui nesse caso é localhost, menos porta que é a
+
+126
+00:12:03.000 --> 00:12:11.560
+8600, e se eu der um enter agora, você vai ver agora que ele conseguiu bater
+
+127
+00:12:11.560 --> 00:12:17.960
+nesse servidor, mas Wesley, o que você estava buscando? Então nesse momento
+
+128
+00:12:17.960 --> 00:12:24.760
+você vai ver o seguinte, que eu quero buscar, por exemplo, todos os nodes e o
+
+129
+00:12:24.760 --> 00:12:28.360
+IP dos nodes do consul que estão registrados,
+
+130
+00:12:28.360 --> 00:12:34.240
+então nesse meu caso o que eu posso fazer? Eu simplesmente vou colocar o nome
+
+131
+00:12:34.240 --> 00:12:40.240
+do meu cara, consul01.node.consul, sempre você vai ver que
+
+132
+00:12:40.240 --> 00:12:45.880
+você vai terminar .consul no final, faz parte do padrão, você pode até
+
+133
+00:12:45.880 --> 00:12:52.320
+fazer alteração disso, mas basicamente eu estou consultando agora, baseado
+
+134
+00:12:52.320 --> 00:12:56.720
+nesse cara aqui, então vou dar um enter e você vai ver agora aqui que ele já
+
+135
+00:12:56.720 --> 00:13:03.680
+trouxe um pouco diferente, se você olhar aqui pra mim, ele já trouxe aqui o IP do
+
+136
+00:13:03.680 --> 00:13:09.400
+cara que eu estava consultando, legal? Uma outra coisa bem bacana, você vai ver que
+
+137
+00:13:09.400 --> 00:13:15.240
+ele consegue trazer informações de segmento através de campo txt no meu
+
+138
+00:13:15.240 --> 00:13:24.000
+dns, então aqui está a consulta, a gente vai utilizar bastante esse comando
+
+139
+00:13:24.000 --> 00:13:29.600
+dig para a gente fazer as consultas de dns, para você conseguir ver os serviços
+
+140
+00:13:29.600 --> 00:13:36.120
+registrados e os IPs disponíveis para aquele serviço. Maravilha galera, então
+
+141
+00:13:36.120 --> 00:13:42.320
+é essa pegada aqui que a gente tem com o consul, aparentemente, acredito que
+
+142
+00:13:42.320 --> 00:13:47.000
+você deva ter percebido que não foi muito difícil a gente ter subido o nosso
+
+143
+00:13:47.000 --> 00:13:53.160
+agente e a gente ter feito a consulta, o consul tem outros comandos, consul monitor,
+
+144
+00:13:53.160 --> 00:13:59.240
+a parte de debug e tudo mais, mas o que eu quero deixar claro aqui pra você é que a
+
+145
+00:13:59.240 --> 00:14:04.160
+gente consegue trabalhar com serviço, eu posso até fazer inclusive, pegar só o IP
+
+146
+00:14:04.160 --> 00:14:08.600
+do cara que está trazendo, com menos short etc, você vai ver que assim dá pra
+
+147
+00:14:08.600 --> 00:14:12.880
+gente fazer bastante brincadeira aqui quando a gente está trabalhando com consul.
+
+148
+00:14:12.880 --> 00:14:18.400
+Maravilha, sei que esse vídeo ficou meio grande, mas assim, era a base que eu tinha
+
+149
+00:14:18.400 --> 00:14:22.840
+que te dar e daí daqui pra frente a gente vai começar a construir um cluster
+
+150
+00:14:22.840 --> 00:14:31.360
+consul aqui pra gente. Show de bola? Maravilha? Então até o nosso próximo vídeo.
+

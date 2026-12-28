@@ -1,0 +1,606 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.000
+Olá pessoal, tudo bem? Agora que a gente tem o Docker instalado, a gente vai fazer algo um pouco diferente, tá?
+
+2
+00:00:08.000 --> 00:00:14.000
+Nós vamos configurar um cluster de Swarm. O que é isso?
+
+3
+00:00:14.000 --> 00:00:27.000
+O Docker possui uma forma de escalar, ou seja, já pensou se eu quiser fazer com que as minhas máquinas
+
+4
+00:00:27.000 --> 00:00:33.000
+elas consigam rodar os mesmos containers e a gente pode botar um balanceador de carga em cima
+
+5
+00:00:33.000 --> 00:00:39.000
+e o Docker gerenciar tudo pra mim? Eu escolho quantas máquinas eu vou querer rodar e tudo mais, né?
+
+6
+00:00:39.000 --> 00:00:42.000
+Quantos containers eu vou querer rodar nessas máquinas, né?
+
+7
+00:00:42.000 --> 00:00:48.000
+Então, isso aí é muito bacana e o Docker possui esse recurso do Swarm, né?
+
+8
+00:00:48.000 --> 00:00:53.000
+Obviamente que você não pode comparar um Swarm a um Kubernetes da vida.
+
+9
+00:00:53.000 --> 00:01:01.000
+O Kubernetes é muito mais completo, mas o Docker Swarm permite você conseguir subir o seu container
+
+10
+00:01:01.000 --> 00:01:07.000
+em mais máquinas ao mesmo tempo, onde essas máquinas fazem parte de um cluster, legal?
+
+11
+00:01:07.000 --> 00:01:12.000
+Então, hoje é o momento de você aprender um pouco mais sobre o Docker Swarm,
+
+12
+00:01:12.000 --> 00:01:19.000
+mas ao mesmo tempo você conseguir aprender a fazer a configuração de um cluster Swarm
+
+13
+00:01:20.000 --> 00:01:22.000
+utilizando o Ansible, legal?
+
+14
+00:01:22.000 --> 00:01:27.000
+Então, vamos nessa, vamos botar a mão aqui na massa pra gente trabalhar.
+
+15
+00:01:27.000 --> 00:01:32.000
+Bom, seguinte galera, a primeira coisa que a gente tem que pensar é que a gente vai precisar
+
+16
+00:01:32.000 --> 00:01:36.000
+adicionar mais role aqui pra trabalhar com o nosso Swarm, legal?
+
+17
+00:01:36.000 --> 00:01:42.000
+Uma outra coisa que você também vai perceber é o seguinte, quando eu tô trabalhando com Swarm
+
+18
+00:01:42.000 --> 00:01:46.000
+eu tenho duas categorias de máquinas.
+
+19
+00:01:46.000 --> 00:01:51.000
+Tem máquinas que são os meus managers e tem máquinas que são os meus workers, tá?
+
+20
+00:01:51.000 --> 00:01:56.000
+O manager é o cara que gerencia, vamos dizer, o cluster.
+
+21
+00:01:56.000 --> 00:02:00.000
+E eu posso ter mais managers dentro de um cluster também, tá?
+
+22
+00:02:00.000 --> 00:02:02.000
+Inclusive é super recomendado.
+
+23
+00:02:02.000 --> 00:02:05.000
+Então, o que você vai fazer aqui nesse caso?
+
+24
+00:02:05.000 --> 00:02:11.000
+A gente tem que conseguir separar aqui os nossos hosts, que tá tudo dentro de all,
+
+25
+00:02:11.000 --> 00:02:18.000
+qual dessas máquinas aqui vão ser os nossos managers e quais dessas máquinas aqui vão ser os nossos workers.
+
+26
+00:02:18.000 --> 00:02:25.000
+Nesse nosso caso, eu vou colocar o seguinte, ó, manager e worker, tá?
+
+27
+00:02:25.000 --> 00:02:30.000
+Então, a gente vai ter um manager no nosso cluster e dois workers rodando.
+
+28
+00:02:30.000 --> 00:02:35.000
+Então, essas três máquinas vão fazer parte do nosso cluster Swarm.
+
+29
+00:02:35.000 --> 00:02:40.000
+E agora que eu tenho uma categorização aqui por grupos, o que vai acontecer?
+
+30
+00:02:40.000 --> 00:02:46.000
+Eu vou ser obrigado também a duplicar esse cara aqui pra gente trabalhar.
+
+31
+00:02:46.000 --> 00:02:48.000
+Então, o que eu vou fazer aqui agora?
+
+32
+00:02:48.000 --> 00:02:52.000
+Eu vou querer executar um comando apenas no meu manager.
+
+33
+00:02:52.000 --> 00:02:54.000
+Então, aqui eu vou colocar manager.
+
+34
+00:02:54.000 --> 00:03:01.000
+E toda vez que eu rodar isso aqui, essas rows, essas rows vão ser executadas apenas nessas máquinas aqui.
+
+35
+00:03:01.000 --> 00:03:04.000
+Nesse caso, uma máquina apenas, tá?
+
+36
+00:03:04.000 --> 00:03:07.000
+Por enquanto, aqui eu vou deixar inteiro comentado, legal?
+
+37
+00:03:07.000 --> 00:03:11.000
+E agora aqui eu vou criar uma nova row aqui pra gente.
+
+38
+00:03:11.000 --> 00:03:13.000
+Qual vai ser a nossa row?
+
+39
+00:03:13.000 --> 00:03:17.000
+Ansible, Galaxy, Init.
+
+40
+00:03:17.000 --> 00:03:22.000
+Eu vou colocar assim, ó, Docker Swarm Manager, legal?
+
+41
+00:03:23.000 --> 00:03:27.000
+E agora ele vai criar uma row aqui pra mim, do meu Swarm Manager.
+
+42
+00:03:27.000 --> 00:03:31.000
+Show? Maravilha? Tá feliz, tá contente?
+
+43
+00:03:31.000 --> 00:03:33.000
+Show de bola, maravilha.
+
+44
+00:03:33.000 --> 00:03:34.000
+Agora, o que que acontece?
+
+45
+00:03:34.000 --> 00:03:41.000
+Agora que a gente tem essa nossa row criada, obviamente a gente vai pegar essa nossa row aqui.
+
+46
+00:03:42.000 --> 00:03:45.000
+Opa, o que que eu tô moving to trash?
+
+47
+00:03:45.000 --> 00:03:48.000
+Quero copiar esse nome aqui só pra não dar ruim, tá?
+
+48
+00:03:48.000 --> 00:03:50.000
+Então, eu vou colar aqui.
+
+49
+00:03:50.000 --> 00:03:58.000
+E eu sei que todas as vezes que eu rodar, esse cara vai rodar apenas nessa máquina, essa row aqui.
+
+50
+00:03:58.000 --> 00:04:03.000
+E agora, nessa row, eu vou chegar aqui na minha task, tá?
+
+51
+00:04:03.000 --> 00:04:09.000
+E aqui nessa minha task, eu vou iniciar o meu Docker Swarm, legal?
+
+52
+00:04:09.000 --> 00:04:12.000
+Como que eu inicio o Docker em Swarm Mode?
+
+53
+00:04:12.000 --> 00:04:18.000
+Eu vou colocar um name, vamos chamar aqui Init Docker Swarm.
+
+54
+00:04:18.000 --> 00:04:21.000
+E aqui eu vou colocar o seguinte, ó, Docker Swarm.
+
+55
+00:04:21.000 --> 00:04:28.000
+E eu vou colocar aqui, ó, pra mim, State Present, legal?
+
+56
+00:04:28.000 --> 00:04:29.000
+Aqui pra mim.
+
+57
+00:04:29.000 --> 00:04:34.000
+Agora que eu tô fazendo isso aqui, eu acho que as coisas vão ficar um pouquinho mais simples.
+
+58
+00:04:34.000 --> 00:04:36.000
+Olha só que interessante.
+
+59
+00:04:36.000 --> 00:04:41.000
+Eu vou chegar agora aqui e vou rodar o meu Ansible Playbook, né?
+
+60
+00:04:41.000 --> 00:04:42.000
+Playbook.
+
+61
+00:04:43.000 --> 00:04:44.000
+Vou dar um Enter.
+
+62
+00:04:45.000 --> 00:04:53.000
+Ele vai rodar, perceba, apenas no Manager, apenas nesse IP e ele deu um Docker Swarm aqui pra mim, tá?
+
+63
+00:04:53.000 --> 00:04:56.000
+Então, ele iniciou o meu Swarm, tá?
+
+64
+00:04:56.000 --> 00:04:59.000
+Basicamente é um comando, Docker Swarm init.
+
+65
+00:04:59.000 --> 00:05:03.000
+Somente pra garantir que isso aqui tá funcionando, o que que eu vou fazer?
+
+66
+00:05:03.000 --> 00:05:08.000
+Eu vou entrar nessa máquina aqui, eu vou até criar uma nova aba pra ficar um pouco mais fácil.
+
+67
+00:05:08.000 --> 00:05:13.000
+SH-I, essa máquina mesmo? É.
+
+68
+00:05:14.000 --> 00:05:16.000
+Vou entrar nessa máquina.
+
+69
+00:05:21.000 --> 00:05:23.000
+Aí, show de bola.
+
+70
+00:05:23.000 --> 00:05:24.000
+Sul do Sul.
+
+71
+00:05:24.000 --> 00:05:34.000
+Se eu chegar agora aqui, dá um Docker Swarm, você vai ver que eu tenho diversos comandos que eu posso rodar.
+
+72
+00:05:34.000 --> 00:05:44.000
+Um comando que eu posso rodar, inclusive, aqui pra mim, é verificar se eu tenho Nodes no meu Cluster.
+
+73
+00:05:44.000 --> 00:05:49.000
+Então, eu posso rodar, por exemplo, Docker Node LS.
+
+74
+00:05:49.000 --> 00:05:54.000
+E se você verificar agora aqui, eu tenho um Node rodando aqui pra mim.
+
+75
+00:05:54.000 --> 00:05:59.000
+E ele tá falando, inclusive, que esse meu Node é o líder, tá?
+
+76
+00:05:59.000 --> 00:06:00.000
+O que que isso significa?
+
+77
+00:06:00.000 --> 00:06:07.000
+Que esse nosso Manager, ele é um Manager e esse Manager aqui, ele tá do tipo líder.
+
+78
+00:06:07.000 --> 00:06:11.000
+Ou seja, é o cara que tá liderando o meu Cluster nesse momento agora aqui.
+
+79
+00:06:11.000 --> 00:06:14.000
+Legal? Então, isso aqui é um ponto importante.
+
+80
+00:06:15.000 --> 00:06:17.000
+Agora, um outro ponto importante é o seguinte.
+
+81
+00:06:17.000 --> 00:06:23.000
+Como que eu faço para que outras máquinas possam acessar esse meu...
+
+82
+00:06:23.000 --> 00:06:25.000
+Não acessar, Join o Cluster.
+
+83
+00:06:25.000 --> 00:06:30.000
+Ou seja, fazer com que essas máquinas entrem e façam parte do meu Cluster.
+
+84
+00:06:30.000 --> 00:06:38.000
+E é nesse momento aqui que a gente precisa, no final das contas, ter um Token, uma URL,
+
+85
+00:06:38.000 --> 00:06:42.000
+pra dizer que a gente vai fazer o Join naquele Cluster.
+
+86
+00:06:42.000 --> 00:06:43.000
+Então, olha só que interessante.
+
+87
+00:06:43.000 --> 00:06:54.000
+Se eu der um docker swarm join token e eu falar aqui, ele vai me fazer uma pergunta.
+
+88
+00:06:54.000 --> 00:06:59.000
+Você quer rodar, você quer o Token de Worker ou o Token de Manager?
+
+89
+00:06:59.000 --> 00:07:00.000
+Qual que é a diferença?
+
+90
+00:07:00.000 --> 00:07:05.000
+Se eu gerar um Token de Manager e eu passar esse link pra outra máquina,
+
+91
+00:07:05.000 --> 00:07:09.000
+quando essa máquina entrar no meu Cluster, essa máquina vai ser um Manager.
+
+92
+00:07:09.000 --> 00:07:15.000
+Se eu der um Token de Worker, quando a máquina entrar no meu Cluster, ela vai ser um Worker.
+
+93
+00:07:15.000 --> 00:07:19.000
+Então, nesse meu caso, eu quero pegar o meu Token de Worker.
+
+94
+00:07:19.000 --> 00:07:29.000
+E olha só, isso significa que qualquer máquina que entrar aqui, vai fazer parte do meu Cluster.
+
+95
+00:07:29.000 --> 00:07:33.000
+Desde que ela esteja dentro dessa mesma rede, inclusive.
+
+96
+00:07:34.000 --> 00:07:40.000
+Apesar que eu poderia pegar o IP externo e qualquer máquina poderia entrar aqui pra mim.
+
+97
+00:07:40.000 --> 00:07:48.000
+Mas de uma forma geral, olha só, é essa URL que eu preciso que as outras duas máquinas que eu tenha,
+
+98
+00:07:48.000 --> 00:07:53.000
+execute, rode esse comando pra ela fazer o Join no meu Token.
+
+99
+00:07:53.000 --> 00:07:58.000
+O grande ponto é que a gente tem um probleminha aqui.
+
+100
+00:07:58.000 --> 00:08:00.000
+Qual que é o nosso problema?
+
+101
+00:08:00.000 --> 00:08:08.000
+É que quando eu dei um init, eu não sei qual que é o meu Token agora aqui, nesse momento.
+
+102
+00:08:08.000 --> 00:08:12.000
+Então, como que eu poderia, por exemplo, rodar um comando aqui,
+
+103
+00:08:12.000 --> 00:08:19.000
+onde eu conseguisse pegar esse Token que foi gerado e eu guardar esse Token comigo?
+
+104
+00:08:19.000 --> 00:08:27.000
+Porque se eu guardar esse Token comigo, eu posso fazer com que eu reutilize esse Token em outros Playbooks.
+
+105
+00:08:27.000 --> 00:08:29.000
+Então, essa que é a minha ideia aqui.
+
+106
+00:08:29.000 --> 00:08:32.000
+Então, como que eu faço aqui no final das contas isso?
+
+107
+00:08:32.000 --> 00:08:39.000
+Eu vou fazer o seguinte, eu vou colocar aqui, eu vou chamar isso aqui de Join Token.
+
+108
+00:08:39.000 --> 00:08:41.000
+O que que eu vou fazer agora aqui?
+
+109
+00:08:41.000 --> 00:08:48.000
+Nesse meu Join Token, eu vou fazer o seguinte, eu preciso pegar o conteúdo desse meu Join Token.
+
+110
+00:08:48.000 --> 00:08:51.000
+Eu preciso pegar o conteúdo do meu Join Token.
+
+111
+00:08:51.000 --> 00:08:54.000
+Então, isso aí é um ponto importante aqui pra mim.
+
+112
+00:08:54.000 --> 00:08:58.000
+Então, o grande ponto aqui é o seguinte, como que eu consigo pegar?
+
+113
+00:08:58.000 --> 00:09:05.000
+Eu posso chamar uma parada aqui no Ansible, chamado de Set Fact.
+
+114
+00:09:05.000 --> 00:09:07.000
+E o que que o Set Fact faz?
+
+115
+00:09:07.000 --> 00:09:11.000
+Ele vai pegar uma informação e guardar essa informação com ele.
+
+116
+00:09:11.000 --> 00:09:14.000
+Então, nesse caso, qual que vai ser a informação?
+
+117
+00:09:14.000 --> 00:09:17.000
+Eu não vou chamar, eu vou usar um outro padrão aqui.
+
+118
+00:09:17.000 --> 00:09:23.000
+Vou chamar de Join Token Worker aqui pra mim.
+
+119
+00:09:23.000 --> 00:09:30.000
+E eu quero pegar a informação do meu token e guardar nessa espécie de variável aqui pra mim.
+
+120
+00:09:30.000 --> 00:09:36.000
+Mas como que eu consigo pegar o Join Token do meu init aqui?
+
+121
+00:09:36.000 --> 00:09:41.000
+Porque esse cara aqui, no final das contas, inicializou o cluster pra mim.
+
+122
+00:09:41.000 --> 00:09:48.000
+E eu quero pegar o Join Token desse cara aqui, que é o resultado final quando ele inicializa aqui no meu cluster.
+
+123
+00:09:48.000 --> 00:09:49.000
+Então, o que que eu vou fazer?
+
+124
+00:09:49.000 --> 00:09:57.000
+Eu vou registrar essa minha tarefa aqui com um nome específico, como se fosse um ID dessa minha tarefa.
+
+125
+00:09:57.000 --> 00:10:01.000
+E o ID da tarefa que eu vou registrar vai ser o seguinte, olha só.
+
+126
+00:10:01.000 --> 00:10:06.000
+Eu vou dar aqui um register, dois pontos, e eu vou chamar ele de init swarm.
+
+127
+00:10:06.000 --> 00:10:13.000
+Então, toda vez que eu utilizar o init swarm aqui pra mim, no final das contas, o que eu tô fazendo?
+
+128
+00:10:13.000 --> 00:10:19.000
+Eu tô pegando os dados dessa tarefa e eu consigo acessar os outputs dessa tarefa.
+
+129
+00:10:19.000 --> 00:10:22.000
+Então, agora aqui, olha só o que eu vou fazer.
+
+130
+00:10:22.000 --> 00:10:30.000
+Eu vou fazer o seguinte, eu vou colocar init swarm, ou seja, já acessei esse cara.
+
+131
+00:10:31.000 --> 00:10:47.000
+E agora, no init swarm, eu quero pegar aqui o meu swarmfacts.jointokens.worker.
+
+132
+00:10:47.000 --> 00:10:54.000
+Basicamente, isso me permite pegar aquela URL que foi gerada aqui pra mim.
+
+133
+00:10:54.000 --> 00:10:59.000
+Então, o que que acontece? Quando eu acesso esse cara, ele vai me gerar uma espécie de objeto.
+
+134
+00:10:59.000 --> 00:11:02.000
+Como que eu sei esse objeto? Olha a documentação do docker swarm.
+
+135
+00:11:02.000 --> 00:11:07.000
+Ele mostra essa série de objetos, como é que eu pego aqui.
+
+136
+00:11:07.000 --> 00:11:14.000
+Então, com isso agora aqui, eu tô guardando essa espécie de variável aqui pra mim,
+
+137
+00:11:14.000 --> 00:11:18.000
+pra eu poder reutilizá-la em algum momento.
+
+138
+00:11:18.000 --> 00:11:23.000
+Vamos ver apenas se eu não quebrei nada, se eu não fiz nada errado aqui.
+
+139
+00:11:23.000 --> 00:11:26.000
+Então, eu vou voltar aqui nesse camarada.
+
+140
+00:11:30.000 --> 00:11:34.000
+Vamos ver se tá tudo certo.
+
+141
+00:11:34.000 --> 00:11:36.000
+Vou rodar.
+
+142
+00:11:36.000 --> 00:11:40.000
+Ele vai dar um init no swarm, já deu um init e ele vai pegar essa informação.
+
+143
+00:11:40.000 --> 00:11:43.000
+Conseguiu pegar aqui o meu join.
+
+144
+00:11:43.000 --> 00:11:46.000
+Então, tá tudo certo. Consegui pegar a informação.
+
+145
+00:11:46.000 --> 00:11:50.000
+Não deu ruim aqui, aparentemente, pra mim. Legal?
+
+146
+00:11:50.000 --> 00:11:52.000
+Agora, o que que eu vou fazer?
+
+147
+00:11:52.000 --> 00:11:56.000
+Eu vou criar uma outra row aqui pra mim.
+
+148
+00:11:56.000 --> 00:12:00.000
+E qual que vai ser essa minha row que eu vou criar?
+
+149
+00:12:00.000 --> 00:12:09.000
+Ela vai ser uma row específica para fazer com que aquelas minhas duas outras máquinas
+
+150
+00:12:09.000 --> 00:12:11.000
+possam dar um join no meu cluster.
+
+151
+00:12:11.000 --> 00:12:14.000
+Isso a gente vai ver no nosso próximo vídeo.
+

@@ -1,0 +1,466 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Fala pessoal, como é que vocês estão? Eu espero que vocês estejam muito bem,
+
+2
+00:00:04.000 --> 00:00:07.280
+eu estou muito bem, sejam muito bem-vindos, sejam muito bem-vindas a mais uma das
+
+3
+00:00:07.280 --> 00:00:10.440
+nossas aulas. Agora a gente vai começar a falar sobre
+
+4
+00:00:10.440 --> 00:00:15.000
+autenticação, tá certo? E nesse módulo aqui o que a gente vai fazer? A gente vai
+
+5
+00:00:15.000 --> 00:00:20.720
+entender como é que a gente vai criar o nosso servidor de autenticação e a gente
+
+6
+00:00:20.720 --> 00:00:24.680
+vai entender sobre essa tecnologia chamada KeyCloak, que vai ser a tecnologia
+
+7
+00:00:24.680 --> 00:00:28.880
+que a gente vai estar utilizando aqui para lidar genericamente com essa parte
+
+8
+00:00:28.880 --> 00:00:33.600
+de autenticação, fazer a questão de JSON, WebTokens, lidar com keys, validação,
+
+9
+00:00:33.600 --> 00:00:39.240
+criação e deleção de usuários. Então vai ser muito interessante para a gente
+
+10
+00:00:39.240 --> 00:00:43.240
+entender de onde a gente está indo e ao longo desse módulo a gente vai
+
+11
+00:00:43.240 --> 00:00:47.920
+implementar toda a parte de autenticação na nossa aplicação, no nosso
+
+12
+00:00:47.920 --> 00:00:52.640
+CodeFlix, aqui com o React, beleza? Então deixa eu compartilhar aqui a minha tela para que a
+
+13
+00:00:52.640 --> 00:00:55.600
+gente consiga já dar início. Olha só, a gente vai estar utilizando essa
+
+14
+00:00:55.600 --> 00:01:00.080
+ferramenta chamada KeyCloak. Provavelmente, se você está fazendo os
+
+15
+00:01:00.080 --> 00:01:04.480
+módulos de back-end, você já teve uma introdução aqui, mas para quem está
+
+16
+00:01:04.480 --> 00:01:09.720
+simplesmente fazendo só no front-end, eu quero dar uma explicação rapidamente
+
+17
+00:01:09.720 --> 00:01:14.560
+o que é o KeyCloak, na verdade. Então ele vai ser o nosso cliente aqui
+
+18
+00:01:14.560 --> 00:01:19.440
+para identificação. Então se você conhece JWT ou se você já
+
+19
+00:01:19.440 --> 00:01:24.640
+viu essas aplicações onde você entra e você pode logar com Google, com SSO,
+
+20
+00:01:24.640 --> 00:01:32.520
+single-sign-login, todas elas têm um manager para identificar onde é que estão
+
+21
+00:01:32.520 --> 00:01:38.440
+vindo esses acessos e tal. Então essa ferramenta aqui, ela é open-source e por
+
+22
+00:01:38.440 --> 00:01:41.600
+isso a gente vai utilizar ela. Você pode utilizar esses mesmos conceitos para
+
+23
+00:01:41.600 --> 00:01:46.360
+outros tipos de ferramentas, como o OmniALF e algumas outras ferramentas de
+
+24
+00:01:46.360 --> 00:01:53.600
+SSO também. E aqui a gente tem mais ou menos uma ideia de como é que ele
+
+25
+00:01:53.600 --> 00:01:59.640
+funciona. Então você pode ir simplesmente aqui na documentação, a gente não vai
+
+26
+00:01:59.640 --> 00:02:05.240
+anotar muito porque esse não é o foco, e você vai ver as capacidades e tudo o que
+
+27
+00:02:05.240 --> 00:02:09.240
+o KeyCloak pode fazer. Então a gente tem uma coisa aqui que a gente vai focar, que é
+
+28
+00:02:09.240 --> 00:02:16.080
+na parte da Dock, vamos ver aqui, aliás nos Guides. A gente tem aqui
+
+29
+00:02:16.080 --> 00:02:20.920
+dentro do Guides, mostrando como é que a gente inicia com Kubernetes, scoping
+
+30
+00:02:20.920 --> 00:02:25.520
+e shift. No nosso caso a gente vai usar o Docker para facilitar a nossa vida.
+
+31
+00:02:25.520 --> 00:02:31.360
+No meu caso eu tô usando um M1, então eu vou procurar uma imagem do Docker, eu já
+
+32
+00:02:31.360 --> 00:02:36.080
+tô com ela aqui, que ela dá suporte a esse processado. Caso você esteja usando
+
+33
+00:02:36.080 --> 00:02:40.760
+qualquer outra máquina, você pode utilizar a versão do Docker aí, que vai lhe dar
+
+34
+00:02:40.760 --> 00:02:45.960
+suporte. Você pode pesquisar no Google uma imagem já criada com o KeyCloak. E se
+
+35
+00:02:45.960 --> 00:02:49.160
+você não conhece Docker, eu sugiro que você verifique também os módulos de
+
+36
+00:02:49.200 --> 00:02:54.600
+Docker e do back-end que a gente tem nos outros cursos. Então vamos ver só aqui.
+
+37
+00:02:54.600 --> 00:03:00.200
+Aqui a gente vai utilizar essa imagem, o KeyCloak, que é uma imagem que está
+
+38
+00:03:00.200 --> 00:03:04.560
+dando suporte aqui ao processador ARM64, que é o processador que eu estou
+
+39
+00:03:04.560 --> 00:03:08.560
+utilizando aqui no meu Mac. Então o primeiro comando que eu vou fazer, aqui eu vou
+
+40
+00:03:08.560 --> 00:03:13.920
+abrir uma nova aba do meu terminal, trazer pra cá. Eu já tenho o Docker instalado,
+
+41
+00:03:13.920 --> 00:03:18.440
+se você não tiver o Docker instalado, é importante que você instale o
+
+42
+00:03:18.440 --> 00:03:22.320
+Docker antes. Então se eu der um Docker Reversion aqui, eu já tenho todas as
+
+43
+00:03:22.320 --> 00:03:26.520
+informações relativas à minha instância do Docker aqui. Deixa eu aumentar aqui pra
+
+44
+00:03:26.520 --> 00:03:30.160
+gente. Então eu já sei quais são as minhas versões, minhas endings. E aqui eu vou dar um
+
+45
+00:03:30.160 --> 00:03:35.160
+Docker Pool nessa imagem. No caso, eu já tinha essa imagem instalada, então foi bem
+
+46
+00:03:35.160 --> 00:03:38.600
+rápido. Geralmente você vai ter, se for a primeira vez que você estiver fazendo isso,
+
+47
+00:03:38.600 --> 00:03:43.880
+você vai ter que se preocupar também como trazer essa imagem. Vai demorar um
+
+48
+00:03:43.880 --> 00:03:49.000
+pouquinho mais, mas no final a gente vai ter esse download. Com a imagem instalada, o
+
+49
+00:03:49.000 --> 00:03:53.400
+próximo passo é rodar o comando que vai estartar o nosso servidor do KeyCloak.
+
+50
+00:03:53.400 --> 00:03:58.240
+Então aqui a gente tem um comando, onde eu vou utilizar esse comando aqui,
+
+51
+00:03:58.240 --> 00:04:02.720
+dockerun, a gente seleciona qual é a porta, deixa eu aumentar aqui, qual vai ser o
+
+52
+00:04:02.720 --> 00:04:07.520
+password e qual vai ser o usuário. Então eu já estou com esse comando
+
+53
+00:04:07.520 --> 00:04:13.240
+rodando aqui na minha máquina. Eu vou até trazer ele pra cá, pra que vocês possam
+
+54
+00:04:13.240 --> 00:04:17.320
+verificar. Então esse comando já está rodando aqui. E o que isso quer dizer? Isso
+
+55
+00:04:17.320 --> 00:04:26.360
+quer dizer que se eu vier aqui agora no meu localhost 8080, eu tenho acesso ao
+
+56
+00:04:26.360 --> 00:04:29.600
+admin do KeyCloak. Então o KeyCloak está rodando na minha máquina, ele tem um
+
+57
+00:04:29.600 --> 00:04:35.720
+servidor de autenticação já rodando. E os próximos passos, a gente vai configurar
+
+58
+00:04:35.720 --> 00:04:40.040
+o KeyCloak. Aqui, novamente, se você já tem o back-end configurado, você pode dar
+
+59
+00:04:40.040 --> 00:04:44.360
+um skip nessa parte. Aqui eu vou mostrar como se a gente tivesse entendendo pela
+
+60
+00:04:44.360 --> 00:04:48.080
+primeira vez o que é o KeyCloak pro front-end. Então aqui a gente vem no
+
+61
+00:04:48.080 --> 00:04:51.800
+console do administrador, que você vai colocar a senha que você colocou no seu
+
+62
+00:04:51.800 --> 00:04:58.840
+comando, no meu caso aqui vai ser admin password. E aí a gente tem acesso a esse
+
+63
+00:04:58.840 --> 00:05:04.200
+dashboard. Dentro desse dashboard, a gente vai estar criando aqui o que a gente
+
+64
+00:05:04.200 --> 00:05:09.360
+chama de realms e os nossos usuários, tá bom? Então a primeira coisa que eu fiz
+
+65
+00:05:09.360 --> 00:05:14.880
+aqui, eu vim aqui em realms, eu adicionei um realm. O que é esse realm?
+
+66
+00:05:14.880 --> 00:05:19.280
+Basicamente é onde a gente vai ter todas as configurações gerais do que a gente vai
+
+67
+00:05:19.280 --> 00:05:24.360
+querer fazer. O KeyCloak já vem com um realm chamado master, que a
+
+68
+00:05:24.360 --> 00:05:29.560
+recomendação é que você não mexa nele, porque eles são recomendações padrões
+
+69
+00:05:29.560 --> 00:05:33.880
+aqui pro KeyCloak poder funcionar. Então a gente criou aqui um novo, eu criei um
+
+70
+00:05:33.880 --> 00:05:41.120
+chamado react out, eu coloquei que ele está enable e eu salvei. A gente pode até
+
+71
+00:05:41.120 --> 00:05:48.040
+mudar aqui o nome depois. Dentro dele é importante que a gente veja aqui quais
+
+72
+00:05:48.040 --> 00:05:52.120
+são as opções. Então assim, dentro dele eu coloquei que eu vou permitir que o
+
+73
+00:05:52.120 --> 00:05:56.960
+usuário se registre, permitir que o usuário esqueça o password e fazer a
+
+74
+00:05:57.200 --> 00:06:02.000
+verificação via e-mail. Login com o e-mail,
+
+75
+00:06:02.000 --> 00:06:10.560
+forget password e user registration. Fora isso, a gente pode selecionar temas, a
+
+76
+00:06:10.560 --> 00:06:14.240
+gente pode selecionar como é que eu vou enviar e-mail pro usuário, a gente pode
+
+77
+00:06:14.240 --> 00:06:19.840
+selecionar cache, a gente pode selecionar o tipo de token e várias outras policies.
+
+78
+00:06:19.840 --> 00:06:24.840
+Uma das coisas que eu vou recomendar pra você, caso você esteja fazendo isso do
+
+79
+00:06:24.840 --> 00:06:30.840
+lado do front-end, é esse content security policy, ele precisa ser alterado.
+
+80
+00:06:30.840 --> 00:06:35.800
+Caso você queira testar localmente na sua máquina. Então aqui o meu front-end
+
+81
+00:06:35.800 --> 00:06:41.480
+está rodando na porta 3001 e aí o que eu fiz? Eu alterei essa policy aqui pra
+
+82
+00:06:41.480 --> 00:06:46.400
+permitir que o localhost 3001 ele seja acessado, pra que a gente não tenha
+
+83
+00:06:46.400 --> 00:06:50.440
+problema de cores, tá bom? Então assim, não sei se está dando pra ver no vídeo, vou
+
+84
+00:06:50.440 --> 00:06:56.960
+aumentar. Basicamente, eu permiti que requests fossem vindos do localhost 3001.
+
+85
+00:06:56.960 --> 00:07:05.200
+Beleza? Então com isso, salvei aqui o meu próximo passo, né? Eu criei
+
+86
+00:07:05.200 --> 00:07:14.200
+aqui basicamente o meu client, que a gente pode vir aqui, decidir client e fazer a
+
+87
+00:07:14.200 --> 00:07:21.400
+criação de um deles, tá? Eu posso vir aqui, clicar em create, a gente vai adicionar um
+
+88
+00:07:21.400 --> 00:07:28.880
+id, o protocolo e o root e o url, tá? No meu caso, eu já criei esse client, que eu
+
+89
+00:07:28.880 --> 00:07:35.800
+chamei de react-auth, né? Então o meu root url é o localhost 3001, tá? Então ele criou isso
+
+90
+00:07:35.800 --> 00:07:39.880
+aqui tudo pra mim. O protocolo que eu usei foi o openid-connect e o nome eu
+
+91
+00:07:39.880 --> 00:07:47.200
+coloquei também react-auth. Com isso, a gente já definiu aqui que esse client
+
+92
+00:07:47.200 --> 00:07:54.000
+está também habilitado, que o flow também está habilitado e que está tudo certinho.
+
+93
+00:07:54.000 --> 00:07:57.520
+Então ele vai criar isso aqui automaticamente pra você, tá bom?
+
+94
+00:07:57.520 --> 00:08:01.720
+Fora disso, a gente não precisa mexer em basicamente mais nada por enquanto, tá?
+
+95
+00:08:01.720 --> 00:08:08.760
+Aqui a gente tem várias configurações de scope, de role, de session, de acesso offline,
+
+96
+00:08:08.760 --> 00:08:12.560
+entre outras coisas. A última coisa que a gente vai fazer, a gente vai ter que criar um usuário.
+
+97
+00:08:12.560 --> 00:08:21.400
+Então aqui é... aliás, exato. Então aqui a gente poderia ver, por exemplo, todos os usuários, tá?
+
+98
+00:08:21.400 --> 00:08:26.520
+Eu acabei de criar um. Basicamente vai ser o usuário inicial que a gente vai utilizar pra fazer
+
+99
+00:08:26.520 --> 00:08:31.880
+a autenticação da nossa aplicação. Eu posso permitir também, futuramente, que minha aplicação
+
+100
+00:08:31.880 --> 00:08:36.200
+crie usuários e esses usuários apareçam aqui. Mas como a gente quer testar, você vai vir aqui,
+
+101
+00:08:36.200 --> 00:08:43.280
+vai adicionar o usuário, você vai dar um username pra ele, você vai colocar um e-mail,
+
+102
+00:08:43.280 --> 00:08:52.840
+você vai dizer que esse usuário está habilitado e você vai dizer que o e-mail dele está verificado também
+
+103
+00:08:52.840 --> 00:08:58.480
+pra que você não precise receber esse e-mail e vai salvar. Então aqui eu adicionei um usuário,
+
+104
+00:08:58.480 --> 00:09:07.280
+esse é o meu usuário, você vê, ele vai criar pra mim e tal. E com isso, a gente seta,
+
+105
+00:09:07.280 --> 00:09:12.400
+depois de criar um usuário, uma credencial pra ele, né? A gente seta um password e aí você pode criar
+
+106
+00:09:12.400 --> 00:09:20.320
+o password. O último passo importante é que você tenha certeza que essa plug ela não esteja
+
+107
+00:09:20.320 --> 00:09:25.320
+habilitada, porque senão quando você logar a primeira vez ele vai pedir pra que você modifique
+
+108
+00:09:25.360 --> 00:09:31.280
+o seu password. Com isso pronto, agora a gente pode testar e eu vou fazer esse teste simplesmente
+
+109
+00:09:31.280 --> 00:09:41.640
+aqui. A gente pode tentar logar com outro usuário. Então se eu vier aqui e fazer o meu logout,
+
+110
+00:09:41.640 --> 00:09:52.720
+agora eu posso acessar com o meu user que eu defini anteriormente e com isso eu consigo acessar
+
+111
+00:09:52.720 --> 00:10:00.720
+o painel de admin do Keycloak, beleza? Então é isso galera, eu espero que você tenha curtido essa aula.
+
+112
+00:10:00.720 --> 00:10:05.720
+Essa aula é em produtória, ela é pra que a gente entenda quais são os passos que eu vou refetuar
+
+113
+00:10:05.720 --> 00:10:12.720
+pra criar o meu servidor de Keycloak. Nas próximas aulas a gente volta pro React e agora a tarefa é
+
+114
+00:10:12.720 --> 00:10:19.720
+fazer essa conexão entre esse meu cliente aqui e a minha aplicação, meu CodeFlix, beleza?
+
+115
+00:10:19.720 --> 00:10:23.720
+Então se ficou alguma dúvida não deixe de me mandar essa dúvida, me adicione em todas as redes sociais,
+
+116
+00:10:23.720 --> 00:10:29.720
+é vitormlnk em todas elas. Eu vou ficando por aqui, mas eu vejo você na próxima. Até mais!
+

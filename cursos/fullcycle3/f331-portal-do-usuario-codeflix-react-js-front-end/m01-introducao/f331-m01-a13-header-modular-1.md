@@ -1,0 +1,49 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Portal do usuário - Codeflix - React.js (Front-end)"
+modulo: "Introdução"
+aula: 13
+titulo: "Header Modular 1"
+duracao: "09:34"
+status: transcrita
+conteudo_id: 11311
+video_id: "e45bf328-692f-4869-ac15-56bef71cb2ae"
+temas: []
+---
+
+# Header Modular 1
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Portal do usuário - Codeflix - React.js (Front-end)](../f331-portal-do-usuario-codeflix-react-js-front-end.md) › [Introdução](f331-m01-introducao.md)
+
+← [Header Hook](../m01-introducao/f331-m01-a12-header-hook.md) · [Header Modular 2](../m01-introducao/f331-m01-a14-header-modular-2.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, como é que vocês estão? Eu espero que vocês estejam muito bem, eu estou muito bem. Sejam muito bem-vindos, sejam muito bem-vindas a mais uma das nossas aulas. Pra você que me conhece, pra você que não me conhece, prazer, meu nome é Victor Alencar, sou engenheiro de software com mais de 10 anos de experiência e a gente está aqui hoje para dar continuidade ao nosso projeto do CodeFlix. Então, a gente estava no cliente do CodeFlix e a gente acabou de criar o nosso header, que está bem legal, já está aplicando ali bastante coisa do nosso design. Então, uma das coisas que a gente pode brincar um pouquinho agora é ver como é que está o nosso componente e começar a planejar ele. Uma das coisas que eu sempre gosto de fazer em todos os projetos que eu trabalho é justamente ter que começar da forma mais simples possível. Então, muita gente, quando está abordando projetos mais complexos, já tenta criar uma arquitetura muito complicada, onde você acaba se perdendo e colocando muita lógica em pequenos arquivos.
+
+**[00:55]** E eu gosto de fazer sempre uma abordagem um pouco diferente. Então, a gente vai crescer na aplicação, vai dividir na aplicação de acordo com a complexidade. Isso permite que a gente cresça de forma gradual e, de fato, só separe ali o que realmente for preciso separar. Então, vamos dar uma olhadinha aqui como é que está o nosso componente, o que a gente pode fazer e continuar trabalhando ele agora, beleza? Então, vamos lá. Deixa eu mudar aqui a minha câmera pra gente continuar. Olha só, a gente parou aqui na última aula. A nossa aplicação já está bem interessante. Olha só, a gente já tem aqui o header, já tem alguns links, já tem aqui um efeito de degradê com o background, né? Com essa imagem de fundo e tem os nossos botões aqui. Então, uma das coisas que a gente pode fazer agora que a gente chegou num momento que é mais ou menos estável ali do nosso header, a gente pode ver quais são as oportunidades que nós temos pra melhorar esse componente.
+
+**[01:47]** Então, a primeira coisa que eu já preparei aqui pra gente, se eu for retornar esse componente como ele já estava antes, a gente teria esse componente aqui, deixa eu voltar aqui tudinho, perfeito, em um componente só chamado header. E aí, qual o problema disso? Nesse pequeno componente, não teria problema nenhum. A gente poderia continuar aqui e ele ia servir a gente da mesma forma, sem problema nenhum. Só que o que acontece? As aplicações, elas tendem a crescer de complexidade com o tempo. E aí, por conta disso, é muito interessante que a gente divida a responsabilidade de cada elemento aqui. Então, olha só, vamos tentar identificar o que está sendo feito nesse componente e o que pode ser melhorado. Primeira coisa é que, olha só, eu tenho um header que é o meu wrapper e ele está decidindo quando aplicar o background.
+
+**[02:39]** Beleza, até então tudo bem. Mas logo aqui, eu tenho o undivis separado só pra criar um container pra Lugomarca e depois eu tenho aqui o ul com todos os meus links. Já aqui, eu já separaria esses componentes em dois. Por quê? Porque fica mais fácil pra gente ir lá na frente, por exemplo, se eu quiser modificar logo, eu posso mudar sem ter de mudar no header. Se eu quisesse fazer um logo dinâmico, por exemplo, o próprio Netflix, quando você está acessando, ele tem algumas animações, dependendo ali, ou então o YouTube, quando você acessa, você vê que a logo dele tem algumas animações. Então, quer dizer que esse componente pode ficar mais complexo. Se fosse uma aplicação normal, eu nem mexeria eles agora, mas pra nossa aplicação que a gente tem controle, seria muito legal começar a dividir. Não só isso, a gente pode ver aqui, olha, o account links, a gente também pode estar dividindo ele de uma outra forma.
+
+**[03:29]** Então, eu vou refazer as minhas modificações aqui. A primeira coisa que eu fiz foi começar a separar em componentes, por exemplo, eu criei um componente para o meu use profile. Então, esse componente, a única coisa que ele faz, ele simplesmente renderiza a nossa imagem e ele tem aqui a nossa descrição. Por que isso é legal? Porque lá na frente, a gente vai lidar com mais de um profile. Então, pra isso, a gente pode jogar lógica pra esse pequeno componente. Não só isso, eu vou voltar aqui às alterações que eu tinha feito antes. Olha só que da hora. Eu criei um componente chamado nave links. E esse nave links agora ele é responsável simplesmente por agregar aqui minha nave bar, já com o HTML correto aqui, a gente tem uma nave pra ele, com os nossos elementos aqui dentro da ulli.
+
+**[04:18]** Eu tenho o meu logo agora vindo de forma correta também. E aí, esses três componentes aqui agora sim estão sendo compostos. Como React recomenda que a gente faça a composition, que a gente faça o uso de composição o máximo possível, porque ajuda a gente a entender o código, ajuda a gente a dividir o código, e ajuda a gente a separar as responsabilidades. E aí, aqui a gente está fazendo o uso do nosso hook tranquilamente. E agora, se eu salvar aqui, tudo continua normal ali, nada mudou, nosso componente está funcionando, o que é um bom sinal. Quer dizer que o nosso heap factor inicial foi feito com sucesso, a gente modificou aqui o nosso componente sem modificar o comportamento dele, mas ainda assim a gente tem algumas oportunidades, a gente tem alguns pontos que a gente pode melhorar um pouco mais.
+
+**[05:08]** Então, olhando para cá, a primeira coisa que eu vou querer fazer agora é a gente vai acessar essa imagem aqui, porque esse warning é bem interessante. O Next.js, se você não conhece o Next.js, ele tem vários componentes que são o que a gente chama de built-in, que já são criados ali dentro do próprio Next.js para nos dar uma melhor performance, uma melhor ergonomia nas nossas aplicações. Um deles é o Next.image. Imagens são, de fato, um assunto que a gente pode passar várias aulas comentando sobre imagens e falando sobre performance e tal, mas a dica aqui é você, sempre que possível, utilizar o Next.image para renderizar as imagens. Tem umas limitações quanto a isso, por exemplo, ele prefere que você sirva arquivos localmente ou que sirva dentro de alguma URL que você possa adicionar no seu projeto, que seja uma URL com HTTPS e que você defina ali algumas propriedades, mas essas restrições são para garantir a performance.
+
+**[06:03]** Então, a primeira coisa que a gente pode fazer é, de fato, vir aqui. Eu vou abrir essa imagem e essa imagem está apontando aqui para a minha Wikipedia, então eu vou salvar esse arquivo. Não vou precisar salvar, já tenho ele aqui na minha pasta public, mas só para a gente ver como seria o processo. Deixa eu fazer aqui mais uma vez. Então, eu vou vir aqui. Beleza, a gente vai salvar esse arquivo aqui como logo, como .psvg. Eu não vou dar um replace, porque eu já tenho esse arquivo que eu falei. E aí agora a gente pode modificar esse componente. Esse componente aqui pode se tornar um metáforo e aí a gente vai ter img do Next.image E aí, aqui a gente pode, de fato, vir aqui e só colocar a barra logo.svg.
+
+**[07:08]** A gente coloca um alt e aqui pode ser codeflix, por exemplo, pode ser logo, pode ser o que você quiser. O tamanho e a altura eu vou deixar na mesma proporção. E aí, eu vou colocar um cursor pointer para que quando a gente passe o mouse em cima, ele mude o cursor do mouse. E aí, novamente não mudou muito a nossa aplicação, mas agora essa imagem está sendo servida localmente com o componente mais performático, que é o Next.image. Então, esse componente aqui já está pegando a minha imagem localmente, então eu economizo um request. E agora eu vou fazer o mesmo aqui para o meu profile.
+
+**[07:53]** Então, o meu profile, eu já tenho essa imagem também já salva. Vou fazer isso. E aí, deixa eu ver como é que ela está sendo chamada. Aqui, nós temos o profile, isso. E da mesma forma, agora, nós temos ele aqui. Note que ficou um pouco arredondado, mas a gente pode corrigir isso facilmente. Então, esse round aqui pode ser simplesmente round. E aí, agora a gente já tem o nosso componente aqui.
+
+**[08:39]** Beleza? Então é isso. Então é isso, pessoal. Espero que vocês tenham gostado dessa aula. Recapitulando aqui o que a gente fez, a gente fez algumas otimizações no nosso componente no header, para que a gente possa melhorar ele. A gente dividiu em componentes menores que permitem que a gente faça uma composição melhor. E com isso, a gente vai dar continuidade ali, migrando esses componentes para outros locais, para que fique mais fácil da gente adicionar testes, para que fique mais fácil da gente criar outras versões desses componentes no futuro. E para que a nossa aplicação fique bem mais robusta, a nível de um desenvolvedor sênior mesmo. Então, eu vou ficando por aqui. Espero que você tenha curtido essa aula. Se ficou alguma dúvida, não esquece de me mandar. Me mande suas perguntas em todas as redes sociais. Você vai conseguir me encontrar como Vitor, ele é o linkar em todas elas.
+
+**[09:27]** Manda lá, eu vou ficar mega feliz de te responder. Eu vou ficando por aqui e eu vejo você na próxima. Até mais.
+
+---
+
+← [Header Hook](../m01-introducao/f331-m01-a12-header-hook.md) · [Header Modular 2](../m01-introducao/f331-m01-a14-header-modular-2.md) →

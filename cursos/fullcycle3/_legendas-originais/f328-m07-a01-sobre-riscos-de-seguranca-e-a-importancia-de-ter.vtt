@@ -1,0 +1,358 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Salve das belezas, continuamos essa saga aqui no CodeFlix,
+
+2
+00:00:03.440 --> 00:00:04.800
+nossa diminuição do catálogo.
+
+3
+00:00:04.840 --> 00:00:08.000
+Agora nós iniciamos um capítulo bem legal,
+
+4
+00:00:08.040 --> 00:00:12.000
+ele vai dar uma visão sobre como que as coisas funcionam
+
+5
+00:00:12.040 --> 00:00:14.000
+por debaixo dos panos aqui na autenticação,
+
+6
+00:00:14.040 --> 00:00:17.000
+que nem tudo é tão perfeito quanto parece.
+
+7
+00:00:17.040 --> 00:00:22.800
+O mundo real, ele vai envolver uma série de riscos
+
+8
+00:00:22.840 --> 00:00:27.500
+e a gente precisa estudar e entender essa base
+
+9
+00:00:27.500 --> 00:00:31.300
+como a gente está entendendo para saber das consequências,
+
+10
+00:00:31.340 --> 00:00:35.200
+saber dos riscos que envolvem trabalhar com a autenticação.
+
+11
+00:00:35.240 --> 00:00:39.000
+A gente precisa sempre lembrar daquela máxima
+
+12
+00:00:39.040 --> 00:00:41.500
+que não existe nada 100% seguro.
+
+13
+00:00:41.540 --> 00:00:45.500
+Nem HTTPS, nem qualquer outra coisa que você vai imaginar
+
+14
+00:00:45.540 --> 00:00:47.300
+é 100% seguro.
+
+15
+00:00:47.340 --> 00:00:50.800
+É no momento seguro até que alguém consiga arrumar
+
+16
+00:00:50.840 --> 00:00:53.300
+uma forma de fazer um ataque.
+
+17
+00:00:53.340 --> 00:00:56.100
+E a gente vai ver, nesse capítulo aqui,
+
+18
+00:00:56.100 --> 00:00:59.760
+os riscos que envolvem o Authorization Code
+
+19
+00:00:59.800 --> 00:01:03.100
+da forma que nós estamos trabalhando com ele.
+
+20
+00:01:03.140 --> 00:01:07.000
+Aquela forma que nós estamos trabalhando
+
+21
+00:01:07.040 --> 00:01:11.000
+seria muito recomendado para um ambiente muito seguro
+
+22
+00:01:11.040 --> 00:01:16.200
+ou que não envolve muitos riscos para a sua aplicação.
+
+23
+00:01:16.240 --> 00:01:20.900
+Se acontecer alguma vulnerabilidade de autenticação,
+
+24
+00:01:20.940 --> 00:01:23.700
+isso não vai ser uma catástrofe.
+
+25
+00:01:23.740 --> 00:01:25.660
+Mas daquela forma que a gente está trabalhando ali
+
+26
+00:01:25.660 --> 00:01:30.760
+envolve várias brechas que atacantes vão poder utilizar
+
+27
+00:01:30.800 --> 00:01:34.460
+ou para poder pegar o acesso do usuário
+
+28
+00:01:34.500 --> 00:01:38.960
+ou para poder fazer, inclusive, o usuário logar num client
+
+29
+00:01:39.000 --> 00:01:40.960
+que não era o client que ele devia logar.
+
+30
+00:01:41.000 --> 00:01:45.260
+Enfim, a gente vai ver isso aqui durante o capítulo.
+
+31
+00:01:45.300 --> 00:01:49.800
+Então, essa aula aqui serve como uma introdução
+
+32
+00:01:49.820 --> 00:01:51.860
+para o que a gente vai ver no final das contas,
+
+33
+00:01:51.900 --> 00:01:55.020
+que é focado no Authorization Code.
+
+34
+00:01:55.020 --> 00:01:57.420
+Mas o que eu recomendo aqui é que você,
+
+35
+00:01:57.460 --> 00:02:02.460
+na hora de implementar esses fluxos de autenticação,
+
+36
+00:02:02.480 --> 00:02:04.820
+autorização do OAuth,
+
+37
+00:02:04.860 --> 00:02:07.360
+no mínimo, pegue ali a documentação do QCLO,
+
+38
+00:02:07.380 --> 00:02:10.020
+que é a documentação lá bem vasta,
+
+39
+00:02:10.060 --> 00:02:13.420
+fala, inclusive, de vários riscos de segurança
+
+40
+00:02:13.460 --> 00:02:14.960
+que você tem que se tocar.
+
+41
+00:02:14.980 --> 00:02:18.680
+E também recomendo aqui a RFC 6749,
+
+42
+00:02:19.680 --> 00:02:25.940
+que fala, justamente, sobre a implementação do OAuth 2.
+
+43
+00:02:25.980 --> 00:02:27.840
+Então, aqui no índice, aqui abaixo,
+
+44
+00:02:27.880 --> 00:02:30.020
+nós temos o Authorization Code.
+
+45
+00:02:32.720 --> 00:02:38.180
+E aí, a gente tem outros documentos aqui falando.
+
+46
+00:02:38.220 --> 00:02:40.880
+Tudo o que a gente vai ver aqui nesse capítulo
+
+47
+00:02:40.920 --> 00:02:43.620
+está descrito nessa RFC
+
+48
+00:02:43.640 --> 00:02:46.580
+e também lá na documentação do QCLO.
+
+49
+00:02:47.180 --> 00:02:49.920
+Aqui, eu trago uma provocação.
+
+50
+00:02:49.940 --> 00:02:54.240
+Muitas vezes, a gente utiliza muitas coisas
+
+51
+00:02:54.280 --> 00:02:56.080
+sem saber ali os fundamentos
+
+52
+00:02:56.120 --> 00:02:58.720
+ou não querendo entender detalhes.
+
+53
+00:02:58.740 --> 00:03:02.440
+Vou dar um exemplo, fazer uma analogia
+
+54
+00:03:02.480 --> 00:03:04.380
+de uma coisa que a gente não se preocupa muito
+
+55
+00:03:04.420 --> 00:03:05.120
+e não tem que se preocupar,
+
+56
+00:03:05.140 --> 00:03:07.380
+porque a gente não é especialista nisso.
+
+57
+00:03:07.420 --> 00:03:09.120
+Estou dirigindo um carro.
+
+58
+00:03:09.140 --> 00:03:11.980
+Você sabe, você sabe me falar
+
+59
+00:03:12.020 --> 00:03:15.620
+como funciona o motor por debaixo dos panos e os detalhes?
+
+60
+00:03:15.620 --> 00:03:18.320
+Não. A gente, como usuário do carro,
+
+61
+00:03:18.360 --> 00:03:21.520
+não precisa saber desses detalhes.
+
+62
+00:03:21.560 --> 00:03:24.520
+A gente vai começar a se preocupar com esses detalhes
+
+63
+00:03:24.560 --> 00:03:26.420
+quando o carro não funciona,
+
+64
+00:03:26.460 --> 00:03:29.720
+então abre lá o motor, verifica alguma coisa.
+
+65
+00:03:29.760 --> 00:03:32.520
+Mas você, como mecânico,
+
+66
+00:03:32.560 --> 00:03:35.520
+mecânico que não é da parte elétrica,
+
+67
+00:03:35.560 --> 00:03:38.020
+ali da parte mecânica mesmo,
+
+68
+00:03:38.060 --> 00:03:41.120
+você vai precisar saber dos detalhes do motor.
+
+69
+00:03:41.160 --> 00:03:42.480
+Essa é a analogia que eu estou fazendo.
+
+70
+00:03:42.480 --> 00:03:47.040
+Então, o usuário, ele não tem a responsabilidade
+
+71
+00:03:47.080 --> 00:03:48.380
+de saber desses riscos aqui,
+
+72
+00:03:48.420 --> 00:03:50.180
+mas você, como profissional,
+
+73
+00:03:50.220 --> 00:03:51.580
+está trabalhando com a aplicação,
+
+74
+00:03:51.620 --> 00:03:56.420
+você tem que saber, pelo menos, os riscos básicos.
+
+75
+00:03:56.440 --> 00:03:59.280
+Então, isso exige da gente essa leitura.
+
+76
+00:03:59.320 --> 00:04:00.640
+Então, a provocação, muitas vezes,
+
+77
+00:04:00.680 --> 00:04:03.240
+a gente vai usando as coisas no automático,
+
+78
+00:04:03.280 --> 00:04:07.440
+pega ali a biblioteca e acredita que está tudo ok
+
+79
+00:04:07.480 --> 00:04:08.820
+até você sofrer um ataque,
+
+80
+00:04:08.840 --> 00:04:11.320
+até acontecer alguma coisa que você não esperava.
+
+81
+00:04:11.380 --> 00:04:14.920
+Então, aí sim que você vai precisar correr atrás,
+
+82
+00:04:14.960 --> 00:04:16.760
+estudar e etc.
+
+83
+00:04:16.780 --> 00:04:20.820
+Então, vamos começar aqui uma nova saga,
+
+84
+00:04:20.860 --> 00:04:25.060
+a gente vai corrigir os riscos de segurança
+
+85
+00:04:25.080 --> 00:04:27.560
+do Authorization Code
+
+86
+00:04:27.580 --> 00:04:32.180
+para ter esse padrão de forma mais segura
+
+87
+00:04:32.220 --> 00:04:33.820
+para poder ser implementado.
+
+88
+00:04:33.860 --> 00:04:36.120
+Então, vamos seguir na nossa saga, é isso aí.
+
+89
+00:04:36.160 --> 00:04:37.160
+E até a próxima.
+

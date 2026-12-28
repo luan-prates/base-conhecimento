@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.680
+Fala pessoal, como é que vocês estão? Eu espero que vocês estejam muito bem, eu estou muito bem.
+
+2
+00:00:04.680 --> 00:00:07.680
+Sejam muito bem-vindos, sejam muito bem-vindas a mais uma das nossas aulas.
+
+3
+00:00:07.680 --> 00:00:12.480
+Galera, a gente vai dar continuidade aqui no nosso módulo de autenticação, agora na segunda aula,
+
+4
+00:00:12.480 --> 00:00:18.760
+onde a gente vai, de fato, fazer a conexão entre o Key Cloak, o servidor que a gente criou de autenticação,
+
+5
+00:00:18.760 --> 00:00:24.920
+e o nosso front-end. Então, a gente vai fazer passo a passo aqui e integrar com o Redux Toolkit, tá certo?
+
+6
+00:00:24.920 --> 00:00:30.760
+Então, esse passo é muito importante porque ele define a configuração básica, né, que a gente vai fazer aqui
+
+7
+00:00:30.760 --> 00:00:36.200
+do nosso Key Cloak, que ele vai servir como o Authentic Provider da nossa aplicação inteira, né.
+
+8
+00:00:36.200 --> 00:00:41.520
+Então, esse primeiro passo ele vai definir como é que a gente vai seguir com todos os próximos passos.
+
+9
+00:00:41.520 --> 00:00:46.480
+Então, é muito importante que você preste atenção, você não pule essa aula, porque essa aula é muito importante, beleza?
+
+10
+00:00:46.480 --> 00:00:50.360
+Então, vem aqui comigo que eu quero explicar umas coisas pra vocês.
+
+11
+00:00:50.360 --> 00:00:57.120
+Olha só, primeira coisa, a gente vai estar utilizando a biblioteca oficial do Key Cloak, né, que é o Key Cloak JS.
+
+12
+00:00:57.120 --> 00:01:00.840
+Então, aqui no npm, a gente vem aqui, olha, ele já está apontando pra documentação, bonitinho,
+
+13
+00:01:00.840 --> 00:01:06.760
+documentação que a gente já sabe, ele tem um JavaScript Adapter, né, e aí, a vantagem dele aqui
+
+14
+00:01:07.800 --> 00:01:14.880
+é justamente porque a gente sempre está aqui pegando as últimas versões, né, então ele te dá uma ideia de como trabalhar
+
+15
+00:01:14.880 --> 00:01:17.800
+com o Key Cloak no JavaScript, tá? Inicial.
+
+16
+00:01:17.920 --> 00:01:23.360
+E por que isso é importante? Porque existiam outras bibliotecas antes, tá, que a gente poderia estar utilizando,
+
+17
+00:01:23.360 --> 00:01:27.760
+só que essas bibliotecas não estão mais sendo suportadas, então a gente vai criar o nosso próprio Adapter,
+
+18
+00:01:27.760 --> 00:01:34.400
+o nosso próprio Adapter de autenticação utilizando o Key Cloak pra gerenciar a nossa aplicação com o React.
+
+19
+00:01:34.400 --> 00:01:38.720
+Então, primeiro passo, a gente vai instalar, eu já estou com ele instalado aqui, eu vou pular essa parte,
+
+20
+00:01:38.720 --> 00:01:43.760
+mas se você não tiver, só vem aqui instalar com o npm ou o yarn, tá?
+
+21
+00:01:43.760 --> 00:01:51.400
+E só lembrando, se você quiser rodar a imagem do Docker, né, essa imagem aqui, ela é pra um processador ARM64,
+
+22
+00:01:51.400 --> 00:01:56.880
+mas como eu falei, se você for no Google, você consegue achar outras imagens que rodem no seu processador,
+
+23
+00:01:56.880 --> 00:02:02.880
+se você tiver um processador Intel, né, no caso eu estou rodando aqui no Mac com o M1, por isso que eu estou usando essa imagem,
+
+24
+00:02:02.880 --> 00:02:07.600
+mas fique livre pra usar qualquer outra imagem com o Key Cloak, né, o mais importante é que o nosso console,
+
+25
+00:02:07.600 --> 00:02:13.840
+o nosso painel administrativo esteja rodando, e aí a gente está rodando esse comando aqui, o docker run,
+
+26
+00:02:13.840 --> 00:02:18.960
+pra acertar a porta, o usuário e a senha, e com isso, só lembrando que a gente fez na aula passada,
+
+27
+00:02:18.960 --> 00:02:24.040
+a gente criou o nosso Realm, a gente criou os nossos Clients e o nosso User,
+
+28
+00:02:24.040 --> 00:02:28.960
+então tem um usuário aqui chamado Vitor, né, que ele vai ser o usuário da nossa aplicação, beleza?
+
+29
+00:02:28.960 --> 00:02:35.480
+Então, vamos aqui no nosso VS Code, olha só, a primeira coisa que a gente vai fazer é criar um arquivo chamado
+
+30
+00:02:35.480 --> 00:02:43.400
+KeyCloakConfig.ts, na raiz do nosso projeto aqui, dentro de src, né, a gente vai criar,
+
+31
+00:02:43.400 --> 00:02:47.280
+e aqui a gente vai setar algumas coisas bem básicas, mas super importantes.
+
+32
+00:02:47.280 --> 00:02:53.240
+Primeira delas, a gente tem que fazer um import do Key Cloak, então a primeira coisa que eu vou fazer é importar o Key Cloak.js
+
+33
+00:02:53.240 --> 00:03:00.320
+do Key Cloak, e logo em seguida, e logo em seguida, a gente vem aqui e vai criar um arquivo de configuração,
+
+34
+00:03:00.320 --> 00:03:05.880
+então eu vou ter aqui o meu Key Cloak config, e dentro dele a gente vai ter três coisas super importantes.
+
+35
+00:03:05.880 --> 00:03:12.920
+A primeira delas é a nossa URL. No meu caso, o meu servidor está apontando aqui para a URL 8080, né,
+
+36
+00:03:12.920 --> 00:03:18.840
+no meu localhost, então essa URL aqui a gente vai colocar aqui no meu URL.
+
+37
+00:03:18.840 --> 00:03:25.360
+O barra alt é para ele saber, né, da parte da autenticação, então aqui eu vou dar o caminho do meu servidor
+
+38
+00:03:25.360 --> 00:03:31.080
+na porta na qual ele está instalado. Se você estiver colocando isso em produção, tá, muito importante,
+
+39
+00:03:31.080 --> 00:03:37.920
+preste atenção, muito importante nesse ponto agora, que a gente vai... isso aqui seria muito melhor numa variável de ambiente.
+
+40
+00:03:37.920 --> 00:03:43.920
+A gente pode até colocar em uma aula futura, mas caso você já queira adiantar, é importante que essa configuração
+
+41
+00:03:43.920 --> 00:03:51.240
+venha no variável de ambiente para que quando você subir o seu servidor, ele esteja apontando para o URL do seu servidor Key Cloak
+
+42
+00:03:51.240 --> 00:03:57.120
+correto, tá, então isso aqui é só porque a gente está testando no nosso ambiente de desenvolvimento,
+
+43
+00:03:57.120 --> 00:04:05.720
+então eu vou fazer o localhost 8080 barra alt porque está tudo local. Eu não tenho nenhum servidor feito deploy ainda
+
+44
+00:04:05.720 --> 00:04:11.000
+e a gente não vai precisar disso agora. O segundo parâmetro é o nosso Realm.
+
+45
+00:04:11.000 --> 00:04:15.360
+Então a gente tem aqui o Realm Master, é o que já vem configurado no Key Cloak.
+
+46
+00:04:15.360 --> 00:04:21.680
+Esse não é o que a gente vai estar utilizando, a gente tem um Realm chamado React-Alpha, tá, que nós criamos, né,
+
+47
+00:04:21.680 --> 00:04:26.880
+se você está com dúvidas sobre isso, a gente tem dois, olha só, a gente tem aqui os nossos Realms e aqui dentro de Realm
+
+48
+00:04:26.880 --> 00:04:34.720
+eu criei o nome dele aqui, React-Alpha, e esse nome que a gente vai vir aqui e vai colocar no Realm que vai ser a,
+
+49
+00:04:34.720 --> 00:04:40.120
+mais ou menos ali, quais são a área de usuários que a gente vai estar dando suporte. Então dentro desse React-Alpha
+
+50
+00:04:40.120 --> 00:04:46.240
+a gente pode ter vários usuários, né, como a gente pode ter vários outros Realms também para outras aplicações,
+
+51
+00:04:46.240 --> 00:04:54.560
+é importante saber que não é recomendado nunca que a gente coloque aqui na Master, porque a Master é para servir como o nosso Realm Master,
+
+52
+00:04:54.560 --> 00:05:01.680
+né, que só administradores com nível mais alto deveriam ter acesso, porque se caso tiver algum problema com autenticação
+
+53
+00:05:01.680 --> 00:05:07.200
+eles podem controlar o resto das aplicações, beleza? Continuando aqui, por último a gente tem o nosso Client ID,
+
+54
+00:05:07.240 --> 00:05:11.680
+que eu deixei muito simples para a gente, eu facilitei, coloquei também React-Alpha, tá?
+
+55
+00:05:11.680 --> 00:05:18.640
+Esse Client ID também vem aqui do Key Cloak dos nossos Clients, né, então eu criei um Client aqui chamado React-Alpha,
+
+56
+00:05:18.640 --> 00:05:26.680
+mas você pode criar o nome que você quiser, você tem aqui as propriedades dele, a mais importante sendo a URL na qual a gente vai estar aqui
+
+57
+00:05:26.680 --> 00:05:32.160
+fazendo os nossos requisições, né, que é o meu localhost 3001, é a porta que eu estou rodando a minha aplicação,
+
+58
+00:05:32.160 --> 00:05:39.120
+então se você estiver rodando a sua aplicação em outra porta, favor, atualizar de acordo com a porta que a sua aplicação está rodando, tá?
+
+59
+00:05:39.120 --> 00:05:46.360
+Por isso que é muito importante a gente ter variáveis de ambientes, né, e como isso aqui, a ideia aqui no final, a gente tem um Docker Container
+
+60
+00:05:46.360 --> 00:05:54.960
+tanto para a aplicação do FrontEnd como para o nosso servidor de Key Cloak, é importante que a gente configure todas essas URLs via variáveis de ambientes, tá?
+
+61
+00:05:54.960 --> 00:06:03.480
+Só lembrando mais uma vez. Dito isso, a única coisa que está faltando a gente fazer é exportar uma instância agora do nosso Key Cloak,
+
+62
+00:06:03.480 --> 00:06:13.720
+então vamos criar uma, vamos dar um export, e dentro desse export a gente vai ter o const Key Cloak, e esse Key Cloak ele vai, a gente vai dar um new, né,
+
+63
+00:06:13.720 --> 00:06:17.920
+na verdade, um new Key Cloak, passando o nosso Key Cloak config.
+
+64
+00:06:17.920 --> 00:06:27.760
+Essa instância aqui, ele é um singleton que vai ser utilizado dentro da nossa aplicação, que vai servir para que a gente acesse os métodos do Key Cloak, né,
+
+65
+00:06:27.760 --> 00:06:36.360
+a gente pode até vir aqui, ó, e dar um Key Cloak init, por exemplo, eu posso vir aqui e mostrar tudo o que tem dentro dele, né, o token expired,
+
+66
+00:06:36.360 --> 00:06:45.040
+loadUserInfo, loadUserProfile, login, logout, então, o logout erro, então todos os métodos, né, de autentificação,
+
+67
+00:06:45.040 --> 00:06:56.000
+de quando o nosso token expirar, puxar os dados do usuário, fazer login, fazer logout, lidar com exceções, tudo já está dentro desse nosso objeto Key Cloak aqui,
+
+68
+00:06:56.000 --> 00:07:01.840
+nessa nossa variável, e dentro dela agora a gente está propriamente tipado, né, você pode ver aqui que o tipo dele é Key Cloak,
+
+69
+00:07:01.840 --> 00:07:09.120
+se você quiser entrar aqui e saber todas as configurações que a gente pode estar passando, fica à vontade, tá, mas o mais importante é que a gente vai usar de forma pragmática
+
+70
+00:07:09.120 --> 00:07:18.400
+esse objeto agora dentro da nossa aplicação para que a gente possa configurar todas as nossas ações de login e logout, beleza?
+
+71
+00:07:18.400 --> 00:07:26.240
+Então é isso, galera, super simples, tá, mas mega importante esse primeiro passo, então eu vou ficando por aqui, eu espero que você tenha curtido essa aula,
+
+72
+00:07:26.240 --> 00:07:35.680
+me manda um feedback se você está curtindo, se essa aula está ficando legal, a ideia é que a gente vá adicionando sempre mais e mais nessa parte de autenticação,
+
+73
+00:07:35.680 --> 00:07:41.840
+tá bom? Então se ficou alguma dúvida, não deixe de mandar nos fóruns, me adicione em todas as redes sociais, Vitor, ele vai linkar em todas elas,
+
+74
+00:07:41.840 --> 00:07:44.880
+eu vou ficando por aqui e eu vejo você no próximo, até mais!
+

@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.500
+Olá, sejam bem-vindos a mais uma aula.
+
+2
+00:00:02.500 --> 00:00:08.500
+E na aula de hoje a gente vai começar o TDD, os testes do último método do nosso Gateway, que é o FindAll.
+
+3
+00:00:08.500 --> 00:00:13.500
+Eu deixei esse por último porque ele requer uma atenção especial, ele vai precisar de mais testes
+
+4
+00:00:13.500 --> 00:00:19.500
+porque ele envolve paginação, ordenação, a parte de busca por termos, por critérios.
+
+5
+00:00:19.500 --> 00:00:25.500
+Então, ele é um testezinho um pouco mais avançado, a gente vai aprender sobre o Specification do Java,
+
+6
+00:00:25.500 --> 00:00:30.500
+o melhor do Spring Data, e tem bastante coisa para aprender, então bora pôr a mão na massa.
+
+7
+00:00:30.500 --> 00:00:38.500
+Vamos abrir aqui o nosso Project, vamos vir aqui para Test Java CategoryMySQLGateway.
+
+8
+00:00:38.500 --> 00:00:43.500
+Esse cara, a gente tem todos os outros metodozinhos aqui que a gente já andou testando,
+
+9
+00:00:43.500 --> 00:00:59.500
+e a gente vai criar um novo cara aqui que é o public void givenPrepersistedCategories
+
+10
+00:00:59.500 --> 00:01:12.500
+when calls findAll should return paginated
+
+11
+00:01:12.500 --> 00:01:22.500
+Beleza, então esse cara aqui, teste, a gente já pode até criar um outro, então
+
+12
+00:01:22.500 --> 00:01:35.500
+givenEmptyDatabase ou EmptyCategoriesTable
+
+13
+00:01:35.500 --> 00:01:43.500
+vazio when calls findAll should return EmptyPage
+
+14
+00:01:43.500 --> 00:01:49.500
+Então basicamente, um teste para garantir que se não tiver nada ele vai retornar vazio, e a gente pode
+
+15
+00:01:49.500 --> 00:01:58.500
+ter um outro teste ainda que é givenPrepersisted, que é fazer a busca paginada e seguir a paginação
+
+16
+00:01:58.500 --> 00:02:13.500
+givenFollowPagination when calls findAll with page1 should return paginated
+
+17
+00:02:13.500 --> 00:02:18.500
+Então basicamente, aqui a gente vai passar mais páginas.
+
+18
+00:02:18.500 --> 00:02:25.500
+Então vamos começar com esse aqui, que seria o básico, a gente vai começar pelos expecteds
+
+19
+00:02:25.500 --> 00:02:33.500
+finalVar expectedPage, que vai ser 0, a gente vai usar esse cara já já
+
+20
+00:02:33.500 --> 00:02:42.500
+finalVar perPage, que esse cara aqui, a gente vai fazer uma busca passando um size, passando uma quantidade
+
+21
+00:02:42.500 --> 00:02:46.500
+de páginas equivalente a 1 para ser mais fácil na hora do teste
+
+22
+00:02:46.500 --> 00:02:59.500
+finalVar total, vamos criar 3 categorias pré persistidas e finalVar expectedItemsCount
+
+23
+00:02:59.500 --> 00:03:08.500
+que vai ser igual ao perPage, esse cara aqui a gente até pode utilizar o perPage, a gente não precisa dele
+
+24
+00:03:08.500 --> 00:03:19.500
+Vamos lá, vamos criar então aqui as nossas categorias, NewCategory, Filmes, eu vou criar aqui a descrição como Nulo
+
+25
+00:03:20.500 --> 00:03:31.500
+Não tem problema, então é Filmes, como a gente vai trabalhar com mais de uma, vamos dar o nome aqui do que ela realmente é
+
+26
+00:03:31.500 --> 00:03:43.500
+e essa aqui é a categoria Filmes, vou duplicar 3 vezes aqui, então a gente vai criar aqui agora Séries e Documentários
+
+27
+00:03:44.500 --> 00:03:55.500
+aqui vai ser Séries e aqui vai ser Documentários, beleza, agora o que a gente vai fazer, vamos fazer um assert
+
+28
+00:03:55.500 --> 00:04:08.500
+equals 0 repository.count, então vamos contar que não tem nada persistido, agora a gente vai usar o nosso repositório
+
+29
+00:04:08.500 --> 00:04:21.500
+para salvar todas essas entidades aqui, ponto, passando, cadê, Filmes, então categoria JPA Entity Prono Filmes
+
+30
+00:04:22.500 --> 00:04:37.500
+Séries e Documentários, Documentários, beleza, então agora a gente tem 3 caras persistidos, a gente até pode usar aqui 3, beleza
+
+31
+00:04:38.500 --> 00:04:49.500
+agora a gente vai de fato chamar o nosso Gateway, FindJol, e ele recebe um Query, um Record de Query, o parâmetro de entrada
+
+32
+00:04:49.500 --> 00:05:02.500
+que é o NewCategorySearchQuery, FinalVarQuery, e aí aqui ele recebe alguns parâmetros, que é basicamente
+
+33
+00:05:02.500 --> 00:05:17.500
+Page, PerPage, Terms, Sort e Direction, então vamos lá, Page 0, PerPage 1, Terms eu vou deixar vazio, Sort eu vou deixar como Name
+
+34
+00:05:17.500 --> 00:05:29.500
+e Direction Ask, então deveria vir Documentários, depois Filmes, depois Séries, beleza, vamos assinalar para uma variável
+
+35
+00:05:29.500 --> 00:05:39.500
+FinalVarActualResult, e aí a gente vai começar a fazer os nossos Assertions aqui, então Assertions, Assert equals
+
+36
+00:05:39.500 --> 00:05:58.500
+ExpectedPage, igual a ActualResult, CurrentPage, Expected, PerPage, que é o Size se não me engano, ou não, PerPage, PerPage, beleza
+
+37
+00:05:58.500 --> 00:06:09.500
+Próximo, ExpectedTotal, e aqui a gente vai usar o Total, então vai ser 3, porque a gente tem 3 caras no banco sendo paginados
+
+38
+00:06:09.500 --> 00:06:28.500
+ExpectedPerPage vai ser igual ao Items.Size, e aí sim a gente agora vai fazer o Assert, o primeiro cara por nome é o Documentário, então Documentários.GetID
+
+39
+00:06:28.500 --> 00:06:46.500
+deveria ser equivalente ao Items.Get0.GetID, que é o, a gente fez uma paginação, estamos na Página 0, Página 0, PerPage, eu só quero um cara
+
+40
+00:06:46.500 --> 00:06:56.500
+e o primeiro cara como é a Sorting por Name e Ask, ele vai ser o último cara persistido que é o Documentário, D vem antes de F que vem antes de S
+
+41
+00:06:57.500 --> 00:07:09.500
+Ok, pra esse teste é isso, agora vamos partir para o próximo teste, vamos fazer aqui o testezinho que é EmptyCategoriesTable, então a gente não vai persistir absolutamente nada
+
+42
+00:07:09.500 --> 00:07:28.500
+ele vai ser diferente nesse sentido, e aqui agora, opa, deixa só voltar esses caras, esses caras são importantes, ExpectedPage, PerPage, 1, e aí aqui Total 0, então basicamente isso
+
+43
+00:07:28.500 --> 00:07:42.500
+e agora a gente vai copiar isso aqui de novo, vamos colar aqui embaixo, só que agora a gente vai seguir a paginação, então vamos lá, aqui é igual aquele teste que a gente copiou
+
+44
+00:07:42.500 --> 00:07:57.500
+então temos as 3 categorias aqui, a gente vai continuar buscando 1 único por página, a primeira Página 0, depois o total de 3, então esse aqui é o equivalente a Página 0, agora a gente vai refazer esta query
+
+45
+00:07:57.500 --> 00:08:12.500
+eu vou copiar aqui embaixo, Page 1, vou colar aqui, deixa eu só tirar o final daqui, a gente vai reutilizar essas variáveis mesmo, não tem problema, e aqui a gente tira esses dois caras
+
+46
+00:08:12.500 --> 00:08:30.500
+então, para este cara, o Page vai ser 1, o PerPage continua a mesma coisa, o Termo continua a mesma coisa, beleza, aqui a gente vai ter este cara vai mudar, então o ExpectedPage vai ser um novo valor
+
+47
+00:08:30.500 --> 00:08:50.500
+aqui, ExpectedPage agora é igual a 1, vamos tirar aqui o Var, ExpectedPage agora é igual a 1, o PerPage continua a mesma coisa, o Total continua a mesma coisa, esse continua o mesmo, e agora ele não é mais o documentário, agora ele é o Filmes, porque a gente buscou a primeira página
+
+48
+00:08:51.500 --> 00:09:06.500
+vamos agora buscar a Página 2, então Page 2, continua a mesma coisa, e aqui agora a gente muda, ele é o Séries, foi de bola
+
+49
+00:09:06.500 --> 00:09:26.500
+agora vamos fazer o último teste, que é o seguinte, o teste fazendo o filtro pertinente, então Given, Preper, Sys, Categories, When, Calls, Find, Draw, End, Doc as Terms, então a gente vai filtrar por Doc
+
+50
+00:09:27.500 --> 00:09:53.500
+então vamos lá, ExpectedPage, esses caras não mudam, a persistência não muda nada, o que vai mudar é aqui, Terms, a gente vai usar Doc, e a gente vai esperar que ele retorne agora, o Total seja 1 só, porque Filmes e Séries não tem Doc no nome, então só vai filtrar por aquilo que tem Doc no nome e só tem 1, então o ExpectedTotal agora é 1
+
+51
+00:09:54.500 --> 00:10:16.500
+e ele vai retornar esse cara pra gente, e vamos fazer o seguinte, ExpectedDocAsTerm, When, Doc, WhenCalls, FindAll, End, Terms, Matches, Category, Name
+
+52
+00:10:16.500 --> 00:10:45.500
+e aí a gente vai criar um outro teste, então é o seguinte, esse primeiro teste, ele deu o Match no nome da categoria, agora a gente vai fazer um Match dando MatchesCategoryDescription, Description, como um outro termo aqui que seria End, MaisAssistida
+
+53
+00:10:46.500 --> 00:11:10.500
+agora a gente vai fazer um Match pela Description, então aqui, Filmes, a categoria MaisAssistida, aqui Séries, uma categoria Assistida, e Documentários, a categoria MenosAssistida
+
+54
+00:11:11.500 --> 00:11:29.500
+então a gente vai filtrar por MaisAssistida, e vai devolver o Filmes, então vamos lá aqui no Terms, MaisAssistida, e ele vai devolver o Filmes, porque é o único que vai dar Match com ele
+
+55
+00:11:29.500 --> 00:11:44.500
+inclusive, já vamos fazer até um outro teste junto, que é colocar tudo em Maiúsculo, Assistida, e ele vai trazer esse cara aqui que está em Minúsculo, o ideal é que ele converte o cara pra Maiúsculo e traga porque fez o Match
+
+56
+00:11:44.500 --> 00:12:08.500
+Beleza? Bom, é isso, vamos rodar aqui os nossos testes, esses testes vão falhar, e a gente vai criar a implementação agora na próxima aula, vamos ver eles falhando, e os nossos testezinhos falharam, todos os pertinentes ao FindAll
+
+57
+00:12:08.500 --> 00:12:12.500
+Então é isso, vejo vocês na próxima aula
+

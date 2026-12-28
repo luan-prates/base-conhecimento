@@ -79,3 +79,7 @@ Mais 30 aulas: use a busca.
 **Comece por estas:**
 
 - [Offset Tracking - Teoria](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a14-offset-tracking-teoria.md) — RabbitMQ, 17:13, 5 menções
+
+## Full Cycle 3.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

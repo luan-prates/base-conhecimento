@@ -1,0 +1,206 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.120
+Olá pessoal, tudo bem? Então, na última aula a gente fez o nosso, iniciou o nosso
+
+2
+00:00:06.120 --> 00:00:11.360
+KeyCode Client e Provider Client, agora tá na hora de a gente fazer um testezinho pra ele, né?
+
+3
+00:00:11.360 --> 00:00:19.000
+Então vamos lá, extends abstract restClientTest, vamos ver como é que tá o nosso restClientTest
+
+4
+00:00:19.000 --> 00:00:38.120
+o arimoc, objfMapper, beleza, então public void givenValidPatterns, when calls createUser
+
+5
+00:00:38.120 --> 00:00:53.120
+shouldReturnUserId, bacaninha, então given, when, then, pro given a gente precisa basicamente de um user, né?
+
+6
+00:00:54.120 --> 00:01:11.120
+newUser aqui, então a gente vai ter um newAccountId, acesse123, var expectedAccountId,
+
+7
+00:01:11.120 --> 00:01:21.120
+expectedAccountId, que é mais o que a gente precisa, deixa eu até colocar aqui na lateral, então a gente precisa da
+
+8
+00:01:21.120 --> 00:01:41.120
+PasswordId, name, e-mail e password, então expectedName, newName, john, dou, var expectedEmail,
+
+9
+00:01:41.120 --> 00:01:56.120
+newEmail, john, arroba, dou, ponto, com, e var expectedPassword igual a 123, então expected,
+
+10
+00:01:56.120 --> 00:02:08.120
+expected, expected, var, user, beleza, aí a gente também tem, vamos ter que injetar
+
+11
+00:02:08.120 --> 00:02:20.120
+aqui o nosso private, que colou, que identityProviderClient, afirmClient, autolighted, aí a gente vai chamar
+
+12
+00:02:20.120 --> 00:02:40.120
+basicamente o nosso disco, a gente createUser, var actualResponse, o response é um userId, então a gente pode acertar
+
+13
+00:02:40.120 --> 00:02:59.120
+o que a gente está esperando aqui, expectedUserId, newUserId igual a user123, a gente vai retornar isso aqui, beleza,
+
+14
+00:03:00.120 --> 00:03:17.120
+e aí para fazer isso funcionar, na verdade, a gente precisa dos nossos stubs, então, wiremoc.stubform, vou até importar ele aqui,
+
+15
+00:03:17.120 --> 00:03:38.120
+wiremoc.stubform, basicamente a gente vai ter um post, url, equal to, barra admin, barra realms, barra test, barra users,
+
+16
+00:03:38.120 --> 00:03:53.120
+eu tenho quase certeza que é isso, a gente nem configurou aqui o timeout especial, mas eu acho que é isso, barra realms e teste, boa,
+
+17
+00:03:53.120 --> 00:04:20.120
+ponto, withHeader, autorization, matching, matching não, vamos ver se a gente tem um, withHeader, stringValuePattern,
+
+18
+00:04:23.120 --> 00:04:46.120
+empty, deixa a gente verificar isso aqui, um post para esse cara, ponto, willReturn, aResponse, ponto,
+
+19
+00:04:46.120 --> 00:05:09.120
+withResponseBody, que vai ser basicamente, a gente pode criar aqui um JSON, não, na verdade, como este é um caso de sucesso, ele não tem body,
+
+20
+00:05:09.120 --> 00:05:26.120
+ponto, withHeader, location, deixa eu até pegar o mesmo location que tem ali, createUser, que a gente já fez, vamos fazer aqui assim,
+
+21
+00:05:26.120 --> 00:05:50.120
+vamos pegar um real aqui, um relocation, isso aqui, test, e por enquanto é isso, então vamos rodar o nosso teste,
+
+22
+00:05:50.120 --> 00:06:02.120
+e o nosso teste falhou, claro, porque eu esqueci de injetar o private getCountPredentions,
+
+23
+00:06:02.120 --> 00:06:31.120
+SpyBeam, e que a gente precisa no quinto, ponto, do return, token, when, isso aqui, ponto, retrieve,
+
+24
+00:06:33.120 --> 00:06:52.120
+e esse cara, expectedAuthorization, beleza, então vamos rodar de novo,
+
+25
+00:06:52.120 --> 00:07:14.120
+ai eu erro no postRequest, endOfReachedByReading, será que é porque aResponse, será que é porque tem que especificar um body aqui?
+
+26
+00:07:22.120 --> 00:07:40.120
+vamos ver, exchange, retrieve,
+
+27
+00:07:40.120 --> 00:07:58.120
+tá bom, tá usando um HTTP2 connection, entendi o problema aqui, a gente vai precisar fazer um pequeno ajuste ali no restClientConfig,
+
+28
+00:07:58.120 --> 00:08:18.120
+porque aqui, a gente precisa especificar pra ele, .client, jdbcClient, ah, ele recebe um HTTPClient, tá vendo, e aqui quando não recebe, ele cria um novo,
+
+29
+00:08:18.120 --> 00:08:38.120
+e ai durante o processo de criação, ele acha que em algum momento ele tá pegando um HTTP2, e o AirMock, principalmente, não suporta isso, ponto, newBuilder, ponto, version, version1, ponto, build,
+
+30
+00:08:38.120 --> 00:09:04.120
+vamos fazer o teste, vou dar o nosso teste de novo, opa, agora passou hein, agora passou, response, pa, pa, pa, unexpectedResponse, 202,
+
+31
+00:09:04.120 --> 00:09:20.120
+é porque na verdade eu coloquei errado né, AirResponse, withHeader, ponto, withStatus, 201, que a gente espera né, e ai a gente nem precisa mais disso aqui, então bora lá de novo,
+
+32
+00:09:20.120 --> 00:09:38.120
+e ai vamos ver aqui certinho, 201 created, vamos ver quando solicita de novo aqui, vamos pegar o Unauthorized, o conflito né, na verdade, 409 conflito, e ele volta isso aqui ó, vamos fazer esse teste então,
+
+33
+00:09:38.120 --> 00:09:58.120
+assertUser23, tá perfeito, isso realmente já é o esperado, agora vamos fazer aqui o do conflito, givenUserWithConflict,
+
+34
+00:10:09.120 --> 00:10:31.120
+vai o ponto é o seguinte, agora ele vai retornar o IfBody, vai retornar esse cara, e não vai ter esse carinha aqui, aqui vai ser 409, aqui é a mesma coisa né, esse identificador aqui ó,
+
+35
+00:10:32.120 --> 00:10:49.120
+na verdade tem que ser esse aqui, vamos só copiar e usar o mesmo valor autêntico ali, aqui 409, então aqui a gente vai esperar um domain exception na verdade,
+
+36
+00:10:49.120 --> 00:11:06.120
+então assertRole, assertDomainException, vou tentar fazer isso aqui,
+
+37
+00:11:06.120 --> 00:11:29.120
+actualError.getErrors.first.message, e ai vai ser, na verdade a gente está tratando né, então vamos lá, o que a gente está colocando de message,
+
+38
+00:11:29.120 --> 00:11:53.120
+invalidUserName, então expectedError, e ai a gente pode tirar esse userId, porque a gente não espera o userId algum, beleza, então vamos lá, vamos rodar os dois,
+
+39
+00:11:54.120 --> 00:12:11.120
+porque agora os dois devem passar né, o primeiro e o de baixo, bom, um passou, que é o do valid, e esse aqui não passou, vamos ver só o porquê, expected, mas retornou vazio,
+
+40
+00:12:11.120 --> 00:12:33.120
+matched, 409, ele deu o match do 409, só que, tá bom, peraí ó, estou contente com isso aqui, beleza, agora vai,
+
+41
+00:12:42.120 --> 00:12:55.120
+ai agora passou, show de bola, e ai, aqui no de cima a gente consegue fazer várias verificações, tanto aqui quanto lá embaixo,
+
+42
+00:12:56.120 --> 00:13:07.120
+então aqui por exemplo, a gente consegue verificar, postRequested,
+
+43
+00:13:07.120 --> 00:13:20.120
+o rel="true", o mesmo esquema aqui ó,
+
+44
+00:13:21.120 --> 00:13:38.120
+agora não lembro quantos, quantos, ah, o count antes, e ai aqui a gente consegue colocar mais coisas né,
+
+45
+00:13:38.120 --> 00:13:57.120
+então, ifRequestBodyContentPattern="json", e qual o JSON que a gente espera né, então, vamos criar o JSON aqui,
+
+46
+00:13:57.120 --> 00:14:07.120
+que é, na verdade, vamos pegar isso aqui ó, só que a gente está passando basicamente,
+
+47
+00:14:07.120 --> 00:14:27.120
+json.username, isso aqui, tanto username quanto email,
+
+48
+00:14:27.120 --> 00:14:40.120
+verifyEnabledTrue, esse aqui não, accountId, acess123 e o password123,
+
+49
+00:14:41.120 --> 00:14:50.120
+accountId123, password123, temporary false, vamos rodar pra ver se ele vai dar o match certinho nesse JSON,
+
+50
+00:14:50.120 --> 00:15:02.120
+e ó, passou né, então a gente está verificando aqui de fato, ainda os valores corretos, e depois ali a gente verificou o conflito,
+
+51
+00:15:02.120 --> 00:15:09.120
+e é isso né, já estamos muito bem testado ai, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

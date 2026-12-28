@@ -1,0 +1,390 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.840
+Bom pessoal, nesse vídeo agora a gente vai falar sobre ACL e é muito louco esse mundo
+
+2
+00:00:08.840 --> 00:00:09.840
+né?
+
+3
+00:00:09.840 --> 00:00:15.640
+Porque quando normalmente a gente fala em ACL, vamos aqui colocar um padrão chamado
+
+4
+00:00:15.640 --> 00:00:20.880
+ACL, muita gente vai pensar em que?
+
+5
+00:00:20.880 --> 00:00:24.560
+Fala a verdade, no que você está pensando nesse momento?
+
+6
+00:00:25.560 --> 00:00:33.520
+ACL, provavelmente você deve estar pensando em Access Control List, ou seja, a listagem
+
+7
+00:00:33.520 --> 00:00:48.960
+de permissões, mas essa ACL é diferente, é a camada anticorrupção, basicamente é
+
+8
+00:00:48.960 --> 00:00:57.760
+isso aqui, Anti-Corruption Layer, que é a nossa camada anticorrupção.
+
+9
+00:00:57.760 --> 00:01:01.880
+Inclusive camada anticorrupção, a gente ouve falar disso, inclusive quando a gente
+
+10
+00:01:01.880 --> 00:01:06.800
+está falando no domênio do Driven Design, ele usa também bastante esse padrão na hora
+
+11
+00:01:06.800 --> 00:01:13.200
+que a gente está trabalhando com os nossos subdomínios e os Bounded Contexts e etc.
+
+12
+00:01:13.200 --> 00:01:14.440
+O que que acontece galera?
+
+13
+00:01:14.440 --> 00:01:20.640
+Eu vou tentar dar o exemplo mais simples possível e você vai entender na hora.
+
+14
+00:01:20.640 --> 00:01:28.400
+Vamos imaginar que eu tenho o meu microserviço aqui, e o meu microserviço ele vai precisar
+
+15
+00:01:28.400 --> 00:01:43.640
+fazer uma chamada de API para um Gateway de pagamento, e ele vai lá e faz, e está tudo
+
+16
+00:01:43.640 --> 00:01:47.520
+bem, não tem problema nenhum e etc.
+
+17
+00:01:47.520 --> 00:01:52.600
+Porém eu fiquei sabendo que existe um outro Gateway de pagamento aqui, que está com uma
+
+18
+00:01:52.600 --> 00:02:01.000
+taxa melhor, e agora eu quero trocar.
+
+19
+00:02:01.000 --> 00:02:09.960
+Você concorda comigo que toda a integração na parte de pagamento eu fiz aqui no meu microserviço,
+
+20
+00:02:09.960 --> 00:02:17.120
+e agora que saiu esse outro, eu vou ter que sair mexendo no meu microserviço, porque
+
+21
+00:02:17.120 --> 00:02:23.280
+eu quero fazer a implementação desse outro cara, e se tiver um outro cara aqui, eu vou
+
+22
+00:02:23.280 --> 00:02:27.160
+ter que sair mexendo no meu microserviço.
+
+23
+00:02:27.160 --> 00:02:35.840
+Então toda vez que eu estiver fazendo isso, mexendo no meu microserviço para adicionar
+
+24
+00:02:36.200 --> 00:02:45.840
+essas outras Gateways de pagamento, no final das contas eu estou corrompendo o meu microserviço.
+
+25
+00:02:45.840 --> 00:02:52.840
+Eu estou tendo que adaptar o meu trabalho, que tem a minha lógica de programação, a
+
+26
+00:02:52.840 --> 00:03:01.040
+minha lógica do negócio, e eu estou corrompendo isso para pensar em fazer implementações
+
+27
+00:03:01.040 --> 00:03:04.400
+específicas de Scaras e Stacks.
+
+28
+00:03:04.400 --> 00:03:07.920
+Isso aqui é muito ruim.
+
+29
+00:03:07.920 --> 00:03:12.360
+Então o que a camada anticorrupção faz?
+
+30
+00:03:12.360 --> 00:03:27.680
+Ela vai fazer o seguinte, você vai ter uma espécie de outro microserviço aqui na frente,
+
+31
+00:03:27.680 --> 00:03:33.200
+e esse microserviço aqui vai ser uma interface de pagamentos.
+
+32
+00:03:34.200 --> 00:03:37.200
+Então o que isso significa?
+
+33
+00:03:37.200 --> 00:03:41.120
+Deixa eu até tentar para deixar mais claro como é que essa parada funciona.
+
+34
+00:03:41.120 --> 00:03:51.920
+Vou aumentar esse cara aqui, eu vou fazer assim galera, vai ficar melhor.
+
+35
+00:03:51.920 --> 00:03:58.560
+Vou colocar aqui, interface para pagamentos.
+
+36
+00:03:58.560 --> 00:04:05.920
+Essa interface para pagamentos, ela vai ser dividida em dois pontos.
+
+37
+00:04:05.920 --> 00:04:11.040
+Quais são esses pontos que ela vai ser dividida?
+
+38
+00:04:11.040 --> 00:04:21.600
+Ela vai ter aqui métodos, sei lá, process, para ele processar um pagamento.
+
+39
+00:04:21.600 --> 00:04:31.840
+E vai ter um método aqui, sei lá, cheque para ver se o pagamento foi realizado.
+
+40
+00:04:31.840 --> 00:04:37.040
+Legal?
+
+41
+00:04:37.040 --> 00:04:39.040
+Alguma coisa desse tipo.
+
+42
+00:04:39.040 --> 00:04:42.040
+Então o que vai acontecer?
+
+43
+00:04:42.040 --> 00:04:52.120
+Quando o meu microserviço quiser realizar um pagamento, ele simplesmente vai bater aqui,
+
+44
+00:04:52.120 --> 00:05:01.360
+e ele vai dar um process, e o meu microserviço aqui, ele nem sabe qual é a gateway de pagamento
+
+45
+00:05:01.360 --> 00:05:09.360
+que ele está utilizando, porque ele só enxerga esse pedaço aqui para a gente, legal?
+
+46
+00:05:09.360 --> 00:05:12.160
+E aí o que acontece?
+
+47
+00:05:12.160 --> 00:05:23.720
+A minha gateway de pagamento 1, ela chama o process de pay.
+
+48
+00:05:23.720 --> 00:05:34.200
+A minha gateway de pagamento 2 chama de payment, e a minha gateway de pagamento 3 chama de
+
+49
+00:05:34.200 --> 00:05:35.200
+do pay.
+
+50
+00:05:35.200 --> 00:05:41.000
+Estou dando um exemplo, tá, galera?
+
+51
+00:05:41.000 --> 00:05:44.480
+O que vai acontecer?
+
+52
+00:05:44.480 --> 00:05:51.120
+Então toda vez que essa interface dá um pay para essa gateway, o que vai acontecer
+
+53
+00:05:51.120 --> 00:05:53.120
+simplesmente?
+
+54
+00:05:53.120 --> 00:06:04.640
+Esse gateway vai acontecer, e esse process daqui vai chamar o pay, ok?
+
+55
+00:06:05.080 --> 00:06:09.200
+Então internamente aqui para a gente, a gente tem dois métodos só, que a gente tem uma
+
+56
+00:06:09.200 --> 00:06:21.680
+assinatura definida, e a conversão dessa assinatura no process vai cair aqui, que vai chamar esse
+
+57
+00:06:21.680 --> 00:06:22.680
+microserviço.
+
+58
+00:06:22.680 --> 00:06:32.920
+Agora, caso a gente queira utilizar o payment, não tem problema, o payment vai cair aqui.
+
+59
+00:06:32.920 --> 00:06:41.160
+Caso eu queira utilizar essa do pay, que é um outro gateway, a gente chama esse cara
+
+60
+00:06:41.160 --> 00:06:42.160
+aqui.
+
+61
+00:06:42.160 --> 00:06:48.000
+Então se você perceber nesse momento, o meu microserviço ele fica intacto, ele não
+
+62
+00:06:48.000 --> 00:06:54.560
+muda de forma nenhuma, ele não está preocupado com gateway de pagamento, ele sabe que se
+
+63
+00:06:54.560 --> 00:07:01.880
+ele chamar um process, esse process vai agir como se fosse uma espécie de um proxy, e
+
+64
+00:07:01.880 --> 00:07:05.160
+trabalhando aqui para a gente, legal?
+
+65
+00:07:05.160 --> 00:07:09.280
+Então é uma camada de abstração que acaba trabalhando aqui.
+
+66
+00:07:09.280 --> 00:07:25.920
+Uma outra coisa que esse cara pode ter, porque esse cara é um serviço, ele pode ter uma
+
+67
+00:07:25.920 --> 00:07:36.280
+opção para escolher a gateway principal, legal?
+
+68
+00:07:36.280 --> 00:07:43.200
+Outra coisa que esse cara pode ter, deixa eu abaixar um pouco aqui, para escolher essa
+
+69
+00:07:43.200 --> 00:07:51.720
+gateway principal, ele pode escolher também de acordo com a bandeira.
+
+70
+00:07:51.720 --> 00:08:04.360
+Então é o seguinte, se for visa, cai no microserviço 1, cai no gateway 1.
+
+71
+00:08:04.360 --> 00:08:07.560
+Se for master, cai na gateway 2.
+
+72
+00:08:07.560 --> 00:08:10.200
+Eu acho que deu para você entender, porque?
+
+73
+00:08:10.200 --> 00:08:17.760
+Porque daí ele consegue otimizar toda essa parada baseado no negócio.
+
+74
+00:08:17.760 --> 00:08:23.080
+Então acho que esse aí é o nosso ponto principal quando a gente está falando nesses
+
+75
+00:08:23.080 --> 00:08:24.640
+tipos de gateway.
+
+76
+00:08:24.640 --> 00:08:34.040
+Então esse cara aqui não é apenas uma tradução, esse cara aqui envolve negócio.
+
+77
+00:08:34.040 --> 00:08:39.200
+Porque eu escolho a gateway principal, e eu consigo de acordo com os dados que estão
+
+78
+00:08:39.200 --> 00:08:46.000
+entrando, o cara está passando um Amex, e eu sei que o meu Amex, a taxa mais baixa nesse
+
+79
+00:08:46.000 --> 00:08:50.480
+cara aqui, então eu vou passar nesse cara aqui, se não for aqui.
+
+80
+00:08:50.480 --> 00:08:57.040
+Então essa lógica toda pode ficar somente nessa camada anticorrupção.
+
+81
+00:08:57.040 --> 00:09:08.240
+Muita gente trata a camada anticorrupção apenas como um proxy dentro da própria aplicação,
+
+82
+00:09:08.240 --> 00:09:10.160
+para a gente não corromper.
+
+83
+00:09:10.480 --> 00:09:16.160
+Mas o que a gente está querendo dizer dessa anticorrupção layer aqui, ela é mais do
+
+84
+00:09:16.160 --> 00:09:19.880
+que isso, é isso que eu quero que você preste atenção.
+
+85
+00:09:19.880 --> 00:09:28.960
+Ela é um serviço mesmo, isso é um serviço, eu vou colocar aqui escrito, e esse serviço
+
+86
+00:09:28.960 --> 00:09:43.800
+tem regras para escolher a melhor gateway de acordo com o contexto.
+
+87
+00:09:43.800 --> 00:09:53.080
+Então perceba, anticorrupção layer é ou pode ser um serviço, e toda vez que alguém
+
+88
+00:09:53.080 --> 00:09:59.960
+falar em ACL, pense duas vezes, porque pode ser anticorrupção layer ou camada anticorrupção.
+
+89
+00:09:59.960 --> 00:10:01.640
+Legal?
+
+90
+00:10:01.640 --> 00:10:10.320
+Então essa é a ideia de como você pode implementar alguma coisa desse tipo, e você acaba extraindo,
+
+91
+00:10:10.320 --> 00:10:17.760
+deixando isso aqui somente, fazendo o que ele precisa, e quando for pagar, acabou.
+
+92
+00:10:17.760 --> 00:10:25.120
+Esse é um exemplo, existem diversas formas de você trabalhar com camada anticorrupção,
+
+93
+00:10:25.120 --> 00:10:31.040
+sei lá, buscar um CEP, eu tenho 10 mil formas APIs para eu buscar o CEP, eu não quero que
+
+94
+00:10:31.040 --> 00:10:36.000
+o meu microserviço fique preso a somente uma forma, então eu crio um outro serviço
+
+95
+00:10:36.000 --> 00:10:37.000
+ali para a gente.
+
+96
+00:10:37.000 --> 00:10:38.000
+Legal?
+
+97
+00:10:38.000 --> 00:10:40.640
+Então é isso galera, espero que vocês tenham curtido aí.
+

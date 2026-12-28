@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.200
+E agora, meu povo, a gente vai falar sobre garantias de entrega, ou seja, retries.
+
+2
+00:00:10.200 --> 00:00:18.840
+O que acontece, meu povo, é o seguinte, normalmente para garantir resiliência, para garantir
+
+3
+00:00:18.840 --> 00:00:24.640
+que a gente consegue, por exemplo, concluir uma requisição, então vamos imaginar que
+
+4
+00:00:24.640 --> 00:00:32.080
+eu tenho um sistema mandando uma mensagem de A para B, e o B não responde, normalmente
+
+5
+00:00:32.080 --> 00:00:39.680
+o que a gente faz, a gente faz um retry, ou seja, a gente tenta novamente essa requisição.
+
+6
+00:00:39.680 --> 00:00:46.840
+Muitos DEVs, o que eles acabam fazendo, tem bibliotecas que implementam o retry automaticamente,
+
+7
+00:00:46.840 --> 00:00:52.160
+então quando eles fazem um GET, um POST, se ele não consegue receber a requisição,
+
+8
+00:00:52.160 --> 00:00:54.920
+o sistema vai tentando novamente.
+
+9
+00:00:54.920 --> 00:01:03.680
+E o que acontece, eu queria que vocês pensassem bem, aqui a gente tem um gráfico, esse gráfico
+
+10
+00:01:03.680 --> 00:01:14.920
+aqui tem no eixo Y a quantidade de chamadas, e no eixo X a quantidade de clients que vão
+
+11
+00:01:14.920 --> 00:01:17.400
+trabalhar mandando mensagem.
+
+12
+00:01:17.400 --> 00:01:25.680
+Agora eu queria que você pensasse em uma coisa aqui comigo, vou imaginar que eu mandei
+
+13
+00:01:25.680 --> 00:01:36.000
+uma requisição para o servidor A, aí o que acontece, o servidor A não me responde, aí
+
+14
+00:01:36.000 --> 00:01:44.800
+eu faço um retry daqui um segundo, novamente para o servidor A, e o A não responde, porém
+
+15
+00:01:44.920 --> 00:01:53.040
+eu não sou o único tentando mandar mensagem para o sistema A, tem o Pedrinho, o Zezinho,
+
+16
+00:01:53.040 --> 00:02:00.840
+o Luizinho, e o que acontece, esses caras, eles estão fazendo igualzinho a mim, eles
+
+17
+00:02:00.840 --> 00:02:05.800
+mandam uma mensagem, não dá certo, daqui um segundo eles mandam outra mensagem.
+
+18
+00:02:05.800 --> 00:02:13.800
+Então se você perceber, esse retry que a gente está fazendo, ele praticamente não
+
+19
+00:02:13.800 --> 00:02:21.760
+resolve muito a vida, porque se nesse momento o servidor está fora, e eu faço um retry,
+
+20
+00:02:21.760 --> 00:02:30.600
+e todo mundo faz um retry junto, ele vai continuar fora, esse aí é um grande ponto, e isso
+
+21
+00:02:30.600 --> 00:02:36.520
+aí a gente chama de chamadas lineares sem backoff.
+
+22
+00:02:36.520 --> 00:02:43.240
+Agora olha só que interessante, muitos caras eles falam o seguinte, vamos trabalhar com
+
+23
+00:02:43.240 --> 00:02:52.320
+algo chamado de Exponential Backoff, basicamente esse retry que a gente faz, a gente faz ele
+
+24
+00:02:52.320 --> 00:03:02.240
+de forma exponencial, como assim, eu mando uma mensagem, e aí o servidor não responde,
+
+25
+00:03:02.240 --> 00:03:06.920
+aí passa um segundo, eu mando outra mensagem e o servidor não responde, quantas mensagens
+
+26
+00:03:06.920 --> 00:03:15.720
+eu já mandei, duas, então agora a minha próxima mensagem vai ser daqui dois segundos,
+
+27
+00:03:15.720 --> 00:03:24.540
+e depois daqui oito, ou dezesseis, ou seja, exponencialmente, ou seja, eu já não mando
+
+28
+00:03:24.540 --> 00:03:30.760
+de forma linear, eu vou mandando de forma exponencial, para dar mais tempo ainda do
+
+29
+00:03:30.760 --> 00:03:33.360
+servidor se recuperar.
+
+30
+00:03:33.360 --> 00:03:44.720
+Aqui se você perceber, ele vai conseguir responder mais requisições para mais clientes
+
+31
+00:03:44.720 --> 00:03:56.120
+com menos chamadas, somente pelo fato de a gente trabalhar de forma exponencial nas chamadas.
+
+32
+00:03:56.120 --> 00:04:03.880
+Mas novamente pessoal, o lance é o seguinte, você não é o único que pensou em trabalhar
+
+33
+00:04:03.880 --> 00:04:14.280
+de forma exponencial, apesar de melhorar um pouco, ainda a gente tem um problema bem grande,
+
+34
+00:04:14.280 --> 00:04:19.320
+então é por conta disso que a gente tem uma terceira opção, e essa terceira opção
+
+35
+00:04:19.320 --> 00:04:27.200
+normalmente é bem utilizada hoje em dia, e eu queria que vocês verificassem nas bibliotecas
+
+36
+00:04:27.200 --> 00:04:35.080
+que vocês trabalham para fazer o retry, que é o retry exponencial com jitter, o que isso
+
+37
+00:04:35.080 --> 00:04:36.080
+significa?
+
+38
+00:04:36.080 --> 00:04:46.400
+O jitter é um ruído, basicamente, para mudar um pouco essa informação, então vamos imaginar
+
+39
+00:04:46.400 --> 00:04:53.760
+o seguinte, eu mando uma requisição, quando eu mando novamente, daqui um segundo, eu mando
+
+40
+00:04:53.760 --> 00:05:02.280
+um segundo mais um número randômico, então eu mandei um número randômico agora, e outra
+
+41
+00:05:02.280 --> 00:05:07.520
+pessoa quando mandou, mandou outro número randômico, então a chance de a gente mandar
+
+42
+00:05:07.520 --> 00:05:15.080
+a requisição exatamente no mesmo tempo é muito menor, então essa aí é uma saída
+
+43
+00:05:15.160 --> 00:05:21.360
+de você dar uma embaralhada nos tempos de chamada, para evitar que esses tempos de chamada
+
+44
+00:05:21.360 --> 00:05:29.060
+sejam exatamente iguais na hora que diversas pessoas estão fazendo as solicitações, então
+
+45
+00:05:29.060 --> 00:05:36.920
+isso aí é muito mais bacana, olha só, se você perceber, existem algumas variações
+
+46
+00:05:36.920 --> 00:05:45.360
+aqui de jitter, mas se você perceber, deixa eu pegar até meu mouse aqui, aqui é linear,
+
+47
+00:05:45.360 --> 00:05:50.280
+aqui é somente exponencial, e aqui é a gente trabalhando com jitter, ou seja, a gente teve
+
+48
+00:05:50.280 --> 00:06:00.400
+que fazer muito menos chamadas, para responder muito mais clientes, sendo que aqui a gente
+
+49
+00:06:00.400 --> 00:06:06.960
+teve que fazer muitas chamadas, simplesmente por um embaralhamento ali, então todas as
+
+50
+00:06:06.960 --> 00:06:14.880
+vezes que você for pensar em políticas de retry, pensem em retry exponencial com jitter,
+
+51
+00:06:14.880 --> 00:06:24.680
+isso aí vai te ajudar muito mais, e normalmente vai evitar que você faça chamadas exatamente
+
+52
+00:06:24.680 --> 00:06:31.120
+em instantes que os outros devs estão fazendo em outros sistemas, beleza?
+
+53
+00:06:31.120 --> 00:06:33.560
+Um grande abraço e até o nosso próximo vídeo.
+

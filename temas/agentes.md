@@ -88,3 +88,7 @@ Mais 19 aulas: use a busca.
 
 - [Transações](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m06-padroes-de-decomposicao-banco-de-dados/f422-m06-a10-transacoes.md) — Decomposição de monolíticos para microsserviços, 15:23, 8 menções
 - [Transações](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m10-teste-de-integridade-de-dados/f411-m10-a02-transacoes.md) — Testes avançados: Padrões, tipos e ferramentas, 13:15, 6 menções
+
+## Full Cycle 3.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

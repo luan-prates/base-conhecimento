@@ -1,0 +1,662 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.160
+Bom, pessoal, agora que a gente já sabe qual é o use case que nós vamos trabalhar no
+
+2
+00:00:06.160 --> 00:00:15.960
+nosso process payment, nós vamos fazer o seguinte, eu vou colocar um process-payment.gto.ts
+
+3
+00:00:15.960 --> 00:00:22.480
+e a gente vai criar o GTO desse nosso cara, então eu vou colocar export interface process
+
+4
+00:00:22.480 --> 00:00:30.120
+payment input gto, legal?
+
+5
+00:00:30.120 --> 00:00:36.840
+Então toda vez que eu quiser processar o pagamento, eu vou passar o valor, mas eu também
+
+6
+00:00:36.840 --> 00:00:41.880
+eu quero passar o meu order id, por que eu estou dizendo isso?
+
+7
+00:00:41.880 --> 00:00:49.040
+Porque o que vai acontecer é o seguinte, toda vez que alguém quiser me utilizar, utilizar
+
+8
+00:00:49.040 --> 00:00:52.500
+o meu módulo de payment, o que esse cara tem que fazer?
+
+9
+00:00:52.500 --> 00:00:56.520
+Ele vai retornar o order id pra gente, por que?
+
+10
+00:00:56.520 --> 00:01:00.880
+Porque daí ele vai saber qual é o status do pagamento para aquela order, porque a gente
+
+11
+00:01:00.880 --> 00:01:06.160
+vai devolver esse order id pra gente, e o amount vai ser o valor que ele vai querer
+
+12
+00:01:06.160 --> 00:01:07.800
+transacionar com a gente.
+
+13
+00:01:07.800 --> 00:01:13.360
+Então pra mim não me importa se ele está comprando 10 produtos ou 1 produto payment,
+
+14
+00:01:13.360 --> 00:01:18.840
+ele só recebe o valor da order que foi gerado e o valor do pagamento pra ele tentar realizar,
+
+15
+00:01:18.840 --> 00:01:22.000
+e baseado nisso ele vai ter que retornar uma transação.
+
+16
+00:01:22.000 --> 00:01:27.960
+Então eu vou colocar export interface, e aqui eu vou ter que ter um transaction id,
+
+17
+00:01:27.960 --> 00:01:33.480
+eu vou ter que ter o status, eu vou ter que ter um amount, eu vou ter que ter o order
+
+18
+00:01:33.480 --> 00:01:39.360
+id e eu vou ter que ter o created at e um updated at.
+
+19
+00:01:39.360 --> 00:01:44.120
+Então deixa eu só organizar isso aqui, pra ficar um pouco mais claro inclusive.
+
+20
+00:01:44.120 --> 00:01:54.720
+Transaction, order, amount, status e o created at e o updated at, legal?
+
+21
+00:01:54.720 --> 00:01:59.440
+Se é updated at, na real a gente nem precisava, na realidade é que a ordem pode estar pending
+
+22
+00:01:59.440 --> 00:02:05.200
+e depois ela pode estar mudando de status, então a gente pode deixar, mas de uma forma
+
+23
+00:02:05.200 --> 00:02:10.040
+ou de outra, eu acho que ficou claro pra você, eu passo o order id e eu retorno o order id
+
+24
+00:02:10.040 --> 00:02:14.800
+pro cara saber de qual order esse payment está falando, baseado no transaction id que
+
+25
+00:02:14.800 --> 00:02:17.000
+vai ser importante, legal?
+
+26
+00:02:17.000 --> 00:02:21.920
+E agora, baseado nisso, o que a gente vai fazer, nós vamos criar o nosso use case.
+
+27
+00:02:21.920 --> 00:02:35.240
+Então vamos lá aqui, o nosso use case, nosso use case vai ser a process payment.usecase.ts
+
+28
+00:02:35.240 --> 00:02:44.200
+E aqui nós vamos dar aquele famoso, export, default, class, process, payment, use case,
+
+29
+00:02:44.200 --> 00:02:49.760
+implement, use case interface.
+
+30
+00:02:49.760 --> 00:02:54.560
+E agora nesse meu camarada, vamos ver se ele conseguiu trazer alguma coisa interessante
+
+31
+00:02:54.560 --> 00:02:56.880
+aqui pra gente.
+
+32
+00:02:56.880 --> 00:03:01.960
+Eu preciso de um construtor, que ele vai ter um repositório, mas aqui a gente vai precisar
+
+33
+00:03:01.960 --> 00:03:06.800
+de um payment gateway, que a gente vai ter que criar, legal?
+
+34
+00:03:06.800 --> 00:03:13.080
+A transaction repository, é basicamente isso que a gente vai precisar aqui no construtor
+
+35
+00:03:13.080 --> 00:03:19.600
+mesmo, a gente não vai precisar de mais desse cara, aí eu vou precisar do input, process
+
+36
+00:03:19.600 --> 00:03:32.400
+payment input, e o process payment output, né?
+
+37
+00:03:32.400 --> 00:03:37.480
+Esse cara dessa forma aqui, vamos lá, será que ele fez alguma besteira?
+
+38
+00:03:37.480 --> 00:03:39.040
+Acho que não, né?
+
+39
+00:03:39.040 --> 00:03:42.520
+Input, output e o gateway que está faltando pra gente.
+
+40
+00:03:42.520 --> 00:03:49.400
+Então vamos criar aqui o nosso gateway, vamos lá, gateway, e aqui eu posso colocar
+
+41
+00:03:49.400 --> 00:04:00.080
+de payment.gateway.ts, acho que a gente pode deixar dessa forma pra gente conseguir trabalhar.
+
+42
+00:04:00.080 --> 00:04:01.360
+Show de bola?
+
+43
+00:04:01.360 --> 00:04:06.280
+E aí nesse nosso gateway, o que vai ter aqui no final das contas?
+
+44
+00:04:06.280 --> 00:04:07.280
+Muito simples, né?
+
+45
+00:04:07.280 --> 00:04:16.960
+Um export, default, interface, payment gateway, e esse payment gateway vai ter um save, pra
+
+46
+00:04:16.960 --> 00:04:25.040
+gente salvar esse cara, onde eu vou receber o input, que é a minha transaction, e ele
+
+47
+00:04:25.040 --> 00:04:32.160
+vai retornar uma promise aqui presente, de uma transaction também.
+
+48
+00:04:32.160 --> 00:04:39.000
+E aí eu estou feliz e contente aqui pra gente, o que mais?
+
+49
+00:04:39.000 --> 00:04:45.440
+Eu acho que é só isso, então vamos lá galera, com isso eu consigo botar esse meu
+
+50
+00:04:45.440 --> 00:04:50.800
+camarada aqui, e ele está dando ruim aqui embaixo, porque eu não estou retornando nada
+
+51
+00:04:50.800 --> 00:04:52.600
+nesse momento, tá?
+
+52
+00:04:52.600 --> 00:04:56.800
+E é nesse cara que eu vou fazer alguma coisa assim, depois a gente bota o teste em seguida,
+
+53
+00:04:56.800 --> 00:04:57.800
+né?
+
+54
+00:04:57.800 --> 00:05:05.680
+Eu vou colocar o seguinte, eu vou colocar const transaction é igual a new transaction
+
+55
+00:05:05.680 --> 00:05:07.040
+aqui pra mim.
+
+56
+00:05:07.040 --> 00:05:12.880
+E esse new transaction eu tenho que mandar aquele props ali, o transaction props, que
+
+57
+00:05:12.880 --> 00:05:18.920
+eu vou colocar o amount, que é input.amount, e o order id, que no final das contas é o
+
+58
+00:05:18.920 --> 00:05:24.880
+meu input, order id, ali pra mim, legal?
+
+59
+00:05:24.880 --> 00:05:31.360
+Então agora eu já tenho a minha transaction, tendo a minha transaction, o que eu vou fazer?
+
+60
+00:05:31.360 --> 00:05:38.480
+Eu vou dar um transaction.process, pra gente processar a transação, e quando a gente processa
+
+61
+00:05:38.640 --> 00:05:44.360
+ele gera o status, ele faz aquela verificação se a transação é maior que 100, então perceba,
+
+62
+00:05:44.360 --> 00:05:50.760
+olha só que interessante, aqui eu estou executando um método que é importante pro meu domínio.
+
+63
+00:05:50.760 --> 00:05:53.320
+E agora, o que eu vou fazer?
+
+64
+00:05:53.320 --> 00:06:06.400
+Eu vou criar um const persist transaction é igual a await, e esse await é this ponto,
+
+65
+00:06:06.400 --> 00:06:10.720
+eu vou chamar esse cara aqui, é transaction repository, na realidade eu vou chamar esse
+
+66
+00:06:10.720 --> 00:06:22.200
+cara de, pode ser, this.transactionrepository.save, e aqui eu vou passar a minha transação apenas
+
+67
+00:06:22.200 --> 00:06:23.880
+pra que?
+
+68
+00:06:23.880 --> 00:06:30.960
+Para eu guardar os dados no banco, mas o processamento dela, pra verificar se está salvo ou não,
+
+69
+00:06:30.960 --> 00:06:31.960
+é aqui.
+
+70
+00:06:31.960 --> 00:06:36.360
+Lembrando que esse cara aqui, nesse momento, se a gente estivesse trabalhando com uma gateway,
+
+71
+00:06:36.360 --> 00:06:42.160
+ele poderia consultar a gateway nesse momento, pegar esse resultado, pra depois a gente persistir
+
+72
+00:06:42.160 --> 00:06:43.440
+aqui no nosso banco.
+
+73
+00:06:43.440 --> 00:06:49.200
+E agora que a gente já tem todas as informações, eu simplesmente vou retornar o meu transaction
+
+74
+00:06:49.200 --> 00:07:03.000
+ID, legal, que não é um toString, eu vou retornar aqui, é um transaction ID, vou retornar
+
+75
+00:07:03.000 --> 00:07:13.720
+um order ID, vou retornar o meu amount, vou retornar o status, o createdAt e o updatedAt.
+
+76
+00:07:13.720 --> 00:07:20.280
+E maravilha, estou feliz e contente, galera, porque eu acabei de implementar meu use case.
+
+77
+00:07:20.280 --> 00:07:32.880
+Obviamente eu tenho que criar os testes, eu não vou deixar de criar testes, processpayment.usecase.spec.ts,
+
+78
+00:07:32.880 --> 00:07:39.600
+porque baseado nisso, com esses testes, eu vou conseguir fazer com que a gente consiga
+
+79
+00:07:39.600 --> 00:07:40.600
+trabalhar.
+
+80
+00:07:40.600 --> 00:07:41.600
+Legal?
+
+81
+00:07:41.600 --> 00:07:42.600
+Então, vamos lá.
+
+82
+00:07:42.600 --> 00:07:49.120
+Eu vou criar uma transação aqui, const transaction é igual a new transaction, por quê?
+
+83
+00:07:49.120 --> 00:07:55.360
+Porque eu vou mocar esse cara aqui pra gente, olha só, então eu vou colocar o ID, que
+
+84
+00:07:55.360 --> 00:08:04.160
+é igual a new ID, que eu vou colocar um valor de 1, depois o amount eu vou colocar
+
+85
+00:08:04.160 --> 00:08:11.000
+um valor de 99, você vai entender por quê, e o order ID eu vou colocar o valor como 1,
+
+86
+00:08:11.000 --> 00:08:12.000
+aqui pra mim.
+
+87
+00:08:12.000 --> 00:08:13.000
+Legal?
+
+88
+00:08:13.000 --> 00:08:15.720
+E agora, lembra que a gente estava mocando tudo?
+
+89
+00:08:15.720 --> 00:08:21.200
+Eu quero, isso aqui é um teste de use case, então é um teste de unidade, não é um
+
+90
+00:08:21.200 --> 00:08:25.080
+teste de integração, ou seja, ele não vai acessar o banco de dados.
+
+91
+00:08:25.800 --> 00:08:33.720
+Então, eu vou criar um mock repository, que é igual a esse cara aqui, pra gente retornar,
+
+92
+00:08:33.720 --> 00:08:39.040
+e a gente sabe o método que a gente precisa ter, que é o nosso save, então o save vai
+
+93
+00:08:39.040 --> 00:08:48.720
+retornar esse cara aqui, e a única coisa que está errada aqui nesse caso, na realidade
+
+94
+00:08:48.720 --> 00:08:58.120
+o cara me complicou aqui, é .mock return value, e aqui sim eu vou colocar um promise
+
+95
+00:08:58.120 --> 00:09:02.800
+.resolve transaction, legal?
+
+96
+00:09:02.800 --> 00:09:09.240
+Com isso, galera, eu consigo mocar o comportamento da minha transação, e então, baseado nisso,
+
+97
+00:09:09.240 --> 00:09:18.520
+eu consigo criar meu teste, vamos lá, describe, e aqui eu vou colocar process payment use
+
+98
+00:09:18.520 --> 00:09:23.320
+case, unity test, legal?
+
+99
+00:09:23.320 --> 00:09:27.360
+E aqui, a gente vai trabalhar.
+
+100
+00:09:27.360 --> 00:09:33.960
+Vamos lá, primeira coisa que eu preciso é o payment repository, que é igual ao meu
+
+101
+00:09:33.960 --> 00:09:39.240
+mock repository, então já tenho moqueado aquela parte ali, a gente já fez isso várias
+
+102
+00:09:39.240 --> 00:09:49.600
+vezes, e o meu const use case é o process payment, recebendo o meu use case, e agora
+
+103
+00:09:49.600 --> 00:09:57.560
+eu vou setar o meu input, input é igual ao meu order id, e o meu amount, que aqui
+
+104
+00:09:57.560 --> 00:10:01.600
+eu vou colocar 100, porque que eu vou colocar 100 Wesley?
+
+105
+00:10:01.600 --> 00:10:08.200
+Porque eu quero ver esse cara aqui sendo aprovado, e agora eu vou colocar const result é igual
+
+106
+00:10:08.200 --> 00:10:12.040
+a await, legal?
+
+107
+00:10:12.040 --> 00:10:19.360
+E eu vou dar um use case e um execute, e tem uma coisinha aqui que deu ruim, que aqui esse
+
+108
+00:10:19.360 --> 00:10:26.880
+meu describe não, opa, galera, estou muito louco, né?
+
+109
+00:10:26.880 --> 00:10:42.560
+Faltou o it should approve a transaction, async, e esse cara aqui né, vamos que vamos
+
+110
+00:10:42.560 --> 00:10:52.840
+galera, show de bola, input, legal?
+
+111
+00:10:52.840 --> 00:10:59.040
+E esse cara aqui vai receber o input, e esse input é um const aqui, show de bola, agora
+
+112
+00:10:59.040 --> 00:11:07.400
+sim galera, então eu defini, estou executando o que eu preciso, e agora eu vou trabalhar
+
+113
+00:11:07.400 --> 00:11:10.360
+em cima dos meus expects, legal?
+
+114
+00:11:10.360 --> 00:11:18.240
+Então o meu expect aqui é o result ponto transaction id, ele tem que ser igual a o
+
+115
+00:11:18.240 --> 00:11:28.400
+meu transaction lá em cima, id ponto id, aí eu tenho que esperar também que o meu
+
+116
+00:11:28.400 --> 00:11:35.760
+payment repository ele tenha sido chamado, então eu vou dar um expect payment repository
+
+117
+00:11:35.760 --> 00:11:44.760
+ponto save, ponto to have been called, então eu tenho certeza que esse cara aqui, o nosso
+
+118
+00:11:44.760 --> 00:11:48.960
+save do nosso mock, ele foi chamado, legal?
+
+119
+00:11:48.960 --> 00:11:54.640
+Eu também vou esperar o meu status, que ele tem que ser approved, e eu tenho que esperar
+
+120
+00:11:54.640 --> 00:12:08.400
+inclusive também que o meu result ponto amount é 100, eu tenho que esperar também que o
+
+121
+00:12:08.400 --> 00:12:23.920
+order tem que ser 1, e eu tenho que esperar o meu camarada de updated yet e created yet,
+
+122
+00:12:23.920 --> 00:12:24.920
+show?
+
+123
+00:12:24.920 --> 00:12:32.200
+E agora a gente tem que botar esse camarada para testar, vamos ver se esse cara vai funcionar,
+
+124
+00:12:32.200 --> 00:12:40.600
+e não funcionou, porque o meu result ponto status, ele não rolou como approved, ele
+
+125
+00:12:40.600 --> 00:12:50.880
+deu como pending aqui para a gente, se deu como pending é porque a gente esqueceu alguma
+
+126
+00:12:50.880 --> 00:13:13.040
+coisa, se ele deu como pending a gente esqueceu alguma coisa, e esse alguma coisa pode ter
+
+127
+00:13:14.040 --> 00:13:25.080
+repository, use case, o amount é 100, eu chamei, e o valor ainda continuou como pending,
+
+128
+00:13:25.080 --> 00:13:31.120
+então quer dizer que, olha só que interessante galera, isso aqui é muito importante, perceba
+
+129
+00:13:31.120 --> 00:13:37.360
+o seguinte, o nosso teste que a gente está fazendo aqui, no final das contas a gente
+
+130
+00:13:37.360 --> 00:13:44.600
+está querendo ver se realmente a coisa funcionou, mas esse nosso status está rolando ainda
+
+131
+00:13:44.600 --> 00:13:51.200
+como pending, e a gente deu um transaction ponto process aqui, então isso significa
+
+132
+00:13:51.200 --> 00:13:56.800
+que se eu der um transaction ponto process, esse cara aqui deveria estar mudando o meu
+
+133
+00:13:56.800 --> 00:14:02.800
+status para aprovado, então tem alguma coisa estranha, vamos entrar na nossa entidade,
+
+134
+00:14:02.800 --> 00:14:14.440
+e aqui o nosso camarada, se diz amount maior ou igual a 100, diz ponto approve, se não
+
+135
+00:14:14.440 --> 00:14:23.360
+esse cara vai decline, e o diz ponto approve, ele vai mudar esse cara aqui, show de bola
+
+136
+00:14:23.360 --> 00:14:32.040
+galera, esse camarada aqui deveria estar rolando aqui para a gente, vamos só dar mais uma
+
+137
+00:14:32.040 --> 00:14:37.040
+olhada, é nessa hora que a gente vê galera, é nessa hora que a gente vê as surras que
+
+138
+00:14:37.040 --> 00:14:41.920
+a gente toma na hora que a gente vai desenvolver né, mas é importante a gente entender o
+
+139
+00:14:41.920 --> 00:14:48.480
+que está rolando, então eu tenho a minha transaction, que o meu id é 1, a minha amount
+
+140
+00:14:48.480 --> 00:15:03.200
+é 99 aqui, e aqui o order id é 1.
+
+141
+00:15:03.200 --> 00:15:19.200
+Quando eu estou dando um process nesse meu use case, o meu use case na realidade inclusive
+
+142
+00:15:19.200 --> 00:15:23.920
+esse cara aqui deveria estar 100, mas aqui nesse caso aqui pra gente não importa, esse
+
+143
+00:15:23.920 --> 00:15:39.440
+meu use case nesse momento, esse meu use case deveria estar retornando pra mim esse
+
+144
+00:15:39.440 --> 00:15:43.840
+cara, então vamos dar uma olhada aqui no meu use case, se eu não estou fazendo retornando
+
+145
+00:15:43.840 --> 00:15:59.240
+alguma coisa errada, o nosso status aqui deveria ser transaction.status, o nosso amount aqui
+
+146
+00:15:59.240 --> 00:16:07.880
+inclusive também, aqui é transaction.status galera, porque o nosso persist transaction
+
+147
+00:16:07.880 --> 00:16:17.320
+nesse momento aqui, pra gente não importa, então realmente tem que ser transaction.status
+
+148
+00:16:17.320 --> 00:16:18.320
+aqui.
+
+149
+00:16:18.320 --> 00:16:23.800
+É isso aí galera, acho que a gente pegou, vamos ver de novo se vai rolar, como é que
+
+150
+00:16:23.800 --> 00:16:30.960
+teste é importante hein, e aqui to be 100 né, na realidade esse cara aqui tem que ser
+
+151
+00:16:30.960 --> 00:16:41.640
+a 99 porque eu botei esse cara aqui, deixa eu, vamos acertar esse cara aqui, esse cara
+
+152
+00:16:41.640 --> 00:16:56.840
+aqui, é isso aí, ele tem que ser 99 na hora que ele vai trabalhar aqui, não tem problema.
+
+153
+00:16:56.840 --> 00:17:00.400
+Imagino que eu tenha entrado com um valor, vamos fazer o seguinte galera, eu vou colocar
+
+154
+00:17:00.400 --> 00:17:06.400
+aqui 100, vou colocar 100 só pra ficar tudo mais coerente na hora que a gente for olhar,
+
+155
+00:17:06.400 --> 00:17:12.400
+daí qualquer coisa a gente muda, então vamos lá, vamos rodar, passou o nosso teste, show
+
+156
+00:17:12.400 --> 00:17:19.880
+de bola né, então galera, olha só que importante né, se nós tivéssemos trabalhado de outra
+
+157
+00:17:19.880 --> 00:17:24.640
+forma, se a gente estiver fazendo o teste, a gente poderia estar passando alguma coisa
+
+158
+00:17:24.640 --> 00:17:27.920
+realmente inválida nesse momento, legal?
+
+159
+00:17:27.920 --> 00:17:33.560
+Então é importante né, que isso aqui tenha funcionado, que esse errinho tenha acontecido
+
+160
+00:17:33.560 --> 00:17:37.840
+pra gente ver como o teste ele consegue nos ajudar, lembrando que a gente nem tá falando
+
+161
+00:17:37.840 --> 00:17:43.720
+com banco de dados ainda e mesmo assim há regras específicas em use case, há transações
+
+162
+00:17:43.720 --> 00:17:48.320
+específicas em use case que você roda que é independente de banco e que pode mudar
+
+163
+00:17:48.320 --> 00:17:57.000
+o estado das coisas, como esse transaction.process, esse cara muda o jogo completamente, legal?
+
+164
+00:17:57.000 --> 00:18:05.200
+Então galera, é basicamente isso, próximo vídeo a gente vai avançar, a gente tem banco
+
+165
+00:18:05.200 --> 00:18:08.760
+de dados pra falar, a gente tem bastante coisa ainda, então vamos nessa!
+

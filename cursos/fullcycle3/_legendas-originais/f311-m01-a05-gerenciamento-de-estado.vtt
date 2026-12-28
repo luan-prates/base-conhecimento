@@ -1,0 +1,238 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.140
+Bom pessoal, o seguinte, agora eu quero falar, antes de a gente começar a ver as
+
+2
+00:00:06.140 --> 00:00:10.840
+coisas de uma forma mais prática, sobre como o Terraform consegue entender
+
+3
+00:00:10.840 --> 00:00:15.160
+todo esse processo e consegue garantir toda essa indepotência. Isso é super
+
+4
+00:00:15.160 --> 00:00:19.720
+importante e a melhor forma para você entender isso é sobre o gerenciamento de
+
+5
+00:00:19.720 --> 00:00:22.520
+estado. Vamos imaginar o seguinte, quando eu vou
+
+6
+00:00:22.520 --> 00:00:26.240
+provisionar uma infraestrutura utilizando o Terraform, o que vai
+
+7
+00:00:26.240 --> 00:00:31.520
+acontecer aí no final das contas? Tudo que ele fizer, ele vai anotar passo a
+
+8
+00:00:31.520 --> 00:00:35.680
+passo. Eu fiz isso, o resultado foi isso, o IP final daquela máquina que eu gerei é
+
+9
+00:00:35.680 --> 00:00:40.520
+essa, com essa configuração, com essa chave que ela está usando e tudo mais.
+
+10
+00:00:40.520 --> 00:00:44.640
+E não tem nada de errado com isso, ele anota todo esse estado e quando você
+
+11
+00:00:44.640 --> 00:00:50.080
+precisa fazer alguma alteração em todo esse sistema, ele vai comparar o que ele
+
+12
+00:00:50.080 --> 00:00:56.440
+tem com o que você quer fazer. E o mais interessante é que, eventualmente, nem
+
+13
+00:00:56.440 --> 00:01:02.320
+tudo que você quer fazer, vai fazer com que ele consiga alterar. Às vezes, para ele
+
+14
+00:01:02.320 --> 00:01:07.360
+alterar o estado de algo, ele tem que destruir aquele elemento e criar
+
+15
+00:01:07.360 --> 00:01:11.840
+novamente. Então, por isso que é tão importante quando você está trabalhando
+
+16
+00:01:11.840 --> 00:01:17.920
+com o Terraform, você vai ver o plano de ação que ele vai realizar.
+
+17
+00:01:18.040 --> 00:01:22.360
+Wesley, mas como é que funciona essa história de estado? Vamos fazer o seguinte,
+
+18
+00:01:22.360 --> 00:01:26.280
+vamos imaginar que eu estou assumindo uma máquina EC2, por exemplo. Na hora que eu
+
+19
+00:01:26.280 --> 00:01:29.920
+suba essa máquina, o Terraform vai anotar tudo no arquivo.
+
+20
+00:01:29.920 --> 00:01:33.360
+Esse arquivo tem o estado de tudo que aconteceu.
+
+21
+00:01:33.360 --> 00:01:36.960
+Quando você pede para fazer uma alteração em qualquer coisa desse tipo,
+
+22
+00:01:36.960 --> 00:01:42.880
+ele vai fazer essa comparação. Mas uma coisa que é importante você saber,
+
+23
+00:01:42.880 --> 00:01:50.760
+se você não tem o estado atual do que o Terraform tem, do que o Terraform vai
+
+24
+00:01:50.760 --> 00:01:55.800
+fazer, o Terraform não sabe da existência da sua infra naquele momento.
+
+25
+00:01:55.800 --> 00:01:59.720
+Ele não consegue adivinhar, então ele não vai conseguir trabalhar da melhor
+
+26
+00:01:59.720 --> 00:02:02.600
+forma, ele vai querer começar a criar tudo do zero.
+
+27
+00:02:02.600 --> 00:02:08.120
+Então já deu pra você perceber que esse arquivo, vamos dizer assim, que contém o
+
+28
+00:02:08.120 --> 00:02:14.040
+estado de tudo que o Terraform já fez, ele é uma das coisas mais importantes
+
+29
+00:02:14.040 --> 00:02:18.560
+para você conseguir trabalhar. Esse arquivo de state, se o Terraform não
+
+30
+00:02:18.560 --> 00:02:22.600
+tiver, é como se ele estivesse em um voo cego, você pediu pra ele fazer, ele vai
+
+31
+00:02:22.600 --> 00:02:27.120
+começar a fazer tudo do zero. E é por isso que esse arquivo é um dos
+
+32
+00:02:27.120 --> 00:02:30.920
+arquivos principais de quando você está trabalhando com o Terraform.
+
+33
+00:02:30.920 --> 00:02:35.200
+Você não pode perder por nada esse arquivo, porque esse arquivo é o arquivo
+
+34
+00:02:35.200 --> 00:02:41.480
+que no final das contas descreve tudo que aconteceu e qual o estado atual da
+
+35
+00:02:41.480 --> 00:02:45.520
+sua infraestrutura. E daí você já deve estar torcendo o nariz,
+
+36
+00:02:45.520 --> 00:02:51.280
+poxa vida Wesley, ok, mas e se eu quiser trabalhar com o Terraform em equipe?
+
+37
+00:02:51.280 --> 00:02:54.960
+Aquele cara fazer uma alteração, outro cara fazer uma alteração,
+
+38
+00:02:54.960 --> 00:02:59.600
+todo mundo tem que ter a cópia desse arquivo? Sim! Mas e se os arquivos não
+
+39
+00:02:59.600 --> 00:03:05.400
+tiverem atualizados? Vai dar ruim! E é por isso que o Terraform permite que
+
+40
+00:03:05.400 --> 00:03:09.040
+você trabalhe com esse arquivo de forma online.
+
+41
+00:03:09.040 --> 00:03:14.080
+Vamos imaginar que eu pego esse arquivo e coloco num bucket S3 e toda vez que eu
+
+42
+00:03:14.080 --> 00:03:18.080
+precisar fazer alguma modificação ali na minha infraestrutura,
+
+43
+00:03:18.080 --> 00:03:24.200
+o Terraform vai consultar esse arquivo no bucket, vai ver o que ele tem, vai fazer
+
+44
+00:03:24.200 --> 00:03:29.000
+as alterações e vai alterar o que ele fez nesse bucket da S3.
+
+45
+00:03:29.000 --> 00:03:33.720
+Então a todo momento não tem como você perder esse arquivo e esse arquivo ele
+
+46
+00:03:33.720 --> 00:03:37.760
+sempre vai manter a última versão das coisas que a gente está fazendo.
+
+47
+00:03:37.760 --> 00:03:42.080
+Então saiba que uma das coisas que você já vai ter que ficar de olho quando a
+
+48
+00:03:42.080 --> 00:03:47.520
+gente começar a trabalhar aqui com o Terraform vai ser esse state. Sem o state
+
+49
+00:03:47.520 --> 00:03:52.800
+basicamente você não consegue fazer nada, é como se cada vez você tivesse
+
+50
+00:03:52.800 --> 00:03:57.200
+recriando tudo do zero. O resumo da ópera é, se eu criar uma
+
+51
+00:03:57.200 --> 00:04:03.320
+infraestrutura absurda de um banco com Terraform e eu perder o state, é como se
+
+52
+00:04:03.320 --> 00:04:07.440
+eu não soubesse mais nada como está o estado atual da minha infraestrutura.
+
+53
+00:04:07.440 --> 00:04:14.480
+Então isso aí é um ponto super, mais super importante. Maravilha? Mas Wesley eu
+
+54
+00:04:14.480 --> 00:04:19.040
+tô cansado, eu quero ver algo mais prático, você só está falando aí por cinco
+
+55
+00:04:19.040 --> 00:04:23.080
+vídeos. Galera é importante eu falar esses assuntos que eu queria trazer aqui
+
+56
+00:04:23.080 --> 00:04:27.800
+pra você, mas o que eu vou te dizer agora é o seguinte, no nosso próximo vídeo a
+
+57
+00:04:27.800 --> 00:04:31.760
+gente vai começar a ver coisas mais práticas, você vai começar a entender
+
+58
+00:04:31.760 --> 00:04:36.600
+melhor sobre como que funciona toda essa dinâmica do Terraform.
+
+59
+00:04:36.600 --> 00:04:42.920
+Fechou? Então um grande abraço pra você e até o nosso próximo vídeo.
+

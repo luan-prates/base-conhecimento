@@ -1,0 +1,542 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.840
+Bom pessoal, a gente viu qual as ferramentas que a gente vai utilizar ali
+
+2
+00:00:04.840 --> 00:00:11.880
+para o Qfix, para fazer o teste de carga, agora a gente vai, nessa
+
+3
+00:00:11.880 --> 00:00:17.560
+aula, a gente vai preparar o cluster. Vamos lá, vamos voltar aqui, vamos
+
+4
+00:00:17.560 --> 00:00:22.800
+voltar a nossa ideia aqui. Então, por que a gente vai preparar o cluster? Se vocês
+
+5
+00:00:22.800 --> 00:00:28.960
+olharem, o nosso deployment, como a gente fez, é simples, bastante
+
+6
+00:00:28.960 --> 00:00:34.840
+simples, na verdade. Tipo, o nosso deployment aqui, ele tem uma réplica,
+
+7
+00:00:34.840 --> 00:00:39.520
+beleza, tem uma réplica, só que a gente não quer esse comportamento quando a
+
+8
+00:00:39.520 --> 00:00:43.680
+gente faz teste de carga, a gente não quer que fique em uma instância, a gente
+
+9
+00:00:43.680 --> 00:00:48.200
+quer aplicar, quer que o nosso cluster do Kubernetes, aliás, é uma feature muito
+
+10
+00:00:48.200 --> 00:00:52.840
+importante do Kubernetes, faz o Kubernetes ser bastante utilizado, ele tem
+
+11
+00:00:52.840 --> 00:00:58.840
+algumas políticas de outscaling. O que é outscaling, na real? Na real, é você
+
+12
+00:00:58.880 --> 00:01:06.480
+conseguir, com base em algumas métricas do deployment, da sua app rodando, ele é
+
+13
+00:01:06.480 --> 00:01:12.800
+capaz de começar a instanciar novas réplicas da sua aplicação, fazendo
+
+14
+00:01:12.800 --> 00:01:17.920
+com que ela fique com mais instâncias e consiga receber maior carga.
+
+15
+00:01:17.920 --> 00:01:22.840
+Então, o objetivo é, bate uma métrica como, por exemplo, 70% do processamento,
+
+16
+00:01:22.840 --> 00:01:26.840
+eu gostaria que subisse uma nova instância para ficar duas instâncias e eu
+
+17
+00:01:26.840 --> 00:01:31.280
+conseguir escalar horizontalmente. Então, a nossa ideia é preparar o
+
+18
+00:01:31.280 --> 00:01:35.720
+cluster para que ele consiga fazer isso. Então, a primeira coisa que a
+
+19
+00:01:35.720 --> 00:01:40.640
+gente vai ter que fazer, é a gente vai ter que instalar um metric server.
+
+20
+00:01:40.640 --> 00:01:45.480
+Na real, o que é esse metric server? Ele vai organizar as métricas dos nossos
+
+21
+00:01:45.480 --> 00:01:51.480
+pods, coletando a utilização de memória e CPU deles, para que ele
+
+22
+00:01:51.480 --> 00:01:57.000
+forneça essas informações para o horizontal pod scaling, que é a feature do
+
+23
+00:01:57.000 --> 00:02:02.120
+Kubernetes, para ela conseguir escalar ou fazer o scale down da sua
+
+24
+00:02:02.120 --> 00:02:06.800
+aplicação. Então, para isso, ele precisa, para fazer outscaling e downscaling, ele
+
+25
+00:02:06.800 --> 00:02:11.680
+precisa de uma métrica. Para expor uma métrica, ele precisa de uma app dentro do
+
+26
+00:02:11.680 --> 00:02:16.480
+seu cluster, que consiga olhar essas métricas e consiga
+
+27
+00:02:16.480 --> 00:02:21.000
+olhar o recurso do seu cluster e expor isso em formato de métricas.
+
+28
+00:02:21.520 --> 00:02:25.960
+Para que o outscaling consiga entender, para ver se ele precisa subir mais
+
+29
+00:02:25.960 --> 00:02:29.720
+instâncias ou diminuir o número de instâncias. Então, o nosso cluster,
+
+30
+00:02:29.720 --> 00:02:33.560
+inicialmente, ele não tinha essa configuração. Então, se a gente olhar aqui,
+
+31
+00:02:33.560 --> 00:02:37.360
+a gente vai aplicar ela, é tranquilo, a gente vai usar Helm, como quase tudo aqui
+
+32
+00:02:37.360 --> 00:02:42.280
+que a gente fez. Então, se vocês olharem na pasta infra, com o IK8S,
+
+33
+00:02:42.280 --> 00:02:48.760
+kite, tem uma pastinha chamada metric server, tem um script SHL. Na
+
+34
+00:02:48.760 --> 00:02:53.720
+prática, a gente vai instancionar, vai instalar, instanciar o metric server
+
+35
+00:02:53.720 --> 00:02:57.960
+dentro do nosso cluster. Então, se você quiser rodar manualmente, se não, a gente
+
+36
+00:02:57.960 --> 00:03:05.760
+tem aqui o script que vai fazer isso para você, e ele vai instalar no
+
+37
+00:03:05.760 --> 00:03:12.760
+kube system. Então, se a gente ver aqui, kubectl get pods-mkubesystem,
+
+38
+00:03:12.760 --> 00:03:18.160
+é para a gente ter o metric server running aqui. Então, beleza, meu metric
+
+39
+00:03:18.160 --> 00:03:24.480
+server está running, então, muito potencialmente, eu consigo ver métricas
+
+40
+00:03:24.480 --> 00:03:29.400
+de utilização dos pods em termos de memória e CPU.
+
+41
+00:03:29.400 --> 00:03:34.440
+Beleza? Simples assim. Você vai ver que a única configuração que a gente fez aqui é
+
+42
+00:03:34.440 --> 00:03:38.520
+para ele não usar TLS, porque se não, a gente teria que instalar um cert-manager,
+
+43
+00:03:38.520 --> 00:03:42.240
+fazer toda a configuração. O nosso teste é local, então, a gente não precisa disso.
+
+44
+00:03:42.240 --> 00:03:46.960
+Então, é isso que a gente fez. O que isso significa? Significa que agora a
+
+45
+00:03:46.960 --> 00:03:53.520
+gente tem métricas habilitadas no nosso cluster, e essas métricas vão servir para o
+
+46
+00:03:53.520 --> 00:04:00.640
+HPA, que a gente vai ver agora. O que é o HPA? O HPA, na verdade, é uma
+
+47
+00:04:00.640 --> 00:04:05.960
+configuração que você faz no Kubernetes, que você fala para o Kubernetes o
+
+48
+00:04:05.960 --> 00:04:12.280
+seguinte comportamento. Eu quero que você scale o meu pod quando ele
+
+49
+00:04:12.320 --> 00:04:17.600
+chega em uma determinada condição. A condição, o padrão que você pode utilizar é
+
+50
+00:04:17.600 --> 00:04:23.400
+memória e CPU, e é isso que a gente está fazendo aqui. Eu coloquei um elemento do
+
+51
+00:04:23.400 --> 00:04:28.880
+kubernetes.horizontal.scaling, eu dou um nome para ele, e eu falo, e aqui eu começo
+
+52
+00:04:28.880 --> 00:04:33.880
+a configurar, eu falo assim, beleza, essa regra de scaling é para aquele deployment, no meu
+
+53
+00:04:33.880 --> 00:04:40.080
+caso, fv1 deployment, o name é batch. Se a gente olhar aqui, lembra, fv1
+
+54
+00:04:40.280 --> 00:04:46.400
+dentro do nosso deployment do batch, fv1 deployment, o nome é batch. Então, o HPA
+
+55
+00:04:46.400 --> 00:04:52.320
+você faz para o deployment, beleza, isso é importante, que pode ser que não
+
+56
+00:04:52.320 --> 00:04:57.160
+funcione se você não colocar aqui o deployment correto, beleza. Aqui eu coloco
+
+57
+00:04:57.160 --> 00:05:04.080
+um mínimo de réplicas, no mínimo eu tenho uma réplica, e o máximo eu tenho 20.
+
+58
+00:05:04.080 --> 00:05:09.120
+Então, o que isso significa? Significa que se chegar ou atingir o limite de 20,
+
+59
+00:05:09.120 --> 00:05:15.240
+com base na carga, no meu caso, de CPU, ele não vai subir mais, é o máximo que
+
+60
+00:05:15.240 --> 00:05:20.440
+eu permiti aqui. Então, até 20, beleza, passou de 20, ele não vai subir mais.
+
+61
+00:05:20.440 --> 00:05:27.160
+E o que eu quero é utilizar o CPU, a utilização, o porcentagem de
+
+62
+00:05:27.160 --> 00:05:32.400
+utilização de CPU em 70%. Então, se o pod chegou em 70%
+
+63
+00:05:32.480 --> 00:05:40.480
+de utilização, 72, 73, até 100, ele vai começar a subir novas instâncias, e
+
+64
+00:05:40.480 --> 00:05:45.360
+lógico que ele vai organizando isso, olhando para o deployment. Então, ele vai
+
+65
+00:05:45.360 --> 00:05:50.640
+pegar ali, chegou em 70%, uma nova instância, passou de 70% em outra nova instância, e
+
+66
+00:05:50.640 --> 00:05:56.720
+assim vai até o limite de 20. Então, perceba que agora eu já tenho um
+
+67
+00:05:56.720 --> 00:06:02.880
+ecossistema um pouquinho mais elástico, um pouquinho mais pronto para
+
+68
+00:06:02.880 --> 00:06:08.760
+funcionar. Então, o que a gente vai fazer? A gente vai clicar aqui, dentro do
+
+69
+00:06:08.760 --> 00:06:14.840
+HPA, a gente fez isso para todas as apps, então, se você olhar aqui, tem
+
+70
+00:06:14.840 --> 00:06:21.520
+todas as apps, todas elas tem auto-scaling. Uma parte importante, o batch é o que
+
+71
+00:06:21.520 --> 00:06:26.240
+orquestra, então o batch, ele chega no máximo 20. As outras, a gente vai deixar no
+
+72
+00:06:26.240 --> 00:06:30.440
+máximo 10, porque elas recebem carga de um request, enquanto o batch faz de
+
+73
+00:06:30.440 --> 00:06:37.160
+três. Então, por isso que a gente colocou é 20. Então, eu vou pegar aqui o
+
+74
+00:06:37.160 --> 00:06:43.880
+endereço do meu HPA, e eu vou aplicar isso agora no meu cluster. Então, eu vou
+
+75
+00:06:43.880 --> 00:07:00.760
+dar um apply, né, "-f", vou passar aqui esse cara, opa, é aí, apply, "-e", "-f", eu vou passar aqui a
+
+76
+00:07:00.760 --> 00:07:08.480
+minha pasta, eu quero que seja "--recursive", ela não é um spacebatch, vamos lá
+
+77
+00:07:08.480 --> 00:07:11.320
+aplicar. Beleza, né, no seu caso aqui vai aparecer
+
+78
+00:07:11.320 --> 00:07:17.320
+created, porque o meu já tinha criado, né, então vai aparecer created e eu instancei
+
+79
+00:07:17.320 --> 00:07:23.840
+esses caras, né. Vamos dar uma olhada no que o Kubernetes mostra quando a
+
+80
+00:07:23.840 --> 00:07:29.920
+gente pede horizontal pod auto-scaling aqui, né, vamos ver que informação que
+
+81
+00:07:29.920 --> 00:07:36.240
+ele disponibiliza para a gente, para a gente ver o que tem, que a gente pode consultar.
+
+82
+00:07:36.240 --> 00:07:41.720
+Então, se eu vir aqui, "-nbatch", né, e a gente olhar, ele, quando eu dei o
+
+83
+00:07:41.720 --> 00:07:48.160
+ctl, get horizontal pod auto-scaling "-nbatch", ele já, eu já sei que o
+
+84
+00:07:48.160 --> 00:07:53.760
+matrix está funcionando. Por quê? Porque ele está falando aqui, ó, a porcentagem de
+
+85
+00:07:53.760 --> 00:07:59.400
+utilização de CPU de cada deployment meu, né. Então, por exemplo, ele está falando que
+
+86
+00:07:59.400 --> 00:08:04.160
+cara, o batch está zero aqui, não está nem fazendo nada, não está recebendo carga nenhuma.
+
+87
+00:08:04.160 --> 00:08:08.720
+Os championships, o match dos players, estão em 1%, né. Aqui eu consigo ver o número de
+
+88
+00:08:08.720 --> 00:08:16.080
+minipods, o maxpods e as réplicas. Então, beleza, está tudo certinho, eu já
+
+89
+00:08:16.080 --> 00:08:22.520
+tenho as métricas, né, para fazer auto-scaling. Ok, o primeiro ponto está resolvido, né.
+
+90
+00:08:22.520 --> 00:08:28.520
+A outra parada importante é fazer o prometheus, fazer o scrapping correto ali, né,
+
+91
+00:08:28.680 --> 00:08:36.480
+das nossas métricas do kong que a gente vai fazer. Então, para isso, eu
+
+92
+00:08:36.480 --> 00:08:41.920
+tive que fazer uma configuração específica aqui para o prometheus pegar de todos os, de
+
+93
+00:08:41.920 --> 00:08:48.040
+todas as métricas de todos os namespaces, né, usando o service monitor. Beleza? Então, é
+
+94
+00:08:48.040 --> 00:08:54.360
+importante lembrar que a gente tinha feito a instalação antes para ele pegar as
+
+95
+00:08:54.400 --> 00:08:59.360
+métricas de utilização do CPU. Agora a gente vai fazer métricas de API, né. Então, a
+
+96
+00:08:59.360 --> 00:09:03.200
+gente vai fazer o seguinte, né, a gente vai deletar a nossa instalação do prometheus,
+
+97
+00:09:03.200 --> 00:09:08.120
+porque a gente fez uma configuração agora para teste de carga, né. Então, eu vou dar
+
+98
+00:09:08.120 --> 00:09:13.040
+um list-a, eu fiz a instalação com o Helm, né. Delete, né, eu quero fazer a
+
+99
+00:09:13.040 --> 00:09:21.240
+deleção do prometheus stack no "-nmonitoring". Eu vou fazer, eu vou fazer a
+
+100
+00:09:21.240 --> 00:09:26.160
+remoção dessa, da release do Helm, né, porque a gente tinha feito a configuração
+
+101
+00:09:26.160 --> 00:09:31.200
+para pegar métricas de CPU. Agora a gente vai fazer para pegar métricas de API.
+
+102
+00:09:31.200 --> 00:09:35.880
+Então, é, veja que eu fiz uma nova configuração aqui e antes não tinha. Então,
+
+103
+00:09:35.880 --> 00:09:40.400
+agora que a gente vai fazer, vou dar de novo a instalação do prometheus para ele
+
+104
+00:09:40.400 --> 00:09:48.120
+fazer a coleta de maneira, de maneira mais organizada para as APIs, porque agora a
+
+105
+00:09:48.120 --> 00:09:53.360
+gente quer ver outras informações ali em termos de carga, né. Uma parte
+
+106
+00:09:53.360 --> 00:10:00.200
+importante também, só vale atentar, se você, se estava, se o seu deployment do
+
+107
+00:10:00.200 --> 00:10:04.560
+Helm foi feito isso, você tem que colocar essas flags aqui, né,
+
+108
+00:10:04.560 --> 00:10:12.480
+service monitor enabled e service monitor release from stack no seu deployment do
+
+109
+00:10:12.480 --> 00:10:18.160
+Cong. Se isso não tiver, isso não vai rolar. Então, só veja se, quando você fez o
+
+110
+00:10:18.160 --> 00:10:23.600
+deployment do Cong, você colocou essas duas, essas duas variáveis aqui, né, sobre
+
+111
+00:10:23.600 --> 00:10:30.360
+service monitor, para que ele, para que o prometheus ali consiga fazer a coleta da
+
+112
+00:10:30.360 --> 00:10:36.840
+sua, da sua métrica de maneira organizada, beleza. Então, temos um novo
+
+113
+00:10:36.840 --> 00:10:44.840
+prometheus, né, buscando as métricas, se a gente olhar aqui, getbot-monitoring,
+
+114
+00:10:44.840 --> 00:10:51.080
+tá tudo, tá tudo running, tudo certinho, né, esse cara foi o que eu acabei de criar, a
+
+115
+00:10:51.080 --> 00:10:57.520
+gente tem agora o prometheus, olhando para as métricas, né, a gente tem o
+
+116
+00:10:57.520 --> 00:11:04.120
+metric server coletando as métricas, a gente já instanciou o HPA, né, agora uma
+
+117
+00:11:04.120 --> 00:11:10.920
+parte importante, né, também, é a gente vai precisar aqui, né, colocar o plugin do
+
+118
+00:11:10.920 --> 00:11:17.160
+prometheus aqui, né, então, se vocês olharem aqui, tem uma, tem um plugin, uma, dentro da
+
+119
+00:11:17.160 --> 00:11:24.480
+pasta infra K8s misc APIs, tem a configuração de um, do plugin do
+
+120
+00:11:24.480 --> 00:11:27.920
+prometheus lá, né, para que a gente consiga coletar as métricas ali de
+
+121
+00:11:27.920 --> 00:11:32.000
+utilização da nossa API, né. Outra parada importante, a gente colocou um
+
+122
+00:11:32.000 --> 00:11:39.680
+rate limit bem alto aqui, né, para que, por 10.500 por segundo, para a gente não ser
+
+123
+00:11:39.680 --> 00:11:43.880
+barrado ali por rate limit, né, quando a gente está fazendo o teste de carga. Então, a
+
+124
+00:11:43.880 --> 00:11:50.360
+nossa API, ela vai ter os plugins de OpenID, né, que a gente quer validar ali, tudo
+
+125
+00:11:50.360 --> 00:11:55.560
+certinho, ela vai ter o rate limit por header, que é por usuário, e ela vai ter
+
+126
+00:11:55.560 --> 00:12:01.800
+a métrica, beleza, então, atente para que isso esteja no seu cluster, né, então, se
+
+127
+00:12:01.800 --> 00:12:06.240
+você quiser reaplicar, né, tranquilo, você pode reaplicar aqui, né, fazendo um
+
+128
+00:12:06.240 --> 00:12:15.800
+com CTL, é, apply, né, fazendo aquelas, aquelas configurações lá, apply,
+
+129
+00:12:15.800 --> 00:12:25.520
+apply menos F, passando isso daqui, né, menos menos recursive, menos em F, né, para
+
+130
+00:12:25.520 --> 00:12:30.720
+garantir que tudo está certinho, né, e que você está fazendo a configuração da
+
+131
+00:12:30.720 --> 00:12:34.640
+maneira adequada. Lembra, uma parte importante é que o Prometheus esteja
+
+132
+00:12:34.640 --> 00:12:40.800
+habilitado, a gente tem rate limit e tem a OpenID, né, com isso, a gente já tem o
+
+133
+00:12:40.800 --> 00:12:47.880
+nosso cluster preparado aí para receber carga, né, então, na próxima aula, a gente
+
+134
+00:12:47.880 --> 00:12:54.720
+vai começar a enviar a carga e poder analisar ali, né, os nossos, o comportamento
+
+135
+00:12:54.720 --> 00:12:59.920
+da nossa aplicação. Então, até lá, pessoal.
+

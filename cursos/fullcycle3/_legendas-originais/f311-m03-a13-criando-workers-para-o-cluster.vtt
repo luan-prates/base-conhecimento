@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.400
+Olá pessoal, tudo bem? No nosso vídeo anterior a gente botou pra subir o nosso
+
+2
+00:00:06.400 --> 00:00:10.880
+cluster Kubernetes, e como eu falei pra você, o bichinho é demorado pra subir.
+
+3
+00:00:10.880 --> 00:00:17.800
+Então, depois de 10 minutos, basicamente ele voltou. Vamos dar uma olhada aqui.
+
+4
+00:00:17.800 --> 00:00:24.240
+Vou chegar aqui pra vocês verem. Demorou aqui 10 minutos e 11 segundos pra ele criar
+
+5
+00:00:24.240 --> 00:00:31.080
+o nosso cluster, mas o Terraform criou aqui pra gente. Então, eu vou dar um atualizar
+
+6
+00:00:31.080 --> 00:00:36.320
+agora aqui pra gente e você já vai começar a perceber que a gente tem as informações
+
+7
+00:00:36.320 --> 00:00:43.240
+aqui do nosso cluster. Então, ele tá usando o Kubernetes 1.20. Detalhes, ele já passou
+
+8
+00:00:43.240 --> 00:00:49.600
+pra gente o endpoint, o certificado que a gente usa, inclusive pra colocar lá no kubeconfig
+
+9
+00:00:49.600 --> 00:00:56.720
+pra conseguir acessar o nosso cluster, a OpenID, a nossa role que ele tá utilizando,
+
+10
+00:00:56.720 --> 00:01:01.760
+mas agora a gente entra num ponto importante. Se a gente clicar em compute aqui, você vai
+
+11
+00:01:01.760 --> 00:01:05.200
+ver que eu não tenho nenhum node group. O que é um node group? Lembra que eu falei
+
+12
+00:01:05.200 --> 00:01:10.640
+pra você? É um grupo onde eu coloco várias máquinas lá dentro, e quando eu coloco as
+
+13
+00:01:10.640 --> 00:01:16.400
+máquinas eu falo quantas máquinas, no mínimo, eu tenho que ter funcionando, quantas eu desejo
+
+14
+00:01:16.400 --> 00:01:20.880
+que eu fique funcionando e qual que é o máximo que eu quero que essas máquinas tenham
+
+15
+00:01:20.880 --> 00:01:26.840
+essas máquinas. E qual a especificação dessa máquina, sei lá, um T2 Medium, qualquer
+
+16
+00:01:26.840 --> 00:01:32.440
+coisa desse tipo. Então, o que vai acontecer aqui pra você? A gente vai ter que criar
+
+17
+00:01:32.440 --> 00:01:38.200
+esse node group e daí, nesse node group, a gente vai criar as nossas máquinas. Mas
+
+18
+00:01:38.200 --> 00:01:43.560
+de forma geral, aqui tá o nosso cluster Kubernetes de pé e ele já fala que, olha, você subiu
+
+19
+00:01:43.560 --> 00:01:49.160
+a 1.20, mas tem a 1.21 disponível, se não me engano, ele já lançou a 1.21 aqui pra
+
+20
+00:01:49.160 --> 00:01:55.320
+gente, se a gente quiser fazer o upgrade aqui. Não recomendo, quando você sobe com o Terraform,
+
+21
+00:01:55.320 --> 00:02:02.680
+você não mete a mão aqui, tá? O upgrade e outras coisas você vai ajustar depois tudo
+
+22
+00:02:02.680 --> 00:02:08.000
+pelo Terraform ou qualquer coisa desse tipo. Então, agora pessoal, o que a gente vai ter
+
+23
+00:02:08.000 --> 00:02:13.640
+que fazer? Vamos voltar aqui pro nosso VS Code, porque nós já temos o nosso cluster,
+
+24
+00:02:13.640 --> 00:02:19.160
+mas a gente não tem as configurações dos nossos nodes, no final das contas. E adivinha
+
+25
+00:02:19.160 --> 00:02:24.160
+só, os nodes a gente precisa fazer uma história bem parecida com o cluster, né? Porque essas
+
+26
+00:02:24.160 --> 00:02:28.960
+máquinas vão ter que ter algumas permissões e tudo mais e é por conta disso que a gente
+
+27
+00:02:28.960 --> 00:02:35.840
+vai... eu vou criar um outro arquivinho aqui chamado de nodes, tá? nodes.tf e a gente
+
+28
+00:02:35.880 --> 00:02:41.920
+vai começar a mexer com esse cara. Como eu sei que você já tá mais acostumado, acostumada
+
+29
+00:02:41.920 --> 00:02:50.920
+a trabalhar com o IamRow aqui, a gente vai criar uma IamRow pros nossos nodes, legal?
+
+30
+00:02:51.680 --> 00:02:58.680
+O name desse camarada vai ser, adivinha? Eu vou colocar o nosso var.prefix aqui pra gente,
+
+31
+00:02:59.680 --> 00:03:06.680
+traço var.cluster, underline name, traço row, traço node aqui, somente pra gente saber.
+
+32
+00:03:13.480 --> 00:03:20.280
+E agora, a gente vai ter que colocar aquele assume row policy, legal? E nesse caso, tá?
+
+33
+00:03:20.280 --> 00:03:25.240
+Eu vou copiar e colar aqui, tá gente? Porque senão vai ser um pouquinho mais complicado
+
+34
+00:03:25.240 --> 00:03:31.280
+de a gente colocar. O assume row policy, se você olhar aqui, a do nosso cluster era
+
+35
+00:03:31.280 --> 00:03:37.280
+do EKS, né? A que a gente vai colocar aqui é do ECS, porque a gente tá falando do node,
+
+36
+00:03:37.280 --> 00:03:41.960
+da máquina que a gente vai subir pra entrar no nosso cluster Kubernetes, então ele precisa
+
+37
+00:03:41.960 --> 00:03:48.960
+do EC2, que é o Elastic Cloud Compute, tá? Que é onde a gente sobe as nossas máquinas
+
+38
+00:03:49.960 --> 00:03:55.560
+da Amazon. Então eu tenho que criar esse cara aqui pra gente, legal? Então vamos botar
+
+39
+00:03:55.560 --> 00:04:02.560
+esse cara pra subir, vamos criar essa row aqui pra gente botar pra funcionar. Vamos
+
+40
+00:04:03.120 --> 00:04:10.120
+lá. Criou a nossa row, vamos lá na nossa AWS, eu vou clicar aqui em IAM, vou abrir
+
+41
+00:04:11.880 --> 00:04:18.880
+uma outra aba aqui pra ficar melhor pra gente ver, vou chegar aqui em rows, tá? E agora
+
+42
+00:04:19.240 --> 00:04:26.240
+olha só a row que eu tenho aqui, full cycle curso row que a gente criou e que a gente
+
+43
+00:04:26.560 --> 00:04:33.280
+acabou de criar aqui, full cycle curso row node, legal? Se você perceber, ele tá criando
+
+44
+00:04:33.280 --> 00:04:40.280
+algumas outras rows aqui, a AWS EKS, que são rows linkadas, tá? Principalmente porque
+
+45
+00:04:42.240 --> 00:04:47.560
+a gente criou o nosso cluster, mas fica sossegado em relação a isso aqui, tá? Então eu tenho
+
+46
+00:04:47.560 --> 00:04:53.680
+esse row node aqui pra gente e a gente vai ter que atachar algumas policies aqui dentro
+
+47
+00:04:53.680 --> 00:04:59.680
+desse camarada aqui pra gente, tá? E essas policies não são só duas, são três policies
+
+48
+00:04:59.680 --> 00:05:05.640
+aqui, eu vou copiar aqui pra você, tá? Eu não vou copiar e colar porque senão pode
+
+49
+00:05:05.640 --> 00:05:12.640
+ser que eu faça alguma besteira, digite errado à toa, tá? Aqui. São esses caras aqui ó,
+
+50
+00:05:13.640 --> 00:05:20.640
+a AWS IAM Row Policy Attachment, que vai ser um node, vai ter acesso ao Amazon EKS Worker
+
+51
+00:05:22.960 --> 00:05:29.960
+Node Policy, ou seja, esse cara aqui, ele vai acessar aqui pra gente, tá? Como um node,
+
+52
+00:05:30.960 --> 00:05:36.960
+um worker, tá? Que vai rodar no nosso cluster, então é essa policy que ele precisa, tá?
+
+53
+00:05:36.960 --> 00:05:43.960
+A AWS Row Node.name, que é esse cara aqui ó, a AWS Row Node.name desse cara aqui, né?
+
+54
+00:05:45.880 --> 00:05:52.880
+Ou seja, essa policy vai atachar nessa row. O outro cara, Node Amazon EKS CNI Policy,
+
+55
+00:05:53.960 --> 00:06:00.960
+o CNI, não sei se você sabe, mas basicamente é o que permite a comunicação, tá? Entre
+
+56
+00:06:00.960 --> 00:06:07.960
+os nodes e etc, tá? Então aqui é onde a gente, as nossas máquinas vão precisar
+
+57
+00:06:08.520 --> 00:06:14.080
+trabalhar aqui com a parte do CNI, legal? E o outro cara aqui que ele vai precisar é
+
+58
+00:06:14.080 --> 00:06:21.080
+o nosso Container Registry, read-only inclusive, ou seja, se eu subir as minhas imagens docker
+
+59
+00:06:21.920 --> 00:06:28.000
+no Container Registry da Amazon, né? Essa minha máquina, ela vai ter que ter permissão
+
+60
+00:06:28.040 --> 00:06:34.880
+pra acessar esse meu Container Registry, baixar a minha imagem pra botar pra funcionar, legal?
+
+61
+00:06:34.880 --> 00:06:39.640
+Então são essas três policies aqui que eu tenho que colocar pra funcionar. Vamos botar
+
+62
+00:06:39.640 --> 00:06:46.560
+esse cara aqui pra rodar, tá? E galera, depois eu vou mostrar a documentação aí pra vocês,
+
+63
+00:06:46.560 --> 00:06:50.880
+essas coisas eu não tirei da minha cabeça porque eu sou o cara mais inteligente no mundo.
+
+64
+00:06:50.880 --> 00:06:57.520
+Tá tudo na doc, mas eu quero seguir com você passo a passo aqui, tá? Pra que a gente elabore
+
+65
+00:06:57.520 --> 00:07:02.800
+todo essa linha de raciocínio, fora que obviamente na documentação não tá exatamente
+
+66
+00:07:02.800 --> 00:07:06.880
+com as variáveis da forma como a gente tá trabalhando, tá? Mas é importante você
+
+67
+00:07:06.880 --> 00:07:13.880
+saber. Então basicamente agora eu tenho a minha role e eu tenho agora aqui as minhas
+
+68
+00:07:15.680 --> 00:07:21.760
+policies, legal? E depois disso o que a gente vai fazer? A gente vai criar o quê? O nosso
+
+69
+00:07:22.080 --> 00:07:27.360
+NodeGroup, tá? E agora que é a parte mais interessante no final das contas, né? Então
+
+70
+00:07:27.360 --> 00:07:36.360
+vamos lá, eu vou dar um resource e eu vou colocar AWS EKS NodeGroup tá aqui, tá? Então
+
+71
+00:07:36.360 --> 00:07:43.440
+eu vou chamar aqui o Node1 e aqui eu vou colocar o ClusterName. E ele já pegou aqui, opa, não
+
+72
+00:07:43.440 --> 00:07:50.440
+pegou o nome do meu ClusterName não, hein? Vamos lá, meu ClusterName é o meu var ponto...
+
+73
+00:07:50.440 --> 00:07:59.440
+Ah não, eu não posso pegar daqui, tá certo? Eu tenho que pegar o meu ClusterName a partir
+
+74
+00:07:59.440 --> 00:08:09.440
+desse cara aqui, ó. Cadê meu Cluster? AWS EKS Cluster ponto Cluster, é isso aí, ó.
+
+75
+00:08:09.440 --> 00:08:19.440
+AWS EKS Cluster ponto Cluster ponto Name, tá? Eu tenho que pegar a partir desse cara
+
+76
+00:08:19.440 --> 00:08:25.440
+aqui ó, EKS Cluster Cluster Name, senão ele vai dar ruim, legal? Agora eu vou colocar
+
+77
+00:08:25.440 --> 00:08:30.440
+o seguinte, NodeGroupName, eu vou ter que dar um nome pro meu NodeGroup, eu vou chamar
+
+78
+00:08:31.440 --> 00:08:41.440
+A row é AWS Row Node ponto... pera um pouquinho, Row, mas aqui eu não vou colocar Row normal,
+
+79
+00:08:41.440 --> 00:08:50.440
+vou colocar Row ARN, tá? Row ARN, que vai ser isso aqui ó, AWS Row ponto Node, que é
+
+80
+00:08:50.440 --> 00:08:56.440
+essa nossa Row aqui, ponto Node o ARN, que é o AWS Resource Name. O que mais que nós
+
+81
+00:08:56.440 --> 00:09:03.440
+temos que passar? As nossas subnets, legal? Então eu vou colocar aqui ó, subnet é igual
+
+82
+00:09:03.440 --> 00:09:23.440
+a AWS subnet ponto subnet asterisco ponto ID, legal? E agora a gente vai para as configurações
+
+83
+00:09:23.440 --> 00:09:28.440
+mais importantes aqui, meu povo, quais são essas configurações? Scaling config, ou
+
+84
+00:09:28.440 --> 00:09:33.440
+seja, como que eu quero que essa máquina comece a escalar? Então eu vou colocar um
+
+85
+00:09:33.440 --> 00:09:46.440
+camarada que é o Desired Capacity, não, não, é Desired Size, que eu vou trabalhar
+
+86
+00:09:46.440 --> 00:09:55.440
+aqui, ou seja, o tamanho desejado, e aqui eu vou criar uma variável, tá? Vamos lá,
+
+87
+00:09:55.440 --> 00:10:02.440
+vamos criar variáveis, eu vou chamar isso aqui de Variable, ó, Kafka Broker, ele está
+
+88
+00:10:02.440 --> 00:10:11.440
+viajando aqui o Autopilot, tem Desired Size, eu vou criar mais as outras duas, que é,
+
+89
+00:10:11.440 --> 00:10:23.440
+tem a Desired Size, aí tem o Max Size, e tem o Minimum Size, tá? E agora eu vou botar
+
+90
+00:10:23.440 --> 00:10:29.440
+esses caras aqui pra gente botar pra rodar, então o Desired Size vai ser var ponto Desired
+
+91
+00:10:29.440 --> 00:10:38.440
+Size, aí eu vou ter Max Size, que é var ponto Max Size, e eu tenho Min Size, que é
+
+92
+00:10:38.440 --> 00:10:46.440
+var Min Size, e eu já vou aproveitar e pegar esses caras aqui e colocar no meu T-Vars,
+
+93
+00:10:46.440 --> 00:10:53.440
+o meu tamanho desejado eu vou colocar que é 2, por exemplo, aí eu vou colocar que o
+
+94
+00:10:53.440 --> 00:11:06.440
+tamanho máximo, por exemplo, é 4, e o tamanho mínimo eu vou colocar como duas máquinas
+
+95
+00:11:06.440 --> 00:11:13.440
+também, legal? Então o que que acontece? Aqui é onde que eu tô falando como que eu
+
+96
+00:11:13.440 --> 00:11:20.440
+quero que esse meu grupo de scaling funcione na hora que eu vou trabalhar com o meu Node
+
+97
+00:11:20.440 --> 00:11:26.440
+Group, ou seja, ele vai querer tentar manter o meu número desejado de máquinas, mas ele
+
+98
+00:11:26.440 --> 00:11:30.440
+sabe quanto que é o mínimo de máquinas e quanto é o máximo de máquinas, daí ele
+
+99
+00:11:30.440 --> 00:11:35.440
+faz toda a mágica com o Auto Scaling dele. E aí, a partir daí, a gente vai ter que
+
+100
+00:11:35.440 --> 00:11:39.440
+colocar igualzinho que a gente fez no outro Depend Zone, que a gente vai ter que colocar
+
+101
+00:11:39.440 --> 00:11:45.440
+aquelas nossas três pólices que a gente criou, legal? São essas três pólices aqui,
+
+102
+00:11:45.440 --> 00:11:52.440
+legal? Pólice 1, 2 e a 3, são essas três caras aqui que a gente acabou de fazer. E
+
+103
+00:11:52.440 --> 00:11:56.440
+aí com isso, galera, o que que a gente vai fazer? A gente tem um cluster de pé, a gente
+
+104
+00:11:56.440 --> 00:12:02.440
+vai subir essas máquinas e essas máquinas vão fazer parte do nosso cluster com essas
+
+105
+00:12:02.440 --> 00:12:11.440
+permissões e com esses tamanhos, legal? Então vamos rodar aqui, vou dar um Auto Approve
+
+106
+00:12:11.440 --> 00:12:17.440
+e aqui ele já deu erro. Vamos ver aqui que ele já deu um errinho aqui, ele já deu erro
+
+107
+00:12:17.440 --> 00:12:27.440
+duas vezes, inclusive, errei feio. Roll ARN, que ele deu na linha 37, Roll ARN na linha
+
+108
+00:12:27.440 --> 00:12:39.440
+37. Ah, é Node Roll ARM, e onde mais que ele deu erro? Nas minhas subnets, linha 38,
+
+109
+00:12:39.440 --> 00:12:48.440
+onde eu coloco subnets, IDs, quero passar os IDs da minha subnet, estava certo, vamos
+
+110
+00:12:48.440 --> 00:12:55.440
+lá, faz certo que dá certo, como diz um amigo meu. Faz certo que dá certo, como diz um amigo
+
+111
+00:12:55.440 --> 00:13:09.440
+meu, 34, linha 34. Espera um pouquinho, onde que ele está dando erro? A linha 38 aqui
+
+112
+00:13:09.440 --> 00:13:22.440
+para mim. Missing Requirements, linha 34, Resources, Download 1. Vamos ver que agora
+
+113
+00:13:22.440 --> 00:13:31.440
+é essa aqui, vamos ver, eu tenho o Cluster Name, o Node Group Name, o Node Roll ARN,
+
+114
+00:13:31.440 --> 00:13:41.440
+o Subnets ID, que é WS Subnets, asterisco ID, o Scaling Config e o Depends On. Eu não
+
+115
+00:13:41.440 --> 00:13:46.440
+estou entendendo o que ele está fazendo, por que ele está dando esse erro, vamos ver.
+
+116
+00:13:47.440 --> 00:13:57.440
+AWS.Node.ARN, vamos lá galera, é importante que se der erro aqui comigo, vocês já sabem
+
+117
+00:13:59.440 --> 00:14:04.440
+como é que funciona, então ele está colocando o erro aqui, Resource Name Node Group,
+
+118
+00:14:05.440 --> 00:14:16.440
+ele está dando erro no nome do Resource Group, AWS EKS Node Group com o nome Node 1,
+
+119
+00:14:16.440 --> 00:14:29.440
+e o Cluster Name é AWS EKS Cluster.Cluster.Name, e o Node Group Name é Node 1,
+
+120
+00:14:29.440 --> 00:14:36.440
+e o Node Roll ARN é AWS IamRoll.Node.ARN.
+
+121
+00:14:42.440 --> 00:14:49.440
+Vamos lá, bom faz parte né galera, faz parte passar uma vergonha ao vivo.
+
+122
+00:14:49.440 --> 00:15:03.440
+Subnets IDs, Subnets IDs, cadê minhas Subnets?
+
+123
+00:15:03.440 --> 00:15:23.440
+Subnets, ah, Subnets IDs, agora tem que ir hein, agora está indo, show de bola, agora
+
+124
+00:15:23.440 --> 00:15:29.440
+ele vai começar a criar a nossa máquina. E agora eu tenho uma boa notícia e uma má
+
+125
+00:15:29.440 --> 00:15:34.440
+notícia, a boa notícia é que para criar as máquinas ele cria bem mais rápido do
+
+126
+00:15:34.440 --> 00:15:41.440
+que o nosso Cluster, a má notícia é que não é bem mais rápido, é tipo 5 minutos,
+
+127
+00:15:41.440 --> 00:15:46.440
+e eu não quero ficar falando 5 minutos aqui com você, então o que eu vou fazer agora,
+
+128
+00:15:46.440 --> 00:15:54.440
+eu vou encerrar esse nosso vídeo, legal, mas sempre lembrando para você, a gente encerra
+
+129
+00:15:54.440 --> 00:15:59.440
+esse vídeo e quando daí der certo subir, eu vou gravar um outro vídeo logo em seguida
+
+130
+00:15:59.440 --> 00:16:03.440
+com as máquinas de pé, para a gente fazer algumas brincadeiras, porque tem coisa ainda
+
+131
+00:16:03.440 --> 00:16:07.440
+para fazer. Maravilha galera, então vamos que vamos, um grande abraço e até o nosso
+
+132
+00:16:07.440 --> 00:16:08.440
+próximo vídeo.
+

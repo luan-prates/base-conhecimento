@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.960
+Olá pessoal, tudo bem? Agora chegou a hora de a gente começar a colocar a mão na
+
+2
+00:00:06.960 --> 00:00:12.360
+massa, colocar Elasticsearch com Kibana para subir, para que então a gente
+
+3
+00:00:12.360 --> 00:00:19.080
+consiga entender todos esses aspectos que a gente acabou falando aí sobre a parte
+
+4
+00:00:19.080 --> 00:00:26.120
+de monitoramento, observabilidade, métricas, logs, tracing e tudo mais.
+
+5
+00:00:26.120 --> 00:00:31.640
+Então, para que a gente possa fazer isso, o que eu vou fazer é o seguinte,
+
+6
+00:00:31.640 --> 00:00:35.320
+eu quero mostrar algumas coisinhas aqui pra você.
+
+7
+00:00:35.320 --> 00:00:41.640
+Seguinte, esse é o site da Elastic, e no site da Elastic é bem bacana você
+
+8
+00:00:41.640 --> 00:00:47.240
+sempre dar uma olhada, porque grande parte da documentação que você vai
+
+9
+00:00:47.240 --> 00:00:51.160
+encontrar sobre tudo isso que a gente está falando vai vir daqui.
+
+10
+00:00:51.160 --> 00:00:57.120
+Então, é elastic.co e você vai ver aqui que só na parte de
+
+11
+00:00:57.120 --> 00:01:03.320
+produtos ele já vai falar sobre o Elasticsearch, o Elastic Observability e a
+
+12
+00:01:03.320 --> 00:01:09.520
+parte de security também que ele acaba tendo. Então, uma grande sacada aqui que
+
+13
+00:01:09.520 --> 00:01:15.200
+eu dou pra você é fique de olho e todas as vezes que você for buscar no Google
+
+14
+00:01:15.200 --> 00:01:20.680
+dê uma olhada se a pesquisa que você está fazendo está saindo ali no fórum ou
+
+15
+00:01:20.680 --> 00:01:25.120
+até mesmo na documentação do Elastic. A gente vai ter alguns contatos com isso
+
+16
+00:01:25.120 --> 00:01:30.000
+durante todo o nosso ponto. Uma outra coisa bem bacana aqui também que eu
+
+17
+00:01:30.000 --> 00:01:37.880
+queria trazer pra você é essa parte aqui de exemplos de implementações prontas
+
+18
+00:01:37.880 --> 00:01:43.880
+que já estão aqui no próprio repositório da Elastic. Inclusive, muitos dos
+
+19
+00:01:43.880 --> 00:01:48.040
+exemplos que a gente vai usar, obviamente eu vou deixar muita coisa pronta para
+
+20
+00:01:48.040 --> 00:01:53.320
+que você já pegue e já saia utilizando aí no seu computador, vem aqui desses
+
+21
+00:01:53.320 --> 00:01:59.840
+repositórios aqui da Elastic. A própria Elastic tem diversos pontos
+
+22
+00:01:59.840 --> 00:02:03.640
+prontos aqui para você conseguir trabalhar, desde para você subir um
+
+23
+00:02:03.640 --> 00:02:08.360
+Elasticsearch, para você conseguir ter acesso aos agents que a gente vai utilizar,
+
+24
+00:02:08.360 --> 00:02:13.840
+a parte do bits e tudo mais. Então, esse repositório aqui são
+
+25
+00:02:13.840 --> 00:02:19.280
+coisas extremamente importantes para a gente se ligar.
+
+26
+00:02:19.280 --> 00:02:24.720
+Recados dados em relação a isso, o que eu quero fazer agora nesse momento
+
+27
+00:02:24.720 --> 00:02:32.080
+aqui pra você? Eu quero pegar aqui o meu Visual Studio Code
+
+28
+00:02:32.080 --> 00:02:39.480
+e no meu Visual Studio Code eu tenho um
+
+29
+00:02:39.640 --> 00:02:46.640
+arquivo do Docker Compose. Então, de forma geral, tudo o que a gente vai
+
+30
+00:02:46.640 --> 00:02:51.640
+rodar aqui no nosso laboratório, no nosso computador, nós vamos rodar aqui no
+
+31
+00:02:51.640 --> 00:02:55.760
+Docker, porque vai ficar muito mais fácil a gente conseguir trabalhar e você
+
+32
+00:02:55.760 --> 00:03:00.200
+conseguir entender os componentes que a gente vai conseguir utilizar durante
+
+33
+00:03:00.200 --> 00:03:06.480
+todo o processo, conforme a gente for utilizando toda a Elastic Stack.
+
+34
+00:03:06.560 --> 00:03:10.440
+Então, por conta disso, eu já quero trazer alguns pontos importantes aqui pra
+
+35
+00:03:10.440 --> 00:03:15.000
+você ficar ligado. Seguinte, eu tenho dois services aqui
+
+36
+00:03:15.000 --> 00:03:19.960
+configurados. Um é do Elasticsearch, que no momento que a gente está gravando
+
+37
+00:03:19.960 --> 00:03:26.360
+esse vídeo está na versão 7.13. Então, o que acontece? Tudo isso aqui é a
+
+38
+00:03:26.360 --> 00:03:31.560
+parte de configuração do Elasticsearch. Um ponto importante que eu quero
+
+39
+00:03:31.640 --> 00:03:37.560
+colocar aqui pra você é o seguinte, a parte de volume. Eu estou criando uma
+
+40
+00:03:37.560 --> 00:03:42.600
+pasta chamada de Elasticsearch-underlinedata pra ficar no nosso
+
+41
+00:03:42.600 --> 00:03:46.320
+computador. Assim, todas as vezes que a gente vir o Elasticsearch, a gente não vai
+
+42
+00:03:46.320 --> 00:03:51.200
+perder os dados, porque a gente está trabalhando com containers Docker. Se a
+
+43
+00:03:51.200 --> 00:03:55.320
+gente não cria um volume, não compartilha. Quando o container morrer, os dados são
+
+44
+00:03:55.320 --> 00:04:00.080
+perdidos e, por conta disso, a gente está trabalhando dessa forma. Eu poderia ter
+
+45
+00:04:00.080 --> 00:04:05.720
+criado um volume e passado direto o nome do volume aqui, ou eu poderia criar um
+
+46
+00:04:05.720 --> 00:04:10.280
+Elasticsearch-data aqui e pedir pra ele criar no formato de uma pasta aqui pra mim,
+
+47
+00:04:10.280 --> 00:04:13.880
+que é o que eu vou escolher pra ficar mais claro ali pra gente o que está
+
+48
+00:04:13.880 --> 00:04:16.880
+acontecendo. Então, todos os dados do Elasticsearch
+
+49
+00:04:16.880 --> 00:04:21.360
+ficam gravados aqui nessa pasta data dentro do container. Um outro ponto
+
+50
+00:04:21.360 --> 00:04:25.800
+importante aqui também que eu estou utilizando, eu criei uma rede chamada de
+
+51
+00:04:25.800 --> 00:04:30.360
+Observability. Por que eu estou criando essa rede? Porque você vai
+
+52
+00:04:30.360 --> 00:04:34.160
+perceber que mais pra frente a gente vai ter um outro Docker Compose e uma
+
+53
+00:04:34.160 --> 00:04:39.120
+aplicação que a gente tem e essa aplicação tem que conseguir falar, está
+
+54
+00:04:39.120 --> 00:04:44.200
+na mesma rede do Elastic para que ele consiga monitorar. Então, por isso
+
+55
+00:04:44.200 --> 00:04:47.840
+que eu estou colocando tudo dentro dessa mesma rede.
+
+56
+00:04:47.840 --> 00:04:53.480
+O segundo ponto agora aqui é o Kibana, também aqui versão 7.13, o nome do
+
+57
+00:04:53.480 --> 00:04:59.200
+container Kibana, porta 5601. E aqui tem duas variáveis de ambiente
+
+58
+00:04:59.200 --> 00:05:04.160
+extremamente importantes. Uma variável de ambiente, que basicamente é o URL e o
+
+59
+00:05:04.160 --> 00:05:11.160
+host, da onde que o Kibana vai acessar os dados do Elasticsearch. E nesse
+
+60
+00:05:11.160 --> 00:05:17.640
+caso aqui, é nesse host aqui que é o Elasticsearch, porque ele vem do nome
+
+61
+00:05:17.640 --> 00:05:23.200
+desse serviço. Somente pra você já ir se ambientando também, a porta padrão do
+
+62
+00:05:23.200 --> 00:05:28.880
+Elasticsearch é 9200. Então, já vai se acostumando com toda essa parada, Kibana
+
+63
+00:05:28.880 --> 00:05:36.400
+5601, Elasticsearch 9200. Então, tem a definição aqui da rede.
+
+64
+00:05:36.400 --> 00:05:41.520
+Então, nesse momento, o que eu vou fazer? Eu vou dar um Docker Compose app
+
+65
+00:05:41.520 --> 00:05:48.160
+"-b", e vou pedir para esses dois camaradas subirem. Uma outra coisa que eu
+
+66
+00:05:48.160 --> 00:05:52.400
+preciso que você fique ligado sempre, deixa eu até aumentar um pouco mais essa
+
+67
+00:05:52.400 --> 00:05:58.000
+fonte aqui, para ficar um pouco melhor pra você ver. Mas, de qualquer forma, esses
+
+68
+00:05:58.000 --> 00:06:02.640
+arquivos vão ficar disponibilizados aí. É o seguinte, o Elasticsearch demora um
+
+69
+00:06:02.640 --> 00:06:05.800
+pouquinho para subir, principalmente na primeira vez.
+
+70
+00:06:05.800 --> 00:06:15.360
+Então, se você dá um Docker Log Elasticsearch, você vai perceber aqui
+
+71
+00:06:15.360 --> 00:06:20.440
+se esse camarada já subiu. Então, você vai ver se os logs continuam
+
+72
+00:06:20.440 --> 00:06:27.160
+mudando, etc. e tudo mais. Como que eu vou acessar esse camarada? Como que eu vou
+
+73
+00:06:27.160 --> 00:06:32.200
+ver se essas coisas estão funcionando aqui? Basicamente, o que a gente vai fazer
+
+74
+00:06:32.200 --> 00:06:42.160
+é entrar aqui e dar um localhost 2.5601 para entrar no Kibana.
+
+75
+00:06:42.160 --> 00:06:46.960
+Então, deixa eu aumentar aqui o meu zoom, para ficar um pouquinho mais
+
+76
+00:06:46.960 --> 00:06:53.920
+fácil para você. E aqui é o nosso ambiente que a gente vai passar maior
+
+77
+00:06:53.920 --> 00:07:00.520
+parte do tempo. E é isso que eu quero que você fique ligado, ou fique ligada
+
+78
+00:07:00.520 --> 00:07:04.960
+com tudo que a gente está fazendo. No próximo vídeo, a gente vai dar
+
+79
+00:07:04.960 --> 00:07:10.800
+uma exploradinha, um pouco a mais aqui no Kibana, para que depois a gente comece a
+
+80
+00:07:10.800 --> 00:07:16.480
+pensar e organizar como que a gente vai trabalhar com as nossas métricas.
+
+81
+00:07:16.800 --> 00:07:21.480
+Lembrando que o Elasticsearch, ele trabalha aqui para a Enterprise Search, ou seja, ele é um
+
+82
+00:07:21.480 --> 00:07:24.640
+banco de dados, consegue fazer busca de tudo compilado.
+
+83
+00:07:24.640 --> 00:07:28.160
+Ele trabalha na área de Security também e ele trabalha na área de
+
+84
+00:07:28.160 --> 00:07:34.320
+observabilidade, que é exatamente essa parte que a gente vai utilizar.
+
+85
+00:07:34.320 --> 00:07:38.240
+Então, ele até fala aqui pra gente, observabilidade aqui pra gente é
+
+86
+00:07:38.240 --> 00:07:44.120
+logs, APM, metrics e uptime. A gente já vai ver no próximo vídeo que cada um
+
+87
+00:07:44.120 --> 00:07:48.680
+desses pontos representa e como que a gente vai organizar esses caras para
+
+88
+00:07:48.680 --> 00:07:54.920
+que eles sejam incrementados durante todo o nosso processo. Maravilha?
+
+89
+00:07:54.920 --> 00:08:01.120
+Então, basicamente é isso aí galera. Espero que você esteja animado, animada,
+
+90
+00:08:01.120 --> 00:08:05.800
+para que nós possamos dar seguimento e conseguir aprender mais sobre essa
+
+91
+00:08:05.800 --> 00:08:12.960
+esteque que realmente é fantástica. Um grande abraço, tudo de bom e vamos que vamos!
+

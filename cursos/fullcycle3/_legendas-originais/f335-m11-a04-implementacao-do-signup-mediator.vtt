@@ -1,0 +1,918 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:10.000
+E bom, na aula de hoje a gente vai implementar o Signup Mediator.
+
+3
+00:00:10.000 --> 00:00:16.000
+A gente já falou sobre ele, a gente já criou ele, inclusive.
+
+4
+00:00:16.000 --> 00:00:19.000
+Ele está aqui dentro de Signup Mediator.
+
+5
+00:00:19.000 --> 00:00:25.000
+Mas ainda não codificamos ele, que é o que a gente vai fazer justamente nesta aula.
+
+6
+00:00:26.000 --> 00:00:31.000
+Eu já comentei um pouco por cima, mas estamos utilizando esta estrutura de Mediator
+
+7
+00:00:31.000 --> 00:00:36.000
+justamente porque a gente não quer que um caso de uso conheça o outro.
+
+8
+00:00:36.000 --> 00:00:38.000
+O padrão Mediator é para isso.
+
+9
+00:00:38.000 --> 00:00:44.000
+O mediador é quem conhece os mediados, conhece as partes
+
+10
+00:00:44.000 --> 00:00:48.000
+e faz o meio de campo entre elas para que essas partes não se acoplem entre si.
+
+11
+00:00:48.000 --> 00:00:58.000
+Então adiciona uma boa abstração aí em cima, ao invés de você simplesmente acoplar as partes.
+
+12
+00:00:58.000 --> 00:01:05.000
+E é interessante aqui justamente por conta de que a gente está trabalhando com casos de uso.
+
+13
+00:01:05.000 --> 00:01:14.000
+Então temos dois casos de uso aqui, que é o createAccount e o privateFileCreateIdpUser.
+
+14
+00:01:14.000 --> 00:01:20.000
+São dois casos de uso que a gente não quer que um fique acoplado ao outro.
+
+15
+00:01:20.000 --> 00:01:25.000
+E então quem faz esse papel é justamente o Signup Mediator.
+
+16
+00:01:25.000 --> 00:01:31.000
+Ele é o cara que vai poder ficar acoplado aos dois e se tiver alguma mudança que mude no nosso mediator.
+
+17
+00:01:31.000 --> 00:01:35.000
+Então vamos lá. O que a gente vai fazer aqui basicamente?
+
+18
+00:01:35.000 --> 00:01:42.000
+Até então a gente tem o nosso SignupRequest, que tem quase todos os dados, menos o UserId.
+
+19
+00:01:42.000 --> 00:01:47.000
+E a gente tem esses dois caras, o createDpUser, que vem primeiro, e depois o createAccount.
+
+20
+00:01:47.000 --> 00:01:51.000
+Por que o createDpUser vem primeiro nesse caso?
+
+21
+00:01:51.000 --> 00:02:00.000
+Porque quem está controlando principalmente a unicidade do nosso e-mail, da nossa tabela de e-mail, por exemplo,
+
+22
+00:02:00.000 --> 00:02:04.000
+é o nosso IdentityProvider.
+
+23
+00:02:04.000 --> 00:02:11.000
+Apesar de a gente armazenar o e-mail internamente, o nosso IdentityProvider está controlando isso pra gente
+
+24
+00:02:11.000 --> 00:02:17.000
+e pra criar um account a gente precisa justamente ter esse UserId retornado pelo IdentityProvider.
+
+25
+00:02:17.000 --> 00:02:24.000
+Então por isso ele vai primeiro. E se você parar pra pensar num índice de disponibilidade,
+
+26
+00:02:24.000 --> 00:02:31.000
+o nosso banco de dados tem uma disponibilidade muito maior do que um serviço externo, um IdentityProvider.
+
+27
+00:02:31.000 --> 00:02:36.000
+Então se o IdentityProvider estiver fora, por exemplo, a gente já vai ter pau logo de cara.
+
+28
+00:02:36.000 --> 00:02:42.000
+Agora se ele estiver de pé e receber a nossa request com sucesso, muito provavelmente o nosso banco vai estar de pé
+
+29
+00:02:42.000 --> 00:02:45.000
+porque tem uma disponibilidade maior, querendo ou não.
+
+30
+00:02:45.000 --> 00:02:48.000
+Então vamos lá, o que a gente vai fazer aqui?
+
+31
+00:02:48.000 --> 00:02:55.000
+Basicamente a gente tem que chamar o disso.createDpUser, no nosso caso de uso, .execute,
+
+32
+00:02:55.000 --> 00:03:01.000
+e ele recebe um input e ele pode ter um output, que é um presenter.
+
+33
+00:03:01.000 --> 00:03:09.000
+Então o input do nosso idpUser é o nosso signupRequest. Por quê?
+
+34
+00:03:09.000 --> 00:03:16.000
+Porque nela já tem tudo que o createIdpUser.input precisa.
+
+35
+00:03:16.000 --> 00:03:22.000
+Não falta nada, tem o firstname, tem o lastname, tem o e-mail, tem o password.
+
+36
+00:03:22.000 --> 00:03:29.000
+Então eu não preciso criar um pojo extra, eu só faço o signupRequest e implementar essa interface e tá tudo bem.
+
+37
+00:03:29.000 --> 00:03:43.000
+Então vou dar um exemplo aqui, finalvar idpUser e a gente tem aqui o nosso output com o idpUserId.
+
+38
+00:03:44.000 --> 00:03:58.000
+O próximo cara, que é o createAccount, ele recebe, a interface dele demanda tudo que tem no signupRequest,
+
+39
+00:03:58.000 --> 00:04:01.000
+mais o userId, que é uma string.
+
+40
+00:04:01.000 --> 00:04:04.000
+Então existem algumas formas de a gente fazer isso aqui.
+
+41
+00:04:04.000 --> 00:04:12.000
+Uma delas, por exemplo, é dentro aqui do nosso RecordClass adicionarmos um string userId.
+
+42
+00:04:12.000 --> 00:04:23.000
+Ah, mentira, o RecordClass não pode definir outras propriedades.
+
+43
+00:04:23.000 --> 00:04:31.000
+Então, por exemplo, se eu declarasse isso aqui, ele vai reclamar que instanceFields não é permitido.
+
+44
+00:04:31.000 --> 00:04:33.000
+Então, na verdade, essa nem é uma abordagem válida.
+
+45
+00:04:33.000 --> 00:04:35.000
+Achei que fosse rolar, mas não dá.
+
+46
+00:04:35.000 --> 00:04:38.000
+Então, o que a gente pode fazer?
+
+47
+00:04:38.000 --> 00:04:46.000
+A gente vai criar aqui fora o createAccountInput.
+
+48
+00:04:49.000 --> 00:04:56.000
+Esse nosso createAccountInput, ele sim implementa justamente o createAccount.input.
+
+49
+00:04:56.000 --> 00:05:01.000
+E o createAccount.input tem muitos métodos aqui.
+
+50
+00:05:01.000 --> 00:05:06.000
+Eu vou implementar todos, exceto o de userId.
+
+51
+00:05:06.000 --> 00:05:11.000
+Por quê? Porque o de userId vai estar aqui fora.
+
+52
+00:05:11.000 --> 00:05:21.000
+E além desse userId, ele vai ter também o nosso querido signupRequest.
+
+53
+00:05:22.000 --> 00:05:26.000
+Exatamente. O signupRequest vai estar aqui.
+
+54
+00:05:30.000 --> 00:05:40.000
+E aí, agora a gente consegue fazer um proxy de tudo que vem para o signupRequest, ao invés de ter que ficar declarando tudo de novo.
+
+55
+00:05:40.000 --> 00:05:52.000
+Então, basicamente, rec.documentType.
+
+56
+00:05:52.000 --> 00:05:57.000
+Ou seja, o signupRequest tem tudo o que a gente precisa.
+
+57
+00:05:57.000 --> 00:06:01.000
+E aí, aqui, a gente declarou um cara mais, que é o que a gente precisa ali.
+
+58
+00:06:01.000 --> 00:06:03.000
+Então, o que a gente pode fazer?
+
+59
+00:06:03.000 --> 00:06:14.000
+Aqui no presenter desse cara, a gente pode utilizar justamente o nosso querido createAccountInput.
+
+60
+00:06:14.000 --> 00:06:25.000
+Então, por exemplo, a gente poderia ter o out aqui, que vai instanciar esse cara com a rec e o out.idpUser.value.
+
+61
+00:06:25.000 --> 00:06:33.000
+Então, aqui a gente agora tem um input, e eu poderia passar esse input aqui.
+
+62
+00:06:33.000 --> 00:06:42.000
+Só que essa é uma das abordagens, mas não vejo muita vantagem a gente utilizar o presenter aqui.
+
+63
+00:06:42.000 --> 00:06:49.000
+Eu acho que a gente pode passar aqui mesmo e utilizar desse output aqui.
+
+64
+00:06:50.000 --> 00:06:54.000
+E esse cara, a gente não precisa também dele, o resultado dele.
+
+65
+00:06:54.000 --> 00:07:03.000
+A gente pode dar um return direto e aqui passar signupResponse2.2.new.
+
+66
+00:07:03.000 --> 00:07:11.000
+E aí, basicamente, o signupResponse2.2.new está funcionando como se fosse um presenter.
+
+67
+00:07:11.000 --> 00:07:21.000
+Bacana? Só que, na verdade, ele é um construtor que recebe o output do caso de uso de createAccount.
+
+68
+00:07:21.000 --> 00:07:23.000
+Bacana?
+
+69
+00:07:23.000 --> 00:07:26.000
+E aí, agora, a gente tem o nosso mediator aqui funcionando.
+
+70
+00:07:26.000 --> 00:07:31.000
+Temos dois casos de uso que não estão acoplados entre si, mas que estão funcionando em conjunto.
+
+71
+00:07:31.000 --> 00:07:36.000
+Primeiro, a gente cria o idpUser, então a gente tem o output.
+
+72
+00:07:36.000 --> 00:07:39.000
+A gente pega esse cara e passa pra frente pro createAccount.
+
+73
+00:07:39.000 --> 00:07:53.000
+E aí, tivemos sim que criar um pojo, mas justamente ele funciona bem.
+
+74
+00:07:53.000 --> 00:07:57.000
+A gente poderia, ao invés de criar um pojo, a gente poderia modificar esse cara aqui.
+
+75
+00:07:57.000 --> 00:08:00.000
+Ao invés de ser um record class, ele ser uma classe normal.
+
+76
+00:08:00.000 --> 00:08:04.000
+E ter, justamente, declarado dentro dele o userId.
+
+77
+00:08:04.000 --> 00:08:08.000
+A gente fazer uma append extra do userId.
+
+78
+00:08:08.000 --> 00:08:13.000
+Então, exemplo. Converter pra classe aqui.
+
+79
+00:08:13.000 --> 00:08:17.000
+Nossa, olha a conversão como ficou meio porca.
+
+80
+00:08:17.000 --> 00:08:20.000
+Enfim, não vou nem fazer isso, vou deixar assim mesmo.
+
+81
+00:08:20.000 --> 00:08:22.000
+Mas ele seria basicamente uma classe, todos os atributos.
+
+82
+00:08:22.000 --> 00:08:24.000
+Seria um atributo extra, que é o do userId.
+
+83
+00:08:24.000 --> 00:08:26.000
+E um setter pra esse userId.
+
+84
+00:08:26.000 --> 00:08:30.000
+Então, o response.swiftUserId.
+
+85
+00:08:30.000 --> 00:08:35.000
+E o presenter desse cara seria basicamente o swiftUserId.
+
+86
+00:08:35.000 --> 00:08:38.000
+E o output passaria direto aqui pra dentro.
+
+87
+00:08:38.000 --> 00:08:41.000
+Então, vamos fazer pra desambiguar.
+
+88
+00:08:41.000 --> 00:08:44.000
+Talvez até fique bom a gente usar ele.
+
+89
+00:08:44.000 --> 00:08:48.000
+Vou colocar aqui, signUpRequest2.
+
+90
+00:08:48.000 --> 00:08:51.000
+O que vai mudar, basicamente?
+
+91
+00:08:51.000 --> 00:08:57.000
+Então, tudo isso aqui sai fora.
+
+92
+00:08:57.000 --> 00:09:00.000
+Isso aqui vira uma classe.
+
+93
+00:09:03.000 --> 00:09:09.000
+Esses carinhas aqui, vou colocar com ponto e vírgula.
+
+94
+00:09:09.000 --> 00:09:13.000
+Private.
+
+95
+00:09:31.000 --> 00:09:34.000
+E isso aqui, ponto e vírgula.
+
+96
+00:09:34.000 --> 00:09:38.000
+E a gente teria o userId.
+
+97
+00:09:38.000 --> 00:09:45.000
+E a gente pode ter aqui um cara que devolve o signUpRequest2.
+
+98
+00:09:45.000 --> 00:09:49.000
+swiftUserId.
+
+99
+00:09:49.000 --> 00:10:03.000
+E justamente recebe o createIdp.user.output.return.this.
+
+100
+00:10:03.000 --> 00:10:09.000
+Só que, diz.userId igual a out.idp.user.
+
+101
+00:10:09.000 --> 00:10:14.000
+E, deixa eu ver. Ah, tá ponto valid.
+
+102
+00:10:14.000 --> 00:10:15.000
+Beleza.
+
+103
+00:10:15.000 --> 00:10:19.000
+Aqui a gente vai precisar dos nossos getters.
+
+104
+00:10:19.000 --> 00:10:25.000
+Então, deixa eu criar aqui os getters.
+
+105
+00:10:26.000 --> 00:10:35.000
+E a gente pode colocar os setters aqui.
+
+106
+00:10:35.000 --> 00:10:39.000
+Então, é possível a gente utilizar dessa forma.
+
+107
+00:10:39.000 --> 00:10:46.000
+Final.
+
+108
+00:10:46.000 --> 00:10:48.000
+Criar um construtor.
+
+109
+00:10:48.000 --> 00:10:54.000
+Deixa eu só fazer um teste, mas acho que não tem problema.
+
+110
+00:10:54.000 --> 00:10:58.000
+A gente usar esse cara como arroba.json.creator.
+
+111
+00:10:58.000 --> 00:11:03.000
+Esses caras passar pra cá.
+
+112
+00:11:03.000 --> 00:11:06.000
+FirstName.
+
+113
+00:11:06.000 --> 00:11:13.000
+Vamos fazer um teste aqui em real time, em tempo real.
+
+114
+00:11:13.000 --> 00:11:15.000
+NotBlank.
+
+115
+00:11:15.000 --> 00:11:16.000
+DocumentType.
+
+116
+00:11:16.000 --> 00:11:18.000
+NotBlank.
+
+117
+00:11:18.000 --> 00:11:21.000
+Password.
+
+118
+00:11:21.000 --> 00:11:24.000
+Email.
+
+119
+00:11:24.000 --> 00:11:27.000
+E, esse cara aqui.
+
+120
+00:11:27.000 --> 00:11:33.000
+Então, deixa eu fazer ele identar.
+
+121
+00:11:33.000 --> 00:11:34.000
+Beleza.
+
+122
+00:11:34.000 --> 00:11:36.000
+Vamos quebrar uma linha aqui.
+
+123
+00:11:36.000 --> 00:11:38.000
+Vamos quebrar uma linha aqui.
+
+124
+00:11:38.000 --> 00:11:39.000
+Quebrar uma linha aqui.
+
+125
+00:11:39.000 --> 00:11:41.000
+Quebrar uma linha aqui.
+
+126
+00:11:41.000 --> 00:11:42.000
+Beleza.
+
+127
+00:11:42.000 --> 00:11:43.000
+Aqui.
+
+128
+00:11:43.000 --> 00:11:53.000
+Vamos também tirar essas quebras aqui que não precisa mais.
+
+129
+00:11:53.000 --> 00:11:56.000
+Esse cara, por exemplo, a gente até pode fazer assim.
+
+130
+00:11:56.000 --> 00:12:04.000
+Se você quiser trabalhar com imutabilidade mesmo.
+
+131
+00:12:04.000 --> 00:12:06.000
+Ele seria isso.
+
+132
+00:12:06.000 --> 00:12:10.000
+E aí, esse cara, na verdade, seria.
+
+133
+00:12:10.000 --> 00:12:12.000
+Return.
+
+134
+00:12:12.000 --> 00:12:13.000
+New.
+
+135
+00:12:13.000 --> 00:12:15.000
+SignupRequest.
+
+136
+00:12:15.000 --> 00:12:17.000
+Pegando.
+
+137
+00:12:17.000 --> 00:12:19.000
+Agora, não lembro qual que é.
+
+138
+00:12:19.000 --> 00:12:21.000
+É documentNumber, documentType, password, email.
+
+139
+00:12:21.000 --> 00:12:34.000
+Então, documentNumber, documentType, password, email.
+
+140
+00:12:34.000 --> 00:12:37.000
+LastName, FirstName.
+
+141
+00:12:37.000 --> 00:12:40.000
+E é isso aqui.
+
+142
+00:12:40.000 --> 00:12:49.000
+Porque, é claro, precisaria ter justamente, na verdade, o UserId aqui.
+
+143
+00:12:49.000 --> 00:12:53.000
+E a gente vai utilizar esse cara, só que não vai precisar de nenhuma validação.
+
+144
+00:12:53.000 --> 00:12:55.000
+Vamos fazer o teste aqui.
+
+145
+00:12:55.000 --> 00:13:03.000
+E aí, esse implementa esse cara e também implementa o CreateAccount.
+
+146
+00:13:03.000 --> 00:13:06.000
+Vamos lá no nosso Mediator.
+
+147
+00:13:06.000 --> 00:13:09.000
+A gente precisa receber esse cara.
+
+148
+00:13:09.000 --> 00:13:16.000
+Aí, a gente não precisaria mais desse porque o nosso Request daria conta.
+
+149
+00:13:16.000 --> 00:13:20.000
+Só que, claro, precisa passar o WithUserId aqui.
+
+150
+00:13:20.000 --> 00:13:24.000
+E aí, na verdade, esse Output que seria o novo Request aqui.
+
+151
+00:13:24.000 --> 00:13:28.000
+Dessa forma, abre margem para justamente esses Typos.
+
+152
+00:13:28.000 --> 00:13:30.000
+O cara pegar esse Request e passar aqui também.
+
+153
+00:13:30.000 --> 00:13:32.000
+É meio perigoso.
+
+154
+00:13:32.000 --> 00:13:35.000
+Mas, funciona.
+
+155
+00:13:35.000 --> 00:13:37.000
+Mas, funciona.
+
+156
+00:13:40.000 --> 00:13:50.000
+E aí, lá no nosso AccountRestController, a gente precisaria receber aqui o 2.
+
+157
+00:13:50.000 --> 00:13:53.000
+E precisaríamos mudar aqui para receber o 2 também.
+
+158
+00:13:53.000 --> 00:13:56.000
+Então, vamos lá. Vamos rodar o nosso teste.
+
+159
+00:13:56.000 --> 00:14:02.000
+AccountRestAPIDebug
+
+160
+00:14:05.000 --> 00:14:08.000
+E aqui também precisa mudar para o 2.
+
+161
+00:14:11.000 --> 00:14:13.000
+Então, Signup.
+
+162
+00:14:13.000 --> 00:14:20.000
+Colocar o Breakpoint aqui, só para a gente ver se fez o bind corretamente.
+
+163
+00:14:20.000 --> 00:14:22.000
+Recebemos a Request aqui.
+
+164
+00:14:22.000 --> 00:14:24.000
+Fez o bind corretamente.
+
+165
+00:14:24.000 --> 00:14:29.000
+Opa, DocumentNumber e DocumentType não fez o bind correto.
+
+166
+00:14:32.000 --> 00:14:35.000
+Por que que não fez o bind correto?
+
+167
+00:14:36.000 --> 00:14:42.000
+DocumentNumber e DocumentType.
+
+168
+00:14:44.000 --> 00:14:47.000
+Acho que não fez por conta do CamelCase, talvez.
+
+169
+00:14:51.000 --> 00:14:53.000
+Não fez por conta do CamelCase.
+
+170
+00:14:54.000 --> 00:14:56.000
+O que estava fazendo antes?
+
+171
+00:14:56.000 --> 00:15:23.000
+Bom, de qualquer forma, veio para cá.
+
+172
+00:15:24.000 --> 00:15:28.000
+E o REST está nulo.
+
+173
+00:15:28.000 --> 00:15:33.000
+O REST está nulo porque agora a gente está trabalhando com o Presenter.
+
+174
+00:15:34.000 --> 00:15:36.000
+Não, o REST está nulo com o Presenter não.
+
+175
+00:15:36.000 --> 00:15:37.000
+Por que?
+
+176
+00:15:40.000 --> 00:15:46.000
+Na verdade, Signup e Retorno Response aqui.
+
+177
+00:15:47.000 --> 00:15:56.000
+É, acho que não fica muito bom mesmo, justamente por conta desses problemas.
+
+178
+00:15:56.000 --> 00:16:00.000
+Então, a gente precisaria colocar aqui no nosso SignupRequest.
+
+179
+00:16:00.000 --> 00:16:17.000
+DocumentNumber, DocumentType.
+
+180
+00:16:17.000 --> 00:16:20.000
+Vamos fazer um teste de novo.
+
+181
+00:16:20.000 --> 00:16:23.000
+Agora, mais ou menos, ele vai fazer o bind correto, mas...
+
+182
+00:16:25.000 --> 00:16:28.000
+Agora fez o bind correto, mas fica ruim.
+
+183
+00:16:31.000 --> 00:16:36.000
+Fica ruim no pointer.
+
+184
+00:16:36.000 --> 00:16:38.000
+E não fez a validação.
+
+185
+00:16:39.000 --> 00:16:41.000
+Ele não fez a validação.
+
+186
+00:16:43.000 --> 00:16:46.000
+Talvez porque estava aqui no Controller.
+
+187
+00:16:49.000 --> 00:16:50.000
+Pode ser.
+
+188
+00:16:52.000 --> 00:16:55.000
+Pode ser. Por que você está aqui no Controller?
+
+189
+00:16:55.000 --> 00:16:59.000
+Então, por exemplo, DocumentNumber.
+
+190
+00:17:01.000 --> 00:17:03.000
+LastName.
+
+191
+00:17:06.000 --> 00:17:07.000
+Email.
+
+192
+00:17:10.000 --> 00:17:11.000
+Password.
+
+193
+00:17:14.000 --> 00:17:16.000
+DocumentType.
+
+194
+00:17:19.000 --> 00:17:20.000
+FirstName.
+
+195
+00:17:20.000 --> 00:17:30.000
+Ah, ficou ruim. Ele dentou de maneira equivocada.
+
+196
+00:17:50.000 --> 00:18:02.000
+Beleza, agora ficou correto. Vamos ver se ele vai validar assim.
+
+197
+00:18:03.000 --> 00:18:08.000
+Agora está declarado nos fields, mesmo que se não imutáveis, não vai fazer diferença.
+
+198
+00:18:08.000 --> 00:18:09.000
+Agora funcionou.
+
+199
+00:18:09.000 --> 00:18:21.000
+Mas aí, para agradar melhor mesmo, a gente teria que colocar tudo aqui.
+
+200
+00:18:21.000 --> 00:18:22.000
+Email.
+
+201
+00:18:25.000 --> 00:18:27.000
+LastName.
+
+202
+00:18:32.000 --> 00:18:33.000
+FirstName.
+
+203
+00:18:34.000 --> 00:18:38.000
+E esse aqui, realmente, ele não tem.
+
+204
+00:18:39.000 --> 00:18:43.000
+Inclusive, pode haver dois construtores aqui.
+
+205
+00:18:43.000 --> 00:18:45.000
+Então, um privado.
+
+206
+00:18:47.000 --> 00:18:49.000
+O privado, que recebe tudo.
+
+207
+00:18:56.000 --> 00:18:59.000
+E o público, que só não recebe o UserId.
+
+208
+00:19:00.000 --> 00:19:14.000
+E chama, justamente, DocumentNumber, DocumentType, Password, Email, LastName, FirstName e uma string vazia de User.
+
+209
+00:19:16.000 --> 00:19:18.000
+Vamos rodar o teste de novo.
+
+210
+00:19:23.000 --> 00:19:25.000
+E bom, funcionou.
+
+211
+00:19:26.000 --> 00:19:30.000
+Eu vou deixar assim, agora que já está funcionando, vou deixar com esse cara.
+
+212
+00:19:31.000 --> 00:19:37.000
+Eu vou até deletar esse, apesar que esse fica bem legível também.
+
+213
+00:19:37.000 --> 00:19:41.000
+Fica bem bom com um RecordClass assim, mas tá bom.
+
+214
+00:19:41.000 --> 00:19:43.000
+Vou deletar, vou usar esse cara mesmo.
+
+215
+00:19:44.000 --> 00:19:50.000
+Lá no nosso Controller, deixa eu ver, SignUpRequest, DevolveResponse.
+
+216
+00:19:50.000 --> 00:19:55.000
+Dentro da implementação do nosso Mediator, tá da forma correta.
+
+217
+00:19:55.000 --> 00:19:59.000
+E agora a gente não precisa mais desse cara.
+
+218
+00:19:59.000 --> 00:20:03.000
+O importante é sempre ter o REC.ifUserId aqui.
+
+219
+00:20:04.000 --> 00:20:10.000
+E aí, para evitar até Typos, acho que a gente pode até já encalcular a chamada aqui.
+
+220
+00:20:11.000 --> 00:20:14.000
+Execute.
+
+221
+00:20:17.000 --> 00:20:21.000
+Passando esse cara, ficou bem simples na verdade.
+
+222
+00:20:21.000 --> 00:20:24.000
+E aí vamos rodar todos os nossos testes aqui.
+
+223
+00:20:24.000 --> 00:20:28.000
+Build, Clean, Build, Test de novo.
+
+224
+00:20:30.000 --> 00:20:32.000
+E todos os testes já passaram.
+
+225
+00:20:32.000 --> 00:20:37.000
+Opa, só alguns de KeyCloak aqui que quebrou.
+
+226
+00:20:37.000 --> 00:20:40.000
+Eu vou no CreateBeamSignUpMediator.
+
+227
+00:20:40.000 --> 00:20:44.000
+Tá, porque a gente ainda não declarou os UseCases, tá tudo bem, faz parte quebrar.
+
+228
+00:20:45.000 --> 00:20:50.000
+Mas vamos declarar já nas próximas aulas e fazer o teste também desse Mediator.
+
+229
+00:20:50.000 --> 00:20:51.000
+Até já.
+

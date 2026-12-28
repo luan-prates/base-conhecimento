@@ -1,0 +1,1774 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Bom, pessoal, agora a gente fez a configuração lá, né?
+
+2
+00:00:05.000 --> 00:00:08.000
+A gente, o nosso cluster está preparado ali, né?
+
+3
+00:00:08.000 --> 00:00:11.000
+Agora a gente vai rodar a carga em si, né?
+
+4
+00:00:11.000 --> 00:00:15.000
+A gente vai fazer a nossa aplicação enviar a carga lá, né?
+
+5
+00:00:15.000 --> 00:00:19.000
+Então, vamos lá, vamos começar olhando o nosso arquivo aqui
+
+6
+00:00:19.000 --> 00:00:23.000
+de arquivo para rodar os nossos testes, né?
+
+7
+00:00:23.000 --> 00:00:26.000
+A parte importante, né, que a gente só tem que ficar esperto aqui
+
+8
+00:00:26.000 --> 00:00:29.000
+é o secret, né? Verifique se esse é o seu secret, né?
+
+9
+00:00:29.000 --> 00:00:34.000
+Lembra, a gente criou lá, nas aulas anteriores, o identificador lá
+
+10
+00:00:34.000 --> 00:00:38.000
+do seu client, ID Client Secret para o Cong.
+
+11
+00:00:38.000 --> 00:00:40.000
+Verifique se esse é o seu, né?
+
+12
+00:00:40.000 --> 00:00:43.000
+O meu aqui, cada instalação vai ter um identificador aí.
+
+13
+00:00:43.000 --> 00:00:45.000
+Então, verifique se está correto lá, né?
+
+14
+00:00:45.000 --> 00:00:50.000
+Outra parada importante é verifique se esse é o endereço do seu Cong, né?
+
+15
+00:00:50.000 --> 00:00:55.000
+Porque a gente vai rodar esses testes, eles vão ser rodados dentro do Kubernetes.
+
+16
+00:00:55.000 --> 00:00:58.000
+Então, a gente está usando a anotação de namespace aqui, né?
+
+17
+00:00:58.000 --> 00:01:03.000
+Então, só uma parte importante é verificar se está tudo ok, né?
+
+18
+00:01:03.000 --> 00:01:07.000
+Então, vamos lá, como que a gente encontra esse endereço aqui, né?
+
+19
+00:01:07.000 --> 00:01:10.000
+Primeiro, você pode fazer aqui, deixa eu dar um T aqui,
+
+20
+00:01:10.000 --> 00:01:18.000
+você pode fazer um kubectl get svc-n cong, né?
+
+21
+00:01:18.000 --> 00:01:20.000
+Perceba que eu tenho dois aqui, né?
+
+22
+00:01:20.000 --> 00:01:22.000
+Eu tenho o cong-proxy e o cong-admin.
+
+23
+00:01:22.000 --> 00:01:26.000
+Para a gente, a gente vai fazer carga, a gente vai jogar carga no proxy, beleza?
+
+24
+00:01:26.000 --> 00:01:30.000
+Então, a gente quer ver o comportamento do cong especificamente.
+
+25
+00:01:30.000 --> 00:01:32.000
+Então, é o cong-proxy, né?
+
+26
+00:01:32.000 --> 00:01:35.000
+Perceba que aqui eu usei a anotação de YAML, né?
+
+27
+00:01:35.000 --> 00:01:40.000
+Então, é cong-cong-proxy.cong-api.batch.
+
+28
+00:01:40.000 --> 00:01:44.000
+Então, veja que eu estou usando aquela anotaçãozinha do Kubernetes, né?
+
+29
+00:01:44.000 --> 00:01:48.000
+De serviço.namespace.
+
+30
+00:01:48.000 --> 00:01:50.000
+Então, aqui está certo, né?
+
+31
+00:01:50.000 --> 00:01:52.000
+Aqui está ok para mim, né?
+
+32
+00:01:52.000 --> 00:01:56.000
+Eu posso rodar essas partes aqui, né?
+
+33
+00:01:56.000 --> 00:02:00.000
+Uma parte importante para você checar o seu cluster,
+
+34
+00:02:00.000 --> 00:02:02.000
+para ver se você vai conseguir ter as métricas,
+
+35
+00:02:02.000 --> 00:02:06.000
+é buscar o Service Monitor.
+
+36
+00:02:06.000 --> 00:02:12.000
+Verificar se o seu Service Monitor está habilitado na instalação.
+
+37
+00:02:12.000 --> 00:02:14.000
+No seu cong, né?
+
+38
+00:02:14.000 --> 00:02:16.000
+Por que isso pode acontecer?
+
+39
+00:02:16.000 --> 00:02:20.000
+Dependendo da ordem que você instalou o Prometheus, né?
+
+40
+00:02:20.000 --> 00:02:24.000
+Pode ser que no seu cluster não tenha,
+
+41
+00:02:24.000 --> 00:02:26.000
+no momento que você instalou o cong,
+
+42
+00:02:26.000 --> 00:02:29.000
+não tenha o Service Monitor instalado,
+
+43
+00:02:29.000 --> 00:02:32.000
+porque você instalou o Prometheus depois, né?
+
+44
+00:02:32.000 --> 00:02:35.000
+Então, verifique se tem esse Service Monitor.
+
+45
+00:02:35.000 --> 00:02:39.000
+Isso é bem importante para que você consiga rodar, né?
+
+46
+00:02:39.000 --> 00:02:43.000
+E ter as métricas aí que você precisa para a sua aplicação.
+
+47
+00:02:43.000 --> 00:02:45.000
+Se não tiver o Service Monitor,
+
+48
+00:02:45.000 --> 00:02:47.000
+qual é o trabalho que você vai ter que fazer?
+
+49
+00:02:47.000 --> 00:02:50.000
+Rodar a instalação do cong novamente, né?
+
+50
+00:02:50.000 --> 00:02:53.000
+E aplicar lá as configurações de API, né?
+
+51
+00:02:53.000 --> 00:02:57.000
+Essas configurações aqui, né? Relacionadas ao API.
+
+52
+00:02:57.000 --> 00:03:00.000
+Uma vez que você reinstalou o cong,
+
+53
+00:03:00.000 --> 00:03:03.000
+você dá um Apply nessas configurações.
+
+54
+00:03:03.000 --> 00:03:05.000
+É bastante simples, né?
+
+55
+00:03:05.000 --> 00:03:09.000
+Ctl, Apply, "-f", recursivo e Batch.
+
+56
+00:03:09.000 --> 00:03:11.000
+Ele vai fazer a instalação e está tudo ok, né?
+
+57
+00:03:11.000 --> 00:03:14.000
+Então, essa é uma parte bastante importante.
+
+58
+00:03:14.000 --> 00:03:17.000
+Verifique se o Service Monitor é estabilidado
+
+59
+00:03:17.000 --> 00:03:19.000
+lá no seu namespace do cong,
+
+60
+00:03:19.000 --> 00:03:21.000
+porque senão você não vai conseguir coletar métrica aí
+
+61
+00:03:21.000 --> 00:03:23.000
+e pode ter um comportamento não esperado.
+
+62
+00:03:23.000 --> 00:03:27.000
+Então, a sugestão de instalação é
+
+63
+00:03:27.000 --> 00:03:31.000
+que você instale o Prometheus e depois o cong,
+
+64
+00:03:31.000 --> 00:03:33.000
+porque o realm do cong,
+
+65
+00:03:33.000 --> 00:03:36.000
+quando ele não encontra o Service Monitor,
+
+66
+00:03:36.000 --> 00:03:39.000
+ele não faz o deploy desse Service Monitor.
+
+67
+00:03:39.000 --> 00:03:41.000
+A consequência disso é que você não vai ter métrica, né?
+
+68
+00:03:41.000 --> 00:03:43.000
+Então, só fique atento a esse ponto, né?
+
+69
+00:03:43.000 --> 00:03:44.000
+Beleza.
+
+70
+00:03:44.000 --> 00:03:46.000
+A outra coisa que a gente vai fazer,
+
+71
+00:03:46.000 --> 00:03:49.000
+a gente vai fazer um port forward, né?
+
+72
+00:03:49.000 --> 00:03:51.000
+Então, aqui, vamos limpar aqui,
+
+73
+00:03:51.000 --> 00:03:52.000
+aqui não é mais importante,
+
+74
+00:03:52.000 --> 00:03:57.000
+a gente está aqui nesse terminal aqui do meio.
+
+75
+00:03:57.000 --> 00:03:59.000
+O que a gente vai fazer,
+
+76
+00:03:59.000 --> 00:04:02.000
+a gente vai fazer um port forward para o Grafana, né?
+
+77
+00:04:02.000 --> 00:04:04.000
+E como que a gente encontra o Grafana?
+
+78
+00:04:04.000 --> 00:04:06.000
+A gente vai dar um cubo ctl aqui, né?
+
+79
+00:04:06.000 --> 00:04:11.000
+Veio instalado no pronstec, né?
+
+80
+00:04:11.000 --> 00:04:14.000
+Eu vou dar um cubo ctl gatsvc-monitoring
+
+81
+00:04:14.000 --> 00:04:16.000
+e eu vou procurar o Grafana aqui, né?
+
+82
+00:04:16.000 --> 00:04:19.000
+Então, eu posso fazer um cubo ctl, né?
+
+83
+00:04:19.000 --> 00:04:21.000
+Eu vou fazer um port forward, né?
+
+84
+00:04:21.000 --> 00:04:24.000
+Para eu conseguir acessar o Grafana
+
+85
+00:04:24.000 --> 00:04:28.000
+aqui na minha máquina, usando o localhost, né?
+
+86
+00:04:28.000 --> 00:04:31.000
+Então, se eu colocar Prometheus,
+
+87
+00:04:31.000 --> 00:04:33.000
+Prometheus, né?
+
+88
+00:04:33.000 --> 00:04:36.000
+Stack, Grafana.
+
+89
+00:04:36.000 --> 00:04:39.000
+O Grafana está exposto na porta 80,
+
+90
+00:04:39.000 --> 00:04:42.000
+eu quero que ele venha para 3.000 da minha máquina, né?
+
+91
+00:04:42.000 --> 00:04:45.000
+Então, 3.000 localhost, port 80-monitoring.
+
+92
+00:04:45.000 --> 00:04:48.000
+Beleza, eu vou fazer o port forward, né?
+
+93
+00:04:48.000 --> 00:04:50.000
+Então, vamos lá olhar o nosso Grafana, né?
+
+94
+00:04:50.000 --> 00:04:52.000
+Eu vou fazer, eu estava logado aqui,
+
+95
+00:04:52.000 --> 00:04:53.000
+eu vou fazer o sign out, né?
+
+96
+00:04:53.000 --> 00:04:55.000
+Então, é o usuário, né?
+
+97
+00:04:55.000 --> 00:04:58.000
+É admin, que vem lá no pronstec padrão
+
+98
+00:04:58.000 --> 00:05:02.000
+e a senha é prom operator.
+
+99
+00:05:02.000 --> 00:05:04.000
+É essa senha aqui, ó.
+
+100
+00:05:04.000 --> 00:05:06.000
+Prom tracinho operator, né?
+
+101
+00:05:07.000 --> 00:05:10.000
+Deixa eu ver se eu consigo aumentar aqui, beleza?
+
+102
+00:05:10.000 --> 00:05:13.000
+Prom tracinho operator, essa é a senha padrão
+
+103
+00:05:13.000 --> 00:05:16.000
+do Prometheus Stack, daí você dá um login
+
+104
+00:05:16.000 --> 00:05:18.000
+e beleza, está tudo certo.
+
+105
+00:05:18.000 --> 00:05:20.000
+Ele tem alguns dashboards prontos aqui,
+
+106
+00:05:20.000 --> 00:05:22.000
+se você quiser verificar depois,
+
+107
+00:05:22.000 --> 00:05:25.000
+verificar as métricas da page server,
+
+108
+00:05:25.000 --> 00:05:26.000
+namespace e tudo mais.
+
+109
+00:05:26.000 --> 00:05:30.000
+No nosso caso, a gente quer importar coisas do Kong, né?
+
+110
+00:05:30.000 --> 00:05:32.000
+Então, vamos lá, a gente vai pegar aqui,
+
+111
+00:05:32.000 --> 00:05:35.000
+a gente vai clicar aqui no maizinho, import, né?
+
+112
+00:05:35.000 --> 00:05:37.000
+O Kong, ele tem um dashboard, né?
+
+113
+00:05:37.000 --> 00:05:39.000
+Se você olhar pronto do Grafana, né?
+
+114
+00:05:39.000 --> 00:05:43.000
+Se a gente olhar aqui, dashboard do Grafana,
+
+115
+00:05:43.000 --> 00:05:47.000
+a gente vai encontrar aqui que existe um Kong oficial
+
+116
+00:05:47.000 --> 00:05:52.000
+lá do dashboard do Grafana, cujo ID dele é 7424.
+
+117
+00:05:52.000 --> 00:05:53.000
+Então, o que a gente vai fazer?
+
+118
+00:05:53.000 --> 00:05:54.000
+A gente vai importar pelo ID,
+
+119
+00:05:54.000 --> 00:05:57.000
+então a gente vai digitar aqui 7424,
+
+120
+00:05:57.000 --> 00:05:59.000
+a gente vai dar um import aqui, um load,
+
+121
+00:05:59.000 --> 00:06:01.000
+ele já vai para essa tela, né?
+
+122
+00:06:01.000 --> 00:06:03.000
+Ele vai ver aí que está tudo configurado,
+
+123
+00:06:03.000 --> 00:06:04.000
+tudo certinho.
+
+124
+00:06:04.000 --> 00:06:07.000
+A parte importante, eu tenho que colocar o Prometheus aqui.
+
+125
+00:06:07.000 --> 00:06:08.000
+Selecionei o Prometheus,
+
+126
+00:06:08.000 --> 00:06:15.000
+eu posso fazer o import do dashboard em si, né?
+
+127
+00:06:15.000 --> 00:06:17.000
+Eu vou minimizar aqui.
+
+128
+00:06:17.000 --> 00:06:20.000
+Tudo funcionando, eu tenho aqui as métricas, né?
+
+129
+00:06:20.000 --> 00:06:23.000
+Não tenho métrica aqui porque eu não rodei ainda os testes, né?
+
+130
+00:06:23.000 --> 00:06:28.000
+Não tem nada relacionado ao teste de carga em si,
+
+131
+00:06:28.000 --> 00:06:30.000
+mas o meu dashboard está pronto ali,
+
+132
+00:06:30.000 --> 00:06:34.000
+eu já vou poder analisar esse cara, né?
+
+133
+00:06:34.000 --> 00:06:36.000
+Então, beleza, já tenho meu arquivo.
+
+134
+00:06:36.000 --> 00:06:39.000
+Como que eu vou fazer a criação do batch, né?
+
+135
+00:06:39.000 --> 00:06:40.000
+Do teste lá, né?
+
+136
+00:06:40.000 --> 00:06:44.000
+Eu vou ter que usar esse scriptzinho aqui,
+
+137
+00:06:44.000 --> 00:06:49.000
+load.sh, que está dentro de load, infra, load.sh.
+
+138
+00:06:49.000 --> 00:06:50.000
+O que ele vai fazer?
+
+139
+00:06:50.000 --> 00:06:53.000
+Na prática, ele vai criar o arquivo,
+
+140
+00:06:53.000 --> 00:06:56.000
+o teste de carga lá para mim, né?
+
+141
+00:06:56.000 --> 00:07:00.000
+Para eu usar durante o load test, né?
+
+142
+00:07:00.000 --> 00:07:04.000
+No meu caso aqui, eu estou apontando para a minha máquina,
+
+143
+00:07:04.000 --> 00:07:07.000
+eu acho que a gente pode até remover isso aqui, né?
+
+144
+00:07:07.000 --> 00:07:09.000
+E colocar, por exemplo, né?
+
+145
+00:07:09.000 --> 00:07:15.000
+Nesse caso aqui, como está apontando para o meu endereço,
+
+146
+00:07:15.000 --> 00:07:17.000
+vamos lá, vamos remover aqui,
+
+147
+00:07:17.000 --> 00:07:22.000
+com stereo create, e esse cara aqui está para fora, né?
+
+148
+00:07:22.000 --> 00:07:25.000
+Então, se eu vim aqui e fazer isso aqui,
+
+149
+00:07:25.000 --> 00:07:27.000
+eu estou rodando o script nesse contexto,
+
+150
+00:07:27.000 --> 00:07:30.000
+eu vou para trás e consigo criar esse cara.
+
+151
+00:07:30.000 --> 00:07:32.000
+Então, na prática, né?
+
+152
+00:07:32.000 --> 00:07:34.000
+Eu vou conseguir rodar esse script aqui.
+
+153
+00:07:34.000 --> 00:07:37.000
+Eu só vou deletar aqui, no meu caso,
+
+154
+00:07:37.000 --> 00:07:39.000
+porque eu já rodei ele algumas vezes,
+
+155
+00:07:39.000 --> 00:07:44.000
+então deixa eu fazer o delete, né?
+
+156
+00:07:44.000 --> 00:07:46.000
+Deixa eu fazer o delete aqui.
+
+157
+00:07:46.000 --> 00:07:48.000
+Vocês não precisam ter espaço,
+
+158
+00:07:48.000 --> 00:07:51.000
+é só para a gente rodar o script lá, certo?
+
+159
+00:07:51.000 --> 00:07:53.000
+Eu deletei, beleza, tudo certo.
+
+160
+00:07:53.000 --> 00:07:55.000
+Então, eu vou rodar esse cara aqui, né?
+
+161
+00:07:55.000 --> 00:07:58.000
+Vamos ver o que vai acontecer, né?
+
+162
+00:07:58.000 --> 00:08:04.000
+Ele rodou, ele criou a minha infraestrutura para o teste,
+
+163
+00:08:04.000 --> 00:08:06.000
+olhando para o batch load,
+
+164
+00:08:06.000 --> 00:08:09.000
+ele criou o nome, createBatchLoad,
+
+165
+00:08:09.000 --> 00:08:11.000
+aqui o nome do meu script,
+
+166
+00:08:11.000 --> 00:08:15.000
+e eu informei o tipo, que é um K6 script, né?
+
+167
+00:08:15.000 --> 00:08:17.000
+Então, beleza, isso, o que vai acontecer?
+
+168
+00:08:17.000 --> 00:08:23.000
+Ele vai cair lá para o operator, lá do testcube,
+
+169
+00:08:23.000 --> 00:08:25.000
+e ele vai começar a rodar os testes.
+
+170
+00:08:25.000 --> 00:08:28.000
+E aqui, eu mandei ele rodar os testes efetivamente,
+
+171
+00:08:28.000 --> 00:08:30.000
+cubectl testcube run,
+
+172
+00:08:30.000 --> 00:08:32.000
+passei o nome do teste, "-f", né?
+
+173
+00:08:32.000 --> 00:08:35.000
+Ele começou, inclusive, ele já começou a rodar aqui,
+
+174
+00:08:35.000 --> 00:08:36.000
+ele já até mostrou aqui.
+
+175
+00:08:36.000 --> 00:08:37.000
+Mas vamos lá no terminal,
+
+176
+00:08:37.000 --> 00:08:39.000
+que eu acho que é mais legal para a gente aqui, né?
+
+177
+00:08:39.000 --> 00:08:42.000
+Então, aqui está o meu portfolio, não é importante.
+
+178
+00:08:42.000 --> 00:08:46.000
+Vamos ver o que aconteceu no meu namespace do testcube, né?
+
+179
+00:08:46.000 --> 00:08:48.000
+Vamos ver o que tem aqui, né?
+
+180
+00:08:48.000 --> 00:08:50.000
+Se a gente olhar,
+
+181
+00:08:50.000 --> 00:08:54.000
+a gente vê um identificador aqui, basicamente, né?
+
+182
+00:08:54.000 --> 00:08:57.000
+Que foi o que estava rodando há 53 segundos.
+
+183
+00:08:57.000 --> 00:08:58.000
+É esse o meu teste.
+
+184
+00:08:58.000 --> 00:09:00.000
+É esse teste aqui,
+
+185
+00:09:00.000 --> 00:09:03.000
+que essa infraestrutura provisionou para mim, né?
+
+186
+00:09:03.000 --> 00:09:06.000
+Lembra? Eu falei para ele criar o teste,
+
+187
+00:09:06.000 --> 00:09:08.000
+passei o nome e mandei ele rodar.
+
+188
+00:09:08.000 --> 00:09:10.000
+Então, se a gente olhar aqui, né?
+
+189
+00:09:10.000 --> 00:09:15.000
+Cubectl, vamos dar uma olhada no log desse container, né?
+
+190
+00:09:16.000 --> 00:09:19.000
+Logs, vou pegar aqui o identificador do container,
+
+191
+00:09:19.000 --> 00:09:23.000
+"-n testcube".
+
+192
+00:09:24.000 --> 00:09:25.000
+Então, se a gente ver aqui,
+
+193
+00:09:25.000 --> 00:09:28.000
+a gente já pode ver que está rodando alguns testes aqui, né?
+
+194
+00:09:28.000 --> 00:09:29.000
+Que ele já está subindo,
+
+195
+00:09:29.000 --> 00:09:31.000
+que ele está chegando para,
+
+196
+00:09:31.000 --> 00:09:35.000
+está usando 59 virtual users, né?
+
+197
+00:09:35.000 --> 00:09:36.000
+Vamos ver agora.
+
+198
+00:09:36.000 --> 00:09:38.000
+Está chegando em 70, então o que acontece?
+
+199
+00:09:38.000 --> 00:09:39.000
+Vamos deixar aqui, né?
+
+200
+00:09:39.000 --> 00:09:41.000
+Vou até deixar ele parar aqui
+
+201
+00:09:41.000 --> 00:09:44.000
+e vamos ver o que está acontecendo aí, né?
+
+202
+00:09:45.000 --> 00:09:47.000
+Aqui ele está aumentando a carga, né?
+
+203
+00:09:47.000 --> 00:09:50.000
+Está 79, 80, começou a rodar.
+
+204
+00:09:50.000 --> 00:09:51.000
+Ele está subindo a carga.
+
+205
+00:09:51.000 --> 00:09:54.000
+Eu imagino que eu já posso ter algumas métricas aqui.
+
+206
+00:09:54.000 --> 00:09:58.000
+Ele começou a fazer a coleta das métricas aqui, né?
+
+207
+00:09:58.000 --> 00:09:59.000
+Eu tenho um ponto de métrica.
+
+208
+00:09:59.000 --> 00:10:03.000
+Vamos esperar um pouco esse número aqui aumentar
+
+209
+00:10:03.000 --> 00:10:06.000
+porque até então a gente está com poucos usuários aqui, né?
+
+210
+00:10:06.000 --> 00:10:08.000
+E o teste está rodando,
+
+211
+00:10:08.000 --> 00:10:10.000
+lembra que o Kubernetes provisionou, né?
+
+212
+00:10:10.000 --> 00:10:11.000
+Uma parte importante,
+
+213
+00:10:11.000 --> 00:10:14.000
+então vamos ver como estão os nossos pods lá dentro do Betis.
+
+214
+00:10:14.000 --> 00:10:16.000
+Vamos ver se ele fez outscaling.
+
+215
+00:10:16.000 --> 00:10:18.000
+Ó, isso é bem importante, cara.
+
+216
+00:10:18.000 --> 00:10:24.000
+Parece que o nosso Betis já chegou no ponto lá de fazer outscaling, cara.
+
+217
+00:10:24.000 --> 00:10:26.000
+Então, ele já está escalando.
+
+218
+00:10:26.000 --> 00:10:29.000
+A gente pode ver que ele já tem mais de uma instância rodando aí, né?
+
+219
+00:10:29.000 --> 00:10:32.000
+Então, quer dizer que a carga já está chegando no nosso cluster
+
+220
+00:10:32.000 --> 00:10:38.000
+e a gente vai poder acompanhar isso durante o nosso período do teste aqui, né?
+
+221
+00:10:38.000 --> 00:10:40.000
+Então, o teste está rodando aqui, né?
+
+222
+00:10:40.000 --> 00:10:44.000
+Agora a gente está em 117 aqui embaixo nesse painelzinho aqui.
+
+223
+00:10:44.000 --> 00:10:46.000
+A gente vê, né? Está com 118.
+
+224
+00:10:46.000 --> 00:10:48.000
+Está rodando o teste de carga.
+
+225
+00:10:48.000 --> 00:10:52.000
+Vamos dar uma olhada no HPA, né?
+
+226
+00:10:52.000 --> 00:10:54.000
+Horizontal.
+
+227
+00:10:54.000 --> 00:10:56.000
+Vamos dar uma olhada no...
+
+228
+00:10:56.000 --> 00:11:00.000
+Ver como está a utilização dos cargos, né?
+
+229
+00:11:00.000 --> 00:11:02.000
+Se a gente dá um watch aqui, né?
+
+230
+00:11:02.000 --> 00:11:06.000
+"-n 0.5", cara.
+
+231
+00:11:07.000 --> 00:11:11.000
+E eu coloquei para ele ficar fazendo isso de 0.5 segundos.
+
+232
+00:11:11.000 --> 00:11:13.000
+A gente pode ver que a carga, né?
+
+233
+00:11:13.000 --> 00:11:17.000
+Ela vai aumentando ou diminuindo, dependendo do nosso caso.
+
+234
+00:11:17.000 --> 00:11:19.000
+Você deveria só aumentar, na real, né?
+
+235
+00:11:19.000 --> 00:11:21.000
+Está aumentando a carga ali.
+
+236
+00:11:21.000 --> 00:11:23.000
+Está 138 aqui embaixo.
+
+237
+00:11:23.000 --> 00:11:24.000
+138.200.
+
+238
+00:11:24.000 --> 00:11:27.000
+Então, a gente vai ver que esse número fica volátil aqui
+
+239
+00:11:27.000 --> 00:11:30.000
+e aqui aparece o número de réplicas, né?
+
+240
+00:11:30.000 --> 00:11:32.000
+O que está acontecendo?
+
+241
+00:11:32.000 --> 00:11:34.000
+O Kubernetes está tentando ali estabilizar, né?
+
+242
+00:11:34.000 --> 00:11:36.000
+Para chegar no...
+
+243
+00:11:36.000 --> 00:11:38.000
+Para conseguir atender, né?
+
+244
+00:11:38.000 --> 00:11:40.000
+A gente diminuiu aqui, né?
+
+245
+00:11:40.000 --> 00:11:42.000
+Subiu o número de pods.
+
+246
+00:11:42.000 --> 00:11:44.000
+Ele vai diminuir o porcentagem de CPU.
+
+247
+00:11:44.000 --> 00:11:48.000
+Então, a gente está chegando em 152 usuários agora, né?
+
+248
+00:11:48.000 --> 00:11:50.000
+Virtual users.
+
+249
+00:11:50.000 --> 00:11:52.000
+E a gente está fazendo...
+
+250
+00:11:52.000 --> 00:11:54.000
+Vai chegar até no limite de 100.
+
+251
+00:11:54.000 --> 00:11:56.000
+Na prática, né?
+
+252
+00:11:56.000 --> 00:11:58.000
+200, desculpa.
+
+253
+00:11:58.000 --> 00:12:00.000
+Na prática, se a gente for ver agora,
+
+254
+00:12:00.000 --> 00:12:02.000
+ele vindo para cá, né?
+
+255
+00:12:02.000 --> 00:12:05.000
+Ele saiu do terceiro estágio e está começando aqui a chegar.
+
+256
+00:12:05.000 --> 00:12:08.000
+E ele vai ficar 3 minutos com 200 usuários, né?
+
+257
+00:12:08.000 --> 00:12:11.000
+Então, ele está aumentando os virtual users, né?
+
+258
+00:12:11.000 --> 00:12:14.000
+A gente está em 4 minutos de testing, né?
+
+259
+00:12:14.000 --> 00:12:16.000
+Só deixa eu ver se ele está conseguindo aumentar.
+
+260
+00:12:16.000 --> 00:12:18.000
+Está conseguindo aumentar.
+
+261
+00:12:18.000 --> 00:12:20.000
+O teste está rodando, né?
+
+262
+00:12:20.000 --> 00:12:24.000
+A gente já está com 9 réplicas do batch HPA.
+
+263
+00:12:24.000 --> 00:12:26.000
+Parece que está indo bem, né?
+
+264
+00:12:26.000 --> 00:12:28.000
+O resultado aí.
+
+265
+00:12:28.000 --> 00:12:33.000
+A gente consegue ver o BotKey rodando bem.
+
+266
+00:12:33.000 --> 00:12:34.000
+Tudo certo.
+
+267
+00:12:34.000 --> 00:12:39.000
+Mas vamos dar uma olhada lá nas nossas métricas do Kong, né?
+
+268
+00:12:39.000 --> 00:12:43.000
+Eu estou olhando aqui e eu já posso analisar algumas coisas aqui.
+
+269
+00:12:43.000 --> 00:12:48.000
+Eu estou chegando ali perto de 800 transações por segundo, né?
+
+270
+00:12:48.000 --> 00:12:52.000
+Isso é bem legal, né?
+
+271
+00:12:52.000 --> 00:12:56.000
+Aqui a rota que eu estou tendo o tráfego, né?
+
+272
+00:12:56.000 --> 00:12:58.000
+É na rota de batch, né?
+
+273
+00:12:58.000 --> 00:13:02.000
+Então, isso parece estar beleza, né?
+
+274
+00:13:02.000 --> 00:13:05.000
+Aqui eu também tenho por status code, né?
+
+275
+00:13:05.000 --> 00:13:07.000
+Quase tudo 201, né?
+
+276
+00:13:07.000 --> 00:13:09.000
+Tudo belezinha, tudo certo.
+
+277
+00:13:09.000 --> 00:13:15.000
+Então, nesse primeiro painel aqui, eu tenho as métricas de quanto as transações estão.
+
+278
+00:13:15.000 --> 00:13:16.000
+Request rate, né?
+
+279
+00:13:16.000 --> 00:13:19.000
+Request rate, em geral, é taxa de requisições por segundo, né?
+
+280
+00:13:19.000 --> 00:13:20.000
+Aqui eu consigo ver por rota.
+
+281
+00:13:20.000 --> 00:13:24.000
+Aqui eu consigo ver por rota e serviço, na real, né?
+
+282
+00:13:24.000 --> 00:13:25.000
+Serviço e rota.
+
+283
+00:13:25.000 --> 00:13:30.000
+Aqui eu consigo ver total e aqui eu consigo ver por serviço, por status code, né?
+
+284
+00:13:30.000 --> 00:13:33.000
+No meu caso, está dando tudo 201, está tudo certinho.
+
+285
+00:13:33.000 --> 00:13:39.000
+Mais uma coisa importante de eu analisar no meu teste de carga é a latência, né?
+
+286
+00:13:39.000 --> 00:13:42.000
+Isso é bem importante, porque o que eu posso perceber aqui?
+
+287
+00:13:42.000 --> 00:13:44.000
+Eu posso perceber aqui, né?
+
+288
+00:13:44.000 --> 00:13:53.000
+Que em P99 está tendo alguns picos de lentidão aí no meu serviço, no meu upstream, né?
+
+289
+00:13:53.000 --> 00:13:55.000
+Isso é importante.
+
+290
+00:13:55.000 --> 00:13:56.000
+Por quê?
+
+291
+00:13:56.000 --> 00:13:59.000
+Na real, aqui é o meu back-end.
+
+292
+00:13:59.000 --> 00:14:03.000
+Como que o meu back-end está se comportando nesse caso, né?
+
+293
+00:14:03.000 --> 00:14:06.000
+Ele está ficando meio lentinho, na verdade, aqui, né?
+
+294
+00:14:06.000 --> 00:14:09.000
+Se você olhar, a gente já está próximo de segundos, né?
+
+295
+00:14:09.000 --> 00:14:15.000
+A parte importante é que essa terceira faixa, ela fala basicamente dos back-ends.
+
+296
+00:14:15.000 --> 00:14:17.000
+E aqui por rota, né?
+
+297
+00:14:17.000 --> 00:14:20.000
+Então, por serviço, por rota, tudo mais.
+
+298
+00:14:20.000 --> 00:14:23.000
+Aqui, essa é uma parte importante de a gente analisar,
+
+299
+00:14:23.000 --> 00:14:27.000
+porque aqui a gente pode analisar a performance do gateway em si, né?
+
+300
+00:14:27.000 --> 00:14:31.000
+Se a gente olhar, a gente vê que o nosso gateway, o tempo dos plugins,
+
+301
+00:14:31.000 --> 00:14:36.000
+de rate limit, de métricas e de OpenID, está bem baixo, né?
+
+302
+00:14:36.000 --> 00:14:40.000
+Porque se você olhar aqui, ele está demorando 1.30 milissegundos, né?
+
+303
+00:14:40.000 --> 00:14:42.000
+O que é bem pouco.
+
+304
+00:14:42.000 --> 00:14:46.000
+Perceba que essa, esse painel, esse primeiro painel,
+
+305
+00:14:46.000 --> 00:14:48.000
+essa primeira faixa de métricas aqui,
+
+306
+00:14:48.000 --> 00:14:53.000
+ela está falando sobre performance do proxy do Cong,
+
+307
+00:14:53.000 --> 00:14:56.000
+ou seja, performance do API Gateway especificamente.
+
+308
+00:14:56.000 --> 00:14:58.000
+Se você tiver números altos aqui,
+
+309
+00:14:58.000 --> 00:15:01.000
+significa que seus plugins não estão funcionando muito bem, né?
+
+310
+00:15:01.000 --> 00:15:05.000
+Então, é um problema no Cong em si, no proxy Cong, né?
+
+311
+00:15:05.000 --> 00:15:09.000
+Que não é o nosso caso, porque o nosso caso aqui, né?
+
+312
+00:15:09.000 --> 00:15:13.000
+Se a gente for olhar, ele está demorando poucos milissegundos, né?
+
+313
+00:15:13.000 --> 00:15:15.000
+Isso é aceitável pra gente.
+
+314
+00:15:15.000 --> 00:15:17.000
+Mas o que a gente vem percebendo aqui, né?
+
+315
+00:15:17.000 --> 00:15:21.000
+É que a gente tem um certo problema no nosso back-end,
+
+316
+00:15:21.000 --> 00:15:23.000
+que está aumentando o tempo, né?
+
+317
+00:15:23.000 --> 00:15:25.000
+E aqui o tempo total, né?
+
+318
+00:15:25.000 --> 00:15:30.000
+Do back-end mais o Cong, né?
+
+319
+00:15:30.000 --> 00:15:31.000
+Quanto tempo demorou.
+
+320
+00:15:31.000 --> 00:15:35.000
+Então, se essa terceira faixa subir,
+
+321
+00:15:35.000 --> 00:15:40.000
+significa que o meu back-end está tendo algum problema de performance, né?
+
+322
+00:15:40.000 --> 00:15:42.000
+Só vamos ver que eu acho que o nosso teste rodou,
+
+323
+00:15:42.000 --> 00:15:44.000
+o nosso teste terminou,
+
+324
+00:15:44.000 --> 00:15:47.000
+e agora a gente vai ver as métricas abaixando aqui, beleza?
+
+325
+00:15:47.000 --> 00:15:50.000
+Mas no nosso caso aqui, o Cong teve uma performance,
+
+326
+00:15:50.000 --> 00:15:52.000
+vamos colocar aqui, né?
+
+327
+00:15:52.000 --> 00:15:54.000
+Aqui o nosso tempo, né?
+
+328
+00:15:54.000 --> 00:16:00.000
+A gente pode ver que o nosso back-end parece que foi o maior,
+
+329
+00:16:00.000 --> 00:16:01.000
+olhando essa métrica aqui,
+
+330
+00:16:01.000 --> 00:16:05.000
+o nosso back-end foi o nosso maior ofensor aqui, né?
+
+331
+00:16:05.000 --> 00:16:10.000
+Porque a gente vê um tempo de %95, 99 aumentando, né?
+
+332
+00:16:10.000 --> 00:16:15.000
+Então, quer dizer que em alguns momentos teve pressão sobre o back-end,
+
+333
+00:16:15.000 --> 00:16:19.000
+o meu back-end não está reagindo bem ao auto-scaling.
+
+334
+00:16:19.000 --> 00:16:23.000
+Por outro lado, o meu Cong, eu consegui no máximo aqui,
+
+335
+00:16:23.000 --> 00:16:25.000
+1.30 milissegundos, né?
+
+336
+00:16:25.000 --> 00:16:28.000
+De tempo de processamento do Cong próximo,
+
+337
+00:16:28.000 --> 00:16:30.000
+que é bem bom, né?
+
+338
+00:16:30.000 --> 00:16:33.000
+No nosso caso aqui, 1.30 milissegundos,
+
+339
+00:16:33.000 --> 00:16:35.000
+perto de 5 segundos aqui,
+
+340
+00:16:35.000 --> 00:16:38.000
+que o nosso back-end em algum momento deu um problema,
+
+341
+00:16:38.000 --> 00:16:41.000
+é bem razoável, é bem ok para a gente, né?
+
+342
+00:16:41.000 --> 00:16:44.000
+Então, perceba, a gente rodou testes e tudo mais,
+
+343
+00:16:44.000 --> 00:16:46.000
+tudo funcionou, né?
+
+344
+00:16:46.000 --> 00:16:48.000
+A carga funcionou, a gente foi,
+
+345
+00:16:48.000 --> 00:16:50.000
+a gente está hábil aqui, né?
+
+346
+00:16:50.000 --> 00:16:54.000
+A ver os números do Cong parece estarem ok, né?
+
+347
+00:16:54.000 --> 00:16:56.000
+Exceto pelo back-end aqui.
+
+348
+00:16:56.000 --> 00:16:58.000
+E aqui a gente consegue ver, né?
+
+349
+00:16:58.000 --> 00:17:01.000
+O Q6 em geral, ele dá uma,
+
+350
+00:17:02.000 --> 00:17:06.000
+um summary dos testes, né?
+
+351
+00:17:06.000 --> 00:17:08.000
+Eu vou pegar aqui porque eu rodei aqui, né?
+
+352
+00:17:08.000 --> 00:17:09.000
+Eu preciso pegar a execução.
+
+353
+00:17:09.000 --> 00:17:11.000
+Eu vou pegar o número de execução,
+
+354
+00:17:11.000 --> 00:17:13.000
+quando a gente roda aqui,
+
+355
+00:17:13.000 --> 00:17:15.000
+ele cria uma execução para a gente, né?
+
+356
+00:17:15.000 --> 00:17:18.000
+E se a gente for olhar aqui, né?
+
+357
+00:17:18.000 --> 00:17:20.000
+Pegar esse dashboard de execução, né?
+
+358
+00:17:20.000 --> 00:17:23.000
+A gente não está olhando o dashboard aqui administrativo,
+
+359
+00:17:23.000 --> 00:17:27.000
+a gente só está olhando os logs mesmo do conteúdo.
+
+360
+00:17:27.000 --> 00:17:30.000
+Você pode olhar o administrativo se você quiser, né?
+
+361
+00:17:30.000 --> 00:17:33.000
+Então, é se você olhar aqui, o meu teste aqui,
+
+362
+00:17:33.000 --> 00:17:34.000
+o log, né?
+
+363
+00:17:34.000 --> 00:17:37.000
+A execução terminou com sucesso, né?
+
+364
+00:17:37.000 --> 00:17:40.000
+Eu executei o comando que o testcube me deu, né?
+
+365
+00:17:40.000 --> 00:17:45.000
+Ele falou para eu dar um kubectl get execution
+
+366
+00:17:45.000 --> 00:17:47.000
+e passar no identificador de execução.
+
+367
+00:17:47.000 --> 00:17:49.000
+E daí eu tenho esse cara aqui, né?
+
+368
+00:17:49.000 --> 00:17:52.000
+Se a gente for ver, o meu check,
+
+369
+00:17:52.000 --> 00:17:56.000
+ele deu que tudo foi 100% com sucesso, né?
+
+370
+00:17:56.000 --> 00:17:58.000
+Eu não tive nenhuma falha.
+
+371
+00:17:58.000 --> 00:18:02.000
+Eu iterei 96.516 vezes, né?
+
+372
+00:18:02.000 --> 00:18:04.000
+E não tive nenhuma falha.
+
+373
+00:18:04.000 --> 00:18:09.000
+Aqui eu tenho alguns números interessantes, né?
+
+374
+00:18:09.000 --> 00:18:13.000
+Eu tenho o average das minhas iterações, né?
+
+375
+00:18:13.000 --> 00:18:16.000
+Durou 345 milissegundos, né?
+
+376
+00:18:16.000 --> 00:18:18.000
+Aqui embaixo, né?
+
+377
+00:18:18.000 --> 00:18:21.000
+Outra parada, eu tive a média disso,
+
+378
+00:18:21.000 --> 00:18:25.000
+mas eu tive o percentual de 95 de 2.7 segundos,
+
+379
+00:18:25.000 --> 00:18:28.000
+o que, se você comparar com o average, é alto.
+
+380
+00:18:28.000 --> 00:18:31.000
+Em algum momento, meu back-end teve um certo problema
+
+381
+00:18:31.000 --> 00:18:32.000
+para escalar.
+
+382
+00:18:32.000 --> 00:18:36.000
+Talvez eu tenha que fazer o tanning da minha aplicação, né?
+
+383
+00:18:36.000 --> 00:18:39.000
+Então, perceba que, com isso,
+
+384
+00:18:39.000 --> 00:18:43.000
+a gente consegue ter uma validação bem razoável, né?
+
+385
+00:18:43.000 --> 00:18:46.000
+Usando métricas providas pelo Cong,
+
+386
+00:18:46.000 --> 00:18:47.000
+a gente consegue entender,
+
+387
+00:18:47.000 --> 00:18:50.000
+e usando o K6 mais o testcube,
+
+388
+00:18:50.000 --> 00:18:55.000
+a gente consegue rodar um teste de carga bem razoável,
+
+389
+00:18:55.000 --> 00:18:59.000
+para a gente conseguir analisar a performance no nosso Cong.
+
+390
+00:18:59.000 --> 00:19:01.000
+O nosso resultado final, né?
+
+391
+00:19:01.000 --> 00:19:03.000
+Lógico que depois a gente poderia, enfim,
+
+392
+00:19:03.000 --> 00:19:04.000
+não é o objetivo aqui,
+
+393
+00:19:04.000 --> 00:19:07.000
+mas você poderia olhar a utilização do CPU e tudo mais,
+
+394
+00:19:07.000 --> 00:19:09.000
+tem métricas para isso, né?
+
+395
+00:19:09.000 --> 00:19:12.000
+Mas aqui, analisando os números do Cong,
+
+396
+00:19:12.000 --> 00:19:13.000
+a gente percebe que o Cong,
+
+397
+00:19:13.000 --> 00:19:16.000
+que os nossos plugins não estão ofendendo,
+
+398
+00:19:16.000 --> 00:19:19.000
+se você olhar versus o nosso tempo de requisição aqui,
+
+399
+00:19:19.000 --> 00:19:22.000
+os nossos plugins não estão ofendendo
+
+400
+00:19:22.000 --> 00:19:25.000
+a performance do Cong, né?
+
+401
+00:19:25.000 --> 00:19:31.000
+Eles estão atendendo com um pico aqui de 1.30 milissegundos,
+
+402
+00:19:31.000 --> 00:19:35.000
+então está bem ok esse resultado.
+
+403
+00:19:35.000 --> 00:19:39.000
+A gente teve um certo problema de outscaling em algum momento aqui,
+
+404
+00:19:39.000 --> 00:19:41.000
+eu acredito que foi no outscaling, né?
+
+405
+00:19:41.000 --> 00:19:46.000
+Porque aumentou o P9599 da nossa aplicação, né?
+
+406
+00:19:46.000 --> 00:19:47.000
+Então, a nossa aplicação,
+
+407
+00:19:47.000 --> 00:19:49.000
+a gente precisaria fazer um tuning nela,
+
+408
+00:19:49.000 --> 00:19:52.000
+talvez aumentar ali o número de requisições.
+
+409
+00:19:52.000 --> 00:19:55.000
+Mas, assim, para o nosso teste de carga aqui,
+
+410
+00:19:55.000 --> 00:19:59.000
+o Cong vem performando bem, assim, né?
+
+411
+00:19:59.000 --> 00:20:01.000
+Lembrando que a gente chegou aqui no pico
+
+412
+00:20:01.000 --> 00:20:04.000
+de 769 transações por segundo, né?
+
+413
+00:20:04.000 --> 00:20:08.000
+Então, isso é um número, assim,
+
+414
+00:20:08.000 --> 00:20:10.000
+pelas instâncias que a gente está rodando
+
+415
+00:20:10.000 --> 00:20:13.000
+e pela infraestrutura que a gente está usando local,
+
+416
+00:20:13.000 --> 00:20:16.000
+é um número bem razoável, assim,
+
+417
+00:20:16.000 --> 00:20:19.000
+para uma instância de Cong conseguir rodar, né?
+
+418
+00:20:19.000 --> 00:20:23.000
+Então, veja, cara, que usando ferramentas open source,
+
+419
+00:20:23.000 --> 00:20:26.000
+usando Prometheus, usando Kubernetes
+
+420
+00:20:26.000 --> 00:20:28.000
+e usando o dashboard do Cong,
+
+421
+00:20:28.000 --> 00:20:30.000
+eu já consigo ali ter uma ideia
+
+422
+00:20:30.000 --> 00:20:34.000
+de como está meu API Gateway na minha infraestrutura.
+
+423
+00:20:34.000 --> 00:20:40.000
+E a nossa decisão final aqui é que o Cong performa bem, né?
+
+424
+00:20:40.000 --> 00:20:45.000
+Se a gente comparar o que em relação à nossa aplicação, né?
+
+425
+00:20:45.000 --> 00:20:49.000
+O nosso API Gateway, ele não adicionou latências consideráveis
+
+426
+00:20:49.000 --> 00:20:53.000
+na nossa requisição e, inclusive, com autenticação,
+
+427
+00:20:53.000 --> 00:20:54.000
+o que é bem bom, né?
+
+428
+00:20:54.000 --> 00:20:56.000
+Então, é isso que a gente tinha para falar
+
+429
+00:20:56.000 --> 00:20:59.000
+de inicialização ali com o teste de carga, né?
+
+430
+00:20:59.000 --> 00:21:02.000
+Lógico que a gente poderia explorar em outras maneiras.
+
+431
+00:21:02.000 --> 00:21:06.000
+A gente poderia explorar CPU, memória e tudo mais.
+
+432
+00:21:06.000 --> 00:21:09.000
+A gente pode fazer uma exploração mais aprofundada, né?
+
+433
+00:21:09.000 --> 00:21:13.000
+Mas a ideia do curso é mostrar o que o Cong oferece para a gente
+
+434
+00:21:13.000 --> 00:21:18.000
+em termos de teste de carga que a gente pode monitorar ali do Cong.
+
+435
+00:21:18.000 --> 00:21:19.000
+Beleza, pessoal?
+
+436
+00:21:19.000 --> 00:21:20.000
+Então, é isso.
+
+437
+00:21:20.000 --> 00:21:22.000
+Nas próximas aulas, no próximo capítulo,
+
+438
+00:21:22.000 --> 00:21:26.000
+a gente vai ver uma instalação de um ecossistema de microserviços
+
+439
+00:21:26.000 --> 00:21:29.000
+usando Cong, Argo CD e Helm.
+
+440
+00:21:29.000 --> 00:21:32.000
+E como que a gente pode ter um deployment,
+
+441
+00:21:32.000 --> 00:21:34.000
+uma pipeline CD, né?
+
+442
+00:21:34.000 --> 00:21:36.000
+Fazendo entrega desse serviço.
+
+443
+00:21:36.000 --> 00:21:38.000
+Então, até lá, pessoal.
+

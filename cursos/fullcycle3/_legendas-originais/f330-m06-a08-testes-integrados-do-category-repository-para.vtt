@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.160
+Olá sejam bem-vindos a mais uma aula e na aula de hoje a gente vai fazer alguns
+
+2
+00:00:05.160 --> 00:00:12.600
+testes a mais na parte do create que são testes de cenários não felizes. Só que
+
+3
+00:00:12.600 --> 00:00:21.120
+tem uma diferença aqui que é o seguinte a gente não vai utilizar o nosso mysql
+
+4
+00:00:21.120 --> 00:00:27.600
+gateway test, a gente vai criar um gateway a parte e nesse cara a gente também vai
+
+5
+00:00:27.600 --> 00:00:36.560
+corrigir um cara, o nosso queridinho uif aqui, esse nosso método factor, método uif que
+
+6
+00:00:36.560 --> 00:00:40.600
+na última aula, na aula que a gente criou a nossa entidade de atapear, a gente criou
+
+7
+00:00:40.600 --> 00:00:49.520
+ele como público e chamamos o construtor aqui passando as informações. O problema
+
+8
+00:00:49.520 --> 00:00:57.160
+é que aqui a gente abriu uma brecha e não validamos alguns valores. Então que valores
+
+9
+00:00:57.160 --> 00:01:04.520
+são esses? Os valores não nullables, então createDat, updateDat, o próprio id, esses
+
+10
+00:01:04.520 --> 00:01:11.080
+caras não podem ser nulos, a gente sempre cria aqui e passa pra frente. O name também
+
+11
+00:01:11.080 --> 00:01:21.640
+não pode ser nulo, então pra isso a gente precisa validar em algum canto e o melhor
+
+12
+00:01:21.960 --> 00:01:28.920
+lugar pra validar campos not nullables e não regras de negócio é aqui no nosso método
+
+13
+00:01:28.920 --> 00:01:34.840
+uif, beleza? Ou no construtor no caso, que é o que a gente usa de fato pra construir.
+
+14
+00:01:34.840 --> 00:01:43.840
+Então a gente vai validar aqui esses caras, aCreationDate, então objectsRequireNonNull,
+
+15
+00:01:44.840 --> 00:01:57.160
+updateDate também, objectsRequireNonNull, e beleza, esses dois caras, o id a gente
+
+16
+00:01:57.160 --> 00:02:03.520
+já faz um teste aqui, né, requireNonNull, inclusive vou até copiar essa mensagem aqui
+
+17
+00:02:03.520 --> 00:02:17.880
+pra colocar aqui, createDatDoNotBeNull, e a mesma coisa aqui, o updateDatDoNotBeNull,
+
+18
+00:02:17.880 --> 00:02:31.520
+beleza? E o nome também, o nome a gente acaba validando aqui depois no nosso validator.getName,
+
+19
+00:02:31.520 --> 00:02:36.520
+então esse cara a gente não precisa validar ali, mas o createDate e o updateDate, que
+
+20
+00:02:36.520 --> 00:02:41.640
+são valores internos, a gente pode validar aqui, assim como o id, não tem a ver com
+
+21
+00:02:41.640 --> 00:02:46.280
+regra de negócio, porque é mais uma auditoria interna. Beleza, então agora sim a gente
+
+22
+00:02:46.280 --> 00:02:54.760
+já tá blindando, agora vamos para os testes que eu comentei da persistência, tá? Persistence,
+
+23
+00:02:54.760 --> 00:02:59.960
+então vou criar um packagezinho novo aqui dentro de infrastructure, categoria persistence,
+
+24
+00:02:59.960 --> 00:03:10.120
+e aqui a gente vai criar o categoryRepositoryTest, né, a classe de teste para o repository,
+
+25
+00:03:10.120 --> 00:03:16.240
+e a gente vai utilizar aqui o MySQLGatoryTest mesmo, não tem problema, e vamos injetar
+
+26
+00:03:16.240 --> 00:03:23.520
+o nosso repository aqui. Beleza, então qual que vai ser o primeiro teste que a gente vai
+
+27
+00:03:23.520 --> 00:03:43.120
+fazer? Então public given an invalid name when calls save should return error. Tem como
+
+28
+00:03:43.120 --> 00:03:48.640
+void, né? Quais são os principais caras que a gente quer validar aqui? A gente quer validar
+
+29
+00:03:48.840 --> 00:03:59.400
+todos aqueles que a gente marcou como not null, beleza? Então given an invalid null name when calls
+
+30
+00:03:59.400 --> 00:04:07.760
+should return error. Beleza, vamos lá, então vou criar uma instância do category para facilitar
+
+31
+00:04:07.760 --> 00:04:18.160
+a criação do new category aqui, filmes, a categoria mais assistida e true, né, que vai ser
+
+32
+00:04:18.160 --> 00:04:26.240
+category. Esse cara a gente vai usar apenas para facilitar a criação do category JPEntity aqui,
+
+33
+00:04:26.240 --> 00:04:40.040
+a gente vai passar ele aqui, então an entity final var an entity, beleza. Então a gente persistiu
+
+34
+00:04:40.040 --> 00:04:45.960
+aqui a entidade, ou melhor, a gente criou a nossa entidade que a gente vai passar para o category
+
+35
+00:04:45.960 --> 00:04:54.760
+repository, né, para que ele salve, mas antes a gente tem que colocar o name como nullable, né,
+
+36
+00:04:55.520 --> 00:05:01.800
+para que a gente possa validar de fato só essa camadinha da persistência aqui. Então assert,
+
+37
+00:05:01.800 --> 00:05:11.800
+assert true, e o data integrity violation exception, que é a exception do Spring, né, deixa eu colapsar
+
+38
+00:05:11.800 --> 00:05:19.960
+aqui o menuzinho para a gente focar. E esse cara ele retorna, né, uma exception, então actual
+
+39
+00:05:20.120 --> 00:05:27.920
+exception, opa, igual, deixa eu quebrar uma linha aqui, e aí ele vai retornar ao data integrity exception,
+
+40
+00:05:27.920 --> 00:05:37.960
+e dentro do data integrity exception a gente tem um assert, assertions, assert instance of, o property
+
+41
+00:05:37.960 --> 00:05:46.040
+value exception, que é a exception final do hibernate, tá. Então a gente vai acertar que a causa raiz
+
+42
+00:05:46.040 --> 00:05:51.080
+do data integrity exception, que é uma exception genérica que o Spring Data só usou para encapsular
+
+43
+00:05:51.080 --> 00:05:57.200
+algum problema, é do tipo property value exception, que é de fato a exception do cara que está validando,
+
+44
+00:05:57.200 --> 00:06:03.400
+que quem está validando é o hibernate, beleza. E esse cara agora a gente também pode assinalar para o
+
+45
+00:06:03.400 --> 00:06:13.680
+actual cause, ele também retorna casteado, né, o cause, e aqui a gente vai fazer assert equals
+
+46
+00:06:14.320 --> 00:06:23.680
+name igual action cause ponto get property name, que ficou inválida, e a gente vai acertar o get
+
+47
+00:06:23.680 --> 00:06:31.560
+message, né, com base na mensagem que retornar aqui, que é uma mensagem de note nulo, né, então eu vou
+
+48
+00:06:31.560 --> 00:06:38.680
+esperar explodir a exception, e a gente copia ela para lá, para fazer o assert correto. Então é isso aqui que
+
+49
+00:06:38.680 --> 00:06:53.440
+a gente precisa, vamos lá, final var expected message, igual a isso, e final var expected property name,
+
+50
+00:06:53.440 --> 00:07:05.440
+que é a propriedade a qual deu problema, que é esta daqui, expected property name, expected property message.
+
+51
+00:07:05.680 --> 00:07:14.440
+Ok, então vamos executar novamente, e agora a gente está garantindo que, eventualmente, se passar, né, algum,
+
+52
+00:07:14.440 --> 00:07:21.960
+sei lá, algum problema, alguma coisa aconteceu, e passou um nome nullable, a gente também marcou como
+
+53
+00:07:21.960 --> 00:07:27.440
+not null aqui na hora de persistir, então não vai passar para o banco de dados, e no banco de dados a gente
+
+54
+00:07:27.440 --> 00:07:34.360
+também criou como not null, então tem várias validações aí, né, várias constraints validantes que esse
+
+55
+00:07:34.360 --> 00:07:47.840
+vai passar nulo. Além disso, given and invalid, agora a gente vai testar o valid created at, a gente só muda aqui
+
+56
+00:07:47.840 --> 00:07:58.640
+tudo para created at, e aí agora aqui é set created at, então created at não pode ser nulo, vamos rodar o teste,
+
+57
+00:07:58.640 --> 00:08:04.640
+e eu já vou aproveitar para copiar o último aqui, que é o updated at, né, updated também não pode ser nulo,
+
+58
+00:08:04.640 --> 00:08:22.640
+é a nossa data da atualização, updated at, updated at, e updated at aqui, e aqui também, então vamos executar esse teste,
+
+59
+00:08:22.640 --> 00:08:32.640
+garantir que ele está passando, e beleza, então vamos agora executar todos os testes na nossa pipeline, né, porque a gente
+
+60
+00:08:32.640 --> 00:08:38.640
+também modificou aqui na categoria, garantindo que no construtor a gente não vai receber nulo esses caras que não podem
+
+61
+00:08:38.640 --> 00:08:46.640
+de fato ser nulos, esse do name a gente não validou aqui agora porque ele tem bastante a ver com a validação do
+
+62
+00:08:46.640 --> 00:08:53.640
+formulário do usuário, né, então tem a ver com a gente enviar o feedback para o usuário de todos os campos que estão
+
+63
+00:08:53.640 --> 00:09:02.640
+inválidos, né, e o name é algo que ele imputa, então a gente separa o que é problema de formulário, na hora de criar uma
+
+64
+00:09:02.640 --> 00:09:10.640
+categoria de problemas de bug de desenvolvedor, né, então created at e updated at é bug de desenvolvedor, o cara não setou
+
+65
+00:09:10.640 --> 00:09:18.640
+nós, no caso, ou alguma outra pessoa que modificar o nosso código não setou esse cara na hora de criar, e o nome e descrição
+
+66
+00:09:18.640 --> 00:09:30.640
+tem mais a ver com a parte do nosso querido formulário da pessoa que está cadastrando e usando o nosso sistema, do usuário
+
+67
+00:09:30.640 --> 00:09:37.640
+final. Beleza, então espero que vocês tenham gostado, vejo vocês na próxima aula.
+

@@ -1,0 +1,662 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.320
+Bom pessoal, no nosso vídeo anterior a gente acabou falando um pouco sobre o
+
+2
+00:00:05.320 --> 00:00:09.720
+problema de você acessar um serviço diretamente sem bater no proxy antes.
+
+3
+00:00:09.720 --> 00:00:13.400
+Basicamente todas as nossas regras e tudo que a gente colocou ali com o Istio
+
+4
+00:00:13.400 --> 00:00:17.760
+não, basicamente, vão funcionar. Como que a gente consegue resolver esse
+
+5
+00:00:17.760 --> 00:00:22.040
+tipo de problema? O Istio tem realmente uma forma para resolver isso.
+
+6
+00:00:22.040 --> 00:00:26.000
+Porque acontece o seguinte, quando você está dentro da rede, você está dentro de um
+
+7
+00:00:26.000 --> 00:00:30.680
+pod, esse serviço chama um outro e etc. Está tudo em casa, está todo mundo passando
+
+8
+00:00:30.680 --> 00:00:35.200
+para o proxy, mas quando alguém vai chamar o seu serviço de forma
+
+9
+00:00:35.200 --> 00:00:39.760
+externa do seu cluster, aí que tem um problema, porque esse cara que está
+
+10
+00:00:39.760 --> 00:00:43.520
+chamando não está no proxy. Então por isso que a gente acaba tendo
+
+11
+00:00:43.520 --> 00:00:50.280
+esse problema. E para resolver esse problema o Istio, ele tem uma solução bem
+
+12
+00:00:50.280 --> 00:00:57.440
+bacana, que é o famoso gateway. O que é o gateway do Istio? Basicamente é uma
+
+13
+00:00:57.440 --> 00:01:04.200
+porta de entrada. Todas as vezes que você for entrar em um cluster, fazer um
+
+14
+00:01:04.200 --> 00:01:09.840
+acesso direto ao cluster, o que você vai fazer? Você vai entrar por um gateway.
+
+15
+00:01:09.840 --> 00:01:18.440
+E esse gateway, adivinha o que ele tem? Ele tem um proxy. E é muito louco isso
+
+16
+00:01:18.440 --> 00:01:23.480
+porque? Porque esse proxy que ele tem, basicamente também fica dentro de um
+
+17
+00:01:23.480 --> 00:01:28.960
+pod. Toda vez que você vai entrar diretamente num cluster, você tem algo
+
+18
+00:01:28.960 --> 00:01:33.840
+que a gente chama de ingress gateway, que é o seu processo de ingresso.
+
+19
+00:01:33.840 --> 00:01:39.040
+Então deixa eu mostrar uma coisa aqui para vocês. Seguinte, aqui no meu
+
+20
+00:01:39.040 --> 00:01:47.040
+computador, se a gente der um kubectl get pods menos n, que é para pegar os
+
+21
+00:01:47.040 --> 00:01:53.240
+namespaces Istio e System, você vai ver que a gente tem um cara bem
+
+22
+00:01:53.240 --> 00:01:59.520
+interessante. Um cara desse tipo aqui é o nosso querido ingress gateway.
+
+23
+00:01:59.520 --> 00:02:05.160
+Então isso aí é um cara bem interessante que você acaba tendo que
+
+24
+00:02:05.160 --> 00:02:11.200
+lidar. Então você tem um ingress gateway. E o que acontece? Esse ingress gateway
+
+25
+00:02:11.200 --> 00:02:17.200
+é o cara basicamente feito exatamente para resolver esse nosso tipo de
+
+26
+00:02:17.200 --> 00:02:22.320
+problema. Quando você vai acessar a aplicação, esse cara tem toda a
+
+27
+00:02:22.320 --> 00:02:27.400
+configuração para passar por esse proxy e esse cara vai encaminhar o restante da
+
+28
+00:02:27.400 --> 00:02:31.520
+solicitação de acordo com as regras que a gente quiser.
+
+29
+00:02:31.520 --> 00:02:36.000
+Então o que nós vamos fazer agora aqui? A gente vai começar a
+
+30
+00:02:36.000 --> 00:02:39.360
+trabalhar com ingress gateway para a gente entender como que tudo isso
+
+31
+00:02:39.360 --> 00:02:45.240
+funciona. Então o que eu vou fazer? Eu vou criar aqui um arquivinho chamado
+
+32
+00:02:45.240 --> 00:02:52.440
+de gateway.yaml para facilitar um pouco a minha vida.
+
+33
+00:02:52.440 --> 00:02:57.520
+Eu também vou copiar o nosso virtual service aqui dentro. Você já vai
+
+34
+00:02:57.520 --> 00:03:04.480
+entender o porquê. E também vou copiar a nossa destination rule, só para ficar
+
+35
+00:03:04.480 --> 00:03:09.320
+tudo igual aqui. Você vai entender também o porquê que eu estou duplicando tudo.
+
+36
+00:03:09.320 --> 00:03:20.760
+Vamos lá. Seguinte, eu vou criar um outro cara aqui que é o nosso querido
+
+37
+00:03:20.760 --> 00:03:26.760
+ingress gateway. Então deixa eu colocar os três tracinhos aqui para identificar que é um novo
+
+38
+00:03:26.760 --> 00:03:31.960
+documento. Então vamos lá. Eu vou colocar agora aqui um camarada chamado de gateway
+
+39
+00:03:31.960 --> 00:03:44.480
+e eu vou chamar esse cara de ingress gateway k3s, por exemplo.
+
+40
+00:03:44.480 --> 00:03:48.360
+Estou dando um nome aqui. Qualquer poderia ser. Somente ingress gateway, inclusive.
+
+41
+00:03:48.360 --> 00:03:53.200
+Isso aqui é só um nome, uma identificação aqui desse cara que a gente vai trabalhar.
+
+42
+00:03:53.200 --> 00:03:59.480
+E agora aqui a gente vai colocar o nosso selector e o nosso selector ele utiliza
+
+43
+00:03:59.480 --> 00:04:07.080
+um cara chamado de issue dois pontos ingress gateway.
+
+44
+00:04:07.080 --> 00:04:12.400
+Isso significa que na hora que a gente registrar esse cara o issue vai falar o
+
+45
+00:04:12.400 --> 00:04:19.320
+seguinte, todo mundo que acessar esse pod, essa regra, essa regra faz parte do
+
+46
+00:04:19.320 --> 00:04:24.520
+ingress gateway do issue. Sim, porque eles estão dentro dessa lenda. É um controle que ele
+
+47
+00:04:24.520 --> 00:04:28.680
+utiliza aqui. E agora que vem a grande história. A gente vai colocar aqui servers
+
+48
+00:04:28.840 --> 00:04:34.720
+Dentro de servers eu vou escolher a porta que eu vou rodar, dentro dessa minha
+
+49
+00:04:34.720 --> 00:04:38.640
+querida porta eu vou colocar o número da porta. Nesse caso vou colocar a porta 80
+
+50
+00:04:38.640 --> 00:04:44.640
+pra gente acessar, por exemplo. Então isso significa que a porta 80 do
+
+51
+00:04:44.640 --> 00:04:49.160
+meu gateway eu vou bater aí dentro dela. Aí eu vou colocar o nome da porta
+
+52
+00:04:49.160 --> 00:04:53.480
+opcional, mas eu vou colocar aqui é uma porta HTTP e eu vou colocar aqui, por
+
+53
+00:04:53.480 --> 00:05:01.000
+exemplo, o protocolo. E eu vou colocar HTTP também. Eu vou colocar HTTP 2
+
+54
+00:05:01.000 --> 00:05:07.800
+para usar o HTTP 2 aqui pra gente. E agora, o tempo está quase pronto.
+
+55
+00:05:07.800 --> 00:05:14.680
+Eu vou colocar aqui hosts. E esses hosts aqui, galera, é algo bem importante.
+
+56
+00:05:14.680 --> 00:05:21.800
+Porque o host aqui, basicamente, é o domínio. Seu site.com.br. Porque o que
+
+57
+00:05:21.800 --> 00:05:29.360
+o issue vai fazer? Toda vez que você acessar o cluster, o IP do cluster,
+
+58
+00:05:29.360 --> 00:05:38.840
+através da porta 80, com o domínio site.com.br, com o host site.com.br,
+
+59
+00:05:38.840 --> 00:05:45.080
+o issue vai falar. Opa! É esse em Grassgator e mesmo aqui que esse cara está entrando.
+
+60
+00:05:45.080 --> 00:05:50.560
+Basicamente é isso. Como nós, nesse momento, nós não temos um domínio, eu vou
+
+61
+00:05:50.560 --> 00:05:56.280
+botar aqui o issue para ele aceitar tudo. É basicamente um asterisco.
+
+62
+00:05:56.280 --> 00:06:01.760
+Então, está feito aqui o nosso Gator. Galera, só isso, só isso mesmo. Aqui você
+
+63
+00:06:01.760 --> 00:06:06.800
+vai colocar o tipo de protocolo, o tipo de porta e etc. E está aqui. Agora, uma
+
+64
+00:06:06.800 --> 00:06:11.040
+coisa é bem interessante aqui pra gente conseguir entender.
+
+65
+00:06:11.040 --> 00:06:16.920
+Se eu chegar agora e tentar acessar esse cara, como é que isso aqui funciona?
+
+66
+00:06:16.920 --> 00:06:21.000
+Vamos entender como é que o issue está trabalhando com as portas aqui pra gente.
+
+67
+00:06:21.000 --> 00:06:27.000
+Olha só que interessante. Eu vou dar um kubectl get-service, menos N,
+
+68
+00:06:27.000 --> 00:06:32.840
+issue-system, para ver os serviços do issue. E você vai ver aqui que eu tenho um issue
+
+69
+00:06:32.840 --> 00:06:38.680
+em Grassgator. Está vendo? E o issue em Grassgator, ele é um load balancer.
+
+70
+00:06:38.680 --> 00:06:41.960
+Então, provavelmente ele iria gerar um IP externo, se a gente estivesse rodando na nuvem.
+
+71
+00:06:41.960 --> 00:06:47.600
+E agora ele tem diversas portas já pré-expostas aqui pra gente.
+
+72
+00:06:47.600 --> 00:06:55.160
+Uma porta é a nossa porta querida 80. E a porta 80, adivinha o que ela é?
+
+73
+00:06:55.160 --> 00:07:04.280
+Ela está sendo mapeada para a porta 30.0.46 da onde? Do nosso Node.
+
+74
+00:07:04.280 --> 00:07:10.440
+Legal? Então, o que eu estou querendo dizer com você é o seguinte, se eu acessar o
+
+75
+00:07:10.440 --> 00:07:19.840
+nosso Cluster, o Node do nosso Cluster pela porta 30.0.46, eu vou bater naquele
+
+76
+00:07:19.840 --> 00:07:25.920
+Grassgator na porta 80. Porque é isso basicamente o que está acontecendo.
+
+77
+00:07:25.920 --> 00:07:32.720
+Agora, a gente tem um problema nisso aí, que é o seguinte, como eu Wesley,
+
+78
+00:07:32.720 --> 00:07:39.920
+um simples mortal, vou conseguir acessar essa porta da minha máquina, sendo que esse
+
+79
+00:07:39.920 --> 00:07:45.040
+cara aqui, adivinha o que ele é? Ele está rodando dentro de um container.
+
+80
+00:07:45.040 --> 00:07:49.720
+Como que a gente consegue fazer um esquema para que a gente consiga botar
+
+81
+00:07:49.720 --> 00:07:56.360
+essa parada pra funcionar? Então, a gente já fez algo parecido antes, que foi o que?
+
+82
+00:07:56.360 --> 00:08:01.640
+Nós criamos um serviço na porta 30.000, eu falei também, na hora que eu
+
+83
+00:08:01.640 --> 00:08:06.840
+criei o K3S, o meu Cluster, eu falei que eu quero mapear a porta 8.000
+
+84
+00:08:06.880 --> 00:08:17.440
+da minha máquina para a porta 30.000 do meu Cluster. Então, toda vez que eu acessar a porta 8.000
+
+85
+00:08:17.440 --> 00:08:21.320
+da minha máquina, eu vou bater na porta 30.000. Mas, nesse caso, o que eu
+
+86
+00:08:21.320 --> 00:08:26.520
+precisaria fazer? Toda vez que eu acessasse a porta 8.000 da
+
+87
+00:08:26.520 --> 00:08:33.040
+minha máquina, eu batesse na porta 30.0.46, mas eu já subi o meu Cluster.
+
+88
+00:08:33.040 --> 00:08:38.800
+Pra fazer isso, seria uma super mão de obra. Então, o que eu quero fazer nesse
+
+89
+00:08:38.800 --> 00:08:43.760
+momento aqui, somente pra você conseguir entender o que nós vamos fazer para
+
+90
+00:08:43.760 --> 00:08:48.040
+resolver esse problema. Primeira coisa que a gente vai fazer para
+
+91
+00:08:48.040 --> 00:08:53.560
+resolver esse problema é o seguinte, ao invés de agora, aquele nosso serviço que a gente
+
+92
+00:08:53.560 --> 00:09:00.360
+fez aqui, cadê o nosso deployment? Toda vez que a gente chama ele, a gente
+
+93
+00:09:00.360 --> 00:09:05.520
+acessa nosso sistema pela porta 8.000 e a gente bate na porta 30.000 desse
+
+94
+00:09:05.520 --> 00:09:12.360
+sistema, eu não quero mais que esse cara use a porta 30.000. Opa, quase fiz besteira.
+
+95
+00:09:12.360 --> 00:09:16.720
+Eu vou falar que eu quero que esse cara use a porta 30.001. Vamos ver, será que eu
+
+96
+00:09:16.720 --> 00:09:21.680
+consigo mudar o serviço dessa forma? O que é esse caos, Walker? É pubgtl
+
+97
+00:09:21.680 --> 00:09:29.480
+apply-f deployment, prontinho. Então, agora, toda vez que eu acessar a
+
+98
+00:09:29.480 --> 00:09:38.000
+porta 8.000 da minha máquina, eu vou bater na porta 30.000 no meu Cluster, mas não
+
+99
+00:09:38.000 --> 00:09:44.640
+tem nada escutando na porta 30.000 agora. Então, vamos lá, olha só.
+
+100
+00:09:44.640 --> 00:09:53.080
+pubgtl get services, quando eu acessar esse cara, eu caio na porta 30.001.
+
+101
+00:09:53.080 --> 00:09:57.240
+Então, o que significa? Significa agora, se eu acessar minha máquina, vou dar um
+
+102
+00:09:57.240 --> 00:10:04.800
+enter agora, na porta 8.000, vai falar que nada funciona. Por quê? Porque o meu
+
+103
+00:10:04.800 --> 00:10:10.000
+container está falando o seguinte, acessou a porta 8.000 aqui, bate na 30.000
+
+104
+00:10:10.000 --> 00:10:14.480
+do seu Cluster. Tem alguma coisa aqui no seu Cluster
+
+105
+00:10:14.480 --> 00:10:22.080
+rodando na porta 30.000? Não tem. Então, não vai funcionar, não vai funcionar, vai
+
+106
+00:10:22.080 --> 00:10:27.040
+dar esse erro mesmo, de propósito. Mas por que eu estou querendo fazer esse erro
+
+107
+00:10:27.040 --> 00:10:31.840
+acontecer? Porque eu quero fazer uma gambes, para a gente poder fazer esses
+
+108
+00:10:31.840 --> 00:10:37.040
+testes todos, sem precisar subir um Cluster na nuvem. Lembrando que a gente
+
+109
+00:10:37.040 --> 00:10:42.920
+só está fazendo esse caso, porque a gente está rodando local. Online, a gente não
+
+110
+00:10:42.920 --> 00:10:49.080
+teria o problema, porque a gente poderia acessar a porta diretamente. Então, vamos
+
+111
+00:10:49.080 --> 00:10:56.760
+pegar o issue system aqui. Se eu tivesse na nuvem, eu teria um IP, aqui que está
+
+112
+00:10:56.760 --> 00:11:01.520
+pendente, eu acessaria esse IP, e nesse IP eu
+
+113
+00:11:01.520 --> 00:11:11.840
+colocaria a porta 30.046, que representa a porta 80. Ou, no final das contas, eu
+
+114
+00:11:11.840 --> 00:11:20.480
+simplesmente acessaria esse IP, na porta 80, e também daria totalmente na mesma.
+
+115
+00:11:20.480 --> 00:11:26.240
+Ok? O que eu quero fazer agora? Eu quero fazer uma mudança, eu quero fazer
+
+116
+00:11:26.240 --> 00:11:35.120
+com que, quando eu acessar a porta 30.000, aqui, ele caia no meu ingress gateway.
+
+117
+00:11:35.120 --> 00:11:41.880
+Então, eu quero mudar a porta padrão, que o issue deu para o ingress gateway, para
+
+118
+00:11:41.880 --> 00:11:48.600
+30.000, porque daí a parada vai funcionar. Wesley, como que eu consigo mudar essa
+
+119
+00:11:48.600 --> 00:11:54.760
+porta? Galera, se você perceber, isso aqui é apenas um service normal,
+
+120
+00:11:54.760 --> 00:11:59.800
+ele tem um service chamado issue ingress gateway. Então, se eu editar esse
+
+121
+00:11:59.800 --> 00:12:05.360
+serviço, eu consigo editar essa porta para 30.000. Basicamente é isso.
+
+122
+00:12:05.360 --> 00:12:16.200
+Então, o que eu vou fazer? Eu vou dar um, eu acho que eu até tenho que, issue-ingressgateway,
+
+123
+00:12:16.200 --> 00:12:23.800
+aqui ó, kubectl edit service issue-ingressgateway-n issue-system.
+
+124
+00:12:23.800 --> 00:12:30.520
+Isso vai fazer o que? Com que eu edite o serviço ingress gateway padrão que o issue
+
+125
+00:12:30.520 --> 00:12:36.400
+colocou. Quando eu botar aqui para editar, ele vai abrir, provavelmente, o meu Vim, tem
+
+126
+00:12:36.400 --> 00:12:41.240
+um monte de coisa nesse serviço, está tudo bem, mas se a gente começar a olhar aqui
+
+127
+00:12:41.240 --> 00:12:47.240
+embaixo, a gente vai começar a olhar as portas desse serviço, tá vendo? O issue tem um monte
+
+128
+00:12:47.240 --> 00:12:56.160
+de porta, tá? E agora, eu vou olhar aqui ó, o issue tem a porta HTTP2, que está para
+
+129
+00:12:56.160 --> 00:13:04.120
+a porta 30.046, lembra? Mas eu não quero a porta 30.046, eu quero a porta 30.000, porque
+
+130
+00:13:04.120 --> 00:13:09.880
+quando eu acessar a porta 8.000 da minha máquina, eu vou botar a porta 30.000 do ingress gateway
+
+131
+00:13:09.880 --> 00:13:16.560
+do issue. Então, eu vou mudar essa porta aqui para 30.000, legal? Isso lembrando, pessoal,
+
+132
+00:13:16.560 --> 00:13:21.440
+eu só estou fazendo essa edição porque a gente está rodando local aqui com o K3S.
+
+133
+00:13:21.440 --> 00:13:26.800
+Se você estiver fazendo no Cloud Provider, você já vai ter o IP e você vai conseguir
+
+134
+00:13:26.800 --> 00:13:31.120
+acessar normalmente já o ingress gateway e você não vai ter esse problema. Isso aqui
+
+135
+00:13:31.120 --> 00:13:36.000
+é porque a gente precisa realmente acessar uma porta do nosso cluster, legal? Então
+
+136
+00:13:36.000 --> 00:13:41.200
+vou dar um 2, vou dar um ask agora, tá? Somente se você nunca usou o Vim, mas eu acredito
+
+137
+00:13:41.200 --> 00:13:48.360
+que você já. Você coloca o i para inserir um dado, depois você dá um ask, dois pontos
+
+138
+00:13:48.360 --> 00:13:57.400
+WQ ali embaixo, e agora ele diz que salvou e editou o meu serviço. Se eu agora dar um
+
+139
+00:13:57.400 --> 00:14:04.320
+get serviço agora aqui, get svc do issue, olha só agora que ele está falando. O issue
+
+140
+00:14:04.320 --> 00:14:12.280
+ingress gateway, download balancer. Quando alguém acessa a porta 80 dele, é basicamente
+
+141
+00:14:12.280 --> 00:14:18.480
+está sendo mapeado para a porta 30.000 do cluster. É isso mesmo. E era isso que eu
+
+142
+00:14:18.480 --> 00:14:25.560
+queria. Por quê? Porque agora, quando eu chegar agora aqui e der um atualizar, nada
+
+143
+00:14:25.560 --> 00:14:29.240
+vai funcionar. E por que não está funcionando? Deixa eu só dar uma olhada aqui, se era
+
+144
+00:14:29.240 --> 00:14:35.040
+para funcionar essa parte aqui, não gostei muito não. Vamos ver, só ver se eu não
+
+145
+00:14:35.040 --> 00:14:47.200
+fiz alguma besteira. Quando eu acessar a porta 80 aqui, a porta 30.000, o teste está certo.
+
+146
+00:14:47.200 --> 00:14:57.640
+Deixa eu só ver se por local host vai funcionar, vou fazer um teste, só uma coisa, tá? Kubernetes.docker.internal
+
+147
+00:14:57.640 --> 00:15:10.960
+2.8.000, ele também está dando o mesmo problema, deixa eu só dar uma olhada, ingress gateway,
+
+148
+00:15:10.960 --> 00:15:22.920
+essa porta, 80. Ah, eu acho que eu sei o que é. Eu não dei um apply no nosso gateway.
+
+149
+00:15:22.920 --> 00:15:28.240
+Eu não dei um apply no nosso gateway aqui. Então não vai funcionar mesmo. Eu só fui
+
+150
+00:15:28.240 --> 00:15:34.200
+explicar o que acontece. Então deixa eu dar um apply no nosso gateway. kubectl apply-f
+
+151
+00:15:34.200 --> 00:15:40.680
+gateway aqui. Apliquei agora, pode ver que ele foi criado. Vamos ver se agora funciona
+
+152
+00:15:40.680 --> 00:15:47.960
+essa parada. Opa, agora funcionou. Wesley, mas está dando erro. Não. Olha qual é o
+
+153
+00:15:47.960 --> 00:15:55.560
+erro que ele está dando. Erro 404. E está tudo ótimo com esse erro. Era exatamente
+
+154
+00:15:55.560 --> 00:16:01.480
+esse erro que eu estava esperando. Por quê? Porque agora eu estou conseguindo cair no
+
+155
+00:16:01.480 --> 00:16:07.240
+meu ingress gateway. Quando eu bato na porta 8.000 aqui, eu bato na porta 30.000 do meu
+
+156
+00:16:07.240 --> 00:16:13.920
+cluster, que está configurado ali a porta 80 do meu ingress gateway, que fez eu cair
+
+157
+00:16:13.920 --> 00:16:21.920
+aqui. Wesley, mas por que não está aparecendo o serviço? Bom, se você olhar aqui, eu simplesmente
+
+158
+00:16:21.920 --> 00:16:28.480
+configurei um gateway, uma entrada de um serviço externo. Caí aqui nesse gateway. Está no
+
+159
+00:16:28.480 --> 00:16:33.600
+serviço externo e está funcionando. Mas o ingress gateway, ele não sabe para quem
+
+160
+00:16:33.600 --> 00:16:42.040
+ele vai mandar. Como que isso vai acontecer? Como que esse tráfego vai ser roteado na
+
+161
+00:16:42.040 --> 00:16:47.920
+nossa aplicação? Então, por conta disso, no nosso próximo vídeo, o que a gente vai
+
+162
+00:16:47.920 --> 00:16:53.480
+fazer no final das contas, nós vamos fazer uma configuração para que todo mundo que
+
+163
+00:16:53.480 --> 00:16:59.640
+entre através desse ingress gateway, ele caia para utilizar o nosso virtual service.
+
+164
+00:16:59.640 --> 00:17:04.360
+E uma vez que ele utilize o nosso virtual service, a gente consegue fazer o roteamento
+
+165
+00:17:04.360 --> 00:17:08.960
+normal ali da nossa aplicação. Então, vamos lá para o nosso próximo vídeo.
+

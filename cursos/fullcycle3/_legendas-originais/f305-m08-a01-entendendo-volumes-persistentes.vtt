@@ -1,0 +1,682 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.720
+Olá pessoal, tudo bem? Agora a gente chegou em um capítulo aqui mega interessante e
+
+2
+00:00:04.720 --> 00:00:10.040
+que muitas vezes acaba ficando até um pouco confuso quando nós vamos falar de
+
+3
+00:00:10.040 --> 00:00:17.760
+volumes, volumes persistentes, stateful sets e etc, etc, etc, aqui no Kubernetes.
+
+4
+00:00:17.760 --> 00:00:22.280
+Bom, eu não sei se você percebeu, mas tudo o que a gente fez agora foi conseguir
+
+5
+00:00:22.280 --> 00:00:26.720
+fazer o deploy da nossa aplicação. A gente conseguiu trabalhar com arquivos
+
+6
+00:00:26.720 --> 00:00:30.360
+de configuração, a gente conseguiu trabalhar com o HPA para fazer essa
+
+7
+00:00:30.360 --> 00:00:36.040
+nossa aplicação escalar. Por outro lado, o que você pode perceber é que a nossa
+
+8
+00:00:36.040 --> 00:00:42.440
+aplicação, até esse momento, ela é totalmente stateless. Vamos colocar aqui
+
+9
+00:00:42.440 --> 00:00:49.000
+stateless. O que é uma aplicação stateless? Ela é uma aplicação sem
+
+10
+00:00:49.160 --> 00:00:55.240
+estado, ou seja, não interessa quantas vezes as
+
+11
+00:00:55.240 --> 00:01:02.040
+requisições acontecerem, não há estado guardado na aplicação, as sessões não
+
+12
+00:01:02.040 --> 00:01:07.440
+estão guardadas na aplicação, ou seja, você manda uma request e recebe uma
+
+13
+00:01:07.440 --> 00:01:10.320
+response. O que acontece também com todo esse
+
+14
+00:01:10.320 --> 00:01:15.080
+processo é que eu posso remover pods, criar novos pods e eu não vou ter
+
+15
+00:01:15.080 --> 00:01:19.480
+problema nenhum, porque os dados não vão ser perdidos. Por quê? Porque a nossa
+
+16
+00:01:19.480 --> 00:01:25.160
+aplicação é stateless, ou seja, qualquer dado que é gerado dentro da
+
+17
+00:01:25.160 --> 00:01:31.200
+própria aplicação pode ser um efeito colateral que você vai perder e não tem
+
+18
+00:01:31.200 --> 00:01:35.120
+problema nenhum, porque novamente a gente está trabalhando com aplicações
+
+19
+00:01:35.120 --> 00:01:42.640
+stateless. Por outro lado, existem alguns casos que nós queremos sim manter
+
+20
+00:01:42.640 --> 00:01:49.360
+persistência de dados nas nossas aplicações. Wesley, como assim? Vamos
+
+21
+00:01:49.360 --> 00:01:54.920
+imaginar que essa nossa aplicação acessa um banco de dados, aí a coisa
+
+22
+00:01:54.920 --> 00:02:01.320
+começa a mudar. Por quê? Porque eu crio a minha aplicação, eu tenho meu banco de
+
+23
+00:02:01.320 --> 00:02:05.040
+dados, conforme as operações vão acontecendo, essa minha aplicação vai
+
+24
+00:02:05.040 --> 00:02:08.600
+lendo ou vai gravando num banco de dados e tudo mais.
+
+25
+00:02:08.600 --> 00:02:13.400
+O problema é que se esse banco de dados estiver dentro do nosso pod, da forma
+
+26
+00:02:13.400 --> 00:02:18.600
+como a gente está trabalhando, quando esse pod for removido, nós vamos perder os
+
+27
+00:02:18.600 --> 00:02:24.840
+dados que estão no banco de dados. Muito similarmente ao docker, quando a
+
+28
+00:02:24.840 --> 00:02:30.320
+gente fala que quando você remove um container, todos os dados daquele
+
+29
+00:02:30.320 --> 00:02:37.120
+container vão ser perdidos e por conta disso nós temos algo, tanto no
+
+30
+00:02:37.120 --> 00:02:42.600
+kubernetes quanto no docker, que a gente chama de volumes. O que o volume faz no
+
+31
+00:02:42.600 --> 00:02:48.640
+final das contas? Ele permite você montar uma pasta dentro do seu container e essa
+
+32
+00:02:48.640 --> 00:02:53.200
+pasta conforme você vai gravando dados nela, ela vai guardando em algum
+
+33
+00:02:53.200 --> 00:02:57.800
+armazenamento de disco, algum sistema de armazenamento de disco.
+
+34
+00:02:57.800 --> 00:03:01.720
+O kubernetes é totalmente possível de fazer isso, você consegue montar
+
+35
+00:03:01.720 --> 00:03:10.720
+inclusive discos na amazon, no azure e tudo mais, mas uma outra coisa muito
+
+36
+00:03:10.720 --> 00:03:14.120
+interessante que é o que a gente vai falar, que a gente vai ter o nosso
+
+37
+00:03:14.120 --> 00:03:25.160
+principal foco agora aqui, é em relação a volumes persistentes. Como assim?
+
+38
+00:03:25.160 --> 00:03:28.760
+O que acontece é o seguinte pessoal, quando a gente está trabalhando com nuvem,
+
+39
+00:03:28.880 --> 00:03:32.960
+principalmente quando a gente está trabalhando nuvem, a gente tem algo que
+
+40
+00:03:32.960 --> 00:03:37.720
+normalmente a gente chama de pool de storage.
+
+41
+00:03:37.720 --> 00:03:41.040
+Vamos imaginar que a gente tem uma caixinha assim, estou até tentando
+
+42
+00:03:41.040 --> 00:03:48.400
+desenhar bem mal desenhada, uma caixinha assim e cada uma dessas caixinhas é um
+
+43
+00:03:48.400 --> 00:03:54.200
+espaço em disco que eu tenho. Então vamos imaginar que eu criei um volume, um
+
+44
+00:03:54.200 --> 00:04:01.040
+pool de storage para mim com um tera, tem um volume de um tera e eu deixo
+
+45
+00:04:01.040 --> 00:04:04.320
+disponível ali para o meu cluster kubernetes.
+
+46
+00:04:04.320 --> 00:04:11.000
+Então quando Wesley quiser, por exemplo, subir uma aplicação e criar um hd
+
+47
+00:04:11.000 --> 00:04:16.360
+ali para ele guardar dados, independente do se pode morrer ou não,
+
+48
+00:04:16.360 --> 00:04:25.800
+eu posso falar, olha eu vou fazer uma claim de 50 gigas nesse cara, então o que
+
+49
+00:04:25.800 --> 00:04:30.320
+vai acontecer desse volume aqui de um tera, ele vai pegar um tiquinho e vai
+
+50
+00:04:30.320 --> 00:04:36.160
+disponibilizar aqui 50 gigas para esse volume que eu fiz uma claim, ou seja, eu
+
+51
+00:04:36.160 --> 00:04:44.200
+solicitei. Então a partir de agora aqui eu vou ter um tera menos 50 gigas e eu
+
+52
+00:04:44.200 --> 00:04:48.720
+vou ter 50 gigas disponibilizado ali pra mim.
+
+53
+00:04:48.720 --> 00:04:52.760
+Então quando você vai estar trabalhando com volumes persistentes no kubernetes,
+
+54
+00:04:52.760 --> 00:04:59.640
+você sempre vai ter aí duas opções, uma parte estática e uma parte dinâmica.
+
+55
+00:04:59.640 --> 00:05:04.360
+Como que é a parte estática? Exatamente essa que eu acabei de falar pra você.
+
+56
+00:05:04.360 --> 00:05:12.560
+Eu Wesley previamente crio um pool de storage pra você, ou vários pools de
+
+57
+00:05:12.560 --> 00:05:16.880
+storage, aí o que eu falo? Eu falo que eu quero um tiquinho desse storage pra
+
+58
+00:05:16.880 --> 00:05:21.840
+mim e você vai lá e disponibiliza esse camarada pra mim.
+
+59
+00:05:21.840 --> 00:05:25.960
+Então isso é uma forma de se trabalhar, normalmente a galera que
+
+60
+00:05:25.960 --> 00:05:30.760
+trabalha com kubernetes on-premise usa bastante esse tipo de coisa.
+
+61
+00:05:30.760 --> 00:05:36.600
+Uma outra forma que nós temos aqui e que é mais utilizada principalmente quando
+
+62
+00:05:36.600 --> 00:05:44.760
+você está utilizando nuvem, é algo chamado de storage class. O que é uma
+
+63
+00:05:44.760 --> 00:05:52.240
+storage class? Storage class é uma especificação que faz com que você
+
+64
+00:05:52.240 --> 00:06:00.840
+tenha um driver para que dinamicamente você consiga provisionar volumes, espaço
+
+65
+00:06:01.000 --> 00:06:05.160
+em disco ali para uma determinada aplicação.
+
+66
+00:06:05.160 --> 00:06:10.440
+Então vamos imaginar que eu tenho um storage class aqui, sei lá, da AWS
+
+67
+00:06:10.440 --> 00:06:17.560
+configurada no meu kubernetes, ok? Então todas as vezes
+
+68
+00:06:17.560 --> 00:06:25.720
+que eu precisar de um volume persistente, eu vou fazer uma
+
+69
+00:06:25.720 --> 00:06:34.000
+claim e automaticamente essa claim vai chamar essa storage class, essa storage
+
+70
+00:06:34.000 --> 00:06:46.440
+class vai disponibilizar o espaço que eu preciso.
+
+71
+00:06:46.440 --> 00:06:54.640
+No caso da Amazon pode ser um bloco storage, por exemplo, ok?
+
+72
+00:06:54.640 --> 00:07:00.640
+Então estático é quando você já deixa definido um monte de bloco de
+
+73
+00:07:00.640 --> 00:07:07.000
+storage pronto, uma pool de storage pronto e você faz a solicitação. Ou você
+
+74
+00:07:07.000 --> 00:07:12.800
+tem a opção de criar uma storage class e essa storage class para cada vez que
+
+75
+00:07:12.800 --> 00:07:18.480
+você faz uma solicitação, essa storage class vai falar com o
+
+76
+00:07:18.480 --> 00:07:24.320
+driver, com o tipo de disco, com a rede que ele está configurado e tudo mais
+
+77
+00:07:24.320 --> 00:07:30.360
+para disponibilizar aquele pedaço para você, legal?
+
+78
+00:07:30.360 --> 00:07:34.440
+Todas as vezes que eu já trabalhei em kubernetes em produção, principalmente
+
+79
+00:07:34.440 --> 00:07:39.720
+porque utilizo serviços gerenciados, sempre é através da storage class, nunca
+
+80
+00:07:39.720 --> 00:07:44.560
+através de um formato estático como eu passei para você antes.
+
+81
+00:07:44.560 --> 00:07:49.040
+Então você vai perceber que é muito comum a gente trabalhar com essa pegada
+
+82
+00:07:49.040 --> 00:07:57.360
+de storage class. Ah Wesley, como que eu criaria, por exemplo, um pool desse de
+
+83
+00:07:57.360 --> 00:08:03.920
+volumes? Gente, não é difícil você ter um arquivo, um objeto do kubernetes, eu vou
+
+84
+00:08:03.920 --> 00:08:08.280
+até criar aqui somente para você ver, mas a gente não vai usar ele, vou chamar
+
+85
+00:08:08.280 --> 00:08:15.120
+ele de PV, de Persistent Volume, basicamente você coloca API version
+
+86
+00:08:15.120 --> 00:08:26.920
+v1, aí você vai colocar o kind aqui, persistent volume, você vai dar um nome
+
+87
+00:08:26.920 --> 00:08:34.640
+para esse cara, esse nome eu vou chamar persistent value 1, aí eu vou colocar a
+
+88
+00:08:35.120 --> 00:08:40.720
+especificação, vou falar a capacidade dele,
+
+89
+00:08:42.680 --> 00:08:48.560
+na capacidade eu vou falar quanto que ele pode ter de storage, então aqui eu vou
+
+90
+00:08:48.560 --> 00:08:55.800
+falar que ele tem, sei lá, 50 gigas, legal? Aqui a gente tem uma parada que a gente
+
+91
+00:08:55.800 --> 00:09:00.160
+chama de access mode, eu já vou falar isso pra você, eu vou colocar nesse
+
+92
+00:09:00.160 --> 00:09:06.000
+formato aqui, mas eu já vou te explicar o que é isso, legal? E isso aqui
+
+93
+00:09:06.000 --> 00:09:12.400
+basicamente, pessoal, vai fazer com que nós criemos um volume persistente, ou seja,
+
+94
+00:09:12.400 --> 00:09:18.840
+a gente vai ter um espaço de volume persistente disponibilizado, depois o que
+
+95
+00:09:18.840 --> 00:09:23.960
+que eu vou fazer, eu vou criar uma claim para solicitar um pedaço desse volume
+
+96
+00:09:24.120 --> 00:09:30.840
+persistente aí pra gente, ok? Isso aqui, se você está trabalhando com algo que a
+
+97
+00:09:30.840 --> 00:09:35.240
+gente chama de storage class por padrão, você não precisa, porque o storage class
+
+98
+00:09:35.240 --> 00:09:41.920
+ele vai gerar dinamicamente os pedaços de espaço que você está pedindo ali
+
+99
+00:09:41.920 --> 00:09:49.320
+pra ele, ok? Normalmente, quando a gente faz esses tipos de coisa, você até pode
+
+100
+00:09:49.320 --> 00:09:55.760
+setar um storage class name aqui, como, sei lá, um local device, aí ele vai pegar um
+
+101
+00:09:55.760 --> 00:10:01.280
+espaço que está disponibilizado no disco ali do seu node pra utilizar como
+
+102
+00:10:01.280 --> 00:10:06.720
+volume persistente, por exemplo, tá? Mas a grande questão não é essa, tá?
+
+103
+00:10:06.720 --> 00:10:10.040
+A grande questão que eu quero que você entenda é que tem duas formas de a gente
+
+104
+00:10:10.040 --> 00:10:16.440
+trabalhar, uma forma estática, onde já tem definido um espaço, um Sysadmin já
+
+105
+00:10:16.440 --> 00:10:21.360
+criou aquele espaço pra você e você só requisita um pedaço daquele espaço, ou
+
+106
+00:10:21.360 --> 00:10:25.920
+tem uma forma dinâmica que existe um storage class criado, esse storage class
+
+107
+00:10:25.920 --> 00:10:29.200
+ele sabe onde ele vai criar, ele sabe como é que vai funcionar, ele tem as
+
+108
+00:10:29.200 --> 00:10:34.160
+credenciais e ele vai dar exatamente os pedaços de espaço que você precisa ali
+
+109
+00:10:34.160 --> 00:10:38.720
+pra ele, legal? Agora o grande ponto é o seguinte, de
+
+110
+00:10:38.720 --> 00:10:45.680
+acordo com o tipo de storage que você tem, você vai ter um tipo de acesso, isso é
+
+111
+00:10:45.680 --> 00:10:51.480
+chamado de access mode, por que access mode? Não sei se você percebeu aqui, eu
+
+112
+00:10:51.480 --> 00:10:57.680
+tenho algo chamado de read-write-once, eu tenho também outro cara que é o
+
+113
+00:10:57.680 --> 00:11:07.280
+read-write-many, e eu tenho o read-only também, qual é a
+
+114
+00:11:07.280 --> 00:11:12.160
+diferença desses caras? Galera, acesso a disco é algo extremamente
+
+115
+00:11:12.680 --> 00:11:18.600
+complexo, vamos imaginar o seguinte, eu tenho o meu node aqui, tem o meu node 1
+
+116
+00:11:18.600 --> 00:11:32.840
+e esse meu node 1 ele tem 50 gb de hd, aí eu tenho o meu pod 1, pod 2, pod 3
+
+117
+00:11:32.840 --> 00:11:43.600
+acessando esse disco aqui, dentro do node 1, tem algum problema com isso? Não tem
+
+118
+00:11:43.600 --> 00:11:51.840
+problema, esses caras podem ler, esses caras aqui e tudo mais, o grande
+
+119
+00:11:51.840 --> 00:12:02.320
+problema é que se eu tiver, por exemplo, o pod 3 aqui e esse pod 3 estiver no node
+
+120
+00:12:02.320 --> 00:12:08.560
+2, esse cara ele não vai necessariamente conseguir gravar aqui
+
+121
+00:12:08.560 --> 00:12:13.040
+dentro, por que? Porque você vai ter que montar um volume que está dentro de um
+
+122
+00:12:13.040 --> 00:12:17.840
+node, dentro de um outro node, e aí a gente vai ter que começar a ter algumas
+
+123
+00:12:17.840 --> 00:12:22.360
+complicações, por exemplo, como que eu sei que o arquivo que eu vou querer gravar
+
+124
+00:12:22.360 --> 00:12:26.680
+não está sendo usado? Eu vou ter que dar lock nesse arquivo?
+
+125
+00:12:26.720 --> 00:12:33.960
+Então perceba que a parada fica um pouco mais difícil, e é por conta disso que
+
+126
+00:12:33.960 --> 00:12:39.040
+nós temos esses tipos de acesso, quando a gente tem um tipo de acesso que é o
+
+127
+00:12:39.040 --> 00:12:46.160
+mais comum de você ver utilizado, é o read write once, o que significa? Que você
+
+128
+00:12:46.160 --> 00:12:55.000
+pode gravar, você pode ler, desde que você esteja dentro do mesmo node,
+
+129
+00:12:55.000 --> 00:13:01.160
+ok? Então, se esse cara aqui está dentro do mesmo node, os pods que estão aqui vão
+
+130
+00:13:01.160 --> 00:13:06.600
+poder ler, vão poder gravar dentro desse mesmo node, ok? Agora, se estiver fora desse
+
+131
+00:13:06.600 --> 00:13:15.280
+node, não vai dar certo, ok? Existem alguns formatos de storage que permitem com que
+
+132
+00:13:15.280 --> 00:13:26.400
+a gente, sim, possa ler e gravar diferentes nodes acessando, mas aí são
+
+133
+00:13:26.400 --> 00:13:31.080
+os outros sistemas de arquivos, deixa eu ver se eu acho esses camaradas aqui pra
+
+134
+00:13:31.080 --> 00:13:41.560
+você, kubernetes access mode volume, ele tem uma tabela aqui no site do kubernetes,
+
+135
+00:13:41.560 --> 00:13:47.640
+aqui ó, aqui ele vai explicar, aqui ele explica basicamente o que eu falei até
+
+136
+00:13:47.640 --> 00:13:52.480
+agora, tem o estático, quando o administrador cria o persistent volume,
+
+137
+00:13:52.480 --> 00:14:00.480
+o dinâmico, que através de uma storage class, tá? E aqui, deixa eu ver se ele tem essa
+
+138
+00:14:00.480 --> 00:14:06.880
+tabela que a gente quer, eu sei que ele tem algum local,
+
+139
+00:14:06.880 --> 00:14:16.000
+vamos lá, persistent volumes, capacities, access modes, aqui ó, tá vendo aqui ó, aqui a gente tem
+
+140
+00:14:16.000 --> 00:14:19.800
+os plugins de volume que a gente consegue montar e aqui tem o tipo que a
+
+141
+00:14:19.800 --> 00:14:23.560
+gente consegue trabalhar, então, por exemplo, se você for utilizar o Amazon
+
+142
+00:14:23.560 --> 00:14:29.760
+Block Store, você consegue read, write, once, isso significa que dentro do mesmo node
+
+143
+00:14:29.760 --> 00:14:36.400
+você consegue ler e escrever, mas se você tiver em nodes diferentes, os seus pods em nodes
+
+144
+00:14:36.400 --> 00:14:41.200
+diferentes, você não vai conseguir fazer esse cara aqui ó, não consegue read only
+
+145
+00:14:41.200 --> 00:14:48.960
+many e nem read, write many, o azure file ele permite esses três tipos, mas a
+
+146
+00:14:48.960 --> 00:14:53.760
+performance é muito menor, tem que ter lock, tem que ter um monte de controle, na maioria
+
+147
+00:14:53.760 --> 00:14:59.680
+das vezes o que você vai ver é que o read, write, once é o mais comum de
+
+148
+00:14:59.680 --> 00:15:05.240
+acontecer, existem as formas de read, write, many, mas aí você vai ter que
+
+149
+00:15:05.240 --> 00:15:11.000
+realmente verificar qual é a melhor forma de você trabalhar, a NFS permite
+
+150
+00:15:11.000 --> 00:15:17.680
+esse camarada com read, write, many, mas isso aqui é um ponto assim extremamente
+
+151
+00:15:17.680 --> 00:15:24.000
+importante que eu quero que você entenda até o momento, eu sei que pode parecer um
+
+152
+00:15:24.000 --> 00:15:28.560
+pouco complexo no começo, de fato é, eu assumo que eu para entender todos os
+
+153
+00:15:28.560 --> 00:15:31.960
+conceitos eu sofri um pouquinho também, mas eu estou tentando passar da melhor
+
+154
+00:15:32.120 --> 00:15:37.080
+forma possível aqui pra você, então o grande ponto aqui vai ser o
+
+155
+00:15:37.080 --> 00:15:43.560
+seguinte, você tem duas opções, você cria antecipadamente o quantidade de
+
+156
+00:15:43.560 --> 00:15:48.200
+volumes que você quer disponibilizar para o cluster e conforme os pods vão subindo e
+
+157
+00:15:48.200 --> 00:15:54.200
+vão solicitando esses volumes, você consegue disponibilizar para ele,
+
+158
+00:15:54.200 --> 00:16:01.480
+obviamente existem modos de acesso, mas ao mesmo tempo é importante você
+
+159
+00:16:01.480 --> 00:16:07.480
+entender esses modos de acesso, na maioria das vezes na prática você não
+
+160
+00:16:07.480 --> 00:16:12.400
+vai criar esse persistent volume, você vai criar um persistent volume claim, que é
+
+161
+00:16:12.400 --> 00:16:17.920
+quando você solicita um pedaço de volume pra você, e é isso que eu quero
+
+162
+00:16:17.920 --> 00:16:23.200
+fazer pra você e mostrar pra você aqui na prática funcionando no nosso próximo
+
+163
+00:16:23.200 --> 00:16:28.160
+vídeo, eu quero mostrar pra você qual o storage class que a gente tem hoje já
+
+164
+00:16:28.160 --> 00:16:33.200
+criado por padrão aqui no kind, você vai ver que essa storage class ela muda de
+
+165
+00:16:33.200 --> 00:16:38.520
+acordo com o cloud provider que você vai utilizar e daí baseado nisso a gente vai
+
+166
+00:16:38.520 --> 00:16:42.360
+conseguir fazer alguns exemplos pra gente brincar. Maravilha?
+
+167
+00:16:42.360 --> 00:16:46.440
+Então até o nosso próximo vídeo, espero que você tenha entendido aí essa
+
+168
+00:16:46.440 --> 00:16:50.840
+introdução que eu fiz aqui pra você, se você não entendeu tudo acredito que nos
+
+169
+00:16:50.840 --> 00:16:55.480
+próximos vídeos as coisas vão ficar mais claras. Maravilha? Um grande abraço e até
+
+170
+00:16:55.480 --> 00:17:03.520
+o nosso próximo vídeo.
+

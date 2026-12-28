@@ -1,0 +1,562 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.220
+Bom pessoal, então bora lá falar um pouco sobre os principais conceitos sobre Service Discovery.
+
+2
+00:00:08.360 --> 00:00:09.020
+Vamos lá então.
+
+3
+00:00:09.760 --> 00:00:16.280
+Seguinte, temos aqui o famoso Service Discovery, a gente vai entender um pouco como tudo isso funciona.
+
+4
+00:00:16.820 --> 00:00:22.900
+Então vamos entender um pouquinho o cenário de aplicações distribuídas.
+
+5
+00:00:22.900 --> 00:00:27.140
+A gente poderia estar falando de diversos outros tipos de aplicações distribuídas tá a gente poderia estar falando de diversas a outras outros
+
+6
+00:00:27.140 --> 00:00:31.780
+tipos de aplicação e tudo mais mas vamos pensar ali que a gente está trabalhando ali com micro
+
+7
+00:00:31.780 --> 00:00:38.620
+serviços e qualquer coisa desse tipo então vamos imaginar o seguinte eu tenho uma aplicação a aí
+
+8
+00:00:38.620 --> 00:00:47.640
+eu tenho uma aplicação b aí eu tenho uma aplicação c então Então, o que acontece nesse momento que eu tenho esses diversos tipos de aplicação?
+
+9
+00:00:48.200 --> 00:00:52.940
+Eu preciso que essas aplicações comecem a se comunicar, legal?
+
+10
+00:00:53.260 --> 00:00:56.780
+Então, eventualmente, eu falo para A fazer uma chamada para B,
+
+11
+00:00:57.200 --> 00:00:59.580
+eu falo para B fazer uma chamada para C.
+
+12
+00:00:59.880 --> 00:01:04.980
+O grande ponto aqui é que vamos imaginar que eu tenho um servidor A, né?
+
+13
+00:01:04.980 --> 00:01:05.040
+Esse servidor tem um nome tenho um servidor A.
+
+14
+00:01:10.200 --> 00:01:10.520
+Esse servidor tem um nome, esse servidor tem um IP, ok?
+
+15
+00:01:13.140 --> 00:01:13.480
+O servidor B também está ali, o servidor C.
+
+16
+00:01:15.480 --> 00:01:15.620
+Pode ser da forma como a gente quiser.
+
+17
+00:01:20.400 --> 00:01:20.700
+E quando eu falo servidor, pode ser uma instância, por exemplo, EC2 da Amazon, não interessa.
+
+18
+00:01:26.600 --> 00:01:33.080
+O grande ponto é que na hora que eu for chamar tá a minha aplicação lá para chamar aplicação B né eu tenho que saber qual é a máquina que eu tô chamando então eventualmente eu sei o IP
+
+19
+00:01:33.080 --> 00:01:40.460
+eu sei a porta ou até mesmo eu sei o subdomínio que eu vou chamar então chamo subdomínio subdomínio
+
+20
+00:01:40.460 --> 00:01:49.440
+tá configurado lá no DNS para apontar para determinado IP. O grande ponto é que a gente, por padrão, quando a gente está desenvolvendo aplicações,
+
+21
+00:01:50.020 --> 00:01:56.020
+de forma geral, a gente sabe sempre qual é a máquina que a gente vai conseguir se comunicar.
+
+22
+00:01:56.380 --> 00:01:56.580
+Legal?
+
+23
+00:01:57.100 --> 00:02:00.300
+Agora, vamos entender um outro ponto importante.
+
+24
+00:02:00.780 --> 00:02:03.220
+Vamos imaginar esse cenário agora.
+
+25
+00:02:03.660 --> 00:02:06.900
+Eu tenho a minha aplicação A, eu tenho a minha aplicação B e eu tenho a minha aplicação lá eu tenho a minha
+
+26
+00:02:06.900 --> 00:02:14.580
+aplicação B e eu tenho a minha aplicação ser o grande ponto é que a nossa querida aplicação B
+
+27
+00:02:14.580 --> 00:02:25.760
+ela começou a ser muito acessada e adivinha o que que aconteceu nesse momento a gente tava lá dentro de um grupo de alto esqueleto por exemplo e a
+
+28
+00:02:25.760 --> 00:02:34.100
+gente gerou uma outra instância da aplicação B para conseguir vamos dizer ali é segurar toda
+
+29
+00:02:34.100 --> 00:02:48.760
+essa carga agora a gente chegou no impasse porque quando aplicação a vai chamar a aplicação B? Qual dessas duas máquinas ela vai chamar? Qual é a regra que ela vai utilizar?
+
+30
+00:02:48.760 --> 00:02:55.960
+E se tiver uma outra máquina com uma aplicação B subindo, mas essa máquina ainda não está pronta?
+
+31
+00:02:55.960 --> 00:03:02.260
+Então nesse momento, se você começa a perceber, a coisa começa a ficar um pouquinho mais difícil.
+
+32
+00:03:02.260 --> 00:03:05.940
+Por quê? Porque agora eu tenho dois serviços exatamente iguais,
+
+33
+00:03:06.400 --> 00:03:10.720
+rodando em IPs diferentes, rodando eventualmente em portas diferentes,
+
+34
+00:03:11.220 --> 00:03:16.940
+eventualmente rodando em zonas de disponibilidade diferentes,
+
+35
+00:03:17.660 --> 00:03:22.440
+quiçá até em data centers e clouds diferentes.
+
+36
+00:03:22.440 --> 00:03:25.820
+Uma pode estar rodando na Amazon, a outra pode estar rodando na Azure,
+
+37
+00:03:26.080 --> 00:03:27.660
+a outra pode estar rodando no GCP.
+
+38
+00:03:28.540 --> 00:03:30.500
+Então, nesse ponto é,
+
+39
+00:03:30.820 --> 00:03:32.400
+como que a gente consegue saber
+
+40
+00:03:32.400 --> 00:03:35.740
+para qual dessas aplicações a gente vai chamar?
+
+41
+00:03:36.480 --> 00:03:39.380
+Você aí, como dono da aplicação A,
+
+42
+00:03:39.380 --> 00:03:42.560
+como que você chamaria agora a aplicação B?
+
+43
+00:03:42.820 --> 00:03:46.120
+Na realidade, fica um pouquinho complicado.
+
+44
+00:03:46.520 --> 00:03:50.980
+E é por conta disso que a gente tem as principais perguntas.
+
+45
+00:03:51.580 --> 00:03:52.580
+Qual máquina chamar?
+
+46
+00:03:53.200 --> 00:03:54.420
+Qual porta eu vou utilizar?
+
+47
+00:03:55.120 --> 00:03:57.660
+Eu preciso saber o IP de cada máquina?
+
+48
+00:03:58.300 --> 00:04:00.320
+E eventualmente esses IPs mudam?
+
+49
+00:04:01.000 --> 00:04:09.080
+Como ter certeza que aquela máquina está saudável para que eu possa chamá-la e garantir que eu vou ter uma resposta,
+
+50
+00:04:09.580 --> 00:04:14.360
+e como saber se eu tenho inclusive permissão para acessar.
+
+51
+00:04:14.360 --> 00:04:20.760
+Às vezes o serviço A está tentando chamar o B, mas existe uma regra, uma nova política na empresa,
+
+52
+00:04:21.000 --> 00:04:26.240
+que eu não quero, por exemplo, deixar o micro serviço de catálogo de produtos
+
+53
+00:04:26.240 --> 00:04:32.960
+acessar o micro serviço da transportadora algo que não tem nem sentido então por questões de segurança
+
+54
+00:04:32.960 --> 00:04:40.940
+eu quero fazer esse tipo de controle também né então esses tipos de perguntas e eu vou dizer para
+
+55
+00:04:40.940 --> 00:04:46.080
+você muito mais perguntas tem muito mais mais perguntas baseado somente nesse
+
+56
+00:04:46.080 --> 00:04:47.780
+cenário que a gente pode fazer
+
+57
+00:04:47.780 --> 00:04:50.020
+e são perguntas que de fato
+
+58
+00:04:50.020 --> 00:04:52.080
+são muito desafiadoras
+
+59
+00:04:52.980 --> 00:04:54.380
+e é
+
+60
+00:04:54.380 --> 00:04:56.180
+nesse contexto que eu quero colocar
+
+61
+00:04:56.180 --> 00:04:57.320
+você, porque
+
+62
+00:04:57.320 --> 00:05:00.460
+você como desenvolvedor, desenvolvedora
+
+63
+00:05:00.460 --> 00:05:01.980
+até mesmo, eventualmente trabalha
+
+64
+00:05:01.980 --> 00:05:03.980
+na área de infra ou na área de
+
+65
+00:05:03.980 --> 00:05:06.720
+DevOps, de uma forma
+
+66
+00:05:06.720 --> 00:05:14.160
+ou de outra se você tiver essa noção vai começar a ficar um pouco mais claro que as coisas são
+
+67
+00:05:14.160 --> 00:05:29.580
+muitos dinâmicas né e nada é mágico nessa vida né sempre existe algo por trás que faz com que a banda toque, legal? E é por isso que a gente, inclusive, resolveu fazer nessa parte aqui de comunicação,
+
+68
+00:05:29.740 --> 00:05:31.600
+falar sobre Service Discover, legal?
+
+69
+00:05:32.160 --> 00:05:33.680
+Então, vamos lá.
+
+70
+00:05:34.680 --> 00:05:36.940
+E agora vem o X da questão.
+
+71
+00:05:37.720 --> 00:05:39.940
+Service Discover, né?
+
+72
+00:05:40.340 --> 00:05:51.320
+Essa era a grande pergunta, essa é a grande pergunta do momento. Eu acredito que o nome dele já comece a te dar pistas em relação ao cenário que a gente já teve.
+
+73
+00:05:51.640 --> 00:05:51.880
+Legal?
+
+74
+00:05:52.340 --> 00:05:55.380
+Então, para que serve o Service Discover de forma geral?
+
+75
+00:05:55.740 --> 00:05:56.980
+Grosso modo falando.
+
+76
+00:05:57.340 --> 00:06:01.480
+Ele ajuda a gente a descobrir quais são as máquinas que a gente tem disponível
+
+77
+00:06:02.020 --> 00:06:05.320
+para a gente acessar na hora que a gente for chamar um serviço.
+
+78
+00:06:05.900 --> 00:06:08.260
+Às vezes eu tenho 10 máquinas rodando o serviço
+
+79
+00:06:08.260 --> 00:06:10.120
+B, mas dessas 10, somente
+
+80
+00:06:10.120 --> 00:06:12.080
+8 estão saudáveis que eu posso
+
+81
+00:06:12.080 --> 00:06:13.900
+jogar tráfego naquelas máquinas.
+
+82
+00:06:14.200 --> 00:06:15.600
+Então o Service Discovery,
+
+83
+00:06:15.740 --> 00:06:18.060
+em todo momento, ele vai saber quais são as
+
+84
+00:06:18.060 --> 00:06:20.040
+máquinas que eu vou ter ali
+
+85
+00:06:20.040 --> 00:06:21.540
+pra eu conseguir acessar.
+
+86
+00:06:21.540 --> 00:06:27.300
+Um outro ponto importante é que a gente vai poder trabalhar com algo que a gente chama de segmentation, segmentação.
+
+87
+00:06:27.840 --> 00:06:33.880
+Eu consigo também segmentar como que essas máquinas vão acessar as outras
+
+88
+00:06:33.880 --> 00:06:39.420
+e quais regras que eu vou utilizar para que uma máquina não acesse uma máquina,
+
+89
+00:06:39.420 --> 00:06:42.100
+uma outra máquina que ela não deveria,
+
+90
+00:06:42.560 --> 00:06:48.880
+sem a gente ficar, inclusive, maluco mexendo com Fire
+
+91
+00:06:48.880 --> 00:06:55.420
+para tudo com telado legal um outro ponto importante é poxa se eu tenho um subdomínio
+
+92
+00:06:55.420 --> 00:07:05.220
+se eu sei o nome do serviço eventualmente eu posso chamar em um subdomínio o nome do meu serviço internamente na minha rede né e eu tenho
+
+93
+00:07:05.220 --> 00:07:13.440
+uma resolução através de DNS que vai me trazer ali de uma forma ou de outra todas as máquinas
+
+94
+00:07:13.440 --> 00:07:21.960
+e os IPs das máquinas tá que estão registradas naquele serviço para que então eu acesse uma
+
+95
+00:07:21.960 --> 00:07:26.000
+delas tá então quando a gente está falando de descoberta de serviço, a gente
+
+96
+00:07:26.000 --> 00:07:27.760
+está falando em mecanismos de
+
+97
+00:07:27.760 --> 00:07:29.820
+quando eu fizer uma chamada, eu
+
+98
+00:07:29.820 --> 00:07:31.800
+conseguir agregar e
+
+99
+00:07:31.800 --> 00:07:34.220
+agrupar esses tipos de serviço
+
+100
+00:07:34.220 --> 00:07:35.780
+para eu conseguir trabalhar.
+
+101
+00:07:36.220 --> 00:07:37.800
+Legal? Um outro ponto
+
+102
+00:07:37.800 --> 00:07:39.800
+também que normalmente quando a gente está
+
+103
+00:07:39.800 --> 00:07:41.940
+trabalhando com o Service Discovery é a parte de
+
+104
+00:07:41.940 --> 00:07:43.860
+Health Check Ativo.
+
+105
+00:07:43.860 --> 00:07:45.220
+O que isso significa?
+
+106
+00:07:45.540 --> 00:07:49.740
+Em tempos em tempos, o mecanismo que vai registrar os nossos serviços
+
+107
+00:07:49.740 --> 00:07:53.060
+para propiciar, que nome, palavra bonita,
+
+108
+00:07:53.580 --> 00:07:57.640
+toda essa parte de Service Discovery,
+
+109
+00:07:57.800 --> 00:08:02.300
+ela consegue ficar fazendo pings, fazendo chamadas em porta HTTP,
+
+110
+00:08:02.960 --> 00:08:06.100
+em endereços TCP, por exemplo, pra verificar
+
+111
+00:08:06.100 --> 00:08:08.220
+se aquela máquina
+
+112
+00:08:08.220 --> 00:08:10.140
+está saudável. Se ela não estiver,
+
+113
+00:08:10.640 --> 00:08:12.460
+automaticamente ele desregistra
+
+114
+00:08:12.460 --> 00:08:14.260
+essa máquina pra não ter perigo
+
+115
+00:08:14.260 --> 00:08:16.320
+da gente mandar tráfego pra uma máquina
+
+116
+00:08:16.320 --> 00:08:18.180
+que não está saudável. Legal?
+
+117
+00:08:18.720 --> 00:08:20.380
+E também, essa parte
+
+118
+00:08:20.380 --> 00:08:22.140
+de Service Discovery, de forma geral,
+
+119
+00:08:22.280 --> 00:08:24.180
+a gente consegue trabalhar com segmentação
+
+120
+00:08:24.180 --> 00:08:26.200
+e garantir que a gente
+
+121
+00:08:26.200 --> 00:08:28.420
+não vai deixar uma máquina acessar
+
+122
+00:08:28.420 --> 00:08:30.080
+uma a outra, tá?
+
+123
+00:08:30.220 --> 00:08:32.120
+Então, isso aí é um ponto
+
+124
+00:08:32.120 --> 00:08:34.440
+assim, extremamente importante
+
+125
+00:08:34.440 --> 00:08:35.760
+quando a gente tá falando
+
+126
+00:08:35.760 --> 00:08:37.980
+sobre Service Discovery,
+
+127
+00:08:38.220 --> 00:08:39.920
+legal? No nosso próximo
+
+128
+00:08:39.920 --> 00:08:42.060
+vídeo, a gente vai continuar
+
+129
+00:08:42.060 --> 00:08:44.040
+e a gente vai conseguir entender
+
+130
+00:08:44.040 --> 00:08:45.980
+que existem ferramentas
+
+131
+00:08:45.980 --> 00:08:47.740
+que nos ajudam pra esse tipo
+
+132
+00:08:47.740 --> 00:08:49.980
+de situação
+
+133
+00:08:49.980 --> 00:08:51.800
+e hoje
+
+134
+00:08:51.800 --> 00:08:53.920
+a gente vai começar a entrar
+
+135
+00:08:53.920 --> 00:08:55.880
+no mundo do consul
+
+136
+00:08:55.880 --> 00:08:57.600
+e essa ferramenta
+
+137
+00:08:57.600 --> 00:09:00.040
+ela vai nos ajudar bastante pra resolver
+
+138
+00:09:00.040 --> 00:09:02.200
+especificamente esses tipos de problema
+
+139
+00:09:02.200 --> 00:09:04.160
+maravilha? então vamos lá
+
+140
+00:09:04.160 --> 00:09:06.000
+pro nosso próximo vídeo
+

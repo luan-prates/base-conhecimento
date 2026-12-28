@@ -1,0 +1,538 @@
+WEBVTT
+
+1
+00:00:00.220 --> 00:00:04.920
+Pessoal, nessa aula nós começaremos a alterar os nossos manifestos para que agora eles funcionem no GKE.
+
+2
+00:00:05.380 --> 00:00:09.600
+Todos os manifestos que eu coloquei aqui na pasta GCP vem lá do projeto da AWS,
+
+3
+00:00:09.840 --> 00:00:11.980
+então existem algumas alterações que nós precisamos fazer,
+
+4
+00:00:12.580 --> 00:00:15.540
+começando pelo Storage Class Customizado que nós criamos.
+
+5
+00:00:16.060 --> 00:00:22.000
+Temos o Storage Class Customizado para AWS, outro para Azure e agora para o GCP também.
+
+6
+00:00:22.600 --> 00:00:27.140
+Termos o Storage Class Customizado é uma forma de nós especificarmos a forma como nós queremos
+
+7
+00:00:27.140 --> 00:00:31.300
+que os nossos discos ou os nossos file shares sejam provisionados.
+
+8
+00:00:31.420 --> 00:00:33.080
+Nós podemos especificar o tipo do disco,
+
+9
+00:00:33.440 --> 00:00:36.640
+podemos especificar alguns parâmetros ali bem interessantes,
+
+10
+00:00:37.000 --> 00:00:40.160
+e podemos também alterar ali o volume by mode,
+
+11
+00:00:40.360 --> 00:00:43.760
+podemos colocar um reclaim policy da forma como nós queremos, beleza?
+
+12
+00:00:43.760 --> 00:00:46.260
+Então nós faremos a mesma coisa aqui para o gcp.
+
+13
+00:00:46.880 --> 00:00:51.860
+Porém, antes disso eu gostaria de mostrar para vocês que já existem alguns storage classes
+
+14
+00:00:51.860 --> 00:00:55.800
+por default no momento em que nós criamos o nosso cluster.
+
+15
+00:00:56.160 --> 00:01:00.340
+E você pode observar isso simplesmente rodando aqui o comando kubectl, tá?
+
+16
+00:01:00.540 --> 00:01:06.520
+Eu criei um alias, então para mim eu vou colocar aqui somente cá, getStorageClass.
+
+17
+00:01:06.800 --> 00:01:11.700
+E nós teremos aqui toda a listagem de storage classes neste cluster.
+
+18
+00:01:12.100 --> 00:01:15.480
+Bom, na aula anterior, no final da aula, nós excluímos aquele cluster,
+
+19
+00:01:15.860 --> 00:01:20.340
+porém antes de gravar essa aula eu criei um novo cluster para que a gente fizesse os nossos exemplos.
+
+20
+00:01:20.660 --> 00:01:26.160
+Caso você também tenha excluído o seu cluster, basta criar da mesma forma como nós criamos na aula anterior.
+
+21
+00:01:26.580 --> 00:01:27.820
+Então, eu também fiz isso,
+
+22
+00:01:28.240 --> 00:01:29.440
+não alterei nada, certo?
+
+23
+00:01:29.760 --> 00:01:31.820
+E aqui nós já temos todos os nossos storage
+
+24
+00:01:31.820 --> 00:01:33.920
+classes. Temos aqui a parte de
+
+25
+00:01:33.920 --> 00:01:35.540
+file share, paralelo store,
+
+26
+00:01:35.920 --> 00:01:37.920
+e assim por diante. Eu já dei uma olhada antes e eu já vi
+
+27
+00:01:37.920 --> 00:01:39.800
+que a parte que provisiona
+
+28
+00:01:39.800 --> 00:01:47.000
+discos, né, os storage classes que provisionam discos são esses e standard aqui standard rwo
+
+29
+00:01:47.000 --> 00:01:54.940
+standard rwo regional nós iremos utilizar esse standard rwo aqui como como um template para o
+
+30
+00:01:54.940 --> 00:02:00.580
+nosso custom Stories class para nós visualizarmos a definição dele é bem simples né nós rodamos aqui
+
+31
+00:02:00.580 --> 00:02:05.520
+um get nós vamos dar um get aqui nesse storage class com esse nome,
+
+32
+00:02:06.120 --> 00:02:08.900
+e aqui nós queremos o nosso output no formato YAML.
+
+33
+00:02:09.480 --> 00:02:13.340
+E beleza, temos aqui toda a definição, toda a definição desse storage class,
+
+34
+00:02:13.400 --> 00:02:16.380
+com várias annotations, com várias labels e com parâmetros,
+
+35
+00:02:16.380 --> 00:02:19.820
+e aquilo que nós estamos interessados aqui em entender, tá?
+
+36
+00:02:20.140 --> 00:02:24.340
+Nós temos esse pd-balanced, nós temos o nosso provisioning aqui que é diferente,
+
+37
+00:02:24.440 --> 00:02:26.860
+o reclaim policy e volume by team mode. Nós temos esse PDBalanced, nós temos o nosso provisioning aqui que é diferente, ReclaimPolicy e VolumeByGymMode.
+
+38
+00:02:26.940 --> 00:02:31.420
+Então, vamos abrir aqui o arquivo StorageClass.yml,
+
+39
+00:02:31.420 --> 00:02:33.860
+que nós já havíamos criado para AWS, para Azure.
+
+40
+00:02:33.980 --> 00:02:36.220
+Esse daqui é especificamente da AWS.
+
+41
+00:02:36.320 --> 00:02:38.020
+Na verdade, eu já até alterei aqui, tá?
+
+42
+00:02:38.080 --> 00:02:40.280
+Já havia alterado antes dessa aula para testar.
+
+43
+00:02:40.740 --> 00:02:45.580
+Mas na AWS nós tínhamos esse Storage Class aqui, tá?
+
+44
+00:02:46.460 --> 00:02:48.400
+Com o nome de Castor Storage Class,
+
+45
+00:02:48.520 --> 00:02:50.000
+allow volume expansion, ok?
+
+46
+00:02:50.500 --> 00:02:52.560
+E agora nós precisamos alterar o provisioning, tá?
+
+47
+00:02:52.620 --> 00:02:55.560
+Nós estávamos utilizando aqui o EBS,
+
+48
+00:02:55.640 --> 00:02:57.160
+agora nós vamos utilizar esse PD,
+
+49
+00:02:57.380 --> 00:03:00.640
+esse storage GKE.io.
+
+50
+00:03:01.220 --> 00:03:03.140
+Volume bind mode vamos manter o mesmo,
+
+51
+00:03:03.280 --> 00:03:04.260
+reclaim policy o mesmo,
+
+52
+00:03:04.440 --> 00:03:05.700
+e agora precisamos
+
+53
+00:03:05.700 --> 00:03:12.840
+alterar o parâmetro type para ser esse PD balanço tá mas você pode escolher algum outro tipo inclusive
+
+54
+00:03:12.840 --> 00:03:19.500
+eu tenho anotado aqui os tipos disponíveis eu vou colocar como uma como um comentário para que você
+
+55
+00:03:19.500 --> 00:03:26.300
+também tem esse documentado e posso utilizar esse PD PD Standard é para HD, então ele vai provisionar um disco HD.
+
+56
+00:03:27.300 --> 00:03:30.100
+Ou então o PD SSD vai provisionar o SSD.
+
+57
+00:03:30.600 --> 00:03:33.120
+E esse Balanced é um intermediário.
+
+58
+00:03:33.300 --> 00:03:37.360
+Ele é um SSD que tem menos performance, porém ele é mais barato.
+
+59
+00:03:37.420 --> 00:03:39.240
+Então nós vamos manter aqui como sendo Balanced.
+
+60
+00:03:40.140 --> 00:03:43.080
+Beleza, nós temos outro parâmetro aqui que eu gostaria de especificar também.
+
+61
+00:03:43.540 --> 00:03:46.460
+Somente para deixar documentado caso você precise, tá?
+
+62
+00:03:46.960 --> 00:03:51.060
+Que é o replication type, que por default é none, então nós não precisaremos colocar,
+
+63
+00:03:51.300 --> 00:03:54.380
+mas nós estamos deixando aqui de forma explícita,
+
+64
+00:03:54.480 --> 00:03:57.000
+porque nós temos a opção de colocar o regionalpd,
+
+65
+00:03:57.280 --> 00:04:00.680
+e pode ser algo que você queira aí na sua aplicação, certo?
+
+66
+00:04:01.160 --> 00:04:03.420
+Então, beleza, customizamos aqui o nosso storage class,
+
+67
+00:04:10.020 --> 00:04:15.780
+agora o que nós faremos é dar uma play vamos dar uma play aqui neste arquivo história de Cléssica ponto e emel e beleza o nosso caso a história de Cléssica foi criado já vamos aproveitar também e criar a nossa
+
+68
+00:04:15.780 --> 00:04:21.720
+nem Space tá porque para testar e o nosso caso história de Cléssica está funcionando ok se nós
+
+69
+00:04:21.720 --> 00:04:25.940
+definimos ele corretamente nós vamos criar o nosso banco de dados e nós precisamos
+
+70
+00:04:25.940 --> 00:04:27.900
+ter a nossa namespace criada.
+
+71
+00:04:28.340 --> 00:04:30.040
+Então vamos lá. Vamos até o nosso
+
+72
+00:04:30.040 --> 00:04:32.120
+banco de dados, tá? E vamos
+
+73
+00:04:32.120 --> 00:04:35.380
+dar uma olhada aqui no arquivo db.eml.
+
+74
+00:04:35.460 --> 00:04:35.900
+Nós temos
+
+75
+00:04:35.900 --> 00:04:38.100
+o statefulset, beleza, nada demais.
+
+76
+00:04:38.560 --> 00:04:40.080
+Porém nós temos aqui na especificação
+
+77
+00:04:40.080 --> 00:04:42.220
+o node selector, porque lá na AWS
+
+78
+00:04:42.220 --> 00:04:46.020
+nós estávamos trabalhando tanto com Fargate como com EC2
+
+79
+00:04:46.020 --> 00:04:48.240
+e nós queríamos subir o banco de dados no EC2
+
+80
+00:04:48.240 --> 00:04:49.540
+então nós utilizávamos
+
+81
+00:04:49.540 --> 00:04:52.380
+essa label nos nossos
+
+82
+00:04:52.380 --> 00:04:54.280
+nós do tipo EC2 e dessa forma
+
+83
+00:04:54.280 --> 00:04:56.420
+nós conseguíamos selecionar
+
+84
+00:04:56.420 --> 00:04:58.300
+esses nós aqui, nós não
+
+85
+00:04:58.300 --> 00:04:59.600
+precisamos mais disso, tá?
+
+86
+00:05:00.180 --> 00:05:02.180
+Inclusive, se nós rodarmos com esse
+
+87
+00:05:02.180 --> 00:05:05.040
+Node Selector dessa forma nós teremos um erro e eu vou mostrar
+
+88
+00:05:05.040 --> 00:05:10.680
+qual é esse erro tá mas antes vamos criar esse secret nós precisamos ter esse secret para que
+
+89
+00:05:10.680 --> 00:05:14.940
+a gente consiga fazer a aplicação tá aqui é a senha do nosso banco de dados eu tenho aqui o
+
+90
+00:05:14.940 --> 00:05:20.640
+comando para criação desse secret o secret adb secret nós estamos salvando username e password
+
+91
+00:05:20.640 --> 00:05:25.820
+aqui nós precisamos só do password mas tem um outro manifesto que nós utilizamos também
+
+92
+00:05:25.820 --> 00:05:35.600
+username Secret criado e agora vamos aplicar então arquivo DB menos fdb e ele e nós temos aqui o
+
+93
+00:05:35.600 --> 00:05:42.020
+nosso erro nós temos o nosso erro porque ele está dizendo aqui que o que type não é permitido dentro
+
+94
+00:05:42.020 --> 00:05:45.760
+do novo selector tá quando nós estamos trabalhando com Autopilot,
+
+95
+00:05:45.920 --> 00:05:49.140
+porque o Autopilot, ele permite labels com as keys,
+
+96
+00:05:49.340 --> 00:05:51.440
+e aqui ele especifica quais as keys, tá?
+
+97
+00:05:51.880 --> 00:05:54.260
+Compute Class, Machine Family, e assim por diante,
+
+98
+00:05:54.620 --> 00:05:57.840
+que é até uma forma de você colocar ali os requisitos, né?
+
+99
+00:05:58.140 --> 00:06:03.320
+Especificar os requisitos de hardware que você deseja para o seu pod, tá?
+
+100
+00:06:03.320 --> 00:06:05.740
+Uma vez que nós, trabalhando no modo autopilot,
+
+101
+00:06:06.400 --> 00:06:09.340
+nós não gerenciamos, nós não cuidamos das VMs.
+
+102
+00:06:09.820 --> 00:06:15.580
+Essas VMs, esses nós, são provisionados de forma automática pelo GKE.
+
+103
+00:06:15.740 --> 00:06:18.260
+Então essa daqui é uma das formas que nós conseguimos especificar
+
+104
+00:06:18.260 --> 00:06:20.180
+esses requerimentos de hardware.
+
+105
+00:06:20.580 --> 00:06:20.960
+Beleza?
+
+106
+00:06:21.300 --> 00:06:23.180
+Nós não vamos especificar nada.
+
+107
+00:06:23.320 --> 00:06:24.360
+Vamos deixar por default.
+
+108
+00:06:24.760 --> 00:06:26.900
+Então vamos apagar esse node selector aqui
+
+109
+00:06:26.900 --> 00:06:28.900
+E vamos tentar aplicar novamente
+
+110
+00:06:28.900 --> 00:06:30.400
+Verificar se agora nós conseguimos
+
+111
+00:06:30.400 --> 00:06:32.920
+E beleza, ele dá um warning aqui relativo
+
+112
+00:06:32.920 --> 00:06:35.140
+Aquela parte de CPU
+
+113
+00:06:35.140 --> 00:06:37.300
+Que nós não especificamos, mas que eu já comentei
+
+114
+00:06:37.300 --> 00:06:37.840
+Na aula anterior
+
+115
+00:06:37.840 --> 00:06:40.520
+E beleza, vamos deixar dessa forma
+
+116
+00:06:40.520 --> 00:06:42.760
+Vamos criar também o nosso serviço
+
+117
+00:06:42.760 --> 00:06:44.420
+Já vamos criar o nosso service
+
+118
+00:06:44.420 --> 00:06:45.640
+Então, dbService E beleza, agora nós vamos dessa forma tá vamos criar também o nosso serviço tá já vamos criar o nosso service
+
+119
+00:06:52.900 --> 00:06:59.860
+bom então DB service e beleza agora nós vamos dar uma olhada aqui no nosso no status vamos dar um get all menos n codeflix e verificar se nós temos algum erro de configuração bom o container está
+
+120
+00:06:59.860 --> 00:07:09.100
+criando demora um pouquinho tá como é o primeiro o primeiro pode que nós estamos subindo isso demora um pouquinho mais nós podemos aqui dar uma olhada a dar um
+
+121
+00:07:09.100 --> 00:07:15.520
+desfazer né para nós verificarmos os alguns logs tá vamos rodar aqui então
+
+122
+00:07:15.520 --> 00:07:23.220
+a beleza nós temos aqui já ele já fez o ataxi né o já anexou o volume de com
+
+123
+00:07:23.220 --> 00:07:26.140
+sucesso baixou a imagem container o volume com sucesso, baixou a imagem, container
+
+124
+00:07:26.140 --> 00:07:27.960
+iniciado com sucesso, provavelmente
+
+125
+00:07:27.960 --> 00:07:29.300
+agora já deve estar disponível.
+
+126
+00:07:29.880 --> 00:07:30.860
+Vamos dar uma olhada aqui.
+
+127
+00:07:32.300 --> 00:07:34.040
+E beleza, temos aqui o nosso
+
+128
+00:07:34.040 --> 00:07:36.140
+MySQL rodando sem nenhum problema,
+
+129
+00:07:36.680 --> 00:07:38.240
+rodou com sucesso, ou seja,
+
+130
+00:07:38.240 --> 00:07:39.880
+o volume foi provisionado ali
+
+131
+00:07:39.880 --> 00:07:41.700
+sem nenhum problema, tá bom?
+
+132
+00:07:42.060 --> 00:07:44.300
+Espero que você tenha gostado e na próxima aula
+
+133
+00:07:44.300 --> 00:07:46.280
+nós continuamos aí com a
+
+134
+00:07:46.280 --> 00:07:49.000
+aplicação dos nossos manifestos
+

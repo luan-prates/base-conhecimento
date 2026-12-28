@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.560
+Bom pessoal, no vídeo anterior, o que que a gente fez? A gente combinou o
+
+2
+00:00:04.560 --> 00:00:09.520
+liveness e o readiness, mas você deve ter percebido que tem toda aquela
+
+3
+00:00:09.520 --> 00:00:15.200
+maracutaia. Mas e se eu tivesse uma forma de evitar esse problema? E é por conta
+
+4
+00:00:15.200 --> 00:00:20.480
+disso que a partir da versão 1.16 do Kubernetes, eles adicionaram um outro
+
+5
+00:00:20.480 --> 00:00:25.440
+camarada que nos ajuda com essa tarefa. Esse cara aqui, ele é chamado de
+
+6
+00:00:25.440 --> 00:00:31.440
+startup probe. O que que esse cara aqui faz no final das contas?
+
+7
+00:00:31.440 --> 00:00:37.440
+Esse cara, ele funciona como se fosse o readiness, mas somente no processo de
+
+8
+00:00:37.440 --> 00:00:42.440
+inicialização. Deixa eu colocar aqui, startup probe. O que que esse cara faz no final das
+
+9
+00:00:42.440 --> 00:00:49.720
+contas? Ele fica fazendo a verificação, até ele ficar pronto. Quando fica o
+
+10
+00:00:49.720 --> 00:00:55.800
+pronto, aí sim o readiness e o liveness, eles começam a contar.
+
+11
+00:00:55.800 --> 00:01:02.480
+Então eu não tenho mais aquele problema inicial de que se o liveness começar a
+
+12
+00:01:02.480 --> 00:01:07.320
+reiniciar o processo, enquanto eu tiver o problema com o readiness, não. Esse cara
+
+13
+00:01:07.320 --> 00:01:12.560
+garante a inicialização inicial e depois esses caras trabalham em conjunto e a
+
+14
+00:01:12.560 --> 00:01:17.320
+gente evita aquele problema. Como que funciona Wesley? Nesse caso, você tem que
+
+15
+00:01:17.320 --> 00:01:22.000
+tomar cuidado apenas com uma coisa. O que que acontece? Esse cara, ele vai desde o
+
+16
+00:01:22.000 --> 00:01:26.360
+início, você pode colocar um initial delay aqui pra ele, mas vamos imaginar que
+
+17
+00:01:26.360 --> 00:01:30.040
+eu vou tirar esse cara aqui e ele não vai esperar nada. É um segundo que ele vai
+
+18
+00:01:30.040 --> 00:01:34.440
+esperar para ele começar a rodar. O que que vai acontecer? Você percebe que
+
+19
+00:01:34.440 --> 00:01:40.120
+aqui, a cada três segundos, ele vai tentar fazer o processo. A cada três
+
+20
+00:01:40.120 --> 00:01:44.800
+segundos ele vai fazer a verificação. E o failure threshold está 1. Então nesse
+
+21
+00:01:44.800 --> 00:01:49.120
+caso ele vai tentar uma vez e depois o startup ele vai parar.
+
+22
+00:01:49.120 --> 00:01:55.160
+Daí o nosso container nunca vai ficar pronto.
+
+23
+00:01:55.160 --> 00:01:59.480
+Então é aqui que a grande sacada, aqui que mora a grande sacada.
+
+24
+00:01:59.480 --> 00:02:09.320
+Vamos imaginar que eu coloque esse cara aqui, 10. Então significa que a cada três
+
+25
+00:02:09.320 --> 00:02:14.600
+segundos ele vai tentar durante dez vezes. Então 3 vezes 10 é 30.
+
+26
+00:02:14.600 --> 00:02:18.960
+Então significa que ele vai tentar pelo menos por 30 segundos.
+
+27
+00:02:18.960 --> 00:02:24.400
+Legal? Então isso aqui é um ponto. Agora vamos imaginar aqui que eu quero
+
+28
+00:02:24.400 --> 00:02:32.960
+colocar 30 aqui. 30 vezes 30 dá 90. Então aqui eu vou ter um minuto e meio.
+
+29
+00:02:32.960 --> 00:02:38.200
+Então vamos imaginar que eu quero que por um minuto e meio ele tente verificar
+
+30
+00:02:38.200 --> 00:02:43.120
+se a minha aplicação está no ar. Se a minha aplicação ficar no ar até um
+
+31
+00:02:43.120 --> 00:02:48.560
+minuto e meio, o que que vai acontecer? Aí ele libera e o readiness e o liveness
+
+32
+00:02:48.560 --> 00:02:54.160
+eles começam a valer aqui pra gente. E isso que é o mais interessante galera.
+
+33
+00:02:54.160 --> 00:02:59.200
+Por quê? Porque se a minha aplicação demora, sei lá, até dois minutos para
+
+34
+00:02:59.200 --> 00:03:03.560
+funcionar ou até um minuto e meio para funcionar, o que que vai acontecer?
+
+35
+00:03:03.560 --> 00:03:08.200
+Esse cara verifica desde o minuto inicial. Tá pronto? Não. Tá pronto? Não.
+
+36
+00:03:08.200 --> 00:03:15.040
+Tá pronto? Ele já libera. E o limite máximo você que acaba estipulando.
+
+37
+00:03:15.040 --> 00:03:19.840
+Então eu falo, olha, pode falhar 30 vezes no período de 30 segundos. Ou seja, vai dar
+
+38
+00:03:19.840 --> 00:03:25.440
+pelo menos 90 segundos de falha. Então se até 90 segundos não for no ar, aí beleza.
+
+39
+00:03:25.440 --> 00:03:28.800
+O container não sobe mesmo porque deve ter algum problema grave.
+
+40
+00:03:28.840 --> 00:03:34.680
+Caso contrário, ele já libera pro readiness e também pro liveness. Nesse caso aqui, eu
+
+41
+00:03:34.680 --> 00:03:40.640
+inclusive até tiro esse initial delay seconds. Por quê? Porque esse cara aqui já
+
+42
+00:03:40.640 --> 00:03:46.800
+verificou pra mim se a minha aplicação está pronta pra rodar. Show? Vamos ver como é
+
+43
+00:03:46.800 --> 00:03:52.200
+que essa parada funciona. Eu vou dar aqui rodar. Ele vai começar a rodar o meu
+
+44
+00:03:52.200 --> 00:03:57.080
+container e o startup ele vai começar a fazer essa verificação que eu estava
+
+45
+00:03:57.080 --> 00:04:01.400
+querendo. Vamos lá. Vamos aguardar mais um
+
+46
+00:04:01.400 --> 00:04:09.640
+momentinho. Ficou pronto. Ok? E agora a minha aplicação está de boas,
+
+47
+00:04:09.640 --> 00:04:14.880
+funcionando certinho e provavelmente a gente só vai ter aquele problema agora
+
+48
+00:04:14.880 --> 00:04:19.360
+quando passar dos 30 segundos que não vai ficar mais pronto por causa do
+
+49
+00:04:19.360 --> 00:04:24.000
+readiness e o liveness vai reiniciar o meu container. Não está mais pronto e o
+
+50
+00:04:24.000 --> 00:04:30.240
+liveness reiniciou. Agora, novamente, a gente vai ter o startup novamente. Startup
+
+51
+00:04:30.240 --> 00:04:36.120
+está rodando lá, até 90 segundos ele vai verificar. A aplicação ficou pronta? Ok.
+
+52
+00:04:36.120 --> 00:04:40.400
+E está aqui funcionando pra gente novamente. A gente vai ficar sempre nesse loop
+
+53
+00:04:40.400 --> 00:04:44.800
+porque quando der 30 segundos vai dar problema, o readiness tira isso do
+
+54
+00:04:44.800 --> 00:04:51.600
+tráfego, o liveness reinicia o container, o startup verifica se está pronto para
+
+55
+00:04:51.600 --> 00:04:56.880
+iniciar o processo. Quando tiver, ele libera o tráfego novamente aqui pra
+
+56
+00:04:56.880 --> 00:05:00.720
+gente. Então vai ficar aí assim eternamente por causa da nossa
+
+57
+00:05:00.720 --> 00:05:07.400
+aplicação. Galera, eu acho que essa é uma das partes que poucas pessoas acabam
+
+58
+00:05:07.400 --> 00:05:12.560
+olhando a fundo e acabam fazendo uma lambança na hora que você for trabalhar
+
+59
+00:05:12.560 --> 00:05:18.960
+com o Kubernetes. Agora que você entende a diferença entre startup probe, readiness
+
+60
+00:05:18.960 --> 00:05:26.200
+probe e liveness probe, eu acredito que você consegue olhar para a sua aplicação
+
+61
+00:05:26.200 --> 00:05:32.360
+caso a caso e ver qual é a melhor forma pra você botar tudo isso no ar. De
+
+62
+00:05:32.360 --> 00:05:38.200
+qualquer forma, eu sempre, sempre recomendo você usar o startup probe
+
+63
+00:05:38.200 --> 00:05:45.400
+porque esse cara é o cara que vai falar a partir de quando o liveness e o
+
+64
+00:05:45.400 --> 00:05:52.600
+readiness vão poder ser utilizado aqui com a gente. Maravilha? Pessoal, uma dica,
+
+65
+00:05:52.600 --> 00:05:57.640
+eu sei que você está fazendo um curso e tudo mais, curso é pra aprender, mas não
+
+66
+00:05:57.640 --> 00:06:04.560
+deixe de visitar a documentação do site do Kubernetes, ela é muito boa, tem muitos
+
+67
+00:06:04.560 --> 00:06:08.680
+detalhes. Esses detalhes acabam não explicando
+
+68
+00:06:08.680 --> 00:06:13.640
+meio que dessa forma que eu mostrei, acaba não falando dessas pegadinhas, mas
+
+69
+00:06:13.640 --> 00:06:19.120
+tem todos os parâmetros, tem os valores default e tudo mais.
+
+70
+00:06:19.120 --> 00:06:24.560
+Maravilha? Espero que você realmente tenha gostado aqui desse capítulo, porque
+
+71
+00:06:24.560 --> 00:06:29.960
+realmente é importante para garantir que a sua aplicação esteja funcionando,
+
+72
+00:06:29.960 --> 00:06:33.760
+esteja saudável e que você possa ter paz de espírito,
+
+73
+00:06:33.760 --> 00:06:38.400
+inclusive saber se algo deu problema, ele pode ser reiniciado e se alguma coisa
+
+74
+00:06:38.600 --> 00:06:44.520
+está com problema, aquele pode não vai receber tráfego enquanto a situação não
+
+75
+00:06:44.520 --> 00:06:51.120
+estiver tudo ok. Maravilha? Um grande abraço pra você, tudo de bom e vamos que vamos!
+

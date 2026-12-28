@@ -1,0 +1,354 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.040
+Bom, pessoal, então vamos lá.
+
+2
+00:00:04.040 --> 00:00:10.920
+Cada dia a gente escuta uma moda, um nome diferente para a gente fazer diversas coisas.
+
+3
+00:00:10.920 --> 00:00:16.880
+E normalmente essas diversas coisas são coisas que a gente vem fazendo muito durante todos
+
+4
+00:00:16.880 --> 00:00:17.880
+esses anos.
+
+5
+00:00:17.880 --> 00:00:25.240
+E um desses nomes novos, essa técnica nova aí que a gente tem, é a técnica chamada
+
+6
+00:00:25.240 --> 00:00:26.240
+de GitOps.
+
+7
+00:00:26.640 --> 00:00:30.720
+Vamos tentar entender como é que funciona toda essa história.
+
+8
+00:00:30.720 --> 00:00:39.360
+Mas primeiro eu quero te falar basicamente, vamos relembrar como que é o fluxo de entrega
+
+9
+00:00:39.360 --> 00:00:47.600
+de uma aplicação, e depois a gente vai fazer um comparativo com o fluxo de uma aplicação
+
+10
+00:00:47.600 --> 00:00:51.320
+que está trabalhando com o GitOps, legal?
+
+11
+00:00:51.320 --> 00:00:56.960
+Então a primeira coisa que a gente tem que imaginar aqui é que a gente tem aqui a nossa
+
+12
+00:00:56.960 --> 00:01:06.000
+aplicação, ou seja, o código-fonte, legal?
+
+13
+00:01:06.000 --> 00:01:10.680
+Então aqui eu estou na máquina do meu desenvolvedor, que eu tenho aqui o meu código-fonte.
+
+14
+00:01:10.680 --> 00:01:13.320
+Depois disso, o que a gente tem?
+
+15
+00:01:13.320 --> 00:01:24.880
+A gente tem um repositório Git, que é onde a gente vai colocar o código dessa nossa
+
+16
+00:01:24.880 --> 00:01:25.880
+aplicação.
+
+17
+00:01:25.880 --> 00:01:35.200
+Quando nós colocarmos o código nesse repositório Git, o que vai acontecer?
+
+18
+00:01:35.200 --> 00:01:42.640
+A gente vai iniciar um fluxo automático, então eu mando aqui para cá, quando esse
+
+19
+00:01:42.640 --> 00:01:47.880
+código entra, a gente inicia um fluxo aqui.
+
+20
+00:01:47.880 --> 00:01:54.920
+E eu vou colocar esse fluxo aqui como um fluxo de CI, de Continuous Integration, legal?
+
+21
+00:01:54.920 --> 00:01:57.680
+Esse fluxo aqui, o que ele faz?
+
+22
+00:01:57.680 --> 00:02:05.600
+Ele roda os testes, ele verifica coisas de segurança, gera artefatos, eventualmente
+
+23
+00:02:05.600 --> 00:02:10.640
+gera uma imagem da sua aplicação, legal?
+
+24
+00:02:10.640 --> 00:02:17.600
+E depois disso, quando a gente tem esse fluxo aqui de CI, a gente entra num outro fluxo
+
+25
+00:02:17.600 --> 00:02:24.080
+de CD, que é quando a gente aprova esse CI, esse cara aqui vai para o branch master e
+
+26
+00:02:24.160 --> 00:02:29.920
+a gente joga isso no nosso cluster.
+
+27
+00:02:29.920 --> 00:02:39.280
+Então vou pegar aqui, vou colocar o nosso cluster aqui, o nosso K8S, o Kubernetes Cluster,
+
+28
+00:02:39.280 --> 00:02:44.520
+a gente aplica essa parada aqui.
+
+29
+00:02:44.520 --> 00:02:50.520
+Isso aqui, de forma geral, é muito comum, é o que a gente vem aprendendo durante todos
+
+30
+00:02:50.520 --> 00:02:51.520
+esses tempos.
+
+31
+00:02:52.320 --> 00:02:54.440
+Agora, o que acontece aqui?
+
+32
+00:02:54.440 --> 00:02:59.640
+Para a gente fazer isso aqui funcionar, o que eu preciso?
+
+33
+00:02:59.640 --> 00:03:04.960
+Aqui nesse meu processo, eu preciso gerar uma imagem.
+
+34
+00:03:04.960 --> 00:03:09.240
+Vou colocar uma imagem docker, legal?
+
+35
+00:03:09.240 --> 00:03:14.600
+Não tem como eu fazer isso, eu vou fazer, eu vou gerar aqui essa minha imagem docker
+
+36
+00:03:14.600 --> 00:03:18.320
+aqui nesse meu processo, legal?
+
+37
+00:03:18.320 --> 00:03:23.360
+E quando eu fizer esse meu processo de CD, o que eu vou fazer?
+
+38
+00:03:23.360 --> 00:03:31.360
+Eu vou aplicar o nosso manifesto do Kubernetes com a nova imagem, tá?
+
+39
+00:03:31.360 --> 00:03:35.200
+Então vou colocar aqui, nova imagem, legal?
+
+40
+00:03:35.200 --> 00:03:41.960
+É isso que a gente acaba fazendo, então esse é o nosso fluxo comum de trabalho, tá?
+
+41
+00:03:41.960 --> 00:03:48.200
+A gente tem uma imagem e tudo mais, e o Kubernetes a gente faz o deploy aqui, legal?
+
+42
+00:03:48.200 --> 00:03:55.920
+Porém, quando a gente está fazendo isso, a gente tem, vamos dizer assim, algumas desvantagens.
+
+43
+00:03:55.920 --> 00:04:04.280
+Eu vou dar um exemplo aqui para mim, como que eu sei, de cara sempre, a versão daquilo
+
+44
+00:04:04.280 --> 00:04:05.640
+que eu estou rodando?
+
+45
+00:04:05.640 --> 00:04:11.120
+Eu tenho que colocar lá no meu Kubernetes uma version, legal?
+
+46
+00:04:11.120 --> 00:04:16.080
+Como que eu sei e como que eu garanto que o que está rodando no meu Kubernetes é o
+
+47
+00:04:16.240 --> 00:04:18.240
+que está no meu Git?
+
+48
+00:04:18.240 --> 00:04:24.120
+Na realidade eu não garanto, eu parto do princípio, que sei lá, o que foi parar no
+
+49
+00:04:24.120 --> 00:04:28.840
+meu branch main, branch master, é o que está rolando no meu Kubernetes.
+
+50
+00:04:28.840 --> 00:04:33.440
+Mas se a gente teve algum problema, ou se a gente teve qualquer coisa nesse fluxo que
+
+51
+00:04:33.440 --> 00:04:38.920
+não bateu dessa forma, o que vai acontecer no final das contas?
+
+52
+00:04:38.920 --> 00:04:45.400
+Eu nunca vou ter a certeza de que o que está rolando realmente no master é o que realmente
+
+53
+00:04:45.400 --> 00:04:46.400
+está em produção.
+
+54
+00:04:46.400 --> 00:04:51.120
+E isso aí, com a gente, acaba gerando alguns problemas.
+
+55
+00:04:51.120 --> 00:04:57.080
+A gente não sabe se aquilo foi aplicado, se não foi, a gente fica dependendo pra caramba
+
+56
+00:04:57.080 --> 00:05:04.240
+da nossa ferramenta de CI, a gente fica dependendo de uma série de coisas, legal?
+
+57
+00:05:04.240 --> 00:05:09.240
+E como que a gente consegue deixar tudo isso aqui mais suave?
+
+58
+00:05:09.240 --> 00:05:13.000
+E é aí que entra essa parada do GitOps.
+
+59
+00:05:13.000 --> 00:05:19.640
+Se você perceber aqui, tudo que a gente fez aqui foi a partir do quê?
+
+60
+00:05:19.640 --> 00:05:26.640
+De um push que a gente jogou aqui no Git, ou de uma pull request que você acabou abrindo.
+
+61
+00:05:26.640 --> 00:05:29.500
+Mas o Git é só um repositório.
+
+62
+00:05:29.500 --> 00:05:35.400
+Nesse nosso caso, ele não está sendo, vamos dizer, protagonista.
+
+63
+00:05:35.400 --> 00:05:39.760
+Ou seja, esse cara aqui é só um lugar pra gente guardar as coisas.
+
+64
+00:05:39.800 --> 00:05:49.000
+O que tem no meu cluster rodando, de uma forma geral, não tem correlação com o que está
+
+65
+00:05:49.000 --> 00:05:53.000
+no meu Git.
+
+66
+00:05:53.000 --> 00:05:54.680
+Faz sentido pra você?
+
+67
+00:05:54.680 --> 00:06:00.680
+Se alguém chegar e aplicar uma nova imagem, um novo manifesto aqui no Kubernetes, de uma
+
+68
+00:06:00.680 --> 00:06:08.640
+outra imagem Docker, dessa parte pra cá, há um isolamento muito claro.
+
+69
+00:06:08.640 --> 00:06:13.000
+O que está rodando no meu cluster não tem nada a ver com o que está rodando aqui, se
+
+70
+00:06:13.000 --> 00:06:16.440
+alguém chegar e meter a mão nesse meu cluster.
+
+71
+00:06:16.440 --> 00:06:25.360
+Agora, como que a gente conseguiria deixar todo esse ambiente realmente, como que eu
+
+72
+00:06:25.360 --> 00:06:31.320
+digo, integrado, e não somente integrado?
+
+73
+00:06:31.320 --> 00:06:36.240
+Como que eu consigo garantir que o que está rodando no meu cluster é realmente o que
+
+74
+00:06:36.240 --> 00:06:42.680
+está rodando, é a versão daquilo que eu fiz no meu Git, no meu repositório Git.
+
+75
+00:06:42.680 --> 00:06:46.200
+Então o GitOps parte exatamente do princípio.
+
+76
+00:06:46.200 --> 00:06:55.640
+Ele usa, no final das contas, as técnicas que a gente tem de infraestrutura como código,
+
+77
+00:06:55.640 --> 00:06:59.320
+sistemas com infraestrutura declarativa, pra que?
+
+78
+00:06:59.320 --> 00:07:08.160
+Pra que a gente consiga fazer com que todo esse fluxo faça parte de uma coisa só e
+
+79
+00:07:08.160 --> 00:07:13.320
+não gerar esse isolamento tão forte como a gente tem hoje.
+
+80
+00:07:13.320 --> 00:07:19.760
+Se eu colocar aqui um olá mundo no meu cluster, isso não significa que aqui no meu repositório
+
+81
+00:07:19.760 --> 00:07:21.640
+eu tenha um olá mundo.
+
+82
+00:07:21.640 --> 00:07:25.360
+E com o GitOps é exatamente isso que a gente vai fazer.
+
+83
+00:07:25.400 --> 00:07:30.360
+Somente pra esse vídeo não ficar muito grande, eu vou parar por aqui e no próximo vídeo
+
+84
+00:07:30.360 --> 00:07:37.000
+eu quero mostrar pra você a ideia de como que a gente acaba trabalhando com o GitOps
+
+85
+00:07:37.000 --> 00:07:41.600
+e você vai entender um pouco a diferença, eu acredito que vai ficar mais claro pra você
+
+86
+00:07:41.600 --> 00:07:43.520
+entender toda essa diferença.
+
+87
+00:07:43.520 --> 00:07:44.520
+Fechou?
+
+88
+00:07:44.520 --> 00:07:45.400
+Então, vamos nessa.
+

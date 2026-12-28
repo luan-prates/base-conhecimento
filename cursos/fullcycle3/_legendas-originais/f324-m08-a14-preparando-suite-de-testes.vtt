@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.200
+Bom meu povo, agora chegou a hora de a gente criar alguns testes aqui.
+
+2
+00:00:07.200 --> 00:00:11.060
+Então vamos fazer esses testes funcionarem.
+
+3
+00:00:11.060 --> 00:00:19.020
+Eu vou criar aqui um client-db-test.go, vou colocar aqui para a gente começar os nossos
+
+4
+00:00:19.020 --> 00:00:20.020
+testes.
+
+5
+00:00:20.020 --> 00:00:27.040
+Porém, pessoal, para que nós não precisemos ficar repetindo todo o tempo a conexão com
+
+6
+00:00:27.040 --> 00:00:33.140
+um banco de dados, a configuração de tudo, em todos os nossos testes, nós vamos trabalhar
+
+7
+00:00:33.140 --> 00:00:39.760
+com switch de testes, como que essa switch de teste funciona.
+
+8
+00:00:39.760 --> 00:00:50.640
+Basicamente ela vai trabalhar da seguinte forma, vou colocar aqui, type client-db-test-switch.
+
+9
+00:00:50.640 --> 00:00:55.880
+E aqui para a gente, eu vou colocar switch.switch, o que é isso aqui?
+
+10
+00:00:55.880 --> 00:01:00.720
+É um pacote do nosso Testify que nos ajuda nesse processo.
+
+11
+00:01:00.720 --> 00:01:07.320
+Fora isso eu vou precisar de um banco de dados, que vai ser o nosso sql.db, e eu vou precisar
+
+12
+00:01:07.320 --> 00:01:13.640
+também o nosso client-db, que vai ser o nosso client-db aqui para a gente.
+
+13
+00:01:13.640 --> 00:01:16.280
+E agora, o que eu vou fazer?
+
+14
+00:01:16.280 --> 00:01:24.920
+Para cada vez, para cada teste que seja executado, eu quero que esse método seja executado junto.
+
+15
+00:01:24.960 --> 00:01:26.640
+Qual é esse método?
+
+16
+00:01:26.640 --> 00:01:34.240
+Vai ser o seguinte, olha só, client-db-test-switch, setup-switch, legal?
+
+17
+00:01:34.240 --> 00:01:38.680
+E agora nesse setup que a gente vai fazer a nossa brincadeira.
+
+18
+00:01:38.680 --> 00:01:41.200
+Olha só que interessante.
+
+19
+00:01:41.200 --> 00:01:48.920
+Eu vou fazer assim, db e error, dois pontos iguais, sqlopen do SQLite Tree para o nosso
+
+20
+00:01:48.920 --> 00:01:51.280
+teste ser em memória.
+
+21
+00:01:51.640 --> 00:01:58.760
+Nesse momento, eu não posso ter nenhum erro aqui também, ou eu posso já fazer assim,
+
+22
+00:01:58.760 --> 00:02:03.960
+new, e eu posso passar o error aqui para garantir que a gente não tem nenhum problema.
+
+23
+00:02:03.960 --> 00:02:06.760
+E agora, de cara, o que eu vou fazer?
+
+24
+00:02:06.760 --> 00:02:15.320
+Eu vou falar que esse meu s.db é igual a essa minha conexão aqui, ou eu até poderia
+
+25
+00:02:15.320 --> 00:02:22.360
+colocar s.db é igual a esse cara, mas daí a gente teria outro caso, é melhor fazer
+
+26
+00:02:22.360 --> 00:02:34.360
+dessa forma aqui, s.client-db é igual a db aqui para mim, é isso?
+
+27
+00:02:34.360 --> 00:02:40.200
+Não, minto galera, estou viajando, s.db é igual a db, ponto.
+
+28
+00:02:40.200 --> 00:02:42.720
+Agora que eu tenho meu db, o que eu vou fazer?
+
+29
+00:02:42.720 --> 00:02:48.360
+Eu vou querer criar uma tabela de cliente no banco de dados.
+
+30
+00:02:48.360 --> 00:02:50.240
+Então como que eu vou fazer isso?
+
+31
+00:02:50.240 --> 00:02:55.600
+Eu vou fazer o seguinte, eu já tenho até o comando prontinho aqui para mim, eu vou
+
+32
+00:02:55.600 --> 00:03:02.040
+colar aqui para a gente, que é o db.exec, create table, clientes, todos os dados que
+
+33
+00:03:02.040 --> 00:03:05.160
+a gente estava querendo aqui, legal?
+
+34
+00:03:05.160 --> 00:03:07.720
+E agora o que eu vou fazer?
+
+35
+00:03:07.720 --> 00:03:14.040
+Eu vou simplesmente falar que o meu client-db é igual a new client-db, passando a minha
+
+36
+00:03:14.040 --> 00:03:16.160
+conexão com o banco de dados.
+
+37
+00:03:16.160 --> 00:03:21.760
+Então com isso galera, eu não preciso mais ficar executando essa parada o tempo inteiro
+
+38
+00:03:21.760 --> 00:03:23.220
+aqui para a gente.
+
+39
+00:03:23.220 --> 00:03:28.720
+Uma outra coisa que para mim é extremamente importante também, é o nosso teardown, o
+
+40
+00:03:28.720 --> 00:03:29.720
+que significa?
+
+41
+00:03:29.720 --> 00:03:33.520
+Depois que ele executou o teste, o que ele vai fazer?
+
+42
+00:03:33.520 --> 00:03:39.080
+Nesse nosso caso, nós vamos querer dar um drop nessa tabela de banco de dados, então
+
+43
+00:03:39.080 --> 00:03:47.360
+eu vou fazer o seguinte, olha só, func tsdb teardown switch e eu vou dar um close, obviamente
+
+44
+00:03:47.360 --> 00:03:54.320
+no meu banco de dados, eu posso até fazer assim, dar um defer aqui, mas o nosso ponto
+
+45
+00:03:54.320 --> 00:04:00.280
+principal é o nosso exec aqui, que eu vou dar um drop table clientes aqui para mim,
+
+46
+00:04:00.280 --> 00:04:01.280
+legal?
+
+47
+00:04:01.280 --> 00:04:05.840
+Então com isso galera, eu estou tranquilo, toda vez que o meu teste rodar, ele vai criar
+
+48
+00:04:05.840 --> 00:04:10.960
+a tabela, quando terminar de rodar os meus testes, ele remove as tabelas e assim vai
+
+49
+00:04:10.960 --> 00:04:15.880
+para cada teste meu aqui, legal?
+
+50
+00:04:15.880 --> 00:04:21.880
+Outra coisa importantíssima que eu vou precisar para fazer os meus testes rodarem, eu vou
+
+51
+00:04:21.880 --> 00:04:28.440
+precisar ativar o meu teste switch como um teste normal, como assim Weisling?
+
+52
+00:04:28.440 --> 00:04:40.560
+A primeira linha, segue o fio, func test client db test switch, ok?
+
+53
+00:04:40.560 --> 00:04:46.000
+Ele vai receber, esse cara aqui vai ser como se fosse um teste normal, concorda?
+
+54
+00:04:46.000 --> 00:04:51.520
+Test client db test switch, ele pode parecer um teste totalmente normal aqui, mas ele não
+
+55
+00:04:51.520 --> 00:04:52.760
+é, por quê?
+
+56
+00:04:52.760 --> 00:05:00.240
+Porque esse teste vai ficar incumbido de rodar todos os nossos testes switch, como que eu
+
+57
+00:05:00.240 --> 00:05:01.240
+faço isso?
+
+58
+00:05:01.240 --> 00:05:12.240
+Eu coloco switch.run, passo o meu T, e aqui eu passo o nosso new client db test switch,
+
+59
+00:05:12.240 --> 00:05:15.400
+que é esse nosso cara aqui, e agora o que acontece?
+
+60
+00:05:15.400 --> 00:05:24.080
+Quando esse teste rodar, ele vai ativar a possibilidade de todos os testes atrelados
+
+61
+00:05:24.080 --> 00:05:26.560
+a nossa teste switch funcionar.
+
+62
+00:05:26.560 --> 00:05:32.920
+Então era isso que eu precisava fazer para rodar a nossa switch de teste.
+
+63
+00:05:32.920 --> 00:05:39.360
+Nosso próximo vídeo a gente vai testar efetivamente tanto o save quanto o get aqui para a gente.
+
+64
+00:05:39.360 --> 00:05:40.800
+Então vamos nessa.
+

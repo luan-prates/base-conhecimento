@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:00.420 --> 00:00:04.780
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:05.300 --> 00:00:15.760
+E bom, na aula de hoje a gente vai começar o módulo que é o de CDC da tabela de event do nosso Subscription Service.
+
+3
+00:00:16.020 --> 00:00:23.760
+Então, é um dos módulos que dá dinamismo à nossa aplicação, porque agora a gente começa a ver os eventos sendo registrados lá na tabela
+
+4
+00:00:23.760 --> 00:00:25.760
+e a gente recebendo esses caras aqui
+
+5
+00:00:25.760 --> 00:00:31.440
+e eu gostaria de começar
+
+6
+00:00:31.440 --> 00:00:34.780
+explicando que eu atualizei e passei
+
+7
+00:00:34.780 --> 00:00:39.980
+todos os meus Docker files para o CodeFlix Infrastructure Java
+
+8
+00:00:39.980 --> 00:00:43.020
+lá no repo oficial da DevFullCycle
+
+9
+00:00:43.020 --> 00:00:45.360
+então se você quiser
+
+10
+00:00:45.360 --> 00:00:47.640
+todos esses
+
+11
+00:00:47.640 --> 00:00:49.640
+meus arquivos de Docker que me ajudam
+
+12
+00:00:49.640 --> 00:00:51.100
+a fazer a gestão dos containers,
+
+13
+00:00:51.700 --> 00:00:53.040
+já está aqui atualizado
+
+14
+00:00:53.040 --> 00:00:56.220
+e eu até granularizei
+
+15
+00:00:56.220 --> 00:00:57.720
+alguns
+
+16
+00:00:57.720 --> 00:00:59.560
+dos recursos, porque, por exemplo,
+
+17
+00:00:59.660 --> 00:01:01.520
+o MySQL estava dentro do admin do catálogo,
+
+18
+00:01:01.620 --> 00:01:03.620
+mas agora não faz mais sentido, já que a gente usa o MySQL
+
+19
+00:01:03.620 --> 00:01:06.080
+no admin e usa o MySQL no subscription.
+
+20
+00:01:06.960 --> 00:01:12.920
+Quer dizer, até faria sentido, se você pensar que microserviços, cada um deveria ter o seu próprio banco isolado,
+
+21
+00:01:13.060 --> 00:01:16.740
+então até faria sentido, mas como é ambiente local, não faz muito.
+
+22
+00:01:17.600 --> 00:01:20.740
+A gente vai reutilizar os MySQLs, então por isso eu preferi separar.
+
+23
+00:01:21.480 --> 00:01:24.760
+A mesma coisa para o Kafka Connect, a mesma coisa para o Filebit.
+
+24
+00:01:24.760 --> 00:01:25.420
+eu preferi separar. A mesma coisa para o Kafka Connect, a mesma coisa para o Filebit.
+
+25
+00:01:29.880 --> 00:01:30.180
+Então, eu deixei mais granular e também atualizei aqui dentro do Kafka Connect,
+
+26
+00:01:33.240 --> 00:01:33.840
+atualizei a versão do Debusion, que a gente estava usando na versão 1,
+
+27
+00:01:37.360 --> 00:01:41.360
+e agora eu coloquei a versão 2 daqui, que é uma versão bem mais atualizada. E eu atualizei justamente porque eu tinha visto que ele estava ignorando algumas configurações.
+
+28
+00:01:46.660 --> 00:01:47.020
+Então, por exemplo, aqui no subscription MySQL CDC,
+
+29
+00:01:49.760 --> 00:01:50.920
+eu tinha configurado que eu só queria a tabela events.
+
+30
+00:01:54.020 --> 00:01:54.400
+Mas ele não estava respeitando, estava pegando o CDC de todas as tabelas.
+
+31
+00:01:56.980 --> 00:01:57.800
+E aí eu fui ver que a pergunta da versão estava defasada.
+
+32
+00:02:00.600 --> 00:02:06.180
+Então, versão atualizada, tudo aqui bonitinho, e vamos rodar os nossos containers para começar de fato a brincar aqui no nosso
+
+33
+00:02:06.180 --> 00:02:12.600
+nesse nosso modo então eu tô com o terminal aqui pronto já tá na pasta do codeflix inclusive né
+
+34
+00:02:12.600 --> 00:02:32.180
+eu vou colocar o up eu vou subir na verdade eu não vou subir o elastik não vou subir o cáfrica conecta também então deixa eu ver se o casca é
+
+35
+00:02:32.180 --> 00:02:41.360
+tem um caso para atingir ou subir esses esses recursos aqui nesta profile ele
+
+36
+00:02:41.360 --> 00:02:50.320
+já vai fazer tudo pra mim aqui a brincadeirinha, no service selected pode ser o do connect talvez
+
+37
+00:02:50.320 --> 00:03:09.060
+vamos ver se ele vai começar todos eles, é só o connect que ele não sub na configuração do profile correto, só tá no
+
+38
+00:03:09.060 --> 00:03:17.040
+profile all. Então não tem problema, eu vou fazer o... eu vou subir ele na mão aqui e aí você mude o
+
+39
+00:03:17.040 --> 00:03:25.280
+profile, crie, coloque o profile Kafka Connect aqui só pra não ter que mudar, comitar etc etc. Mas depois eu ajusto pra vocês. Então, ó, tô subindo aqui, deixa eu ver
+
+40
+00:03:25.280 --> 00:03:28.480
+se já tá tudo... Opa,
+
+41
+00:03:28.820 --> 00:03:29.740
+não deu play?
+
+42
+00:03:31.320 --> 00:03:35.360
+Dá play. Beleza, subindo.
+
+43
+00:03:37.680 --> 00:03:38.240
+KeyCloak,
+
+44
+00:03:38.440 --> 00:03:39.900
+KeyCloak também tem que dar play.
+
+45
+00:03:42.600 --> 00:03:43.740
+MySQL, Rabbit,
+
+46
+00:03:43.740 --> 00:03:52.000
+Show de bola. Opa, KeyC QCoke tá com algum problema aqui? Feature support,
+
+47
+00:03:52.000 --> 00:04:07.000
+ixi, o QCoke deu algum BO aqui, deixa eu deletar o QCoke e subir de novo então. Vamos rodar aqui, só o QCock.
+
+48
+00:04:07.000 --> 00:04:15.000
+Vamos ver se agora ele vai.
+
+49
+00:04:15.000 --> 00:04:25.000
+É, não foi, então eu vou ter que deletar. Pera aí, eu vou...
+
+50
+00:04:25.000 --> 00:04:28.000
+Vamos arrumar, eu vou arrumar ele aqui.
+
+51
+00:04:28.000 --> 00:04:30.000
+Cadê?
+
+52
+00:04:30.000 --> 00:04:34.000
+Key Cloak, essas imagens, as imagens tá tudo bem.
+
+53
+00:04:34.000 --> 00:04:36.000
+Aqui...
+
+54
+00:04:36.000 --> 00:04:40.000
+Key Cloak, Key Cloak...
+
+55
+00:04:42.000 --> 00:04:44.000
+Hum, vai ser difícil achar, pera aí.
+
+56
+00:04:44.000 --> 00:04:45.140
+Cadê Key Cloak, aliás... hum, vai ser difícil achar peraí, cd
+
+57
+00:04:45.140 --> 00:04:46.940
+cloak, ls
+
+58
+00:04:46.940 --> 00:04:53.460
+ah tá
+
+59
+00:04:53.460 --> 00:04:55.340
+eu vou ter que apagar o
+
+60
+00:04:55.340 --> 00:04:59.760
+o .docker, cd.docker
+
+61
+00:04:59.760 --> 00:05:00.840
+ls
+
+62
+00:05:00.840 --> 00:05:03.320
+ah não, peraí
+
+63
+00:05:03.320 --> 00:05:06.360
+acho que eu já sei porque ele tá dando pau eu fiz o copy aqui, e aí acho que já sei porque ele tá dando pau
+
+64
+00:05:06.360 --> 00:05:10.560
+eu fiz o copy aqui e acho que não fiz correto
+
+65
+00:05:10.560 --> 00:05:19.560
+cp deploy fc3 codeflix.docker
+
+66
+00:05:19.560 --> 00:05:30.000
+cp-r para dev full site fc3codeflix.docker
+
+67
+00:05:30.000 --> 00:05:47.000
+cd devfulcypherc3codeflix ls-la Agora talvez vá, vamos ver.
+
+68
+00:05:47.000 --> 00:05:53.000
+Vou fazer o updoke coke de novo.
+
+69
+00:05:53.000 --> 00:05:55.000
+Eu acho que tinha um cache problemático aqui.
+
+70
+00:05:55.000 --> 00:05:59.000
+Vamos ver.
+
+71
+00:05:59.000 --> 00:06:29.000
+Hum, não, não foi. não tem problema eu deixei as de problema que eu fazer vou apagar então este rms.docker.qclk ls.docker
+
+72
+00:06:29.000 --> 00:06:34.000
+Clear. Então o que eu vou fazer? Eu vou rodar o Qclk de novo, ó.
+
+73
+00:06:34.000 --> 00:06:39.000
+Aqui mesmo. Tem cache, então ele vai subir como se fosse uma nova instância
+
+74
+00:06:39.000 --> 00:06:46.500
+e aí lá no próprio repositório eu já deixei pronto como fazer a migração de um real existente
+
+75
+00:06:46.500 --> 00:06:51.580
+que eu já deixei meio configuradinho bonitinho, então aqui facilita para quando esse tipo de coisa acontece
+
+76
+00:06:51.580 --> 00:06:58.500
+keycloak, agora ele está de pé, então keycloak, beleza, ele já está de pé
+
+77
+00:06:58.500 --> 00:07:03.540
+o que eu vou fazer, eu vou dar um exec no container para dar um import
+
+78
+00:07:03.540 --> 00:07:06.340
+então é isso que eu tenho que fazer, basicamente.
+
+79
+00:07:06.460 --> 00:07:07.320
+Logger cp
+
+80
+00:07:07.320 --> 00:07:09.620
+pra dentro de temp
+
+81
+00:07:09.620 --> 00:07:10.980
+e o id do
+
+82
+00:07:10.980 --> 00:07:13.960
+do container. Então, vamos lá.
+
+83
+00:07:15.100 --> 00:07:15.660
+cd
+
+84
+00:07:15.660 --> 00:07:16.780
+keycloak
+
+85
+00:07:16.780 --> 00:07:18.340
+ls
+
+86
+00:07:18.340 --> 00:07:22.460
+e aí aqui eu tenho que pegar só o id do container
+
+87
+00:07:22.460 --> 00:07:24.480
+que é
+
+88
+00:07:24.480 --> 00:07:27.000
+deixa eu ver se dá pra ver por aqui,
+
+89
+00:07:27.000 --> 00:07:40.000
+não dá pra ver por aqui, então pera aí, software ps, cadê, aqui, esse é o id do
+
+90
+00:07:40.000 --> 00:07:52.000
+container, então copiou, agora eu vou dar um, vou entrar dentro do container, só que usando esse ID correto,
+
+91
+00:07:52.000 --> 00:08:08.780
+e aí eu vou executar a migração do Helm que eu coloquei ali. E ele basicamente sobe de novo, e aí show de bola.
+
+92
+00:08:08.780 --> 00:08:10.780
+Então, exit, clear.
+
+93
+00:08:12.280 --> 00:08:13.460
+Esse aqui...
+
+94
+00:08:15.360 --> 00:08:17.360
+Posso até fechar essa aba.
+
+95
+00:08:19.060 --> 00:08:23.780
+Nem sei se eu preciso executar o kick-off de novo, deixa eu ver.
+
+96
+00:08:24.920 --> 00:08:26.000
+admin, admin. É? Deixa eu ver. admin admin
+
+97
+00:08:28.000 --> 00:08:30.000
+É, talvez eu precise.
+
+98
+00:08:30.000 --> 00:08:32.000
+Então aqui no QCoke
+
+99
+00:08:34.000 --> 00:08:40.000
+Eu vou pausar ele e vou subir de novo.
+
+100
+00:08:44.000 --> 00:08:46.560
+Show de bola, vou dar um refresh.
+
+101
+00:08:48.140 --> 00:08:49.000
+Admin, admin.
+
+102
+00:08:50.020 --> 00:08:53.700
+E agora já tem aqui o nosso bom e antigo Helm.
+
+103
+00:08:54.920 --> 00:08:59.320
+Como eu tive que importar de novo, algumas coisas talvez não vão estar 100% configuradinhas.
+
+104
+00:09:00.920 --> 00:09:02.020
+Mas não tem problema.
+
+105
+00:09:02.360 --> 00:09:03.280
+Não é o foco da aula.
+
+106
+00:09:03.420 --> 00:09:06.000
+Até gastamos mais tempo do que deveria aqui.
+
+107
+00:09:06.000 --> 00:09:13.500
+Mas de qualquer forma, já aprenderam a ganhar mais habilidades com o nosso querido arquivinho aqui.
+
+108
+00:09:13.500 --> 00:09:15.500
+Então a gente já tem tudo de pé.
+
+109
+00:09:15.500 --> 00:09:18.500
+O Kafka, o Kafka Connect, o Cloak, o MySQL.
+
+110
+00:09:18.500 --> 00:09:22.500
+Agora o que a gente precisa fazer na verdade é terminar o setup do Kafka Connect.
+
+111
+00:09:22.500 --> 00:09:26.120
+Se a gente entrar inclusive ali no
+
+112
+00:09:26.120 --> 00:09:35.120
+navegador, localhost clusters, vamos ver os clusters do Kafka e ver o que
+
+113
+00:09:35.120 --> 00:09:41.240
+tem configurado nele, tem um connect configurado e tem o do subscription e
+
+114
+00:09:41.240 --> 00:09:46.000
+tem o do admin. Na verdade eu já tinha o do subscription, mas o que a gente precisa fazer?
+
+115
+00:09:46.000 --> 00:09:53.000
+Dentro aqui de assinatura eu coloquei uma pastinha cdc, mysqlsrc aqui, que é o que está também no repositório.
+
+116
+00:09:53.000 --> 00:10:10.800
+Se a gente for lá no repositório, aqui dentro de subscription, cdc, é basicamente isso aqui. Só que na verdade é só config, tá vendo? Eu peguei e copi copia isso aqui só confie cola aqui e aí a rota é put o cdc e agora até dá um
+
+117
+00:10:10.800 --> 00:10:18.720
+frente aqui pra mostrar então está enviado e é é isso aí tem um cara novo
+
+118
+00:10:18.720 --> 00:10:21.700
+aqui que eu mexer nas configurações eu dei uma encurtada em algumas
+
+119
+00:10:21.700 --> 00:10:26.040
+configurações e até já configurei para ele fazer skip de operations automaticamente
+
+120
+00:10:26.040 --> 00:10:27.220
+então eu estou skipando
+
+121
+00:10:27.220 --> 00:10:29.900
+essas operações T, U, D
+
+122
+00:10:29.900 --> 00:10:32.140
+update, se não me engano
+
+123
+00:10:32.140 --> 00:10:33.620
+delete
+
+124
+00:10:33.620 --> 00:10:35.860
+e o T agora
+
+125
+00:10:35.860 --> 00:10:37.480
+eu não lembro, é uma palavra interna lá
+
+126
+00:10:37.480 --> 00:10:39.960
+porque a gente só quer as operações
+
+127
+00:10:39.960 --> 00:10:42.040
+de insert, quando eu inserir um novo evento
+
+128
+00:10:42.040 --> 00:10:43.560
+quando eu faço o update de um
+
+129
+00:10:43.560 --> 00:10:46.200
+evento marcado como processable
+
+130
+00:10:46.200 --> 00:10:48.060
+true ou false, a gente não quer
+
+131
+00:10:48.060 --> 00:10:49.260
+essa novidade, a gente quer só
+
+132
+00:10:49.260 --> 00:10:52.000
+novas novidades, de novos eventos
+
+133
+00:10:52.620 --> 00:10:53.980
+e é por isso que eu estou usando
+
+134
+00:10:53.980 --> 00:10:56.080
+esse carinha, e eu acho que aqui nem tem
+
+135
+00:10:56.080 --> 00:10:58.060
+isso, então depois eu até tenho que atualizar
+
+136
+00:10:58.060 --> 00:11:00.220
+ali, mas
+
+137
+00:11:00.220 --> 00:11:02.340
+topic prefix
+
+138
+00:11:02.340 --> 00:11:07.100
+é só isso que eu tinha sonado de extra, se não me engano mas é isso, então, ó, nosso
+
+139
+00:11:07.100 --> 00:11:09.260
+MySQL, é, Café Connect
+
+140
+00:11:09.260 --> 00:11:11.300
+já tá funcionando, temos
+
+141
+00:11:11.300 --> 00:11:13.400
+aqui os nossos tópicos
+
+142
+00:11:13.400 --> 00:11:14.260
+ó, subscription
+
+143
+00:11:14.260 --> 00:11:17.320
+subscription event
+
+144
+00:11:17.320 --> 00:11:19.180
+né, o tópico de novos
+
+145
+00:11:19.180 --> 00:11:20.980
+caras, e
+
+146
+00:11:20.980 --> 00:11:22.960
+então o nosso setup já tá feito
+
+147
+00:11:22.960 --> 00:11:25.500
+é isso, espero que vocês tenham gostado
+
+148
+00:11:25.500 --> 00:11:27.180
+vejo vocês na próxima aula
+

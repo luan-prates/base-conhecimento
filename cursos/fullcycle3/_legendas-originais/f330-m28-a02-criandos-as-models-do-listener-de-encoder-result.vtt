@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.320
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje, a gente vai começar
+
+2
+00:00:07.320 --> 00:00:17.600
+criando as models, que a gente vai fazer o bind depois da resposta do que a gente capturou
+
+3
+00:00:17.600 --> 00:00:23.840
+da fila do RabbitMQ. Assim como a gente tem nos controllers, no REST controller, a gente
+
+4
+00:00:23.840 --> 00:00:31.320
+coloca arroba response body para fazer o bind do JSON para aquela classe, aquela model,
+
+5
+00:00:31.320 --> 00:00:36.920
+aqui no listener do RabbitMQ funciona da mesma forma. Então vamos primeiro criar a model
+
+6
+00:00:36.920 --> 00:00:42.400
+do que virá de resposta, do que vai ser caminhado no JSON, e depois a gente dá continuidade
+
+7
+00:00:42.400 --> 00:00:48.520
+para criar o listener de fato. Então bora lá, vamos expandir aqui esse cara, vamos
+
+8
+00:00:48.520 --> 00:00:59.520
+botar o nosso domain, src, main, vídeo, então aqui a gente vai criar os nossos queridos
+
+9
+00:00:59.520 --> 00:01:12.520
+models, e a gente vai criar aqui então, vamos criar uma nova classezinha chamada VideoEncoderResult.
+
+10
+00:01:12.520 --> 00:01:24.560
+Ok. Vamos colocar aqui então, na verdade ao invés de criar na raiz aqui, só pra separar
+
+11
+00:01:24.560 --> 00:01:33.920
+um pouquinho mais, vamos criar um package novo chamado Encoding. E aí a gente move
+
+12
+00:01:33.920 --> 00:01:40.320
+aqui pra dentro. Tá ficando muito grande né, melhor a gente deixar separado. Esse
+
+13
+00:01:40.320 --> 00:01:49.760
+cara, ele é uma Sealed Interface, ou seja, ele é uma interface cujo a implementação
+
+14
+00:01:49.760 --> 00:01:55.480
+vai ser controlada aqui nela, então a gente vai permitir quem que pode estender e implementar
+
+15
+00:01:55.480 --> 00:02:02.320
+de fato essa interface, e ela vai permitir duas implementações, o de sucesso e o de
+
+16
+00:02:02.320 --> 00:02:10.760
+falha, que a gente vai criar já já. Além disso, ela tem um método chamado, que retorna
+
+17
+00:02:10.760 --> 00:02:19.440
+uma string que ele chama GetStatus, esse cara aqui é importante. Por ser uma interface,
+
+18
+00:02:19.440 --> 00:02:23.560
+ela vai ser implementada em duas classes diferentes, vamos primeiro criar as classes e depois a
+
+19
+00:02:23.560 --> 00:02:30.480
+gente continua aqui pra parte do Jackson, do Serializer do Jackson. Na verdade, a gente
+
+20
+00:02:30.480 --> 00:02:37.200
+está colocando no lugar errado, não é aqui em Domain, é na parte de Infrastructure,
+
+21
+00:02:37.200 --> 00:02:43.200
+que é a parte de Domain, não tem Jackson, então é aqui Video, Persistence, a gente
+
+22
+00:02:43.200 --> 00:02:52.680
+vai dar entrada a um novo pacote aqui, Models, então Infrastructure, Source, Main, Java,
+
+23
+00:02:52.680 --> 00:02:57.320
+pacote principal, dentro de Video, a gente vai ter o Models, aí a gente vai mover pra
+
+24
+00:02:57.320 --> 00:03:02.720
+lá, nem precisa mover a pasta Encoding, a gente só move direto pra cá, porque agora
+
+25
+00:03:02.720 --> 00:03:08.480
+vai ser bem menor, então aí não tem problema. A gente volta aqui e afaga essa pasta Encoding
+
+26
+00:03:08.480 --> 00:03:16.320
+e fecha o Domain, que a gente está trabalhando na Infraestrutura, então Video, Infraestructure,
+
+27
+00:03:16.320 --> 00:03:32.400
+Video, Delete Directory, cadê o meu Video Encoder, a gente criou aqui, a parada foi
+
+28
+00:03:32.400 --> 00:03:40.720
+excluída isso? Como é? Ah, ele excluiu isso aqui, sendo que era pra eu excluir só aquele
+
+29
+00:03:40.720 --> 00:03:45.280
+lá, acho que eu selecionei os dois juntos sem querer, então eu quero excluir só esse
+
+30
+00:03:45.280 --> 00:03:52.280
+aqui, isso aí, encode, perfeito, agora ele ficou. Bom, então a gente tem aqui o nosso
+
+31
+00:03:52.280 --> 00:03:59.880
+filhete de interface, Video Encoder Result, e a gente vai criar outras duas, então Video
+
+32
+00:03:59.880 --> 00:04:16.200
+Encoder Completed, e o Video Encoder Error, então, Class Video Encoder Error, e aí justo
+
+33
+00:04:16.200 --> 00:04:25.560
+esses dois caras, né, então implementam o Video Encoder Result, tem o métodozinho
+
+34
+00:04:25.560 --> 00:04:35.800
+GetStatus aqui, esse cara a mesma coisa, né, implementa aqui, tem o métodozinho GetStatus,
+
+35
+00:04:35.800 --> 00:04:43.160
+e aí lá no Result a gente tem que colocar aqui Permits Video Encoder Completed e Video
+
+36
+00:04:43.160 --> 00:04:53.880
+Encoder Error, e esses caras a gente vai marcar como Final, e aqui também como Final, que
+
+37
+00:04:53.880 --> 00:04:59.560
+na verdade nem precisa marcar como Final, eles serão Records, e aí Records já é
+
+38
+00:04:59.560 --> 00:05:04.920
+Final por padrão, então aqui também, então a gente nem precisa ser Final, a gente vai
+
+39
+00:05:04.920 --> 00:05:14.200
+marcar como Record. Beleza, o que que vai ser retornado aqui? É basicamente uma String
+
+40
+00:05:14.200 --> 00:05:24.360
+que vai ser, com base nesse valor, no valor dessa String, que a gente vai falar pro Jetson
+
+41
+00:05:24.360 --> 00:05:32.760
+qual implementação usar, então quando vier, por exemplo, no atributo do Json, Status,
+
+42
+00:05:32.760 --> 00:05:41.160
+com o valor Completed, ele vai usar essa classe, vamos extrair por uma constante aqui, Ctrl
+
+43
+00:05:41.160 --> 00:05:54.920
+C, Completed, Private, e aqui vai ser, calma aí, aqui é Error, Exato, Error, Ctrl C,
+
+44
+00:05:54.920 --> 00:06:04.520
+Error, beleza, e Private. Tá bom, onde que eu faço o Bind? Então como é que eu falo
+
+45
+00:06:04.520 --> 00:06:10.200
+pro Jetson fazer um Bind? Vamos fazer aqui agora essa parte dessa configuração, então
+
+46
+00:06:10.200 --> 00:06:18.760
+basicamente a gente vai vir até aqui, e a gente vai colocar arroba Jetson Type Info,
+
+47
+00:06:18.760 --> 00:06:33.480
+e a gente vai colocar aqui Use, igual a Name, aí de ponto Name, Include Existing Properties,
+
+48
+00:06:33.480 --> 00:06:42.760
+e Property, qual que é a propriedade então, que é a Status, e aí a gente pode usar aqui
+
+49
+00:06:42.760 --> 00:06:51.960
+AddImportStatic, e aqui também, AddImportStatic. Além disso, a gente vai precisar de um outro
+
+50
+00:06:51.960 --> 00:06:57.960
+cara, que é pra falar quais são as possíveis implementações, a gente vai falar pro Jetson
+
+51
+00:06:57.960 --> 00:07:02.520
+agora quais são as possíveis implementações que ele vai usar, e qual é o valor de cada
+
+52
+00:07:02.520 --> 00:07:12.360
+uma delas, então a gente vai criar aqui um novo cara, AutoInsert, VideoResponseTypes,
+
+53
+00:07:12.360 --> 00:07:19.800
+e ele é uma anotação, tá, ele é uma anotação, VideoResponseTypes, então vamos colocar aqui,
+
+54
+00:07:19.800 --> 00:07:30.360
+por ser uma anotação ele precisa do Target, ElementType, a gente vai usar só Type aqui,
+
+55
+00:07:30.360 --> 00:07:41.640
+Retention, a gente vai usar aqui, Runtime, aí a gente vai usar agora Jetson Annotation
+
+56
+00:07:41.640 --> 00:07:47.560
+Inside, e agora sim o mais importante, que é o Jetson Subtypes, e a gente vai fazer
+
+57
+00:07:47.560 --> 00:08:00.120
+todas as configurações dos subtipos aqui, então, ArrobaType, do Jetson, Value, VideoEncodedCompleted,
+
+58
+00:08:00.120 --> 00:08:10.200
+vírgula, clona, VideoEncodedError, e aí é isso, a gente vai usar esse cara agora aqui
+
+59
+00:08:10.200 --> 00:08:20.600
+no nosso querido interface, então a gente está falando aqui para o Jetson quais são
+
+60
+00:08:20.600 --> 00:08:26.520
+os possíveis Response Types, que são esses dois, e como que ele vai fazer, ele vai descobrir
+
+61
+00:08:26.520 --> 00:08:38.040
+os possíveis Types que é com base aqui na propriedade status que deve vir no Json, bacana,
+
+62
+00:08:38.040 --> 00:08:42.920
+e aí agora ainda não acabou, agora a gente vai lá no Completed, o Completed ele precisa
+
+63
+00:08:42.920 --> 00:09:02.360
+também, então mais um Hint para o Jetson, que é basicamente falar, Json Type Name,
+
+64
+00:09:02.680 --> 00:09:16.120
+e esse aqui é o Completed, então quando vier o valor Completed, ele vai usar essa classe aqui,
+
+65
+00:09:16.120 --> 00:09:22.840
+e aí basicamente, vamos fazer aqui o JsonProperty, vamos definir as propriedades, aproveitando que
+
+66
+00:09:22.840 --> 00:09:47.880
+está aqui, StringId, OutputBucketF, OutputBucket, e Metadata, então
+
+67
+00:09:47.960 --> 00:10:03.560
+vídeo, vídeo Metadata, vídeo aqui, esse cara a gente vai definir aqui mesmo, ou melhor, vamos definir
+
+68
+00:10:03.560 --> 00:10:14.760
+ele ali fora, então é o seguinte, vídeo Metadata, ele também é um RecordClass, e vai vir aqui nele,
+
+69
+00:10:15.640 --> 00:10:29.080
+JsonProperty, EnclosedVideoFolder, StringEnclosedVideoFolder,
+
+70
+00:10:30.040 --> 00:10:53.880
+ResourceId, e por último, FilePath, FileUnderlinePath, beleza, então temos aqui o encoded
+
+71
+00:10:53.960 --> 00:11:03.000
+feito com sucesso, agora vamos fazer o do erro, que ele é mais simplificado, aqui, então, JsonProperty,
+
+72
+00:11:03.000 --> 00:11:18.200
+Message, StringMessage, qual foi a mensagem do erro, e ErrorCore, qual o código do erro, por exemplo,
+
+73
+00:11:18.680 --> 00:11:32.840
+e aqui também a mesma coisa, Json, TypeName, e aqui a Error, perfeito, o Message na verdade não é uma
+
+74
+00:11:32.840 --> 00:11:57.640
+String, é uma ClasseMessage, vamos criar aqui uma outra classe, VídeoMessageRecord, que ele vem
+
+75
+00:11:57.640 --> 00:12:16.040
+basicamente, ele vem esses dois caras que a gente tem no Metadata, deixa eu copiar, perfeito, se eu estivesse
+
+76
+00:12:16.040 --> 00:12:26.920
+perguntando, né, por que disso, na verdade, não fui eu que defini, a assinatura do encoder já é essa,
+
+77
+00:12:26.920 --> 00:12:32.520
+eu não sei porque não tem esse padrão, mas depois eu alinho com os outros tutores também, pra ver se a gente
+
+78
+00:12:32.520 --> 00:12:40.360
+muda e define o mesmo padrão, mas quando vem um erro, ele vem com esse Json aqui, Message, que foi a mensagem
+
+79
+00:12:40.360 --> 00:12:51.240
+enviada, então basicamente o VideoCreated, ele enviou essa mensagem, pra essa mensagem, retornou esse erro aqui,
+
+80
+00:12:52.200 --> 00:12:59.480
+e aí quando completa com sucesso, ele só fala qual que é o metadato do vídeo, poderia ser o Message aqui também, na
+
+81
+00:12:59.480 --> 00:13:09.560
+verdade, né, mas enfim, é assim que é a assinatura do encoder atual, então a gente vai continuar mantendo esse
+
+82
+00:13:09.560 --> 00:13:19.240
+padrãozinho, e basicamente é isso de Models, né, eu espero que vocês tenham gostado, na próxima aula a gente vai
+
+83
+00:13:19.240 --> 00:13:26.920
+fazer os testes de serialização e desserialização dessa nossa classe aqui do Video Encoder Result, que é um
+
+84
+00:13:26.920 --> 00:13:31.320
+teste muito importante, uma vez que a gente trabalha com polimorfismo aqui, então a gente tem que garantir que
+
+85
+00:13:31.320 --> 00:13:39.400
+isso aqui que a gente fez tá funcionando mesmo, né, então é isso, vejo vocês na próxima aula.
+

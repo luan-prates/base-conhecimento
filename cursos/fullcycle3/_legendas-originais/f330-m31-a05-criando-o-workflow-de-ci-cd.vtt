@@ -1,0 +1,462 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai
+
+2
+00:00:06.000 --> 00:00:13.760
+configurar o nosso workflow de CI-CD. Exato, então é um workflow onde a gente vai
+
+3
+00:00:13.760 --> 00:00:20.480
+fazer o deploy lá no nosso Docker Hub. Então terminar aqui o Flux e fazer o
+
+4
+00:00:20.480 --> 00:00:27.000
+deploy lá no nosso Docker Hub. Então, bora lá. Antes da gente começar, se a gente
+
+5
+00:00:27.000 --> 00:00:35.640
+voltar lá no nosso... cadê? Aqui, exato. Aqui no nosso... na nossa branch de
+
+6
+00:00:35.640 --> 00:00:43.040
+pipeline, a gente subiu esse código, só que ele está com o... toda vez que fizer um
+
+7
+00:00:43.040 --> 00:00:48.200
+push e toda vez que manualmente o gatilho é habilitado. A gente vai adicionar um
+
+8
+00:00:48.200 --> 00:00:52.760
+filtrozinho aqui agora. Vamos adicionar um pequeno filtro nele
+
+9
+00:00:52.760 --> 00:00:58.120
+para que não concorram os dois CIs, para que a gente não execute os dois workflows em
+
+10
+00:00:58.120 --> 00:01:05.360
+paralelo. A gente execute ou um ou outro. Então, o que a gente vai fazer aqui? Aqui na
+
+11
+00:01:05.360 --> 00:01:10.760
+parte de push, a gente vai quebrar uma linha, a gente vai configurar então aqui
+
+12
+00:01:10.760 --> 00:01:16.840
+o branches, dois pontos, quebrar uma linha novamente, com
+
+13
+00:01:16.840 --> 00:01:23.840
+indentação. Então, aqui quando eu quebro ele já indenta uma casa. Vou colocar aqui um
+
+14
+00:01:23.840 --> 00:01:29.960
+traço, né, porque vai ser... porque serão mais de um... mais de uma branch. E aí, aspa
+
+15
+00:01:29.960 --> 00:01:35.440
+simples, é... features
+
+16
+00:01:35.840 --> 00:01:38.840
+barra
+
+17
+00:01:39.840 --> 00:01:44.040
+asterisco, asterisco. E vamos colocar aqui o que a gente está trabalhando, por
+
+18
+00:01:44.040 --> 00:01:54.040
+exemplo, módulos, módulos, asterisco, asterisco. Então, é... só de exemplos a gente vai colocar esses dois.
+
+19
+00:01:54.040 --> 00:02:01.040
+Features, módulos, mas aí você pode colocar outros, né. Então, por exemplo, bug
+
+20
+00:02:01.040 --> 00:02:06.880
+fixes, por exemplo, é bastante comum. Então vai, vou deixar os três aqui já que eu coloquei de
+
+21
+00:02:06.880 --> 00:02:14.880
+exemplo. Então, vamos comentar esse cara, git status, git add...
+
+22
+00:02:16.880 --> 00:02:24.880
+commit, é... adding branches to ci.yaml
+
+23
+00:02:24.880 --> 00:02:27.880
+workflow
+
+24
+00:02:27.880 --> 00:02:33.880
+Beleza. E aí a gente já até pode puxar pra ver que ele vai continuar dando push.
+
+25
+00:02:33.880 --> 00:02:44.880
+git push origin, módulos 29 e CI. Vamos lá no nosso CIzinho, ó, já mostrou que aqui mudou, né, a gente incluiu
+
+26
+00:02:44.880 --> 00:02:51.880
+esses caras. Se a gente for lá no actions, beleza, ele ainda está... ele ainda está pra ser
+
+27
+00:02:51.880 --> 00:02:57.880
+executado. Então, ele pegou corretamente. Show de bola. Agora a gente vai começar o próximo
+
+28
+00:02:57.880 --> 00:03:06.880
+arquivo. Então, vamos criar aqui, ó, new file ci-cd.yaml e esse arquivo vai ser um arquivo mais
+
+29
+00:03:06.880 --> 00:03:12.880
+completo. A gente vai não apenas configurar pra executar os testes, mas também configurar pra
+
+30
+00:03:12.880 --> 00:03:19.880
+buildar a aplicação, buildar a imagem do Docker e puxar pro nosso Docker Repository.
+
+31
+00:03:19.880 --> 00:03:31.880
+Então, vamos lá. Ele vai começar igual o outro, né, então name ci-cd-pipeline. O outro era só ci-pipeline, né,
+
+32
+00:03:31.880 --> 00:03:49.880
+exato. On. Agora aqui a gente vai colocar push, branches, main, master, né, porque pode ser alguma das duas.
+
+33
+00:03:49.880 --> 00:04:06.880
+Vamos colocar aqui, ó, hotfix, qualquer uma de hotfix. Releases também. Ok, acho que já é suficiente.
+
+34
+00:04:06.880 --> 00:04:14.880
+Aqui, na verdade, só pra... só pra não tirar CSS, né, porque o comum é bugfix e feature, não features.
+
+35
+00:04:15.880 --> 00:04:22.880
+Só o módulos que eu vou deixar mesmo, porque é o que a gente está trabalhando. Hotfix, release, master, main.
+
+36
+00:04:22.880 --> 00:04:30.880
+Ah, tem mais um aqui, ó, develop. Vem pra cima aqui, ó, develop. Show de bola. Além disso, a gente também vai
+
+37
+00:04:30.880 --> 00:04:41.880
+habilitar o workflow, underline, dispatch, que é pra habilitar lá na UI. Então, lá na UI ele vai aparecer um
+
+38
+00:04:41.880 --> 00:04:48.880
+botãozinho se eu quero trigar o workflow e eu quero que sim. Então, beleza. Agora, o que a gente vai fazer?
+
+39
+00:04:48.880 --> 00:04:54.880
+Agora a gente vai definir umas variáveis de ambiente. Então, a gente vai definir aqui com env. E ela vai ser
+
+40
+00:04:54.880 --> 00:05:04.880
+imagename. Qual é o nome da imagem que a gente vai buildar e publicar. Então, o nome da imagem é basicamente
+
+41
+00:05:04.880 --> 00:05:13.880
+o nome do nosso Docker Hub. Cadê? Vamos lá no nosso Docker Hub. E, bom, já liqueou de novo, vou ter que
+
+42
+00:05:13.880 --> 00:05:20.880
+deletar e configurar um outro cara, mas não tem problema, depois eu faço isso. Então, vamos lá no nosso repositório
+
+43
+00:05:20.880 --> 00:05:37.880
+aqui e o nome da imagem é justamente isso aqui, ó. Aí, vamos voltar lá no nosso código e vamos colar aqui. Show de bola.
+
+44
+00:05:37.880 --> 00:05:47.880
+Agora, a gente vai definir os nossos jobs. Então, jobs, o primeiro deles é o job de test. Então, eu vou fazer o seguinte,
+
+45
+00:05:47.880 --> 00:05:58.880
+pra facilitar, eu vou copiar esse carinha aqui, porque ele não vai ter diferença mesmo. Então, é o job de test.
+
+46
+00:05:58.880 --> 00:06:05.880
+Vamos voltar algumas indentações, quebrar uma linha e a gente vai definir outro job aqui agora. Vai definir o job de build.
+
+47
+00:06:06.880 --> 00:06:19.880
+Job para buildar a aplicação. Então, build, dois pontos, e a gente vai começar a colocar aqui as propriedades.
+
+48
+00:06:19.880 --> 00:06:38.880
+Então, name, build, runner, a gente vai colocar aqui, ó, depends, ou melhor, needs, tests, ou seja, pra executar esse cara ali
+
+49
+00:06:38.880 --> 00:06:53.880
+precisa da execução dos testes antes. Runner, mesma coisa aqui, ubuntu-latest, legal, build, needs-name-runner, beleza.
+
+50
+00:06:53.880 --> 00:07:16.880
+Agora, os passos. Então, vamos colocar aqui, ó, configuração de passos do nosso job. O primeiro dele, a gente vai usar o checkout de novo.
+
+51
+00:07:16.880 --> 00:07:24.880
+Então, vamos colocar aqui, ó, mesma coisa, um checkout do código-fonte. A gente vai baixar novamente o código-fonte, porque lá a gente jogou pro teste.
+
+52
+00:07:24.880 --> 00:07:42.880
+Agora, a gente vai baixar pra executar o build da nossa aplicação. Também vamos precisar desse cara. Então, também, vamos copiar aqui, ó, também vamos precisar do java na nossa máquina.
+
+53
+00:07:42.880 --> 00:08:10.880
+Beleza, já temos dois passos aqui. Terceiro passo. Três. Vamos validar que o Gradle está instalado aqui na nossa máquina. Então, valida a existência do Gradle Wrapper.
+
+54
+00:08:13.880 --> 00:08:27.880
+Aí, a gente vai colocar aqui. Eu vou copiar esse cara pra facilitar, mas depois vocês podem utilizar o repositório pra copiar também, porque essa versão aqui é difícil de vocês copiarem na mão.
+
+55
+00:08:27.880 --> 00:08:42.880
+Mas o que eu recomendo fazer é entrar aqui no Gradle Wrapper, por exemplo. Vamos entrar aqui, ó. E a gente vai pegar a versão mais recente estável, ó.
+
+56
+00:08:42.880 --> 00:08:59.880
+Vamos vir aqui em releases. E, aparentemente, a v1.5 é a mais estável.
+
+57
+00:08:59.880 --> 00:09:22.880
+É, pode tentar usar a v1.5, se não, você vem e pega essa versão que eu estou usando aqui, que é uma tag estável, que eu já havia testado. Inclusive, eu até tive problema com uma versão aleatória de releases, então, por isso que eu tinha usado essa daqui, por recomendação de outras pipelines que eu vi de exemplo.
+
+58
+00:09:23.880 --> 00:09:35.880
+É, ok. Agora, a gente precisa, basicamente, fazer o build da aplicação mesmo. Então, passo 4.
+
+59
+00:09:35.880 --> 00:09:57.880
+Realizar o build para gerar o artefato final. Então, name build da aplicação.
+
+60
+00:09:57.880 --> 00:10:09.880
+E aí, a gente vai usar uses. E também vamos usar uma outra action, que é do Gradle, que é a Gradle Build Action.
+
+61
+00:10:10.880 --> 00:10:28.880
+É, precisava disso? Na real, não precisava. A gente poderia fazer igual fizemos aqui para o Test Runner. Mas eu estou mostrando uma outra forma aqui para vocês. Então, da mesma forma que dá para executar os comandos vanilla na mão, dá para a gente executar algumas actions já pré-prontas.
+
+62
+00:10:28.880 --> 00:10:36.880
+Então, aqui, novamente, estou usando esse identificador, mas vocês podem ver qualquer versão mais recente do Gradle Build Action, que inclusive eu recomendo.
+
+63
+00:10:37.880 --> 00:10:48.880
+E esse cara, ele recebe parâmetros. Então, a gente pode passar para ele os arguments. São alguns argumentos para ele utilizar na hora de executar o Gradle Build, o comando build.
+
+64
+00:10:48.880 --> 00:11:00.880
+Então, o que a gente quer utilizar? A gente vai passar clean, build e o "-xtest". Ou seja, a gente vai executar o task clean para limpar toda a parte de build.
+
+65
+00:11:01.880 --> 00:11:08.880
+Depois, a gente vai executar o build passando o "-xtest", que é para ele esquecer os testes. Eu não quero executar os testes de novo. Os testes eu já executei aqui em cima.
+
+66
+00:11:08.880 --> 00:11:24.880
+Então, eu só vou buildar a aplicação mesmo. E, a partir daqui, ele já tem o nosso querido artefato pronto dentro de build.libs e o restante.
+
+67
+00:11:25.880 --> 00:11:28.880
+É build.libs e é o nome da aplicação. Beleza.
+
+68
+00:11:29.880 --> 00:11:47.880
+A partir daqui, a gente tem dois caminhos. O primeiro caminho é utilizar o upload artefatos, ou seja, a gente armazenar esse artefato na nuvem, no storage,
+
+69
+00:11:47.880 --> 00:12:03.880
+e aí criar um novo job, igual a gente tem de testes e build. A gente poderia criar um outro, que é o do deploy, que o do deploy depende do build, o build depende do teste, e aí fica separadinho, bonitinho.
+
+70
+00:12:03.880 --> 00:12:26.880
+Entretanto, para contas free, esse upload do jar é limitado. Então, a gente vai fazer ele tudo junto aqui, e aí depois eu mostro para vocês como fazer um upload a parte, usando essa funcionalidade.
+
+71
+00:12:26.880 --> 00:12:43.880
+Depois que a gente terminou aqui, a gente vai ir para o próximo passo, que é definir a variável branch name.
+
+72
+00:12:43.880 --> 00:12:53.880
+Na hora de fazer a tag da imagem do doc, a gente vai usar o nome da branch como um parâmetro. É algo que fica bem explícito, bem bacana.
+
+73
+00:12:53.880 --> 00:13:12.880
+Então, name setBuildTag, e aí a gente vai run, e aí põe um pipe para a gente executar uma série de instruções, que na verdade vai ser uma instrução só.
+
+74
+00:13:12.880 --> 00:13:24.880
+Então, eu vou copiar essa instrução para cá, para não ter erro, porque ela é uma instrução relativamente longa. Então, é basicamente echo buildTag, que é o nome da variável de ambiente que a gente quer criar.
+
+75
+00:13:24.880 --> 00:13:42.880
+E aí a gente vai usar uma expressão, vamos evaluar uma expressão aqui, com um bash, echo github-head-ref ou github-ref-name.
+
+76
+00:13:42.880 --> 00:14:03.880
+Então, a gente vai tentar pegar esse parâmetro, qualquer um dos dois, que é basicamente o nome da branch, que vai ser no caso o modulus-29cacd, e a gente vai passar esse cara através do pipe para o seed, para remover tudo que é barra e substituir por underline, se não me engano.
+
+77
+00:14:03.880 --> 00:14:22.880
+E aí a gente vai usar esse cara concatenado com o github-run-number, então qual é o número dessa nossa execução da pipeline, e a gente vai colocar tudo isso aqui no github-env, ou seja, nas variáveis de ambiente, e esse cara como buildTag. Então, o buildTag vai ser isso aqui, e vai estar dentro do github-env.
+
+78
+00:14:22.880 --> 00:14:51.880
+Para a gente conseguir ver melhor o que foi feito, eu vou colocar um passo 6 aqui, que é print buildTag. Então, name, dois pontos, print buildTag defined, e aí é basicamente run, pipeline de novo, echo, branch,
+
+79
+00:14:53.880 --> 00:14:57.880
+e aí setinha, vamos usar isso aqui.
+
+80
+00:14:57.880 --> 00:15:26.880
+Beleza, e vamos usar, então, echo, aspas, duplas, tag, um, dois, três, dollar sign, e colchetes duplos, env.buildTag.
+
+81
+00:15:27.880 --> 00:15:39.880
+Perfeito, isso aqui vai fazer o echo desses dois caras, para a gente ter noção do que estava aqui, e ter noção aqui de como ficou o buildTag final.
+
+82
+00:15:39.880 --> 00:15:51.880
+A gente até pode criar mais um, então, run number aqui, que é basicamente esse cara, para a gente também já ver o run number certinho aí.
+
+83
+00:15:51.880 --> 00:16:09.880
+Beleza. Próximo passo, então, passo 7, que é login to docker hub. Então, a gente vai logar no docker hub aqui.
+
+84
+00:16:09.880 --> 00:16:19.880
+Name, está meio redundante isso aqui, mas esse cara poderia ser uma descrição um pouquinho melhor, mas alguns é a mesma coisa.
+
+85
+00:16:19.880 --> 00:16:31.880
+Então, a gente vai usar aqui basicamente o uses, a gente vai usar uma action pronta, que é docker, barra, login, action, arroba, v2.
+
+86
+00:16:31.880 --> 00:16:45.880
+E a gente vai precisar passar dois parâmetros, que é with, username, e a gente vai usar dollar sign, e dois, e colchetes duplos aqui, está vendo?
+
+87
+00:16:45.880 --> 00:17:01.880
+Secret, lembra que a gente definiu, docker hub user, e aí vamos duplicar essa linha e só mudar aqui embaixo para password docker hub pwd.
+
+88
+00:17:01.880 --> 00:17:15.880
+A gente até pode ir lá para confirmar que são essas mesmo as variáveis de ambientes que a gente setou, então vamos lá, secret, actions, docker hub pwd, docker hub user.
+
+89
+00:17:15.880 --> 00:17:27.880
+Estou de bola. Então, beleza, fizemos o login, e agora por último, oito, mas não menos importante, deploy da imagem.
+
+90
+00:17:27.880 --> 00:17:46.880
+Na verdade é build and deploy da imagem. Então, vamos aqui, name, build and push da imagem do docker.
+
+91
+00:17:46.880 --> 00:18:03.880
+Uses, docker, barra, build, traço, push, traço, action, arroba, v3, with, e aí a gente vai passar os argumentos aqui.
+
+92
+00:18:03.880 --> 00:18:31.880
+Context, ponto, dois pontos, ponto, é porque o docker file está na raiz, push, dois pontos, true, build, args, a gente vai passar version igual a env.buildtag.
+
+93
+00:18:33.880 --> 00:18:54.880
+E vamos passar aqui, tags, $, duplos colchetes, a gente vai passar env.image, name, dois pontos, duplos colchetes, env.buildtag.
+
+94
+00:18:55.880 --> 00:19:09.880
+Perfeito, é isso, ficou um pouco extenso, mas vamos comentar, ver se tem algum problema, se tiver algum problema a gente resolve na próxima aula, mas é basicamente isso.
+
+95
+00:19:09.880 --> 00:19:17.880
+Então, recapitulando, definimos dois jobs, o primeiro que é para a execução dos testes, uma vez que os testes passam ele vai vir para esse job de baixo,
+
+96
+00:19:17.880 --> 00:19:27.880
+que é basicamente, até aqui, validar o Gradle e buildar a aplicação, uma vez que a gente vira o artefato final, a gente vai gerar qual é a build tag daquela imagem,
+
+97
+00:19:27.880 --> 00:19:37.880
+normalmente a gente tem uma versão, então a gente vai usar aqui com base na branch e no GitHub run number, e aí depois a gente vai fazer o login no docker e fazer o push dessa imagem.
+
+98
+00:19:37.880 --> 00:19:51.880
+Então, vamos fazer esse teste, para facilitar o teste eu vou fazer o seguinte, eu vou tirar o modulus aqui do CI e vou colocar o modulus aqui no nosso CICD,
+
+99
+00:19:51.880 --> 00:20:14.880
+que é para executar esse arquivo e não outro agora. Então, git add, git commit, adding CICD workflow, e aí vamos fazer o push desse cara.
+
+100
+00:20:14.880 --> 00:20:28.880
+Beleza, então vamos aqui para o nosso querido secret actions, vamos ver, alguma coisa quebrou, vamos ver o que quebrou aqui, GitHub, tá.
+
+101
+00:20:29.880 --> 00:20:42.880
+Every step must define a uses or a run key. Algum lugar aqui a gente não definiu a uses ou a run, vamos ver onde que fodeu.
+
+102
+00:20:42.880 --> 00:20:57.880
+Uses, uses, uses, ah users, uses, run, run, uses, uses, beleza.
+
+103
+00:20:57.880 --> 00:21:17.880
+Então, git add, git commit, amend, e aí a gente faz um push de novo.
+
+104
+00:21:17.880 --> 00:21:35.880
+Beleza, então vamos agora voltar lá para ver se, beleza, então agora ele tá, tá buildando, como ele já mostrou aqui, o test runner e o build runner,
+
+105
+00:21:35.880 --> 00:21:45.880
+ou seja, são dois jobs que estão interligados entre si, ele vai executar primeiro o test runner e depois vai partir para o build runner.
+
+106
+00:21:45.880 --> 00:22:07.880
+Ok, então terminou o primeiro job e ele já partiu para o segundo job aqui, que também tem umas partes em comum, é óbvio, porque ele é um job totalmente apartado, mas ele ainda assim é diferente, nosso objetivo é diferente.
+
+107
+00:22:07.880 --> 00:22:26.880
+Se esse passar com sucesso agora, na próxima aula eu já mostro para vocês como apartar, como ter o terceiro job, que é o test, o build e o deploy, que é basicamente separar a parte do login e build push, isso aqui vai para o outro cara.
+
+108
+00:22:26.880 --> 00:22:46.880
+Esse job terminaria aqui no build da aplicação, que de certa forma é útil, mas como a gente já está executando os testes antes, a gente não precisaria de fato separar em três, só a parte do build normalmente não apresenta muito problema.
+
+109
+00:22:46.880 --> 00:23:04.880
+Normalmente a gente prefere separar os jobs quando a gente sabe que algum tem potencial problema e a gente pode retentar só aquele e seguir adiante. Então aqui como é só a parte do build, não tem muito esforço que a gente gostaria de aproveitar ou estaria perdendo.
+
+110
+00:23:04.880 --> 00:23:18.880
+Ok, está buildando tudo aqui. Beleza, bootjar, então estamos gerando o jar, gerando a parte de distribuição.
+
+111
+00:23:18.880 --> 00:23:41.880
+Legal, buildamos, setamos as tags, estamos buildando a imagem do docker agora. Vamos ver o log aqui também. Branch, módulo 29csd, run number 2. Como ficou a tag? Módulo 29csd, praço 2.
+
+112
+00:23:42.880 --> 00:23:58.880
+Beleza, então estamos buildando aqui toda a layer. Post build, post deploy, run post. Ok, então nessa altura a gente já deve ter aqui a nossa primeira imagem.
+
+113
+00:23:58.880 --> 00:24:13.880
+E temos, olha lá, temos a nossa primeira imagem aqui no docker hub. Então a gente pode já, inclusive, fazer o download dela através do comandinho aqui, docker pull.
+
+114
+00:24:13.880 --> 00:24:31.880
+Na próxima aula eu vou ensinar vocês a como fazer isso, mas é muito simples, basicamente substituir lá no nosso docker compose, onde está a parte de build, ponto, e a gente coloca a imagem a isso aqui. Ele vai funcionar perfeitamente.
+
+115
+00:24:31.880 --> 00:24:36.880
+Mas é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.220
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e bem-vindos a
+
+2
+00:00:06.220 --> 00:00:12.040
+mais um módulo, não é mesmo? Neste módulo nós vamos construir o agregado de
+
+3
+00:00:12.040 --> 00:00:20.120
+account. O subscription service vamos ter três agregados principais, o account, que
+
+4
+00:00:20.120 --> 00:00:27.000
+são as contas dos usuários, o plan, que são os planos que cada usuário pode
+
+5
+00:00:27.000 --> 00:00:32.640
+utilizar, e o subscription, que são todas as subscrições que cada um dos
+
+6
+00:00:32.640 --> 00:00:38.480
+usuários vai poder ter, e a subscription tem o pagamento, e aí quando a
+
+7
+00:00:38.480 --> 00:00:42.760
+subscription depende do status dela, a gente toma ações como adiciona o
+
+8
+00:00:42.760 --> 00:00:48.720
+usuário dentro do grupo de subscribers ou remove esse usuário do grupo de
+
+9
+00:00:48.720 --> 00:00:54.840
+subscribers, então a gente vai ter basicamente esses três grandes
+
+10
+00:00:54.840 --> 00:00:59.800
+agregados aí, e o primeiro deles é o de account, que é o que a gente vai construir,
+
+11
+00:00:59.800 --> 00:01:04.600
+mas antes de entrar no de account, a gente precisa trazer algumas coisinhas aqui
+
+12
+00:01:04.600 --> 00:01:09.640
+para o nosso projeto que foram retiradas do catálogo, porque não fazia muito
+
+13
+00:01:09.640 --> 00:01:17.600
+sentido, que são basicamente a parte do ddd, então eu vou trazer isso aqui,
+
+14
+00:01:17.600 --> 00:01:24.880
+aggregate-root, entity-identifier e valley-object, eu vou trazer esses caras aqui
+
+15
+00:01:24.880 --> 00:01:33.400
+para o nosso domém, subscription, beleza, e vai ter algumas
+
+16
+00:01:33.400 --> 00:01:40.720
+alterações aí, então vamos ver o aggregate-root, ele tem o
+
+17
+00:01:40.720 --> 00:01:44.880
+acompanhamento ao domém event, então acabei não trazendo, vamos trazer também a
+
+18
+00:01:44.880 --> 00:01:51.240
+parte de event, mas vamos trazer o domém event para fora, a gente vai deixar o domém
+
+19
+00:01:51.240 --> 00:02:01.400
+event para fora, o nosso domém event, ele tem basicamente essa propriedade
+
+20
+00:02:01.400 --> 00:02:05.720
+occurred-on, ele vai continuar tendo, mas a gente vai adicionar uma nova que é o
+
+21
+00:02:05.720 --> 00:02:17.320
+string-aggregate-id e o string-aggregate-type, e a gente vai trazer um cara novo também, que por
+
+22
+00:02:17.320 --> 00:02:26.720
+enquanto ele vai ficar vazio, mas é justamente o assertion-concern, ele é uma
+
+23
+00:02:26.720 --> 00:02:35.920
+interface, ele é um cara, digamos, facilitador, ele é um cara helper-stand de
+
+24
+00:02:35.920 --> 00:02:41.440
+assertion-concern, ele é um cara helperzinho aonde ele vai ter
+
+25
+00:02:41.440 --> 00:02:47.640
+métodos de verificação, tipo assert-not-null, assert-ncg, ele vai ser só um
+
+26
+00:02:47.640 --> 00:02:55.280
+facilitador mesmo, justamente para ser utilizado tanto em interfaces quanto em
+
+27
+00:02:55.280 --> 00:03:02.720
+classes, não tem muito segredo aí. Beleza, esse cara aqui então ele vai apontar
+
+28
+00:03:02.720 --> 00:03:10.920
+para o domém event agora aqui do lugar correto, show de bola, e vamos ver os
+
+29
+00:03:10.920 --> 00:03:14.400
+outros, aggregate-root, então revisitando também um pouquinho dos conceitos do
+
+30
+00:03:14.400 --> 00:03:20.080
+DDD, o aggregate-root aqui, na verdade, ele só é uma classe abstrata para indicar
+
+31
+00:03:20.080 --> 00:03:28.680
+que aquele certo, aquela certa classe que estende desse aggregate-root, ele é na
+
+32
+00:03:28.680 --> 00:03:33.920
+verdade uma raiz de agregação, ou seja, ele é um agregado de primeiro nível, que
+
+33
+00:03:33.920 --> 00:03:41.520
+o agregado nada mais é que uma entidade, ou seja, ele também é uma entidade,
+
+34
+00:03:41.520 --> 00:03:48.680
+mas a diferença é que o agregado é quem recebem e quem expõe acessos a
+
+35
+00:03:48.680 --> 00:03:55.400
+repositórios, acessos a gateway, os gateways são dos agregados, o agregado ele
+
+36
+00:03:55.400 --> 00:04:02.120
+é um, o termo da literatura é um cluster de entidades e value objects, ou seja,
+
+37
+00:04:02.120 --> 00:04:09.720
+ele é um aglomerado de entidades e value objects, cuja razão especial é ser a
+
+38
+00:04:09.720 --> 00:04:19.120
+fronteira de um, de um, como é que chama? Na literatura é chamado de uma
+
+39
+00:04:19.120 --> 00:04:27.360
+fronteira, de um boundary de persistência, um limite de consistência entre a
+
+40
+00:04:27.360 --> 00:04:32.000
+persistência, o que isso significa no básico nível? Tudo que está dentro do
+
+41
+00:04:32.000 --> 00:04:38.240
+agregado precisa ser armazenado junto, ele é justamente esse limite, essa
+
+42
+00:04:38.240 --> 00:04:43.400
+fronteira entre tudo que é persistência e que vai ser persistido
+
+43
+00:04:43.400 --> 00:04:48.280
+junto, que precisa ter consistência nesses caras, se ele não precisa ser
+
+44
+00:04:48.280 --> 00:04:52.240
+persistido junto, não precisa ser recuperado junto, ele pertence a um, aqueles
+
+45
+00:04:52.240 --> 00:04:56.920
+atributos pertencem a outros agregados, por exemplo, relacionamentos entre dois
+
+46
+00:04:56.920 --> 00:05:03.000
+agregados, lembra lá do vídeo e da categoria? A categoria é um agregado, porque eu
+
+47
+00:05:03.000 --> 00:05:07.840
+consigo alterar a categoria independente se eu precisar alterar o vídeo, o
+
+48
+00:05:07.920 --> 00:05:14.200
+limite de persistência dela, de consistência, é somente ela, não tem a ver
+
+49
+00:05:14.200 --> 00:05:17.920
+com o vídeo, e o vídeo ao se relacionar com uma categoria, ele se relaciona apenas
+
+50
+00:05:17.920 --> 00:05:22.240
+pelo ID, porque ele armazena apenas referências de identificadores daquele
+
+51
+00:05:22.240 --> 00:05:27.160
+outro agregado, então é basicamente isso o que é um agregado e essa é a
+
+52
+00:05:27.160 --> 00:05:30.200
+diferença principal de uma entidade, o agregado pode ter várias
+
+53
+00:05:30.200 --> 00:05:35.320
+entidades embaixo dele, e o agregado também é uma entidade, a
+
+54
+00:05:35.320 --> 00:05:41.240
+principal diferença é o escopo, o termo entidade, ele é utilizado apenas
+
+55
+00:05:41.240 --> 00:05:49.040
+para dizer que aquela classe, o que diz ela ser igualitária a outra, é na
+
+56
+00:05:49.040 --> 00:05:55.120
+verdade pelo seu atributo ID, apenas isso, uma entidade, o seu atributo
+
+57
+00:05:55.120 --> 00:06:03.320
+principal, forte e mutável é o ID, enquanto o Value Object são os próprios,
+
+58
+00:06:03.320 --> 00:06:09.600
+são as próprias, os próprios atributos, basicamente essa é a principal
+
+59
+00:06:09.600 --> 00:06:14.440
+diferença, e o nosso Value Object aqui, a gente estava usando como Abstract Class,
+
+60
+00:06:14.440 --> 00:06:19.400
+mas na verdade eu vou mudar para Interface, e vou também falar que ele
+
+61
+00:06:19.400 --> 00:06:24.960
+estende de Assertion Concerns, então o nosso Value Object passa a ser
+
+62
+00:06:24.960 --> 00:06:31.520
+Interfaces, o Identifier, ele também vira uma Interface,
+
+63
+00:06:31.520 --> 00:06:41.800
+nessa minha leitura de DDD, mais para DDD né, então eu
+
+64
+00:06:41.800 --> 00:06:45.760
+converti ele em uma Interface, acho que ele ficou mais bacana como sendo uma
+
+65
+00:06:45.760 --> 00:06:54.920
+Interface, que ele estende Value Object, e ele justamente, ele justamente também
+
+66
+00:06:54.920 --> 00:07:04.480
+é os Assertion Concerns da vida. A Entity, vamos ver a Entity, ela mudou, quase não
+
+67
+00:07:04.480 --> 00:07:08.440
+mudou nada né, só que a gente não tem mais essa parada de Event Publisher, nem
+
+68
+00:07:08.440 --> 00:07:14.720
+de Domain Validation, tá, isso aqui tudo eu simplifiquei nessa minha atualização
+
+69
+00:07:14.720 --> 00:07:20.920
+de atualização conceitual, então vamos deixar só o Register ali, e o Get
+
+70
+00:07:20.920 --> 00:07:27.440
+Domain Events, o Domain Events também eu coloquei, estou usando essa nova
+
+71
+00:07:27.440 --> 00:07:35.200
+sintaxe né, sem o Get, só Domain Events, para se relacionar com ele, o Register
+
+72
+00:07:35.200 --> 00:07:42.760
+Event, não mudou nada, beleza, Evento, Registro esse cara, isso aqui também não
+
+73
+00:07:42.760 --> 00:07:48.960
+mudou nada, e isso aqui também não mudou nada na leitura, então beleza,
+
+74
+00:07:49.120 --> 00:07:54.280
+deixa eu pensar o que mais que a gente precisa, acho que não precisamos de nada né, então
+
+75
+00:07:54.280 --> 00:08:02.600
+isso aqui é o básico da nossa utilização de DDD aqui né, o Domain Event, Event na
+
+76
+00:08:02.600 --> 00:08:06.640
+verdade são os eventos de domínio que após modificações dos agregados, eles
+
+77
+00:08:06.640 --> 00:08:11.680
+geram esses eventos de domínio que a gente precisa depois dar um jeito de publicar e
+
+78
+00:08:11.680 --> 00:08:16.200
+a gente vai fazer isso através do Outbox Pattern. Então é isso, panorama geral de
+
+79
+00:08:16.200 --> 00:08:21.240
+DDD, e vejo vocês na próxima aula.
+

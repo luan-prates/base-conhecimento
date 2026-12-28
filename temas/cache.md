@@ -117,3 +117,20 @@ Mais 12 aulas: use a busca.
 - [JWT ID, Replay Attack e bloqueio de tokens](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a11-jwt-id-replay-attack-e-bloqueio-de-tokens.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 14:56, 15 menções
 
 Mais 38 aulas: use a busca.
+
+## Full Cycle 3.0 — 9 aulas
+
+**Comece por estas:**
+
+- [Caching](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m03-performance/f315-m03-a05-caching.md) — Fundamentos da arquitetura de software, 13:15, 85 menções
+- [Utilizando cache simple para testes e revisando tudo](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m10-rest-client-de-categoria/f334-m10-a11-utilizando-cache-simple-para-testes-e-revisando.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 12:02, 0 menções
+- [Escalando aplicações](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m04-escalabilidade/f315-m04-a02-escalando-aplicacoes.md) — Fundamentos da arquitetura de software, 09:56, 22 menções
+- [Utilizando cAdvisor](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a14-utilizando-cadvisor.md) — Observabilidade, 10:22, 7 menções
+- [Checklist para aumento de performance](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m03-performance/f315-m03-a03-checklist-para-aumento-de-performance.md) — Fundamentos da arquitetura de software, 11:40, 11 menções
+- [Clonando projeto do catálogo e atualizando](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m02-scaffolding-do-projeto/f335-m02-a01-clonando-projeto-do-catalogo-e-atualizando.md) — Microsserviço: Assinaturas com Java (Back-end), 24:12, 9 menções
+- [Caching vs Edge Computing](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m03-performance/f315-m03-a06-caching-vs-edge-computing.md) — Fundamentos da arquitetura de software, 15:13, 11 menções
+- [Atualizando state query com servidor](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m03-estruturando-a-aplicacao/f332-m03-a20-atualizando-state-query-com-servidor.md) — Admin catalogo de vídeo - Codeflix - React.js (Front-end), 12:05, 5 menções
+
+**Também falam do tema:**
+
+- [Reflexões importantes](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a03-reflexoes-importantes.md) — Arquitetura hexagonal, 12:25, 8 menções

@@ -1,0 +1,59 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Arquitetura hexagonal"
+modulo: "Arquitetura Hexagonal na Prática"
+aula: 6
+titulo: "Implementando e testando demais métodos"
+duracao: "16:24"
+status: transcrita
+conteudo_id: 6974
+video_id: "82573506-9de2-49cb-a758-f02baa153a12"
+temas: []
+---
+
+# Implementando e testando demais métodos
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Arquitetura hexagonal](../f321-arquitetura-hexagonal.md) › [Arquitetura Hexagonal na Prática](f321-m02-arquitetura-hexagonal-na-pratica.md)
+
+← [Implementando e testando Enable](../m02-arquitetura-hexagonal-na-pratica/f321-m02-a05-implementando-e-testando-enable.md) · [Definindo interfaces de serviços e persistência](../m02-arquitetura-hexagonal-na-pratica/f321-m02-a07-definindo-interfaces-de-servicos-e-persistencia.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal tudo bem? Agora que a gente já está ficando craque nessa parada vamos implementar aqui o nosso famoso Disable. Então o Disable vai ser muito parecido aqui com o que a gente está trabalhando. A sacada do nosso Disable vai ser o seguinte, a gente só pode desabilitar algo que o preço for igual a zero. Então eu vou colocar if p.price for igual a zero, eu posso colocar um p.status é igual a Disable. Ou seja, o que eu estou querendo dizer no final das contas? Eu estou dizendo que primeiro eu preciso zerar o valor do produto antes de desabilitar. Essa que é a grande pegada. E agora eu vou dar um return nil porque a gente não tem erro quando a gente cai nessa situação. Agora se a gente não está nessa situação eu vou retornar um erro, porque provavelmente o preço já era diferente de zero.
+
+**[00:59]** Eu vou colocar o seguinte, the price must be zero in order to have the product disabled. Então eu consegui setar aqui e vamos implementar rapidinho o testezinho desse camarada. Então vamos lá, func test product disabled aqui pra mim e o meu test disabled basicamente vai ser a mesma pegada desse cara aqui que eu vou colocar. Então vou colocar application, hello application.enable agora aqui. Eu quero que o preço comece com zero, a gente vai testar agora a nossa primeira condição. Então vou colocar error.product.disable e aqui eu não tenho que receber nenhum erro porque o preço realmente já é zero.
+
+**[01:54]** Maravilha? E agora eu vou colocar um product.price é igual a 10 e eu vou colocar error é igual a product.disable e agora eu tenho que receber um erro. Então vou colocar um require.equal aqui e eu não precisava nem colocar equal, eu poderia colocar require error e ele testa com o erro que ele vai receber. Mas nesse caso eu quero colocar equal focando na mensagem. Então vamos lá, a mensagem que eu estava esperando receber agora é essa aqui. Então vou colocar aqui e eu vou colocar o error.o error que eu vou colocar. Maravilha? E agora eu tenho que rodar isso aqui e esse meu teste ele tem que passar. E maravilha, passou o meu teste.
+
+**[02:44]** Show de bola? Consegui me implementar agora aqui o meu product disabled e agora a gente tem um último método que a gente tem que botar aqui para implementar que é o IsValid. O IsValid é uma das funções mais importantes nesse processo porque a gente garante que a nossa entidade ela sempre vai estar validada aqui pra gente. O IsValid no final das contas o que ela vai nos ajudar? Ela vai garantir que nada esteja errado ali pra gente. Então a primeira coisa que eu vou querer validar aqui no meu IsValid, eu vou colocar se o p.status for igual a zero, eu quero colocar algumas validações. Eu vou falar que o p.status é igual a disabled, somente para colocar algumas condições. E eu quero colocar aqui também pra mim uma outra condição.
+
+**[03:39]** E se p.status for diferente de enabled e o p.status for diferente de disabled, eu quero receber um erro aqui pra mim. Então eu vou retornar false que não passou, e ao mesmo tempo eu quero retornar um erro aqui falando que o status must be enabled or disabled. Então eu não posso ter um status com valor diferente de enabled ou disabled. Outra coisa também que eu vou fazer uma validação bem simples, perceba pessoal, estou fazendo de forma primitiva aqui pra gente. Se p.price for menor que zero, eu quero também retornar false aqui pra gente, e eu vou falar que o meu erro é o seguinte, eu vou colocar aqui the price must be greater or equal zero. Então esse aqui é um ponto importantíssimo que eu quero trabalhar. E agora eu sei que os outros valores aqui da minha struct também tem que estar preenchido de alguma forma. Então nesse momento eu vou recorrer aqui para um pacote externo para facilitar um pouco a nossa vida.
+
+**[05:11]** O nome desse pacote ele chama de GoValidator. O que o GoValidator ele faz aqui pra gente? O GoValidator no final das contas, ele valida o status, o valor de cada uma das nossas propriedades de acordo com o que a gente coloca. Então vou colocar aqui import GoValidator, é um pacote bem legal, tem bastante opção de validação. E aqui eu quero falar o seguinte aqui pra ele. Eu quero que ele exija que todos os campos por padrão sejam obrigatórios. Então eu vou botar aqui uma função init mesmo, essa função init ela é executada por padrão primeiro aqui.
+
+**[05:59]** Então eu vou colocar algo aqui chamado de GoValidator.setFieldsRequiredByDefault e eu vou colocar true. Então ele vai falar que os campos eles tem que ser required por default, eles são obrigatórios por padrão. E agora pra falar os tipos de campo que a gente vai colocar, o Go tem uma parada que é muito massa, se você nunca trabalhou, que é chamado de tags. O que são os tags? Os tags são pequenas propriedades que você coloca aqui do lado de cada atributo da sua struct e de acordo com o valor que você coloca aqui, quando algum pacote alguma função vai rodar, ele pode checar o valor dessa tag, é como se fosse uma espécie de annotations e daí o que acontece? De acordo com esse valor ele pode interpretar essa parada diferente. Então nesse caso aqui eu vou colocar valid, dois pontos, uuid v4, que é um tipo de validação. Eu estou falando que o meu id tem que ser obrigatoriamente um uuid, se não for, não é pra validar.
+
+**[07:06]** Uma outra coisa que eu vou fazer aqui, eu vou falar que o meu name é simplesmente required, não vou colocar nenhuma regrinha colocada, eu vou falar que esse cara aqui é float e eu vou colocar aqui como opcional, porque quando ele retorna zero, o que acontece quando retorna zero? Simplesmente ele dá como se fosse vazio, não sei se é um bug que tem em relação a esse pacote, e aqui eu vou colocar como required. E maravilha! Então o que significa agora que eu vou ter que passar por essa validação? Como que eu valido esse cara aqui pra mim?
+
+**[07:54]** Basicamente eu vou ignorar o valor das mensagens de erro, especificamente agora, quer dizer os campos que estão dando o erro, e eu vou falar o seguinte, govalidator.validate struct, e eu vou passar o meu P, que é da minha struct product, e ele vai validar. E agora eu vou fazer uma validação básica aqui, se ele retornar erro, ele vai dar um return false, ou seja, não está válido, e retorna qual o erro que ele encontrou. Caso nada disso, retorne erro, eu vou retornar true, e o erro é vazio aqui pra gente. Então é basicamente essa pegada que o Go trabalha ali no dia a dia.
+
+**[08:43]** Bacana? Então agora, com esse formato que nós estamos colocando aqui, a gente pode começar a testar rapidamente esse nosso pacote, pra gente testar essas validações. Então vamos testar rapidamente pra gente fechar essas validações todas aqui nesse nosso vídeo. Então vamos lá, eu vou colocar aqui func test isValid, e agora aqui eu vou colocar product dois pontos igual, application, quer dizer, product, e aqui eu vou colocar product ponto name, eu vou colocar igual a hello, product ponto status é igual, vou dar aqui disabled, vou colocar product ponto price é igual a 10, e eu tenho que colocar aqui product ponto id é igual a um valor de um id. O problema é que esse id tem que ser um uuid. E como que eu trabalho com um uuid no final das contas? A gente tem um pacote que ele trabalha, ele faz isso pra gente. Eu vou importar esse pacote aqui pra facilitar um pouco a nossa vida, que é esse cara aqui. Tem um pacote do Go também pra uuid, que é do Google, que é bem legal, mas eu acostumei usando esse, e funciona tão bem igual. Então eu vou colocar aqui do meu caso, do meu uuid, eu vou colocar dessa forma aqui, uuid ponto new, opa, uuid ponto, uuid ponto new v4
+
+**[10:33]** ponto string, legal? Então agora eu tenho um uuid gerado aqui pra gente. Agora que eu tenho isso aqui, eu vou verificar que em tese isso aqui tem que ser válido, legal? Então aqui eu vou colocar da seguinte forma aqui pra gente. Eu quero ver se ele vai retornar algum erro aqui pra mim. O que me importa agora aqui é o erro, que tem que ser totalmente em branco. Então o que eu posso colocar? Eu posso colocar product ponto is valid, e eu posso colocar require ponto new, onde o erro pode ter que ser em branco. E eu poderia colocar o require, que é o boolean, pra parte de boolean assertion, mas tá bom aqui dessa forma que eu tô trabalhando. Agora eu vou começar a testar alguns outros pontos, que é o product ponto status, e eu vou mudar o status aqui pra invalid, legal?
+
+**[11:32]** Ou seja, esse status aqui é inválido, então ele tem que retornar um erro aqui pra gente obrigatoriamente, legal? Então eu vou colocar aqui product ponto is valid, e agora nesse product ponto is valid, eu vou colocar require ponto equal, e aqui eu vou colocar o valorzão que a gente acabou colocando, que o product, ele tem que ser, o status tem que ser enabled or disabled. Vou colocar aqui, e aqui eu vou colocar o erro que a gente recebeu. E como o erro já estava definido, eu não preciso dos dois pontos. Os dois pontos é só na primeira vez, é uma forma rápida de você declarar variáveis aqui no Google. E agora eu quero testar com um product ponto status, é igual a enabled, legal?
+
+**[12:35]** Ele não pode dar erro aqui pra mim, porque essa parada tem que estar ok, legal? Uma outra coisa que eu quero fazer agora, é colocar um product ponto price, é igual a menos 10, e a gente sabe que é proibido isso, legal? Então eu vou colocar aqui product ponto is valid, e aqui eu tenho que require ponto equal, erro ponto error aqui pra gente, e eu vou colocar a mensagem que ele colocou, né?
+
+**[13:22]** Desculpa, esqueci das nossas aspas. Aqui pra gente, não precisa dos dois pontos, e tá aqui feito esse nosso camarada. Vamos ver o que vai acontecer. Não passou, e ele está dando aqui o erro na linha 53, que ele está como disabled, application ponto enabled, deixa eu ver, the status must be greater.
+
+**[14:14]** Vamos só dar uma olhadinha, olha galera como é importante testar, hein? expect new but got errors, the status must be enabled or disabled. Vamos olhar aqui o nosso código. Vamos olhar aqui. Aqui, olha só que galera, olha só que interessante, eu coloquei o valor desses caras aqui escrito errado. Ou não, deixa eu só olhar aqui, é o duro que tá certo essa parada.
+
+**[15:18]** status equal invalid, ah, esqueci de rolar o invalid, né? Vamos lá, vamos lá, passou. Loucura minha aqui, foi vacilo, então estamos testados galera, então estamos testados com todos os nossos métodos aqui, menos esse cara, eu não vou testar, vou deixar aqui pra você, tá? Então é um getter ridículo aqui, mas de forma geral, o que é nossa regra de negócio na nossa aplicação, estamos testados nesse momento.
+
+**[16:09]** E no nosso próximo vídeo nós vamos avançar, a gente vai um nível a mais focando em alguns outros pontos de interface. Maravilha? Um grande abraço e até o nosso próximo vídeo.
+
+---
+
+← [Implementando e testando Enable](../m02-arquitetura-hexagonal-na-pratica/f321-m02-a05-implementando-e-testando-enable.md) · [Definindo interfaces de serviços e persistência](../m02-arquitetura-hexagonal-na-pratica/f321-m02-a07-definindo-interfaces-de-servicos-e-persistencia.md) →

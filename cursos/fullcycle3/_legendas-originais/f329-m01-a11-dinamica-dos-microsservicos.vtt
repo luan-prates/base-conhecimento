@@ -1,0 +1,386 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.240
+Bom pessoal, então vamos entender um pouco melhor a dinâmica desse catálogo de
+
+2
+00:00:06.240 --> 00:00:11.680
+vídeos. Então, por conta disso, o que que eu tenho aqui para te mostrar? A gente
+
+3
+00:00:11.680 --> 00:00:15.860
+tem a administração do catálogo de vídeos. Como é que vai funcionar esse
+
+4
+00:00:15.860 --> 00:00:21.080
+nosso processo? Então, basicamente, eu vou ter o back-end desse admin, eu vou ter o
+
+5
+00:00:21.080 --> 00:00:27.840
+front-end desse admin, vou ter também o cloud storage onde eu vou armazenar os
+
+6
+00:00:27.840 --> 00:00:34.760
+vídeos cruz da nossa aplicação, toda vez que alguém cadastrar um
+
+7
+00:00:34.760 --> 00:00:39.240
+novo vídeo ali pra gente. Então, o que vai acontecer? Ah, e também,
+
+8
+00:00:39.240 --> 00:00:43.680
+obviamente, tem o RabbitMQ. Então, o que vai acontecer aí no final das contas?
+
+9
+00:00:43.680 --> 00:00:48.440
+Vai acontecer o seguinte, o front-end vai cadastrar um novo vídeo,
+
+10
+00:00:48.440 --> 00:00:52.440
+obviamente, o back-end vai retornar um código 200 para o front-end, falando que
+
+11
+00:00:52.440 --> 00:00:58.120
+está tudo ok. Na hora que o back-end ele receber esse vídeo ali, o que que
+
+12
+00:00:58.120 --> 00:01:05.000
+acontece? Ele vai mandar imediatamente esse vídeo para um bucket, lá fora, e
+
+13
+00:01:05.000 --> 00:01:11.040
+assim que ele fizer o upload desse camarada aí, o que que vai acontecer?
+
+14
+00:01:11.040 --> 00:01:18.560
+Ele vai disparar uma mensagem para uma fila no nosso RabbitMQ, falando que o
+
+15
+00:01:18.680 --> 00:01:26.080
+vídeo foi criado. Basicamente, é isso que acontece aqui nesse camarada, legal? E aí,
+
+16
+00:01:26.080 --> 00:01:30.800
+o que que acontece? Quando o vídeo for processado por outro microserviço, eu não
+
+17
+00:01:30.800 --> 00:01:35.920
+quero saber quem, o que que vai acontecer? O RabbitMQ, o back-end, vai estar
+
+18
+00:01:35.920 --> 00:01:41.320
+lendo ali, junto com o RabbitMQ, e ele vai receber uma outra mensagem, consumindo,
+
+19
+00:01:41.320 --> 00:01:47.280
+falando que o vídeo foi processado. Então, ele vai poder alterar o status desse
+
+20
+00:01:47.280 --> 00:01:52.080
+vídeo no back-end, falando que esse vídeo agora vai estar pronto para a produção.
+
+21
+00:01:52.080 --> 00:01:57.480
+Então, perceba que o nosso back-end aqui, do nosso admin, do catálogo de vídeos, ele é
+
+22
+00:01:57.480 --> 00:02:03.360
+tanto um sistema que dispara um evento, dispara uma mensagem para o RabbitMQ, mas
+
+23
+00:02:03.360 --> 00:02:09.280
+ao mesmo tempo é um sistema consumidor, que vai consumir dados do RabbitMQ,
+
+24
+00:02:09.280 --> 00:02:16.280
+aguardando uma mensagem falando quando um vídeo foi processado, legal? Então, isso
+
+25
+00:02:16.280 --> 00:02:21.160
+aí é um ponto super importante para a gente se ligar. Então, esse aí é o
+
+26
+00:02:21.160 --> 00:02:27.280
+nosso admin do catálogo de vídeos. Próximo, vamos lá, encoder de vídeo.
+
+27
+00:02:27.280 --> 00:02:30.920
+Como é que funciona esse cara? Basicamente, eu tenho um microserviço de
+
+28
+00:02:30.920 --> 00:02:36.360
+encoding, eu tenho o RabbitMQ e eu tenho o nosso cloud storage.
+
+29
+00:02:36.360 --> 00:02:41.320
+Então, o que que vai acontecer? Esse encoder do vídeo, ele vai ficar lendo o
+
+30
+00:02:41.320 --> 00:02:46.720
+RabbitMQ, junto com o RabbitMQ, ele vai ficar consumindo o RabbitMQ,
+
+31
+00:02:46.720 --> 00:02:52.960
+aguardando, ali numa fila, falando que um vídeo foi criado.
+
+32
+00:02:52.960 --> 00:02:58.440
+Quando ele falar que um vídeo foi criado, o que que ele vai fazer? Ele vai acessar o
+
+33
+00:02:58.440 --> 00:03:04.280
+cloud storage daquele vídeo que foi criado, que foi subido, vai fazer o
+
+34
+00:03:04.280 --> 00:03:10.320
+download desse vídeo. Aí, o que que ele vai fazer? Ele vai processar esse vídeo, ou
+
+35
+00:03:10.320 --> 00:03:14.760
+seja, ele vai fazer o transcoding ali do vídeo, vai picar esse vídeo em um
+
+36
+00:03:14.760 --> 00:03:20.560
+monte de pedacinho e vai fazer o upload desses pedacinhos também para o cloud
+
+37
+00:03:20.560 --> 00:03:25.720
+storage. Pode ser em buckets diferentes, tá? Só pra você saber. E aí, o que que
+
+38
+00:03:25.720 --> 00:03:31.240
+acontece? Uma vez que ele terminou esse upload, o que que ele vai fazer? Ele vai
+
+39
+00:03:31.240 --> 00:03:36.440
+produzir uma mensagem para o RabbitMQ, falando que o vídeo foi processado,
+
+40
+00:03:36.440 --> 00:03:41.600
+legal? Então, esse é o papel do encoder que ele está fazendo nesse momento.
+
+41
+00:03:41.600 --> 00:03:46.960
+Bacana? Então, a gente já viu a administração do camarada, a gente já viu o encoder de
+
+42
+00:03:46.960 --> 00:03:52.760
+vídeo e agora a gente vai para a API barra a aplicação do catálogo de vídeos, que é
+
+43
+00:03:52.760 --> 00:03:56.840
+onde o usuário final, ele vai ficar navegando, vai clicar, vai fazer o
+
+44
+00:03:56.840 --> 00:04:01.040
+playback do vídeo. Então, basicamente, a gente vai ter uma API,
+
+45
+00:04:01.040 --> 00:04:07.240
+essa API, ela vai ter também um outro cara, que é o nosso Elasticsearch, que é o banco de
+
+46
+00:04:07.240 --> 00:04:13.680
+dados que essa API vai consumir, legal? E o que que vai acontecer? A API consome os
+
+47
+00:04:13.680 --> 00:04:19.080
+dados do Elasticsearch e manda esses dados para o front-end. Então, o que que
+
+48
+00:04:19.080 --> 00:04:25.080
+acontece? O usuário acessou o front-end, vai consultar a API, a API vai chamar o
+
+49
+00:04:25.080 --> 00:04:29.960
+Elasticsearch, vai pegar os dados e vai exibir os dados ali no nosso front-end.
+
+50
+00:04:29.960 --> 00:04:34.840
+Então, é algo bem simples, vai ter um banco de dados, um Elasticsearch, vai ter a API que
+
+51
+00:04:34.840 --> 00:04:39.760
+consulta esse banco de dados e vai ter o front-end que lê essa nossa API.
+
+52
+00:04:39.760 --> 00:04:44.520
+Aí não tem muito segredo ali pra gente, legal?
+
+53
+00:04:44.520 --> 00:04:50.520
+Assinatura do CodeFlix. Então, a gente tem um momento que o assinante, para ele ter
+
+54
+00:04:50.520 --> 00:04:54.360
+acesso ao catálogo de vídeos, ele vai precisar fazer uma assinatura.
+
+55
+00:04:54.360 --> 00:04:58.840
+Então, basicamente, eu vou ter um micro serviço de assinatura, eu vou ter o
+
+56
+00:04:58.840 --> 00:05:03.880
+Kikloke aqui pra gente. Então, o que vai acontecer? Toda vez que o
+
+57
+00:05:03.880 --> 00:05:11.920
+usuário fizer uma nova assinatura, o que vai acontecer? A gente vai ter
+
+58
+00:05:11.920 --> 00:05:19.960
+que registrar esse usuário, as credenciais dele no Kikloke, para que
+
+59
+00:05:19.960 --> 00:05:25.800
+esse cara ele possa ser autenticado e acessar o nosso catálogo de vídeos.
+
+60
+00:05:26.320 --> 00:05:29.640
+Então, é basicamente isso que acaba acontecendo.
+
+61
+00:05:29.640 --> 00:05:35.320
+E agora, eu queria mostrar de forma geral aqui pra você a
+
+62
+00:05:35.320 --> 00:05:40.960
+dinâmica desses micro serviços, dos principais processos aqui pra gente.
+
+63
+00:05:40.960 --> 00:05:47.040
+Então, vamos lá. Eu tenho o meu Kikloke, eu tenho o meu RabbitMQ, eu tenho
+
+64
+00:05:47.040 --> 00:05:51.760
+a administração do catálogo de forma geral, eu tenho o catálogo que o
+
+65
+00:05:51.760 --> 00:05:57.480
+usuário vai utilizar de forma geral, eu tenho o micro serviço de assinatura,
+
+66
+00:05:57.480 --> 00:06:03.040
+eu tenho o encoder de vídeo e eu tenho o Kafka Connect, que vai ajudar eu
+
+67
+00:06:03.040 --> 00:06:07.520
+replicar esses dados. Então, vamos pensar em alguns casos aqui, galera.
+
+68
+00:06:07.520 --> 00:06:12.920
+Por exemplo, assinatura. O que acontece? O cara, pra assinar, ele vai assinar,
+
+69
+00:06:12.920 --> 00:06:18.840
+acessa o Kikloke. Ou, por exemplo, o cara que vai querer acessar a administração do
+
+70
+00:06:18.840 --> 00:06:23.280
+catálogo. O que ele vai ter que fazer? Ele vai ter que fazer autenticação no Kikloke.
+
+71
+00:06:23.280 --> 00:06:29.240
+Ou, o cara que vai querer acessar o catálogo em si, pra assistir os vídeos.
+
+72
+00:06:29.240 --> 00:06:33.240
+O que ele vai ter que fazer? Autenticação no Kikloke.
+
+73
+00:06:33.240 --> 00:06:37.880
+Legal? Então, esse é um ponto. Agora, a gente tem um outro ponto aqui.
+
+74
+00:06:37.880 --> 00:06:43.120
+Quando o administrador do catálogo quer criar um novo vídeo ou fazer qualquer
+
+75
+00:06:43.120 --> 00:06:47.480
+coisa desse tipo. Então, eu vou ter o admin, que vai ser o nosso front-end,
+
+76
+00:06:47.480 --> 00:06:52.400
+vai acessar o admin do catálogo, que é o nosso back-end, ali pra gente.
+
+77
+00:06:52.400 --> 00:06:57.680
+E, toda vez que um novo vídeo for cadastrado, ele vai informar pro RavichMQ
+
+78
+00:06:57.680 --> 00:07:03.480
+que esse vídeo foi cadastrado. E aí, o que vai acontecer? O encoder de vídeo vai
+
+79
+00:07:03.480 --> 00:07:10.480
+pegar essa informação que um novo vídeo foi criado, vai transpilar esse vídeo
+
+80
+00:07:10.480 --> 00:07:15.040
+ali pra gente. Bacana? É basicamente isso que acontece.
+
+81
+00:07:15.040 --> 00:07:21.200
+Aí, a gente tem uma outra situação. O vídeo foi transpilado, é mandado pro
+
+82
+00:07:21.200 --> 00:07:27.080
+RavichMQ, e o do RavichMQ vai pra administração do catálogo falando que o
+
+83
+00:07:27.080 --> 00:07:32.520
+vídeo está pronto pra ser publicado. Legal? Então, essa é uma outra dinâmica.
+
+84
+00:07:32.520 --> 00:07:38.000
+Uma outra dinâmica aqui pra gente, galera. Kafka Connection. O que acontece aqui?
+
+85
+00:07:38.000 --> 00:07:43.360
+Eu quero replicar os dados pro nosso back-end do catálogo do vídeo.
+
+86
+00:07:43.360 --> 00:07:47.640
+Então, o que eu vou fazer? O meu Kafka Connection vai acessar o admin do catálogo,
+
+87
+00:07:47.640 --> 00:07:51.840
+que, no final das contas, é o banco de dados dele. Vai ser um MySQL, aí, no
+
+88
+00:07:51.840 --> 00:07:57.120
+caso. E, daí, ele vai pegar esses dados, vai gravar no Apache Kafka, obviamente,
+
+89
+00:07:57.120 --> 00:08:02.720
+vai utilizar um outro conector, que é um SYNC, ali, no caso, e vai jogar esses dados
+
+90
+00:08:02.720 --> 00:08:10.480
+aqui no nosso catálogo de vídeos. Legal? Então, essa aí é a principal dinâmica
+
+91
+00:08:10.480 --> 00:08:16.040
+que a gente acaba tendo em relação aos nossos micro-serviços, e como que esses
+
+92
+00:08:16.040 --> 00:08:21.760
+caras acabam trabalhando ali no dia a dia. Maravilha, então, meu povo!
+
+93
+00:08:21.760 --> 00:08:26.440
+Então, essa tá aí a dinâmica dos nossos micro-serviços, como que ele vai
+
+94
+00:08:26.440 --> 00:08:30.240
+funcionar. Agora, eu não sei se você percebeu, né?
+
+95
+00:08:30.240 --> 00:08:35.400
+A gente fez setinha, flechinha, e qual é o jeito certo de fazer isso? A gente vai
+
+96
+00:08:35.400 --> 00:08:41.000
+acabar falando sobre isso daqui a pouco. Um grande abraço e até a próxima!
+

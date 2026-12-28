@@ -1,0 +1,558 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Bom, pessoal, na prática, a gente já fez a configuração de tudo que a gente precisava
+
+2
+00:00:07.000 --> 00:00:14.000
+fazer a coleta dos logs, então para a gente aumentar um pouco o nível de capacidade de
+
+3
+00:00:14.000 --> 00:00:21.000
+analisar um problema em ambiente produtivo, a gente já tem o Prometheus, já tem o log
+
+4
+00:00:21.000 --> 00:00:24.000
+agora, agora a gente vai ver isso funcionando.
+
+5
+00:00:24.000 --> 00:00:29.000
+Para ver isso funcionando, eu fiz uma collection aqui, ela está lá no nosso repositório,
+
+6
+00:00:29.000 --> 00:00:35.000
+se você olhar aqui em collection, eu fiz uma collection que ele faz request em todos
+
+7
+00:00:35.000 --> 00:00:43.000
+os serviços, basicamente desde o API dos championships até o bets, então é isso
+
+8
+00:00:43.000 --> 00:00:50.000
+que esse cara vai fazer, ele vai ficar rodando, ele tem um request para o matches, um para
+
+9
+00:00:50.000 --> 00:00:54.000
+o players, um para o championships, um para o bets.
+
+10
+00:00:55.000 --> 00:01:00.000
+Então, o que eu fiz para a gente simular aqui uma chamada ao ambiente um pouco mais
+
+11
+00:01:00.000 --> 00:01:07.000
+comercial, eu fiz aqui um runner do Prometheus, do Postman, que ele basicamente está rodando
+
+12
+00:01:07.000 --> 00:01:12.000
+ali um grupo de requisições, então ele vai lá dar um request para ele, getMatch, getChampionship
+
+13
+00:01:12.000 --> 00:01:19.000
+e createBet, é isso que ele está fazendo e ele vai simular um tráfego ali na nossa
+
+14
+00:01:19.000 --> 00:01:20.000
+aplicação.
+
+15
+00:01:20.000 --> 00:01:23.000
+Então, o que a gente vai ter que fazer agora na verdade?
+
+16
+00:01:23.000 --> 00:01:26.000
+Só vamos ver se está tudo funcionando certinho.
+
+17
+00:01:26.000 --> 00:01:32.000
+Então, só deixa eu olhar aqui, vamos ver, eu tenho ali requests, mais ou menos ali 18
+
+18
+00:01:32.000 --> 00:01:37.000
+requests por segundo, está tudo certinho, está bem belezinha.
+
+19
+00:01:37.000 --> 00:01:44.000
+Se eu olhar aqui, os timeouts estão bem baixos, os tempos, o tempo do upstream responder está
+
+20
+00:01:44.000 --> 00:01:52.000
+baixo ali, perto de 2 milissegundos ali, o Kong também está respondendo rápido, eu
+
+21
+00:01:52.000 --> 00:01:57.000
+tenho uma request rate aqui, então eu sei por aqui, lembra, a gente está falando aqui
+
+22
+00:01:57.000 --> 00:02:05.000
+de ambientes produtivos, eu já consigo ter um monitoramento, monitoramento um pouco mais
+
+23
+00:02:05.000 --> 00:02:13.000
+adequado, aqui eu consigo ver que o Kong está beleza, está tranquilo, que o serviço de
+
+24
+00:02:13.000 --> 00:02:19.000
+bets, os serviços de bets também estão respondendo muito bem, porque eu não tenho
+
+25
+00:02:19.000 --> 00:02:23.000
+nenhum problema relacionado.
+
+26
+00:02:23.000 --> 00:02:29.000
+Aqui o upstream específico está tudo de boa, bets está ok, championships, match, tudo
+
+27
+00:02:29.000 --> 00:02:34.000
+tranquilo dentro do que eu esperava.
+
+28
+00:02:34.000 --> 00:02:42.000
+Então, com isso, se eu tivesse aqui, por exemplo, se eu olhar aqui, eu tenho bastante
+
+29
+00:02:42.000 --> 00:02:52.000
+chamadas de 201 aqui, então se a gente olhar 201, eu tenho alguns valores, idealmente eu
+
+30
+00:02:52.000 --> 00:03:02.000
+não poderia ter 401 e nem 502 aqui, o que está acontecendo está em zero.
+
+31
+00:03:02.000 --> 00:03:08.000
+Agora, se eu olhar, por exemplo, 200, eu já tenho um request, então quer dizer, com
+
+32
+00:03:08.000 --> 00:03:12.000
+isso aqui, o proxy aqui, eu também não poderia ter, tudo certo, está com zero.
+
+33
+00:03:12.000 --> 00:03:19.000
+Então, na prática, o meu ambiente aqui está bastante adequado, eu tenho um número de
+
+34
+00:03:19.000 --> 00:03:27.000
+requests bons, em termos de 200, 201, então eu tenho bastante resposta de 201 aqui, eu
+
+35
+00:03:27.000 --> 00:03:33.000
+também tenho bastante resposta, vou aumentar aqui o tempo um pouquinho para a gente ver,
+
+36
+00:03:33.000 --> 00:03:40.000
+eu tenho uma resposta bem legal assim das APIs, aqui eu não tenho muitas respostas
+
+37
+00:03:40.000 --> 00:03:46.000
+relacionadas a 401, está zero, por exemplo, a 401 aqui também está zero, então significa
+
+38
+00:03:46.000 --> 00:03:48.000
+que meu ambiente está saudável.
+
+39
+00:03:48.000 --> 00:03:53.000
+Se eu tivesse um número, como aqui, eu estava fazendo alguns testes, eu estava tomando
+
+40
+00:03:53.000 --> 00:03:58.000
+bastante 401, então nesse caso, idealmente eu poderia configurar um alarme aqui para
+
+41
+00:03:58.000 --> 00:04:03.000
+falar, putz, tem muita gente tentando fazer chamadas não adequadas aqui.
+
+42
+00:04:03.000 --> 00:04:07.000
+Então perceba que eu já tenho ali um nível de monitoramento bastante razoável, em termos
+
+43
+00:04:07.000 --> 00:04:15.000
+de requisições que eu consigo avaliar aqui, em termos de eu poder entender um pouquinho
+
+44
+00:04:15.000 --> 00:04:18.000
+do meu pequeno aqui ecossistema.
+
+45
+00:04:18.000 --> 00:04:25.000
+Agora a gente vai fazer a configuração lá do Kibana, então é importante só lembrar,
+
+46
+00:04:25.000 --> 00:04:32.000
+só para relembrar aqui, eu fiz um port forward na porta 5601 e eu caí nessa primeira parada
+
+47
+00:04:32.000 --> 00:04:33.000
+aqui.
+
+48
+00:04:33.000 --> 00:04:38.000
+Então se tudo estiver funcionando, eu devo ir aqui no menuzinho aqui do Kibana, eu devo
+
+49
+00:04:38.000 --> 00:04:46.000
+ir aqui em stack management, eu vou vir aqui, colocar index part, ele já identificou que
+
+50
+00:04:46.000 --> 00:04:52.000
+eu tenho dados no meu elasticsearch, então se eu vir aqui em created, ele está dizendo
+
+51
+00:04:52.000 --> 00:05:01.000
+que o meu esquema aqui, os dados que eu tenho é no fluentd, no meu caso aqui, eu vou colocar
+
+52
+00:05:01.000 --> 00:05:10.000
+aqui, vou colocar asterisco aqui, eu vou selecionar aquele cara, no meu caso aqui eu não vou
+
+53
+00:05:10.000 --> 00:05:15.000
+querer trabalhar com dados agora, e vou criar um index part aqui.
+
+54
+00:05:15.000 --> 00:05:22.000
+Então eu criei, eu fiz a configuração, na prática já é para eu conseguir encontrar
+
+55
+00:05:22.000 --> 00:05:31.000
+alguns dados aqui, e eu já tenho bastante dados aqui na real, 12.356 documentos aqui.
+
+56
+00:05:31.000 --> 00:05:37.000
+Então se a gente analisar, vamos analisar aqui, deixa eu ver aqui, um do Cong aqui.
+
+57
+00:05:37.000 --> 00:05:43.000
+Então, se a gente for ver, eu já consigo ter, além de eu ter aquelas informações
+
+58
+00:05:43.000 --> 00:05:48.000
+do Prometheus, eu tenho algumas outras aqui que podem ser interessantes aqui para o meu
+
+59
+00:05:48.000 --> 00:05:56.000
+caso, porque por exemplo, se eu quiser fazer algumas consultas, eu consigo identificar
+
+60
+00:05:56.000 --> 00:05:57.000
+especificamente.
+
+61
+00:05:57.000 --> 00:06:02.000
+Mas beleza, do que a gente está falando e do que pode ajudar bastante a gente aqui.
+
+62
+00:06:02.000 --> 00:06:07.000
+Lembra que eu falei que é importante que você repasse o RequestID?
+
+63
+00:06:07.000 --> 00:06:14.000
+Olha que legal, se por exemplo, eu pegar esse RequestID específico, se alguém vir e falar
+
+64
+00:06:14.000 --> 00:06:21.000
+para o senhor, estou com um problema naquele RequestID específico, você pode usar aqui
+
+65
+00:06:21.000 --> 00:06:25.000
+o esquema de busca do Kibana.
+
+66
+00:06:26.000 --> 00:06:33.000
+Então se por exemplo, a gente vir aqui e colocar lá, eu quero especificamente, Response,
+
+67
+00:06:33.000 --> 00:06:37.000
+headers, Cong, RequestID, eu quero esse cara.
+
+68
+00:06:37.000 --> 00:06:43.000
+Se eu vir aqui, olha que legal, eu consigo buscar unitariamente esse cara.
+
+69
+00:06:43.000 --> 00:06:49.000
+Então eu consigo, se alguém falar, cara, tive um problema naquela requisição, você
+
+70
+00:06:49.000 --> 00:06:54.000
+consegue buscar especificamente por aquela requisição.
+
+71
+00:06:54.000 --> 00:07:00.000
+E é importante que a gente veja, cara, na prática não teve um problema lá, ele deu
+
+72
+00:07:00.000 --> 00:07:01.000
+201.
+
+73
+00:07:01.000 --> 00:07:07.000
+Em geral, esse problema veio para você com RequestID tipo 400 e 500, então daí você
+
+74
+00:07:07.000 --> 00:07:11.000
+conseguiria identificar onde aconteceu o problema.
+
+75
+00:07:11.000 --> 00:07:19.000
+Lembra que esse Cong, RequestID, idealmente você deveria logar lá dentro da sua aplicação,
+
+76
+00:07:20.000 --> 00:07:26.000
+ou colocar o RequestID dentro do log da sua aplicação, para você ter o controle total
+
+77
+00:07:26.000 --> 00:07:34.000
+aí desde a entrada pelo API Gateway, passando pelo Swistack até chegar no Datastore do
+
+78
+00:07:34.000 --> 00:07:39.000
+Elasticsearch, que é o nosso caso aqui, e você conseguir fazer buscas específicas.
+
+79
+00:07:39.000 --> 00:07:44.000
+Por exemplo, eu poderia, nesse caso aqui, se algum usuário reportasse o erro, eu conseguiria
+
+80
+00:07:45.000 --> 00:07:52.000
+ver aqui no Cong, que no Cong não deu problema, então deve ter acontecido em outra parte
+
+81
+00:07:52.000 --> 00:07:55.000
+da infraestrutura, porque a resposta foi 201.
+
+82
+00:07:55.000 --> 00:08:02.000
+Lembra que é importante que você repasse essas requisições, esse RequestID específico
+
+83
+00:08:02.000 --> 00:08:07.000
+para a sua aplicação, está aumentando aqui, eu estou mandando um RequestID lá e está
+
+84
+00:08:07.000 --> 00:08:13.000
+aumentando o número de documentos aqui, o que significa que o Cong está dando até
+
+85
+00:08:13.000 --> 00:08:18.000
+problemas de conexão já com o Elasticsearch, pelo número de documentos.
+
+86
+00:08:18.000 --> 00:08:24.000
+Então, aqui de novo ele achou especificamente, você pode até achar por parte assim, mas
+
+87
+00:08:24.000 --> 00:08:26.000
+é melhor você indexar a busca por aqui.
+
+88
+00:08:26.000 --> 00:08:32.000
+Então, sei também que deu latência de um milissegundo, então perceba que além de
+
+89
+00:08:32.000 --> 00:08:39.000
+eu ter as métricas, que é uma coisa mais sumarizada, eu tenho a unicidade de um RequestID,
+
+90
+00:08:40.000 --> 00:08:46.000
+que é importante no momento de você fazer o troubleshooting específico daquele usuário.
+
+91
+00:08:46.000 --> 00:08:53.000
+Aqui ele até mostra o token JWT, então se a gente pegar aqui esse JWT, eu acredito
+
+92
+00:08:53.000 --> 00:09:00.000
+que a gente consiga até identificar algumas informações do token, vamos lá.
+
+93
+00:09:00.000 --> 00:09:06.000
+Deixa eu ver aqui, eu consigo até identificar quem que é, que é a Maria, então ele coloca
+
+94
+00:09:06.000 --> 00:09:10.000
+algumas informações, lembrando que é só o token JWT, isso aqui não teria problema
+
+95
+00:09:10.000 --> 00:09:14.000
+a gente julgar, beleza?
+
+96
+00:09:14.000 --> 00:09:21.000
+Então, aqui eu consigo ver mais alguma coisa que complementa as métricas.
+
+97
+00:09:21.000 --> 00:09:27.000
+Então, eu já tenho ali uma parte do ambiente que eu já considero bastante eficaz para
+
+98
+00:09:27.000 --> 00:09:34.000
+você, tem produção, você já tem métrica, para você ver uma coisa mais sumarizada e
+
+99
+00:09:34.000 --> 00:09:42.000
+você já tem o log unitário usando o RequestID aqui e repassando esse RequestID para a sua
+
+100
+00:09:42.000 --> 00:09:48.000
+aplicação, e com isso eu acho que você já consegue ter uma certa capacidade de fazer
+
+101
+00:09:48.000 --> 00:09:53.000
+troubleshooting aí dentro do seu Cone.
+
+102
+00:09:53.000 --> 00:09:59.000
+Então, é isso que a gente tinha para mostrar, para colocar em termos de produção, lembra
+
+103
+00:09:59.000 --> 00:10:04.000
+que é uma parte importante do que a gente fez.
+
+104
+00:10:04.000 --> 00:10:11.000
+A gente foi lá no capítulo de pipelines, a gente configurou o pipeline para que ele
+
+105
+00:10:11.000 --> 00:10:20.000
+validasse, para que eu tivesse um padrão de API na minha aplicação, eu rodei um
+
+106
+00:10:20.000 --> 00:10:26.000
+linter de OpenAPI, então eu fiz esse processo, eu também chequei o contrato, então eu também
+
+107
+00:10:26.000 --> 00:10:33.000
+garanti que ninguém foi quebrado nesse processo, eu fiz um pull request adicionando os plugins
+
+108
+00:10:33.000 --> 00:10:40.000
+lá de log, o Argo foi capaz de aplicar essa configuração de log, então veja que eu
+
+109
+00:10:40.000 --> 00:10:45.000
+já não tive que chamar nenhuma API usando Conga, veja que eu já consegui usar um fluxo
+
+110
+00:10:45.000 --> 00:10:52.000
+de CI um pouquinho mais avançado e no final, agora, a gente adicionou o log e a gente conseguiu
+
+111
+00:10:52.000 --> 00:10:58.000
+ali, do que a gente já tinha nos módulos anteriores, desde Prometheus até log.
+
+112
+00:10:58.000 --> 00:11:02.000
+Então, tem métrica sumarizada e log unicidade.
+
+113
+00:11:02.000 --> 00:11:08.000
+Então, a gente já tem um ambiente um pouco mais próximo de um ambiente produtivo.
+
+114
+00:11:08.000 --> 00:11:15.000
+Existem outras possibilidades de você trabalhar com Conga para ainda mais aumentar esse nível
+
+115
+00:11:15.000 --> 00:11:20.000
+de monitoramento, de capacidade de analisar problemas, que é colocando o Jaeger, por
+
+116
+00:11:20.000 --> 00:11:24.000
+exemplo, ou um trace distribuído, o Conga também suporta isso.
+
+117
+00:11:24.000 --> 00:11:35.000
+Se você quiser, você pode olhar lá o plugin, eu vou até deixar aqui, Conga Zipkin Plugin.
+
+118
+00:11:35.000 --> 00:11:44.000
+Esse plugin aqui, ele permite que você coloque trace distribuído na sua aplicação, usando
+
+119
+00:11:44.000 --> 00:11:47.000
+o Zipkin ou usando o Jaeger.
+
+120
+00:11:47.000 --> 00:11:55.000
+É importante lembrar que ele tem algumas configurações sobre qual tipo de tracing
+
+121
+00:11:55.000 --> 00:11:57.000
+você pode usar aqui.
+
+122
+00:11:57.000 --> 00:12:03.000
+Se você olhar aqui, ele suporta o B3, B3 Single, W3C, Jaeger, OpenTelemetry.
+
+123
+00:12:03.000 --> 00:12:10.000
+Então, você poderia aumentar ainda, colocando ainda mais o tracing distribuído e daí você
+
+124
+00:12:10.000 --> 00:12:14.000
+teria uma stack ainda mais completa sobre observabilidade.
+
+125
+00:12:14.000 --> 00:12:18.000
+Aí a gente está falando especificamente sobre observabilidade.
+
+126
+00:12:18.000 --> 00:12:22.000
+A gente teria métrica, trace distribuído e log.
+
+127
+00:12:22.000 --> 00:12:29.000
+Mas, com métrica e log, você já consegue um bom nível de trabochudinho, que eu acho
+
+128
+00:12:29.000 --> 00:12:34.000
+que você já consegue colocar e trabalhar muito bem em ambientes produtivos.
+
+129
+00:12:34.000 --> 00:12:38.000
+Então, é isso que a gente tinha para falar de Conga, Perigazer e Kubernetes.
+
+130
+00:12:38.000 --> 00:12:43.000
+A gente viu lá, desde ferramentas como o Argo, como o Prometheus novamente, mas agora
+
+131
+00:12:43.000 --> 00:12:46.000
+voltado ao ecossistema Kubernetes.
+
+132
+00:12:46.000 --> 00:12:51.000
+A gente viu o CRBs, a gente viu como fazer o deploymento do Conga, que a gente não precisa
+
+133
+00:12:51.000 --> 00:12:53.000
+mais de banco de dados.
+
+134
+00:12:53.000 --> 00:12:59.000
+Esse módulo foi sobre como trabalhar com, a gente viu OpenID, como trabalhar com o Conga
+
+135
+00:12:59.000 --> 00:13:01.000
+em ambientes usando Kubernetes.
+
+136
+00:13:01.000 --> 00:13:08.000
+O que, na minha opinião, facilita muito, quem tem essa facilidade, facilita o deployment
+
+137
+00:13:08.000 --> 00:13:16.000
+da sua aplicação e trabalhar com ferramentas que favorecem ciclos de CI e CD.
+
+138
+00:13:16.000 --> 00:13:18.000
+Então, é isso que a gente tinha para esse módulo.
+
+139
+00:13:18.000 --> 00:13:21.000
+Pessoal, muito obrigado e até a próxima.
+

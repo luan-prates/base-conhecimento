@@ -1,0 +1,974 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Salve, das belezas. Continuamos essa saga aqui no Key Cloaking.
+
+2
+00:00:03.140 --> 00:00:06.000
+Agora, nós vamos fazer a primeira etapa
+
+3
+00:00:06.140 --> 00:00:08.640
+do fluxo de autenticação em Blizzard Flow,
+
+4
+00:00:08.760 --> 00:00:12.000
+que é o momento de acessar a aplicação React
+
+5
+00:00:12.140 --> 00:00:15.000
+e redirecionar para o Key Cloaking.
+
+6
+00:00:15.140 --> 00:00:18.600
+Ou seja, nós vamos ter que gerar o login,
+
+7
+00:00:18.740 --> 00:00:23.000
+ou melhor, gerar a URL do login, como foi feito lá com o Express.
+
+8
+00:00:23.140 --> 00:00:28.000
+A gente já viu como que isso é simples de fazer
+
+9
+00:00:29.000 --> 00:00:32.000
+com o próprio URL Search Patterns.
+
+10
+00:00:32.140 --> 00:00:35.000
+Então, eu acabei já colocando aqui um código
+
+11
+00:00:35.140 --> 00:00:38.000
+nesse arquivo utils.ts.
+
+12
+00:00:38.140 --> 00:00:40.000
+Esse arquivo aqui vai servir como base
+
+13
+00:00:40.140 --> 00:00:43.000
+para poder criar toda a base de autenticação.
+
+14
+00:00:43.140 --> 00:00:48.000
+Eu quero fazer nesse arquivo as configurações mais de baixo nível
+
+15
+00:00:48.140 --> 00:00:51.000
+em relação à autenticação aqui do nosso front.
+
+16
+00:00:51.140 --> 00:00:55.000
+Esse arquivo poderia ser utilizado lá junto com o Angular,
+
+17
+00:00:55.000 --> 00:00:56.000
+junto com o Vue.js.
+
+18
+00:00:56.140 --> 00:01:00.000
+Aqui dentro desse arquivo, nós não vamos ter nada de React.
+
+19
+00:01:00.140 --> 00:01:04.000
+Então, se você pegar e usar esse exemplo aí no seu SPA favorito,
+
+20
+00:01:04.140 --> 00:01:08.000
+tudo bem, para mostrar que depende
+
+21
+00:01:08.140 --> 00:01:11.000
+de qualquer lugar que a gente queira trabalhar.
+
+22
+00:01:11.140 --> 00:01:18.000
+Beleza, vamos entender a lógica desse arquivo aqui
+
+23
+00:01:18.140 --> 00:01:21.000
+antes de implementar aqui na nossa página de login.
+
+24
+00:01:22.000 --> 00:01:25.000
+Então, a ideia é chamar essa função,
+
+25
+00:01:25.140 --> 00:01:27.000
+retornar o endereço de login.
+
+26
+00:01:27.140 --> 00:01:29.000
+Eu não estou preocupado aqui em fazer o redirecionamento.
+
+27
+00:01:29.140 --> 00:01:32.000
+Isso aí é com o próprio componente.
+
+28
+00:01:32.140 --> 00:01:37.000
+Já quero trabalhar também com o State Pattern e com o nonce
+
+29
+00:01:37.140 --> 00:01:41.000
+para já adicionar essa proteção
+
+30
+00:01:41.140 --> 00:01:45.000
+que foi vista no capítulo anterior ali sobre a taxa.
+
+31
+00:01:45.140 --> 00:01:49.000
+Então, como eu já falei que você pode utilizar
+
+32
+00:01:49.000 --> 00:01:53.000
+eu já falei que você gera um número aleatório
+
+33
+00:01:53.140 --> 00:01:56.000
+conforme você quiser, não tem uma regra específica.
+
+34
+00:01:56.140 --> 00:02:02.000
+No caso aqui do front, como a gente não tem acesso ao cripto do Node.js,
+
+35
+00:02:02.140 --> 00:02:06.000
+temos acesso apenas ao JavaScript que está ali no browser,
+
+36
+00:02:06.140 --> 00:02:09.000
+usei o próprio MathHandle aqui para ele poder gerar
+
+37
+00:02:11.000 --> 00:02:13.000
+um número aleatório para o State.
+
+38
+00:02:13.140 --> 00:02:18.000
+Na verdade, ele vai gerar aqui uma sequência de caracteres
+
+39
+00:02:18.000 --> 00:02:21.000
+para o nonce para o State.
+
+40
+00:02:21.140 --> 00:02:24.000
+E aí o mesmo sistema, apesar da gente ter front-end, é o mesmo sistema.
+
+41
+00:02:24.140 --> 00:02:27.000
+A gente armazena essas informações locais
+
+42
+00:02:27.140 --> 00:02:30.000
+e por questão de segurança, para ser mais seguro,
+
+43
+00:02:30.140 --> 00:02:33.000
+se armazena no próprio cookie.
+
+44
+00:02:33.140 --> 00:02:36.000
+Então, eu estou utilizando esse js-cookie,
+
+45
+00:02:36.140 --> 00:02:40.000
+pode ser utilizado qualquer lib para poder armazenar nos cookies
+
+46
+00:02:40.140 --> 00:02:47.000
+e, claro, lembrar de, em produção, armazenar em cookie.
+
+47
+00:02:48.000 --> 00:02:52.000
+Seguro, com HTTPS,
+
+48
+00:02:53.000 --> 00:02:56.000
+para impedir que outros tenham acesso a esse cookie.
+
+49
+00:02:56.140 --> 00:03:00.000
+Então, armazenamos lá o nonce, armazenamos o State,
+
+50
+00:03:01.000 --> 00:03:04.000
+criamos os parâmetros que são adicionados
+
+51
+00:03:04.140 --> 00:03:06.000
+como carry string ali na nossa URL.
+
+52
+00:03:06.140 --> 00:03:09.000
+Show de bola! Então, esse código aqui faz isso.
+
+53
+00:03:09.140 --> 00:03:14.000
+Agora, no login, como que vai ser a nossa lógica aqui
+
+54
+00:03:14.140 --> 00:03:15.000
+para poder fazer o redirecionamento?
+
+55
+00:03:15.000 --> 00:03:17.000
+Vamos imaginar o seguinte.
+
+56
+00:03:17.140 --> 00:03:20.000
+Estou acessando o meu barra-login.
+
+57
+00:03:21.000 --> 00:03:23.000
+Pode ser que eu já estou autenticado.
+
+58
+00:03:24.000 --> 00:03:27.000
+Eu não precisaria redirecionar lá para o cookie.
+
+59
+00:03:27.140 --> 00:03:31.000
+Isso é uma verificação importante.
+
+60
+00:03:31.140 --> 00:03:35.000
+Daqui a pouco, a gente vai montar aqui um context API,
+
+61
+00:03:35.140 --> 00:03:38.000
+que é um gerenciamento de estado
+
+62
+00:03:38.140 --> 00:03:40.000
+aqui dentro da própria aplicação React,
+
+63
+00:03:40.140 --> 00:03:43.000
+que essa informação é trafegável,
+
+64
+00:03:43.000 --> 00:03:45.000
+acessível em todos os componentes.
+
+65
+00:03:45.140 --> 00:03:47.000
+Então, imagina que a gente tem aqui
+
+66
+00:03:47.140 --> 00:03:52.000
+alguma coisa que é o contexto da autenticação.
+
+67
+00:03:52.140 --> 00:03:55.000
+Então, eu tenho aqui um alph...
+
+68
+00:03:56.000 --> 00:04:00.000
+Qual é o texto? Vai ser um objeto.
+
+69
+00:04:01.000 --> 00:04:03.000
+E aí, eu tenho aqui...
+
+70
+00:04:04.000 --> 00:04:06.000
+Se tem um alph lá...
+
+71
+00:04:08.000 --> 00:04:11.000
+Posso colocar aqui se eu estou autenticado ou não.
+
+72
+00:04:14.000 --> 00:04:17.000
+Se alph é uma informação booleana.
+
+73
+00:04:19.000 --> 00:04:22.000
+Esse carinha aqui não vai ficar dessa forma.
+
+74
+00:04:23.000 --> 00:04:25.000
+Quando a gente terminar, ele vai puxar
+
+75
+00:04:25.140 --> 00:04:28.000
+as informações necessárias para saber ali pelo cookie
+
+76
+00:04:28.140 --> 00:04:30.000
+se a gente está autenticado ou não.
+
+77
+00:04:30.140 --> 00:04:32.000
+Mas, por enquanto, ele vai ficar fixo.
+
+78
+00:04:32.140 --> 00:04:35.000
+Mas imagine que isso aqui seja true.
+
+79
+00:04:36.000 --> 00:04:40.000
+Então, aqui no retorno do nosso componente,
+
+80
+00:04:40.140 --> 00:04:42.000
+a gente vai fazer aqui a seguinte análise.
+
+81
+00:04:42.000 --> 00:04:44.000
+Se alph é true...
+
+82
+00:04:45.000 --> 00:04:48.000
+Então, eu quero navegar para o meu admin.
+
+83
+00:04:48.140 --> 00:04:51.000
+Então, eu vou usar aqui o componente navigate
+
+84
+00:04:51.140 --> 00:04:53.000
+desse React Router.
+
+85
+00:04:53.140 --> 00:04:55.000
+Posso colocar aqui a rota...
+
+86
+00:04:56.000 --> 00:04:58.000
+Barra admin.
+
+87
+00:05:01.000 --> 00:05:02.000
+Barra admin.
+
+88
+00:05:03.000 --> 00:05:07.000
+Caso contrário, eu quero mostrar um carregando.
+
+89
+00:05:09.000 --> 00:05:10.000
+Um loading.
+
+90
+00:05:13.000 --> 00:05:16.000
+Justamente porque em um componente React
+
+91
+00:05:16.140 --> 00:05:18.000
+a gente tem que retornar alguma coisa.
+
+92
+00:05:20.000 --> 00:05:23.000
+Então, vamos pegar aqui no roteamento...
+
+93
+00:05:25.000 --> 00:05:27.000
+Eu vou duplicar...
+
+94
+00:05:27.140 --> 00:05:30.000
+Na verdade, aqui eu posso tirar esse private route
+
+95
+00:05:30.140 --> 00:05:32.000
+e deixar somente o admin dessa forma.
+
+96
+00:05:34.000 --> 00:05:38.000
+Então, a primeira coisa que eu estou verificando aqui...
+
+97
+00:05:38.140 --> 00:05:41.000
+Eu vou redirecionar para o admin e mostro um loading.
+
+98
+00:05:42.000 --> 00:05:43.000
+Para poder retornar.
+
+99
+00:05:43.140 --> 00:05:45.000
+Aí eu utilizo o useEffect.
+
+100
+00:05:50.000 --> 00:05:54.000
+Que lida com os efeitos de renderização do componente,
+
+101
+00:05:54.140 --> 00:05:56.000
+porque isso aqui é chamado várias vezes
+
+102
+00:05:56.140 --> 00:05:59.000
+por um React adequar ao comportamento
+
+103
+00:05:59.140 --> 00:06:02.000
+de acordo com o que o usuário vai mexendo.
+
+104
+00:06:03.000 --> 00:06:04.000
+E a gente acaba...
+
+105
+00:06:05.000 --> 00:06:07.000
+Olhando aqui o...
+
+106
+00:06:10.000 --> 00:06:11.000
+Nosso contexto.
+
+107
+00:06:13.000 --> 00:06:15.000
+Se eu tiver...
+
+108
+00:06:17.000 --> 00:06:18.000
+Um alphi...
+
+109
+00:06:19.000 --> 00:06:21.000
+Melhor, se eu não tiver alphi indicado,
+
+110
+00:06:21.140 --> 00:06:25.000
+então eu faço um window.location.href...
+
+111
+00:06:28.000 --> 00:06:32.000
+Passando o nosso makeUrlLogin.
+
+112
+00:06:34.000 --> 00:06:36.000
+A gente não pode retornar isso aqui direto.
+
+113
+00:06:38.000 --> 00:06:40.000
+Poderia até colocar um if aqui,
+
+114
+00:06:40.000 --> 00:06:44.000
+mas não é uma boa prática quebrar o comportamento aqui.
+
+115
+00:06:44.140 --> 00:06:46.000
+É bom colocar no efeito.
+
+116
+00:06:48.000 --> 00:06:50.000
+Inclusive, ele está espiando aqui comigo.
+
+117
+00:06:50.140 --> 00:06:53.000
+Falou, coloca isso aí no use mesmo, porque vai ficar recriando.
+
+118
+00:06:53.140 --> 00:06:55.000
+São coisas do próprio React.
+
+119
+00:06:55.140 --> 00:06:59.000
+Mas a questão é que quando ele vir aqui na primeira renderização,
+
+120
+00:06:59.140 --> 00:07:01.000
+vai ter um loading, que você poderia colocar um CSS
+
+121
+00:07:01.140 --> 00:07:03.000
+ou qualquer coisa nesse sentido.
+
+122
+00:07:04.000 --> 00:07:07.000
+Enquanto ele vai aplicar aqui o redirecionamento
+
+123
+00:07:07.000 --> 00:07:09.000
+e de fato vai lá para o que colocou.
+
+124
+00:07:09.140 --> 00:07:12.000
+Caso você esteja autenticado, a gente pode até fazer aqui o teste.
+
+125
+00:07:14.000 --> 00:07:16.000
+Estou com o byte rodando? Não.
+
+126
+00:07:16.140 --> 00:07:17.000
+Então...
+
+127
+00:07:20.000 --> 00:07:23.000
+Vamos ver aqui.
+
+128
+00:07:25.000 --> 00:07:27.000
+Barra login.
+
+129
+00:07:28.000 --> 00:07:31.000
+Ele mostrou ali a admin, então a gente vai ver aqui
+
+130
+00:07:32.000 --> 00:07:33.000
+no DevTools.
+
+131
+00:07:34.000 --> 00:07:35.000
+Olha.
+
+132
+00:07:36.000 --> 00:07:37.000
+Vai acontecer.
+
+133
+00:07:37.140 --> 00:07:42.000
+Eu acessei o barra login, depois ele vai redirecionar para o barra admin.
+
+134
+00:07:42.140 --> 00:07:47.000
+Claro que eu não tenho isso prescrito aqui, porque é uma SPA.
+
+135
+00:07:51.000 --> 00:07:54.000
+Mas o que eu queria mostrar aqui para vocês é a ideia.
+
+136
+00:07:54.140 --> 00:07:56.000
+Então, eu vou colocar aqui como false.
+
+137
+00:07:56.140 --> 00:07:59.000
+Isso vai fazer com que a gente faça o redirecionamento.
+
+138
+00:07:59.140 --> 00:08:02.000
+Então, agora, quando acessar o barra login,
+
+139
+00:08:02.000 --> 00:08:04.000
+então, olha só, nós temos aqui
+
+140
+00:08:06.000 --> 00:08:08.000
+um client not found.
+
+141
+00:08:08.140 --> 00:08:12.000
+Vamos olhar se eu fiz alguma coisa específica ali,
+
+142
+00:08:12.140 --> 00:08:15.000
+se eu quebrei meu client, etc, mas tivemos o redirecionamento.
+
+143
+00:08:15.140 --> 00:08:18.000
+Então, acessei o barra login, ele formou o endereço
+
+144
+00:08:18.140 --> 00:08:20.000
+e fez o redirecionamento aqui.
+
+145
+00:08:20.140 --> 00:08:23.000
+Com todas as informações pertinentes.
+
+146
+00:08:23.140 --> 00:08:25.000
+Está aqui o nosso nonce e o state.
+
+147
+00:08:27.000 --> 00:08:28.000
+Aqui é o hash.
+
+148
+00:08:29.000 --> 00:08:31.000
+Está sendo armazenado lá nos cookies.
+
+149
+00:08:31.140 --> 00:08:33.000
+Local host na porta 3.000.
+
+150
+00:08:33.140 --> 00:08:36.000
+Agora, vamos ver aqui por que que...
+
+151
+00:08:38.000 --> 00:08:40.000
+Na verdade, eu sei por que.
+
+152
+00:08:40.140 --> 00:08:42.000
+Eu tenho a aplicação aqui de...
+
+153
+00:08:43.000 --> 00:08:45.000
+Acho que é diferente, né?
+
+154
+00:08:46.000 --> 00:08:49.000
+Eu tenho o Helm e o client, na verdade,
+
+155
+00:08:49.140 --> 00:08:52.000
+é o nosso full-cycle client aqui.
+
+156
+00:08:59.000 --> 00:09:01.000
+Full-cycle client.
+
+157
+00:09:05.000 --> 00:09:09.000
+E aqui, na verdade, é o full-cycle Helm.
+
+158
+00:09:13.000 --> 00:09:15.000
+Então, vamos lá de novo.
+
+159
+00:09:15.140 --> 00:09:20.000
+Local host na porta 3.000.
+
+160
+00:09:20.140 --> 00:09:22.000
+Login.
+
+161
+00:09:22.140 --> 00:09:25.000
+Deixa eu limpar aqui, porque eu estou preservando o log.
+
+162
+00:09:28.000 --> 00:09:29.000
+E pronto.
+
+163
+00:09:30.000 --> 00:09:32.000
+Ele deu...
+
+164
+00:09:34.000 --> 00:09:36.000
+Um erro aqui, que é comum.
+
+165
+00:09:37.000 --> 00:09:40.000
+Vamos pegar aqui o retorno de volta.
+
+166
+00:09:41.000 --> 00:09:42.000
+Apesar que eu acho que eu...
+
+167
+00:09:44.000 --> 00:09:46.000
+Apesar que eu vou conseguir pegar esse retorno aqui.
+
+168
+00:09:48.000 --> 00:09:50.000
+Tem o callback.
+
+169
+00:09:50.000 --> 00:09:52.000
+Que é o carregamento dos componentes.
+
+170
+00:09:52.140 --> 00:09:54.000
+Está aqui o callback.
+
+171
+00:09:56.000 --> 00:09:58.000
+A gente não consegue nem ter acesso aqui,
+
+172
+00:09:58.140 --> 00:10:02.000
+mas vamos pegar essa URL para ver o erro que está acontecendo.
+
+173
+00:10:03.000 --> 00:10:06.000
+Então, a gente tem ali o endereço.
+
+174
+00:10:07.000 --> 00:10:10.000
+Aí ele mostrou um erro e na descrição ele está falando
+
+175
+00:10:10.140 --> 00:10:15.000
+que o cliente não é permitido para iniciar o fluxo
+
+176
+00:10:15.140 --> 00:10:17.000
+do implicitization.
+
+177
+00:10:17.000 --> 00:10:20.000
+Para iniciar o fluxo do implicit flow.
+
+178
+00:10:20.140 --> 00:10:22.000
+Ele está desabilitado.
+
+179
+00:10:22.140 --> 00:10:25.000
+A gente tem que habilitar ele lá no admin.
+
+180
+00:10:25.140 --> 00:10:29.000
+Então, vamos...
+
+181
+00:10:31.000 --> 00:10:33.000
+Acessar lá o admin.
+
+182
+00:10:35.000 --> 00:10:37.000
+Para a gente poder trabalhar com esse fluxo aqui.
+
+183
+00:10:37.140 --> 00:10:40.000
+Na verdade, tem que ser o Realm Master.
+
+184
+00:10:40.140 --> 00:10:43.000
+Client, full-cycle client.
+
+185
+00:10:43.000 --> 00:10:47.000
+Aqui embaixo já vai ter a informação.
+
+186
+00:10:47.140 --> 00:10:49.000
+A gente poder habilitar o implicit flow.
+
+187
+00:10:49.140 --> 00:10:51.000
+Beleza.
+
+188
+00:10:51.140 --> 00:10:55.000
+Então, agora vamos ver que ele redirecionou de volta.
+
+189
+00:10:55.140 --> 00:10:57.000
+Para o callback como a gente colocou.
+
+190
+00:10:57.140 --> 00:11:01.000
+Então, barra login.
+
+191
+00:11:03.000 --> 00:11:04.000
+Deixa eu tirar essa...
+
+192
+00:11:08.000 --> 00:11:11.000
+Claro, porque também eu destruí a aplicação
+
+193
+00:11:11.000 --> 00:11:14.000
+ao fazer essa adição aqui.
+
+194
+00:11:14.140 --> 00:11:16.000
+Agora já deu certo.
+
+195
+00:11:17.000 --> 00:11:20.000
+Então, vamos olhar aqui novamente.
+
+196
+00:11:21.000 --> 00:11:23.000
+Barra login.
+
+197
+00:11:23.140 --> 00:11:26.000
+Então, acessamos aqui.
+
+198
+00:11:26.140 --> 00:11:29.000
+Inclusive, tem lá os cooks.
+
+199
+00:11:29.140 --> 00:11:32.000
+E aqui está o redirecionamento.
+
+200
+00:11:35.000 --> 00:11:37.000
+Ele está esperando...
+
+201
+00:11:38.000 --> 00:11:41.000
+Que a gente informe ali a nossa senha.
+
+202
+00:11:41.140 --> 00:11:45.000
+Agora, um detalhe importante sobre o implicit flow.
+
+203
+00:11:45.140 --> 00:11:49.000
+Agora vamos consolidar aqui a questão na aula.
+
+204
+00:11:49.140 --> 00:11:55.000
+É que o response type que na authorization code era code.
+
+205
+00:11:57.000 --> 00:12:00.000
+Aqui eu coloco token.
+
+206
+00:12:00.140 --> 00:12:03.000
+E aqui é um ponto importante sobre isso.
+
+207
+00:12:03.000 --> 00:12:08.000
+Se você colocar apenas token, vai retornar apenas o access token.
+
+208
+00:12:10.000 --> 00:12:13.000
+Na hora que vier de volta com o callback.
+
+209
+00:12:13.140 --> 00:12:17.000
+Então, se você quer o ID token também, você coloca o ID token.
+
+210
+00:12:17.140 --> 00:12:19.000
+Então, aqui está o ponto de você ver...
+
+211
+00:12:19.140 --> 00:12:21.000
+Não, espera aí. Já tem tudo no access token.
+
+212
+00:12:21.140 --> 00:12:23.000
+Não preciso colocar ID token.
+
+213
+00:12:23.140 --> 00:12:28.000
+Mas eu estou colocando ele aqui apenas por conveniência.
+
+214
+00:12:29.000 --> 00:12:32.000
+E aqui eu vou colocar o ID token.
+
+215
+00:12:33.000 --> 00:12:37.000
+E aqui eu estou colocando o escopo OpenID.
+
+216
+00:12:38.000 --> 00:12:41.000
+A nossa autenticação também.
+
+217
+00:12:41.140 --> 00:12:44.000
+Eu acho que o escopo em OpenID não é necessário.
+
+218
+00:12:44.140 --> 00:12:48.000
+A gente deixa comentado aqui depois no teste.
+
+219
+00:12:48.140 --> 00:12:50.000
+Se for necessário, a gente habilita novamente.
+
+220
+00:12:50.140 --> 00:12:57.000
+Porque como já está o OpenID aqui, ele vai retornar os dois tokens.
+
+221
+00:12:57.140 --> 00:13:01.000
+Então, se você tivesse aí uma aplicação HTML comum.
+
+222
+00:13:02.140 --> 00:13:09.000
+Num Vue.js, no Angular é o processo de você levantar a autenticação com a sua lib.
+
+223
+00:13:10.000 --> 00:13:13.000
+Verificar se está autenticado e redirecionar para o admin.
+
+224
+00:13:13.140 --> 00:13:17.000
+Caso contrário, talvez você não precisa de um loading.
+
+225
+00:13:17.140 --> 00:13:20.000
+Dá para fazer sem aqui, mas isso aqui é conveniente.
+
+226
+00:13:20.140 --> 00:13:23.000
+Porque é o primeiro acesso que o usuário está dando ao nosso sistema.
+
+227
+00:13:23.140 --> 00:13:27.000
+Mostra algum carregamento, mostra acessando tal.
+
+228
+00:13:28.000 --> 00:13:31.000
+Ele redireciona lá para o QCloak.
+
+229
+00:13:31.000 --> 00:13:33.000
+Mas o que está fazendo aqui é essa análise.
+
+230
+00:13:33.140 --> 00:13:36.000
+Toda vez que o alph.context mudar.
+
+231
+00:13:36.140 --> 00:13:39.000
+Que é o nosso objeto depois que a gente vai trabalhar com esse contexto.
+
+232
+00:13:39.140 --> 00:13:43.000
+Vai executar novamente o useEffect.
+
+233
+00:13:43.140 --> 00:13:48.000
+Então, carregou a princípio.
+
+234
+00:13:49.000 --> 00:13:53.000
+Aqui ele está com o alph igual a falso.
+
+235
+00:13:53.140 --> 00:13:59.000
+A gente vai fazer a leitura inicial do QCloak.
+
+236
+00:13:59.000 --> 00:14:02.000
+Na primeira renderização do componente login.
+
+237
+00:14:02.140 --> 00:14:04.000
+Nós já vamos saber se a gente está autenticado ou não.
+
+238
+00:14:04.140 --> 00:14:07.000
+Então, é aqui que a gente faz o redirecionamento.
+
+239
+00:14:07.140 --> 00:14:09.000
+Para sempre retornar alguma coisa aqui com o React.
+
+240
+00:14:09.140 --> 00:14:10.000
+Show de bola pessoal.
+
+241
+00:14:10.140 --> 00:14:13.000
+Então, fizemos aqui a nossa primeira etapa.
+
+242
+00:14:13.140 --> 00:14:14.000
+Vamos seguir na nossa saga.
+
+243
+00:14:14.140 --> 00:14:16.000
+É isso aí e até a próxima.
+

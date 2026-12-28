@@ -1,0 +1,306 @@
+WEBVTT
+
+1
+00:00:00.560 --> 00:00:09.040
+Olá pessoal, tudo bem? Agora que a gente tem uma base um pouco melhor do Go, agora que você entendeu um pouco melhor a estrutura que a gente vai utilizar
+
+2
+00:00:09.040 --> 00:00:16.560
+compondo os workers do nosso projeto, a gente vai começar oficialmente a desenvolver o nosso micro serviço.
+
+3
+00:00:17.080 --> 00:00:29.020
+Esse micro serviço não é muito complexo, mas ele tem diversos passos que a gente vai ter que seguir, principalmente porque a gente vai estar fazendo muito download, muito upload de arquivos, tá?
+
+4
+00:00:29.280 --> 00:00:30.360
+Então, vamos lá.
+
+5
+00:00:30.760 --> 00:00:36.580
+Pra facilitar a nossa vida, eu tenho um Dockerfile pronto aqui, tá?
+
+6
+00:00:36.860 --> 00:00:37.240
+Por quê?
+
+7
+00:00:37.600 --> 00:00:39.300
+Porque os nossos vídeos, tá?
+
+8
+00:00:39.660 --> 00:00:46.060
+Eles vão ser encodados no final das contas, extraídos, fragmentados, depois eu vou mostrar o processo
+
+9
+00:00:46.060 --> 00:00:47.880
+pra você, utilizando
+
+10
+00:00:47.880 --> 00:00:49.860
+uma ferramenta que é chamada de
+
+11
+00:00:49.860 --> 00:00:52.260
+Bento4, tá? Bento4.
+
+12
+00:00:52.540 --> 00:00:54.020
+Legal? E pra você
+
+13
+00:00:54.020 --> 00:00:56.420
+não perder tempo instalando essa biblioteca,
+
+14
+00:00:56.500 --> 00:00:57.920
+tudo isso, etc, eu tenho
+
+15
+00:00:57.920 --> 00:00:59.860
+um Dockerfile pronto, legal?
+
+16
+00:01:00.200 --> 00:01:01.920
+Que vai facilitar muito a nossa
+
+17
+00:01:01.920 --> 00:01:05.080
+vida pra gente gerar essa imagem e botar tudo pra rodar.
+
+18
+00:01:05.380 --> 00:01:13.000
+E é por isso que eu quero trazer esse camarada aqui prontinho, funcionando pra você, pra gente não perder tempo com isso.
+
+19
+00:01:18.660 --> 00:01:20.700
+Então eu vou fazer o seguinte, galera.
+
+20
+00:01:20.700 --> 00:01:47.360
+Pra gente começar, eu vou copiar esse Dockerfile, tem uma pasta vazia, a gente vai começar do zero esse microserviço, e eu vou colar aqui no final das contas é rodando e instalando aqui, tá?
+
+21
+00:01:48.260 --> 00:01:51.040
+Essa biblioteca, que é o Bento 4, legal?
+
+22
+00:01:51.440 --> 00:01:55.760
+Essa biblioteca, ela roda também em Python, então a gente tem que instalar o Python,
+
+23
+00:01:56.000 --> 00:01:59.960
+então aqui está todo o processo de instalação que a gente precisava fazer.
+
+24
+00:02:00.720 --> 00:02:07.080
+Porém, para facilitar também a nossa vida, a gente vai rodar também utilizando o Docker Compose
+
+25
+00:02:07.080 --> 00:02:09.760
+então eu vou criar aqui um arquivo Docker Compose
+
+26
+00:02:09.760 --> 00:02:13.960
+apenas lembrando que depois desse Docker Compose
+
+27
+00:02:13.960 --> 00:02:16.200
+a gente vai criar mais um serviço nele aqui
+
+28
+00:02:16.200 --> 00:02:17.860
+pra rodar o RabbitMQ
+
+29
+00:02:17.860 --> 00:02:21.940
+por hora, eu quero criar a base do nosso projeto apenas
+
+30
+00:02:21.940 --> 00:02:24.820
+a gente vai ter apenas um serviço em Go rodando
+
+31
+00:02:24.820 --> 00:02:26.040
+então eu vou colocar
+
+32
+00:02:26.040 --> 00:02:27.820
+version 3 aqui pra gente,
+
+33
+00:02:29.000 --> 00:02:30.000
+legal? E eu vou
+
+34
+00:02:30.000 --> 00:02:31.000
+colocar aqui services,
+
+35
+00:02:31.820 --> 00:02:33.940
+e aqui eu vou
+
+36
+00:02:33.940 --> 00:02:36.020
+colocar um service chamado app, legal?
+
+37
+00:02:36.640 --> 00:02:38.060
+O build dessa app vai ser
+
+38
+00:02:38.060 --> 00:02:40.000
+ponto, legal? Pra ele usar
+
+39
+00:02:40.000 --> 00:02:42.160
+o docker file, e eu vou pedir
+
+40
+00:02:42.160 --> 00:02:43.680
+pra ele compartilhar um volume
+
+41
+00:02:43.680 --> 00:02:46.220
+aqui pra mim, e o volume vai ser
+
+42
+00:02:46.220 --> 00:02:47.560
+o volume atual
+
+43
+00:02:47.560 --> 00:02:50.120
+legal? e a pasta
+
+44
+00:02:50.120 --> 00:02:51.520
+lá dentro do container vai ser
+
+45
+00:02:51.520 --> 00:02:53.860
+barra go barra src, legal?
+
+46
+00:02:54.180 --> 00:02:56.120
+então é basicamente isso que eu tava
+
+47
+00:02:56.120 --> 00:02:57.740
+querendo fazer pra gente
+
+48
+00:02:57.740 --> 00:03:00.000
+iniciar essa aula e pra gente testar
+
+49
+00:03:00.000 --> 00:03:02.080
+essa parada toda aqui, então vamos ver
+
+50
+00:03:02.080 --> 00:03:03.920
+se isso aqui funciona
+
+51
+00:03:03.920 --> 00:03:05.940
+tá? então eu vou dar um docker
+
+52
+00:03:05.940 --> 00:03:07.620
+compose app
+
+53
+00:03:07.620 --> 00:03:09.540
+menos d, aqui pra gente,
+
+54
+00:03:09.960 --> 00:03:12.040
+e ele tem que subir aqui pra gente.
+
+55
+00:03:12.440 --> 00:03:12.680
+Legal?
+
+56
+00:03:15.680 --> 00:03:16.360
+Ah...
+
+57
+00:03:16.360 --> 00:03:17.800
+Ele conseguiu subir,
+
+58
+00:03:18.180 --> 00:03:18.860
+beleza.
+
+59
+00:03:20.200 --> 00:03:21.860
+E agora eu vou dar um docker
+
+60
+00:03:21.860 --> 00:03:23.680
+compose exec
+
+61
+00:03:23.680 --> 00:03:25.580
+app bash e prontinho. E agora eu vou dar um docker-compose exec app-bash.
+
+62
+00:03:26.720 --> 00:03:31.160
+E prontinho, estou aqui na nossa imagem.
+
+63
+00:03:31.160 --> 00:03:36.900
+Quer dizer, estou aqui no nosso container que a gente botou para rodar nesse nosso container app.
+
+64
+00:03:37.140 --> 00:03:41.340
+Agora tudo que a gente for executar vai ser aqui nesse container app,
+
+65
+00:03:41.380 --> 00:03:46.220
+onde a gente tem o Go instalado, a gente tem aquela biblioteca Ubuntu 4 instalado
+
+66
+00:03:46.220 --> 00:03:48.420
+Python instalado, GCC instalado
+
+67
+00:03:48.420 --> 00:03:50.600
+tudo que a gente vai precisar pra conseguir
+
+68
+00:03:50.600 --> 00:03:52.680
+fazer todas as maracutaias
+
+69
+00:03:52.680 --> 00:03:54.400
+vamos dizer assim, do nosso
+
+70
+00:03:54.400 --> 00:03:56.240
+vídeo, então esse vídeo aqui
+
+71
+00:03:56.240 --> 00:03:58.320
+era apenas pra gente iniciar o nosso ambiente
+
+72
+00:03:58.320 --> 00:04:00.160
+você tem que ter Docker, legal
+
+73
+00:04:00.160 --> 00:04:02.320
+então aproveita aí, não esquece
+
+74
+00:04:02.320 --> 00:04:04.240
+pra você instalar o Docker
+
+75
+00:04:04.240 --> 00:04:06.700
+pra trabalhar aqui com a gente.
+
+76
+00:04:06.960 --> 00:04:10.840
+Beleza? Um grande abraço para você e até o nosso próximo vídeo.
+

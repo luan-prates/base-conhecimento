@@ -72,3 +72,7 @@ Mais 41 aulas: use a busca.
 - [Exemplo Pratico de um ADR Generator](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a05-exemplo-pratico-de-um-adr-generator.md) — {Bônus} Prompt Engineering para Devs, 14:13, 22 menções
 - [Prompts para documentação](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a04-prompts-para-documentacao.md) — {Bônus} Prompt Engineering para Devs, 07:35, 19 menções
 - [Utilização](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a03-utilizacao.md) — {Bônus} Prompt Engineering para Devs, 02:48, 8 menções
+
+## Full Cycle 3.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

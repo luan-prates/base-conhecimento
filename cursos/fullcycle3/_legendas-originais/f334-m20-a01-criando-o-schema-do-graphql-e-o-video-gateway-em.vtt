@@ -1,0 +1,466 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.000
+Olá pessoal tudo bem? Sejam todos bem-vindos a mais uma aula e hoje a gente está começando um
+
+2
+00:00:08.000 --> 00:00:33.300
+módulo novo, então vamos gateway no Elasticsearch.
+
+3
+00:00:33.800 --> 00:00:37.220
+Então, bora lá. Como que a gente vai começar aqui?
+
+4
+00:00:37.480 --> 00:00:46.440
+Vamos começar mais simples. Antes da gente entrar direto no GraphQL, vamos fazer a implementação do Gateway para a gente
+
+5
+00:00:46.440 --> 00:00:52.480
+já visualizar o contexto do Spring funcionando como deveria.
+
+6
+00:00:52.480 --> 00:00:59.320
+Então, video in memory gateway.
+
+7
+00:01:00.240 --> 00:01:06.000
+Deixa eu só ver se esse é o padrão que estou seguindo que eu já esqueci em memory
+
+8
+00:01:06.000 --> 00:01:08.000
+é isso mesmo
+
+9
+00:01:08.000 --> 00:01:10.000
+implement
+
+10
+00:01:10.000 --> 00:01:12.000
+video
+
+11
+00:01:12.000 --> 00:01:14.000
+gateway
+
+12
+00:01:14.000 --> 00:01:16.000
+e vou trazer todos os métodos aqui
+
+13
+00:01:18.000 --> 00:01:20.000
+show de bola
+
+14
+00:01:20.000 --> 00:01:22.000
+beleza, eu vou colocar aqui com
+
+15
+00:01:22.000 --> 00:01:24.000
+arroba component só pra
+
+16
+00:01:24.000 --> 00:01:26.360
+começar a funcionar e
+
+17
+00:01:26.360 --> 00:01:31.400
+vai a gente até porque pode implementar ele aqui não tem problema a gente já
+
+18
+00:01:31.400 --> 00:01:42.380
+deixa ele bonitinho então as roupas ring para vídeo dever
+
+19
+00:01:46.300 --> 00:01:55.240
+vamos inicializar aqui no construtor vamos deixar por enquanto toda vez que inicializa aqui ele inicializa com um novo cara
+
+20
+00:01:55.240 --> 00:02:31.000
+aqui basicamente a gente vai devolver o vídeo e vamos inserir no banco de dados o vídeo.id para vídeo. Aqui é basicamente x.db.get e o findall por enquanto eu vou devolver um new pagination
+
+21
+00:02:31.000 --> 00:03:01.480
+que recebe a query.page, a query per page, que mais que ele recebe, aí o total né, então indice.db.size, indice.db, e valorize, list. Beleza, então essa é a implementação básica aqui só pra funcionar direitinho.
+
+22
+00:03:01.480 --> 00:03:07.020
+Eu vou rodar todos os testes aqui pra garantir que os testes estão passando,
+
+23
+00:03:07.020 --> 00:03:12.120
+porque da última vez que a gente rodou todos os testes com o Spring embedado, eu estava tendo
+
+24
+00:03:12.120 --> 00:03:17.160
+problemas de contexto justamente dependendo do teste, quando eu rodava todo o contexto do Spring
+
+25
+00:03:17.160 --> 00:03:33.000
+por conta de não ter o gateway aí, agora a gente tem. vamos ver o que ele está falhando aqui, opa, get all
+
+26
+00:03:33.000 --> 00:03:49.000
+by id, cannot be registered a bin with name or, ah ta, ele está conflitando os nomes, cadê? Configurations, use cases, delete cast member, use case.
+
+27
+00:03:50.000 --> 00:04:09.500
+Ah, tá, é porque todos eles estão com o... realmente fali na get all, cast members, getAllCastMembersById
+
+28
+00:04:16.000 --> 00:04:21.000
+useCase, beleza, vamos refatorar
+
+29
+00:04:21.000 --> 00:04:49.000
+rename, rename, rename RENAME, RENAME, RENAME, ah não parei, não só quero do Cast Member e aqui também, vamos fazer isso para a categoria também getAllCategories
+
+30
+00:04:49.000 --> 00:04:54.000
+byId, só vou mudar o da categoria
+
+31
+00:04:54.000 --> 00:04:57.000
+e deixa eu mudar já o do gênero
+
+32
+00:04:57.000 --> 00:05:03.000
+getAllGenres
+
+33
+00:05:03.000 --> 00:05:06.000
+beleza, então
+
+34
+00:05:06.000 --> 00:05:08.000
+tivemos que renomear aqui
+
+35
+00:05:08.000 --> 00:05:10.000
+aqui já tá certo
+
+36
+00:05:12.000 --> 00:05:14.000
+aqui agora tá certo
+
+37
+00:05:14.000 --> 00:05:16.000
+aqui
+
+38
+00:05:16.000 --> 00:05:18.000
+tá certo
+
+39
+00:05:18.000 --> 00:05:20.000
+beleza
+
+40
+00:05:20.000 --> 00:05:22.000
+então agora vai
+
+41
+00:05:22.000 --> 00:05:24.000
+boa, agora foi
+
+42
+00:05:24.000 --> 00:05:35.820
+bem bem que eu tinha achado estranho quando eu estava criando os nomes desiguais, só que daí eu não tinha me dado conta e segui desse jeito.
+
+43
+00:05:36.560 --> 00:05:49.680
+Tem uma propriedade que você configura no Spring que você deixa ter colisão de nome e aí ele verifica por tipo, se eu não me engano. Mas não é interessante, melhor corrigir aqui o problema.
+
+44
+00:05:49.680 --> 00:05:58.380
+Então os testes estão rodando aqui, já dá pra ver que não está falhando o contexto do Spring mais, então está passando.
+
+45
+00:06:09.980 --> 00:06:15.100
+enquanto os testes estão sendo executados, vamos lá, vamos começar já com, agora sim, construir a API GraphQL. Vamos entrar dentro aqui de Resources, do submódulo do Graduate Infrastructure,
+
+46
+00:06:15.840 --> 00:06:19.740
+e vamos criar um novo diretório aqui chamado Vídeos.
+
+47
+00:06:20.800 --> 00:06:25.660
+E aí eu vou até copiar o do gênero aqui, vou trazer pra dentro, vou chamar de videos,
+
+48
+00:06:27.200 --> 00:06:37.660
+vou renomear a query, o método de busca para videos, e a mutation saveVideo aqui.
+
+49
+00:06:37.660 --> 00:06:47.000
+Aqui vai ser vídeo, a entidade vídeo, a entidade newVideo e o vídeo input.
+
+50
+00:06:47.000 --> 00:07:02.000
+E aí, vídeo Result. Beleza. Então aqui a gente vai ter um newVideo
+
+51
+00:07:02.000 --> 00:07:05.920
+e a gente vai devolver um vídeo, a gente vai devolver um video input.
+
+52
+00:07:06.820 --> 00:07:07.900
+Vamos ver os testes.
+
+53
+00:07:07.940 --> 00:07:11.120
+Os testes já praticamente passaram todos aqui.
+
+54
+00:07:13.200 --> 00:07:15.820
+Beleza, só que o video não é tão simples assim.
+
+55
+00:07:15.940 --> 00:07:16.720
+O video tem muita coisa.
+
+56
+00:07:16.800 --> 00:07:20.880
+Então eu vou abrir o video aqui na minha aba lateral, split right.
+
+57
+00:07:21.440 --> 00:07:26.240
+Para facilitar um pouco da gente pegar todos os parâmetros que o vídeo precisa ter.
+
+58
+00:07:26.240 --> 00:07:36.860
+Aqui para a busca a gente pode buscar ele por uma string, que vai ser um texto. A gente vai ter a
+
+59
+00:07:36.860 --> 00:07:43.640
+página, por página, sort, direction e aí a gente começa a ter mais coisas aqui que eu acho que é
+
+60
+00:07:43.640 --> 00:07:49.340
+legal a gente colocar mais filtros para ensinar pra vocês como fazer filtros dinâmicos e complexos, tá bom?
+
+61
+00:07:49.900 --> 00:08:02.640
+Então vamos lá, vai ter categories, vai ter cast members, sem o underline, e vai ter o genres.
+
+62
+00:08:11.240 --> 00:08:19.440
+e vai ter o do jangras também vamos buscar por rating eu quero só os e o rating não vai ter valor default
+
+63
+00:08:19.440 --> 00:08:28.180
+quero só os de menos de 16 anos para criança e também vou vamos ter aqui o
+
+64
+00:08:28.180 --> 00:08:39.800
+year launched que é na verdade um inch então na prática mesmo vai poder buscar por
+
+65
+00:08:39.800 --> 00:08:49.000
+search vai poder buscar por year launched, Rating, Cast Members, Categories e Gêneros. Show de bola!
+
+66
+00:08:49.000 --> 00:08:56.000
+E aí na verdade a gente vai devolver aqui um vídeo resume, que a gente vai criar aqui.
+
+67
+00:08:56.000 --> 00:09:05.640
+E aí vídeo resume. Por que isso? Porque para listar todos os vídeos
+
+68
+00:09:05.640 --> 00:09:08.020
+A gente não precisa devolver todas as informações
+
+69
+00:09:08.020 --> 00:09:08.700
+De um vídeo
+
+70
+00:09:08.700 --> 00:09:12.380
+A listagem tem que ser mais efetiva
+
+71
+00:09:12.380 --> 00:09:14.460
+Mas a gente vai devolver
+
+72
+00:09:14.460 --> 00:09:16.000
+Só o que realmente o cliente
+
+73
+00:09:17.200 --> 00:09:20.240
+Precisa ali
+
+74
+00:09:20.240 --> 00:09:22.480
+E de uma forma mais
+
+75
+00:09:22.480 --> 00:09:29.240
+Fácil de ser consumida já o no get por aí dia e sim
+
+76
+00:09:29.240 --> 00:09:36.720
+que a gente pode devolver tudo né mas na verdade deixa eu ver que a
+
+77
+00:09:36.720 --> 00:09:47.640
+diferença entre os dois mesmo não na verdade nem precisa desse vídeo resume. Vamos devolver sempre o vídeo todo.
+
+78
+00:09:48.580 --> 00:09:49.020
+Beleza.
+
+79
+00:09:49.100 --> 00:09:54.340
+Porque daí, como é uma API GraphQL, fica a critério do cliente escolher o que ele realmente precisa.
+
+80
+00:09:54.340 --> 00:09:58.340
+E para listagem, para listar todos, ele pode escolher poucos atributos.
+
+81
+00:09:59.020 --> 00:10:00.440
+Aí a gente não tem que ficar mexendo nisso.
+
+82
+00:10:02.020 --> 00:10:02.520
+Beleza.
+
+83
+00:10:03.660 --> 00:10:04.180
+Então vamos lá.
+
+84
+00:10:04.380 --> 00:10:07.380
+Um vídeo. O que a gente vai poder retornar no vídeo o
+
+85
+00:10:07.380 --> 00:10:18.720
+identificador o título na title a description do vídeo é vamos ter também
+
+86
+00:10:18.720 --> 00:10:34.720
+earlaunched então calma ai deixa eu separar esses de baixo aqui. A gente vai ter o year launched, que ele é um inch e ele não tem obrigatoriedade, ele
+
+87
+00:10:34.720 --> 00:10:35.780
+pode ser nulo.
+
+88
+00:10:36.700 --> 00:10:40.900
+É rating, então eu vou trazer esse aqui pra baixo.
+
+89
+00:10:41.700 --> 00:11:08.500
+Rating, o rating por sua vez sim, ele é obrigatório, aílished, que ele é obrigatório.
+
+90
+00:11:08.500 --> 00:11:22.580
+E agora a gente tem as imagens, os recursos. Então, vídeo, que é uma string obrigatória.
+
+91
+00:11:53.000 --> 00:12:12.880
+que é uma string obrigatória, trailer, banner, thumbnail, thumbnail-off, e agora a gente tem também só categories, porque ele é uma lista de categories a gente vai ter, vou até duplicar aqui, cast members, cast member e o cast member variants. E a gente vai ter
+
+92
+00:12:12.880 --> 00:12:27.680
+também os gêneros, vou até duplicar, gêneras, então aqui é gênera depois disso a gente vai ter o creio de jet eo
+
+93
+00:12:27.680 --> 00:12:35.320
+pedido de pet e também são obrigatórios beleza bastante coisa né
+
+94
+00:12:35.320 --> 00:12:46.660
+que é basicamente tudo isso que a gente tem aqui é meu vídeo retornar o ID e para o vídeo Input a gente vai receber basicamente isso aqui.
+
+95
+00:12:49.980 --> 00:12:57.320
+ID, Title, Description, Year Launched, Rating, Opened, Published,
+
+96
+00:12:58.100 --> 00:13:01.460
+Vídeo, Trailer, Banner, Terminão, Categórias e Registro.
+
+97
+00:13:01.460 --> 00:13:04.040
+A diferença só é que a gente não vai receber esses caras aqui.
+
+98
+00:13:04.000 --> 00:13:08.500
+a diferença só é que a gente não vai receber esses caras aqui esses tipos complexos
+
+99
+00:13:08.500 --> 00:13:11.660
+aqui a gente não recebe, a gente vai receber só os identificadores
+
+100
+00:13:11.660 --> 00:13:14.600
+created edge e o updated edge
+
+101
+00:13:14.600 --> 00:13:19.920
+e seguindo o mesmo padrão de obrigatoriedade, na verdade o vídeo
+
+102
+00:13:19.920 --> 00:13:24.100
+o trailer, o banner, o thumb e o thumb half não são obrigatórios
+
+103
+00:13:24.100 --> 00:13:31.680
+esses aqui a gente pode deixar como não obrigatórios também e fazer uma tratativa,
+
+104
+00:13:31.680 --> 00:13:35.440
+verificar se é diferente de nulo e usar o vazio.
+
+105
+00:13:35.440 --> 00:13:44.060
+Na verdade assim, até o publish não é obrigatório, o open a gente vai usar um valor default,
+
+106
+00:13:44.060 --> 00:13:45.600
+falso,
+
+107
+00:13:49.420 --> 00:13:50.200
+e o Rating, o Title e o Identificador, sim, são obrigatórios.
+
+108
+00:13:52.700 --> 00:13:52.740
+As datas de criação e de atualização também não são obrigatórias,
+
+109
+00:13:53.980 --> 00:13:56.220
+porque a gente pode colocar o Now, né? Na verdade, são só esses campos obrigatórios aí.
+
+110
+00:13:57.920 --> 00:13:58.880
+Show de bola, gente!
+
+111
+00:13:59.360 --> 00:14:06.000
+Assim, temos o nosso... Deixa eu ver se tem alguma coisa aqui apontando para gênero indevidamente...
+
+112
+00:14:06.000 --> 00:14:08.000
+Não, beleza.
+
+113
+00:14:08.000 --> 00:14:13.000
+Então temos aqui as nossas... a configuração GraphQL.
+
+114
+00:14:13.000 --> 00:14:20.000
+E aí na próxima aula a gente vai implementar de fato como conectar essa camada do GraphQL,
+
+115
+00:14:20.000 --> 00:14:23.000
+o protocolo do GraphQL com a nossa aplicação.
+
+116
+00:14:23.000 --> 00:14:24.000
+Até breve.
+

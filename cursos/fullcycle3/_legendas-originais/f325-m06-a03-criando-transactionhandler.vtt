@@ -1,0 +1,246 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Bom pessoal, agora que a gente já tem a lib aqui, que a gente pode consumir
+
+2
+00:00:06.000 --> 00:00:10.480
+mensagens do Kafka, ou que a gente pode produzir mensagens para o Kafka,
+
+3
+00:00:10.480 --> 00:00:14.760
+nesse nosso caso a gente vai produzir mensagens, quando a gente cria uma nova
+
+4
+00:00:14.760 --> 00:00:19.560
+transação, a gente manda uma mensagem, a gente vai começar a fazer essa
+
+5
+00:00:19.560 --> 00:00:23.760
+integração, e na realidade ela é bem simples de forma geral.
+
+6
+00:00:23.760 --> 00:00:27.760
+Olha só que interessante, quando nós estamos aqui no nosso interno, a gente
+
+7
+00:00:27.760 --> 00:00:33.400
+tem os nossos eventos, e a gente tem um evento que é TransactionCreated, e até
+
+8
+00:00:33.400 --> 00:00:38.520
+aí está tudo bem, não tem problema, mas esse evento ele tem que ter o que? Handlers,
+
+9
+00:00:38.520 --> 00:00:43.720
+o que um handler faz? Quando o evento é disparado, o handler é executado, e a
+
+10
+00:00:43.720 --> 00:00:49.040
+gente vai ter um handler que vai fazer o seguinte, ele vai falar que uma
+
+11
+00:00:49.040 --> 00:00:54.320
+transação é criada, então vou criar uma pastinha aqui dentro mesmo, chamado de
+
+12
+00:00:54.320 --> 00:01:01.600
+handler, e aqui eu vou criar um arquivo chamado de TransactionCreatedKafka.go
+
+13
+00:01:01.600 --> 00:01:08.520
+E aqui o que eu vou fazer? Eu não sei se você lembra, mas
+
+14
+00:01:08.520 --> 00:01:14.960
+quando nós estamos aqui no nosso evento, o nosso handler ele tem o que aqui no
+
+15
+00:01:14.960 --> 00:01:21.160
+final das contas? Um método chamado handle, e é essa interface que a
+
+16
+00:01:21.160 --> 00:01:26.920
+gente quer trabalhar. Então o que eu vou fazer aqui no meio dessa história?
+
+17
+00:01:26.920 --> 00:01:40.120
+Eu vou criar aqui, para a gente, um tipo chamado TransactionCreatedKafkaHandler
+
+18
+00:01:40.120 --> 00:01:45.520
+Legal? Que vai ser uma struct, e nessa struct aqui, adivinha só quem que eu vou
+
+19
+00:01:45.520 --> 00:01:50.680
+chamar? Eu vou chamar o nosso produtor do nosso Kafka, que é o cara que vai
+
+20
+00:01:50.680 --> 00:02:00.120
+mandar a mensagem. Então eu vou colocar assim, Kafka, Kafka.producer
+
+21
+00:02:00.120 --> 00:02:07.720
+Mas não é esse Kafka aqui galera, tá? Somente para a gente se lembrar, é o
+
+22
+00:02:07.720 --> 00:02:13.600
+Kafka baseado nessa lib aqui. Então o que eu vou fazer?
+
+23
+00:02:13.600 --> 00:02:19.840
+.com, como que é o nome do nosso pacote?
+
+24
+00:02:19.840 --> 00:02:28.560
+O CycleMicroserviceWallet. Então o que eu vou fazer? Eu vou colocar aqui, legal?
+
+25
+00:02:28.560 --> 00:02:36.720
+Barra PKG barra Kafka, legal? Então isso aqui é o cara que a gente está
+
+26
+00:02:36.720 --> 00:02:42.120
+querendo trabalhar. E agora eu vou criar uma função construtora aqui pra mim, né?
+
+27
+00:02:42.240 --> 00:02:50.080
+Vamos lá, func new TransactionCreated, pra gente conseguir trabalhar.
+
+28
+00:02:50.080 --> 00:02:53.560
+Basicamente é isso, né? Estou criando uma função, eu tenho que passar no
+
+29
+00:02:53.560 --> 00:02:58.120
+construtor aqui, vamos dizer, qual que é a minha instância do meu produtor do Kafka
+
+30
+00:02:58.120 --> 00:03:03.760
+e ele retorna aqui, né? A nossa TransactionCreatedKafkaHandler
+
+31
+00:03:03.760 --> 00:03:10.760
+aqui pra gente, beleza? Agora, aonde está o pulo do gato? O pulo do gato está no
+
+32
+00:03:10.760 --> 00:03:15.640
+nosso método handle, né? O método handle é o cara que vai fazer com que a
+
+33
+00:03:15.640 --> 00:03:19.720
+gente implemente a interface que a gente está querendo. Então eu vou fazer o
+
+34
+00:03:19.720 --> 00:03:33.760
+seguinte, ó. H, eu vou colocar aqui, ó, TransactionCreatedKafkaHandler, o
+
+35
+00:03:33.760 --> 00:03:38.960
+nome do nosso método vai ser handle, a gente vai ter a mensagem que é vende
+
+36
+00:03:38.960 --> 00:03:47.680
+event.eventInterface, legal? Além disso, a gente tem que passar um
+
+37
+00:03:47.680 --> 00:03:55.200
+WaitGroup, né? Sync.WaitGroup
+
+38
+00:03:59.080 --> 00:04:05.960
+e aqui pra gente, legal? Então, com isso aqui, eu começo a poder trabalhar. Por quê?
+
+39
+00:04:05.960 --> 00:04:14.120
+Eu pego a mensagem, publico no Kafka e falo aqui que a mensagem, que o WaitGroup
+
+40
+00:04:14.120 --> 00:04:18.120
+acabou. Então, pra fazer isso, eu vou fazer o seguinte, eu vou dar um defer
+
+41
+00:04:18.120 --> 00:04:23.560
+wg.dono. Por que esse cara dá um dono? Porque depois que ele executar tudo, ele
+
+42
+00:04:23.560 --> 00:04:30.200
+dá esse dono no meu WaitGroup, legal? E depois, agora, eu quero mandar a minha
+
+43
+00:04:30.320 --> 00:04:37.000
+mensagem no Kafka. Como é que funciona, então? Vou colocar h.kafka.publish
+
+44
+00:04:37.000 --> 00:04:44.840
+e aqui eu vou ter que passar o nome da mensagem, se você perceber, aqui pra
+
+45
+00:04:44.840 --> 00:04:48.760
+gente, tá? O nome da mensagem não, a mensagem em
+
+46
+00:04:48.760 --> 00:04:55.360
+si e qual é aqui que essa mensagem for mandada e qual é o tópico que essa
+
+47
+00:04:55.360 --> 00:05:00.360
+mensagem ela foi enviada aqui pra gente. Então, qual que é a mensagem que a gente
+
+48
+00:05:00.360 --> 00:05:04.240
+vai receber? Então, eu vou pegar aqui a nossa mensagem. Então, eu vou colocar aqui
+
+49
+00:05:04.240 --> 00:05:08.680
+a mensagem, legal? Qual que é aqui? Eu vou trabalhar com
+
+50
+00:05:08.680 --> 00:05:13.480
+aqui em branco, aqui. A gente não precisa daqui do Kafka, por enquanto. E aqui o
+
+51
+00:05:13.480 --> 00:05:19.840
+tópico, tá? Eu vou chamar de transactions, que vão ser todas as nossas transações.
+
+52
+00:05:20.000 --> 00:05:29.760
+Tudo que acontecer de transação vai pra cá, legal? Somente para nível de saber, tá?
+
+53
+00:05:29.760 --> 00:05:43.800
+O que que eu vou fazer? Eu vou colocar o seguinte, eu vou colocar um fmt.fprintln
+
+54
+00:05:43.800 --> 00:05:49.880
+Eu acho que nem preciso fazer fprintf, pode ser. Vou dar um fprintf e eu vou fazer o
+
+55
+00:05:49.880 --> 00:05:57.520
+seguinte aqui pra mim. Eu vou pedir pra ele imprimir, sabe de uma coisa, galera?
+
+56
+00:05:57.520 --> 00:06:02.120
+Então, eu vou dar um ftprintln falando que foi chamado a nossa mensagem com
+
+57
+00:06:02.120 --> 00:06:06.680
+Kafka aqui pra gente e eu vou colocar qual que é a mensagem que a gente estava
+
+58
+00:06:06.680 --> 00:06:12.080
+querendo aqui, beleza? Só para saber que foi chamado esse nosso evento aqui. E
+
+59
+00:06:12.160 --> 00:06:16.520
+agora a gente já implementou o nosso handler. Se você pensar bem, ele é bem
+
+60
+00:06:16.520 --> 00:06:21.120
+simples de ser implementado. O que que nós vamos fazer? No nosso próximo vídeo, a
+
+61
+00:06:21.120 --> 00:06:27.360
+gente vai amarrar as pontas agora aí, beleza? Então, vamos nessa!
+

@@ -1,0 +1,622 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.160
+Bom pessoal, a gente viu configurações de plugins, a gente já viu rotas, a gente já
+
+2
+00:00:07.160 --> 00:00:15.720
+viu serviços, agora a gente precisa entender um pouco como olhar isso e ver como isso
+
+3
+00:00:15.720 --> 00:00:17.400
+está funcionando.
+
+4
+00:00:17.400 --> 00:00:28.280
+Nesse capítulo a gente vai ver alguns detalhes de como funciona monitoramento, observabilidade,
+
+5
+00:00:28.280 --> 00:00:34.960
+plugins relacionados ao monitoramento e observabilidade no Congue API Gateway.
+
+6
+00:00:34.960 --> 00:00:41.200
+O primeiro ponto quando a gente pensa em monitoramento e observabilidade são as métricas.
+
+7
+00:00:41.200 --> 00:00:48.000
+As métricas são aquelas ali que é o primeiro ponto de troubleshooting, quando você pode
+
+8
+00:00:48.000 --> 00:00:52.280
+ter problemas para identificar problemas na sua API.
+
+9
+00:00:52.280 --> 00:00:57.880
+No primeiro momento o que você vai fazer é ver a métrica ali, ver se tudo está certo
+
+10
+00:00:57.880 --> 00:01:04.600
+para depois você começar a se aprofundar, olhando o trecho distribuído, olhando o log,
+
+11
+00:01:04.600 --> 00:01:07.400
+enfim, tudo mais.
+
+12
+00:01:07.400 --> 00:01:14.280
+Primeiro o Congue suporta a configuração de plugins para métricas.
+
+13
+00:01:14.280 --> 00:01:21.240
+No caso o Congue suporta métricas no formato Prometheus, que não é um padrão, mas é
+
+14
+00:01:21.240 --> 00:01:28.280
+amplamente usado no mercado e o Congue tem suporte a métricas do Prometheus.
+
+15
+00:01:28.280 --> 00:01:33.080
+Primeiro vamos dar uma olhada lá, a gente fez uma pequena alteração no Docker Compose
+
+16
+00:01:33.080 --> 00:01:39.280
+para colocar a estética de monitoramento, então a primeira ferramenta que a gente colocou
+
+17
+00:01:39.280 --> 00:01:46.280
+é o Grafana, que é onde a gente vai conseguir olhar as métricas, a parte, vamos dizer assim,
+
+18
+00:01:46.280 --> 00:01:48.280
+visual das métricas.
+
+19
+00:01:48.280 --> 00:01:56.280
+O NodeExporter aqui do Prometheus, que é para coletar algumas métricas do ecossistema.
+
+20
+00:01:56.280 --> 00:02:06.280
+E por último aqui, o Prometheus deve estar por aqui, não, na verdade ele já está aqui.
+
+21
+00:02:06.280 --> 00:02:12.280
+O Prometheus está aqui, expondo portas e com arquivos de configuração.
+
+22
+00:02:12.280 --> 00:02:21.280
+Então aqui você pode ver que tem uma partinha de prompt.conf e tem a configuração para ele buscar as métricas.
+
+23
+00:02:21.280 --> 00:02:27.280
+Então lembrando do jeito que basicamente funciona de Prometheus, o Prometheus vai ficar
+
+24
+00:02:27.280 --> 00:02:31.280
+batendo no Congue de tempos em tempos para buscar essas métricas.
+
+25
+00:02:31.280 --> 00:02:36.280
+E eu configurei aqui de uma maneira estática o Congue, a porta de miúda administrativa.
+
+26
+00:02:36.280 --> 00:02:41.280
+Então, essas basicamente são as modificações que a gente fez no nosso stack
+
+27
+00:02:41.280 --> 00:02:45.280
+para suportar a estética de monitoramento.
+
+28
+00:02:45.280 --> 00:02:49.280
+Então, colocando o Prometheus, colocando o Grafana, colocando o NodeExporter
+
+29
+00:02:49.280 --> 00:02:55.280
+e fazendo uma pequena configuração para o Prometheus conseguir fazer a scraping das métricas do Congue.
+
+30
+00:02:55.280 --> 00:03:01.280
+Então, por isso, isso é suficiente. Se você estiver rodando no Kubernetes, isso ainda é mais fácil.
+
+31
+00:03:01.280 --> 00:03:06.280
+Então, fazendo essas pequenas configurações e agora a gente vai habilitar o plugin.
+
+32
+00:03:06.280 --> 00:03:13.280
+Então, nesse momento a gente vai optar por colocar global, ou seja, qualquer rota de API
+
+33
+00:03:13.280 --> 00:03:16.280
+eu gostaria de colocar a métrica dela.
+
+34
+00:03:16.280 --> 00:03:24.280
+Então, eu vou aqui em plugins, eu cliquei aqui em plugins, coloquei acionar plugins globais aqui.
+
+35
+00:03:24.280 --> 00:03:30.280
+E eu quero analisar esse monitoramento, eu quero fazer análise.
+
+36
+00:03:30.280 --> 00:03:33.280
+Eu vou colocar o plugin de Prometheus.
+
+37
+00:03:33.280 --> 00:03:37.280
+Aqui, basicamente, eu não preciso colocar muitas informações.
+
+38
+00:03:37.280 --> 00:03:42.280
+Se eu quiser fazer para o consumer, mas não precisa no caso, eu vou colocar LPlugin.
+
+39
+00:03:42.280 --> 00:03:48.280
+E pronto, adicionei. É isso que eu preciso para fazer a configuração do Prometheus.
+
+40
+00:03:49.280 --> 00:03:53.280
+Só para mostrar um pouco o que está acontecendo aqui.
+
+41
+00:03:53.280 --> 00:04:01.280
+Nesse momento, eu disparei uma requisição de tempos em tempos para a gente poder coletar métricas lá.
+
+42
+00:04:01.280 --> 00:04:06.280
+Então, o meu sistema aqui está mandando requisições.
+
+43
+00:04:06.280 --> 00:04:09.280
+Configurei, a stack do Prometheus está configurada.
+
+44
+00:04:09.280 --> 00:04:14.280
+E agora a gente vai lá no dashboard oficial do Congue.
+
+45
+00:04:14.280 --> 00:04:20.280
+Só para esse dashboard, você pode importar ele diretamente.
+
+46
+00:04:20.280 --> 00:04:22.280
+Ele é mantido pela Congue Inc.
+
+47
+00:04:22.280 --> 00:04:29.280
+É um dashboard já pré-configurado com algumas coisas importantes do Congue.
+
+48
+00:04:29.280 --> 00:04:37.280
+Então, se você vir aqui no Google e colocar lá Congue Dashboard Grafana,
+
+49
+00:04:37.280 --> 00:04:44.280
+você vai encontrar o Congue Official para o Grafana.
+
+50
+00:04:44.280 --> 00:04:49.280
+Então, você pode usar ele já. O ID dele é 724.
+
+51
+00:04:49.280 --> 00:04:52.280
+Você pode importar lá no seu Grafana.
+
+52
+00:04:52.280 --> 00:04:55.280
+Então, ele tem algumas seçõezinhas aqui.
+
+53
+00:04:55.280 --> 00:05:01.280
+Por exemplo, request rate, latency, uso de banda, cache, upstream e nginx.
+
+54
+00:05:01.280 --> 00:05:06.280
+A gente vai ver aqui a taxa de requests por segundo.
+
+55
+00:05:06.280 --> 00:05:12.280
+Se vocês perceberem, eu vou colocar aqui last 3 hours.
+
+56
+00:05:12.280 --> 00:05:17.280
+Eu tinha feito um teste um pouco antes de subir a stack.
+
+57
+00:05:17.280 --> 00:05:20.280
+E agora eu habilitei o plugin de Prometheus.
+
+58
+00:05:20.280 --> 00:05:27.280
+Vocês estão vendo que a stack começou a fazer a coleta novamente.
+
+59
+00:05:27.280 --> 00:05:30.280
+Ela estava fazendo aqui, agora ela está fazendo a coleta.
+
+60
+00:05:30.280 --> 00:05:34.280
+E eu estou com aproximadamente uma chamada por segundo.
+
+61
+00:05:34.280 --> 00:05:41.280
+Beleza? Então, aqui eu estou olhando o total de requests do Congue.
+
+62
+00:05:41.280 --> 00:05:42.280
+Beleza?
+
+63
+00:05:42.280 --> 00:05:46.280
+Mas só um pouco. Eu gostaria de ver se fica por rota.
+
+64
+00:05:46.280 --> 00:05:50.280
+Beleza. Eu estou fazendo a chamada de criar aposta.
+
+65
+00:05:50.280 --> 00:05:57.280
+Aqui eu tenho também quase um request por segundo na rota de criar aposta.
+
+66
+00:05:57.280 --> 00:05:59.280
+Então, esse primeiro ele fala global.
+
+67
+00:05:59.280 --> 00:06:02.280
+Esse segundo ele fala por rota, criar aposta.
+
+68
+00:06:02.280 --> 00:06:11.280
+E aqui ele faz uma métrica de rota de serviço por status code.
+
+69
+00:06:11.280 --> 00:06:15.280
+No meu caso, está tudo dando certinho. Então, estou 201.
+
+70
+00:06:15.280 --> 00:06:19.280
+Então, se a gente olhar aqui, deixa eu colocar aqui para fazer refresh de 10 em 10 segundos.
+
+71
+00:06:19.280 --> 00:06:22.280
+Enquanto a gente vai coletando início de métrica aqui.
+
+72
+00:06:22.280 --> 00:06:24.280
+Então, se vocês olharem esse gráfico aqui.
+
+73
+00:06:24.280 --> 00:06:32.280
+Ele já fala assim, requests por segundo, por rota, serviço e status code.
+
+74
+00:06:32.280 --> 00:06:33.280
+Aqui no caso 201.
+
+75
+00:06:33.280 --> 00:06:40.280
+Então, pode ver aqui como o sistema lá, o Postman está mandando do tempo exato.
+
+76
+00:06:40.280 --> 00:06:43.280
+Então, a gente tem um request por segundo quase.
+
+77
+00:06:43.280 --> 00:06:52.280
+Então, esse primeiro painel aqui é sobre taxa de requests por segundo do Cong, por serviço e por rota e status code.
+
+78
+00:06:52.280 --> 00:06:54.280
+Esse cara aqui vai te ajudar muito.
+
+79
+00:06:54.280 --> 00:06:58.280
+Se você ver muito 500, significa que seu sistema não está muito bom.
+
+80
+00:06:58.280 --> 00:07:01.280
+Então, é o primeiro momento que você vai atuar.
+
+81
+00:07:01.280 --> 00:07:05.280
+Então, lembra que quando a gente está falando de observabilidade de monitoramento.
+
+82
+00:07:05.280 --> 00:07:08.280
+Monitoramento é um subset de observabilidade.
+
+83
+00:07:08.280 --> 00:07:10.280
+Então, quando a gente está falando de monitoramento,
+
+84
+00:07:10.280 --> 00:07:14.280
+a primeira coisa que a gente vai olhar é aqui para ver se está tudo correto.
+
+85
+00:07:14.280 --> 00:07:19.280
+Aqui embaixo tem uma coisa legal, que são os tempos.
+
+86
+00:07:19.280 --> 00:07:25.280
+Então, se você ver, tem basicamente três linhas aqui.
+
+87
+00:07:25.280 --> 00:07:27.280
+Três linhas aqui.
+
+88
+00:07:27.280 --> 00:07:33.280
+Cong, o tempo do Proxy, ou seja, o tempo só que o Cong está consumindo.
+
+89
+00:07:33.280 --> 00:07:38.280
+Então, se a gente for ver, os nossos plugins ali, todos os nossos plugins que a gente habilitou.
+
+90
+00:07:38.280 --> 00:07:46.280
+Eles estão demorando em torno de 4.46 milissegundos.
+
+91
+00:07:46.280 --> 00:07:57.280
+Ou seja, toda aquela configuração de plugin, de autenticação, de métrica e dos plugins que a gente colocou.
+
+92
+00:07:57.280 --> 00:08:03.280
+Estão demorando aproximadamente 4 milissegundos no P99 do Prometheus.
+
+93
+00:08:03.280 --> 00:08:05.280
+O que é bem interessante.
+
+94
+00:08:05.280 --> 00:08:07.280
+É um tempo bem baixo.
+
+95
+00:08:07.280 --> 00:08:17.280
+Então, aqui, essa segunda linha, ela considera o tempo do Cong mais o tempo do Upstream, que é o meu back-end da minha API.
+
+96
+00:08:17.280 --> 00:08:26.280
+Então, a minha API está demorando mais ou menos 4.73 milissegundos.
+
+97
+00:08:26.280 --> 00:08:36.280
+E o meu back-end aqui embaixo, o meu Upstream, ele está demorando por volta de 3.35 milissegundos.
+
+98
+00:08:36.280 --> 00:08:39.280
+O meu back-end é o back-end dummy, que ele sempre responde o mesmo JSON.
+
+99
+00:08:39.280 --> 00:08:41.280
+Então, por isso o tempo está baixo.
+
+100
+00:08:41.280 --> 00:08:49.280
+Então, se você ver, eu tenho aqui, eu posso aqui analisar o comportamento do Cong nessas três, nessa primeira linha.
+
+101
+00:08:49.280 --> 00:08:57.280
+Aqui falando de todos os serviços, aqui falando por serviço e aqui falando por rota.
+
+102
+00:08:57.280 --> 00:08:59.280
+Então, a linha é sempre separada.
+
+103
+00:08:59.280 --> 00:09:01.280
+Por todos os serviços, essa coluna.
+
+104
+00:09:01.280 --> 00:09:06.280
+Todos os serviços, essa coluna por serviço e essa coluna por rota.
+
+105
+00:09:06.280 --> 00:09:12.280
+Então, por aqui eu já consigo enxergar alguns detalhes bem importantes do meu monitoramento.
+
+106
+00:09:12.280 --> 00:09:15.280
+Outra parte importante é o consumo de banda.
+
+107
+00:09:15.280 --> 00:09:19.280
+Quantos IPs por segundo o meu Cong está servindo de entrada e de saída.
+
+108
+00:09:19.280 --> 00:09:22.280
+Então, se eu quiser ver aqui, eu tenho todas essas métricas.
+
+109
+00:09:23.280 --> 00:09:30.280
+Aqui o caching, no caso, se você estiver usando o Cong Plus, é importante para você ver o caching do nó em si.
+
+110
+00:09:30.280 --> 00:09:33.280
+Quanto eu estou utilizando aqui de caching.
+
+111
+00:09:33.280 --> 00:09:36.280
+E aqui, algumas métricas.
+
+112
+00:09:36.280 --> 00:09:38.280
+No meu caso, eu não estou utilizando upstream.
+
+113
+00:09:38.280 --> 00:09:41.280
+Eu fiz a configuração direto no serviço, então não tem.
+
+114
+00:09:41.280 --> 00:09:47.280
+E aqui, algumas informações de conexão do Nginx.
+
+115
+00:09:47.280 --> 00:09:50.280
+Perceba que com uma simples configuração, lembra?
+
+116
+00:09:50.280 --> 00:09:53.280
+A gente só veio aqui, adicionou o plugin de Prometheus.
+
+117
+00:09:53.280 --> 00:09:57.280
+Lógico que a gente teve que fazer um docker compose ali.
+
+118
+00:09:57.280 --> 00:09:59.280
+As nossas métricas.
+
+119
+00:09:59.280 --> 00:10:01.280
+Configurar, né?
+
+120
+00:10:01.280 --> 00:10:07.280
+Mas uma simples configuração global, eu já tenho uma série de métricas importantes para entender o comportamento.
+
+121
+00:10:07.280 --> 00:10:08.280
+Lembra?
+
+122
+00:10:08.280 --> 00:10:10.280
+A gente fez o deploy da nossa API.
+
+123
+00:10:10.280 --> 00:10:12.280
+A gente colocou a produção.
+
+124
+00:10:12.280 --> 00:10:14.280
+A gente tem que monitorar.
+
+125
+00:10:14.280 --> 00:10:15.280
+Isso é vital.
+
+126
+00:10:15.280 --> 00:10:17.280
+Isso é importantíssimo, né?
+
+127
+00:10:17.280 --> 00:10:19.280
+Que a gente faça esse trabalho, né?
+
+128
+00:10:19.280 --> 00:10:22.280
+Então, o Cong tem suporte com Prometheus, como a gente viu.
+
+129
+00:10:22.280 --> 00:10:23.280
+De maneira bem simples.
+
+130
+00:10:23.280 --> 00:10:25.280
+A gente importou o gráfico aqui.
+
+131
+00:10:25.280 --> 00:10:27.280
+A gente configurou o plugin.
+
+132
+00:10:27.280 --> 00:10:28.280
+A gente subiu a nossa stack.
+
+133
+00:10:28.280 --> 00:10:31.280
+E eu já tenho uma métrica bastante razoável, né?
+
+134
+00:10:31.280 --> 00:10:34.280
+E eu tenho um montamento bastante razoável.
+
+135
+00:10:34.280 --> 00:10:38.280
+Logo que aqui você pode colocar alertas.
+
+136
+00:10:39.280 --> 00:10:45.280
+Quem conhece o Prometheus, você pode usar o alertman para disparar alertas.
+
+137
+00:10:45.280 --> 00:10:48.280
+Baseado nas métricas, com dados nas métricas.
+
+138
+00:10:48.280 --> 00:10:50.280
+Você pode fazer esse tipo de configuração.
+
+139
+00:10:50.280 --> 00:10:52.280
+Aqui a gente só mostrou os gráficos.
+
+140
+00:10:52.280 --> 00:10:56.280
+Mas você pode evoluir isso para monitoramento ativo.
+
+141
+00:10:56.280 --> 00:11:00.280
+Então, veja como a gente fez um negócio bastante simples.
+
+142
+00:11:00.280 --> 00:11:02.280
+Funcionou para todo mundo.
+
+143
+00:11:02.280 --> 00:11:04.280
+E agora eu tenho métrica, né?
+
+144
+00:11:04.280 --> 00:11:07.280
+E eu já consigo, em um ambiente produtivo,
+
+145
+00:11:07.280 --> 00:11:13.280
+ter um monitoramento bastante razoável do meu Cong API Gateway.
+
+146
+00:11:13.280 --> 00:11:15.280
+Então, é isso.
+
+147
+00:11:15.280 --> 00:11:17.280
+É assim que a gente configura o plugin do Prometheus.
+
+148
+00:11:17.280 --> 00:11:22.280
+Lembrando que o plugin do Prometheus você pode também configurar na granularidade que você queira.
+
+149
+00:11:22.280 --> 00:11:24.280
+No nosso caso, a gente colocou global.
+
+150
+00:11:24.280 --> 00:11:28.280
+Mas você poderia colocar em serviço, rota e consumidor.
+
+151
+00:11:28.280 --> 00:11:31.280
+Veja, foi simples, foi tranquilo.
+
+152
+00:11:31.280 --> 00:11:33.280
+E a gente já tem o monitoramento.
+
+153
+00:11:33.280 --> 00:11:36.280
+Então, no próximo vídeo, a gente vai ver login.
+
+154
+00:11:36.280 --> 00:11:41.280
+A gente vai ver como a gente pode coletar login no Cong API Gateway usando o plugin.
+
+155
+00:11:41.280 --> 00:11:43.280
+Até lá, pessoal.
+

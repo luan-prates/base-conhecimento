@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.480
+Bom, pessoal, agora que a gente já tem o Kafka rodando aqui, o que nós vamos fazer?
+
+2
+00:00:07.480 --> 00:00:13.520
+Nós precisamos nos comunicar com o Kafka na hora de criar nossa aplicação e, novamente,
+
+3
+00:00:13.520 --> 00:00:21.280
+galera, existem bibliotecas e libs que te ajudam a trabalhar com o Kafka.
+
+4
+00:00:21.280 --> 00:00:26.480
+Da mesma forma que a gente tem essa implementação de eventos, a gente teve essa implementação
+
+5
+00:00:26.480 --> 00:00:32.280
+simples aqui de unit of work, eu tenho uma implementação simples de Kafka que você
+
+6
+00:00:32.280 --> 00:00:35.200
+pode utilizar nesse ou em outros projetos.
+
+7
+00:00:35.200 --> 00:00:38.780
+Aqui é uma coisa mais como exemplo e eu vou colocar aqui.
+
+8
+00:00:38.780 --> 00:00:44.800
+Eu vou dar uma passada aqui com esse cara aqui com você, mas não é nada tão diferente
+
+9
+00:00:44.800 --> 00:00:50.600
+do que você já pode ter visto quando você estudou Kafka e viu isso funcionar com o Go.
+
+10
+00:00:51.120 --> 00:00:58.280
+Eu tenho um consumidor que vai utilizar essa lib da Confluent.
+
+11
+00:00:58.280 --> 00:01:07.280
+Esse consumidor, você inicia o consumo da mensagem e ele consome as mensagens baseado
+
+12
+00:01:07.280 --> 00:01:10.440
+nos tópicos que a gente se inscreveu.
+
+13
+00:01:10.440 --> 00:01:17.480
+Então toda vez que eu for criar um novo consumidor, eu passo uma lista de tópicos que eu quero
+
+14
+00:01:17.480 --> 00:01:21.200
+que ele se inscreva e fique recebendo resultado.
+
+15
+00:01:21.200 --> 00:01:26.880
+Toda vez que ele receber um resultado, ele vai mandar esse resultado aqui para a gente,
+
+16
+00:01:26.880 --> 00:01:30.640
+para um canal, para que a gente consiga pegar em outra thread quando a gente estiver rodando
+
+17
+00:01:30.640 --> 00:01:31.640
+com o Go.
+
+18
+00:01:31.640 --> 00:01:36.000
+Lembrando, a gente vai ter uma thread aqui consumindo os dados do Kafka e a outra thread
+
+19
+00:01:36.000 --> 00:01:38.880
+provavelmente segurando o nosso web server, por exemplo.
+
+20
+00:01:38.880 --> 00:01:44.520
+De tudo que a gente ia receber de uma thread de consumo do Kafka, essa thread a gente vai
+
+21
+00:01:44.520 --> 00:01:46.480
+pegar esses dados ali.
+
+22
+00:01:46.480 --> 00:01:47.480
+Legal?
+
+23
+00:01:47.480 --> 00:01:58.840
+Aqui, o que ele está falando é que, assim, ele não, eu vou dar um Go mod tide para ele
+
+24
+00:01:58.840 --> 00:02:00.040
+baixar o pacote.
+
+25
+00:02:00.040 --> 00:02:06.920
+O meu Visual Studio está falando, poxa, você não tem essa lib aí no seu computador, então
+
+26
+00:02:06.920 --> 00:02:09.200
+tem essa lib e beleza.
+
+27
+00:02:09.200 --> 00:02:13.200
+Não sei porque ele está demorando, mas ele vai baixar aqui em algum momento.
+
+28
+00:02:13.200 --> 00:02:16.360
+E aqui, galera, a gente tem a parte de producer.
+
+29
+00:02:16.360 --> 00:02:21.680
+O producer é o mais simples, porque ele faz uma conexão com o Kafka, a gente passa
+
+30
+00:02:21.680 --> 00:02:26.240
+os parâmetros de configuração, servidor e tudo mais, e a gente dá um publish.
+
+31
+00:02:26.240 --> 00:02:30.560
+A gente fala qual é a mensagem que a gente quer mandar, qual é a key do Kafka que a
+
+32
+00:02:30.560 --> 00:02:34.160
+gente vai mandar e qual é o tópico que a gente quer mandar essa mensagem.
+
+33
+00:02:34.160 --> 00:02:39.120
+E daí, a gente vai pegar essa mensagem, converter ela sempre para JSON, então eu já estou
+
+34
+00:02:39.120 --> 00:02:45.540
+deixando claro, a gente sempre vai trabalhar no JSON e a gente vai preparar a mensagem
+
+35
+00:02:45.540 --> 00:02:47.980
+e depois produzir essa mensagem aqui.
+
+36
+00:02:47.980 --> 00:02:48.980
+Legal?
+
+37
+00:02:48.980 --> 00:02:53.740
+Lembrando que a gente está passando sempre uma key e a mensagem em JSON que a gente está
+
+38
+00:02:53.740 --> 00:02:54.740
+trabalhando.
+
+39
+00:02:54.740 --> 00:02:55.740
+Legal?
+
+40
+00:02:55.740 --> 00:03:01.380
+Então, é basicamente isso aqui que a gente faz para iniciar todo o nosso processo com
+
+41
+00:03:01.380 --> 00:03:02.380
+o Kafka.
+
+42
+00:03:02.380 --> 00:03:06.380
+A ideia é que tudo isso seja muito simples para a gente conseguir trabalhar no nosso
+
+43
+00:03:06.380 --> 00:03:14.900
+handler quando a gente criar uma nova transação, a gente conseguir, no final das contas, criar
+
+44
+00:03:14.940 --> 00:03:21.380
+os tópicos ali e mandar as mensagens nesse tópico do Kafka quando a gente cria a transação
+
+45
+00:03:21.380 --> 00:03:23.220
+através dos nossos eventos.
+
+46
+00:03:23.220 --> 00:03:24.220
+Beleza?
+
+47
+00:03:24.220 --> 00:03:25.220
+Então, o que a gente vai fazer?
+
+48
+00:03:25.220 --> 00:03:29.780
+No próximo vídeo, a gente vai começar essa implementação e você vai ver que não tem
+
+49
+00:03:29.780 --> 00:03:31.580
+nada de absurdo.
+
+50
+00:03:31.580 --> 00:03:37.980
+Na realidade, grande parte do trabalho a gente já fez quando nós estávamos, no final das
+
+51
+00:03:37.980 --> 00:03:43.460
+contas, trabalhando ali com o Event Dispatcher e etc.
+
+52
+00:03:43.460 --> 00:03:44.460
+Beleza?
+
+53
+00:03:44.460 --> 00:03:45.540
+Vamos nessa!
+

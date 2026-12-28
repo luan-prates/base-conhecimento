@@ -1,0 +1,746 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.180
+E aí pessoal, tudo bem?
+
+2
+00:00:01.660 --> 00:00:05.000
+Bom, agora que nós já conhecemos o EKS, que nós já falamos sobre o Control Plane,
+
+3
+00:00:05.080 --> 00:00:06.600
+já falamos sobre o Data Plane,
+
+4
+00:00:06.940 --> 00:00:12.220
+vimos ali como nós podemos criar Node Groups utilizando o EC2 ou então o Fargate,
+
+5
+00:00:12.660 --> 00:00:17.320
+nós vamos agora criar os nossos primeiros deployments, até porque essa é a nossa intenção.
+
+6
+00:00:17.600 --> 00:00:21.000
+A nossa aplicação, o CodeFlix, é uma aplicação relativamente complexa,
+
+7
+00:00:25.400 --> 00:00:25.540
+nós teremos ali vários pods, porque nós temos diversos microserviços,
+
+8
+00:00:31.540 --> 00:00:31.640
+vamos ali trabalhar com diversos componentes auxiliares, nós precisamos ter ali, por exemplo,
+
+9
+00:00:37.160 --> 00:00:37.300
+o QCloak, nós vamos trabalhar também com a Elastic Stack, nós precisamos do Elasticsearch,
+
+10
+00:00:42.720 --> 00:00:42.840
+precisamos do Kibana, enfim, nós temos ali vários pods que nós precisamos criar,
+
+11
+00:00:46.780 --> 00:00:54.180
+que nós precisamos definir, mas nós vamos começar de uma forma bem simples, né? Nós vamos evoluindo aqui um passo de cada vez. Então eu sugiro, em primeiro lugar, que a gente crie um exemplo bem simples, né?
+
+12
+00:00:54.420 --> 00:01:07.600
+Será que o nosso primeiro deployment no EKS, eu sugiro que a gente crie um deployment para o Nginx, então nós vamos subir ali dois pods, por exemplo, um replica 7 com dois pods do Nginx,
+
+13
+00:01:07.900 --> 00:01:10.160
+e nós vamos habilitar também comunicação externa,
+
+14
+00:01:10.240 --> 00:01:13.720
+então nós vamos ali entender, nós vamos pensar em uma forma
+
+15
+00:01:13.720 --> 00:01:17.980
+de nós nos comunicarmos com esses pods através da internet, tá?
+
+16
+00:01:19.060 --> 00:01:22.040
+Bom, não vou entrar em detalhes aqui do Kubernetes especificamente,
+
+17
+00:01:22.160 --> 00:01:23.480
+dos arquivos de configuração,
+
+18
+00:01:24.040 --> 00:01:26.620
+o que eu vou fazer simplesmente é passar aqui por alto,
+
+19
+00:01:26.740 --> 00:01:28.920
+até porque você já tem esse conhecimento em Kubernetes.
+
+20
+00:01:29.680 --> 00:01:33.040
+Bom, a primeira coisa que eu fiz, você pode observar aqui no meu console,
+
+21
+00:01:33.120 --> 00:01:36.800
+no meu terminal, que eu estou criando aqui um novo cluster,
+
+22
+00:01:37.040 --> 00:01:39.100
+já que nós excluímos o nosso cluster na aula anterior,
+
+23
+00:01:40.340 --> 00:01:42.660
+então eu ajustei o nosso arquivo de configurações agora
+
+24
+00:01:42.660 --> 00:01:45.220
+para nós termos aqui um cluster um pouquinho mais simples.
+
+25
+00:01:45.500 --> 00:01:54.360
+O nome do nosso cluster agora será fullcycle, eu já coloquei a versão na versão 1.30, que é a versão mais atual, mais recente no momento da gravação dessa aula.
+
+26
+00:01:54.920 --> 00:01:56.660
+E aqui eu vou trabalhar somente com o Fargate.
+
+27
+00:01:56.820 --> 00:02:04.220
+Então para simplificar a nossa vida nesse momento nós iremos trabalhar com o Fargate, já que nós não precisamos de gerenciar nada do EC2.
+
+28
+00:02:04.220 --> 00:02:04.980
+já que nós não precisamos de gerenciar nada do EC2.
+
+29
+00:02:08.380 --> 00:02:08.600
+Nós teremos aqui dois profiles, o primeiro dele será o profile default,
+
+30
+00:02:11.820 --> 00:02:12.400
+então eu mantive aqui da mesma forma como nós criamos na aula anterior,
+
+31
+00:02:15.280 --> 00:02:15.640
+e esse profile default aqui, ele é importante que ele exista, tá?
+
+32
+00:02:19.480 --> 00:02:19.900
+Então nós temos aqui que ter um selector para namespace default,
+
+33
+00:02:22.320 --> 00:02:22.440
+essa aqui como o próprio nome sugere é o padrão,
+
+34
+00:02:27.980 --> 00:02:31.900
+então se nós criarmos ali um deployment sem especificar namespace, nós iremos criar esses recursos aqui nessa namespace, tá? Já a namespace kubesystem também é
+
+35
+00:02:31.900 --> 00:02:36.020
+muito importante nós termos ela aqui, porque nós temos recursos que elas
+
+36
+00:02:36.020 --> 00:02:39.860
+que eles precisam estar nessa namespace, né? Nessa kubesystem, como por exemplo
+
+37
+00:02:39.860 --> 00:02:45.940
+o DNS. Então nós temos um componente ali chamado coreDNS que vai habilitar o DNS, o DNS, né,
+
+38
+00:02:46.040 --> 00:02:47.360
+melhor dizendo, pra
+
+39
+00:02:47.360 --> 00:02:49.220
+o nosso cluster.
+
+40
+00:02:49.840 --> 00:02:51.600
+E esse carinha, ele sobe aqui no
+
+41
+00:02:51.600 --> 00:02:53.940
+kubesystem, tá? Então se nós não tivermos
+
+42
+00:02:53.940 --> 00:02:55.920
+um profile que tem esse
+
+43
+00:02:55.920 --> 00:02:57.840
+selector aqui, esse core
+
+44
+00:02:57.840 --> 00:02:59.780
+DNS nunca estará pronto. Além disso,
+
+45
+00:02:59.900 --> 00:03:01.700
+eu criei aqui um outro profile, que é o
+
+46
+00:03:01.700 --> 00:03:05.800
+profile codeflix. Ele tem uns selectors aqui apontando para a namespace CodeFlix
+
+47
+00:03:05.800 --> 00:03:07.940
+será a namespace que nós utilizaremos
+
+48
+00:03:07.940 --> 00:03:09.820
+para a criação de todos os nossos recursos
+
+49
+00:03:09.820 --> 00:03:12.020
+então nós estamos falando ali de uma
+
+50
+00:03:12.020 --> 00:03:14.000
+aplicação com vários pods
+
+51
+00:03:14.000 --> 00:03:16.000
+com vários deployments, com vários
+
+52
+00:03:16.000 --> 00:03:17.980
+services e todos esses
+
+53
+00:03:17.980 --> 00:03:19.880
+recursos são relacionados ao CodeFlix
+
+54
+00:03:19.880 --> 00:03:22.140
+então é importante que a gente tenha uma namespace
+
+55
+00:03:22.140 --> 00:03:28.380
+específica para essa aplicação. Beleza? O meu cluster está sendo criado aqui, já está finalizando a criação,
+
+56
+00:03:29.000 --> 00:03:33.400
+e agora nós faremos então o seguinte, nós vamos criar aqui a nossa namespace,
+
+57
+00:03:33.400 --> 00:03:38.560
+já que nós precisamos trabalhar na namespace CodeFlix, nós precisamos defini-la.
+
+58
+00:03:38.980 --> 00:03:42.440
+Então nós teremos aqui um arquivo chamado namespace.eml,
+
+59
+00:03:42.800 --> 00:03:47.140
+onde nós teremos a definição dessa namespace, e é bem simples,
+
+60
+00:03:47.140 --> 00:03:54.760
+não tem nenhum segredo. Nós teremos aqui namespace.eml e nós teremos essa definição,
+
+61
+00:03:54.760 --> 00:04:00.520
+o card aqui do nosso recurso é namespace, o nosso metadata é o nome da nossa namespace,
+
+62
+00:04:00.520 --> 00:04:05.800
+que é codeflix. Nós vamos aguardar aqui a finalização da criação do cluster e depois nós
+
+63
+00:04:05.800 --> 00:04:08.240
+executamos, tá? Além disso, nós precisamos
+
+64
+00:04:08.240 --> 00:04:10.400
+também do nosso arquivo de configurações
+
+65
+00:04:10.400 --> 00:04:12.320
+para o deployment, então nós
+
+66
+00:04:12.320 --> 00:04:13.160
+teremos aqui deployment
+
+67
+00:04:13.160 --> 00:04:15.780
+.
+
+68
+00:04:15.780 --> 00:04:17.780
+e email, beleza?
+
+69
+00:04:18.240 --> 00:04:20.220
+Nós vamos especificar aqui primeiro
+
+70
+00:04:20.220 --> 00:04:22.120
+o nosso API version
+
+71
+00:04:22.120 --> 00:04:24.380
+kind metadata, onde o nome
+
+72
+00:04:24.380 --> 00:04:26.260
+do nosso deployment será Nginx,
+
+73
+00:04:26.320 --> 00:04:28.140
+estamos trabalhando aqui com o Nginx,
+
+74
+00:04:28.220 --> 00:04:29.380
+que servirá como um template.
+
+75
+00:04:29.580 --> 00:04:34.040
+Então, nós criaremos aqui esse deployment para subir o Nginx
+
+76
+00:04:34.040 --> 00:04:37.760
+para utilizar como um template para todos os pods
+
+77
+00:04:37.760 --> 00:04:41.440
+que nós precisarmos subir e que precisarem de acesso,
+
+78
+00:04:41.700 --> 00:04:44.760
+de expor ali alguma porta, a porta 80,
+
+79
+00:04:45.300 --> 00:04:47.600
+para comunicação através da internet, beleza?
+
+80
+00:04:48.220 --> 00:04:51.280
+Nós teremos aqui agora a nossa namespace, então nós vamos colocar aqui
+
+81
+00:04:51.280 --> 00:04:54.320
+esse carinha na namespace Codeflix, que nós acabamos de definir,
+
+82
+00:04:54.880 --> 00:04:57.960
+e nós vamos colocar aqui também as nossas labels, né,
+
+83
+00:04:58.060 --> 00:05:01.100
+nós vamos colocar aqui a label AppEnginex.
+
+84
+00:05:01.480 --> 00:05:04.820
+E agora nós precisamos da especificação, e aquela especificação padrão.
+
+85
+00:05:06.560 --> 00:05:08.500
+Então, inclusive, você pode utilizar ali, eu fiz isso,
+
+86
+00:05:08.600 --> 00:05:10.360
+eu utilizei aquele template que o Wesley
+
+87
+00:05:10.360 --> 00:05:12.440
+montou ali nas suas aulas, enquanto
+
+88
+00:05:12.440 --> 00:05:14.560
+ele falava sobre o Kubernetes. Então, você pode
+
+89
+00:05:14.560 --> 00:05:16.200
+utilizar esse mesmo template
+
+90
+00:05:16.200 --> 00:05:18.300
+para definir aqui a especificação
+
+91
+00:05:18.300 --> 00:05:20.400
+desse serviço. O importante é manter
+
+92
+00:05:20.400 --> 00:05:22.440
+aqui as labels consistentes.
+
+93
+00:05:22.580 --> 00:05:25.720
+Então, nós temos aqui o Enginex e estaremos utilizando a imagem Nginx
+
+94
+00:05:25.720 --> 00:05:28.040
+na última versão, nada
+
+95
+00:05:28.040 --> 00:05:29.560
+complexo, nada
+
+96
+00:05:29.560 --> 00:05:32.060
+difícil, beleza? Então nós já temos aqui
+
+97
+00:05:32.060 --> 00:05:33.900
+agora os nossos recursos criados,
+
+98
+00:05:34.300 --> 00:05:35.760
+nós vamos fazer o deployment
+
+99
+00:05:35.760 --> 00:05:38.540
+deste arquivo de configurações,
+
+100
+00:05:39.120 --> 00:05:39.940
+eu vou aguardar aqui
+
+101
+00:05:39.940 --> 00:05:41.660
+que o meu cluster finalize a criação
+
+102
+00:05:41.660 --> 00:05:45.880
+e assim que ele finalizar eu volto com a gravação da aula para que a gente faça a criação desses recursos.
+
+103
+00:05:47.280 --> 00:05:48.260
+E aqui está, o nosso cluster
+
+104
+00:05:48.260 --> 00:05:50.140
+já foi criado, foi criado com sucesso.
+
+105
+00:05:50.620 --> 00:05:52.020
+Nós temos aqui todos os nossos logs.
+
+106
+00:05:52.160 --> 00:05:53.460
+Algo que eu gostaria que você notasse
+
+107
+00:05:53.460 --> 00:05:55.980
+é em relação a esse serviço
+
+108
+00:05:55.980 --> 00:05:58.000
+ou a esse add-on que nós
+
+109
+00:05:58.000 --> 00:06:00.000
+temos aqui no EKS
+
+110
+00:06:00.000 --> 00:06:06.060
+que é o core DNS, que agora ele está schedulable no Fargate e o que isso significa? Significa que nós
+
+111
+00:06:06.060 --> 00:06:08.340
+temos o DNS disponível
+
+112
+00:06:08.340 --> 00:06:10.040
+e isso acontece porque nós temos
+
+113
+00:06:10.040 --> 00:06:11.800
+aqui um profile que
+
+114
+00:06:11.800 --> 00:06:14.020
+tem um selector apontando
+
+115
+00:06:14.020 --> 00:06:15.560
+para Namespace Cube System, tá?
+
+116
+00:06:15.880 --> 00:06:17.980
+Então se você tentar executar e criar aqui
+
+117
+00:06:17.980 --> 00:06:19.980
+o seu cluster sem um
+
+118
+00:06:19.980 --> 00:06:21.960
+desses profiles, você
+
+119
+00:06:21.960 --> 00:06:24.000
+cria o cluster com sucesso, mas depois você
+
+120
+00:06:24.000 --> 00:06:26.560
+verificará que o seu core DNS não vai funcionar
+
+121
+00:06:26.560 --> 00:06:31.320
+e com isso vários outros recursos que nós precisaremos criar também não funcionarão, tá bom?
+
+122
+00:06:31.940 --> 00:06:38.160
+Beleza, agora nós iremos então fazer o deployment da nossa namespace, aplicar aqui o nosso arquivo de configurações,
+
+123
+00:06:38.160 --> 00:06:46.320
+daquela forma como nós já conhecemos, kubectl apply-f e vamos passar aqui o arquivo namespace.eml.
+
+124
+00:06:46.600 --> 00:06:51.200
+Vamos aguardar a criação, então, da nossa namespace, beleza?
+
+125
+00:06:51.500 --> 00:06:55.840
+E agora nós também daremos o apply aqui no nosso arquivo deployment.eml.
+
+126
+00:06:56.920 --> 00:06:59.420
+Perfeito, vamos aguardar a execução aqui do nosso comando.
+
+127
+00:07:00.120 --> 00:07:02.460
+Beleza, já temos aqui o Nginx criado.
+
+128
+00:07:02.460 --> 00:07:12.980
+Nós podemos verificar aqui os nossos logs, né, a partir do kubectl get pods, passando aqui a nossa namespace, a namespace code flicks.
+
+129
+00:07:14.340 --> 00:07:25.440
+Beleza, temos aqui já duas instâncias, né, dois containers aqui rodando, porém que ainda não estão no nosso estado de ready, né? Na verdade eles estão como pending
+
+130
+00:07:25.440 --> 00:07:27.460
+e aqui eu não mostrei, mas
+
+131
+00:07:27.460 --> 00:07:29.860
+eu defini duas réplicas, tá? Poderíamos colocar
+
+132
+00:07:29.860 --> 00:07:31.560
+quantas nós quiséssemos, mas
+
+133
+00:07:31.560 --> 00:07:32.980
+pra gente manter ali
+
+134
+00:07:32.980 --> 00:07:35.800
+menos recursos, nós vamos
+
+135
+00:07:35.800 --> 00:07:37.940
+manter duas réplicas, lembrando que o Fargate
+
+136
+00:07:37.940 --> 00:07:39.900
+ele cobra exatamente
+
+137
+00:07:39.900 --> 00:07:41.300
+por aquilo que nós usamos, então
+
+138
+00:07:41.300 --> 00:07:46.520
+uma das vantagens de nós utilizarmos Fargate é isso, que nós não temos desperdício de recursos,
+
+139
+00:07:46.660 --> 00:07:50.080
+porque às vezes nós podemos criar um Node Group ali no EC2,
+
+140
+00:07:50.800 --> 00:07:53.060
+provisionar máquinas ali muito parrudas,
+
+141
+00:07:53.480 --> 00:07:56.600
+porém nós não vamos utilizar toda a capacidade dessas máquinas
+
+142
+00:07:56.600 --> 00:08:00.040
+a todo tempo, então acaba que nós temos um pouco de desperdício de recursos.
+
+143
+00:08:00.660 --> 00:08:01.760
+Isso não acontece no Fargate,
+
+144
+00:08:01.760 --> 00:08:06.320
+você paga exatamente pelos recursos computacionais de cada
+
+145
+00:08:06.320 --> 00:08:13.260
+um dos seus podes beleza então nós vamos ter aqui novamente a um curso até ele quer pode e agora nós
+
+146
+00:08:13.260 --> 00:08:20.820
+já temos aqui um dos nossos podes rodando com sucesso e beleza temos aqui já daqui a pouco
+
+147
+00:08:20.820 --> 00:08:27.600
+nosso outro pode estará pronto temos o endnex por, nós precisamos de acessar esse Nginx externamente, através da internet.
+
+148
+00:08:27.740 --> 00:08:31.680
+Nós precisamos, então, de um public IP, de um IP público, para que a gente
+
+149
+00:08:31.680 --> 00:08:35.560
+consiga se comunicar aqui com esses pods. E aí,
+
+150
+00:08:35.560 --> 00:08:39.340
+nós temos diferentes formas de nós conseguirmos isso.
+
+151
+00:08:39.420 --> 00:08:43.580
+Nós podemos, claramente, criar um service, talvez essa seja a primeira coisa que vem na nossa
+
+152
+00:08:43.580 --> 00:08:46.060
+mente, quando nós falamos de
+
+153
+00:08:46.060 --> 00:08:48.260
+acesso público, então nós pensamos
+
+154
+00:08:48.260 --> 00:08:49.960
+geralmente em um service do tipo
+
+155
+00:08:49.960 --> 00:08:52.160
+load balancer ou então em
+
+156
+00:08:52.160 --> 00:08:54.220
+um ingress, mas vamos manter de uma forma mais
+
+157
+00:08:54.220 --> 00:08:56.280
+simples e vamos criar o nosso service
+
+158
+00:08:56.280 --> 00:08:58.160
+que é a ideia mais
+
+159
+00:08:58.160 --> 00:09:00.040
+lógica, mais óbvia aqui nesse momento
+
+160
+00:09:00.040 --> 00:09:01.880
+nós teremos aqui então service
+
+161
+00:09:01.880 --> 00:09:04.200
+.ieno
+
+162
+00:09:04.200 --> 00:09:10.560
+e nós criaremos um service aqui, definiremos o service de uma forma bem simples, como nós já sabemos fazer também.
+
+163
+00:09:10.700 --> 00:09:17.420
+Então eu vou copiar aqui simplesmente a definição do nosso service, chamaremos esse service de NginxService na nossa namespace CodeFlix.
+
+164
+00:09:17.920 --> 00:09:22.820
+O selector será o app Nginx, conforme nós definimos aqui no nosso deployment.
+
+165
+00:09:26.460 --> 00:09:26.480
+Conforme nós definimos aqui no nosso deployment, nós teremos o tipo aqui como sendo load balancer, né?
+
+166
+00:09:31.960 --> 00:09:32.280
+Porque o load balancer, ele permite a comunicação externa nos fornecendo um IP público.
+
+167
+00:09:35.140 --> 00:09:35.640
+Nós temos aqui as nossas portas, mapeamento de portas.
+
+168
+00:09:40.360 --> 00:09:49.540
+Aqui nós temos o nome, Nginx Service, porta 80, target port 80. Então, nós teremos ali o nosso IP público na porta 80, apontando para a porta 80 dos nossos containers que estão executando o Adnex.
+
+169
+00:09:49.600 --> 00:09:52.480
+E o nosso protocolo será o protocolo TCP.
+
+170
+00:09:53.200 --> 00:09:58.320
+Beleza, então quer dizer que quando nós criarmos esse service, quando nós aplicarmos esse arquivo de configurações,
+
+171
+00:09:58.780 --> 00:10:03.060
+nós teremos o nosso IP e nós conseguiremos então acessar os nossos pods, certo?
+
+172
+00:10:03.600 --> 00:10:04.580
+Bom, não é bem assim.
+
+173
+00:10:05.260 --> 00:10:06.440
+Nós teremos um probleminha, tá?
+
+174
+00:10:06.960 --> 00:10:11.620
+Até poderia funcionar isso se nós estivéssemos trabalhando com EC2,
+
+175
+00:10:11.720 --> 00:10:17.440
+mas nós falaremos em mais detalhes sobre isso e sobre como nós contornamos o problema que nós teremos aqui.
+
+176
+00:10:17.540 --> 00:10:25.980
+Se você, inclusive, aplicar esse arquivo de configurações, você terá ali um IP público, você terá um DNS funcionando,
+
+177
+00:10:26.180 --> 00:10:28.000
+porém, ao tentar acessar,
+
+178
+00:10:28.160 --> 00:10:30.560
+você verá que ele não te redirecionará
+
+179
+00:10:30.560 --> 00:10:32.280
+para os seus containers
+
+180
+00:10:32.280 --> 00:10:33.600
+do Nginx, certo?
+
+181
+00:10:34.000 --> 00:10:36.020
+Bom, vamos só dar uma olhada aqui, antes de finalizar
+
+182
+00:10:36.020 --> 00:10:38.140
+a nossa aula, no status
+
+183
+00:10:38.140 --> 00:10:39.980
+dos nossos pods, temos os nossos dois
+
+184
+00:10:39.980 --> 00:10:41.880
+pods rodando aqui com sucesso,
+
+185
+00:10:42.460 --> 00:10:44.140
+e é isso, só falta agora o nosso service,
+
+186
+00:10:44.140 --> 00:10:48.000
+e nós falaremos
+

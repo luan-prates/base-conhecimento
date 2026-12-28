@@ -1,0 +1,1246 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.680
+Olá pessoal, tudo bem? Agora vai começar a chegar a nossa parte emocionante aqui desse módulo,
+
+2
+00:00:06.760 --> 00:00:11.940
+porque finalmente nós já temos agora o RabbitMQ, legal?
+
+3
+00:00:12.340 --> 00:00:17.700
+A gente já tem o processo que realiza a parte da conversão,
+
+4
+00:00:17.940 --> 00:00:21.900
+mas agora nós precisamos de dois ingredientes principais.
+
+5
+00:00:22.300 --> 00:00:28.460
+Nós precisamos de um worker, ou seja, o cara que recebe a mensagem da fila
+
+6
+00:00:28.460 --> 00:00:33.140
+e faz todo o processo, todas as validações, insere no banco de dados
+
+7
+00:00:33.140 --> 00:00:36.860
+até iniciar e dar aquele start que a gente fez, né?
+
+8
+00:00:37.540 --> 00:00:40.020
+E a gente precisa também de um manager.
+
+9
+00:00:40.340 --> 00:00:41.780
+O que esse manager vai fazer?
+
+10
+00:00:42.000 --> 00:00:49.300
+Ele vai criar diversos workers para que esses workers consigam trabalhar com mais vídeos ao mesmo tempo.
+
+11
+00:00:49.520 --> 00:00:56.720
+A gente já fez essa história de manager e worker, mas no passado quando a gente trabalhou com o processo de upload.
+
+12
+00:00:57.180 --> 00:01:05.960
+É isso aí, no processo de upload, simplesmente o que a gente tinha é quantos uploads, quantos workers que eu consigo trabalhar ao mesmo tempo para
+
+13
+00:01:05.960 --> 00:01:08.140
+ele fazer o upload dos nossos arquivos.
+
+14
+00:01:08.540 --> 00:01:14.440
+Nesse nosso caso, eu tenho um manager que vai gerenciar quantos workers de jobs que
+
+15
+00:01:14.440 --> 00:01:17.620
+eu vou ter para realizar o meu processo de conversão.
+
+16
+00:01:17.620 --> 00:01:23.240
+Então, nesse nosso caso, agora, a gente vai precisar trabalhar, vamos dizer, simultaneamente
+
+17
+00:01:23.240 --> 00:01:24.980
+com dois camaradas principais.
+
+18
+00:01:24.980 --> 00:01:25.320
+A gente vai precisar trabalhar, vamos dizer, simultaneamente com dois camaradas principais.
+
+19
+00:01:33.380 --> 00:01:33.740
+Um job worker, que é o cara que realmente lê a mensagem e inicia o processo e dá aquele start que a gente fez.
+
+20
+00:01:45.600 --> 00:01:50.240
+E a gente tem um manager que é o cara que roda e chama esses workers, chama os workers pra vida, vamos dizer assim, né? Tem aquele loop que a gente escolhe a quantidade de workers e ele chama uma go routing executando esses workers para a gente.
+
+21
+00:01:50.500 --> 00:01:50.700
+Legal?
+
+22
+00:01:51.020 --> 00:01:53.180
+Tem bastante código para ser digitado,
+
+23
+00:01:53.480 --> 00:01:55.920
+mas eu não tenho dúvidas que vai ser uma tarefa bem legal,
+
+24
+00:01:56.300 --> 00:01:58.440
+bem desafiadora para a gente trabalhar em conjunto.
+
+25
+00:01:58.800 --> 00:02:00.900
+Eu vou tentar ser o mais didático possível,
+
+26
+00:02:01.320 --> 00:02:03.660
+eventualmente eu vou ser até um pouco repetitivo,
+
+27
+00:02:04.040 --> 00:02:06.120
+mas melhor pecar
+
+28
+00:02:06.120 --> 00:02:06.940
+pelo excesso, né?
+
+29
+00:02:07.140 --> 00:02:08.120
+Então, vamos lá.
+
+30
+00:02:13.900 --> 00:02:18.140
+Primeira coisa que você tem que se ligar agora aqui, é que eu tenho o meu RabbitMQ.
+
+31
+00:02:18.520 --> 00:02:24.080
+Então, no meu terminal, de cara, eu já posso dar um docker com o posa app-d, somente para
+
+32
+00:02:24.080 --> 00:02:28.420
+subir o RabbitMQ e subir a minha aplicação aqui também.
+
+33
+00:02:28.740 --> 00:02:31.220
+Legal? Então eu já tenho esse cara aqui subindo.
+
+34
+00:02:32.300 --> 00:02:35.480
+Agora, o que eu vou fazer no final das contas?
+
+35
+00:02:35.480 --> 00:02:39.420
+Eu vou chegar aqui no meu application, no meu services,
+
+36
+00:02:39.820 --> 00:02:43.640
+e eu vou criar aqui um JobWorker.
+
+37
+00:02:51.700 --> 00:02:51.900
+Eu vou criar aqui um JobWorker e eu também vou criar um outro camarada chamado de JobManager,
+
+38
+00:02:56.100 --> 00:02:56.460
+que é o camarada que vai gerenciar o meu worker.
+
+39
+00:03:00.400 --> 00:03:00.580
+Qual que vai ser a principal ideia do meu worker?
+
+40
+00:03:05.420 --> 00:03:08.420
+O que o meu worker faz? Ele basicamente pega a mensagem do RabbitMQ e vai executar
+
+41
+00:03:08.420 --> 00:03:10.320
+o start da parada.
+
+42
+00:03:10.620 --> 00:03:11.820
+É isso que esse meu worker
+
+43
+00:03:11.820 --> 00:03:13.900
+ele vai fazer. Porém, até
+
+44
+00:03:13.900 --> 00:03:15.840
+a gente dar um start, tem uma série
+
+45
+00:03:15.840 --> 00:03:18.180
+de validações que a gente tem que realizar
+
+46
+00:03:18.180 --> 00:03:20.260
+pra não dar crash no nosso sistema
+
+47
+00:03:20.260 --> 00:03:21.780
+e eu acho que isso é o nosso
+
+48
+00:03:21.780 --> 00:03:23.820
+principal desafio aqui. Legal?
+
+49
+00:03:24.820 --> 00:03:30.720
+Então, a primeira coisa que eu vou ter aqui no meu worker, eu tenho que dar um result.
+
+50
+00:03:30.720 --> 00:03:35.420
+Então, eu vou chamar aqui, job, worker, result, aqui para mim.
+
+51
+00:03:36.180 --> 00:03:41.620
+E esse resultado aqui, no final das contas, ele vai ser um tipo que a gente consegue ter.
+
+52
+00:03:42.180 --> 00:03:42.960
+Qual é o job?
+
+53
+00:03:43.740 --> 00:03:47.980
+Então, eu posso colocar aqui é job o domingo
+
+54
+00:03:47.980 --> 00:03:56.740
+do job qual é a mensagem tá aqui a gente teve pra pra ter esse resultado
+
+55
+00:03:56.740 --> 00:04:05.480
+então vou colocar a mtp delivery delivery e eu vou ter o erro caso a delivery, delivery,
+
+56
+00:04:06.640 --> 00:04:07.260
+e eu vou ter o erro,
+
+57
+00:04:09.380 --> 00:04:10.240
+caso a gente tenha tido um erro,
+
+58
+00:04:12.660 --> 00:04:12.980
+a gente vai colocar o erro aqui nesse result.
+
+59
+00:04:13.220 --> 00:04:13.620
+Legal?
+
+60
+00:04:15.440 --> 00:04:21.160
+Essa é a nossa ideia principal. E agora é a gente implementar basicamente a nossa função do worker,
+
+61
+00:04:21.280 --> 00:04:23.720
+que é o camarada que faz a parada acontecer.
+
+62
+00:04:24.160 --> 00:04:29.440
+Então nesse meu caso, eu vou criar uma função aqui chamada jobWorker, legal?
+
+63
+00:04:29.440 --> 00:04:35.000
+E nessa jobWorker eu tenho bastante caras aqui pra eu trabalhar, tá?
+
+64
+00:04:35.000 --> 00:04:39.340
+O primeiro cara que eu vou precisar é o nosso messageChannel.
+
+65
+00:04:39.340 --> 00:04:48.560
+Lembra que quando a gente for aqui no nosso framework, aqui no nosso queue, a gente passou para o nosso consumo um message channel.
+
+66
+00:04:49.380 --> 00:04:54.600
+Então, eu preciso desse cara agora aqui para eu receber as minhas mensagens.
+
+67
+00:04:55.100 --> 00:04:56.680
+Então, o que eu vou colocar aqui?
+
+68
+00:04:56.680 --> 00:05:06.040
+Eu vou colocar message channel aqui para mim, que vai ser um channel que vai ser um amqp.delivery
+
+69
+00:05:06.040 --> 00:05:09.940
+Opa, o que tá acontecendo aqui, meu
+
+70
+00:05:09.940 --> 00:05:10.500
+caro Wesley?
+
+71
+00:05:11.980 --> 00:05:14.020
+É isso aí. Message channel
+
+72
+00:05:14.020 --> 00:05:16.020
+amqp.delivery. Eu acho que é isso.
+
+73
+00:05:17.820 --> 00:05:20.000
+Show de bola. O que mais que eu preciso
+
+74
+00:05:20.000 --> 00:05:21.600
+também? Eu preciso
+
+75
+00:05:21.600 --> 00:05:23.880
+de um canal de retorno que me
+
+76
+00:05:23.880 --> 00:05:26.140
+retorne o resultado
+
+77
+00:05:26.140 --> 00:05:27.980
+desse
+
+78
+00:05:27.980 --> 00:05:29.700
+worker, do resultado
+
+79
+00:05:29.700 --> 00:05:31.800
+desse job worker que ele está
+
+80
+00:05:31.800 --> 00:05:33.820
+realizando. Então eu vou colocar return
+
+81
+00:05:33.820 --> 00:05:35.820
+channel, que eu vou colocar aqui é um canal
+
+82
+00:05:35.820 --> 00:05:37.800
+que ele retorna o job worker
+
+83
+00:05:37.800 --> 00:05:39.860
+result, que é esse cara aqui que a gente
+
+84
+00:05:39.860 --> 00:05:41.880
+acabou de criar. Fora
+
+85
+00:05:41.880 --> 00:05:43.320
+isso, o que a gente precisa?
+
+86
+00:05:44.380 --> 00:05:46.600
+Eu preciso daquele start. Lembra que a gente precisa eu preciso daquele start
+
+87
+00:05:46.600 --> 00:05:50.320
+lembra que a gente criou um job service que tem aquele método start
+
+88
+00:05:50.320 --> 00:05:56.980
+eu preciso desse cara aqui também não vou colocar job service tá que vai ser
+
+89
+00:05:56.980 --> 00:06:02.620
+um job service aqui pra mim o que mais eu preciso eu vou colocar aqui também um
+
+90
+00:06:02.620 --> 00:06:05.920
+parâmetro só para diferenciar o meu worker de outro worker.
+
+91
+00:06:06.320 --> 00:06:07.920
+Ou seja, quando
+
+92
+00:06:07.920 --> 00:06:09.800
+começar a ter vários workers rodando,
+
+93
+00:06:10.080 --> 00:06:11.960
+gerenciados pelo manager, eu quero falar qual
+
+94
+00:06:11.960 --> 00:06:14.020
+é o ID desse meu worker. Então eu vou
+
+95
+00:06:14.020 --> 00:06:16.100
+colocar assim, worker ID,
+
+96
+00:06:16.340 --> 00:06:18.100
+que vai ser um inteiro aqui pra mim.
+
+97
+00:06:18.440 --> 00:06:20.260
+Legal? Simples assim.
+
+98
+00:06:20.540 --> 00:06:22.040
+A gente coloca worker ID e dê mais.
+
+99
+00:06:24.080 --> 00:06:26.020
+Beleza? Então, nesse meu caso
+
+100
+00:06:26.020 --> 00:06:27.860
+aqui, galera, eu acho que tá
+
+101
+00:06:27.860 --> 00:06:30.020
+começando a ficar as coisas um pouquinho
+
+102
+00:06:30.020 --> 00:06:32.300
+mais tranquilas. O que que eu preciso
+
+103
+00:06:32.300 --> 00:06:34.040
+nesse meu caso, aqui
+
+104
+00:06:34.040 --> 00:06:35.580
+pra esse worker funcionar?
+
+105
+00:06:36.020 --> 00:06:37.780
+Eu preciso ler
+
+106
+00:06:37.780 --> 00:06:40.020
+essa mensagem que tá vindo desse canal
+
+107
+00:06:40.020 --> 00:06:42.160
+e é essa mensagem
+
+108
+00:06:42.160 --> 00:06:44.080
+aqui que vai ter o vídeo
+
+109
+00:06:44.080 --> 00:06:46.720
+que eu quero, no final das contas, converter.
+
+110
+00:06:47.300 --> 00:06:47.560
+Legal?
+
+111
+00:06:48.240 --> 00:06:50.900
+Então, o que que acontece? Como que vai ser essa mensagem?
+
+112
+00:06:51.300 --> 00:06:58.040
+Essa mensagem, ela vai ser um JSON, onde a gente vai ter um resource ID, tá?
+
+113
+00:06:58.040 --> 00:07:00.040
+E ela vai ter também...
+
+114
+00:07:00.940 --> 00:07:05.680
+Ela vai ter também um vídeo, tá?
+
+115
+00:07:06.120 --> 00:07:10.200
+Que é o nosso camarada que a gente vai querer trabalhar.
+
+116
+00:07:10.600 --> 00:07:15.160
+Legal? Então isso aí é um dos pontos, assim, super importantes pra gente conseguir trabalhar.
+
+117
+00:07:15.740 --> 00:07:15.960
+Legal?
+
+118
+00:07:16.460 --> 00:07:18.220
+Então, como que a gente vai ter que fazer?
+
+119
+00:07:18.720 --> 00:07:23.180
+A gente vai ter que ler essa mensagem e tratar essa nossa informação.
+
+120
+00:07:23.880 --> 00:07:24.060
+Legal?
+
+121
+00:07:24.480 --> 00:07:27.640
+Então, vamos organizar primeiramente a estrutura.
+
+122
+00:07:27.760 --> 00:07:30.080
+A gente não vai conseguir fazer tudo isso nesse vídeo.
+
+123
+00:07:30.440 --> 00:07:32.900
+Então, vamos pelo menos organizar toda essa estrutura.
+
+124
+00:07:33.800 --> 00:07:34.620
+Então, eu vou fazer o seguinte.
+
+125
+00:07:34.620 --> 00:07:41.540
+Eu vou colocar forMessage, dois pontos igual a range, messageChannel.
+
+126
+00:07:42.360 --> 00:07:46.440
+O que eu vou ter que fazer aqui nesse meu caso? Eu vou ter que pegar essa minha mensagem de channel o que eu vou ter que fazer aqui nesse meu caso eu vou ter que
+
+127
+00:07:46.440 --> 00:07:51.560
+pegar essa minha mensagem legal eu tenho que pegar a mensagem ea mensagem que
+
+128
+00:07:51.560 --> 00:07:57.380
+chega aqui ela tem um parâmetro chamado de bar legal então tem que pegar o
+
+129
+00:07:57.380 --> 00:08:01.620
+resultado desse bar aqui pra ver se está tudo ok
+
+130
+00:08:01.620 --> 00:08:05.140
+depois o que a gente precisa fazer? Então, vou colocar aqui, ó.
+
+131
+00:08:05.140 --> 00:08:06.900
+Pega message
+
+132
+00:08:06.900 --> 00:08:08.540
+de bar
+
+133
+00:08:08.540 --> 00:08:11.080
+do
+
+134
+00:08:11.080 --> 00:08:11.700
+JSON.
+
+135
+00:08:12.300 --> 00:08:14.400
+A gente também precisa
+
+136
+00:08:14.400 --> 00:08:17.120
+validar se o
+
+137
+00:08:17.120 --> 00:08:17.680
+JSON
+
+138
+00:08:17.680 --> 00:08:20.420
+é um JSON.
+
+139
+00:08:21.240 --> 00:08:23.120
+Ou seja, se ele
+
+140
+00:08:23.120 --> 00:08:30.880
+é válido. O que mais que a gente precisa saber aqui também
+
+141
+00:08:30.880 --> 00:08:41.080
+a gente precisa depois de essa validação a gente precisa também validar o vídeo
+
+142
+00:08:41.080 --> 00:08:46.480
+é isso mesmo porque a gente vai colocar o id do vídeo a gente tem que validar o vídeo é isso mesmo porque a gente vai colocar o id do vídeo a gente tem que validar
+
+143
+00:08:46.480 --> 00:08:54.340
+esse vídeo a gente também vai ter que inserir ó validar o vídeo a gente vai ter que inserir
+
+144
+00:08:54.340 --> 00:09:08.060
+o vídeo no banco de dados né porque tem que ter um vídeo para a gente poder ter um job. Depois que a gente conseguiu fazer isso, a gente vai simplesmente, deixa eu ver,
+
+145
+00:09:09.280 --> 00:09:10.460
+a gente tem o vídeo,
+
+146
+00:09:11.240 --> 00:09:13.440
+a gente insere o vídeo no banco de dados,
+
+147
+00:09:14.760 --> 00:09:15.960
+tudo certinho,
+
+148
+00:09:16.100 --> 00:09:18.640
+e a gente vai dar, obviamente, o nosso start.
+
+149
+00:09:20.640 --> 00:09:21.760
+Start para converter,
+
+150
+00:09:21.920 --> 00:09:24.500
+ou seja, ele vai iniciar o job aqui para a gente.
+
+151
+00:09:24.500 --> 00:09:28.700
+Então é basicamente esses pontos aqui que a gente tem que se ligar
+
+152
+00:09:28.700 --> 00:09:32.220
+na hora que a gente for trabalhar com esses caras aqui, legal?
+
+153
+00:09:32.640 --> 00:09:36.660
+Então isso aí é um ponto assim extremamente importante, deixa eu...
+
+154
+00:09:36.660 --> 00:09:40.560
+opa, deixa eu só comentar dessa forma aqui,
+
+155
+00:09:41.660 --> 00:09:47.320
+para o meu programa ele não ficar dando erro o tempo inteiro porque de cara eu sei aqui que
+
+156
+00:09:47.320 --> 00:09:52.240
+eu vou ter que verificar se esse meu de som é válido então provavelmente eu vou ter que
+
+157
+00:09:52.240 --> 00:10:08.160
+implementar alguma coisinha aqui deixa eu criar uma função zinho aqui chamado selad útil tá eu tá? eu vou criar aqui no meu utils.go
+
+158
+00:10:08.160 --> 00:10:11.260
+eu vou criar
+
+159
+00:10:11.260 --> 00:10:13.720
+pegar uma função básica
+
+160
+00:10:13.720 --> 00:10:14.540
+chamada de
+
+161
+00:10:14.540 --> 00:10:16.780
+funk.js
+
+162
+00:10:16.780 --> 00:10:19.660
+onde eu recebo
+
+163
+00:10:19.660 --> 00:10:20.340
+uma string
+
+164
+00:10:20.340 --> 00:10:22.840
+e retorno um erro
+
+165
+00:10:22.840 --> 00:10:26.080
+quero garantir que esse cara aqui realmente é um JSON.
+
+166
+00:10:26.340 --> 00:10:27.740
+Então eu vou colocar var JSON
+
+167
+00:10:27.740 --> 00:10:29.920
+é uma struct
+
+168
+00:10:29.920 --> 00:10:33.920
+e eu vou colocar if error
+
+169
+00:10:33.920 --> 00:10:35.600
+dois pontos igual a JSON
+
+170
+00:10:35.600 --> 00:10:38.020
+ponto unmarchal
+
+171
+00:10:38.020 --> 00:10:42.340
+que ele é um byte
+
+172
+00:10:42.340 --> 00:10:46.180
+e essa mini string,
+
+173
+00:10:49.360 --> 00:10:50.640
+e ele vai conseguir
+
+174
+00:10:50.640 --> 00:10:53.960
+preencher aqui essa mini struct.
+
+175
+00:10:57.100 --> 00:10:58.840
+Se esse aqui for um erro,
+
+176
+00:10:58.920 --> 00:10:59.720
+for diferente
+
+177
+00:10:59.720 --> 00:11:01.880
+de vazio,
+
+178
+00:11:03.920 --> 00:11:06.880
+é isso aqui mesmo
+
+179
+00:11:06.880 --> 00:11:08.160
+então o que eu estou fazendo aqui
+
+180
+00:11:08.160 --> 00:11:10.820
+eu estou tentando converter
+
+181
+00:11:10.820 --> 00:11:12.940
+essa string que está aqui
+
+182
+00:11:12.940 --> 00:11:13.440
+para JSON
+
+183
+00:11:13.440 --> 00:11:16.200
+então na hora que eu dou um one marshal
+
+184
+00:11:16.200 --> 00:11:19.120
+eu estou tentando dar um converter esse one marshal
+
+185
+00:11:19.120 --> 00:11:21.020
+aqui, para ele preencher
+
+186
+00:11:21.020 --> 00:11:23.340
+essa mini struct
+
+187
+00:11:23.340 --> 00:11:24.420
+com o valor do JSON
+
+188
+00:11:24.420 --> 00:11:29.540
+caso ele não consiga dar esse one marshal aqui, ou seja, caso ele não consiga converter,
+
+189
+00:11:30.020 --> 00:11:34.260
+é porque eu sei que esse JSON aqui, no final das contas, ele não é válido.
+
+190
+00:11:34.620 --> 00:11:41.100
+Então aqui eu vou dar um return error aqui para mim, caso contrário, um return new.
+
+191
+00:11:41.100 --> 00:11:43.620
+Vamos ver se essa parada aqui está certa mesmo.
+
+192
+00:11:44.880 --> 00:11:45.940
+Eu vou criar aqui um
+
+193
+00:11:45.940 --> 00:11:48.360
+utils
+
+194
+00:11:48.360 --> 00:11:50.700
+test.go
+
+195
+00:11:50.700 --> 00:11:52.400
+nesse
+
+196
+00:11:52.400 --> 00:11:54.220
+utils, deixa eu colocar aqui
+
+197
+00:11:54.220 --> 00:11:58.320
+colocar aqui
+
+198
+00:11:58.320 --> 00:11:59.980
+utils test aqui pra mim
+
+199
+00:11:59.980 --> 00:12:02.420
+e aqui
+
+200
+00:12:02.420 --> 00:12:03.860
+eu vou colocar
+
+201
+00:12:03.860 --> 00:12:04.620
+test
+
+202
+00:12:04.620 --> 00:12:12.480
+functest cissjson e aqui eu vou colocar teste funk teste se isso Jason então vou colocar assim ó vou inventar um
+
+203
+00:12:12.480 --> 00:12:22.320
+Jason acho que eu tenho até que um Jason para inventar eu tenho esse Jason aqui para mim
+
+204
+00:12:21.900 --> 00:12:23.400
+esse JSON aqui pra mim.
+
+205
+00:12:24.060 --> 00:12:25.800
+E eu vou fazer que é o seguinte, eu vou falar aqui
+
+206
+00:12:25.800 --> 00:12:27.120
+utils
+
+207
+00:12:27.120 --> 00:12:31.360
+.isJSON
+
+208
+00:12:31.360 --> 00:12:33.280
+é igual um JSON aqui.
+
+209
+00:12:34.180 --> 00:12:35.160
+E aqui eu vou dar um
+
+210
+00:12:35.160 --> 00:12:36.760
+require
+
+211
+00:12:36.760 --> 00:12:39.980
+e esse meu require vai ser do meu
+
+212
+00:12:39.980 --> 00:12:41.600
+testify, né?
+
+213
+00:12:43.860 --> 00:12:46.680
+Então eu vou dar um require.new
+
+214
+00:12:46.680 --> 00:12:52.340
+ou seja, se ele não der nenhum erro aqui pra mim
+
+215
+00:12:52.340 --> 00:12:54.000
+é que o meu teste tá passando.
+
+216
+00:12:54.440 --> 00:12:56.460
+Agora eu vou inventar um outro JSON aqui.
+
+217
+00:12:56.540 --> 00:12:58.900
+Eu vou falar que JSON é igual a
+
+218
+00:12:58.900 --> 00:12:59.520
+o s.
+
+219
+00:13:00.860 --> 00:13:03.080
+Eu vou falar que error é igual a
+
+220
+00:13:03.080 --> 00:13:04.900
+o tios.isJSON
+
+221
+00:13:04.900 --> 00:13:07.020
+e vou passar o meu JSON aqui
+
+222
+00:13:07.020 --> 00:13:11.240
+se eu tiver um require.error
+
+223
+00:13:11.240 --> 00:13:13.580
+t.error
+
+224
+00:13:13.580 --> 00:13:18.200
+vai passar no test, porque aqui é pra retornar erro
+
+225
+00:13:18.200 --> 00:13:21.120
+e aqui é pra não retornar erro aqui pra mim
+
+226
+00:13:21.120 --> 00:13:21.700
+legal?
+
+227
+00:13:22.080 --> 00:13:26.780
+então essa aqui é a minha ideia principal agora aqui então se
+
+228
+00:13:26.780 --> 00:13:41.040
+eu dar um gol a teste e aqui onde eu estou o teste
+
+229
+00:13:41.640 --> 00:13:47.420
+meu teste passou então quer dizer que está certinho essa paradinha aqui então.
+
+230
+00:13:47.800 --> 00:13:51.340
+Então uma vez que isso aqui está certo, o que eu posso fazer?
+
+231
+00:13:51.600 --> 00:13:57.880
+Eu posso chegar aqui nesse meu JobWorker que eu tenho aqui e fazer o seguinte.
+
+232
+00:13:59.040 --> 00:14:02.400
+Deixa eu começar a voltar aqui então.
+
+233
+00:14:03.460 --> 00:14:05.160
+Eu vou começar a fazer o seguinte
+
+234
+00:14:05.160 --> 00:14:07.260
+Eu vou falar error dois pontos igual
+
+235
+00:14:07.260 --> 00:14:10.380
+IsJSON
+
+236
+00:14:10.380 --> 00:14:13.200
+E aqui eu vou pegar
+
+237
+00:14:13.200 --> 00:14:18.740
+MyString
+
+238
+00:14:18.740 --> 00:14:21.540
+Então message.body
+
+239
+00:14:21.540 --> 00:14:23.220
+Esse cara vem como um byte
+
+240
+00:14:23.220 --> 00:14:25.280
+Então eu já estou convertendo ele para uma string.
+
+241
+00:14:25.960 --> 00:14:29.200
+E aqui eu vou fazer aquela história do erro sempre, né?
+
+242
+00:14:29.680 --> 00:14:31.520
+Se o erro for diferente de vazio,
+
+243
+00:14:32.580 --> 00:14:33.780
+eu vou dar um return
+
+244
+00:14:33.780 --> 00:14:36.780
+para o meu canal,
+
+245
+00:14:37.980 --> 00:14:39.540
+falando return.
+
+246
+00:14:43.240 --> 00:14:45.780
+Eu posso criar um return job result
+
+247
+00:14:45.780 --> 00:14:46.300
+depois
+
+248
+00:14:46.300 --> 00:14:49.720
+pra trazer o erro que a gente tá querendo
+
+249
+00:14:49.720 --> 00:14:51.560
+aqui pra gente, é isso mesmo
+
+250
+00:14:51.560 --> 00:14:53.640
+eu posso criar um return job result
+
+251
+00:14:53.640 --> 00:14:55.000
+aqui pra gente
+
+252
+00:14:55.000 --> 00:14:57.100
+então vamos fazer o seguinte
+
+253
+00:14:57.100 --> 00:14:59.500
+aqui
+
+254
+00:14:59.500 --> 00:15:01.340
+eu vou criar func
+
+255
+00:15:01.340 --> 00:15:03.800
+return job
+
+256
+00:15:03.800 --> 00:15:04.460
+result
+
+257
+00:15:04.460 --> 00:15:09.540
+onde eu tenho um job que é um job aqui normal para mim.
+
+258
+00:15:10.800 --> 00:15:16.540
+Eu tenho um message, que é o meu amqt.delivery.
+
+259
+00:15:17.060 --> 00:15:20.060
+E eu tenho o meu error, que é meu erro aqui.
+
+260
+00:15:20.620 --> 00:15:24.100
+E eu vou retornar um job worker result.
+
+261
+00:15:24.120 --> 00:15:24.980
+e eu vou retornar um job worker result.
+
+262
+00:15:26.140 --> 00:15:26.300
+E aqui eu vou fazer o seguinte,
+
+263
+00:15:27.280 --> 00:15:33.860
+que o meu result vai ser igual a um job worker result,
+
+264
+00:15:34.920 --> 00:15:36.660
+onde eu tenho o job,
+
+265
+00:15:37.160 --> 00:15:38.820
+vai ser o job que foi passado,
+
+266
+00:15:39.320 --> 00:15:39.920
+o message,
+
+267
+00:15:40.400 --> 00:15:41.980
+é um message que está sendo passado,
+
+268
+00:15:41.980 --> 00:15:43.020
+e o error,
+
+269
+00:15:43.320 --> 00:15:47.960
+é o error que foi passado ali para mim também.
+
+270
+00:15:48.280 --> 00:15:48.500
+Legal?
+
+271
+00:15:48.940 --> 00:15:54.800
+E esse message aqui, obviamente, ele tem que ser com essa referência.
+
+272
+00:15:55.200 --> 00:15:58.180
+E eu vou dar um return result aqui para mim.
+
+273
+00:15:58.540 --> 00:15:59.780
+Por que eu fiz isso, pessoal?
+
+274
+00:15:59.920 --> 00:16:06.480
+Para que toda vez que eu tenha um erro e eu quiser retornar esse job result, eu já tenho essa função aqui.
+
+275
+00:16:06.860 --> 00:16:09.200
+Então aqui eu posso dar um return job result.
+
+276
+00:16:09.660 --> 00:16:15.460
+E aqui nesse meu caso aqui, simplesmente eu vou passar o meu camarada.
+
+277
+00:16:15.560 --> 00:16:18.440
+Nesse caso, eu não tinha nenhum job já pronto.
+
+278
+00:16:19.000 --> 00:16:20.820
+Então eu vou passar um job vazio.
+
+279
+00:16:21.620 --> 00:16:23.040
+Também ponto job vazio.
+
+280
+00:16:23.040 --> 00:16:25.300
+Porque ele nem começou a realizar o job.
+
+281
+00:16:25.760 --> 00:16:27.100
+A mensagem eu tenho.
+
+282
+00:16:27.820 --> 00:16:30.020
+E o erro, eu também tenho
+
+283
+00:16:30.020 --> 00:16:31.840
+aqui o erro comigo. Então,
+
+284
+00:16:32.180 --> 00:16:34.080
+morreu essa parada e eu quero
+
+285
+00:16:34.080 --> 00:16:36.480
+agora continuar e ir pro próximo
+
+286
+00:16:36.480 --> 00:16:38.160
+item aqui do meu look.
+
+287
+00:16:38.300 --> 00:16:40.320
+Porque esse aqui já morreu.
+
+288
+00:16:40.660 --> 00:16:42.160
+Legal? Então, isso aí é um ponto
+
+289
+00:16:42.160 --> 00:16:44.200
+importante. Primeira coisa que eu fiz
+
+290
+00:16:44.200 --> 00:16:46.020
+foi validar se esse camarada
+
+291
+00:16:46.020 --> 00:16:47.820
+realmente é um Jason.
+
+292
+00:16:48.040 --> 00:16:50.320
+Se ele não é, ele já morre
+
+293
+00:16:50.320 --> 00:16:52.020
+aí pra mim de cara.
+
+294
+00:16:52.340 --> 00:16:54.260
+Legal? Então, isso aí é um ponto importante.
+
+295
+00:16:55.780 --> 00:16:56.240
+Agora,
+
+296
+00:16:56.420 --> 00:16:58.140
+um outro ponto importante
+
+297
+00:16:58.140 --> 00:17:00.180
+aqui também pra mim, é que
+
+298
+00:17:00.180 --> 00:17:01.700
+eu quero ter certeza
+
+299
+00:17:01.700 --> 00:17:04.160
+que o valor desse
+
+300
+00:17:04.160 --> 00:17:07.560
+meu body aqui aqui ele vai conseguir é
+
+301
+00:17:07.560 --> 00:17:14.120
+ser refletido e eu consegui ter o id do meu vídeo tudo certinho então o que a
+
+302
+00:17:14.120 --> 00:17:18.300
+gente vai fazer a gente vai fazer o seguinte no nosso próximo vídeo a gente
+
+303
+00:17:18.300 --> 00:17:21.840
+vai terminar essa parte essa implementação
+
+304
+00:17:21.840 --> 00:17:25.680
+eu espero que você esteja conseguindo acompanhar comigo o
+
+305
+00:17:25.680 --> 00:17:30.140
+que eu estou fazendo a nossa idéia aqui desse worker é rodar
+
+306
+00:17:30.140 --> 00:17:34.760
+aquele start e pra isso a gente tem que fazer algumas validações inserir esse
+
+307
+00:17:34.760 --> 00:17:40.100
+vídeo no banco de dados para daí apertar o nosso botão de start e ver aquele
+
+308
+00:17:40.100 --> 00:17:45.900
+processo lá acontecendo beleza então vamos fazer isso no próximo vídeo, porque eu não quero que
+
+309
+00:17:45.900 --> 00:17:47.800
+esse vídeo fique muito grande, muito
+
+310
+00:17:47.800 --> 00:17:50.020
+maçante aí pra você. Beleza?
+
+311
+00:17:50.300 --> 00:17:52.080
+Um grande abraço e até o próximo.
+

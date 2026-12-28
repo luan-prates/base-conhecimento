@@ -1,0 +1,798 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal tudo bem? Sejam todos muito bem vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:09.000
+E bom, vamos começar a fazer o nosso REST Client.
+
+3
+00:00:09.000 --> 00:00:14.000
+E a melhor forma de começar a fazer, na minha opinião, é começar pelos testes.
+
+4
+00:00:14.000 --> 00:00:20.000
+Então, vamos abrir aqui a parte do catálogo, infrastructure, category.
+
+5
+00:00:20.000 --> 00:00:26.120
+A gente tem aqui o category elastica search gateway test e o que eu vou fazer aqui então é
+
+6
+00:00:26.120 --> 00:00:41.480
+alt insert java class category rest client bacana esse cara por enquanto a gente já vai começar a
+
+7
+00:00:41.480 --> 00:01:09.960
+fazer as anotações nele tá é mas por enquanto vamos definir aqui os três principais métodos que a gente precisa construir de testes agora, neste momento, quando a gente vai começar. o cenário de resposta com sucesso, o segundo deles é o cenário de 500xx e o terceiro dele é o timeout.
+
+8
+00:01:10.420 --> 00:01:21.100
+Esses três cenários são os que mais acontecem quando a gente implementa um client que vai para uma outra aplicação.
+
+9
+00:01:22.320 --> 00:01:32.780
+Então, o que a gente vai fazer aqui a gente vai então começar a construir esse
+
+10
+00:01:32.780 --> 00:01:50.620
+nosso teste para o nosso teste vamos anotar aqui com a rouba é que o profile vai ser um teste integration a gente vai ter uma lib que a gente ainda não colocou
+
+11
+00:01:50.620 --> 00:02:08.660
+já vamos aproveitar para colocar que é auto configure wiremock a gente já vai colocar esse cara, tá bom? E a gente vai desabilitar o nosso querido...
+
+12
+00:02:08.660 --> 00:02:12.320
+Exclude...
+
+13
+00:02:12.320 --> 00:02:16.340
+A gente vai desabilitar o nosso querido Elasticsearch.
+
+14
+00:02:17.820 --> 00:02:21.840
+Elasticsearch repositories autoconfiguration.class.
+
+15
+00:02:21.840 --> 00:02:26.180
+A gente vai desabilitar eles porque a gente não vai focar neste teste agora
+
+16
+00:02:26.180 --> 00:02:28.840
+no teste de repositories
+
+17
+00:02:28.840 --> 00:02:29.540
+a gente vai
+
+18
+00:02:29.540 --> 00:02:32.260
+focar nos testes
+
+19
+00:02:32.260 --> 00:02:34.660
+de http gateway
+
+20
+00:02:34.660 --> 00:02:35.000
+né
+
+21
+00:02:35.000 --> 00:02:38.260
+ah, e como a gente também já tem o Kafka aqui
+
+22
+00:02:38.260 --> 00:02:39.980
+a gente já pode também tirar o Kafka
+
+23
+00:02:39.980 --> 00:02:40.840
+auto
+
+24
+00:02:40.840 --> 00:02:43.660
+configuration.class
+
+25
+00:02:43.660 --> 00:02:46.480
+já tiramos os dois, não queremos focar nesses caras
+
+26
+00:02:46.480 --> 00:02:49.900
+que são os caras mais lentos aqui para a nossa aplicação
+
+27
+00:02:49.900 --> 00:02:55.040
+vamos rodar esses testes mesmo com o Spring Boot
+
+28
+00:02:55.040 --> 00:02:58.440
+que é um escopo mais ampliado
+
+29
+00:02:58.440 --> 00:03:02.300
+diferente do DataJPG, WebMBC Test
+
+30
+00:03:02.300 --> 00:03:04.200
+que são escopos que testam layers específicas
+
+31
+00:03:04.200 --> 00:03:05.240
+aqui a gente não tem um layer
+
+32
+00:03:05.240 --> 00:03:12.540
+um cara específico para testar essa layer de REST client, então por isso que a gente vai
+
+33
+00:03:12.540 --> 00:03:19.260
+construir na mão integration test configuration, a gente vai construir na mão e por isso que estamos
+
+34
+00:03:19.260 --> 00:03:26.380
+excluindo esses caras que não importam pra gente nessa camada né e por último uma tagzinha aqui de
+
+35
+00:03:26.380 --> 00:03:38.120
+integration test, beleza agora como eu falei pra vocês a gente vai precisar do wiremock pra
+
+36
+00:03:38.120 --> 00:03:45.880
+pra configurar os nossos pra subir um cliente HTTP cujo nosso cliente
+
+37
+00:03:45.880 --> 00:03:47.740
+vai, acaba fazendo
+
+38
+00:03:47.740 --> 00:03:49.600
+requests para ele e a gente simular
+
+39
+00:03:49.600 --> 00:03:51.680
+respostas através desse cliente
+
+40
+00:03:51.680 --> 00:03:53.820
+HTTP fictício que a gente sobe numa outra
+
+41
+00:03:53.820 --> 00:03:55.940
+porta, então a gente precisa
+
+42
+00:03:55.940 --> 00:03:57.640
+do Cloud
+
+43
+00:03:57.640 --> 00:03:59.760
+Contract Wiremock
+
+44
+00:03:59.760 --> 00:04:01.680
+aqui
+
+45
+00:04:01.680 --> 00:04:02.620
+esse cara aqui
+
+46
+00:04:02.620 --> 00:04:08.000
+vou pegar essa versão mais recente, mas a gente não vai se importar muito com a versão
+
+47
+00:04:08.000 --> 00:04:40.100
+vamos lá, build.gradle e deixa eu ver se a gente já tem alguma coisa destacar agora podemos fazer de duas maneiras
+
+48
+00:04:40.100 --> 00:04:50.920
+diferentes a primeira é colocar ela ela aí aqui mesmo se tem quase contra a segunda é adicionar um de pênis management do
+
+49
+00:04:50.920 --> 00:04:58.280
+spring cloud que eu acho que é mais interessante depende de management
+
+50
+00:04:58.280 --> 00:05:27.000
+e aí a gente vai colocar aqui ó, Dependency Management, Imports, que é uma closure também, vamos identar, Maven e a gente vai trazer essa versãozinha aqui, Spring Cloud
+
+51
+00:05:27.000 --> 00:05:36.000
+e aí com isso a gente consegue tirar daqui de cima esse cara.
+
+52
+00:05:36.000 --> 00:05:40.000
+Beleza, já está trazendo.
+
+53
+00:05:40.000 --> 00:05:48.500
+Indexou. indexou o que que acontece com esse cara aqui?
+
+54
+00:05:48.600 --> 00:05:51.060
+esse cara ele vai fazer o que o Spring Boot faz
+
+55
+00:05:51.060 --> 00:05:52.960
+o que esse plugin aqui por exemplo
+
+56
+00:05:52.960 --> 00:05:53.940
+faz, que é
+
+57
+00:05:53.940 --> 00:05:56.040
+setar as versões
+
+58
+00:05:56.040 --> 00:05:58.840
+das bibliotecas que ele conhece
+
+59
+00:05:58.840 --> 00:06:01.260
+que no caso são do que for Spring Cloud
+
+60
+00:06:01.260 --> 00:06:03.240
+então aqui Spring Cloud com o Trackwire Mock
+
+61
+00:06:03.240 --> 00:06:04.980
+ele vai setar a versão pra gente
+
+62
+00:06:04.980 --> 00:06:06.260
+a gente não vai precisar ficar mexendo
+
+63
+00:06:06.260 --> 00:06:08.060
+na mão. E aí aqui
+
+64
+00:06:08.060 --> 00:06:10.140
+agora a gente tem a
+
+65
+00:06:10.140 --> 00:06:12.140
+annotation que veio lá do Spring Cloud
+
+66
+00:06:12.140 --> 00:06:14.060
+contra o TwireMock.
+
+67
+00:06:14.520 --> 00:06:15.720
+E a gente vai colocar aqui
+
+68
+00:06:15.720 --> 00:06:17.740
+a porta dela
+
+69
+00:06:17.740 --> 00:06:19.920
+é zero, porque daí
+
+70
+00:06:19.920 --> 00:06:20.920
+ela vai subir
+
+71
+00:06:20.920 --> 00:06:27.000
+ela vai subir na porta que estiver disponível, em uma porta fixa.
+
+72
+00:06:27.000 --> 00:07:07.420
+Beleza, então vamos lá, vamos começar aqui a construir o nosso testezinho, cenário feliz. test given a category when get when receive 200 from server should be
+
+73
+00:07:07.420 --> 00:07:09.580
+ok
+
+74
+00:07:09.580 --> 00:07:13.720
+beleza
+
+75
+00:07:13.720 --> 00:07:14.800
+então
+
+76
+00:07:14.800 --> 00:07:17.780
+arroba test, sabemos bem
+
+77
+00:07:17.780 --> 00:07:19.680
+given
+
+78
+00:07:19.680 --> 00:07:20.880
+when
+
+79
+00:07:20.880 --> 00:07:22.160
+then
+
+80
+00:07:22.160 --> 00:07:24.980
+given, a gente vai usar
+
+81
+00:07:24.980 --> 00:07:28.000
+o wiremock então wiremock o ano de 20 anos a o arimoc o arimoc o
+
+82
+00:07:28.000 --> 00:07:30.880
+bfor ou seja a gente vai criar um
+
+83
+00:07:30.880 --> 00:07:32.780
+estudo e vai ter importar estaticamente
+
+84
+00:07:32.780 --> 00:07:35.360
+para ficar mais fácil das coisas aqui
+
+85
+00:07:35.360 --> 00:07:39.780
+então o stand for get que é o método
+
+86
+00:07:39.780 --> 00:07:45.040
+http url peces es equals to barra
+
+87
+00:07:45.040 --> 00:07:46.460
+api
+
+88
+00:07:46.460 --> 00:07:48.360
+barra categories
+
+89
+00:07:48.360 --> 00:07:50.720
+barra o identificador
+
+90
+00:07:50.720 --> 00:07:53.000
+que no caso vai ser 1
+
+91
+00:07:53.000 --> 00:07:55.360
+e aí a gente vai
+
+92
+00:07:55.360 --> 00:07:57.560
+retornar
+
+93
+00:07:57.560 --> 00:07:59.220
+o
+
+94
+00:07:59.220 --> 00:08:00.560
+sucesso
+
+95
+00:08:00.560 --> 00:08:03.720
+então vai ser com uma resposta
+
+96
+00:08:03.720 --> 00:08:37.700
+ok então então vai ser com uma resposta ok depois do get.willReturn aResponse.wifestatus200 200, WIFI, body, WIFI JSON body, ou então só WIFI body com string, e a gente vai precisar
+
+97
+00:08:37.700 --> 00:08:46.000
+criar esse cara, então new category, deixa eu ver aqui, dto
+
+98
+00:08:46.000 --> 00:08:50.000
+a gente tem bastante informação aqui que a gente pode preencher né
+
+99
+00:08:50.000 --> 00:08:54.000
+a gente já tem alguma fixture pra ela, vamos dar uma olhada
+
+100
+00:08:54.000 --> 00:08:56.000
+ou construtor
+
+101
+00:08:56.000 --> 00:08:59.000
+que o category não temos né
+
+102
+00:09:01.000 --> 00:09:04.000
+fixture
+
+103
+00:09:04.000 --> 00:09:07.340
+.categories.aulas
+
+104
+00:09:07.340 --> 00:09:07.380
+.categories.aulas
+
+105
+00:09:07.380 --> 00:09:11.400
+.categories.aulas
+
+106
+00:09:11.400 --> 00:09:11.420
+.categories.aulas
+
+107
+00:09:11.420 --> 00:09:11.460
+.categories.aulas
+
+108
+00:09:11.460 --> 00:09:11.480
+.categories.aulas
+
+109
+00:09:11.480 --> 00:09:11.500
+.categories.aulas
+
+110
+00:09:11.500 --> 00:09:11.540
+.categories.aulas
+
+111
+00:09:11.540 --> 00:09:11.580
+.categories.aulas
+
+112
+00:09:11.580 --> 00:09:11.620
+.categories.aulas
+
+113
+00:09:11.620 --> 00:09:11.640
+.categories.aulas
+
+114
+00:09:11.640 --> 00:09:11.660
+.categories.aulas
+
+115
+00:09:11.660 --> 00:09:11.700
+.categories.aulas
+
+116
+00:09:11.700 --> 00:09:27.000
+.categoriesdescription, .active
+
+117
+00:09:31.000 --> 00:09:41.000
+Beleza, então temos aqui o nosso finalvar response-dto
+
+118
+00:09:41.000 --> 00:09:47.840
+Vamos colocar só response body por que? porque daí a gente vai precisar injetar aqui
+
+119
+00:09:47.840 --> 00:09:50.560
+o object mapper
+
+120
+00:09:57.560 --> 00:09:58.240
+auto
+
+121
+00:09:58.240 --> 00:09:59.040
+auto
+
+122
+00:09:59.040 --> 00:10:02.880
+e utilizar o object mapper
+
+123
+00:10:02.880 --> 00:10:07.000
+para white value as string
+
+124
+00:10:07.000 --> 00:10:12.000
+não tem problema se a gente convertir para string, byte, etc
+
+125
+00:10:12.000 --> 00:10:19.000
+por enquanto vamos colocar aqui o Trolls.ioException que é o que ele lança
+
+126
+00:10:19.000 --> 00:10:26.000
+e ele vai devolver aqui pra gente. Beleza. Precisamos injetar também
+
+127
+00:10:26.000 --> 00:10:28.000
+o private category
+
+128
+00:10:28.000 --> 00:10:30.000
+rest client
+
+129
+00:10:32.000 --> 00:10:34.000
+Pera aí que a gente tá lá no
+
+130
+00:10:34.000 --> 00:10:36.000
+teste, né? Pera aí.
+
+131
+00:10:36.000 --> 00:10:38.000
+Eu coloquei aqui, faltou o
+
+132
+00:10:38.000 --> 00:10:40.000
+sufixo teste.
+
+133
+00:10:40.000 --> 00:10:42.000
+Beleza.
+
+134
+00:10:42.000 --> 00:10:44.000
+E...
+
+135
+00:10:44.000 --> 00:10:51.160
+pá pá pá... agora rest client que ainda não existe
+
+136
+00:10:51.760 --> 00:11:07.000
+o nome de target só beleza então vai devolver com esse cara ok when.getById
+
+137
+00:11:07.000 --> 00:11:12.000
+passando aqui o id
+
+138
+00:11:12.000 --> 00:11:17.000
+a gente até pode usar aqui
+
+139
+00:11:17.000 --> 00:11:20.000
+.formatted
+
+140
+00:11:20.000 --> 00:11:32.760
+pegar esse id e passar esse ID pra frente. Final var, actual category, opa, esse cara
+
+141
+00:11:32.760 --> 00:11:39.240
+ele vai retornar um optional, né, porque a categoria pode existir ou não, de repente se vier 404, por
+
+142
+00:11:39.240 --> 00:11:47.420
+exemplo. Ah, eu acho até importante colocar esse teste aqui também, ó. 404, 500x e timeout.
+
+143
+00:11:48.660 --> 00:11:57.220
+Então, aí a gente vai fazer os assertions, assert equals, actual category.id,
+
+144
+00:11:57.220 --> 00:12:06.000
+igual a, cadê, aulas.id
+
+145
+00:12:06.000 --> 00:12:10.000
+e a gente vai fazer isso tudo para todos os outros
+
+146
+00:12:10.000 --> 00:12:14.000
+então, name
+
+147
+00:12:14.000 --> 00:12:18.000
+description
+
+148
+00:12:18.000 --> 00:12:22.000
+active
+
+149
+00:12:22.000 --> 00:12:30.000
+created at Active createdAt deletedAt
+
+150
+00:12:30.000 --> 00:12:36.180
+Esse deletedAt eu não sei se realmente ele responderia ou se retornaria só o 404 not found, né?
+
+151
+00:12:36.980 --> 00:12:42.660
+Mas beleza, então já temos aqui o primeiro cenáriozinho onde deveria funcionar dessa maneira.
+
+152
+00:12:43.560 --> 00:12:47.200
+E aí a gente até pode já construir os demais
+
+153
+00:12:47.200 --> 00:13:06.000
+então, given a category, when receive 500xx from server should return internal error
+
+154
+00:13:06.000 --> 00:13:07.300
+então ó
+
+155
+00:13:07.300 --> 00:13:10.260
+ao invés de retornar este body aqui
+
+156
+00:13:10.260 --> 00:13:12.100
+a gente vai retornar um outro
+
+157
+00:13:12.100 --> 00:13:14.220
+body criado por nós
+
+158
+00:13:14.220 --> 00:13:15.620
+mesmo, então seria
+
+159
+00:13:15.620 --> 00:13:17.760
+message
+
+160
+00:13:17.760 --> 00:13:22.380
+internal server
+
+161
+00:13:22.380 --> 00:13:24.400
+error, quem nunca viu esse erro
+
+162
+00:13:24.400 --> 00:13:26.660
+aqui né, e aí ele vai retornar
+
+163
+00:13:26.660 --> 00:13:27.820
+500 aqui
+
+164
+00:13:27.820 --> 00:13:30.860
+aqui a gente vai esperar
+
+165
+00:13:30.860 --> 00:13:32.140
+esse cara
+
+166
+00:13:32.140 --> 00:13:33.420
+assert
+
+167
+00:13:33.420 --> 00:13:36.140
+assert
+
+168
+00:13:36.140 --> 00:13:37.600
+assert throws
+
+169
+00:13:37.600 --> 00:13:40.260
+internal error
+
+170
+00:13:40.260 --> 00:13:42.140
+exception
+
+171
+00:13:42.140 --> 00:14:10.000
+e aí actual exception a gente pode . a gente precisa de aulas?
+
+172
+00:14:10.000 --> 00:14:17.000
+em tese não precisamos mais de aulas, então vamos colocar finalvar expectedMessage aqui
+
+173
+00:14:17.000 --> 00:14:24.000
+e este aulas a gente coloca aqui finalvar expectedId, coloca qualquer coisa
+
+174
+00:14:24.000 --> 00:14:27.000
+não vai fazer tanta diferença pra gente agora.
+
+175
+00:14:27.000 --> 00:14:56.440
+Então, id, id aqui. E aí a gente pode adicionar uma mensagem de erro aqui, sei lá, Error stated to get category of ID.
+
+176
+00:14:58.540 --> 00:15:02.600
+Porcentagem S formatted expected ID.
+
+177
+00:15:04.140 --> 00:15:10.760
+Beleza. Vamos para os outros, outros então para a gente finalizar 404
+
+178
+00:15:10.760 --> 00:15:27.400
+a diferença do 404 é que ele não deve retornar uma exception category ele vai fazer isso aqui
+
+179
+00:15:27.400 --> 00:15:29.380
+e a gente vai assert true
+
+180
+00:15:29.380 --> 00:15:31.940
+para cache is
+
+181
+00:15:31.940 --> 00:15:32.980
+empty
+
+182
+00:15:32.980 --> 00:15:35.900
+ou seja, ele vai retornar
+
+183
+00:15:35.900 --> 00:15:36.980
+uma
+
+184
+00:15:36.980 --> 00:15:39.240
+optional daqui
+
+185
+00:15:39.240 --> 00:15:40.960
+com vazio
+
+186
+00:15:40.960 --> 00:15:42.500
+aqui
+
+187
+00:15:42.500 --> 00:15:44.760
+ok
+
+188
+00:15:44.760 --> 00:16:06.500
+id id 404 mas not found beleza e o de time out vai ser muito parecido com esse aqui de 500xx
+
+189
+00:16:06.500 --> 00:16:47.000
+então colocar aqui given a cap when received timeout should return empty unreceive beleza aqui beleza timeout from aí
+
+190
+00:16:48.680 --> 00:16:51.880
+tá bom aqui então a gente vai fazer
+
+191
+00:16:51.880 --> 00:16:54.140
+a gente vai responder por exemplo
+
+192
+00:16:54.140 --> 00:16:56.700
+200 não tem problema
+
+193
+00:16:56.700 --> 00:16:59.320
+só que a gente vai devolver com
+
+194
+00:16:59.320 --> 00:17:01.000
+um delay
+
+195
+00:17:01.000 --> 00:17:04.900
+de 600 milissegundos
+
+196
+00:17:04.900 --> 00:17:11.240
+e aí a gente até pode devolver o a resposta correta que não tem problema
+
+197
+00:17:11.240 --> 00:17:47.100
+é aqui ó devolver a resposta corretaou os quatro principais cenários que a gente precisa ter um teste.
+
+198
+00:17:48.540 --> 00:17:49.060
+Então, é isso.
+
+199
+00:17:50.960 --> 00:17:51.000
+Vejo vocês na próxima aula.
+

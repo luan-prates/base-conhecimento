@@ -1,0 +1,278 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.360
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai configurar
+
+2
+00:00:10.360 --> 00:00:18.920
+o nosso esquema do GraphQL e adicionar algumas configurações de resources aqui do nosso
+
+3
+00:00:18.920 --> 00:00:25.080
+querido GraphQL também, já deixar ele meio preparadinho. Então bora lá, como é que
+
+4
+00:00:25.080 --> 00:00:34.520
+a gente define os esquemas aqui no Spring? Vou adicionar uma pasta dentro de resources
+
+5
+00:00:34.520 --> 00:00:50.120
+chamada GraphQL. Aqui a gente vai criar um arquivo chamado esquema.gqrs, de GraphQL Query
+
+6
+00:00:50.120 --> 00:01:07.440
+Language. O que a gente vai fazer aqui? Normalmente a gente cria tudo num lugar só, cria tudo
+
+7
+00:01:07.440 --> 00:01:14.920
+aqui num arquivo só. Só que criar tudo num único arquivo tende a ficar muito grande.
+
+8
+00:01:14.920 --> 00:01:19.280
+Então eu vou criar agora aqui, mas também vou ensinar uma outra técnica legal que é
+
+9
+00:01:19.280 --> 00:01:26.960
+bastante utilizada, que é como splitar o nosso GraphQL em vários arquivos. Então
+
+10
+00:01:26.960 --> 00:01:31.120
+vamos fazer primeiro tudo aqui e depois eu já mostro pra vocês como split. Então vamos
+
+11
+00:01:31.120 --> 00:01:36.120
+lá, vamos declarar, lembra que eu falei? A gente precisa declarar o nosso type query,
+
+12
+00:01:36.120 --> 00:01:43.160
+que é o tipo especial onde a gente declara todas as queries aqui dentro. E a gente vai
+
+13
+00:01:43.160 --> 00:01:56.440
+também declarar, por exemplo, o nosso tipo category, que é justamente o do nosso agregado
+
+14
+00:01:56.440 --> 00:02:03.240
+primário. O que o category tem? A gente tem que definir os campos agora. O category tem
+
+15
+00:02:03.240 --> 00:02:12.240
+o id, que é do tipo id! Porque o id sempre é presente, ele não é opcional. E esse
+
+16
+00:02:12.240 --> 00:02:20.480
+id é um tipo do próprio GraphQL. Além disso ele tem name, do tipo string, e ele
+
+17
+00:02:20.480 --> 00:02:27.600
+também sempre tem name, não é opcional. E aí também tem description e esse sim é
+
+18
+00:02:27.600 --> 00:02:33.520
+opcional, então eu não vou declarar como exclamação. A gente vai expor para o cliente
+
+19
+00:02:34.520 --> 00:02:50.640
+um método chamado categories, que retorna uma lista, um array de category. Show de bola?
+
+20
+00:02:50.640 --> 00:02:55.160
+E esse array sempre vai existir, o resultado sempre vai existir porque ele vai retornar
+
+21
+00:02:55.160 --> 00:03:03.000
+o array com categorias ou um array vazio. E a gente também espera que esse cara tenha
+
+22
+00:03:03.000 --> 00:03:09.600
+parâmetros, variáveis, para justamente buscar as categorias de uma maneira customizada.
+
+23
+00:03:09.600 --> 00:03:21.160
+Então o que a gente vai passar aqui? Search string igual a um cara vazio. A gente vai
+
+24
+00:03:21.160 --> 00:03:32.440
+passar aqui também page int igual a zero. Então começa com a página zero. Per page
+
+25
+00:03:32.440 --> 00:03:46.800
+dois pontos int igual a dez. Vamos passar aqui também sort do tipo string igual a name.
+
+26
+00:03:46.800 --> 00:04:00.640
+E vamos passar aqui direction do tipo string igual a ask. Normalmente é assim que a gente
+
+27
+00:04:00.640 --> 00:04:10.920
+vê. Então vamos lá. Dessa forma ele funciona. Dessa forma a gente já está expondo uma
+
+28
+00:04:10.920 --> 00:04:20.560
+query categories e a gente já está expondo o nosso tipo category aqui. Como que a gente
+
+29
+00:04:20.560 --> 00:04:31.080
+pode fazer para ficar um pouquinho mais separado esses caras por tipo de agregado? Vou ensinar
+
+30
+00:04:31.080 --> 00:04:39.480
+para vocês aqui. A gente vai criar aqui um diretório chamado categories dentro de GraphQL
+
+31
+00:04:39.480 --> 00:04:56.600
+e aqui a gente vai criar o nosso esquema categories.gqls. Agora o que a gente vai fazer? Nada. A gente
+
+32
+00:04:56.600 --> 00:05:00.320
+vai fazer a mesma coisa. A gente não precisa fazer mais nada aqui. A gente já estava declarando
+
+33
+00:05:00.320 --> 00:05:04.760
+aqui dentro do nosso categories. Aqui só uma esquema raiz que a gente precisa mudar.
+
+34
+00:05:04.920 --> 00:05:13.760
+A gente não vai declarar mais assim. A gente vai declarar underline dois pontos boolean. E a gente
+
+35
+00:05:13.760 --> 00:05:20.840
+até pode declarar também já, por exemplo, mutation aqui para a gente depois fazer a mesma coisa. Então
+
+36
+00:05:20.840 --> 00:05:30.440
+no esquema raiz, no esquema padrão, a gente só vai declarar esses dois caras. Dentro de cada
+
+37
+00:05:30.440 --> 00:05:39.040
+pastinha vai ter o nome do nosso agregado, aqui dentro de categories, que a gente vai declarar as
+
+38
+00:05:39.040 --> 00:05:46.080
+queries de category e os tipos de category. E poderia ter outros tipos aqui também. E aí o próprio
+
+39
+00:05:46.080 --> 00:05:53.360
+framework, a própria ferramenta, vai fazer o merge de todos os arquivos gqls que a gente tem aqui e
+
+40
+00:05:53.720 --> 00:06:02.200
+expor um único grafo para a gente. Vamos ver na prática como é que está se dando isso aqui. Além disso,
+
+41
+00:06:02.200 --> 00:06:12.440
+a gente nem precisa expor. A gente precisa expor uma configuraçãozinha aqui, que é justamente a
+
+42
+00:06:12.440 --> 00:06:20.360
+configuração que expõe uma UI automática, que ele já vem embedado aqui no nosso framework. Qual que é
+
+43
+00:06:20.360 --> 00:06:30.760
+essa UI? Essa UI é configurada através do Spring, GraphQL, e aí o atributo chamado
+
+44
+00:06:30.760 --> 00:06:47.680
+GraphQL, e um outro que é Enabled. E aí a gente vai usar o interpolation aqui, que é GraphQL.GraphQL
+
+45
+00:06:47.680 --> 00:06:56.440
+com UI. Esse cara a gente vai criar, por exemplo, aqui em cima. A gente vai expor ele
+
+46
+00:06:56.440 --> 00:07:11.280
+por padrão como FALSE. Eu sempre gosto de quebrar, dependendo se só tem um cara assim.
+
+47
+00:07:11.280 --> 00:07:16.800
+Por padrão como FALSE, e no ambiente de desenvolvimento a gente vai deixar ele como TRUE.
+
+48
+00:07:16.800 --> 00:07:24.400
+Então essa é a configuração básica que a gente precisa expor aqui para configurar essa UI automática.
+
+49
+00:07:24.400 --> 00:07:29.160
+Agora a gente vai subir a aplicação para ver se está funcionando. Só que para subir a aplicação a gente
+
+50
+00:07:29.160 --> 00:07:36.280
+precisa declarar um gateway. Lembra que deu problema? Então vamos lá, a gente vai criar o pacote
+
+51
+00:07:36.600 --> 00:07:55.360
+category, e a gente já vai criar dentro dele um category em-memory-gateway. E aí esse cara implementa
+
+52
+00:07:55.360 --> 00:08:03.600
+o nosso category gateway aqui. E a gente vai deixar. Vamos já fazer uma implementação em memória aqui.
+
+53
+00:08:03.600 --> 00:08:19.600
+Final, que na verdade é ConcurrentReshMap, ele tem o ID e ele tem uma categoria. Então DB.
+
+54
+00:08:19.600 --> 00:08:31.160
+Vamos criar aqui um construtor, ALT, INSERT, construtor. Ele não recebe nada e ele inicializa
+
+55
+00:08:31.160 --> 00:08:40.560
+como um new ConcurrentReshMap. E aqui por exemplo no método save, basicamente retorna a category e
+
+56
+00:08:40.560 --> 00:09:02.800
+a categoria. Beleza. DELETE BY ID, basicamente diz .DB.REMOVE an ID. FIND BY ID OPTIONAL
+
+57
+00:09:02.800 --> 00:09:28.040
+OF nullable diz .DB.GET an ID. E aí o FIND ALL, NEW PAGINATION, basicamente a query, NEW PAGINATION,
+
+58
+00:09:28.040 --> 00:09:48.040
+aqui a gente já tem todos, então PAGE AQUARE.PERPAGE AQUARE.TOTAL, na verdade é do cara, então diz.DB.VALUES
+
+59
+00:09:48.040 --> 00:10:05.040
+Vamos colocar esse cara aqui para uma variável, então CTRL, ALT, V, VALUES, então VALUES.SIZE, e aí VALUES, que que é mesmo?
+
+60
+00:10:05.040 --> 00:10:24.040
+E aí o DATA, que ele está esperando uma listagem, então NEW ARRAYLIST, show de bola. E esse aqui é o nosso queridinho FINALVAR.
+
+61
+00:10:24.040 --> 00:10:36.040
+Beleza, então já temos uma implementação em memory aqui, e aí a gente anota com arroba COMPONENT, e aí a gente já consegue subir a nossa aplicação.
+
+62
+00:10:36.040 --> 00:10:53.040
+Então vamos subir a nossa aplicação aqui, opa, deu algum probleminha, try to redefine existing, opa, faltou aqui, eu mostrei para vocês como quebrar, faltou EXTEND TYPE QUERY,
+
+63
+00:10:53.040 --> 00:11:03.040
+óbvio né, porque senão eu estaria redefinindo o TYPE QUERY, não é isso que eu quero, eu quero estender o TYPE QUERY e adicionar novo comportamento a ele.
+
+64
+00:11:03.040 --> 00:11:23.040
+Agora, deixa eu trazer aqui para vocês o navegador, para vocês conseguirem enxergar também, que que a gente vai fazer? LOCALHOST 2.8080-API-GRAPHIC-WIKI, e aí a gente vai cair nessa página bonita,
+
+65
+00:11:23.040 --> 00:11:41.040
+aqui, aonde mostra a documentação, ele mostra para mim aqui, por exemplo, todas as queries que eu posso fazer, ele mostra aqui, o cacete, travou, travou.
+
+66
+00:11:41.040 --> 00:11:53.040
+Voltar aqui, as mutations, que no caso eu não tenho nenhuma, e os tipos que eu estou declarando, então, vindo para o tipo de categoria, o tipo que a gente declarou aqui.
+
+67
+00:11:53.040 --> 00:12:13.040
+Se eu tentar vir aqui e fazer uma query, lembra, vamos lá, CATEGORIES, aí de INAME, claramente vai dar pau, justamente porque a gente não tem um resolver para ele ainda, a gente ainda não implementou,
+
+68
+00:12:13.040 --> 00:12:24.040
+a gente só está declarando aqui o GraphQL, e deu tudo certo, declaramos nosso esquema, e aí nas próximas aulas a gente vai agora começar a implementar esse cara.
+
+69
+00:12:24.040 --> 00:12:29.040
+Então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

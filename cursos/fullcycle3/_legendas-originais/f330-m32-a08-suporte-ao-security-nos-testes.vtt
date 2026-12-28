@@ -1,0 +1,506 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.160
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje, a gente vai fazer
+
+2
+00:00:06.160 --> 00:00:13.120
+a adequação para que os nossos testes voltem a funcionar e suportar a parte de autenticação
+
+3
+00:00:13.120 --> 00:00:16.400
+e autorização que a gente inseriu neste módulo.
+
+4
+00:00:16.400 --> 00:00:21.960
+E antes de mais nada, antes de fazer de fato a correção deles, a gente tem uma correção
+
+5
+00:00:21.960 --> 00:00:26.880
+da correção pra fazer. Porque tem caras aqui, como esses aqui, por exemplo, o Category
+
+6
+00:00:26.880 --> 00:00:32.480
+MySQLGate, é que esses caras não deveriam nem quebrar, eles nem envolvem chamada API.
+
+7
+00:00:32.480 --> 00:00:37.680
+E é aí que eu encontrei um pequeno bug aqui na minha lógica, que a gente vai arrumar
+
+8
+00:00:37.680 --> 00:00:53.280
+aqui agora. Faltou usar aqui, o cara, o UseDefaultFiltersFalse. E aqui, a gente precisa tirar os colchetes
+
+9
+00:00:53.280 --> 00:01:03.840
+e colocar esse asterisco, ou seja, qualquer coisa que tiver alguma coisa finalizando com
+
+10
+00:01:03.840 --> 00:01:10.680
+MySQLGate, o suffix MySQLGate, ele vai encaixar aqui nesse nosso cara. Então, só de fazer
+
+11
+00:01:10.680 --> 00:01:19.600
+essa pequena alteraçãozinha, só de fazer isso aqui, a gente já passou a ter, a corrigir
+
+12
+00:01:19.600 --> 00:01:25.600
+aqueles testes. E se eu não me engano, deixa eu ver se tem algum aqui, componente, ah tá,
+
+13
+00:01:25.600 --> 00:01:31.720
+não, é só aquele cara ali mesmo. Então, ou seja, faltou desabilitar o DefaultFilters
+
+14
+00:01:31.720 --> 00:01:37.760
+e aí sim, e mudar isso aqui pra que ele só procure os bins MySQLGate. Se a gente vier
+
+15
+00:01:37.760 --> 00:01:44.120
+aqui, por exemplo, agora, tentando rodar essa classe do MySQLGate, ele deve rodar com sucesso
+
+16
+00:01:44.120 --> 00:01:48.680
+porque ele não vai escanear nenhuma classe de configuração de SecurityConfig, que era
+
+17
+00:01:48.680 --> 00:01:53.800
+o que estava acontecendo, como não estava com os UseDefaultFilters falsos, ele estava
+
+18
+00:01:53.800 --> 00:01:58.920
+ignorando isso aqui e estava rodando um full component scan nesse cara. E aí ele estava
+
+19
+00:01:58.920 --> 00:02:02.640
+escaneando um monte de outras coisas e estava deixando de ser performático o teste, que
+
+20
+00:02:02.640 --> 00:02:07.240
+era uma coisa que era pra ser performático. Então, beleza, fizemos essa primeira correçãozinha.
+
+21
+00:02:07.240 --> 00:02:16.400
+Agora, a gente precisa corrigir a parte dos testes end-to-end, aqui, e as partes do Infrastructure
+
+22
+00:02:16.400 --> 00:02:24.160
+API, que são os testes de API e é só nas beiradas, na API, que a gente está com essa
+
+23
+00:02:24.160 --> 00:02:30.840
+parte de mocar as informações de JWT. Então, o que a gente vai fazer aqui? Eu vou criar
+
+24
+00:02:30.840 --> 00:02:41.680
+aqui, na raiz mesmo, um Java Class, que vai ser uma interface chamada api-tests. E essa
+
+25
+00:02:41.680 --> 00:02:50.840
+interface, na verdade, ela só vai ter umas propriedades úteis, que a gente vai utilizar
+
+26
+00:02:50.840 --> 00:02:58.920
+pra setar em alguns lugares que usa MockMVC. Então, essa interface vai ter os métodos
+
+27
+00:02:58.920 --> 00:03:04.840
+úteis pra gente configurar o MockMVC com certos JWTs. Então, o que a gente vai colocar
+
+28
+00:03:04.840 --> 00:03:22.240
+aqui? A gente vai colocar, basicamente, jwtrequestpostprocessor, e aí pode fazer o import dele direto, adminjota,
+
+29
+00:03:22.240 --> 00:03:29.800
+que é igual a JWT, que a gente vai importar, deixa eu colapsar pra gente ver melhor, importamos
+
+30
+00:03:29.800 --> 00:03:39.240
+esse security, MockMVC, requestpostprocessor, ó, tá tudo aqui, tá vendo? Ponto. Authority,
+
+31
+00:03:39.240 --> 00:03:51.400
+new SimpleGrantedAuthority, que é role, catálogo, admin. Beleza? Então, eu vou copiar
+
+32
+00:03:51.400 --> 00:03:56.240
+esse cara aqui, vou colar aqui várias vezes, porque vai ter um pra cada. Então, admin,
+
+33
+00:03:56.240 --> 00:04:07.920
+a gente vai ter o categories, a gente vai ter o castmembers, a gente vai ter o genres,
+
+34
+00:04:07.920 --> 00:04:29.000
+e a gente vai ter o vídeo. Categories, Castmembers, Genres, e Vídeo. Legal. Então, isso aqui
+
+35
+00:04:29.000 --> 00:04:37.120
+é um requestpostprocessor, que ele insere um JWT com um authority específico no MockMVC.
+
+36
+00:04:37.120 --> 00:04:43.560
+Ok? Se você quiser entender mais, você consegue acessar ele e ver, basicamente, o que ele
+
+37
+00:04:43.560 --> 00:04:51.280
+faz aqui. Como que a gente vai usar? Vamos lá. CastmemberAPITest. Aqui embaixo, a gente
+
+38
+00:04:51.280 --> 00:04:55.800
+vai selecionar, basicamente, isso aqui. Primeiro eu vou mostrar pra vocês, depois eu mostro
+
+39
+00:04:55.800 --> 00:05:02.320
+como fazer de maneira massiva. Na primeira linha aqui, a gente vai quebrar um cara, e
+
+40
+00:05:02.320 --> 00:05:09.000
+a gente vai colocar o if, e aí esse if tem um requestpostprocessor, tá vendo? E a gente
+
+41
+00:05:09.000 --> 00:05:18.080
+vai colocar aqui, por exemplo, a gente tá falando de castmember, apitest.castmemberjota.
+
+42
+00:05:18.080 --> 00:05:23.560
+Vou copiar esse cara, e aí vamos fazer para os outros. Pra facilitar, eu vou selecionar
+
+43
+00:05:23.560 --> 00:05:33.840
+isso aqui, a requestigual, e apertar o alt-i, alt-j, alt-j, alt-j, vai selecionando todos
+
+44
+00:05:33.840 --> 00:05:38.400
+até lá embaixo. Aí eu vou apertar aqui o end, pra ir até o final, vou quebrar uma
+
+45
+00:05:38.400 --> 00:05:45.800
+linha e vou colar. Então, a ideia é mexer em todos, e talvez você possa ter quebrado
+
+46
+00:05:45.800 --> 00:05:52.160
+algum aqui, vamos dar uma olhada, ó, esse aqui tá quebrado, corrigir, ver se tem algum
+
+47
+00:05:52.160 --> 00:05:57.720
+outro quebrado aqui, mas eu acho que não, vou tentar rodar essa classe aqui com o teste
+
+48
+00:05:57.720 --> 00:06:03.520
+perversivo, se ela vai passar ou se ela vai quebrar no build, né, mas eu acho que vai
+
+49
+00:06:03.520 --> 00:06:10.240
+passar se não quebrar em build. E aí com isso, simples assim, a gente já passou a
+
+50
+00:06:10.240 --> 00:06:18.400
+ter, perfeito, ó, passou, a gente já passou a ter suporte a JWT neste castmember, vamos
+
+51
+00:06:18.400 --> 00:06:27.400
+fazer a mesma coisa pro category, vamos pegar isso aqui, alt-j, alt-j, alt-j, alt-j, alt-j,
+
+52
+00:06:27.400 --> 00:06:32.400
+alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j,
+
+53
+00:06:32.400 --> 00:06:33.400
+alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j,
+
+54
+00:06:33.400 --> 00:06:34.400
+alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j,
+
+55
+00:06:34.400 --> 00:06:45.400
+alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j,
+
+56
+00:06:45.400 --> 00:06:52.400
+alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j,
+
+57
+00:06:52.400 --> 00:06:59.400
+alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j,
+
+58
+00:06:59.400 --> 00:07:29.400
+alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j, alt-j,
+
+59
+00:07:29.400 --> 00:07:36.400
+Esse cara tem um pequeno detalhe né, o if tem que vir depois do file, tá vendo?
+
+60
+00:07:36.400 --> 00:07:47.400
+Então, vamos fazer aqui na mão, esse aqui dá pra ir, esse aqui, esse aqui eu acho que na maioria dá pra ir.
+
+61
+00:07:47.400 --> 00:07:55.400
+Então vamos indo massivamente aqui ó, e a gente arruma os caras a parte.
+
+62
+00:07:56.400 --> 00:08:01.400
+Vou tentar executar pra ver se vai quebrar pro build ou se vai passar.
+
+63
+00:08:07.400 --> 00:08:10.400
+Tá, esse aqui quebrou aqui ó.
+
+64
+00:08:12.400 --> 00:08:15.400
+Beleza, tentar de novo.
+
+65
+00:08:17.400 --> 00:08:19.400
+Não sei se vai.
+
+66
+00:08:22.400 --> 00:08:24.400
+Aqui também.
+
+67
+00:08:26.400 --> 00:08:29.400
+Vamos de novo.
+
+68
+00:08:36.400 --> 00:08:39.400
+Não sei se tem algum outro caminho.
+
+69
+00:08:40.400 --> 00:08:43.400
+Vou entrar nesse aqui, vai pra cima.
+
+70
+00:08:43.400 --> 00:08:46.400
+Aí, agora acho que vai.
+
+71
+00:08:46.400 --> 00:08:50.400
+Vai fechar, vai fechar, vai fechar.
+
+72
+00:08:50.400 --> 00:08:57.400
+Enquanto roda o teste, a gente vai no end-to-end, mockDSL, a gente precisa organizar agora esse mockDSL lá embaixo.
+
+73
+00:08:57.400 --> 00:09:00.400
+Nesse aqui, ó passou, beleza.
+
+74
+00:09:00.400 --> 00:09:02.400
+Nesse aqui é a mesma coisa, tá vendo?
+
+75
+00:09:02.400 --> 00:09:05.400
+Aqui monta a request, a gente consegue colocar aqui.
+
+76
+00:09:05.400 --> 00:09:12.400
+E aí nesse end-to-end a gente pode colocar por padrão, sendo admin.
+
+77
+00:09:13.400 --> 00:09:18.400
+Mas a gente, na próxima aula, quando for fazer testes mais específicos né,
+
+78
+00:09:18.400 --> 00:09:20.400
+por hora a gente só tá corrigindo o cenário que tá quebrando,
+
+79
+00:09:20.400 --> 00:09:24.400
+na próxima aula que a gente vai fazer alguns testes mais específicos que é necessário,
+
+80
+00:09:24.400 --> 00:09:27.400
+a gente vem e adequa ele.
+
+81
+00:09:27.400 --> 00:09:32.400
+Só pra ver que tá tudo passando corretamente.
+
+82
+00:09:33.400 --> 00:09:40.400
+Get, post, given, também.
+
+83
+00:09:41.400 --> 00:09:42.400
+Legal, então.
+
+84
+00:09:42.400 --> 00:09:44.400
+Vamos agora executar.
+
+85
+00:09:44.400 --> 00:09:46.400
+Vamos por executar todos os testes aqui de novo.
+
+86
+00:09:47.400 --> 00:09:50.400
+Pra ver se tudo vai passar agora.
+
+87
+00:09:51.400 --> 00:10:00.400
+E aí como eu falei pra vocês, com todos os testes passando, na próxima aula a gente vem e cria uns testes específicos.
+
+88
+00:10:00.400 --> 00:10:05.400
+Lá dentro de categoria, a gente tá testando com o JWT,
+
+89
+00:10:05.400 --> 00:10:11.400
+mas seria interessante a gente testar com o JWT admin,
+
+90
+00:10:11.400 --> 00:10:13.400
+a gente tá testando com o JWT categories,
+
+91
+00:10:13.400 --> 00:10:15.400
+lá a gente tem que fazer um JWT admin,
+
+92
+00:10:15.400 --> 00:10:19.400
+e um sem nada, pra garantir que volta 401,
+
+93
+00:10:19.400 --> 00:10:25.400
+e se passar um JWT com um cara inválido que volte 403.
+
+94
+00:10:25.400 --> 00:10:29.400
+Então a gente tem que adicionar esse tipo de teste pra todos os caras lá,
+
+95
+00:10:29.400 --> 00:10:34.400
+pra cada um das APIs.
+
+96
+00:10:35.400 --> 00:10:41.400
+Olha lá, os end-to-end já tão passando também, o cast-members já foi.
+
+97
+00:10:42.400 --> 00:10:47.400
+Todos os testes corrigidos bonitinho.
+
+98
+00:10:48.400 --> 00:10:52.400
+Opa, teve um de categoria aqui que quebrou, hein?
+
+99
+00:10:53.400 --> 00:10:57.400
+Ah, ele faltou aqui, ó.
+
+100
+00:10:58.400 --> 00:11:00.400
+.if
+
+101
+00:11:01.400 --> 00:11:04.400
+apicast.app
+
+102
+00:11:05.400 --> 00:11:08.400
+apicast.app
+
+103
+00:11:09.400 --> 00:11:12.400
+apicast.app
+
+104
+00:11:13.400 --> 00:11:18.400
+apicast.admin
+
+105
+00:11:25.400 --> 00:11:27.400
+Também, ó.
+
+106
+00:11:27.400 --> 00:11:30.400
+Tem mais um aqui, .if
+
+107
+00:11:31.400 --> 00:11:34.400
+apicast.admin
+
+108
+00:11:37.400 --> 00:11:40.400
+O resto já tá passando tudo.
+
+109
+00:11:41.400 --> 00:11:43.400
+Beleza.
+
+110
+00:11:43.400 --> 00:11:46.400
+Basicamente só esses dois, agora vamos fazer o seguinte,
+
+111
+00:11:46.400 --> 00:11:50.400
+ó, vamos rodar todos os testes da aplicação.
+
+112
+00:11:50.400 --> 00:11:55.400
+Inclusive os de domain e application também, a gente já rodou tudo.
+
+113
+00:12:03.400 --> 00:12:06.400
+Foi de bola, já foram 170, absurdamente rápido, né?
+
+114
+00:12:06.400 --> 00:12:09.400
+Agora vem os testes devagares.
+
+115
+00:12:09.400 --> 00:12:37.400
+Já deve estar indo pro end-to-end, pela demora.
+
+116
+00:12:37.400 --> 00:12:40.400
+Category-end-to-end-test
+
+117
+00:12:50.400 --> 00:12:52.400
+Aí, agora destravou, hein?
+
+118
+00:12:52.400 --> 00:12:57.400
+Já foram 253, já foram todos os end-to-end.
+
+119
+00:12:57.400 --> 00:13:03.400
+Vamos ver aqui, ó, end-to-end, category-genre,
+
+120
+00:13:03.400 --> 00:13:11.400
+ainda falta o end-to-end do castmember, né?
+
+121
+00:13:11.400 --> 00:13:14.400
+O de vídeo não tem.
+
+122
+00:13:16.400 --> 00:13:21.400
+Castmember acabou de passar também, castmember-api-test.
+
+123
+00:13:21.400 --> 00:13:25.400
+Ó, 431 testes, hein?
+
+124
+00:13:25.400 --> 00:13:29.400
+Agora foram todos, 431 testes passaram com sucesso.
+
+125
+00:13:29.400 --> 00:13:32.400
+É isso aí, espero que vocês tenham gostado.
+
+126
+00:13:32.400 --> 00:13:35.400
+Vejo vocês na próxima aula.
+

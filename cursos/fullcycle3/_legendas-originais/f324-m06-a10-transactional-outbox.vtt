@@ -1,0 +1,494 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.560
+Bom pessoal, agora a gente vai falar de um assunto que, na minha opinião, é um dos
+
+2
+00:00:05.560 --> 00:00:10.860
+assuntos mais importantes quando a gente está falando sobre micro serviços, que envolve
+
+3
+00:00:10.860 --> 00:00:15.580
+resiliência, ou seja, você ter um plano A, um plano B e garantir que você não vai
+
+4
+00:00:15.580 --> 00:00:20.680
+perder informação, fazendo com que o seu micro serviço trabalhe da forma mais correta
+
+5
+00:00:20.680 --> 00:00:26.140
+possível, de acordo com o contexto que ele tem, de acordo com os sistemas que estão
+
+6
+00:00:26.140 --> 00:00:29.720
+no ar em volta dele e tudo mais.
+
+7
+00:00:29.720 --> 00:00:34.720
+Então eu quero dar um exemplo aqui muito claro do que eu quero falar e depois eu vou
+
+8
+00:00:34.720 --> 00:00:38.680
+colocar o nome desse padrão aqui somente para ajudar a gente.
+
+9
+00:00:38.680 --> 00:00:50.320
+Vamos imaginar o seguinte, eu tenho um micro serviço A, micro serviço 1 aqui, e eu tenho
+
+10
+00:00:50.320 --> 00:00:53.000
+um micro serviço 2.
+
+11
+00:00:53.000 --> 00:00:56.720
+O que acontece?
+
+12
+00:00:56.720 --> 00:01:06.400
+Vamos imaginar que em determinado momento, o micro serviço 1 vai ter que fazer uma chamada
+
+13
+00:01:06.400 --> 00:01:16.120
+para o micro serviço 2, uma chamada de API mesmo, HTTP aqui.
+
+14
+00:01:16.120 --> 00:01:19.560
+Mas o que acontece nesse momento?
+
+15
+00:01:19.560 --> 00:01:29.760
+Esse micro serviço aqui, ele vai, adivinha, ele vai sair do ar, cadê a minha cor aqui?
+
+16
+00:01:29.760 --> 00:01:34.320
+Esse micro serviço, ele sai do ar exatamente nesse momento.
+
+17
+00:01:34.320 --> 00:01:43.240
+O que eu faço com essa mensagem, e aqui eu vou colocar normalmente como eu costumo brincar,
+
+18
+00:01:43.240 --> 00:01:52.640
+sete dígitos, ou seja, é uma transação para cima de milhão, certo?
+
+19
+00:01:52.640 --> 00:01:56.460
+O que acontece se esse micro serviço estiver fora?
+
+20
+00:01:56.460 --> 00:02:03.880
+Esse cara aqui vai fazer um retry, e esse cara aqui vai ficar fora do ar por X tempo.
+
+21
+00:02:03.880 --> 00:02:13.680
+Se você olhar bem, hoje em dia, como que você faz isso?
+
+22
+00:02:13.680 --> 00:02:21.000
+Eu garanto que no seu sistema, estou brincando, mas vai saber, nunca a gente sabe, que você
+
+23
+00:02:21.000 --> 00:02:26.480
+ia perder essa transação, ia dar um pau, você ia dar um exception, e daí você ia
+
+24
+00:02:26.480 --> 00:02:31.560
+ver o que ia fazer, ou às vezes você nem pensou num plano de contingência, e aí deu
+
+25
+00:02:31.560 --> 00:02:36.280
+ruim a história aqui para você, legal?
+
+26
+00:02:36.280 --> 00:02:41.600
+Então o que acontece, perder essa transação é muito crítico, mas você não consegue
+
+27
+00:02:41.600 --> 00:02:47.360
+garantir que o seu micro serviço vai estar funcionando 100%, porque ele depende diretamente
+
+28
+00:02:47.360 --> 00:02:50.600
+de outro micro serviço aqui para a gente.
+
+29
+00:02:50.600 --> 00:02:57.000
+Então o nosso principal ponto aqui para a gente pensar é, como garantir que você não
+
+30
+00:02:57.000 --> 00:02:59.120
+vai perder essa mensagem?
+
+31
+00:02:59.120 --> 00:03:07.260
+Como garantir que quando esse micro serviço voltar para o ar, essa mensagem vai ser processada?
+
+32
+00:03:07.260 --> 00:03:12.540
+E eu sei que de cara você tem uma solução.
+
+33
+00:03:12.540 --> 00:03:19.040
+Se um dia você já ouviu falar em filas, mensageria, broker, etc, eu mando para lá
+
+34
+00:03:19.040 --> 00:03:25.600
+e fico tranquilo, mas não, vamos fingir que não existe message broker aqui no meio dessa
+
+35
+00:03:25.600 --> 00:03:26.600
+história.
+
+36
+00:03:26.600 --> 00:03:29.400
+Como que você faria isso?
+
+37
+00:03:29.400 --> 00:03:37.960
+Bom, fazer isso é algo necessário para todas as situações.
+
+38
+00:03:37.960 --> 00:03:42.120
+Na real, eu recomendo que você faça isso para tudo, se você puder.
+
+39
+00:03:42.120 --> 00:03:54.760
+A parada é a seguinte, você vai ter uma tabela aqui no seu banco de dados, essa tabela
+
+40
+00:03:54.760 --> 00:04:07.160
+vai ter um ID da mensagem, ela vai ter para qual micro serviço, estou dando um exemplo,
+
+41
+00:04:07.160 --> 00:04:23.480
+ela vai ter a metadados, ela vai ter provavelmente aqui um timestamp e ela vai ter aqui a request
+
+42
+00:04:23.480 --> 00:04:25.680
+que você tem que fazer.
+
+43
+00:04:25.680 --> 00:04:32.760
+Então basicamente, o que vai acontecer aqui nesse momento?
+
+44
+00:04:32.760 --> 00:04:44.080
+Antes de você chamar diretamente esse cara, você vai primeiro persistir os dados nessa
+
+45
+00:04:44.080 --> 00:04:55.080
+tabela e uma vez que os dados são persistidos, o que você vai fazer?
+
+46
+00:04:55.080 --> 00:05:03.600
+Você vai mandar a sua requisição, quando essa requisição estiver ok e você receber
+
+47
+00:05:03.600 --> 00:05:08.640
+a resposta, o que você vai fazer?
+
+48
+00:05:08.640 --> 00:05:15.280
+Você vai chegar aqui e deletar.
+
+49
+00:05:15.280 --> 00:05:19.600
+Eu vou até tirar daqui, senão vai parecer a impressão que o microserviço 2 vai deletar,
+
+50
+00:05:19.600 --> 00:05:31.680
+mas o seu próprio microserviço 1 deleta após response.
+
+51
+00:05:31.680 --> 00:05:33.640
+Então o que acontece galera?
+
+52
+00:05:33.640 --> 00:05:38.400
+Uma vez que você consegue fazer isso, se esse cara está fora do ar, você tem todas
+
+53
+00:05:38.400 --> 00:05:44.240
+as suas requests pendentes e aí o que você vai fazer no final das contas?
+
+54
+00:05:44.240 --> 00:05:55.800
+Você vai colocar um processo seu, do próprio microserviço 1, MS1, consumer e esse cara
+
+55
+00:05:55.800 --> 00:05:59.240
+vai ficar fazendo o que no final das contas?
+
+56
+00:05:59.240 --> 00:06:08.440
+Ele vai ficar lendo essa tabela aqui e ele vai fazer o que?
+
+57
+00:06:08.440 --> 00:06:14.200
+Mandar as requisições que não deram certo aqui pra esse cara.
+
+58
+00:06:14.200 --> 00:06:16.920
+Você manda a requisição, deu tudo certo, você apaga.
+
+59
+00:06:16.920 --> 00:06:21.680
+Deu problema na requisição, ok, você vai pra outra e aqui você vai encher de linhas
+
+60
+00:06:21.680 --> 00:06:22.680
+aqui.
+
+61
+00:06:22.680 --> 00:06:27.560
+Esse cara aqui vai ficar lendo de tempos em tempos essa tabela, vendo as transações
+
+62
+00:06:27.560 --> 00:06:31.400
+que foram perdidas e reenviando pra cá.
+
+63
+00:06:31.400 --> 00:06:36.680
+Quando reenviar você pode apagar aqui, você não precisa guardar dados nessa tabela, você
+
+64
+00:06:36.680 --> 00:06:40.680
+lê e depois apaga, entendeu?
+
+65
+00:06:40.680 --> 00:06:48.880
+Quais soluções que você pode utilizar pra fazer essas informações aqui, tá?
+
+66
+00:06:48.880 --> 00:06:54.800
+Eu vou dar um exemplo aqui de banco de dados e situações que você pode trabalhar.
+
+67
+00:06:55.040 --> 00:07:04.120
+Algumas opções de bancos que você pode utilizar.
+
+68
+00:07:04.120 --> 00:07:18.080
+Você pode utilizar um RDBMS, um banco de dados relacional, você pode criar uma tabela
+
+69
+00:07:18.080 --> 00:07:24.760
+lá no seu próprio banco de dados, mas eventualmente você não quer ficar misturando as bolas,
+
+70
+00:07:24.760 --> 00:07:29.880
+uma coisa são os dados do seu sistema, outra coisa são dados buferizados, mas você pode
+
+71
+00:07:29.880 --> 00:07:42.200
+utilizar um RDBMS, mas você pode usar um RDBMS ou com esquema separado, por exemplo.
+
+72
+00:07:42.200 --> 00:07:53.520
+Você pode utilizar um KVM, um key velho, por exemplo um DynamoDB.
+
+73
+00:07:53.520 --> 00:08:00.760
+Você pode utilizar um cache, como o Redis, e antes de você falar que o Redis não é
+
+74
+00:08:00.760 --> 00:08:09.560
+um banco de dados, você pode falar que ele pode persistir os dados em disco, caso ele
+
+75
+00:08:09.560 --> 00:08:15.600
+dê um caso de crash ou qualquer coisa desse tipo.
+
+76
+00:08:15.600 --> 00:08:26.160
+Então assim, você tem diversas opções que você pode utilizar para essa situação.
+
+77
+00:08:26.160 --> 00:08:29.020
+O importante é o quê?
+
+78
+00:08:29.020 --> 00:08:39.560
+Você não ficar misturando essa tabela com a sua própria base de dados.
+
+79
+00:08:39.560 --> 00:08:45.440
+Isso aí é um ponto importante, porque são responsabilidades diferentes, entendeu?
+
+80
+00:08:45.440 --> 00:08:49.320
+Então tente não jogar no seu próprio banco de dados e ponto.
+
+81
+00:08:49.320 --> 00:08:55.760
+Agora, como fazer isso de forma inteligente?
+
+82
+00:08:55.760 --> 00:09:03.880
+O que eu recomendo você fazer, se você puder, é o seguinte, a gente vai falar disso inclusive
+
+83
+00:09:03.880 --> 00:09:10.160
+melhor no próximo vídeo, mas crie um SDK interno na empresa.
+
+84
+00:09:10.160 --> 00:09:23.440
+O que esse SDK interno vai fazer?
+
+85
+00:09:23.440 --> 00:09:40.160
+Esse SDK, ele simplesmente faz o seguinte, toda requisição vai, obrigatoriamente, ter
+
+86
+00:09:40.160 --> 00:09:50.080
+um retry, caso não tenha um retry, grava no buffer.
+
+87
+00:09:50.080 --> 00:09:59.040
+E aí, ao invés de você usar a sua forma de como você faz request normal, você dá
+
+88
+00:09:59.040 --> 00:10:07.760
+um doRequest e daí fica com paz de espírito.
+
+89
+00:10:07.760 --> 00:10:14.880
+Porque você sabe que esse doRequest, no final das contas, ele faz o retry, se não der certo
+
+90
+00:10:14.880 --> 00:10:16.800
+ele guarda na tabela.
+
+91
+00:10:16.800 --> 00:10:22.680
+Então, você deixa isso automático, transparente para o desenvolvedor que vai trabalhar.
+
+92
+00:10:22.680 --> 00:10:34.920
+Obviamente, existem transações que você precisa pegar realmente os dados na hora.
+
+93
+00:10:34.920 --> 00:10:42.840
+Aí, apenas jogar no buffer não vai adiantar, porque você precisa receber os dados.
+
+94
+00:10:43.840 --> 00:10:49.240
+Você não vai guardar no buffer para depois alguém retornar um CEP para você, isso você
+
+95
+00:10:49.240 --> 00:10:55.320
+precisa da resposta na hora, aí não tem mágica, não tem mágica mesmo, mas eventualmente
+
+96
+00:10:55.320 --> 00:11:01.400
+transações que vão perpetuar um tempo aí no sistema, você consegue trabalhar aqui
+
+97
+00:11:01.400 --> 00:11:02.400
+dessa forma.
+
+98
+00:11:02.400 --> 00:11:10.280
+O nome desse padrão, que a gente ficou falando agora e tudo mais, vou colocar aqui.
+
+99
+00:11:10.280 --> 00:11:25.360
+Esse padrão é chamado de Transactional Outbox.
+
+100
+00:11:25.360 --> 00:11:33.640
+Essa Transactional Outbox, ou isso que eu acabei de falar para você, também se aplica
+
+101
+00:11:33.640 --> 00:11:41.760
+a garantias de entrega em sistemas de mensageiria, message broker, sistemas de stream e etc.
+
+102
+00:11:41.760 --> 00:11:43.960
+O que isso significa?
+
+103
+00:11:43.960 --> 00:11:48.960
+Se você manda uma mensagem para o seu message broker e o seu message broker está fora do
+
+104
+00:11:48.960 --> 00:11:50.520
+ar, o que você vai fazer?
+
+105
+00:11:50.520 --> 00:11:51.520
+Você vai chorar?
+
+106
+00:11:51.520 --> 00:11:52.520
+Não vai chorar.
+
+107
+00:11:52.520 --> 00:11:54.520
+O que você vai fazer?
+
+108
+00:11:54.520 --> 00:12:01.120
+Você vai guardar uma Transactional Outbox, uma Outbox aqui para você, entendeu?
+
+109
+00:12:01.120 --> 00:12:08.360
+Então isso vai servir tanto com chamadas que você realiza via HTTP, como chamadas
+
+110
+00:12:08.360 --> 00:12:13.560
+se você vai enviar a mensagem para o sistema de mensageiria e o sistema de mensageiria
+
+111
+00:12:13.560 --> 00:12:18.480
+não vai te responder, ou ele vai responder que perdeu a mensagem e que a mensagem não
+
+112
+00:12:18.480 --> 00:12:25.560
+foi persistida, mas como você é uma pessoa esperta, você guarda aqui dentro.
+
+113
+00:12:25.560 --> 00:12:32.360
+Eu já vi, pessoal, empresas, só para você saber, eu já vi empresas que mantém essa
+
+114
+00:12:32.360 --> 00:12:40.640
+tabela e não apagam os dados nessa tabela por medo, honestamente, se você fizer os
+
+115
+00:12:40.640 --> 00:12:47.720
+processos certos, você não mantém esse cara no dia 1, porque se os dados forem enviados
+
+116
+00:12:47.720 --> 00:12:53.700
+para outro microserviço, acabou a responsabilidade desse, acabou, entendeu?
+
+117
+00:12:53.700 --> 00:12:57.660
+Então, se você quiser fazer um replay depois dos seus dados, trabalhe de outra forma com
+
+118
+00:12:57.660 --> 00:13:03.820
+Event Sourcing ou qualquer coisa desse tipo, mas esse padrão, ele serve aqui para realmente
+
+119
+00:13:03.820 --> 00:13:11.300
+fazer mensagens entre sistemas não serem perdidas, então você consegue garantir um pouco mais
+
+120
+00:13:11.300 --> 00:13:14.460
+de resiliência aqui nesse nosso caso.
+
+121
+00:13:14.460 --> 00:13:15.460
+Beleza?
+
+122
+00:13:15.460 --> 00:13:16.460
+É isso aí, galera.
+
+123
+00:13:16.460 --> 00:13:18.180
+Um grande abraço e até o nosso próximo vídeo.
+

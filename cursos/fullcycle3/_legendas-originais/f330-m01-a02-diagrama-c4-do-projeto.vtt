@@ -1,0 +1,186 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.400
+Olá seja bem-vindo a mais uma aula e nessa aula eu vou explicar todo o
+
+2
+00:00:05.400 --> 00:00:10.400
+projeto CodeFlix, através do diagrama C4 que construímos para explicar
+
+3
+00:00:10.400 --> 00:00:14.600
+como os componentes dos containers se conversam entre si.
+
+4
+00:00:14.600 --> 00:00:21.600
+Então, como você pode estar vendo aqui, vamos começar pelos atores, que são três.
+
+5
+00:00:21.600 --> 00:00:25.600
+A gente tem o assinante da plataforma, que no caso é o mais importante,
+
+6
+00:00:25.600 --> 00:00:31.600
+temos o administrador dos assinantes e temos o administrador do catálogo da
+
+7
+00:00:31.600 --> 00:00:35.600
+plataforma. Começando pelo primeiro, o assinante
+
+8
+00:00:35.600 --> 00:00:40.600
+da plataforma ele vai ter acesso a dois serviços, o primeiro que é o
+
+9
+00:00:40.600 --> 00:00:48.600
+front-end do catálogo de vídeos, então esse cara ele é literalmente o SPA que
+
+10
+00:00:48.600 --> 00:00:53.600
+vai exibir quais os conteúdos ele pode assistir e assistir os conteúdos.
+
+11
+00:00:53.600 --> 00:00:58.600
+O assinante ele acessa também o administrador das assinaturas, para
+
+12
+00:00:58.600 --> 00:01:02.600
+ele poder gerenciar qual assinatura é a dele, para ele poder cancelar a assinatura
+
+13
+00:01:02.600 --> 00:01:09.600
+ou fazer um upgrade para uma melhor e todas as ambas as autenticações
+
+14
+00:01:09.600 --> 00:01:15.600
+serão feitas utilizando o KeyCloak. Então o KeyCloak é um serviço muito
+
+15
+00:01:15.600 --> 00:01:18.600
+utilizado hoje em dia para fazer a autenticação e autorização e é um
+
+16
+00:01:18.600 --> 00:01:22.600
+serviço ultramente customizável. Então inclusive tem até um módulo
+
+17
+00:01:22.600 --> 00:01:26.600
+aqui de como customizar o front-end dele que está muito bacana.
+
+18
+00:01:26.600 --> 00:01:31.600
+Partindo para o próximo ator, a gente tem o administrador dos assinantes.
+
+19
+00:01:31.600 --> 00:01:35.600
+Esse cara ele vai ter acesso ao microserviço de assinatura e também
+
+20
+00:01:35.600 --> 00:01:40.600
+utilizará o KeyCloak para fazer a autenticação e autorização e
+
+21
+00:01:40.600 --> 00:01:44.600
+esse cara, o papel dele é justamente gerenciar quais os planos que são
+
+22
+00:01:44.600 --> 00:01:48.600
+disponíveis para os assinantes utilizarem e também gerenciar as
+
+23
+00:01:48.600 --> 00:01:52.600
+assinaturas. Eventual problema com algum assinante ele pode vir aqui e
+
+24
+00:01:52.600 --> 00:01:57.600
+modificar algo manualmente. O terceiro autor é o administrador do catálogo
+
+25
+00:01:57.600 --> 00:02:01.600
+de vídeo. Então esse cara ele é o cara que vai fazer o payload dos
+
+26
+00:02:01.600 --> 00:02:04.600
+novos vídeos, é o cara que vai alterar a descrição, é o cara que vai alterar
+
+27
+00:02:04.600 --> 00:02:09.600
+o nome, o elenco. Então ele é um papel muito importante que utilizará um
+
+28
+00:02:09.600 --> 00:02:14.600
+front-end, que é um SPI em React, para fazer essa administração e se
+
+29
+00:02:15.600 --> 00:02:19.600
+comunicará com o back-end do administrador do catálogo de vídeo, que é
+
+30
+00:02:19.600 --> 00:02:23.600
+justamente o back-end que a gente vai construir aqui nesse módulo juntos.
+
+31
+00:02:23.600 --> 00:02:26.600
+E eu vou fazer um deep dive dele no próximo aula.
+
+32
+00:02:26.600 --> 00:02:32.600
+Esse back-end, ele é muito completo e você pode ver que ele vai ter duas
+
+33
+00:02:32.600 --> 00:02:36.600
+partes que se conectam a ele. A primeira é o encoder de vídeo, que é um
+
+34
+00:02:36.600 --> 00:02:42.600
+microserviço em Golang e a comunicação se dará através de filas com o
+
+35
+00:02:42.600 --> 00:02:46.600
+RabbitMQ. Então no decorrer desse módulo a gente vai conectar o nosso
+
+36
+00:02:46.600 --> 00:02:50.600
+microserviço com o Rabbit e enviar novidades toda vez que houver um
+
+37
+00:02:50.600 --> 00:02:55.600
+upload de vídeo, para que o encoder se possa fazer todo o processo de
+
+38
+00:02:55.600 --> 00:03:00.600
+encoding, transcoding, para tornar mais otimizado e em várias proporções
+
+39
+00:03:00.600 --> 00:03:05.600
+para os nossos assinantes. Além disso, a gente vai ter um Kafka Connect
+
+40
+00:03:05.600 --> 00:03:09.600
+lugado no nosso administrador de catálogo de vídeo, para que ele possa
+
+41
+00:03:09.600 --> 00:03:14.600
+ficar replicando a informação para o próprio catálogo em si, que é a API
+
+42
+00:03:14.600 --> 00:03:18.600
+que o front-end de catálogo vai utilizar para disponibilizar para os
+
+43
+00:03:18.600 --> 00:03:22.600
+assinantes quais os vídeos eles podem assistir. Então como você pode ver, é um
+
+44
+00:03:22.600 --> 00:03:26.600
+projeto muito completo, é um sistema muito parecido com o que a Netflix faz
+
+45
+00:03:26.600 --> 00:03:29.600
+e vai ser um prazer enorme construir isso aqui junto com vocês.
+
+46
+00:03:29.600 --> 00:03:32.600
+Então, vejo vocês na próxima aula.
+

@@ -1,0 +1,538 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal tudo bem? Sejam todos muito bem vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:13.000
+Nessa aula a gente vai começar os testes integrados, os testes na verdade de regressão manual
+
+3
+00:00:13.000 --> 00:00:19.000
+que são testes muito importantes e já adianto que a gente vai pegar alguns bugs.
+
+4
+00:00:22.000 --> 00:00:28.860
+Esses bugs eles acontecem na vida real também, então é por isso que é muito importante ter esses testes
+
+5
+00:00:28.860 --> 00:00:32.460
+de regressão, onde você sobe
+
+6
+00:00:32.460 --> 00:00:36.540
+a sua aplicação no ambiente de homologação e bate ela contra os outros
+
+7
+00:00:36.540 --> 00:00:39.020
+sistemas, porque você pega casos que realmente
+
+8
+00:00:39.020 --> 00:00:44.760
+o teste falhou, realmente na hora de você codificar o teste por ser humano
+
+9
+00:00:44.760 --> 00:00:45.600
+você falhou, e como aqui a você codificar o teste por ser humano você falhou.
+
+10
+00:00:46.600 --> 00:00:50.640
+E como aqui a gente também não está trabalhando com pull request, então ninguém está pegando isso por nós.
+
+11
+00:00:51.500 --> 00:00:57.840
+Mas pelo menos a gente está pegando o problema na hora de fazer um teste de regressão manual.
+
+12
+00:00:58.020 --> 00:01:00.640
+É muito importante pegar antes de ir para a produção.
+
+13
+00:01:01.500 --> 00:01:03.340
+Então sem mais delongas, eu vou...
+
+14
+00:01:03.340 --> 00:01:13.000
+Eu vou... A gente vai fazer... eu vou mostrar os problemas conforme a gente for fazendo as coisas.
+
+15
+00:01:13.000 --> 00:01:25.740
+Então eu já estou com meu ambiente de pé, meu ambiente docker todo de pé, para rodar eu executei o comandinho que a gente tem pra vocês lá do Codeflix Infrastructure up elastic
+
+16
+00:01:25.740 --> 00:01:28.020
+Kafka, cloak, rabbit, admin
+
+17
+00:01:28.020 --> 00:01:28.740
+admin app
+
+18
+00:01:28.740 --> 00:01:31.960
+e fazer um double check pra ver se
+
+19
+00:01:31.960 --> 00:01:33.740
+o Kafka Connect de fato subiu
+
+20
+00:01:33.740 --> 00:01:36.400
+porque eu tive esse problema que o Kafka Connect não subiu
+
+21
+00:01:36.400 --> 00:01:38.120
+e aí eu não tava entendendo
+
+22
+00:01:38.120 --> 00:01:39.800
+porque não tava funcionando o CDC lá
+
+23
+00:01:39.800 --> 00:01:42.200
+feito isso
+
+24
+00:01:42.200 --> 00:01:44.360
+qual é o primeiro problema
+
+25
+00:01:44.360 --> 00:01:45.500
+que eu quero mostrar qual é o primeiro problema que eu quero mostrar para vocês?
+
+26
+00:01:46.260 --> 00:01:51.380
+O primeiro problema é justamente na query integrada.
+
+27
+00:01:53.760 --> 00:02:00.160
+Eu vou comentar isso aqui e vou tentar fazer uma busca aqui.
+
+28
+00:02:01.020 --> 00:02:05.140
+A minha aplicação não está de pé, então vou subir a minha aplicação
+
+29
+00:02:05.140 --> 00:02:08.480
+vou até fechar esses arquivos aqui
+
+30
+00:02:08.480 --> 00:02:12.760
+vou subir a minha aplicação, e aí o primeiro teste
+
+31
+00:02:12.760 --> 00:02:14.940
+que a gente vai pegar aqui, o primeiro problema é esse aqui
+
+32
+00:02:14.940 --> 00:02:19.500
+vamos lá para o GraphQL, vou buscar
+
+33
+00:02:19.500 --> 00:02:24.300
+e retornou o problema no categories e retornou o problema no genres
+
+34
+00:02:24.300 --> 00:02:25.040
+e se a gente for ver aqui, o parameter active must not be null E retornou o problema no Categories e retornou o problema no Genres.
+
+35
+00:02:28.240 --> 00:02:29.160
+E se a gente for ver aqui, o Parameter Active must not be null.
+
+36
+00:02:30.680 --> 00:02:31.020
+Então, o que é esse problema?
+
+37
+00:02:33.720 --> 00:02:35.020
+Vamos lá no Genre Document.
+
+38
+00:02:37.060 --> 00:02:37.360
+E a gente vai ver aqui esse IsActive.
+
+39
+00:02:38.560 --> 00:02:39.000
+Esse IsActive é um problema.
+
+40
+00:02:40.700 --> 00:02:40.840
+Um Reflector eu acho que eu fiz.
+
+41
+00:02:43.500 --> 00:02:45.280
+Eu até me lembro de alguma das aulas que a gente fez um reflector desse, eu acabei mudando
+
+42
+00:02:45.280 --> 00:02:52.480
+pra isActive e aí mudou aqui também e quando você já tem o dado persistido lá no Elasticsearch
+
+43
+00:02:52.480 --> 00:02:58.840
+o dado persistido ele tá com active e aí quando a gente tenta buscar o isActive não encontra a propriedade
+
+44
+00:02:58.840 --> 00:03:05.640
+aí seta nulo aqui pra esse cara e dá problema, tanto o gênero quanto para o category.
+
+45
+00:03:06.080 --> 00:03:08.920
+Então, category documents.
+
+46
+00:03:11.200 --> 00:03:13.480
+Beleza, problema corrigido.
+
+47
+00:03:14.260 --> 00:03:16.900
+O segundo problema é esse aqui.
+
+48
+00:03:17.700 --> 00:03:21.000
+Quando a gente solicita uma deleção,
+
+49
+00:03:21.200 --> 00:03:24.680
+então, deixa eu pegar aqui, por exemplo, o vídeo
+
+50
+00:03:24.680 --> 00:03:31.000
+que eu tinha um criado aqui já, de um teste anterior, mas eu vou solicitar a deleção desse vídeo aqui.
+
+51
+00:03:31.000 --> 00:03:35.000
+Ou melhor, vou solicitar a deleção de uma categoria.
+
+52
+00:03:35.000 --> 00:03:41.000
+Vou deletar, ou então, eu acho até que eu tenho alguns gêneros que não estou usando aqui, vou deletar esse gênero aqui.
+
+53
+00:03:41.000 --> 00:03:45.960
+Mais fácil.
+
+54
+00:03:49.000 --> 00:03:49.900
+Cadê? Gênero, delete gênero.
+
+55
+00:03:52.340 --> 00:03:52.480
+E vou passar esse ID aqui para ele.
+
+56
+00:04:00.360 --> 00:04:00.940
+Talvez eu precise aqui do meu authorization bidder access token.
+
+57
+00:04:02.820 --> 00:04:04.580
+Eu vou refrescar aqui o meu access token. E vou chamar o delete.
+
+58
+00:04:05.000 --> 00:04:10.000
+e vou chamar o delete. Delete feito, ele vai sensibilizar aqui a minha aplicação
+
+59
+00:04:10.000 --> 00:04:15.000
+mas deu um problema aqui
+
+60
+00:04:15.000 --> 00:04:21.000
+listener method could not be invoked, timestamp is exception
+
+61
+00:04:21.000 --> 00:04:32.340
+ai aqui ele fala aqui em cima, cadê, admin my sql generate delet,
+
+62
+00:04:32.340 --> 00:04:49.340
+bababá, aqui ó, could not resolve method parameter index 0 in public, payload value must not be empty ou seja, se a gente for lá no general listener
+
+63
+00:04:49.340 --> 00:04:53.500
+parametre 0 é esse aqui, payload é isso aqui, tá vendo?
+
+64
+00:04:53.500 --> 00:04:55.500
+por algum motivo
+
+65
+00:04:55.500 --> 00:04:59.500
+que eu não peguei nos outros testes
+
+66
+00:04:59.500 --> 00:05:04.000
+quando eu solicito uma deleção e faço uma deleção lá no mysql e aí dispara o golden gate
+
+67
+00:05:04.000 --> 00:05:10.320
+que dispara... o goldenate não, a gente tá usando o outro cara do Kafka Connect, né? A gente tá usando o...
+
+68
+00:05:10.320 --> 00:05:22.140
+como é que chama ele mesmo? Esqueci ele agora... deixa eu ver até aqui, eu acho... Kafka Connect,
+
+69
+00:05:22.140 --> 00:05:28.020
+a gente tá usando o Debezium. Então quando a gente diz, por algum motivo, no delete,
+
+70
+00:05:28.260 --> 00:05:32.280
+o Debusion está disparando, sensibilizando o nosso tópico mais de uma vez.
+
+71
+00:05:32.940 --> 00:05:34.460
+E aí, o que a gente vai fazer aqui?
+
+72
+00:05:34.660 --> 00:05:37.180
+A gente vai colocar aqui que o payload não é requerido.
+
+73
+00:05:38.020 --> 00:05:42.720
+E aí, quando vier payload igual a anulo, a gente vai descartar a mensagem.
+
+74
+00:05:42.860 --> 00:05:43.480
+Vai dar um return.
+
+75
+00:05:44.100 --> 00:05:46.240
+E aí, a gente até pode mover esse cara, ó.
+
+76
+00:05:47.140 --> 00:05:59.660
+Message received from Kafka without payload.
+
+77
+00:05:59.660 --> 00:06:03.740
+E aí topic, partition e o offset.
+
+78
+00:06:03.980 --> 00:06:11.920
+E aí vamos tirar aqui o payload.
+
+79
+00:06:11.920 --> 00:06:15.500
+Ou então a gente pode fazer o seguinte aqui ó, pra ficar o mesmo padrão ali ó, dois
+
+80
+00:06:15.500 --> 00:06:17.720
+pontos, empty.
+
+81
+00:06:17.720 --> 00:06:34.080
+Beleza, isso aqui pra todos tá então category listener required files e coloca esse cara video listener
+
+82
+00:06:34.080 --> 00:06:52.900
+cadê aqui required files e coloca esse cara e o cast member listener required false e coloca esse cara beleza vou parar a aplicação e
+
+83
+00:06:52.900 --> 00:07:08.280
+vou rodar a aplicação de novo e vou novamente fazer uma deleção sensibilizar o tópico aqui para algum outro para esse aqui é o marketing digital aplicação aplicação já
+
+84
+00:07:08.280 --> 00:07:17.820
+subiu vou limpar o tópico é vou dele tá esse cara começa com f8 a 7 dele tá ouvir aqui a gente
+
+85
+00:07:17.820 --> 00:07:25.220
+recebeu a mensagem de eleição processou e agora já não deu mais eu. Então, se a gente buscar aqui, já não tem mais esse cara.
+
+86
+00:07:28.240 --> 00:07:30.380
+Então, esse é o segundo problema.
+
+87
+00:07:33.560 --> 00:07:33.760
+O terceiro problema é esse aqui.
+
+88
+00:07:38.760 --> 00:07:41.020
+Na hora de buscar, se eu tentar buscar um vídeo aqui, por exemplo,
+
+89
+00:07:41.820 --> 00:07:42.600
+ele vai dar problema.
+
+90
+00:07:43.080 --> 00:07:43.540
+Vídeos.
+
+91
+00:07:44.460 --> 00:07:45.940
+Por que ele vai dar problema? ele vai dar aquele erro de
+
+92
+00:07:45.940 --> 00:07:47.800
+all charts have failed
+
+93
+00:07:47.800 --> 00:07:49.760
+e ele tá dando esse problema
+
+94
+00:07:49.760 --> 00:07:50.880
+por que
+
+95
+00:07:50.880 --> 00:07:53.680
+deixa eu ver se ele loga aqui em algum lugar
+
+96
+00:07:53.680 --> 00:07:55.800
+o name, não, ele não loga
+
+97
+00:07:55.800 --> 00:07:57.800
+ele não dá
+
+98
+00:07:57.800 --> 00:07:59.860
+zero erro amigável aqui
+
+99
+00:07:59.860 --> 00:08:02.120
+mas o principal problema é aqui ó
+
+100
+00:08:02.120 --> 00:08:03.880
+o parâmetro default
+
+101
+00:08:03.880 --> 00:08:05.760
+do sort do vídeo é name.
+
+102
+00:08:06.440 --> 00:08:09.140
+E não pode ser name porque essa propriedade não existe.
+
+103
+00:08:09.740 --> 00:08:11.780
+Então a gente vai vir até aqui, ó.
+
+104
+00:08:12.120 --> 00:08:14.220
+Resources, GraphQL, vídeos.
+
+105
+00:08:15.060 --> 00:08:18.420
+E ó, muda pra title, que é a propriedade padrão.
+
+106
+00:08:19.500 --> 00:08:20.860
+E aí você deve estar se perguntando, né.
+
+107
+00:08:20.920 --> 00:08:23.800
+Pô, mas como é que a gente não pegou isso no teste, cara?
+
+108
+00:08:24.400 --> 00:08:26.040
+Pois é, no teste
+
+109
+00:08:26.040 --> 00:08:28.220
+se a gente
+
+110
+00:08:28.220 --> 00:08:30.460
+vier lá no teste dele, do vídeo
+
+111
+00:08:30.460 --> 00:08:32.180
+ele tá como name aqui
+
+112
+00:08:32.180 --> 00:08:34.240
+também, ó. Então se eu rodar esse teste agora
+
+113
+00:08:34.240 --> 00:08:35.160
+que eu mudei pra title
+
+114
+00:08:35.160 --> 00:08:36.860
+ele vai quebrar.
+
+115
+00:08:38.800 --> 00:08:39.320
+Por quê?
+
+116
+00:08:40.460 --> 00:08:42.220
+Quer dizer, ele vai quebrar? Não, acho que
+
+117
+00:08:42.220 --> 00:08:47.920
+ele não vai quebrar. É, ele vai quebrar, porque o sort padrão é title, ele vai voltar title e não mais name.
+
+118
+00:08:48.980 --> 00:08:49.360
+Tá vendo?
+
+119
+00:08:50.800 --> 00:08:53.060
+Agora a gente vai mudar aqui pra title.
+
+120
+00:08:54.300 --> 00:08:55.160
+Show de bola.
+
+121
+00:08:55.400 --> 00:09:03.640
+Então agora, novamente, se a gente parar a aplicação e rodar de novo, agora sim vai funcionar.
+
+122
+00:09:04.180 --> 00:09:06.420
+Então, esses foram os três primeiros
+
+123
+00:09:06.420 --> 00:09:14.000
+fixos nas três primeiras correções foram as mais rápidas são do exército do
+
+124
+00:09:14.000 --> 00:09:19.720
+do a mensagem sendo sensibilizada com pelo de bando nulo eo do nem me trocar
+
+125
+00:09:19.720 --> 00:09:22.800
+para a parte do vídeo então se agora a gente vai buscar aqui agora a gente já
+
+126
+00:09:22.800 --> 00:09:28.000
+está recebendo também a próxima correção é um pouco maior.
+
+127
+00:09:28.000 --> 00:09:32.000
+Eu já vou até adiantar o que é a próxima correção. Eu vou fazer um get de um vídeo
+
+128
+00:09:32.000 --> 00:09:36.000
+que eu tinha criado, e olha o payload que volta.
+
+129
+00:09:36.000 --> 00:09:40.000
+Banner Thumbnail ThumbnailHalf. Ele volta um
+
+130
+00:09:40.000 --> 00:09:44.000
+objeto. E lá na nossa aplicação, no vídeo DTO
+
+131
+00:09:44.000 --> 00:09:46.160
+que é onde a gente faz o
+
+132
+00:09:46.160 --> 00:09:51.980
+guia do cliente lá do cliente eles estão como string tem que mudar esse
+
+133
+00:09:51.980 --> 00:09:56.140
+cara para receber esse objeto para poder ser o correto poder armazenar
+
+134
+00:09:56.140 --> 00:10:01.200
+corretamente então a gente vai fazer isso na próxima aula
+

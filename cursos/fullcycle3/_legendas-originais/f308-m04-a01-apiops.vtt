@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.360
+Bom, pessoal, a gente viu um pouco de como fazer as configurações do Kong lá, como
+
+2
+00:00:06.360 --> 00:00:13.860
+que a gente pode aplicar o YAML para integrar com o Kiklow, que a gente fez algumas outras
+
+3
+00:00:13.860 --> 00:00:22.480
+configurações de plugins, o objetivo nosso agora é trabalhar isso de maneira automatizada.
+
+4
+00:00:22.480 --> 00:00:29.640
+É lógico que a gente consegue fazer essas configurações via linha de comando lá,
+
+5
+00:00:29.640 --> 00:00:36.320
+a configuração é boa para a gente entender, mas a gente quer fazer isso de maneira automatizada.
+
+6
+00:00:36.320 --> 00:00:39.920
+E como que a gente pode fazer isso de maneira automatizada?
+
+7
+00:00:39.920 --> 00:00:45.920
+Existem alguns princípios que a gente pode seguir que facilitam a nossa vida quando a
+
+8
+00:00:45.920 --> 00:00:49.480
+gente está pensando em trabalhar API de maneira automatizada.
+
+9
+00:00:49.480 --> 00:00:54.520
+E um desses princípios é chamado de API Ops.
+
+10
+00:00:54.520 --> 00:00:56.920
+Mas o que é API Ops?
+
+11
+00:00:56.920 --> 00:01:00.080
+Vamos aqui primeiro, na definição.
+
+12
+00:01:00.080 --> 00:01:06.440
+Na verdade é um conceito que aplica os sólidos e testados princípios de DevOps e GitOps
+
+13
+00:01:06.440 --> 00:01:11.360
+mais para o ciclo de vida das APIs e microserviços.
+
+14
+00:01:11.360 --> 00:01:17.800
+Na prática, a gente quando trabalha com DevOps, a gente acaba hoje, é meio que padrão, usando
+
+15
+00:01:17.800 --> 00:01:20.720
+ciclos de GitOps também.
+
+16
+00:01:20.720 --> 00:01:29.480
+Você acaba armazenando a configuração em algum arquivo, em algum storage, por exemplo,
+
+17
+00:01:29.480 --> 00:01:35.920
+no caso usando o versionado, essa é a parte importante, por isso GitOps, que você armazena
+
+18
+00:01:35.920 --> 00:01:44.600
+toda a configuração do seu ambiente dentro do Git e usa funcionários de MergeQuest para
+
+19
+00:01:44.600 --> 00:01:48.280
+promover essas mudanças que você quer.
+
+20
+00:01:48.280 --> 00:01:54.680
+Daqui a pouco a gente vai entrar um pouquinho mais em detalhes de GitOps, mas por enquanto
+
+21
+00:01:54.680 --> 00:01:57.680
+vamos entender o conceito de API Ops.
+
+22
+00:01:57.680 --> 00:02:06.040
+O API Ops, como a gente falou aqui no primeiro slide, que ele usa princípios de DevOps e
+
+23
+00:02:06.040 --> 00:02:08.240
+GitOps para os ciclos de vida da API.
+
+24
+00:02:08.240 --> 00:02:09.240
+Qual que é a parada?
+
+25
+00:02:09.240 --> 00:02:14.160
+A parada é que quando a gente está pensando em fazer API, a primeira coisa que deveria
+
+26
+00:02:14.160 --> 00:02:16.760
+vir à nossa cabeça é o design.
+
+27
+00:02:16.760 --> 00:02:25.120
+Eu quero fazer lá o design da minha API, em geral você faz esse design usando algum
+
+28
+00:02:25.120 --> 00:02:30.360
+modelo de você especificar o contrato, no nosso caso OpenAPI, então você está lá
+
+29
+00:02:30.360 --> 00:02:36.840
+nessa primeira etapa aqui, design da minha API, depois você vai passar para o versionamento,
+
+30
+00:02:36.840 --> 00:02:41.440
+depois você vai querer armazenar esse contrato em um ambiente versionado, igual a gente faz
+
+31
+00:02:41.440 --> 00:02:47.360
+com o código fonte, e quando você quer fazer uma mudança, você vai solicitar um
+
+32
+00:02:47.360 --> 00:02:53.000
+pull request, e nesse pull request a gente faz algumas validações, a gente pode validar
+
+33
+00:02:53.000 --> 00:02:59.720
+o contrato, testar o contrato, depois a gente faz o merge dessas alterações e daí o ciclo
+
+34
+00:02:59.720 --> 00:03:04.360
+de CD normal, passando por argcd e depois por cong API Git.
+
+35
+00:03:04.360 --> 00:03:10.560
+Na prática, todo esse processo tem que ser automatizado, do início ao fim, então a
+
+36
+00:03:10.680 --> 00:03:16.680
+gente vai usar algumas ferramentas e a gente vai ver nesse capítulo como fazer isso.
+
+37
+00:03:16.680 --> 00:03:24.680
+Quando a gente fala de API Ops, lembra que o processo tradicional de deployment de API
+
+38
+00:03:24.680 --> 00:03:32.680
+das empresas, é aquele que a gente já falou em alguns dos nossos modos, o tema que a gente
+
+39
+00:03:32.680 --> 00:03:38.960
+tem aqui é o exemplo de três times, time A, time B e time C, cada um dos times tem
+
+40
+00:03:39.080 --> 00:03:47.080
+suas práticas de API aqui, em geral tem-se um time de APIs dentro da empresa, e esses
+
+41
+00:03:47.080 --> 00:03:56.080
+times que fazem os serviços aqui, eles solicitam para o time de APIs, revisão daquele contrato
+
+42
+00:03:56.080 --> 00:04:00.080
+deles, daquelas APIs que eles estão produzindo.
+
+43
+00:04:00.080 --> 00:04:07.080
+Em geral, esse time de APIs vai validar, vai olhar o contrato, vai ver se segue alguma
+
+44
+00:04:07.200 --> 00:04:13.200
+prática, vai ver se tem teste, enfim, vai fazer algumas validações e se tudo der certo,
+
+45
+00:04:13.200 --> 00:04:19.200
+ele vai atuar e fazer o deployment na plataforma de API, uma solução de API Management e
+
+46
+00:04:19.200 --> 00:04:21.200
+API Gateway.
+
+47
+00:04:21.200 --> 00:04:28.200
+Perceba que aqui a gente tem um processo um tanto quanto distribuído, porque os times
+
+48
+00:04:28.200 --> 00:04:36.200
+aqui fazem API, o time de API que é responsável pela conformidade das APIs, ele é um time
+
+49
+00:04:36.320 --> 00:04:43.320
+único aqui, que vai fazer o deployment da API, se tudo der certo, se tudo passou dentro
+
+50
+00:04:43.320 --> 00:04:49.320
+das práticas desse time de API, que ele considera como boa prática, se tudo der certo, a API
+
+51
+00:04:49.320 --> 00:04:52.320
+dos times vai para a plataforma de APIs.
+
+52
+00:04:52.320 --> 00:04:56.320
+Aqui a gente vê alguns detalhes importantes.
+
+53
+00:04:56.320 --> 00:05:02.320
+Primeiro, que conforme o número de times vai crescendo, esse time aqui obrigatoriamente
+
+54
+00:05:02.440 --> 00:05:07.440
+precisa ir crescendo também para ele não se tornar gargalo, porque se não, imagina
+
+55
+00:05:07.440 --> 00:05:16.440
+os times produzindo APIs e esse time de API aqui tendo que fazer validações das APIs
+
+56
+00:05:16.440 --> 00:05:18.440
+de todos os times da empresa.
+
+57
+00:05:18.440 --> 00:05:22.440
+A gente já percebe que o time de API se torna um gargalo.
+
+58
+00:05:22.440 --> 00:05:29.440
+Além de tudo, em geral, esse processo pode ser manual, o que é um pouco ruim para garantir
+
+59
+00:05:29.560 --> 00:05:33.560
+a estabilidade e a conformidade com os padrões.
+
+60
+00:05:33.560 --> 00:05:39.560
+Se você não usar uma ferramenta, aí você fica susceptível a pessoa fazer a revisão
+
+61
+00:05:39.560 --> 00:05:40.560
+da maneira correta.
+
+62
+00:05:40.560 --> 00:05:45.560
+Então, é isso que é a maneira que algumas empresas utilizam, que a gente considera como
+
+63
+00:05:45.560 --> 00:05:46.560
+tradicional.
+
+64
+00:05:46.560 --> 00:05:52.560
+Quando a gente está pensando no processo de deployment de APIOps, a gente já pensa
+
+65
+00:05:52.560 --> 00:05:57.560
+em algumas estruturas, como a gente viu nesse slide aqui, automatizadas.
+
+66
+00:05:57.680 --> 00:06:02.680
+A gente já está pensando em querer remover o gargalo do time.
+
+67
+00:06:02.680 --> 00:06:09.680
+Então, a gente tem a mesma figura que os times que produzem APIs, usando as práticas
+
+68
+00:06:09.680 --> 00:06:16.680
+deles, a gente tem o time de APIs, só que o processo de revisão se torna automatizado
+
+69
+00:06:16.680 --> 00:06:18.680
+usando ferramentas para isso.
+
+70
+00:06:18.680 --> 00:06:24.680
+E o processo de deployment também se transforma automatizado, também usando ferramentas.
+
+71
+00:06:24.800 --> 00:06:33.800
+Então, o grande objetivo aqui é que o time de APIs forneça ferramentas e processos para
+
+72
+00:06:33.800 --> 00:06:38.800
+que isso aconteça de maneira automática, sem a necessidade do time de API olhar naquele
+
+73
+00:06:38.800 --> 00:06:44.800
+código ali, naquele contrato, para ver se tudo está em conformidade.
+
+74
+00:06:44.800 --> 00:06:48.800
+A ideia é que a gente utilize ferramentas para isso.
+
+75
+00:06:48.920 --> 00:06:52.920
+Então, isso é um processo de APIOps.
+
+76
+00:06:52.920 --> 00:06:58.920
+É um processo que a gente busca atender aos requisitos da empresa, no que estão em GPI.
+
+77
+00:06:58.920 --> 00:07:05.920
+Então, aqui, no nosso caso, a gente vai validar a conformidade do padrão de contrato, a gente
+
+78
+00:07:05.920 --> 00:07:08.920
+vai ver se tem algumas informações obrigatórias e tudo mais.
+
+79
+00:07:08.920 --> 00:07:16.920
+Então, a gente quer garantir que o nosso API, Open API, esteja em um padrão único
+
+80
+00:07:17.040 --> 00:07:20.040
+da empresa, para todas as APIs.
+
+81
+00:07:20.040 --> 00:07:28.040
+A gente quer fazer também testes de contrato para garantir que ninguém mexeu na API de
+
+82
+00:07:28.040 --> 00:07:30.040
+maneira a quebrar um contrato.
+
+83
+00:07:30.040 --> 00:07:35.040
+Isso não é uma coisa que a gente gosta de fazer, quebrar o contrato, quebrar o nosso
+
+84
+00:07:35.040 --> 00:07:36.040
+cliente.
+
+85
+00:07:36.040 --> 00:07:38.040
+Então, a gente vai fazer um teste de contrato também.
+
+86
+00:07:38.040 --> 00:07:42.040
+Mas, perceba que tudo aqui a gente está trabalhando para dar uma...
+
+87
+00:07:42.040 --> 00:07:45.040
+A gente quer aumentar a qualidade da nossa API.
+
+88
+00:07:45.160 --> 00:07:49.160
+A gente quer que ela saia de uma maneira uniforme para os nossos clientes, aplicando
+
+89
+00:07:49.160 --> 00:07:51.160
+um padrão de contrato.
+
+90
+00:07:51.160 --> 00:08:00.160
+A gente quer que o nosso cliente não tenha uma experiência ruim quando for integrar
+
+91
+00:08:00.160 --> 00:08:01.160
+com a nossa API.
+
+92
+00:08:01.160 --> 00:08:07.160
+Ele tenha algum comportamento que faltou um campo, por exemplo, quebrou o contrato ou
+
+93
+00:08:07.160 --> 00:08:09.160
+mudou um header específico.
+
+94
+00:08:09.160 --> 00:08:10.160
+A gente não quer isso.
+
+95
+00:08:10.280 --> 00:08:15.280
+Então, a gente está trabalhando para melhorar a qualidade da nossa API.
+
+96
+00:08:15.280 --> 00:08:20.280
+Então, quando a gente pensa em API Ops, as coisas que a gente busca é...
+
+97
+00:08:20.280 --> 00:08:25.280
+Primeiro, a gente quer buscar a capacidade de repetição de deployments.
+
+98
+00:08:25.280 --> 00:08:32.280
+Como eu uso o conceito de GitOps, todo momento eu coloco uma ferramenta e se eu quiser fazer
+
+99
+00:08:32.280 --> 00:08:37.280
+o deployment novamente daquela API, eu aponto a ferramenta para a versão que eu gostaria
+
+100
+00:08:37.400 --> 00:08:42.400
+e pronto, o meu ambiente de runtime do Cogni API Gateway vai estar configurado.
+
+101
+00:08:42.400 --> 00:08:47.400
+Então, eu armazeno todo o estado da minha API no Git.
+
+102
+00:08:47.400 --> 00:08:49.400
+Por isso que a gente usa a GitOps.
+
+103
+00:08:49.400 --> 00:08:52.400
+Daqui a pouco a gente vai falar um pouco mais em detalhes.
+
+104
+00:08:52.400 --> 00:08:55.400
+Então, eu armazeno e uso o versionamento para isso.
+
+105
+00:08:55.400 --> 00:09:01.400
+Depois, eu acabo utilizando modelos de pull request para que as ferramentas, nesse momento,
+
+106
+00:09:01.520 --> 00:09:08.520
+no momento que um time abra um pull request, eu coloco algumas validações desse pull request
+
+107
+00:09:08.520 --> 00:09:11.520
+para validar a conformidade do contrato e o teste do contrato.
+
+108
+00:09:11.520 --> 00:09:14.520
+Então, perceba que aqui eu já estou buscando qualidade.
+
+109
+00:09:14.520 --> 00:09:18.520
+Eu estou buscando uma melhor experiência para o meu cliente final.
+
+110
+00:09:18.520 --> 00:09:25.520
+Uma vez que esse pull request foi validado pelas ferramentas, não mais pelo time de API,
+
+111
+00:09:25.640 --> 00:09:32.640
+a gente vai fazer o merge desse pull request e o Argon CD vai entregar isso
+
+112
+00:09:32.640 --> 00:09:36.640
+lá no Cogni API Gateway, usando princípios de GitOps também.
+
+113
+00:09:36.640 --> 00:09:39.640
+O Argon CD, que é o nosso GitOps Operator, a gente vai saber daqui a pouquinho
+
+114
+00:09:39.640 --> 00:09:41.640
+um pouco mais de detalhes sobre ele.
+
+115
+00:09:41.640 --> 00:09:46.640
+Então, perceba que o nosso objetivo aqui é fazer com que o time de API
+
+116
+00:09:46.640 --> 00:09:50.640
+não tenha que fazer um processo repetitivo de toda vez validar o contrato,
+
+117
+00:09:50.640 --> 00:09:52.640
+ver a conformidade, tudo certinho.
+
+118
+00:09:52.760 --> 00:09:55.760
+A gente não quer que o time de API se gargale com isso.
+
+119
+00:09:55.760 --> 00:10:01.760
+A gente quer que o time de API construa ferramentas que, de maneira automatizada,
+
+120
+00:10:01.760 --> 00:10:05.760
+a gente consiga entregar a nossa API em produção.
+
+121
+00:10:05.760 --> 00:10:11.760
+E é isso que a PayOps é entregar com qualidade e conformidade em produção.
+
+122
+00:10:11.760 --> 00:10:16.760
+E é isso que a PayOps prega, que você faça a entrega da sua API
+
+123
+00:10:16.880 --> 00:10:19.880
+com qualidade e estabilidade em produção,
+
+124
+00:10:19.880 --> 00:10:26.880
+usando ferramenta que, de maneira automática,
+
+125
+00:10:26.880 --> 00:10:30.880
+isso seja entregue em ambiente produtivo.
+
+126
+00:10:30.880 --> 00:10:33.880
+Então, é isso que é a PayOps.
+
+127
+00:10:33.880 --> 00:10:36.880
+Na próxima aula, a gente vai ver um pouco sobre o conceito do GitOps
+
+128
+00:10:36.880 --> 00:10:40.880
+só para a gente conseguir fechar o ciclo e saber o que é para a gente
+
+129
+00:10:41.000 --> 00:10:45.000
+para a gente começar a trabalhar na prática
+
+130
+00:10:45.000 --> 00:10:49.000
+e começar a aplicar todas as nossas ferramentas para validar isso.
+
+131
+00:10:49.000 --> 00:10:51.000
+Então, na próxima aula, a gente vai ver o GitOps.
+
+132
+00:10:51.000 --> 00:10:53.000
+Pessoal, até lá.
+

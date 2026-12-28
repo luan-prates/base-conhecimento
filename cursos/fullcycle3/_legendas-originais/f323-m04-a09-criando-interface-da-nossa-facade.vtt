@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.760
+Olá pessoal, tudo bem? Tudo que a gente fez até agora foi para chegar exatamente nesse
+
+2
+00:00:09.760 --> 00:00:15.400
+momento aqui. Por que eu estou dizendo isso? Porque nós desenvolvemos esse módulo aqui
+
+3
+00:00:15.400 --> 00:00:21.400
+Product ADM, onde a gente consegue adicionar um novo produto e a gente consegue fazer o
+
+4
+00:00:21.400 --> 00:00:27.920
+que no final das contas? Buscar um produto. Algo extremamente simples. Porém, lembre-se,
+
+5
+00:00:27.920 --> 00:00:33.040
+nós podemos ter outros módulos e esses módulos podem querer fazer uma verificação. Por
+
+6
+00:00:33.040 --> 00:00:37.720
+exemplo, na hora que eu vou fazer uma compra, eu posso querer verificar o meu estoque. Como
+
+7
+00:00:37.720 --> 00:00:45.200
+que eu verifico o estoque? Através desse método. Através do use case daqui. O grande
+
+8
+00:00:45.200 --> 00:00:54.640
+ponto é que se o meu checkout descobrir que eu tenho um use case para eu fazer a verificação
+
+9
+00:00:54.640 --> 00:01:04.040
+do meu estoque, eu estou enrolado. Por que? Porque o meu checkout vai se acoplar diretamente
+
+10
+00:01:04.040 --> 00:01:09.720
+nesse módulo. E é exatamente isso que eu não quero. Eu quero colocar uma barreira
+
+11
+00:01:09.720 --> 00:01:15.040
+de proteção e essa barreira de proteção vai falar com o meu produto. Então o meu
+
+12
+00:01:15.040 --> 00:01:22.640
+checkout agora, por exemplo, ele vai perguntar para essa camada e essa camada vai mandar
+
+13
+00:01:22.640 --> 00:01:28.880
+uma requisição para o nosso módulo. E esse cara aqui é o que a gente chama de
+
+14
+00:01:28.880 --> 00:01:35.600
+façade. Façade é uma faixada. É algo que abstrai a complexidade para que você não
+
+15
+00:01:35.600 --> 00:01:41.640
+saiba o que está acontecendo para o lado de dentro. Então, imagina que você vê uma
+
+16
+00:01:41.640 --> 00:01:47.000
+casa super bonita, mas você não sabe se a casa está suja, se ela está limpa atrás,
+
+17
+00:01:47.000 --> 00:01:51.920
+como ela foi construída. A única coisa que eu vejo é a faixada. Então é isso que nós
+
+18
+00:01:51.920 --> 00:01:59.040
+vamos fazer agora. Desenvolver essa faixada. Mas, para que esse cara, por exemplo, consiga
+
+19
+00:01:59.040 --> 00:02:04.720
+fazer a chamada dessa faixada, a gente precisa definir o que tem nessa faixada. E para a
+
+20
+00:02:04.720 --> 00:02:09.840
+gente fazer essa definição, obviamente nós precisamos de uma interface. Porque se um
+
+21
+00:02:09.840 --> 00:02:14.440
+dia eu trocar a minha faixada, eu tenho que garantir que eu estou implementando todos
+
+22
+00:02:14.440 --> 00:02:20.800
+os métodos dela. Hoje a minha faixada é esse método, é esse módulo. Amanhã a minha
+
+23
+00:02:20.800 --> 00:02:28.160
+faixada pode ser um módulo que faça toda chamada via gRPC, ou que faça uma chamada
+
+24
+00:02:28.160 --> 00:02:34.320
+via API REST. E esse cara nem vai saber. Então vamos fazer a implementação desse
+
+25
+00:02:34.320 --> 00:02:41.920
+cara agora. Deixa eu fechar os arquivos anteriores. E eu vou colocar essa minha faixada aqui dentro
+
+26
+00:02:41.920 --> 00:02:51.040
+do meu productadm. Então vou colocar aqui uma pasta chamada façade. E eu vou chamar
+
+27
+00:02:51.040 --> 00:03:02.920
+esse cara aqui de product-adm.interface.ts. Eu vou colocar como façade.interface.ts.
+
+28
+00:03:02.920 --> 00:03:13.840
+E aqui, o que eu vou fazer aqui? Muito simples. O que esse nosso cara aqui faz? A gente vai
+
+29
+00:03:13.840 --> 00:03:20.520
+precisar adicionar um produto e verificar se o estoque desse produto. Então nesse
+
+30
+00:03:20.520 --> 00:03:30.080
+meu caso, o que eu vou fazer? Eu vou dar um export default interface, onde eu vou ter
+
+31
+00:03:30.080 --> 00:03:39.600
+um productadm.façade.interface. Essa interface aqui, o que ela vai ter no final das contas?
+
+32
+00:03:39.600 --> 00:03:49.840
+Ela vai ter um método chamado de addProduct. E ela vai ter um método chamado de checkStock.
+
+33
+00:03:49.840 --> 00:03:58.400
+E baseado nisso aqui, nesses dois métodos que ele tem, é o que todo mundo de fora
+
+34
+00:03:58.400 --> 00:04:06.080
+vai achar. O restante ninguém sabe que é caso de uso, ninguém sabe de nada. Aqui
+
+35
+00:04:06.080 --> 00:04:12.480
+é somente a assinatura. Para eu adicionar um produto, eu preciso ter um DTO da minha
+
+36
+00:04:12.480 --> 00:04:20.160
+faixada. Não tem jeito. Eu tenho que ter um contrato de dados de entrada da minha faixada.
+
+37
+00:04:20.160 --> 00:04:24.260
+Então o que eu vou fazer? Eu vou colocar no mesmo arquivo, mas a gente poderia separar
+
+38
+00:04:24.260 --> 00:04:37.540
+inclusive para ficar mais organizado. Eu vou dar um export interface addProduct.façade.input.dto,
+
+39
+00:04:37.540 --> 00:04:44.060
+onde eu tenho um ID, que eu posso ter ou não, um name, um description, um purchasePrice
+
+40
+00:04:44.060 --> 00:04:52.940
+e um stockNumber. Legal? Então esse aqui é o nosso primeiro DTO que a gente vai trabalhar.
+
+41
+00:04:52.940 --> 00:05:08.500
+Então aqui eu vou ter um input, que vai ser um product.adm.product.façade.input.dto,
+
+42
+00:05:08.500 --> 00:05:14.580
+onde ele vai retornar void aqui para mim. Simplesmente eu adiciono o produto. Um outro
+
+43
+00:05:14.580 --> 00:05:20.500
+ponto que eu vou precisar é para eu checar o stock. Legal? Como que eu faço a checagem
+
+44
+00:05:20.500 --> 00:05:36.180
+do stock? Eu vou dar um export interface checkStock.façade.input.dto e nesse caso
+
+45
+00:05:36.180 --> 00:05:42.900
+aqui eu vou passar o product ID que eu vou querer. Então esse cara aqui eu vou passar
+
+46
+00:05:42.900 --> 00:05:52.220
+um input, que é o meu checkStock.façade.input.dto e aqui eu vou ter que retornar um output.
+
+47
+00:05:52.220 --> 00:06:00.980
+Qual o output que eu vou retornar? Vou colocar export interface checkStock.façade.input.dto,
+
+48
+00:06:00.980 --> 00:06:07.580
+que é onde eu estoque, e eu vou colocar aqui também o product ID. Eu nem precisaria, mas
+
+49
+00:06:07.580 --> 00:06:17.980
+eu vou passar como output. Então aqui esse cara vai como output aqui para mim. Show
+
+50
+00:06:17.980 --> 00:06:27.700
+de bola galera? Então agora o que acontece? Todo mundo que quiser falar com esse meu módulo
+
+51
+00:06:27.700 --> 00:06:36.300
+sabe que vai ter esses dois métodos com essa assinatura para chamar. E só, ele não sabe
+
+52
+00:06:36.500 --> 00:06:42.300
+como vai ser a implementação desse camarada. Legal? No próximo vídeo o que a gente vai
+
+53
+00:06:42.300 --> 00:06:47.340
+fazer? A gente vai fazer a implementação concreta da nossa façade. Então vamos nessa!
+

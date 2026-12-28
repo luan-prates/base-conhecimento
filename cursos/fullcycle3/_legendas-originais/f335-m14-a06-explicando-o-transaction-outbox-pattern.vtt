@@ -1,0 +1,454 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.400
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e bom, nessa aula
+
+2
+00:00:07.400 --> 00:00:12.800
+eu gostaria de recapitular algumas coisas com vocês e também aproveitar para
+
+3
+00:00:12.800 --> 00:00:21.000
+construir uma abstração mais próxima do CleanArc para a persistência, né, que
+
+4
+00:00:21.000 --> 00:00:26.080
+agora utilizando Spring data da Dbc fica um pouco mais fácil de fazer isso, né.
+
+5
+00:00:26.080 --> 00:00:33.880
+Então, bora lá. Como, o que a gente fez até agora, né, para caso você não tenha
+
+6
+00:00:33.880 --> 00:00:42.880
+percebido, a gente implementou o Notific... o Transactional Outbox Pattern, né,
+
+7
+00:00:42.880 --> 00:00:52.480
+Transactional Outbox. Eu vou pegar aqui para vocês, copiar esse link,
+
+8
+00:00:52.480 --> 00:00:59.880
+eu vou colocar aqui, na verdade. A gente implementou o Transactional Outbox Pattern,
+
+9
+00:00:59.880 --> 00:01:07.780
+basicamente, né. Então, lá no módulo do Admin, a gente, depois de persistir um
+
+10
+00:01:07.780 --> 00:01:15.080
+agregado, a gente faz uma publicação dos eventos lá no tópico de... do RabbitMQ, né.
+
+11
+00:01:15.080 --> 00:01:20.280
+E qual que é o problema com essa abordagem, né? O problema com a abordagem
+
+12
+00:01:20.280 --> 00:01:26.080
+é que a gente não consegue garantir a consistência da informação, né. Então,
+
+13
+00:01:26.080 --> 00:01:31.280
+vamos... vamos usar um exemplo aqui, ó. Deixa eu ver se eu fiz alguma coisa de
+
+14
+00:01:31.280 --> 00:01:38.480
+Transactional Outbox aqui. Não fiz, né. Então, vou copiar isso aqui. A gente já falou
+
+15
+00:01:38.480 --> 00:01:52.480
+sobre essas coisas. Eu vou colocar aqui e vou chamar de Transactional Outbox Pattern.
+
+16
+00:01:52.480 --> 00:01:57.480
+Então, qual que era o problema lá com o Admin, né, que pode acontecer? Pode ser que você nunca
+
+17
+00:01:57.480 --> 00:02:02.480
+perceba, mas também pode ser que você perceba bastante, depende da ferramenta
+
+18
+00:02:02.480 --> 00:02:13.480
+que você tá utilizando. Então, lá a gente tem o Admin App, né. Esse cara... deixa eu até
+
+19
+00:02:13.480 --> 00:02:22.480
+pôr uma corzinha nele aqui, ó. Vem pra de vermelhinha, guarda vermelhinha. Nossa, ficou
+
+20
+00:02:22.480 --> 00:02:33.480
+meio feio, né. Enfim, a gente tem o Admin App aqui. A gente tem o nosso banco de dados.
+
+21
+00:02:33.480 --> 00:02:42.480
+Vamos fazer um banquinho aqui, ó. Mais ciclo. Vou pintar ele de outra cor. Vou pintar ele
+
+22
+00:02:42.480 --> 00:02:50.480
+de cinzinha. Esse vermelho aqui ficou badarosa. Vou pintar ele de azulzinho. Beleza, ficou
+
+23
+00:02:50.480 --> 00:03:01.480
+um pouco mais bonitinho agora. A gente tem o nosso MySQL e a gente tem também o nosso
+
+24
+00:03:01.480 --> 00:03:19.480
+querido RabbitMQ. Deixa eu ver se dá pra, na verdade... vai ficar ruim assim. Deixa
+
+25
+00:03:19.480 --> 00:03:28.480
+eu ver se tem como pegar um redondinho aqui, ó. Ah não, esse aqui é tudo pago. Não tem
+
+26
+00:03:28.480 --> 00:03:45.480
+problema, a gente monta um aqui, ó. Põe um desse, um desse, um desse aqui, assim.
+
+27
+00:03:45.480 --> 00:03:51.480
+Ficou horrível. Vou fazer o seguinte, ó. Vou colocar só um desse aqui. Então, a gente
+
+28
+00:03:51.480 --> 00:04:01.480
+tem o Rabbit aqui, né. E eu vou pintar ele de laranjinha. A gente tem o RabbitMQ, o nosso
+
+29
+00:04:01.480 --> 00:04:06.480
+MySQL, a nossa aplicação. E aí, vamos colocar aqui uma outra aplicação. Colocar, por
+
+30
+00:04:07.480 --> 00:04:18.480
+exemplo, encoderapp. Qualquer aplicaçãozinha tá bom. Então, qual é o problema que a gente
+
+31
+00:04:18.480 --> 00:04:29.480
+tem aqui? Lá, a gente tá persistindo a informação do banco e aí depois a gente tá enviando
+
+32
+00:04:29.480 --> 00:04:41.480
+para o RabbitMQ numa mesma transação. Deixa eu colocar um textinho aqui. Transaction.
+
+33
+00:04:47.480 --> 00:04:56.480
+Numa transaction 1, a gente tá fazendo esses dois caras. Qual que é o problema? Se dá um
+
+34
+00:04:56.480 --> 00:05:02.480
+pau aqui no RabbitMQ, a gente vai lançar uma exception e aqui vai ser feito o rollback.
+
+35
+00:05:02.480 --> 00:05:07.480
+Então, a informação não vai estar no nosso banco porque a gente fez o rollback de tudo.
+
+36
+00:05:07.480 --> 00:05:13.480
+Só que o pau que dá aqui, como esses dois caras não compartilham a mesma transação, o pau
+
+37
+00:05:13.480 --> 00:05:19.480
+que dá aqui, ele, na verdade, pode ser um pau, um problema só do ponto de vista do cliente.
+
+38
+00:05:19.480 --> 00:05:23.480
+Então, um timeout na hora de publicar uma mensagem, sabe. Alguma coisa pode ter acontecido
+
+39
+00:05:23.480 --> 00:05:30.480
+que do ponto de vista do RabbitMQ, ele publicou corretamente. Então, a aplicação consumiu.
+
+40
+00:05:30.480 --> 00:05:35.480
+Só que do ponto de vista da nossa app, não publicou. Então, deu o rollback e não tem
+
+41
+00:05:35.480 --> 00:05:39.480
+informação no banco. Logo, quando o encoder consumir essa informação, ele vai precisar
+
+42
+00:05:39.480 --> 00:05:46.480
+começar a tratar isso, porque ele vai tentar buscar essa informação lá na aplicação.
+
+43
+00:05:46.480 --> 00:05:51.480
+Então, vou até colocar aqui para exemplificar de novo. Ele vai tentar buscar na aplicação
+
+44
+00:05:51.480 --> 00:05:57.480
+e simplesmente vai tomar um 404, porque o recurso não existe, foi feito o rollback.
+
+45
+00:05:57.480 --> 00:06:15.480
+Só que a mensagem já tinha sido publicada no tempo do problema.
+
+46
+00:06:15.480 --> 00:06:22.480
+Então, esse é o principal problema que o Transactional Outbox vem resolver.
+
+47
+00:06:22.480 --> 00:06:28.480
+Como são aplicações, como são contextos que não compartilham a mesma transação,
+
+48
+00:06:28.480 --> 00:06:34.480
+a gente utiliza o Transactional Outbox para resolver isso. E mesmo se tivesse publicado
+
+49
+00:06:34.480 --> 00:06:41.480
+com sucesso aqui, por exemplo, e quais são as alternativas? Você pode pensar que,
+
+50
+00:06:41.480 --> 00:06:58.480
+se eu publicar primeiro no Rabbit, e depois comitar a transação. Por exemplo, fazer isso aqui.
+
+51
+00:06:58.480 --> 00:07:04.480
+Envio primeiro para o Rabbit, salvo no MySQL e depois faço a transação.
+
+52
+00:07:04.480 --> 00:07:12.480
+Agora vai acontecer a mesma coisa, um problema de 404 aqui. Vou colocar as abordagens diferentes aqui.
+
+53
+00:07:12.480 --> 00:07:23.480
+Primeiro, envia, primeiro, garante envio do evento e depois comita transação.
+
+54
+00:07:23.480 --> 00:07:48.480
+Então, essa abordagem aqui, vamos chamá-la de 2, ela apresenta esse problema, não é bala de prata.
+
+55
+00:07:48.480 --> 00:08:08.480
+A número 1 é essa aqui. Primeiro, comita transação e envia o evento.
+
+56
+00:08:08.480 --> 00:08:12.480
+Essa abordagem aqui também vai acabar acontecendo a mesma coisa, porque o evento vai,
+
+57
+00:08:12.480 --> 00:08:17.480
+eu posso nem ter comitado a transação ainda, sei lá, alguma coisa travou, um stop the word,
+
+58
+00:08:17.480 --> 00:08:21.480
+qualquer coisa que esteja acontecendo que pode demorar para enviar para o banco.
+
+59
+00:08:21.480 --> 00:08:32.480
+Uma terceira abordagem é a da gente comitar a transação primeiro e depois enviar para o Rabbit MQL
+
+60
+00:08:32.480 --> 00:08:50.480
+sem estar na mesma transação. Então, aqui, comite, comitou, depois foi feito o envio para o Rabbit MQL.
+
+61
+00:08:50.480 --> 00:08:55.480
+Nesse caso, qual que é o problema que pode acontecer? A mensagem para o Rabbit MQL pode falhar.
+
+62
+00:08:55.480 --> 00:09:04.480
+E aí, você já comitou a informação. E aí, aquele evento pode nunca ser disparado para o Rabbit MQL,
+
+63
+00:09:04.480 --> 00:09:11.480
+já que aqui deu problema. Então, isso aqui pode nunca acontecer.
+
+64
+00:09:12.480 --> 00:09:22.480
+Então, isso aqui pode nunca acontecer. Já que você já comitou esse cara, você vai dar um erro de request,
+
+65
+00:09:22.480 --> 00:09:30.480
+ou você até pode omitir esse erro, mas de qualquer forma, você não consegue publicar na fila.
+
+66
+00:09:30.480 --> 00:09:40.480
+Você não tem essa resiliência. Essa abordagem é comite antes de enviar para o Rabbit MQL.
+
+67
+00:09:40.480 --> 00:09:46.480
+Nessa abordagem, você tem esse problema. E aí, o que o transactional outbox diz?
+
+68
+00:09:46.480 --> 00:09:53.480
+O transactional outbox, basicamente, são duas abordagens. A primeira é essa,
+
+69
+00:09:53.480 --> 00:10:08.480
+onde, ao invés de você persistir a informação, ao invés de você persistir e enviar para o Rabbit a informação,
+
+70
+00:10:08.480 --> 00:10:22.480
+na verdade, vão ser dois inserts. Vai ser o insert na sua tabela principal, por exemplo.
+
+71
+00:10:23.480 --> 00:10:41.480
+Insert accounts, depois insert events, aí vai inserir o evento, que é o que a gente implementou, e aí depois tem o commit.
+
+72
+00:10:41.480 --> 00:10:50.480
+Ou seja, não tem integração alguma com um sistema externo que não seja o nosso banco de dados,
+
+73
+00:10:50.480 --> 00:10:57.480
+que é o único transactional aqui. Então, transaction1. E aí, o que acontece?
+
+74
+00:10:57.480 --> 00:11:02.480
+Depois que terminar essa transação, a gente vai ter informação no banco, mas a gente não vai ter informação no sistema de mensageria.
+
+75
+00:11:02.480 --> 00:11:09.480
+Então, quais são as alternativas? As alternativas é ter um job aqui,
+
+76
+00:11:09.480 --> 00:11:25.480
+então a gente vai ter um job, um reloginho, que vai ficar chamando a nossa aplicação de tempos em tempos
+
+77
+00:11:25.480 --> 00:11:38.480
+para que ela faça uma busca no MySQL, na sua base de dados, e poste para o BigQ, para o RabbitMQ.
+
+78
+00:11:38.480 --> 00:11:54.480
+Então, basicamente, aqui vai ser um select all events where processed="false", e aí pode ter até uma data,
+
+79
+00:11:54.480 --> 00:11:58.480
+para não ter que ficar fazendo uma query o tempo inteiro. Enfim, aqui tem que ver qual é a melhor forma,
+
+80
+00:11:58.480 --> 00:12:08.480
+com skip for update, com for update mais skip locked. Enfim, vou até colocar um barra barra aqui,
+
+81
+00:12:08.480 --> 00:12:19.480
+skip locked for update. Tem que ver qual é a melhor forma, a forma mais performante de fazer esse mecanismo de job,
+
+82
+00:12:19.480 --> 00:12:32.480
+mas é um mecanismo, e isso aqui, esse job nessa app, é o que a gente chama de relay, que é como se fosse esse cara aqui,
+
+83
+00:12:32.480 --> 00:12:38.480
+que é o que vai ali nessa tabela, e vai publicar no broker. Então, essa é o transactional outbox convencional.
+
+84
+00:12:38.480 --> 00:12:43.480
+Mas como que é o transactional outbox que a gente vai fazer? A gente vai fazer um pouco diferente.
+
+85
+00:12:43.480 --> 00:12:59.480
+Deixa eu até trazer para baixo isso aqui, e essa é a abordagem 4, transactional outbox com job.
+
+86
+00:12:59.480 --> 00:13:09.480
+A gente vai fazer uma abordagem diferente, que é o mesmo transactional outbox, mas um pouquinho mais inteligente,
+
+87
+00:13:09.480 --> 00:13:21.480
+e claro, um pouquinho mais caro, mais complexo. Então, com cdc, que é change data capture, que a gente já conhece,
+
+88
+00:13:21.480 --> 00:13:27.480
+que a gente já está usando, inclusive. Então, a gente vai usar esse mesmo mecanismo. Então, o que acontece aqui?
+
+89
+00:13:27.480 --> 00:13:37.480
+Depois que a mensagem é persistida, a gente tem um componente, que a gente vai chamar aqui de Kafka Connect,
+
+90
+00:13:37.480 --> 00:13:55.480
+com o Debian, que vai ficar lendo o binlog do MySQL e enviando para um Kafka,
+
+91
+00:13:55.480 --> 00:14:19.480
+Opa, cadê? A gente usou esse cara aqui. Então, a gente tem um componente extra mais aqui, que é um Kafka, que vai notificar a nossa aplicação.
+
+92
+00:14:19.480 --> 00:14:30.480
+Então, admin app, pode deixar como relay também, acaba sendo um relay, que a gente vai buscar aquele evento que foi sensibilizado.
+
+93
+00:14:30.480 --> 00:14:50.480
+Então, select all from events where id igual a x, que é o id que veio do Kafka aqui. E aí a gente vai pegar esse cara e processar da melhor maneira
+
+94
+00:14:50.480 --> 00:14:58.480
+e redirecionar para o broker de mensagem que a gente quiser, pode ser mais de um, pode fazer outras coisas, enfim, a gente pode fazer o que quiser aqui.
+
+95
+00:14:58.480 --> 00:15:08.480
+Então, no caso, a gente já adiciona um componente a mais, o Debian, ele não precisa ser necessariamente no Kafka Connect, a gente pode subir uma aplicação com o Debian, fazendo esse papel
+
+96
+00:15:08.480 --> 00:15:15.480
+e mandando para a nossa aplicação, ou mandando para um RabbitMQ, a gente não precisa ter dois brokers necessariamente. É que na nossa solução a gente já está usando os dois,
+
+97
+00:15:15.480 --> 00:15:29.480
+então vai acabar sendo os dois. Mas essa solução é bem smart e a gente não tem esse problema de compartilhamento de transações que a gente tem no admin.
+
+98
+00:15:29.480 --> 00:15:37.480
+Bacana? Toda essa volta para explicar o Transaction Outbox Pattern que a gente acabou implementando aqui e espero que você tenha percebido.
+
+99
+00:15:37.480 --> 00:15:46.480
+Então, é basicamente no repositório, aqui no account.dbc, a gente persiste o account... Cadê?
+
+100
+00:15:46.480 --> 00:15:56.480
+Até está meio ruim aqui, vou aproveitar que a gente já vai mexer. Não, depois eu mexo. Eu vou deixar essa aula só explicando o conceito do Transaction Outbox Pattern.
+
+101
+00:15:56.480 --> 00:16:09.480
+Na próxima aula a gente vai implementar uma melhoria, que é o que eu comentei no começo. Então, aqui a gente tem um transactional, que é basicamente a query para persistência do account
+
+102
+00:16:09.480 --> 00:16:22.480
+e as queries para persistência do evento. Então, aqui no SaveAll, ele não tem um transactional, mas ele vai herdar a transação que veio.
+
+103
+00:16:22.480 --> 00:16:30.480
+E aí a gente insere aqui esses eventos, ou seja, a gente consegue numa mesma transação persistir em duas tabelas diferentes e acabou por aí.
+
+104
+00:16:30.480 --> 00:16:40.480
+Então, esse é o conceito do Transaction Outbox e nos traz bastante segurança, mas é um pouquinho complexo que tem essa parte do job ou do Change Data Capture.
+
+105
+00:16:40.480 --> 00:16:54.480
+Legal? Então é isso, o conceito do Transaction Outbox está bem explicado. A gente fez essa implementação aqui, já temos os testes e no Transaction Outbox a gente armazena essas informações.
+
+106
+00:16:54.480 --> 00:17:05.480
+Então, qual é o ID do evento, que é um auto-intermento, é o APK da tabela, o Processed, ou seja, se aquele evento já foi processado ou não.
+
+107
+00:17:05.480 --> 00:17:15.480
+Então, no cenário aqui, se der algum problema para mandar para o RabbitMQ, está tudo bem, a gente vai retornar a erro e vai ficar retentando até que o RabbitMQ se estabeleça no ar de novo
+
+108
+00:17:15.480 --> 00:17:30.480
+E aí a gente envia essa mensagem corretamente, marque e faça o Update, aqui no caso, para Processed. Então, Update, Event, Processed igual a True, Error e tal.
+
+109
+00:17:30.480 --> 00:17:47.480
+Ou seja, a gente vai sempre atualizar esse cara para Processed, True e aqui até pode dizer Processed igual a False. Então, enfim, ou descarta pela Query, ou descarta pelo código, não vai fazer diferença aqui.
+
+110
+00:17:47.480 --> 00:17:53.480
+O importante é que depois tenha o Update e a gente marque como Processado para não processar duas vezes o mesmo cara.
+
+111
+00:17:54.480 --> 00:18:13.480
+Agregate ID, então qual agregado pertence a esse evento, qual o tipo do agregado que pertence a esse evento, qual é o tipo do evento para a gente poder depois desferalizar ele, igual a gente fez aqui no Domain Event, a gente está usando o tipo do evento.
+
+112
+00:18:13.480 --> 00:18:35.480
+A data que aconteceu esse evento e o Payload, o metadado desse evento, que é o que vai estar dentro do Domain Event, que depois a gente pode republicar, despachar esse evento inteiro para um sistema de mensageria, por exemplo.
+
+113
+00:18:35.480 --> 00:18:47.480
+A gente pode fazer o que a gente quiser aí. Bacana? Bacana. Então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

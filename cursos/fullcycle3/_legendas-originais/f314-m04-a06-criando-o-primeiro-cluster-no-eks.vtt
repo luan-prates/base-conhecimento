@@ -1,0 +1,1142 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.080
+Bom pessoal, nessa aula nós iremos finalmente criar o nosso primeiro cluster no EKS
+
+2
+00:00:04.080 --> 00:00:08.940
+utilizando aquela ferramenta que nós já instalamos na nossa máquina, o EKS CTL.
+
+3
+00:00:09.300 --> 00:00:15.140
+E para isso nós iremos utilizar o comando create cluster, então vamos digitar aqui no nosso terminal
+
+4
+00:00:15.140 --> 00:00:21.100
+eksctl create cluster e beleza, nós já temos aqui o comando para criação de um cluster,
+
+5
+00:00:21.460 --> 00:00:23.600
+claro com as configurações padrões.
+
+6
+00:00:25.660 --> 00:00:28.180
+Dessa forma nós teremos um cluster que terá um node group gerenciado
+
+7
+00:00:28.180 --> 00:00:29.960
+pelo próprio EKS, ou seja, nós não iremos
+
+8
+00:00:29.960 --> 00:00:32.220
+gerenciar esse node group,
+
+9
+00:00:32.320 --> 00:00:33.760
+será gerenciado pelo próprio EKS.
+
+10
+00:00:34.020 --> 00:00:36.000
+Com isso, nós teremos um auto-scaling
+
+11
+00:00:36.000 --> 00:00:38.120
+group e ali nós teremos duas
+
+12
+00:00:38.120 --> 00:00:40.160
+instâncias do tipo M5 large,
+
+13
+00:00:40.300 --> 00:00:45.340
+porque essas são as configurações padrões quando nós não sobrescrevemos.
+
+14
+00:00:45.840 --> 00:00:48.420
+E é claro que essa instância é uma instância, como o próprio nome já sugere,
+
+15
+00:00:48.480 --> 00:00:52.060
+uma instância bem parruda e bem cara, evidentemente.
+
+16
+00:00:52.220 --> 00:00:57.500
+Então, para o nosso teste, nós queremos sobrescrever algumas dessas configurações,
+
+17
+00:00:57.640 --> 00:00:58.940
+alguns desses argumentos.
+
+18
+00:00:59.380 --> 00:01:02.360
+Nós temos duas formas para sobrescrever esses argumentos.
+
+19
+00:01:02.440 --> 00:01:08.040
+Nós podemos passar em line line nesse próprio comando, ou então nós podemos passar um arquivo de configuração
+
+20
+00:01:08.040 --> 00:01:12.200
+com toda a definição do nosso cluster, tá? Bom, se nós
+
+21
+00:01:12.200 --> 00:01:15.660
+fôssemos criar o nosso cluster utilizando esses argumentos em line,
+
+22
+00:01:16.020 --> 00:01:19.780
+nós teríamos algo do tipo. Primeiro, o nome do nosso cluster,
+
+23
+00:01:19.900 --> 00:01:25.340
+podemos colocar aqui um nome qualquer, eu vou colocar Hello Cluster. Nós podemos especificar a versão do Kubernetes, tá?
+
+24
+00:01:25.920 --> 00:01:31.300
+Nós podemos colocar aqui 1.29, uma versão qualquer que esteja suportada ali pelo EKS.
+
+25
+00:01:32.220 --> 00:01:35.060
+Nós podemos então especificar Node Type.
+
+26
+00:01:35.560 --> 00:01:41.340
+Então eu não quero mais uma M5 large, eu quero uma T3 micro dentro do meu Node Group.
+
+27
+00:01:41.340 --> 00:01:45.820
+E nós podemos também especificar aqui nodes
+
+28
+00:01:45.820 --> 00:01:48.000
+e podemos passar uma quantidade arbitrária
+
+29
+00:01:48.000 --> 00:01:49.640
+aqui de nodes que serão
+
+30
+00:01:49.640 --> 00:01:51.960
+criados, melhor dizendo,
+
+31
+00:01:52.100 --> 00:01:53.600
+inicialmente no nosso cluster.
+
+32
+00:01:53.740 --> 00:01:55.140
+Posso colocar aqui, por exemplo,
+
+33
+00:01:55.780 --> 00:01:57.800
+2. Ou então, eu posso
+
+34
+00:01:57.800 --> 00:01:59.060
+especificar aqui manage
+
+35
+00:01:59.060 --> 00:02:01.720
+igual a false. E dessa
+
+36
+00:02:01.720 --> 00:02:03.820
+forma o EKS não vai gerenciar
+
+37
+00:02:03.820 --> 00:02:05.120
+o nosso NodeGroup. Nós que vamos ter vai gerenciar o nosso node group,
+
+38
+00:02:05.560 --> 00:02:09.400
+nós que vamos ter que gerenciar esse node group, porém ele já vai criar um outro aquele group,
+
+39
+00:02:09.400 --> 00:02:14.880
+e já vai registrar aqui dois nós do tipo T3 micro no nosso cluster,
+
+40
+00:02:15.000 --> 00:02:18.240
+então ele já faz esse trabalho inicial para nós.
+
+41
+00:02:18.720 --> 00:02:24.760
+Evidentemente nós poderíamos também aqui criar um profile Fargate,
+
+42
+00:02:24.920 --> 00:02:26.000
+então ao invés de nós trabalharmos com esse 2, nós podemos especificar profile Fargate, então ao invés de nós trabalharmos
+
+43
+00:02:26.000 --> 00:02:28.280
+com EC2, nós podemos especificar aqui Fargate
+
+44
+00:02:28.280 --> 00:02:29.920
+simplesmente ele já vai criar
+
+45
+00:02:29.920 --> 00:02:31.880
+um profile do Fargate, nós vamos
+
+46
+00:02:31.880 --> 00:02:33.720
+entender um pouco mais o que seria
+
+47
+00:02:33.720 --> 00:02:35.340
+esse profile adiante, mas
+
+48
+00:02:35.340 --> 00:02:37.880
+utilizando essa flag Fargate, nós já não
+
+49
+00:02:37.880 --> 00:02:40.320
+vamos trabalhar com Node Groups
+
+50
+00:02:40.320 --> 00:02:41.840
+lá no EC2, nós vamos
+
+51
+00:02:41.840 --> 00:02:43.740
+trabalhar com Fargate, beleza?
+
+52
+00:02:44.380 --> 00:02:46.540
+Bom, mas como você pode ver aqui,
+
+53
+00:02:46.960 --> 00:02:50.060
+existe muita abstração dentro desse comando create cluster, tá?
+
+54
+00:02:50.920 --> 00:02:53.520
+Nós não falamos sobre isso, mas ele vai criar aqui,
+
+55
+00:02:53.960 --> 00:02:55.380
+quando nós rodarmos esse comando,
+
+56
+00:02:56.200 --> 00:02:59.360
+uma VPC, uma VPC específica para o nosso cluster,
+
+57
+00:02:59.740 --> 00:03:02.980
+ele vai criar também subnets na nossa região,
+
+58
+00:03:03.120 --> 00:03:05.780
+dentro de cada AZ, ele vai criar uma subnet privada e uma sub região, dentro de cada AZ, ele vai criar uma subnet
+
+59
+00:03:05.780 --> 00:03:07.880
+privada e uma subnet pública dentro de
+
+60
+00:03:07.880 --> 00:03:10.120
+cada AZ, ele vai criar security groups,
+
+61
+00:03:10.200 --> 00:03:11.600
+ele vai criar internet gateway,
+
+62
+00:03:12.100 --> 00:03:13.600
+ele vai criar também
+
+63
+00:03:13.600 --> 00:03:15.960
+route tables, enfim, ele vai criar
+
+64
+00:03:15.960 --> 00:03:17.900
+vários recursos que são
+
+65
+00:03:17.900 --> 00:03:19.740
+necessários aqui para o nosso cluster,
+
+66
+00:03:19.920 --> 00:03:22.060
+mas muitos deles a gente
+
+67
+00:03:22.060 --> 00:03:24.100
+consegue sobrescrever,
+
+68
+00:03:24.220 --> 00:03:29.020
+muitas dessas configurações, desse comportamento padrão, a gente consegue sobrescrever, muitas dessas configurações, desse comportamento padrão, a gente consegue sobrescrever.
+
+69
+00:03:29.120 --> 00:03:37.720
+Porém é muito complicado nós fazermos isso aqui por linha de comando e é por isso que é recomendado nós sempre criarmos aqui o nosso cluster utilizando arquivos de configuração.
+
+70
+00:03:38.020 --> 00:03:45.640
+Então para isso nós vamos especificar aqui somente traço F e vamos passar o nome do nosso arquivo de configuração, por exemplo
+
+71
+00:03:45.640 --> 00:03:47.960
+cluster.eml, tá?
+
+72
+00:03:48.620 --> 00:03:50.040
+Bom, nós não temos esse arquivo aqui
+
+73
+00:03:50.040 --> 00:03:52.020
+ainda, mas nós podemos criar esse arquivo, então
+
+74
+00:03:52.020 --> 00:03:55.120
+vamos aqui colocar um cluster.eml
+
+75
+00:03:55.120 --> 00:03:56.460
+aqui no nosso
+
+76
+00:03:56.460 --> 00:03:58.160
+diretório e agora
+
+77
+00:03:58.160 --> 00:04:00.220
+nós vamos especificar o seguinte, primeiro
+
+78
+00:04:00.220 --> 00:04:02.160
+nós precisamos passar aqui o API version
+
+79
+00:04:02.160 --> 00:04:04.400
+e o kind, caso você esteja habituado
+
+80
+00:04:04.400 --> 00:04:08.580
+aí com o Kubernetes, essa sintaxe aqui não lhe é estranha, né?
+
+81
+00:04:08.580 --> 00:04:15.580
+Então nós temos aqui o nosso API version e o nosso cluster config como sendo o tipo aqui deste arquivo de configuração.
+
+82
+00:04:16.680 --> 00:04:19.200
+Beleza, agora nós precisamos informar aqui alguns metadata.
+
+83
+00:04:19.880 --> 00:04:24.020
+Nós vamos precisar informar primeiro o nome do nosso cluster.
+
+84
+00:04:24.220 --> 00:04:26.420
+Vou colocar aqui hello cluster tá
+
+85
+00:04:26.420 --> 00:04:33.080
+nós vamos colocar aqui a nossa região onde nós desejamos criar este cluster eu vou especificar
+
+86
+00:04:33.080 --> 00:04:38.000
+o s e este dois e nós vamos especificar também a versão do kubernetes que nós vamos utilizar
+
+87
+00:04:38.000 --> 00:04:45.520
+o nosso caso eu vou colocar aqui 1.29 beleza então temos aqui já as informações de meta
+
+88
+00:04:45.520 --> 00:04:47.680
+do nosso cluster e agora nós vamos
+
+89
+00:04:47.680 --> 00:04:49.800
+para a parte mais importante que é a definição
+
+90
+00:04:49.800 --> 00:04:51.860
+dos nossos Node Groups.
+
+91
+00:04:52.200 --> 00:04:53.680
+E utilizando aqui o arquivo de configurações
+
+92
+00:04:53.680 --> 00:04:56.020
+é muito fácil nós criarmos vários Node Groups
+
+93
+00:04:56.020 --> 00:04:57.740
+dentro de um único cluster, tá?
+
+94
+00:04:58.060 --> 00:04:59.600
+Então nós podemos especificar aqui
+
+95
+00:04:59.600 --> 00:05:01.340
+Node Groups, beleza?
+
+96
+00:05:01.860 --> 00:05:03.500
+E nós vamos especificar aqui o nosso primeiro
+
+97
+00:05:03.500 --> 00:05:05.620
+Node Group e eu vou dar um nome aqui
+
+98
+00:05:05.620 --> 00:05:08.280
+de self-managed, porque nós iremos
+
+99
+00:05:08.280 --> 00:05:10.260
+gerenciar esse node group
+
+100
+00:05:10.260 --> 00:05:12.380
+e não vamos deixar isso para o EKS
+
+101
+00:05:12.380 --> 00:05:14.520
+esse nome aqui é um nome arbitrário
+
+102
+00:05:14.520 --> 00:05:16.200
+ele não vai ler
+
+103
+00:05:16.200 --> 00:05:17.840
+esse nome aqui e entender que esse
+
+104
+00:05:17.840 --> 00:05:20.080
+node group precisa ser
+
+105
+00:05:20.080 --> 00:05:21.940
+self-managed, não, na verdade
+
+106
+00:05:21.940 --> 00:05:23.860
+todos os nós que nós criamos
+
+107
+00:05:23.860 --> 00:05:26.040
+abaixo dessa aqui, node groups serão self-managed? Não. Na verdade todos os nós que nós criamos abaixo dessa aqui, node groups
+
+108
+00:05:26.040 --> 00:05:28.160
+serão self-managed,
+
+109
+00:05:28.340 --> 00:05:29.840
+tá? Não serão gerenciados pelo
+
+110
+00:05:29.840 --> 00:05:31.840
+EKS. Eu vou colocar aqui dessa
+
+111
+00:05:31.840 --> 00:05:33.740
+forma simplesmente pra nós identificarmos, tá?
+
+112
+00:05:33.780 --> 00:05:36.020
+Porque depois nós criaremos um
+
+113
+00:05:36.020 --> 00:05:37.700
+node group gerenciado e criaremos também um
+
+114
+00:05:37.700 --> 00:05:39.200
+profile Fargate, beleza?
+
+115
+00:05:39.680 --> 00:05:41.100
+Então temos aqui o nosso name,
+
+116
+00:05:41.800 --> 00:05:43.420
+teremos o nosso instance type,
+
+117
+00:05:43.940 --> 00:05:46.040
+nós vamos colocar aqui novamente t3
+
+118
+00:05:46.040 --> 00:05:47.680
+micro, beleza
+
+119
+00:05:47.680 --> 00:05:50.100
+e aqui nós podemos
+
+120
+00:05:50.100 --> 00:05:52.140
+colocar o nosso desired capacity
+
+121
+00:05:52.140 --> 00:05:54.200
+então nós podemos colocar aqui que nós
+
+122
+00:05:54.200 --> 00:05:56.080
+queremos inicialmente
+
+123
+00:05:56.080 --> 00:05:58.140
+uma instância, um nó dentro
+
+124
+00:05:58.140 --> 00:05:59.580
+do nosso node group
+
+125
+00:05:59.580 --> 00:06:02.120
+nós temos várias outras configurações que
+
+126
+00:06:02.120 --> 00:06:04.480
+nós podemos colocar aqui, mas pra simplificar
+
+127
+00:06:04.480 --> 00:06:06.040
+eu vou deixar dessa forma.
+
+128
+00:06:06.540 --> 00:06:08.600
+Agora nós iremos criar um nó gerenciado, tá?
+
+129
+00:06:08.680 --> 00:06:14.140
+Como eu já disse, esse daqui não é um nó gerenciado, esse daqui será um nó que nós mesmos temos que gerenciar.
+
+130
+00:06:14.140 --> 00:06:25.680
+Agora para criar um nó que o EKS gerencia, nós utilizamos aqui, manage node groups e podemos passar quantos nós, a definição de quantos nós, nós desejamos aqui dentro, tá?
+
+131
+00:06:26.120 --> 00:06:31.140
+Nós teremos aqui, então, um Manage, vai ser o nome que eu escolhi simplesmente para diferenciar novamente.
+
+132
+00:06:31.860 --> 00:06:36.220
+Nós podemos passar aqui em Instastype e Desired Capacity.
+
+133
+00:06:36.220 --> 00:06:41.260
+E da mesma forma como nós temos aqui o Create Cluster, né, através de linha de comando,
+
+134
+00:06:41.820 --> 00:06:45.140
+nós temos também a utilizar o arquivo YAML,
+
+135
+00:06:45.140 --> 00:06:49.060
+o arquivo de configurações, que mesmo nos nós gerenciados,
+
+136
+00:06:49.500 --> 00:06:55.460
+ele já, nos nós self-managed, ele já cria o auto-scaling para nós.
+
+137
+00:06:55.640 --> 00:06:58.740
+Eu esqueci de mencionar isso, mas aqui, especificando Node Groups,
+
+138
+00:06:58.740 --> 00:07:03.400
+ele já vai criar um auto-scaling group e também já vai colocar as nossas instâncias lá,
+
+139
+00:07:05.900 --> 00:07:05.940
+mesmo que nós mesmos tenhamos que gerenciar, tá?
+
+140
+00:07:07.900 --> 00:07:09.980
+Mas ele dá, ele cria essa configuração inicial pra nós. Agora aqui
+
+141
+00:07:09.980 --> 00:07:11.960
+dentro do manage node groups, ele
+
+142
+00:07:11.960 --> 00:07:13.860
+também cria um auto-scaling group, porém ele que
+
+143
+00:07:13.860 --> 00:07:15.940
+gerencia e nós podemos passar aqui
+
+144
+00:07:15.940 --> 00:07:17.380
+por exemplo, o max-size, tá?
+
+145
+00:07:17.840 --> 00:07:19.620
+Nós podemos passar min-size, max-size
+
+146
+00:07:19.620 --> 00:07:26.260
+e eu como exemplo vou especificar aqui somente max-size. Mas, provavelmente agora já vem a dúvida, né?
+
+147
+00:07:26.840 --> 00:07:31.420
+Quando nós estivermos fazendo o deploy da nossa aplicação, dos nossos pods,
+
+148
+00:07:31.980 --> 00:07:36.340
+como o Kubernetes vai saber em qual desses node groups ele vai criar esses containers?
+
+149
+00:07:36.780 --> 00:07:40.700
+Bom, nós podemos fazer isso através de labels, né?
+
+150
+00:07:40.700 --> 00:07:43.600
+Nós podemos colocar labels nesses node groups,
+
+151
+00:07:43.600 --> 00:07:45.880
+e aí no momento de nós fazermos o deploy
+
+152
+00:07:45.880 --> 00:07:48.240
+nós colocamos um node selector
+
+153
+00:07:48.240 --> 00:07:49.980
+e a partir desse node selector
+
+154
+00:07:49.980 --> 00:07:51.920
+o Kubernetes sabe em qual
+
+155
+00:07:51.920 --> 00:07:53.840
+desses node groups ele deve
+
+156
+00:07:53.840 --> 00:07:55.180
+fazer o deploy daquele
+
+157
+00:07:55.180 --> 00:07:57.200
+deployment, daquele
+
+158
+00:07:57.200 --> 00:07:59.180
+container, daqueles pods
+
+159
+00:07:59.180 --> 00:08:01.740
+nós teremos então aqui para diferenciar
+
+160
+00:08:01.740 --> 00:08:03.700
+labels, então vou colocar aqui labels
+
+161
+00:08:03.700 --> 00:08:07.300
+e a primeira label será self-managed.
+
+162
+00:08:07.300 --> 00:08:17.580
+Então quando nós quisermos subir os nossos pods dentro desse Node Group, basta nós colocarmos aqui o Node Selector lá no nosso deployment como sendo self-managed.
+
+163
+00:08:18.040 --> 00:08:24.600
+Além disso, eu vou colocar aqui um environment igual a dev também, simplesmente para mostrar em qual ambiente nós estamos.
+
+164
+00:08:22.020 --> 00:08:23.960
+environment igual a dev também, simplesmente para mostrar em qual ambiente
+
+165
+00:08:23.960 --> 00:08:26.040
+nós estamos, tá? Então, quando nós
+
+166
+00:08:26.040 --> 00:08:27.960
+estivermos falando do ambiente de desenvolvimento, nós
+
+167
+00:08:27.960 --> 00:08:30.300
+queremos utilizar esse NodeGroup específico.
+
+168
+00:08:30.800 --> 00:08:31.860
+Nós vamos copiar essas
+
+169
+00:08:31.860 --> 00:08:33.940
+configurações para o nosso manage, porém
+
+170
+00:08:33.940 --> 00:08:35.600
+aqui o nosso title agora vai ser diferente
+
+171
+00:08:35.600 --> 00:08:37.700
+e o environment também será aqui
+
+172
+00:08:37.700 --> 00:08:39.940
+para prod, tá? Neste exemplo.
+
+173
+00:08:40.540 --> 00:08:41.840
+E beleza, já vimos como criar
+
+174
+00:08:41.840 --> 00:08:44.020
+dois NodeGroups, né? Como
+
+175
+00:08:44.020 --> 00:08:48.060
+definir dois Node Groups no nosso arquivo de configurações.
+
+176
+00:08:48.560 --> 00:08:53.780
+Um deles Managed, ou melhor dizendo, um deles Self-Managed e o outro aqui como sendo Managed.
+
+177
+00:08:54.300 --> 00:08:57.480
+E agora nós teremos os nossos Fargate Profiles.
+
+178
+00:08:57.760 --> 00:09:02.620
+Então nós vamos colocar aqui Fargate Profiles.
+
+179
+00:09:03.180 --> 00:09:05.680
+Nós podemos informar também quantos profiles
+
+180
+00:09:05.680 --> 00:09:06.660
+Nós desejamos
+
+181
+00:09:06.660 --> 00:09:09.040
+Eu vou colocar aqui o nome desse como sendo
+
+182
+00:09:09.040 --> 00:09:11.820
+FpDefault
+
+183
+00:09:11.820 --> 00:09:12.840
+Deixa eu verificar aqui
+
+184
+00:09:12.840 --> 00:09:13.960
+FpDefault, isso
+
+185
+00:09:13.960 --> 00:09:16.280
+Pode ser qualquer nome, tá
+
+186
+00:09:16.280 --> 00:09:18.640
+E aqui eu vou colocar algo que é bem interessante
+
+187
+00:09:18.640 --> 00:09:20.840
+Que é o Selectors, então da mesma forma como nós temos
+
+188
+00:09:20.840 --> 00:09:22.880
+As labels aqui, nós teremos
+
+189
+00:09:22.880 --> 00:09:24.900
+Os Selectors, e aqui nós podemos definir
+
+190
+00:09:24.900 --> 00:09:25.840
+Namespaces, tá?
+
+191
+00:09:26.420 --> 00:09:29.440
+Então, nós podemos colocar aqui namespace default.
+
+192
+00:09:29.960 --> 00:09:35.080
+Isso significa que sempre que nós estivermos subindo ou definindo ali os nossos pods
+
+193
+00:09:35.080 --> 00:09:41.020
+dentro da namespace default, esses pods serão criados nesse profile específico, tá?
+
+194
+00:09:41.140 --> 00:09:44.920
+Indica que esses pods serão criados ali no Fargate.
+
+195
+00:09:44.920 --> 00:09:45.240
+E podemos colocar também várias namespaces, na verdade. profil específico, indica que esses pods serão criados ali no Fargate.
+
+196
+00:09:49.040 --> 00:09:56.180
+E podemos colocar também várias namespaces, na verdade, eu posso colocar aqui também CubeSystem, por exemplo, CubeSystem, e todas essas pods, todos esses pods estarão dentro
+
+197
+00:09:56.180 --> 00:09:56.860
+do Fargate.
+
+198
+00:09:57.240 --> 00:10:01.260
+Não só isso, mas eu posso também definir outros profiles, então eu posso colocar aqui
+
+199
+00:10:01.260 --> 00:10:05.880
+name, colocar um profile de dev, e eu posso definir aqui selectors diferentes, eu posso colocar aqui name, colocar um profile de dev e eu posso
+
+200
+00:10:05.880 --> 00:10:07.980
+definir aqui selectors diferentes
+
+201
+00:10:07.980 --> 00:10:09.800
+eu posso colocar aqui inclusive
+
+202
+00:10:09.800 --> 00:10:11.960
+o selector dev
+
+203
+00:10:11.960 --> 00:10:13.580
+por exemplo, a namespace
+
+204
+00:10:13.580 --> 00:10:15.860
+dev, como você pode observar
+
+205
+00:10:15.860 --> 00:10:18.080
+nós podemos customizar então a criação
+
+206
+00:10:18.080 --> 00:10:19.940
+do nosso cluster especificando
+
+207
+00:10:19.940 --> 00:10:21.400
+todos os nossos node groups
+
+208
+00:10:21.400 --> 00:10:23.680
+com várias configurações diferentes
+
+209
+00:10:23.680 --> 00:10:25.920
+é claro que eu não decorei tudo isso, né?
+
+210
+00:10:25.920 --> 00:10:27.840
+Eu não decorei toda essa sintaxe
+
+211
+00:10:27.840 --> 00:10:30.020
+e é claro que eu consultei a documentação.
+
+212
+00:10:30.120 --> 00:10:31.980
+Nós podemos vir aqui até
+
+213
+00:10:31.980 --> 00:10:34.080
+a documentação do EKS CTL.
+
+214
+00:10:34.640 --> 00:10:36.200
+Nós temos aqui todas as informações
+
+215
+00:10:36.200 --> 00:10:38.280
+de criação e gerenciamento de clusters,
+
+216
+00:10:38.800 --> 00:10:40.020
+porém o que eu achei bem interessante
+
+217
+00:10:40.020 --> 00:10:42.280
+foi que nós temos aqui um example configs.
+
+218
+00:10:46.160 --> 00:10:49.420
+Quando nós clicamos aqui, nós somos direcionados para o GitHub e nós temos vários exemplos de criação de cluster, tá?
+
+219
+00:10:49.460 --> 00:10:52.020
+Então, nós temos aqui um cluster bem simples.
+
+220
+00:10:52.600 --> 00:10:55.760
+Ele cria aqui um node group, um node group self-managed
+
+221
+00:10:55.760 --> 00:10:58.040
+e ele cria aqui também o CloudWatch.
+
+222
+00:10:58.200 --> 00:11:01.500
+Então, ele pode criar aqui vários outros recursos adicionais.
+
+223
+00:11:01.500 --> 00:11:07.860
+Além disso, nós podemos aqui navegar aqui até outros exemplos tá deixa eu
+
+224
+00:11:07.860 --> 00:11:13.880
+verificar aqui que seu seu diminuir um pouco o zoom vai melhorar a navegação bom eu tenho aqui
+
+225
+00:11:13.880 --> 00:11:19.520
+então a customização da VPC eu posso passar aqui uma vez e sentam como cider um ceder bloco
+
+226
+00:11:19.520 --> 00:11:27.280
+específico eu posso configurar aqui a auto-alocação de IPv6, enfim, tem várias configurações aqui relacionadas a VPC.
+
+227
+00:11:27.780 --> 00:11:35.820
+Temos aqui a criação de dois Node Groups, temos aqui a criação de um cluster utilizando uma VPC que já existe,
+
+228
+00:11:35.920 --> 00:11:42.800
+então isso vai ser aí provavelmente algo bem comum, você já tem uma VPC, já tem aplicações utilizando aquela VPC,
+
+229
+00:11:42.940 --> 00:11:48.940
+aquela subnet, você simplesmente quer colocar aquele cluster naquelas subnets já existentes, tá?
+
+230
+00:11:49.100 --> 00:11:55.040
+Para isso, basta você especificar o ID da sua VPC e das suas subnets.
+
+231
+00:11:55.540 --> 00:11:57.460
+Vamos verificar aqui mais alguns exemplos.
+
+232
+00:11:57.940 --> 00:12:01.320
+Nós temos aqui alguns Node Groups bem mais avançados, né?
+
+233
+00:12:01.340 --> 00:12:06.380
+Nós especificamos aqui o minS, o max size volume size, volume type
+
+234
+00:12:06.380 --> 00:12:08.060
+nós especificamos uma AMI
+
+235
+00:12:08.060 --> 00:12:08.900
+customizada
+
+236
+00:12:08.900 --> 00:12:11.700
+nós temos aqui as nossas labels
+
+237
+00:12:11.700 --> 00:12:14.060
+nós temos configurações de permissionamento
+
+238
+00:12:14.060 --> 00:12:15.000
+de IAM
+
+239
+00:12:15.000 --> 00:12:17.840
+ele cria aqui de novo um outro
+
+240
+00:12:17.840 --> 00:12:19.960
+node group com um node group
+
+241
+00:12:19.960 --> 00:12:22.100
+com uma label específica
+
+242
+00:12:22.100 --> 00:12:23.000
+com
+
+243
+00:12:23.000 --> 00:12:25.740
+target group já existente,
+
+244
+00:12:25.880 --> 00:12:30.280
+então ele está especificando aqui um target group que ele já criou anteriormente,
+
+245
+00:12:31.020 --> 00:12:35.520
+enfim, temos várias customizações aqui para os nossos exemplos, tá?
+
+246
+00:12:35.540 --> 00:12:41.620
+Para nós finalizarmos, nós vamos aqui só dar uma olhada primeiro em manage nodes, tá?
+
+247
+00:12:41.640 --> 00:12:45.020
+Porque até agora esses exemplos eram exemplos de self-manage.
+
+248
+00:12:51.700 --> 00:12:51.840
+Então ele cria aqui um manage node group e nós temos aqui várias configurações, várias customizações.
+
+249
+00:12:56.220 --> 00:13:02.020
+Então eu recomendo que quando você for criar os seus node groups, você dê uma olhada. Muito provavelmente o cenário que você tem aí na sua empresa, com certeza você vai conseguir aqui
+
+250
+00:13:02.020 --> 00:13:07.100
+criar o seu cluster de acordo com esse cenário, utilizando somente esses exemplos, tá?
+
+251
+00:13:07.620 --> 00:13:11.200
+E por fim, nós temos aqui a criação de Fargate Profile.
+
+252
+00:13:11.300 --> 00:13:15.500
+Inclusive, eu peguei aqui o nosso exemplo a partir deste arquivo de configuração.
+
+253
+00:13:16.220 --> 00:13:16.580
+Beleza?
+
+254
+00:13:17.040 --> 00:13:24.960
+Dessa forma, então, nós já temos aqui um exemplo de criação de cluster, mas é claro que nós ainda não executamos aqui o nosso comando create cluster, tá?
+
+255
+00:13:26.020 --> 00:13:27.920
+Então, nós faremos isso Para verificar se tudo está
+
+256
+00:13:27.920 --> 00:13:29.400
+Funcionando, vou dar um Enter aqui
+
+257
+00:13:29.400 --> 00:13:32.020
+Nós temos um erro aqui na conversão
+
+258
+00:13:33.140 --> 00:13:33.720
+Do
+
+259
+00:13:33.720 --> 00:13:35.380
+Nosso arquivo YAML
+
+260
+00:13:35.380 --> 00:13:38.100
+Provavelmente eu coloquei aqui alguma coisa
+
+261
+00:13:38.100 --> 00:13:39.960
+Incorreta, né? Disar de capacidade
+
+262
+00:13:39.960 --> 00:13:41.500
+Incess Type, Labels
+
+263
+00:13:41.500 --> 00:13:44.080
+Até agora aparentemente tudo certo
+
+264
+00:13:44.080 --> 00:13:48.900
+Max Size, Selectors.
+
+265
+00:13:50.120 --> 00:13:55.360
+Bom, ainda não consegui identificar aqui qual é o problema, eu vou pausar aqui a aula, a gravação da aula,
+
+266
+00:13:55.900 --> 00:14:01.020
+para mim conseguir identificar aqui onde eu coloquei alguma coisa errada e depois eu já volto para mostrar o problema, tá?
+
+267
+00:14:02.020 --> 00:14:06.080
+Bom, você deve ter observado que aqui na mensagem de erro nós temos a linha onde acontece o erro, tá? Bom, você deve ter observado que aqui na mensagem de erro, nós temos a
+
+268
+00:14:06.080 --> 00:14:08.100
+linha onde acontece o erro, tá? Eu não havia
+
+269
+00:14:08.100 --> 00:14:10.180
+visto que ele mostrou
+
+270
+00:14:10.180 --> 00:14:12.180
+aqui que a linha 31 é onde tem o problema,
+
+271
+00:14:12.560 --> 00:14:14.260
+então nós vamos corrigir aqui a linha 31,
+
+272
+00:14:14.440 --> 00:14:15.500
+é porque eu coloquei aqui
+
+273
+00:14:15.500 --> 00:14:18.020
+dois pontos no final do nosso
+
+274
+00:14:18.020 --> 00:14:19.940
+nome, tá? O que não é permitido, então deixa
+
+275
+00:14:19.940 --> 00:14:25.560
+eu voltar aqui, executar novamente o nosso comando e verificar se agora nós teremos algum erro. Aparentemente não,
+
+276
+00:14:26.020 --> 00:14:27.480
+ele já está então aqui
+
+277
+00:14:27.480 --> 00:14:30.080
+criando o nosso cluster
+
+278
+00:14:30.080 --> 00:14:31.980
+e a criação de um cluster na AWS demora
+
+279
+00:14:31.980 --> 00:14:34.080
+muito, tá? Então, quando eu fiz
+
+280
+00:14:34.080 --> 00:14:36.020
+o teste aqui, um exemplo com
+
+281
+00:14:36.020 --> 00:14:37.960
+essas mesmas configurações, demorou cerca
+
+282
+00:14:37.960 --> 00:14:39.940
+de 20 minutos pra ele criar
+
+283
+00:14:39.940 --> 00:14:42.300
+este cluster. E é por isso que nós vamos finalizar
+
+284
+00:14:42.300 --> 00:14:44.180
+essa aula por aqui. Na próxima aula
+
+285
+00:14:44.180 --> 00:14:50.000
+nós vamos
+

@@ -1,0 +1,194 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.120
+Bom pessoal, a gente vai falar um pouquinho de Kong API Gator, a gente vai relembrar alguns
+
+2
+00:00:06.120 --> 00:00:12.240
+conceitos importantes, esse é o módulo que vai tratar de Kong API Gator dentro do ecossistema
+
+3
+00:00:12.240 --> 00:00:18.680
+de Kubernetes, então a gente vai falar bastante de API Gator, mas antes é importante a gente
+
+4
+00:00:18.680 --> 00:00:24.280
+lembrar os principais conceitos do Kong, então quando a gente fala dos principais elementos
+
+5
+00:00:24.280 --> 00:00:28.920
+que a gente configura no Kong, que são objetos de manipulação do Kong, uma vez que configurados
+
+6
+00:00:28.920 --> 00:00:36.920
+o Kong consegue atuar, são esses os principais, as rotas, os services, os plugins, os consumers,
+
+7
+00:00:36.920 --> 00:00:42.000
+os upstreams e os targets, mas essa figura aqui ela mostra um pouco melhor de como são
+
+8
+00:00:42.000 --> 00:00:46.920
+esses elementos, como é que eles atuam, na verdade é a área de atuação de cada um,
+
+9
+00:00:46.920 --> 00:00:52.440
+então essa figura é importante para quando a gente pegar o objeto do Kong, lembrar do
+
+10
+00:00:52.440 --> 00:00:59.520
+objeto do Kong, fazer a relação com o que ele representa na nossa infraestrutura, no
+
+11
+00:00:59.520 --> 00:01:03.960
+nosso ecossistema, então vamos lá, então quando a gente fala de downstream, quando
+
+12
+00:01:03.960 --> 00:01:10.280
+a gente fala de clientes, do seu API Gator, do Kong API Gator, é o objeto que representa
+
+13
+00:01:10.280 --> 00:01:18.920
+isso no Kong, são os consumers, então toda vez que você vê consumers, tanto no arquivo
+
+14
+00:01:19.000 --> 00:01:25.280
+declarativo, tanto quanto no Kong ou quanto o API de consumers, você vai lembrar ali
+
+15
+00:01:25.280 --> 00:01:31.120
+que são pessoas ou sistemas que vão consumir suas APIs, então consumers está relacionado
+
+16
+00:01:31.120 --> 00:01:38.360
+ao consumo da sua API, já vindo um pouquinho mais para a direita aqui, a gente pode ver
+
+17
+00:01:38.360 --> 00:01:43.480
+a figura representada pelo proxy, que é o Kong API Gator aqui, e a gente vê dois principais
+
+18
+00:01:43.480 --> 00:01:47.960
+objetos do Kong, as rotas, então quando a gente fala das rotas, a gente está falando
+
+19
+00:01:47.960 --> 00:01:54.600
+lá do barra API, barra batch, com as configurações, timeout, hostnames, que a gente já viu nas
+
+20
+00:01:54.600 --> 00:01:59.800
+aulas anteriores, e os plugins, os plugins na verdade são os comportamentos que você
+
+21
+00:01:59.800 --> 00:02:04.920
+gostaria de colocar no seu proxy, por exemplo, eu gostaria de colocar características de
+
+22
+00:02:04.920 --> 00:02:09.480
+rate limit, eu vou colocar um plugin de rate limit, como a gente fez nas aulas anteriores,
+
+23
+00:02:09.480 --> 00:02:16.000
+então esses dois objetos aqui, rotas e plugins, na verdade eles atuam mais dentro do runtime
+
+24
+00:02:16.000 --> 00:02:23.040
+ali do Kong, dentro do runtime do Lua, como a gente viu, do OpenREST, então a gente coloca
+
+25
+00:02:23.040 --> 00:02:30.400
+código para executar aí dentro, então rotas e plugins lembre-se de comportamentos de proxy.
+
+26
+00:02:30.400 --> 00:02:35.520
+A outra mais para a direita aqui, o último da direita, a gente vai falar de upstream,
+
+27
+00:02:35.520 --> 00:02:41.000
+o upstream na realidade é uma abstração de back-end, de um endereço que o Kong vai
+
+28
+00:02:41.000 --> 00:02:47.120
+fazer o proxy, então, por exemplo, os objetos do Kong relacionados a essa característica
+
+29
+00:02:47.120 --> 00:02:53.720
+de objetos e endereços de rede, são os services, na verdade é uma abstração do seu back-end,
+
+30
+00:02:53.720 --> 00:02:58.040
+por exemplo, eu tenho o back-end de batch, e ele expõe uma API, então eu tenho um service
+
+31
+00:02:58.040 --> 00:03:07.640
+de batch para o Kong aqui, upstream, por exemplo, se você está trabalhando um sistema de DMS,
+
+32
+00:03:07.640 --> 00:03:15.800
+por exemplo, batch.api.com, então você define isso como upstream, e os targets, na real,
+
+33
+00:03:15.800 --> 00:03:23.360
+são os IPs que esse upstream pode ter, os endereços atingíveis desse upstream, então
+
+34
+00:03:23.360 --> 00:03:28.240
+a gente pode entender como upstream é uma abstração de rede para os targets, que de
+
+35
+00:03:28.240 --> 00:03:35.640
+fato é onde está a execução do processo, onde está a execução do seu sistema, lembrando
+
+36
+00:03:35.640 --> 00:03:41.080
+que, em geral, esses casos aqui de upstream e targets, você acaba usando mais quando
+
+37
+00:03:41.080 --> 00:03:46.200
+você está usando a ideia de máquinas virtuais, quando você não está em um ambiente mais
+
+38
+00:03:46.200 --> 00:03:51.320
+containerizado que prover isso, como por exemplo o Kubernetes, prover a abstração de serviços
+
+39
+00:03:51.320 --> 00:03:56.680
+para você, prover a abstração de rede para você, então, no caso que você estiver usando
+
+40
+00:03:56.680 --> 00:04:01.400
+máquinas virtuais, que você estiver usando bare metal, em geral você vai atuar com esses
+
+41
+00:04:01.480 --> 00:04:07.320
+upstream e targets aqui, para você criar a ideia de mapeamento da sua rede, então
+
+42
+00:04:07.320 --> 00:04:12.040
+quando a gente fala dos principais objetos do Kong, que a gente vai atuar, são os consumers,
+
+43
+00:04:12.040 --> 00:04:17.640
+as outras, os plugins, os serviços upstream e os targets, é bem importante relembrar
+
+44
+00:04:17.640 --> 00:04:24.920
+esse conteúdo, porque a gente vai falar deles durante o curso, desse módulo, a gente vai
+
+45
+00:04:25.240 --> 00:04:32.600
+usar esses elementos aqui, configurando, lembrando que agora a nossa vida está virada um pouquinho
+
+46
+00:04:32.600 --> 00:04:39.800
+para o ambiente Kubernetes, então a gente vai usar o Kong com APIs e com objetos do
+
+47
+00:04:39.800 --> 00:04:44.280
+Kubernetes, então é bem importante que daqui a pouco a gente vai ver como que a gente configura
+
+48
+00:04:44.280 --> 00:04:49.240
+cada um desses elementos dentro do Kubernetes, então até a próxima pessoal.
+

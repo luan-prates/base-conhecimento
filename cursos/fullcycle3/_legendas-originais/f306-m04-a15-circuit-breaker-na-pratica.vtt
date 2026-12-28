@@ -1,0 +1,534 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.600
+Olá pessoal, tudo bem? Agora a gente vai ver aí, na prática, como que a gente implementa
+
+2
+00:00:07.600 --> 00:00:13.480
+o Circuit Breaker e como que a gente consegue fazer com que o circuito se abra para que
+
+3
+00:00:13.480 --> 00:00:18.100
+a gente pare de mandar requisição para um cara que está totalmente baleado para evitar
+
+4
+00:00:18.100 --> 00:00:23.560
+maiores problemas, legal? Então vamos ver essa parada aí na prática.
+
+5
+00:00:23.560 --> 00:00:31.280
+Seguinte, no vídeo anterior a gente mandou 200 requisições, sendo que nesse caso deu
+
+6
+00:00:31.280 --> 00:00:40.600
+50 e 50 perfeito aqui. Sem requisições a gente teve código 200 e sem requisições
+
+7
+00:00:40.600 --> 00:00:48.240
+código 504. Então imagina o quanto que isso não atrapalhou nos nossos micro serviços.
+
+8
+00:00:48.240 --> 00:00:53.800
+Esse tipo de coisa, galera, é inadmissível no sistema. Você pode cair uma rede inteira
+
+9
+00:00:53.800 --> 00:00:59.000
+por conta desse tipo de situação que a gente acaba ficando. E é por isso que Circuit
+
+10
+00:00:59.000 --> 00:01:04.260
+Breaker é sempre bem-vindo nesse tipo de situação. Então você vai perceber que
+
+11
+00:01:04.260 --> 00:01:11.920
+eu criei um arquivo chamado circuitbreaker.yml e esse arquivo, Circuit Breaker, o que ele
+
+12
+00:01:11.920 --> 00:01:19.100
+é no final das contas? Ele é uma Destination Rule. É isso mesmo, galera. E nesse caso
+
+13
+00:01:19.100 --> 00:01:24.680
+a gente não precisa nem de Virtual Service, porque o Virtual Service escolhe para onde
+
+14
+00:01:24.680 --> 00:01:31.200
+ele vai rotear, mas o Destination Rule é aplicado na hora que aquela parada vai chegar
+
+15
+00:01:31.200 --> 00:01:38.200
+em determinado destino. E nesse caso a Destination Rule vai definir qual pode, no final das contas,
+
+16
+00:01:38.280 --> 00:01:43.840
+vai encaminhar o tráfego aqui pra gente. E nesse caso a gente não quer mandar tráfego
+
+17
+00:01:43.840 --> 00:01:48.800
+para um pode que está com problema. Então eu criei aqui uma Destination Rule, o nome
+
+18
+00:01:48.800 --> 00:01:55.800
+dela é Circuit Breaker, a ServiceX. Aqui é o host dela. Isso aqui, pessoal, é o host
+
+19
+00:01:56.120 --> 00:02:03.120
+completo dentro de um cluster Kubernetes, que é o ServiceX.default, que é o namespace.service.cluster.local.
+
+20
+00:02:04.120 --> 00:02:09.240
+E isso aqui a gente consegue ter o caminho completo. Se eu colocar apenas assim, também
+
+21
+00:02:09.240 --> 00:02:13.680
+vai funcionar, porque ele vai encontrar no próprio namespace um ServiceX. Mas eu vou
+
+22
+00:02:13.680 --> 00:02:17.560
+deixar aqui para deixar um desse jeito, um outro do outro, somente para você lembrar
+
+23
+00:02:17.560 --> 00:02:23.240
+que tem essa parada. E o que você já se acostumou em vídeos nossos anteriores é
+
+24
+00:02:23.240 --> 00:02:29.880
+que a gente trabalhou com políticas de tráfego. A gente trabalhou com false injection, a gente
+
+25
+00:02:29.880 --> 00:02:34.280
+trabalhou com políticas de tráfego para load balancer, o tipo de load balancer, e
+
+26
+00:02:34.280 --> 00:02:41.000
+aqui a gente vai trabalhar com uma outra política de tráfego, que é a famosa Outlier Detection,
+
+27
+00:02:41.000 --> 00:02:47.280
+que no final das contas é o Circuit Breaker. Legal? Então como é que funciona essa política
+
+28
+00:02:47.280 --> 00:02:53.880
+de tráfego que a gente tem aqui? Aqui a gente coloca as configurações do nosso Circuit
+
+29
+00:02:53.880 --> 00:03:00.800
+Breaker. Um ponto importante para você se ligar. Nós temos alguns parâmetros bem interessantes.
+
+30
+00:03:00.800 --> 00:03:09.200
+Um parâmetro aqui é o consecutivo 500, 500 não, 5XX errors. O que isso significa? Ele
+
+31
+00:03:09.200 --> 00:03:20.960
+está falando o seguinte, olha, esse circuito vai se abrir caso aconteça 20 erros consecutivos
+
+32
+00:03:20.960 --> 00:03:29.680
+do tipo 5, pode ser 500, pode ser 501, 502, 503 e assim vai, 20 erros consecutivos no
+
+33
+00:03:29.680 --> 00:03:36.040
+intervalo de 10 segundos. Então se no intervalo de 10 segundos acontecer 20 erros 500 para
+
+34
+00:03:36.040 --> 00:03:45.240
+frente, o que vai acontecer? Eu vou simplesmente ejetar esse serviço por 30 segundos. E eu
+
+35
+00:03:45.240 --> 00:03:50.520
+vou tirar todos os pós que estão nesse problema aqui. 100% dos caras eu vou ejetar. E o que
+
+36
+00:03:50.520 --> 00:03:56.480
+vai acontecer? Depois de 30 segundos eu vou voltar a mandar tráfego para esses caras.
+
+37
+00:03:56.480 --> 00:04:03.640
+E se acontecer novamente esse erro logo em seguida, vai ser depois de 1 minuto, e depois
+
+38
+00:04:03.640 --> 00:04:09.320
+2 minutos, e depois 4, e depois 8, e assim vai, até ele perceber que esse cara está
+
+39
+00:04:09.320 --> 00:04:14.520
+saudável. Legal? Então esse aqui é um ponto. Agora galera, a gente tem um ponto extremamente
+
+40
+00:04:14.520 --> 00:04:22.120
+importante para dizer para você, que é o seguinte, normalmente vai muito de questão
+
+41
+00:04:22.120 --> 00:04:27.920
+de interpretação e de como que você se organizou ali com o seu time para definir
+
+42
+00:04:27.920 --> 00:04:33.120
+o Circuit Breaker. Por quê? Porque aqui ele vai abrir o circuito para qualquer tipo de
+
+43
+00:04:33.120 --> 00:04:42.440
+erro 500. Mas a gente sabe que a gente tem os erros 503 e o 504. Deixa eu abrir o Google
+
+44
+00:04:42.440 --> 00:04:59.640
+aqui. HTTP error. A gente tem a lista aqui dos status code. Deixa eu colocar aqui, server
+
+45
+00:04:59.640 --> 00:05:07.240
+errors. E a gente tem o seguinte, o 500, deixa eu aumentar aqui. O 500 é o internal server
+
+46
+00:05:07.240 --> 00:05:18.160
+error. E a gente tem aqui o 502, o 503 e o 504. O que acontece? Normalmente, quando
+
+47
+00:05:18.160 --> 00:05:26.200
+um serviço está lento e ele para de responder, os erros que normalmente acontecem é o erro
+
+48
+00:05:26.200 --> 00:05:33.680
+503, significa que o serviço não está disponível naquele momento. Ele pode estar, por exemplo,
+
+49
+00:05:33.680 --> 00:05:38.840
+levantou qualquer coisa. Inclusive, você pode retornar um cabeçalho chamado de retry
+
+50
+00:05:38.840 --> 00:05:45.320
+after que ele fala. Tente novamente em tanto tempo. Você pode trabalhar. Ou você pode
+
+51
+00:05:45.320 --> 00:05:51.440
+retornar aqui para ele um 504, que é um gateway timeout. Ou seja, deu um timeout no serviço
+
+52
+00:05:51.440 --> 00:05:57.680
+e ele não respondeu aqui para a gente. Então, o que acontece? Da forma como você interpretar,
+
+53
+00:05:57.680 --> 00:06:06.040
+o erro 503 e o 504, ele entra naquele contexto que eu falei para você do serviço lento.
+
+54
+00:06:06.040 --> 00:06:12.840
+E o serviço lento que pode derrubar. Então, nesse caso, o que acontece? Se você for aqui
+
+55
+00:06:12.840 --> 00:06:22.920
+no issue e você colocar consecutive errors, o que vai acontecer? Eu consigo escolher se
+
+56
+00:06:22.920 --> 00:06:31.600
+ele vai pegar erros de gateway. E nesse caso, vai colocar aqui para a gente um famoso gateway
+
+57
+00:06:31.600 --> 00:06:41.840
+timeout. O consecutivo 505XX errors, ele vai dar um trip no seu circuit breaker aqui, inclusive
+
+58
+00:06:41.840 --> 00:06:48.800
+para o internal server error. Então, vai depender de como você vai lidar com a aplicação.
+
+59
+00:06:49.120 --> 00:06:55.360
+O internal server error é erro da aplicação. Não tem a ver com aplicação lenta. Tem a ver com
+
+60
+00:06:55.360 --> 00:07:02.120
+erro de aplicação. E aí, você vai definir se você vai querer também abrir o circuito quando
+
+61
+00:07:02.120 --> 00:07:07.320
+uma aplicação estiver dando muito erro 500. Em alguns casos, você pode falar, se está dando um
+
+62
+00:07:07.320 --> 00:07:13.400
+monte de erro 500, o problema é da aplicação. Deixa ela retornar o erro 500 para mim e está
+
+63
+00:07:13.400 --> 00:07:22.040
+tudo ok. Agora, em outros casos, eu quero abrir o circuit breaker somente para serviços lentos.
+
+64
+00:07:22.040 --> 00:07:28.520
+Então, nesse caso, eu vou apenas pegar erros de gateway, erros de timeout ou qualquer coisa desse
+
+65
+00:07:28.520 --> 00:07:37.080
+tipo. E não vou pegar o erro 500. Então, o que eu estou querendo dizer? Se você tem um serviço que
+
+66
+00:07:37.080 --> 00:07:44.640
+está retornando muito erro 500, talvez você não queira utilizar essa opção, porque essa opção vai
+
+67
+00:07:44.640 --> 00:07:51.680
+pegar, inclusive, o internal server error. Eu vou colocar aqui. Galera, eu estou, inclusive, tentando
+
+68
+00:07:51.680 --> 00:07:57.360
+explicar bastante essa parte, porque realmente é uma grande dúvida que fica na cabeça das pessoas e
+
+69
+00:07:57.360 --> 00:08:04.160
+antigamente o Istio não tinha essa opção. Eu vou colocar aqui. Istio, vamos ver se ele já abre
+
+70
+00:08:04.160 --> 00:08:17.920
+direto na documentação aqui para a gente. Outlier detection. Aqui os fields. Então, a consecutive gateway
+
+71
+00:08:17.920 --> 00:08:29.280
+errors aqui, ele vai dar erro. Ele vai pegar os erros 502, 503 ou 504. Então, se ele der esses tipos de
+
+72
+00:08:29.280 --> 00:08:36.200
+erro, ele vai abrir o circuito. Agora, a gente tem aquela opção que ele vai pegar qualquer erro a
+
+73
+00:08:36.200 --> 00:08:43.440
+partir do erro 500. Então, você vai ter que escolher e entender quando você vai utilizar cada uma
+
+74
+00:08:43.440 --> 00:08:51.280
+dessas opções. Então, você tem que ficar ligado com isso. Nesse caso aqui, você pode escolher.
+
+75
+00:08:51.280 --> 00:09:01.080
+No nosso caso, como ele está retornando 504, a gente pode até utilizar esse cara aqui, que é o
+
+76
+00:09:01.080 --> 00:09:08.800
+consecutive gateway errors. Por quê? Porque esse cara aqui vai pegar o nosso erro 504. Agora, esse
+
+77
+00:09:08.800 --> 00:09:15.280
+cara aqui pegaria também, somaria, botaria na conta os erros 500 comum que iriam dar. Então, isso
+
+78
+00:09:15.280 --> 00:09:23.600
+aqui é um ponto importante para a gente colocar. Legal? Então, basicamente, essa que é a ideia de como
+
+79
+00:09:23.600 --> 00:09:31.200
+que você vai aplicar e trabalhar com Circuit Breaker. Deu 20 erros, por exemplo, no intervalo de 10
+
+80
+00:09:31.200 --> 00:09:36.960
+segundos, ferrou. Obviamente que 20 em 10 segundos a gente não vai conseguir, porque cada serviço espera
+
+81
+00:09:36.960 --> 00:09:46.640
+ali, por exemplo, 5 segundos. Então, eu vou colocar o seguinte, 5 erros no período de 20 segundos.
+
+82
+00:09:46.640 --> 00:09:55.040
+Então, o que eu vou fazer agora, nesse momento aqui? Eu vou aplicar esse cara, vou rodar e vamos ver se vai
+
+83
+00:09:55.040 --> 00:10:00.560
+dar diferença, se essa parada funciona ou não, ou se eu só estou de conversinha para cima de vocês.
+
+84
+00:10:01.040 --> 00:10:11.120
+Então, vamos lá. kubectl apply-f, a Circuit Breaker k8s e o nosso Circuit Breaker .yaml.
+
+85
+00:10:14.080 --> 00:10:20.480
+Prontinho, criou esse nosso Destination Rule e agora é a hora da verdade. Eu vou colocar o nosso
+
+86
+00:10:20.480 --> 00:10:26.880
+forte aqui para rodar, 200 vezes e agora vamos ver o que vai acontecer. Vou dar um enter.
+
+87
+00:10:27.840 --> 00:10:39.600
+Então, está dando um erro uma vez, duas, três vezes, quatro, cinco. Perceba, veja quantas vezes ele rodou agora.
+
+88
+00:10:39.600 --> 00:10:56.480
+Ele deu aqui 194 rodadas com código 200 e apenas 6 vezes com 504. Por que isso aconteceu?
+
+89
+00:10:56.800 --> 00:11:05.120
+Porque simplesmente o circuito abriu e quando o circuito abre, o que acontece? Ele para de mandar
+
+90
+00:11:05.120 --> 00:11:12.880
+tráfego para esse cara aqui. E é muito legal que a gente pode fazer até uns testes bem maneiros
+
+91
+00:11:12.880 --> 00:11:18.640
+aqui para a gente, que eu vou fazer agora para vocês entenderem como é que funciona essa parada.
+
+92
+00:11:18.640 --> 00:11:27.280
+Quer ver? Eu vou apagar, vou até mudar aqui, vou colocar 10 erros consecutivos para ficar um
+
+93
+00:11:27.280 --> 00:11:36.080
+pouquinho maior, mas por enquanto eu vou apagar essa nossa Destination Rule. kubectl delete dr,
+
+94
+00:11:36.080 --> 00:11:43.040
+que é Destination Rule. Vou colocar o nome da minha Destination Rule aqui, vou rodar o forte e agora
+
+95
+00:11:44.000 --> 00:11:51.360
+em tese a gente vai começar a ter aquele erro. Vai dar 100 vezes o erro 104 e 100 vezes o erro normal.
+
+96
+00:11:51.360 --> 00:12:02.320
+Então, se eu acessar agora aqui o meu Kiali, eu vou começar a ter aquela visão de 50 e 50.
+
+97
+00:12:02.320 --> 00:12:08.360
+Ele vai mandar aquela chamada aqui. Só vamos aguardar esse cara aqui, o Kiali, começar a
+
+98
+00:12:08.360 --> 00:12:22.560
+visualizar esses caras aqui para a gente. Vamos lá, amigão. Olha aqui, já está batendo 50 e 50
+
+99
+00:12:22.560 --> 00:12:29.160
+agora aqui para a gente. Então, basicamente é isso que está rolando. Agora, o que eu vou fazer?
+
+100
+00:12:30.160 --> 00:12:37.560
+Enquanto ele está rodando essas tentativas, eu vou dar aqui um kubectl apply-at,
+
+101
+00:12:37.560 --> 00:12:50.160
+Circuit Breaker, k8s. Ele vai criar aqui para a gente o Circuit Breaker.
+
+102
+00:12:53.160 --> 00:12:58.560
+Opa, cadê o nosso camarada aqui que está rodando forte? Cadê o forte? Ah, aqui ele já terminou.
+
+103
+00:12:59.560 --> 00:13:09.160
+E olha só, ele terminou em seguida, porque ele bateu agora apenas 71 erros 104. Por quê?
+
+104
+00:13:09.160 --> 00:13:17.160
+Porque foi na hora, exatamente na hora, que eu rodei o nosso Circuit Breaker. Então,
+
+105
+00:13:17.160 --> 00:13:22.160
+provavelmente ele deu 10 erros e depois disso, o que aconteceu? Ele parou com essa brincadeirinha.
+
+106
+00:13:22.160 --> 00:13:28.760
+Então, vamos rodar de novo o forte, vamos ver o que acontece. Olha só agora, eu não
+
+107
+00:13:28.760 --> 00:13:35.760
+dei nem os 30 segundos. Então, significa que 100% das vezes ele bateu aqui para mim
+
+108
+00:13:35.760 --> 00:13:41.260
+dando o código 200. Por que deu o código 200? Porque não deu os 30 segundos. Então,
+
+109
+00:13:41.260 --> 00:13:47.760
+ele mandou 100% do tráfego para quem? Para o meu POD que estava ok. Então, agora, de
+
+110
+00:13:47.760 --> 00:13:52.360
+novo, ele vai começar a mandar para os caras. Eu acho que está 10 vezes, então quando dá
+
+111
+00:13:52.360 --> 00:13:59.360
+10 erros, que é 104, ele vai rodar. Ah não, está com 5 vezes? Eu acho que é isso que
+
+112
+00:13:59.360 --> 00:14:06.360
+eu coloquei. Eu tinha colocado 10 consecutivos de erros no intervalo de 20 segundos. Ele
+
+113
+00:14:06.360 --> 00:14:13.360
+deve estar pegando aquele Ejection ainda que ele trabalhou. De uma forma ou de outra,
+
+114
+00:14:13.360 --> 00:14:22.360
+o que você pode tirar daqui? Que utilizar esse nível de ferramenta é muito, mas muito,
+
+115
+00:14:22.360 --> 00:14:34.360
+mas muito importante mesmo. Porque é a partir dessa ferramenta, vou até colocar aqui uma
+
+116
+00:14:34.360 --> 00:14:50.360
+animação, que você consegue perceber que faz toda a diferença mesmo você utilizar
+
+117
+00:14:50.360 --> 00:14:55.360
+esse tipo de recurso. Porque você não vai deixar sua aplicação na mão. Olha só,
+
+118
+00:14:55.360 --> 00:15:01.360
+todo o tráfego sendo mandado para um lado e no erro 500 ou 504 não recebendo. Vamos
+
+119
+00:15:01.360 --> 00:15:15.360
+fazer isso uma última vez. Está rodando, está mandando algumas vezes. Vamos ver quantas
+
+120
+00:15:15.360 --> 00:15:27.360
+vezes foram aqui para a gente. Olha só, 97% das vezes deu ok, as outras vezes deu o erro
+
+121
+00:15:27.360 --> 00:15:36.360
+504. Agora, o que eu vou fazer? Eu vou rodar novamente, vai ser 100% das vezes e o que
+
+122
+00:15:36.360 --> 00:15:43.360
+vai acontecer? Ele já vai diminuir mais esse tempo aqui, por quê? Porque não é mais
+
+123
+00:15:43.360 --> 00:15:51.360
+97% das vezes, vai ser quase 100% porque as últimas 200 requisições foram 100% para
+
+124
+00:15:51.360 --> 00:16:00.360
+esse cara aqui. Então vamos ver se ele subiu, já foi para 98%. Por que foi 98%? Porque
+
+125
+00:16:00.360 --> 00:16:05.360
+da última mandada que a gente deu, nenhum caiu no 504 por causa do Circuit Breaker.
+
+126
+00:16:05.360 --> 00:16:11.360
+Uma outra coisa importante que eu esqueci de falar para vocês, inclusive, é isso aqui.
+
+127
+00:16:11.360 --> 00:16:17.360
+No Kiali, como que eu sei se algo está rodando com Circuit Breaker? Você vê esse raiozinho
+
+128
+00:16:17.360 --> 00:16:24.360
+aqui, tá? Então esse raiozinho, ele mostra ali se está rodando com Circuit Breaker.
+
+129
+00:16:24.360 --> 00:16:29.360
+Então toda vez que você vê, você sabe que tem um Circuit Breaker rolando ali para
+
+130
+00:16:29.360 --> 00:16:34.360
+você. Fechadíssimo, meu povo! Espero realmente que você tenha gostado desse vídeo e que
+
+131
+00:16:34.360 --> 00:16:41.360
+ele tenha feito sentido para você e que agora você consiga se ligar à importância que
+
+132
+00:16:41.360 --> 00:16:46.360
+você tem de conseguir delimitar essas políticas de tráfico porque vão fazer toda a diferença.
+
+133
+00:16:46.360 --> 00:16:52.360
+No seu dia de maravilha, um grande abraço para você e até o nosso próximo vídeo.
+

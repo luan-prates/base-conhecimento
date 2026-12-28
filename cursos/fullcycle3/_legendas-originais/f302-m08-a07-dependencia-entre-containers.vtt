@@ -1,0 +1,402 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.280
+Agora pessoal, eu quero que você preste muito a atenção aqui no que eu vou
+
+2
+00:00:05.280 --> 00:00:10.600
+mostrar pra vocês. O que acontece é o seguinte, nem tudo com o docker são
+
+3
+00:00:10.600 --> 00:00:16.600
+flores, tá? E por que que eu tô dizendo isso aqui pra você? Porque muitas vezes
+
+4
+00:00:16.600 --> 00:00:22.200
+você tem uma dependência entre containers. Vou dar um exemplo, muitas
+
+5
+00:00:22.200 --> 00:00:30.760
+vezes você só pode, por exemplo, iniciar o seu container, sei lá, Node, quando o
+
+6
+00:00:30.760 --> 00:00:36.680
+MySQL estiver de pé. Quando eu subo os dois juntos, vamos dizer ali, ao mesmo
+
+7
+00:00:36.680 --> 00:00:42.200
+tempo, o MySQL demora um pouco pra botar. E se o Node tentar se comunicar
+
+8
+00:00:42.200 --> 00:00:47.520
+diretamente com o MySQL, ele pode dar pau, pode dar um erro e pode até matar o
+
+9
+00:00:47.520 --> 00:00:50.960
+container. Então a nossa pergunta aqui, que não
+
+10
+00:00:50.960 --> 00:00:56.920
+quer calar é, como que eu faço pra que um container tenha uma dependência clara
+
+11
+00:00:56.920 --> 00:01:02.560
+um do outro, e um container possa esperar o outro ficar pronto?
+
+12
+00:01:02.560 --> 00:01:08.320
+Então a primeira coisa que vem aqui na nossa cabeça é um comando que fica
+
+13
+00:01:08.320 --> 00:01:15.160
+claro aqui no próprio docker compose, que ele é chamado de depends-on, tá?
+
+14
+00:01:15.160 --> 00:01:19.600
+Depends-on. E normalmente esse depends-on, inclusive, na versão 2 do
+
+15
+00:01:19.600 --> 00:01:25.640
+composer, ele servia exatamente para fazer um container e esperar o outro
+
+16
+00:01:25.640 --> 00:01:32.400
+ficar 100% pronto, tá? Mas isso não acontece mais na versão 3, tá? Então o que que eu
+
+17
+00:01:32.400 --> 00:01:38.880
+vou fazer? Eu vou falar aqui, por exemplo, que o meu container, a app depende do meu
+
+18
+00:01:38.880 --> 00:01:44.120
+container DB. Isso aqui, galera, simplesmente vai falar o seguinte pro
+
+19
+00:01:44.120 --> 00:01:51.080
+docker compose, sobe primeiro esse container e depois sobe esse aqui. Mas
+
+20
+00:01:51.080 --> 00:02:00.960
+isso não significa, entenda bem, isso não significa que esse container aqui vai
+
+21
+00:02:00.960 --> 00:02:06.920
+ficar esperando o MySQL ficar pronto. Isso não é responsabilidade dele.
+
+22
+00:02:06.920 --> 00:02:10.920
+Então nesse caso a gente precisa pensar o seguinte, como que a gente pode esperar
+
+23
+00:02:11.240 --> 00:02:18.480
+o MySQL ficar pronto aí nesse nosso caso? Então por conta disso nós temos, nesse
+
+24
+00:02:18.480 --> 00:02:26.640
+caso, diversas soluções, que são alguns scripts que a gente bota pra rodar como
+
+25
+00:02:26.640 --> 00:02:32.680
+comando e ele faz exatamente isso, esperar um outro cara ficar pronto. Tem um
+
+26
+00:02:32.680 --> 00:02:38.720
+cara muito famoso chamado waitforit, tá? Que faz exatamente isso. E tem um
+
+27
+00:02:38.720 --> 00:02:43.280
+outro cara chamado de dockerize. Eu gosto do dockerize porque inclusive tem
+
+28
+00:02:43.280 --> 00:02:47.480
+outras funções, tá? Mas eu quero mostrar esse cara aqui pra
+
+29
+00:02:47.480 --> 00:02:54.640
+você. Essa imagem aqui é o repositório do dockerize e aqui a gente tem uma
+
+30
+00:02:54.640 --> 00:03:02.080
+opção que a gente roda pra instalar esse cara aqui, legal? Então aqui na nossa
+
+31
+00:03:02.080 --> 00:03:07.720
+imagem onde a gente for rodar o node, o que que eu vou fazer? Simplesmente eu vou
+
+32
+00:03:07.720 --> 00:03:15.440
+chegar aqui na minha imagem do node, legal? E eu vou instalar o dockerize. Simples
+
+33
+00:03:15.440 --> 00:03:19.240
+assim, legal? Ele vai baixar e vai instalar o dockerize.
+
+34
+00:03:19.240 --> 00:03:24.880
+Então quando eu rodar o dockerize aqui pra mim, o que vai acontecer? Eu vou
+
+35
+00:03:24.880 --> 00:03:29.120
+poder fazer essa chamada. Agora a grande sacada do dockerize é a
+
+36
+00:03:29.120 --> 00:03:33.440
+seguinte, ele consegue verificar se algum cara está pronto. Eu vou mostrar pra
+
+37
+00:03:33.440 --> 00:03:40.920
+vocês como é que isso funciona. Então olha só o que eu vou fazer, eu vou sair
+
+38
+00:03:40.920 --> 00:03:44.600
+desse meu container, eu vou dar um docker compose app
+
+39
+00:03:44.600 --> 00:03:51.000
+-d --build pra ele recriar o meu container app com o dockerize aí
+
+40
+00:03:51.000 --> 00:04:01.320
+dentro agora, né? Então perceba que ele está baixando o dockerize, maravilha!
+
+41
+00:04:01.320 --> 00:04:11.640
+Vamos aguardar um pouquinho, beleza! Agora eu vou dar um docker exec
+
+42
+00:04:11.640 --> 00:04:18.440
+-it app bash e prontinho. E agora eu posso rodar um comando chamado de
+
+43
+00:04:18.440 --> 00:04:29.760
+dockerize, dockerize. Tá aqui ó, tá vendo? Eu consegui rodar o dockerize aqui pra gente.
+
+44
+00:04:29.760 --> 00:04:34.920
+Então o que esse dockerize faz? Eu vou rodar um comando e você já vai se tocar
+
+45
+00:04:34.920 --> 00:04:40.360
+na hora do que que esse cara faz. Olha só que interessante, eu vou dar um
+
+46
+00:04:40.360 --> 00:04:50.360
+docker, opa, eu vou dar um dockerize, ok? Menos o wait tcp
+
+47
+00:04:50.360 --> 00:04:57.800
+2.//db 2.3306
+
+48
+00:04:57.800 --> 00:05:05.160
+Quando eu der um enter aqui, o que que ele vai fazer? Ele vai ver se esse cara tá
+
+49
+00:05:05.160 --> 00:05:10.720
+pronto. Se o nosso MySQL não estiver pronto, ele vai ficar tentando até esse
+
+50
+00:05:10.720 --> 00:05:16.840
+cara ficar pronto. Como assim, Wesley? Olha só, eu vou dar um docker compose
+
+51
+00:05:16.840 --> 00:05:28.760
+mais se quer db down, né? db down, opa, dá um db, dá um db
+
+52
+00:05:29.840 --> 00:05:37.600
+docker compose dá um db, oxe, não sei mais fazer down
+
+53
+00:05:38.600 --> 00:05:50.760
+Ah, tô dando um stop no meu db, não é down, é stop. Legal, então se eu dar um docker
+
+54
+00:05:50.760 --> 00:05:58.240
+compose ps agora aqui pra você, o meu db saiu, tá? Meu db tá fora do ar.
+
+55
+00:05:58.240 --> 00:06:06.960
+Então se eu chegar agora aqui ó, e dar um dockerize, olha o que ele vai fazer
+
+56
+00:06:07.040 --> 00:06:14.160
+ele vai ficar esperando, legal? Enquanto esse cara não subir, ele vai ficar
+
+57
+00:06:14.160 --> 00:06:19.280
+esperando e você escolhe qual que é o timeout. Aqui ele tentou por 10 segundos
+
+58
+00:06:19.280 --> 00:06:26.560
+eu posso rodar e colocar assim ó, menos timeout 50 segundos e agora ele vai
+
+59
+00:06:26.560 --> 00:06:34.480
+esperar por 50 segundos, por exemplo, legal? E depois que ele fizer isso, aí sim
+
+60
+00:06:34.480 --> 00:06:42.840
+que esse cara, no final das contas, ele vai, como que eu posso dizer, rodar o
+
+61
+00:06:42.840 --> 00:06:47.840
+comando final, que vai ser o nosso entry point, que vai manter o nosso container
+
+62
+00:06:47.840 --> 00:06:53.120
+no ar, legal? Então é basicamente essa a ideia principal.
+
+63
+00:06:53.120 --> 00:06:58.320
+Deixa eu ver qual que é o nosso entry point desse MySQL mesmo, do nosso MySQL
+
+64
+00:06:58.320 --> 00:07:07.200
+aqui não, do nosso Node, deixa eu ver
+
+65
+00:07:09.320 --> 00:07:16.520
+docker, docker-entrypoint.sh, esse que é o nosso entry point do
+
+66
+00:07:16.520 --> 00:07:24.720
+nosso Node.js. Bom, é esse cara aqui, docker-entrypoint, legal?
+
+67
+00:07:24.720 --> 00:07:30.640
+Então o que a gente vai fazer agora? Eu vou chegar aqui no nosso docker-compose,
+
+68
+00:07:30.640 --> 00:07:38.200
+legal? .yml, e agora aqui o que eu vou fazer?
+
+69
+00:07:38.200 --> 00:07:44.040
+Eu vou mudar o entry point desse cara, eu vou falar o seguinte, o entry point vai
+
+70
+00:07:44.040 --> 00:07:58.120
+ser docker as-wait tcp://db3306, então agora ele vai ficar esperando
+
+71
+00:07:58.120 --> 00:08:05.960
+esse cara aí, sei lá, por 20 segundos, timeout igual a 20 segundos, legal? E
+
+72
+00:08:05.960 --> 00:08:11.360
+depois que ele conseguir subir, esse camarada, eu quero que ele chame o meu
+
+73
+00:08:11.440 --> 00:08:16.520
+entry point, legal? Esse entry point, pessoal, é padrão dessa imagem do docker, tá? É o
+
+74
+00:08:16.520 --> 00:08:20.160
+cara que está sendo chamado para o padrão, eu só colei aqui o nome dele
+
+75
+00:08:20.160 --> 00:08:26.560
+porque é o que o nosso Node.js faz, legal? Então o que vai acontecer nesse nosso
+
+76
+00:08:26.560 --> 00:08:33.480
+caso? Ele vai verificar se tem o nosso Node.js, o nosso MySQL de pé, se ele
+
+77
+00:08:33.480 --> 00:08:38.840
+não tiver, ele fica aguardando por 20 segundos antes do container morrer, legal?
+
+78
+00:08:38.840 --> 00:08:44.120
+Se ele conseguir conectar, aí o container sobe completamente, legal?
+
+79
+00:08:44.120 --> 00:08:48.840
+Então vamos ver se essa parada funciona, o que eu acabei de fazer aqui pra gente.
+
+80
+00:08:48.840 --> 00:08:54.200
+Então vamos sair do container, eu vou dar um docker com posap-b,
+
+81
+00:08:54.200 --> 00:08:58.360
+menos menos build, apesar que o menos menos build nem precisaria, mas vamos
+
+82
+00:08:58.360 --> 00:09:02.000
+rodar aqui o menos menos build mesmo.
+
+83
+00:09:03.000 --> 00:09:10.760
+Perceba que o banco de dados começou a subir primeiro, por quê? Porque a
+
+84
+00:09:10.760 --> 00:09:17.360
+gente tem aquele depends on, né? Então o DB sobe primeiro e a nossa app subiu
+
+85
+00:09:17.360 --> 00:09:21.280
+depois. Então vamos lá, docker com posipf, os
+
+86
+00:09:21.280 --> 00:09:29.840
+dois estão de pé, legal? Mas agora eu vou fazer o seguinte, eu vou dar um docker
+
+87
+00:09:30.680 --> 00:09:40.400
+log app, vamos ver o que tem no log? Olha só, no nosso log, ele ficou esperando esse
+
+88
+00:09:40.400 --> 00:09:47.600
+cara se conectar com o MySQL, quando o MySQL ficou pronto, ele deu connected e
+
+89
+00:09:47.600 --> 00:09:54.800
+daí rodou o Node aqui pra gente. Se o nosso MySQL tivesse dado algum tipo de
+
+90
+00:09:54.800 --> 00:10:00.840
+pau, ele ia ficar tentando, tentando, tentando até o nosso MySQL subir.
+
+91
+00:10:00.840 --> 00:10:07.280
+Então isso aí galera, fiquem muito esperto, fica muito esperto em relação a
+
+92
+00:10:07.280 --> 00:10:12.920
+todas essas informações, porque isso é muito comum de acontecer e tem, eu vou
+
+93
+00:10:12.920 --> 00:10:18.080
+dizer, eu já perdi muito tempo tentando fazer um monte de coisa parecida.
+
+94
+00:10:18.080 --> 00:10:24.720
+Existem alguns outros containers, etc, que eles já prevêem isso, então no script
+
+95
+00:10:24.720 --> 00:10:29.760
+de entry point ele fica aguardando, sei lá, o postgres ficar pronto, faz um monte de
+
+96
+00:10:29.760 --> 00:10:35.720
+rolo, mas o dockerize, o waitforit, tem diversos scripts que fazem isso aí pra
+
+97
+00:10:35.720 --> 00:10:41.040
+você. Então eu realmente espero que você tenha entendido e compreendido a
+
+98
+00:10:41.040 --> 00:10:45.960
+importância de ter um cara desse quando você tem dependências entre container.
+
+99
+00:10:45.960 --> 00:10:52.200
+Ainda mais se um container só consegue subir se o outro estiver completamente
+
+100
+00:10:52.200 --> 00:10:54.800
+pronto no ar. Beleza? É isso aí!
+

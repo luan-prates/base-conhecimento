@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.880
+Olá pessoal, tudo bem? No nosso vídeo anterior a gente falou como que os
+
+2
+00:00:04.880 --> 00:00:10.680
+módulos se comunicam através de façade para evitar o acoplamento ao máximo.
+
+3
+00:00:10.680 --> 00:00:17.360
+A gente falou também sobre trade-offs em relação desses caras utilizarem um
+
+4
+00:00:17.360 --> 00:00:22.880
+único banco de dados na mesma tabela ou também em tabelas diferentes.
+
+5
+00:00:22.880 --> 00:00:27.520
+Legal? Agora a gente tem que pensar que de uma forma ou de outra a gente entendeu
+
+6
+00:00:27.520 --> 00:00:32.600
+como que esses módulos se falam internamente, mas a gente sabe que no
+
+7
+00:00:32.600 --> 00:00:39.320
+final do dia a gente precisa de alguém acessando o meu módulo da loja para
+
+8
+00:00:39.320 --> 00:00:44.400
+retornar a loja funcionando ali pra mim. Legal?
+
+9
+00:00:44.400 --> 00:00:51.160
+Como que isso funciona? Então nesse nosso caso a gente vai ter isso aqui.
+
+10
+00:00:51.160 --> 00:01:01.840
+Legal? Ou seja, eu vou colocar uma camada de infraestrutura geral, ou seja, ela vai
+
+11
+00:01:01.840 --> 00:01:07.800
+cortar o nosso sistema inteiro. Então por isso que a gente chama nesse
+
+12
+00:01:07.800 --> 00:01:15.040
+caso aqui de cross-cutting, a gente corta o nosso sistema inteiro, quando o usuário
+
+13
+00:01:15.040 --> 00:01:22.720
+acessa a minha loja, eu vou bater aqui essa informação, vai cair aqui nessa
+
+14
+00:01:22.720 --> 00:01:29.240
+minha camada, baseada na url, vai falar olha está acessando barra loja,
+
+15
+00:01:29.240 --> 00:01:34.880
+então vai cair num controller, esse controller aqui o que ele vai fazer,
+
+16
+00:01:34.880 --> 00:01:39.800
+acessou barra loja, o que ele vai fazer? Ele vai chegar e vai falar
+
+17
+00:01:39.800 --> 00:01:46.120
+seguinte, pra acessar a loja eu preciso ter os dados da minha loja, então eu vou
+
+18
+00:01:46.120 --> 00:01:51.720
+chegar aqui, vou bater nesse módulo, vou retornar os dados que a minha loja
+
+19
+00:01:51.720 --> 00:02:00.280
+precisa e vai trazer aqui pro cara. Legal? Então olha só que interessante galera,
+
+20
+00:02:00.280 --> 00:02:08.320
+eu tenho uma API, um endpoint que eu gero essa informação, pra eu trazer os dados
+
+21
+00:02:08.360 --> 00:02:17.240
+que a loja precisa. Eu posso ter também uma camada de apresentação, onde para que
+
+22
+00:02:17.240 --> 00:02:24.640
+eu gere o HTML e pegue essas informações, eu vou bater aqui nessa minha camada,
+
+23
+00:02:24.640 --> 00:02:30.880
+vou acessar esses dados e vou retornar pra essa minha camada de apresentação.
+
+24
+00:02:30.880 --> 00:02:38.160
+O mais importante de tudo aqui pra mim, de uma forma ou de outra, é o que?
+
+25
+00:02:38.160 --> 00:02:46.120
+É que fique muito claro que para que alguém do mundo externo acesse a esses
+
+26
+00:02:46.120 --> 00:02:53.360
+meus módulos, eu preciso de ter uma camada que abstraia esse ponto e aí
+
+27
+00:02:53.360 --> 00:03:02.200
+nesse nosso caso, como nós estamos trabalhando com sistemas monolíticos,
+
+28
+00:03:02.200 --> 00:03:10.000
+não necessariamente eu preciso falar diretamente com a minha façade.
+
+29
+00:03:10.000 --> 00:03:16.840
+Eu posso pegar meu controller e chamar direto o meu use case. Por quê? Porque
+
+30
+00:03:16.840 --> 00:03:22.760
+aquele meu controller, ele faz parte do meu módulo de checkout.
+
+31
+00:03:22.760 --> 00:03:27.000
+O meu controller de checkout, ele depende do meu módulo de checkout, realmente.
+
+32
+00:03:27.320 --> 00:03:33.960
+Eles foram feitos um para o outro aqui, entendeu? Mas se o meu checkout quiser
+
+33
+00:03:33.960 --> 00:03:38.640
+falar com a minha loja, ele precisa bater na minha façade.
+
+34
+00:03:38.640 --> 00:03:45.640
+Então, a minha API pode falar direto com esse cara.
+
+35
+00:03:45.640 --> 00:03:50.920
+Esse cara não pode falar direto com ele, tem que falar através de façade.
+
+36
+00:03:50.920 --> 00:03:54.800
+Então, aqui começa a ficar mais interessante, porque a gente tem essa
+
+37
+00:03:54.800 --> 00:04:01.520
+nossa camada e essa nossa camada, ela começa a realizar essa nossa intenção
+
+38
+00:04:01.520 --> 00:04:09.440
+do usuário. E você vai perceber que tudo vai ficar um pouco mais fácil.
+
+39
+00:04:09.440 --> 00:04:14.400
+Agora, uma coisa que eu quero que você perceba e você pode estar matutando é
+
+40
+00:04:14.400 --> 00:04:20.640
+bom, esse cara aqui vai chamar esse caso de uso, esse cara que vai chamar essa
+
+41
+00:04:20.720 --> 00:04:24.600
+façade e essa façade vai chamar esse caso de uso.
+
+42
+00:04:24.600 --> 00:04:32.160
+Então, eu não estou executando dois casos de uso na mesma chamada?
+
+43
+00:04:32.160 --> 00:04:38.280
+Bom, se a gente pensar dessa forma, sim. Wesley, mas faz sentido um caso de uso
+
+44
+00:04:38.280 --> 00:04:46.360
+chamar o outro? Não, mas lembre-se, um caso de uso não está chamando um outro
+
+45
+00:04:46.360 --> 00:04:54.360
+caso de uso. Um caso de uso está chamando, entre aspas, um serviço externo, que é a façade.
+
+46
+00:04:54.360 --> 00:05:04.400
+A façade é o cliente desse meu caso de uso.
+
+47
+00:05:04.400 --> 00:05:12.440
+Então, para esse cara aqui, ele simplesmente está recebendo uma chamada
+
+48
+00:05:12.440 --> 00:05:18.000
+de um caso de uso. Então, isso aí é o que eu estou
+
+49
+00:05:18.000 --> 00:05:25.520
+querendo deixar o mais claro pra você. Apesar de dois casos de uso estarem
+
+50
+00:05:25.520 --> 00:05:30.920
+sendo executados na mesma chamada, isso não significa que um caso de uso está
+
+51
+00:05:30.920 --> 00:05:36.880
+chamando o outro. Significa que um módulo é cliente do outro.
+
+52
+00:05:36.920 --> 00:05:47.440
+Ok? Ou seja, como um módulo é cliente do outro módulo, não é que um módulo, um
+
+53
+00:05:47.440 --> 00:05:52.880
+caso de uso chama o outro. Um caso de uso chama um outro sistema externo, que é a
+
+54
+00:05:52.880 --> 00:05:57.480
+minha façade. Essa minha façade, esse sistema, não tem
+
+55
+00:05:57.480 --> 00:06:01.760
+ideia que um caso de uso está sendo chamado. Eventualmente, eu nem estou
+
+56
+00:06:01.760 --> 00:06:06.680
+trabalhando com um Clean Architecture aqui dentro. Entende?
+
+57
+00:06:06.680 --> 00:06:11.800
+Então, eu não estou fazendo um caso de uso chamar o outro. Eu estou fazendo um
+
+58
+00:06:11.800 --> 00:06:19.920
+módulo ser cliente de outro módulo. Legal? Então, com isso, pessoal, eu acredito que
+
+59
+00:06:19.920 --> 00:06:25.960
+deva ter ficado um pouco mais claro essa nossa dinâmica. E eu estou dizendo isso
+
+60
+00:06:26.040 --> 00:06:32.480
+por quê? Porque uma vez que a gente consegue cortar nossa aplicação e fazer
+
+61
+00:06:32.480 --> 00:06:38.040
+com que essa aplicação bata em controllers e bata nos nossos módulos e os
+
+62
+00:06:38.040 --> 00:06:43.440
+nossos módulos sejam clientes dos outros módulos, eu fico agora mais
+
+63
+00:06:43.440 --> 00:06:49.320
+confortável de realizar minhas transações e servir o resultado para o
+
+64
+00:06:49.320 --> 00:06:55.320
+cliente externo. Lembre-se, nesse caso, a gente tem clientes internos, que são
+
+65
+00:06:55.400 --> 00:07:00.280
+clientes que nos respondem dentro do mesmo sistema monolítico, mas, ao mesmo
+
+66
+00:07:00.280 --> 00:07:08.120
+tempo, nós temos clientes externos que vão entrar para a gente via controller,
+
+67
+00:07:08.120 --> 00:07:13.640
+via API. Ok? Então, isso aí é um ponto importante
+
+68
+00:07:13.640 --> 00:07:18.320
+para você entender agora aqui pra gente. Legal?
+
+69
+00:07:18.320 --> 00:07:23.160
+Quais são os nossos próximos passos agora, galera? Os nossos próximos passos
+
+70
+00:07:23.280 --> 00:07:28.600
+vão ser o quê? A gente estruturar essa nossa brincadeira aqui para ficar um
+
+71
+00:07:28.600 --> 00:07:33.360
+pouco mais fácil nesse processo de trabalho. Maravilha?
+
+72
+00:07:33.360 --> 00:07:37.160
+Então, é isso aí, galera. Um grande abraço pra você. Até o nosso próximo
+
+73
+00:07:37.160 --> 00:07:42.200
+vídeo, onde a gente vai começar, então, com a nossa mão na massa.
+

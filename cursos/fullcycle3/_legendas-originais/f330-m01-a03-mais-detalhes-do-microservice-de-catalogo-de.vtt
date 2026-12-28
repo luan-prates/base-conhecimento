@@ -1,0 +1,94 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.200
+Bom, fazendo um deep dive aqui no C4 da nossa aplicação, né, do microserviço de administrador
+
+2
+00:00:06.200 --> 00:00:10.800
+de catálogo de vídeo, a gente já tem uma outra picture.
+
+3
+00:00:10.800 --> 00:00:16.600
+Aqui os containers, os componentes, são outros, né, então a gente tem a nossa aplicação,
+
+4
+00:00:16.600 --> 00:00:22.280
+que a gente chamou de app, que vai ser o microserviço qual vamos estar construindo nesse módulo.
+
+5
+00:00:22.280 --> 00:00:29.680
+Essa aplicação vai ser Java, né, 17, com Spring Boot, e como camada de persistência
+
+6
+00:00:29.680 --> 00:00:34.040
+a gente vai estar utilizando o MySQL, um banco de dados muito confiável e que já
+
+7
+00:00:34.040 --> 00:00:38.520
+é muito robusto há bastante tempo no mercado.
+
+8
+00:00:38.520 --> 00:00:44.800
+Para armazenar os vídeos, os mp4s brutos, a gente vai estar utilizando o Google Cloud
+
+9
+00:00:44.800 --> 00:00:53.160
+Storage, como um object storage, ele é análogo a outros como o S3 da AWS, que é muito famoso,
+
+10
+00:00:53.160 --> 00:00:56.240
+mas aqui utilizaremos a GCP.
+
+11
+00:00:56.240 --> 00:01:00.400
+Para se comunicar com o encoder de vídeos, como eu comentei na última aula, é um outro
+
+12
+00:01:00.400 --> 00:01:05.880
+microserviço que vai converter o mp4 em pequenas partes e diferentes formatos para
+
+13
+00:01:05.880 --> 00:01:12.720
+que cada device do assinante possa ler, essa comunicação entre a nossa app e o encoder
+
+14
+00:01:12.720 --> 00:01:17.680
+vai ser feita via RabbitMQ, então a gente vai ter uma fila videos.new, que a gente vai
+
+15
+00:01:17.680 --> 00:01:23.960
+mandar toda vez que tiver um vídeo novo a ser convertido, e vamos receber, de volta,
+
+16
+00:01:23.960 --> 00:01:29.080
+uma novidade na fila videos.converted, onde a gente vai pegar esse arquivo e devolver
+
+17
+00:01:29.080 --> 00:01:32.080
+para o Google Cloud Storage.
+
+18
+00:01:32.080 --> 00:01:37.120
+É legal informar também que a gente vai ter um Kafka Connect, que vai utilizar o driver
+
+19
+00:01:37.120 --> 00:01:42.760
+do Debian, que é um change data capture do nosso MySQL, então toda vez que houver alguma
+
+20
+00:01:42.760 --> 00:01:48.200
+alteração no nosso MySQL, esse change data capture junto do Kafka Connect vai notificar
+
+21
+00:01:48.200 --> 00:01:54.520
+uma fila e vai replicar essa informação para uma outra API, que vai ser o microserviço
+
+22
+00:01:54.520 --> 00:01:56.600
+do catálogo em si.
+
+23
+00:01:56.600 --> 00:02:01.520
+Então a gente tem bastante coisa, está muito completo, e bora por a mão na massa.
+

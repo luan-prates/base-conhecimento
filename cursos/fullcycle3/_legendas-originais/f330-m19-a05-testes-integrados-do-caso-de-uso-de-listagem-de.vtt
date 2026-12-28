@@ -1,0 +1,394 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:13.000
+Olá, sejam todos muito bem-vindos a mais uma aula, e na aula de hoje a gente vai fazer o teste integrado do último caso de uso que está faltando, que é o de listagem de Cast Members.
+
+2
+00:00:13.000 --> 00:00:28.000
+Então, bora lá. Assim como os outros, a gente vai começar vindo até aqui nos testes unitários da camada de Application, e vamos copiar a classezinha que a gente quer fazer de maneira integrada.
+
+3
+00:00:28.000 --> 00:00:32.000
+Vamos trazer pra cá, e vamos mudar o sufixo dela.
+
+4
+00:00:32.000 --> 00:00:34.000
+Bacana.
+
+5
+00:00:34.000 --> 00:00:39.000
+Vamos focar aqui no centro da tela, e vamos corrigir essa classe.
+
+6
+00:00:39.000 --> 00:00:45.000
+Então, receitinha de bolo, que é IntegrationTest, e não tem esse cara aqui.
+
+7
+00:00:45.000 --> 00:00:57.000
+Vamos injetar a interface que a gente quer testar, e esse aqui, o nosso Gateway, ele é um SpyBean.
+
+8
+00:00:57.000 --> 00:01:06.000
+Agora a gente também vai precisar do repository para fazer o setup dos mocs no banco de dados.
+
+9
+00:01:06.000 --> 00:01:09.000
+E esse cara aqui sai daqui.
+
+10
+00:01:09.000 --> 00:01:14.000
+Beleza. Então, vamos importar o fixture aqui.
+
+11
+00:01:14.000 --> 00:01:16.000
+Ele vai ser utilizado.
+
+12
+00:01:16.000 --> 00:01:28.000
+Ok. Então, a gente já criou os Cast Members mocs. A gente tem que persistir esses caras.
+
+13
+00:01:29.000 --> 00:01:33.000
+Cast Member Repository. Save all and flush.
+
+14
+00:01:33.000 --> 00:01:46.000
+E aí vamos usar members.string.mapCastMemberJPA.from.toList
+
+15
+00:01:46.000 --> 00:01:51.000
+Beleza. Então, a partir daqui, todos os caras estão no banco de dados.
+
+16
+00:01:52.000 --> 00:02:03.000
+A gente pode fazer um assert. Vamos usar assert="2 == dis.CastMemberRepository.count".
+
+17
+00:02:03.000 --> 00:02:06.000
+Então, beleza. Temos dois caras no banco de dados aqui.
+
+18
+00:02:07.000 --> 00:02:12.000
+Expected Page 0 per Page 10. Terms.
+
+19
+00:02:12.000 --> 00:02:16.000
+Esse Terms aqui, na verdade, é vazio. A gente não quer filtrar por nada.
+
+20
+00:02:16.000 --> 00:02:23.000
+Created Yet, para o sort. Direction Ask. Total 2, que é o quanto tem aqui no banco.
+
+21
+00:02:25.000 --> 00:02:29.000
+When. Esse moc do Moquito a gente não precisa mais.
+
+22
+00:02:29.000 --> 00:02:32.000
+Tampouco vamos precisar disso, então.
+
+23
+00:02:33.000 --> 00:02:40.000
+E aí a contagem. E aqui a gente vai fazer a verificação dos itens da maneira correta.
+
+24
+00:02:40.000 --> 00:02:43.000
+Para que a gente não tenha nenhum problema com a ordenação.
+
+25
+00:02:44.000 --> 00:02:53.000
+Então, expectedItems.size == actualItems.size
+
+26
+00:02:53.000 --> 00:03:08.000
+E aí, ee.expectedItems.containsAll dos itens ali.
+
+27
+00:03:08.000 --> 00:03:14.000
+Beleza. E aqui foi chamado uma única vez com qualquer query.
+
+28
+00:03:14.000 --> 00:03:19.000
+Even if it is a query, when it calls, this means that it should return.
+
+29
+00:03:19.000 --> 00:03:22.000
+Ok. Então, aqui basicamente.
+
+30
+00:03:24.000 --> 00:03:26.000
+Deixa eu trazer ele aqui para baixo.
+
+31
+00:03:26.000 --> 00:03:33.000
+Como a gente não persistiu nada no banco, a gente não vai precisar desse cara.
+
+32
+00:03:34.000 --> 00:03:38.000
+Não vamos precisar desse cara. E eu vou trazer aqui que a contagem está zero.
+
+33
+00:03:40.000 --> 00:03:42.000
+Então, realmente não tem nada no banco aqui.
+
+34
+00:03:44.000 --> 00:03:46.000
+E aqui a gente vai usar um N.
+
+35
+00:03:47.000 --> 00:03:48.000
+Beleza.
+
+36
+00:03:48.000 --> 00:03:53.000
+Even if it is a query, when it calls and throws a random exception, it should return an exception.
+
+37
+00:03:53.000 --> 00:03:55.000
+Tirar esse algo aqui. Ok.
+
+38
+00:03:55.000 --> 00:03:57.000
+Aqui a gente tem que mudar.
+
+39
+00:03:57.000 --> 00:04:05.000
+Como o CastMemberGate é um SpyBean, então ele é um objeto que existe de verdade no contexto do Spring,
+
+40
+00:04:05.000 --> 00:04:12.000
+a gente não pode usar o M dessa forma, porque a gente está chamando de fato o método findAll passando um objeto dummy,
+
+41
+00:04:12.000 --> 00:04:14.000
+que no caso vai passar um NULL.
+
+42
+00:04:14.000 --> 00:04:23.000
+Então, para a gente mocar com o Spy, a gente precisa usar a maneira inversa, que é primeiro com o doThrow.
+
+43
+00:04:23.000 --> 00:04:26.000
+DoThrow, doReturn, doAnswer.
+
+44
+00:04:26.000 --> 00:04:34.000
+Esse o M logo de cara, é só para cenários onde a gente usa o Mock.
+
+45
+00:04:37.000 --> 00:04:38.000
+Belezinha aqui.
+
+46
+00:04:38.000 --> 00:04:42.000
+Então, invertemos esse cara e ele vai retornar.
+
+47
+00:04:42.000 --> 00:04:45.000
+E aqui a gente verifica que só foi chamado uma única vez mesmo.
+
+48
+00:04:45.000 --> 00:04:46.000
+Legal.
+
+49
+00:04:46.000 --> 00:04:50.000
+Então, vamos rodar aqui todos os nossos testes na nossa classe.
+
+50
+00:04:53.000 --> 00:04:56.000
+Para garantir que está tudo passando bonitinho.
+
+51
+00:05:06.000 --> 00:05:08.000
+E perfeito.
+
+52
+00:05:08.000 --> 00:05:14.000
+Então, nossa classe também está testada, bonita e bacana.
+
+53
+00:05:14.000 --> 00:05:16.000
+Agora vamos fazer o seguinte.
+
+54
+00:05:16.000 --> 00:05:18.000
+Eu já estou com o meu Docker de pé aqui.
+
+55
+00:05:18.000 --> 00:05:22.000
+Eu vou rodar todos os testes que temos na aplicação.
+
+56
+00:05:22.000 --> 00:05:26.000
+Desde Domain, até de Application, até de Infraestrutura.
+
+57
+00:05:26.000 --> 00:05:33.000
+Então, pode demorar um pouco, mas já foi tanto os de Domain quanto os de Infraestrutura, eu acho.
+
+58
+00:05:33.000 --> 00:05:34.000
+Ou ainda não.
+
+59
+00:05:35.000 --> 00:05:38.000
+Vamos expandir aqui para ver os que já foram.
+
+60
+00:05:38.000 --> 00:05:41.000
+Bom, já foram os de Domain e já foram os de Application.
+
+61
+00:05:41.000 --> 00:05:45.000
+Então, agora a gente está começando os de Infraestrutura.
+
+62
+00:05:46.000 --> 00:05:48.000
+Que são os mais demoradinhos.
+
+63
+00:05:51.000 --> 00:05:52.000
+Beleza.
+
+64
+00:05:56.000 --> 00:05:57.000
+Beleza.
+
+65
+00:05:57.000 --> 00:06:01.000
+Já foram 118 bonitos aqui de Infraestrutura.
+
+66
+00:06:01.000 --> 00:06:09.000
+Agora a gente está rodando os testes integrados da parte de casos de uso dentro de Infraestrutura.
+
+67
+00:06:10.000 --> 00:06:11.000
+Ok.
+
+68
+00:06:12.000 --> 00:06:14.000
+Já foram 155.
+
+69
+00:06:14.000 --> 00:06:18.000
+Agora vai começar os últimos, que são os end-to-end.
+
+70
+00:06:25.000 --> 00:06:27.000
+São os mais demorados mesmo.
+
+71
+00:06:40.000 --> 00:06:42.000
+Mas estamos quase lá.
+
+72
+00:06:42.000 --> 00:06:45.000
+Então, quase que todos os testes já passaram.
+
+73
+00:06:45.000 --> 00:06:48.000
+Só os end-to-end que são um pouquinho mais demorados.
+
+74
+00:06:48.000 --> 00:06:49.000
+Subcontainer.
+
+75
+00:06:49.000 --> 00:06:50.000
+Subcontainer.
+
+76
+00:07:09.000 --> 00:07:10.000
+Opa!
+
+77
+00:07:10.000 --> 00:07:13.000
+End-to-end de categoria passou.
+
+78
+00:07:15.000 --> 00:07:16.000
+Excelente.
+
+79
+00:07:16.000 --> 00:07:21.000
+Agora vai ser o end-to-end de gênero, que a gente tem.
+
+80
+00:07:23.000 --> 00:07:26.000
+E a última suite de testes aqui.
+
+81
+00:07:47.000 --> 00:07:49.000
+Olha como o teste end-to-end é demorado.
+
+82
+00:07:49.000 --> 00:07:55.000
+É por isso que não pode ter muito na aplicação, porque senão a pipeline de teste começa a demorar muito tempo.
+
+83
+00:07:57.000 --> 00:08:00.000
+É por isso que é bom seguir sempre a pirâmide prática, né?
+
+84
+00:08:00.000 --> 00:08:01.000
+Olha lá.
+
+85
+00:08:01.000 --> 00:08:04.000
+Beleza, agora foram os end-to-end de gênero também.
+
+86
+00:08:05.000 --> 00:08:08.000
+E agora a gente vai fazer o teste end-to-end.
+
+87
+00:08:08.000 --> 00:08:11.000
+É por isso que é bom seguir sempre a pirâmide prática, né?
+
+88
+00:08:11.000 --> 00:08:12.000
+Olha lá.
+
+89
+00:08:12.000 --> 00:08:15.000
+Beleza, agora foram os end-to-end de gênero também.
+
+90
+00:08:17.000 --> 00:08:21.000
+Ah, ainda tinha os testes de API, ainda tinha outros testes de infraestrutura.
+
+91
+00:08:22.000 --> 00:08:24.000
+Mas todos passaram com sucesso.
+
+92
+00:08:24.000 --> 00:08:27.000
+267 na nossa aplicação.
+
+93
+00:08:28.000 --> 00:08:29.000
+Muito bacana.
+
+94
+00:08:29.000 --> 00:08:31.000
+Eu não sei por que está mostrando esse 15 segundos aqui.
+
+95
+00:08:31.000 --> 00:08:33.000
+Talvez seja do último teste, porque demorou pacas.
+
+96
+00:08:34.000 --> 00:08:35.000
+Demorou pacas.
+
+97
+00:08:36.000 --> 00:08:40.000
+Bom, é isso. Espero que vocês tenham gostado.
+
+98
+00:08:40.000 --> 00:08:42.000
+Vejo vocês na próxima aula.
+

@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - Java (Back-end)"
+modulo: "Use cases video media"
+aula: 6
+titulo: "Testes unitários do caso de uso de update media status"
+duracao: "14:48"
+status: transcrita
+conteudo_id: 10044
+video_id: "b5d3ec74-5085-4e66-8ce1-b506819dd295"
+temas: []
+---
+
+# Testes unitários do caso de uso de update media status
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - Java (Back-end)](../f330-admin-catalogo-de-video-codeflix-java-back.md) › [Use cases video media](f330-m26-use-cases-video-media.md)
+
+← [Implementando o caso de uso de upload media by type](../m26-use-cases-video-media/f330-m26-a05-implementando-o-caso-de-uso-de-upload-media-by.md) · [Implementando o caso de uso de update media status](../m26-use-cases-video-media/f330-m26-a07-implementando-o-caso-de-uso-de-update-media-status.md) →
+
+## Transcrição
+
+**[00:00]** Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai começar os testes unitários, o TDD, do caso de uso de atualizar uma mídia com base num conteúdo que viria supostamente do RabbitMQ, só que do ponto de vista do caso de uso não importa da onde ele vem, ele vai receber umas informações e a gente vai atualizar o status da mídia com base nas informações que a gente está aqui determinando com base no nosso negócio por exemplo, então bora lá, vamos abrir aqui a aba de project, a gente tem aqui dentro de mídia, a gente vai criar um novo pacotezinho aqui sem economia de pacotes que é o update, e agora a gente vai criar um novo javaclass que é updateMidiaUseCaseTest, beleza, então receitinha de bolo, extends UseCaseTest, e aí aqui a gente precisa, opa, vamos injetar os caras pertinentes, então default, update, mídia, status, useCase, que é o caso de uso que a gente vai trabalhar em cima, e vamos precisar do videoGateway, que é apenas isso que a gente também vai trabalhar, não vai estar mexendo com resources nesse cara aqui,
+
+**[01:43]** então inject mocks, beleza, e aqui a gente vai retornar apenas listOfVideoGateway, beleza, então vamos lá, vamos pensar juntos o que seria esse caso de uso, basicamente a gente vai receber o ID do vídeo, o ID do resource, pra qual status ele foi, se foi pra completed, qual o encoded location, e só, acho que é isso, e a gente pode atualizar o trailer e podemos atualizar o vídeo, tirando esses dois que são imagens as quais a gente não tem esse conceito de encodar em um outro formato, então a gente só tem que expropar com esses dois, e um cenário para um outfound, por exemplo, então bora lá, public void given a command for video when is valid, deixa eu colar essa ali pra gente focar aqui no centro da tela, when is valid, should update status and encoded location, beleza, even when
+
+**[03:28]** and then, final var expected status igual a media status.completed, vamos já simular que ele foi direto pro completed, final var expected folder igual a media, beleza, final var expected filename, e aí filename.mp4, um exemplo, que é indiferente, e por último, quer dizer, ainda não o último, mas expected type, então a gente vai utilizar video media .type.video, e final var expected media igual a fixture.videos.audiovideo, e esse cara aqui, beleza. Agora a gente vai precisar instanciar um vídeo, vamos usar o System Design, e já vamos aproveitar e já setar uma mídia nele, que é a mídia que a gente quer atualizar, então final var a video aqui, então essa mídia a gente quer atualizar, então ela precisa
+
+**[05:10]** estar presente no vídeo inicial, do contrário, a gente não poderia atualizar o status dela, e aqui por padrão ele já vem com o status pending, tá vendo. Então, beleza, agora final var expected id é igual a a video.getid, e aí por fim a gente vai chamar o nosso querido moquito.when, então when videogatory.findById, vamos fazer o importe estático aqui para poder importar estático lá também, então any, then, opa, then return, optional.off, e vídeo, então sempre vai retornar esse nosso vídeo, e a gente pode também usar aqui o when, né, para já mocar o update, né, videogatory.update any, then answer returns first arg, e aí importe agora, beleza, show de bola. Agora vamos gerar o comando, né, então o comando qual a gente vai usar, então updateMediaCommand.if, e a gente vai colocar aqui basicamente expected status, qual status ele vai, expected id, o id do vídeo, expectedMedia.id, o id da mídia,
+
+**[07:01]** expected folder para qual ele foi, e expected filename do mesmo, show de bola. Agora dis.useCase.execute, né, passando a command, e aí ele, esse cara retorna, né, finalVar, actualOutput, a gente vai usar para verificar aqui algumas coisinhas, e também vamos usar, vamos verificar as informações que vieram do nosso querido update aqui, né, então, na verdade esse output aqui, ele não vai conter muita coisa, então a gente nem precisa se preocupar muito com ele, a gente pode verificar direto o nosso update aqui, né, ou seja, o que foi passado para ser persistido depois de atualizar o status da mídia é o que a gente quer consultar. Então, como que a gente vai consultar isso, né, vou ensinar isso de uma outra maneira agora, utilizando o ArgumentCaptor, né, e o ArgumentCaptor recebe uma classe que será vídeo, né, então, finalVar, Captor, beleza. Agora, a gente vai utilizar do modifyVideoGateway x 1, Update, e aí aqui, ao invés de usar N eq ArgDash, a gente vai usar o
+
+**[08:41]** Captor.Captor, aí ele vai capturar o valor que foi passado para esse método Update na última execução mais recente que ele teve, e aí a gente vai poder chamar Captor.GetValue, FinalVar, ActualVideo aqui, e a gente vai poder usar esse cara para comparar o que ele foi persistido. Então, por exemplo, ao invés de só trabalhar com ActualVideo, a gente vai chamar Get, melhor, vamos deixar assim mesmo, a gente pode usar aqui o GetVideo.Get, porque a gente tem certeza de que ele precisa estar lá, então, FinalVar, ActualVideoMedia, que é o que a gente quer usar aqui para fazer assertions, né, então, assertions, assert="expectedMedia.id="ActualVideoMedia.id".
+
+**[09:46]** A gente pode comparar expectedMedia.rawLocation="rawLocation de lá", expectedMedia.checksum="checksum que ainda continua lá". E agora vem as novidades, né, que é, então, expectedStatus="status", a gente espera que ele tenha sido editado para o Completed. E, por último, expectedFolder.concat=".concatExpectedFilename="EncodedLocation".
+
+**[10:34]** Command, opa, Ctrl-Alt-O, Ctrl-Alt-L para indentar, e nós temos o nosso primeiro teste aqui, bonitão. Inclusive, a gente até pode fazer uma outra verificação, que é o seguinte, assertions, assert="true ActualVideo.getTrailer.exempt", ou seja, o trailer não foi mexido em hipótese alguma, ele continua vazio, e o vídeo sim que foi alterado. Vamos copiar e colar esse cara aqui, e a gente vai fazer a mesma coisa para o trailer, né, então, assert="true ActualVideo.getTrailer.exempt", ou seja, o trailer não foi mexido em hipótese alguma, ele continua vazio, e a gente vai fazer a mesma coisa para o trailer, né, então, aqui a gente vai usar trailer, e aqui trailer, e aqui setTrailer, beleza, beleza, ok, pá, pá, agora aqui assert="true GetVideoExempt.getTrailer.get", e aí compara aqui as propriedades, excelente.
+
+**[11:48]** E aí, por último, a gente pode fazer um testezinho aqui com o do trailer mesmo, que é fazendo um teste de not found, né, então, given a command for trailer when is invalid should do nothing, ou seja, se a gente passar aqui no comando, a gente vai passar aqui no comando, ah tá, peraí, só faltou também uma paradinha que é o seguinte, ó, faltou o verify para o findById eqExpectedId aqui, e aí o argument capture fica depois.
+
+**[12:40]** Beleza, aqui embaixo também precisa do verify, tudo de bola, agora voltando aqui para o cenário atual, então, a gente vai, isso aqui, ok, update, não precisamos mocar porque não vai chegar a entrar no update, e aí o problema é que, expectedMid, a gente vai passar um id randômico, um id simplesmente inválido, e aí com isso, essa mídia não vai dar match com o que eu estou passando aqui, logo, expectedTimes zero para o update, e aqui a gente vai usar o n, né, ou seja, eu não espero que esse cara seja chamado em hipótese alguma, e é isso, na verdade, a gente só vai verificar que esse cara não vai ser chamado em hipótese alguma, porque a gente passou um id errado aqui, que não é o id da mídia de fato que está relacionada com o nosso vídeo, ou seja, vamos supor que eu alterei, ou seja, chegou uma requisição, a gente persistiu esse trailer, aí chegou uma outra requisição e eu coloquei um trailer novo, e aí esse trailer novo gerou também uma nova notificação para o encoding desse novo vídeo, enquanto isso, o antigo ainda estava sendo encodado, então vamos supor que quando o antigo processou, a gente recebeu
+
+**[14:21]** o callback falando, ó, esse vídeo processou, e é o id tal, na hora que chegar aqui, ele não vai dar match, porque eu já troquei o vídeo, coloquei um novo vídeo lá, um novo id, e aí com base nisso, não faz sentido ficar aquele cara lá, então faz sentido ele dar um match found. Enfim, é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+
+---
+
+← [Implementando o caso de uso de upload media by type](../m26-use-cases-video-media/f330-m26-a05-implementando-o-caso-de-uso-de-upload-media-by.md) · [Implementando o caso de uso de update media status](../m26-use-cases-video-media/f330-m26-a07-implementando-o-caso-de-uso-de-update-media-status.md) →

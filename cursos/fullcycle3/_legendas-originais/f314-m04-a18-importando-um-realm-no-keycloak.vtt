@@ -1,0 +1,910 @@
+WEBVTT
+
+1
+00:00:00.240 --> 00:00:06.680
+Bom pessoal, agora nós já temos praticamente todos os pré-requisitos necessários para subir a nossa aplicação, o admin do catálogo de vídeos.
+
+2
+00:00:07.260 --> 00:00:11.700
+Nós já temos rodando aqui no nosso cluster o Keycloak, o MySQL e o ReptMQ.
+
+3
+00:00:12.340 --> 00:00:19.220
+A questão é que nós não temos ainda dentro de cada um desses componentes os recursos necessários para nós realizarmos os nossos testes.
+
+4
+00:00:19.360 --> 00:00:25.240
+Então nós não temos, por exemplo, nenhum usuário lá no Keycloak vá nos permitir ali acessar um dos nossos endpoints.
+
+5
+00:00:25.680 --> 00:00:27.660
+Nós não temos ainda o banco de dados
+
+6
+00:00:27.660 --> 00:00:29.580
+catalog dentro do MySQL.
+
+7
+00:00:30.020 --> 00:00:32.080
+Nós não temos ainda dentro do RabbitMQ
+
+8
+00:00:32.080 --> 00:00:33.640
+as filas, as kills,
+
+9
+00:00:34.120 --> 00:00:35.780
+as exchanges e as bindings
+
+10
+00:00:35.780 --> 00:00:37.600
+que nós precisamos e não temos nem mesmo
+
+11
+00:00:37.600 --> 00:00:39.940
+um usuário para nós nos conectarmos
+
+12
+00:00:39.940 --> 00:00:41.680
+ao RabbitMQ. Então, nós vamos
+
+13
+00:00:41.680 --> 00:00:43.340
+começar a trabalhar aí na criação
+
+14
+00:00:43.340 --> 00:00:48.680
+desses recursos, começando aqui primeiro pelo MySQL e depois no Keycloak, tá?
+
+15
+00:00:48.960 --> 00:00:57.520
+ReptMQ nós iremos trabalhar na próxima aula. Então vamos lá. Primeiro, em relação ao MySQL, nós precisamos de ter ali o banco de dados catalog,
+
+16
+00:00:58.020 --> 00:01:06.140
+assim como nós criamos o Keycloak na mão ali através do DataGrip, né, você poderia utilizar qualquer client aí do seu lado
+
+17
+00:01:06.140 --> 00:01:08.100
+mas seria muito melhor se nós fizéssemos
+
+18
+00:01:08.100 --> 00:01:09.960
+isso automaticamente no momento em que nós
+
+19
+00:01:09.960 --> 00:01:11.920
+subirmos o nosso pod, então nós
+
+20
+00:01:11.920 --> 00:01:14.020
+podemos fazer isso, tá, inclusive eu já alterei
+
+21
+00:01:14.020 --> 00:01:15.700
+aqui o arquivo
+
+22
+00:01:15.700 --> 00:01:17.960
+db.eml e o que eu
+
+23
+00:01:17.960 --> 00:01:19.920
+fiz foi o seguinte, eu coloquei
+
+24
+00:01:19.920 --> 00:01:21.740
+aqui dentro do template
+
+25
+00:01:21.740 --> 00:01:23.300
+da definição do nosso container
+
+26
+00:01:23.300 --> 00:01:25.240
+eu coloquei um lifecycle, tá?
+
+27
+00:01:25.460 --> 00:01:28.480
+E aqui eu estou colocando dentro do post start.
+
+28
+00:01:28.640 --> 00:01:33.140
+Então assim que o nosso container fica de pé, ele vai executar esse determinado comando.
+
+29
+00:01:33.140 --> 00:01:39.260
+E o que eu faço aqui nada mais é do que me conectar ao banco de dados, me conectar ao server.
+
+30
+00:01:39.720 --> 00:01:44.320
+Eu só executo um select1 para verificar se o banco de dados já está de pé, né?
+
+31
+00:01:44.340 --> 00:01:45.860
+Se o meu server já está de pé
+
+32
+00:01:45.860 --> 00:01:47.320
+melhor dizendo, beleza?
+
+33
+00:01:47.540 --> 00:01:49.920
+eu faço isso aqui até
+
+34
+00:01:49.920 --> 00:01:51.620
+que esse select1
+
+35
+00:01:51.620 --> 00:01:53.280
+ele me retorne sucesso
+
+36
+00:01:53.280 --> 00:01:55.180
+ele não me retorne um erro
+
+37
+00:01:55.180 --> 00:01:58.360
+eu aguardo 5 minutos para fazer cada teste
+
+38
+00:01:58.360 --> 00:02:00.180
+e quando o meu MySQL já estiver
+
+39
+00:02:00.180 --> 00:02:01.940
+de pé, eu já tiver ali o meu server
+
+40
+00:02:01.940 --> 00:02:03.580
+sem nenhum problema rodando
+
+41
+00:02:03.580 --> 00:02:05.740
+o que eu faço é criar aqui
+
+42
+00:02:05.740 --> 00:02:07.620
+o esquema catalog
+
+43
+00:02:07.620 --> 00:02:09.820
+e criar também o esquema keycloak,
+
+44
+00:02:09.920 --> 00:02:11.600
+tá? Então, nós não precisamos mais
+
+45
+00:02:11.600 --> 00:02:13.820
+fazer aquele port forward e
+
+46
+00:02:13.820 --> 00:02:15.900
+fazer a criação manualmente sempre que nós
+
+47
+00:02:15.900 --> 00:02:17.880
+soubermos o nosso stateful set, beleza?
+
+48
+00:02:18.460 --> 00:02:19.980
+Então, tenho esse comandinho
+
+49
+00:02:19.980 --> 00:02:21.360
+aqui que vai nos ajudar bastante.
+
+50
+00:02:21.940 --> 00:02:23.680
+Agora, nós vamos
+
+51
+00:02:23.680 --> 00:02:26.020
+aqui fazer os nossos ajustes
+
+52
+00:02:26.020 --> 00:02:28.100
+no Keycloak, na verdade não os ajustes
+
+53
+00:02:28.100 --> 00:02:28.700
+mas criar
+
+54
+00:02:28.700 --> 00:02:32.100
+novos recursos. Para isso nós vamos
+
+55
+00:02:32.100 --> 00:02:34.060
+acessar a documentação, nós
+
+56
+00:02:34.060 --> 00:02:36.160
+temos a parte aqui do Kubernetes
+
+57
+00:02:36.160 --> 00:02:38.060
+Operator para o
+
+58
+00:02:38.060 --> 00:02:40.100
+Keycloak, nós já vimos essa parte, porém
+
+59
+00:02:40.100 --> 00:02:41.980
+nós não falamos sobre o Keycloak e o Realm
+
+60
+00:02:41.980 --> 00:02:43.980
+Import. Então nós temos
+
+61
+00:02:43.980 --> 00:02:45.280
+aqui um custom resource
+
+62
+00:02:45.280 --> 00:02:48.360
+que nos permite passar a definição do nosso Realm
+
+63
+00:02:48.360 --> 00:02:51.380
+e no momento em que nós subirmos esse carinha,
+
+64
+00:02:51.800 --> 00:02:53.520
+ele vai criar todos os recursos
+
+65
+00:02:53.520 --> 00:02:55.920
+que nós estamos especificando aqui dentro, tá?
+
+66
+00:02:56.560 --> 00:02:58.280
+Mas qual é a estrutura que nós devemos seguir?
+
+67
+00:02:58.440 --> 00:03:00.360
+Quais são as propriedades que nós iremos colocar
+
+68
+00:03:00.360 --> 00:03:02.760
+aqui dentro deste custom resource, tá?
+
+69
+00:03:03.580 --> 00:03:04.140
+Bom, é simples.
+
+70
+00:03:05.880 --> 00:03:07.860
+Primeiro, nós precisamos de ter ali os recursos criados
+
+71
+00:03:07.860 --> 00:03:09.940
+no nosso Realm, tá? Nós precisamos de
+
+72
+00:03:09.940 --> 00:03:11.520
+realizar esse passo manualmente,
+
+73
+00:03:11.800 --> 00:03:13.800
+caso a gente ainda não tenha esses
+
+74
+00:03:13.800 --> 00:03:15.720
+recursos exportados
+
+75
+00:03:15.720 --> 00:03:18.000
+de alguma forma. Enquanto
+
+76
+00:03:18.000 --> 00:03:19.740
+eu gravava as aulas lá para o admin
+
+77
+00:03:19.740 --> 00:03:21.700
+do catálogo de vídeos, eu mostrei
+
+78
+00:03:21.700 --> 00:03:23.780
+como nós conseguimos criar alguns recursos,
+
+79
+00:03:23.940 --> 00:03:26.020
+como nós criamos usuários, criamos grupos,
+
+80
+00:03:26.180 --> 00:03:27.780
+criamos clients, criamos permissões
+
+81
+00:03:27.780 --> 00:03:30.000
+lá no Keycloak através do console,
+
+82
+00:03:30.120 --> 00:03:32.000
+tá? E ali eu mostrei também como nós
+
+83
+00:03:32.000 --> 00:03:33.400
+conseguimos fazer o export.
+
+84
+00:03:34.220 --> 00:03:36.140
+Então, caso você não saiba, você pode procurar
+
+85
+00:03:36.140 --> 00:03:38.040
+ali nas aulas da sessão
+
+86
+00:03:38.040 --> 00:03:40.000
+sobre Keycloak, lá no
+
+87
+00:03:40.000 --> 00:03:42.020
+projeto prático do admin do catálogo de vídeos,
+
+88
+00:03:45.920 --> 00:03:47.880
+que eu mostro como nós conseguimos criar os recursos e então fazer a exportação para um arquivo JSON,
+
+89
+00:03:48.060 --> 00:03:49.980
+tá? Mas caso você não queira assistir
+
+90
+00:03:49.980 --> 00:03:51.900
+as aulas, você queira pegar simplesmente
+
+91
+00:03:51.900 --> 00:03:53.880
+esse arquivo JSON, não tem nenhum
+
+92
+00:03:53.880 --> 00:03:55.720
+problema, tá? Porque eu tenho esse arquivo JSON
+
+93
+00:03:55.720 --> 00:03:57.260
+salvo aqui
+
+94
+00:03:57.260 --> 00:03:59.880
+no repositório do admin do catálogo de vídeos,
+
+95
+00:04:00.420 --> 00:04:01.760
+no próprio repositório da Fullcycle,
+
+96
+00:04:05.300 --> 00:04:08.240
+tá? Então você pode acessar esse repositório, você pode vir aqui na pasta Docker, beleza?
+
+97
+00:04:08.920 --> 00:04:11.340
+E aqui dentro de .docker nós temos que cloak,
+
+98
+00:04:11.660 --> 00:04:14.620
+e aqui eu tenho o arquivo JSON com tudo aquilo que nós precisamos, tá?
+
+99
+00:04:14.660 --> 00:04:17.320
+Então eu criei alguns usuários, alguns recursos,
+
+100
+00:04:17.540 --> 00:04:19.340
+e fiz o export para este arquivo.
+
+101
+00:04:19.480 --> 00:04:22.680
+Caso você já tenha um Realm criado, utilize o seu Realm, tá?
+
+102
+00:04:22.740 --> 00:04:24.580
+Você só precisa fazer a exportação,
+
+103
+00:04:27.960 --> 00:04:31.960
+e você pode entender como funciona a exportação acessando aqui a documentação, import and export realms,
+
+104
+00:04:32.600 --> 00:04:34.160
+e ele vai explicar tudo para você, tá?
+
+105
+00:04:34.180 --> 00:04:39.220
+Eu também explico lá na seção, no módulo, né, sobre o admin do catálogo de vídeos,
+
+106
+00:04:39.620 --> 00:04:41.320
+que você pode conferir, beleza?
+
+107
+00:04:41.320 --> 00:04:46.300
+Então eu vou utilizar, eu vou utilizar aqui esse arquivo JSON que eu já havia exportado.
+
+108
+00:04:46.380 --> 00:04:47.760
+E não tem nenhum segredo, tá?
+
+109
+00:04:48.120 --> 00:04:53.000
+Eu vou copiar todo o conteúdo do arquivo e eu vou converter esse arquivo para YAML.
+
+110
+00:04:53.100 --> 00:04:55.280
+Então, eu vou procurar aqui no Google JSON to YAML.
+
+111
+00:04:55.280 --> 00:04:57.500
+E eu vou pegar aqui...
+
+112
+00:04:57.500 --> 00:04:59.880
+Deixa eu procurar aqui novamente.
+
+113
+00:05:00.560 --> 00:05:01.540
+JSON to YAML.
+
+114
+00:05:05.180 --> 00:05:06.640
+E eu vou pegar aqui o primeiro carinha que aparecer, tá? Beleza? É esse daqui
+
+115
+00:05:06.640 --> 00:05:08.820
+eu vou colar toda a definição
+
+116
+00:05:08.820 --> 00:05:10.560
+e beleza, eu já tenho aqui o meu
+
+117
+00:05:10.560 --> 00:05:12.820
+YAML, o YAML com toda a definição do meu
+
+118
+00:05:12.820 --> 00:05:14.560
+Realm. Então vamos lá, primeiro
+
+119
+00:05:14.560 --> 00:05:16.980
+nós iremos aqui utilizar essa sintaxe
+
+120
+00:05:16.980 --> 00:05:18.340
+tá? Deixa eu copiar aqui
+
+121
+00:05:18.340 --> 00:05:21.020
+esse carinha e eu vou criar um arquivo
+
+122
+00:05:21.020 --> 00:05:30.080
+aqui no nosso projeto, não folder mais um new file será o keycloak-import.yml
+
+123
+00:05:30.080 --> 00:05:34.720
+vou colar aqui dentro beleza aqui eu vou colocar um nome específico que eu já havia
+
+124
+00:05:34.720 --> 00:05:41.480
+preparado que é kc codeflix realm beleza e eu vou colocar também dentro da nossa namespace
+
+125
+00:05:41.480 --> 00:05:46.060
+tá a namespace codeflix é importante que seja dentro da mesma namespace, tá? A namespace CodeFlix, é importante que seja dentro da mesma namespace que nós
+
+126
+00:05:46.060 --> 00:05:47.740
+temos o Keycloak rodando.
+
+127
+00:05:48.160 --> 00:05:49.840
+Aqui dentro nós vamos colocar o nome do nosso
+
+128
+00:05:49.840 --> 00:05:51.820
+cluster resource, tá? E esse nome
+
+129
+00:05:51.820 --> 00:05:53.780
+é justamente o nome aqui do Keycloak, tá?
+
+130
+00:05:54.240 --> 00:05:55.520
+O nome deste carinha aqui.
+
+131
+00:05:55.840 --> 00:05:57.620
+Keycloak, nós temos metadata, name,
+
+132
+00:05:57.960 --> 00:05:59.180
+e é isso aqui que nós vamos pegar.
+
+133
+00:05:59.880 --> 00:06:00.320
+Beleza?
+
+134
+00:06:05.780 --> 00:06:06.060
+E aqui dentro de Realm, de fato, nós teremos a nossa definição.
+
+135
+00:06:11.140 --> 00:06:11.840
+Então, nós vamos copiar aqui todo o IML gerado e eu vou colocar aqui dentro, tá?
+
+136
+00:06:12.320 --> 00:06:12.860
+Beleza.
+
+137
+00:06:15.080 --> 00:06:15.860
+Deixa eu só ajustar a orientação.
+
+138
+00:06:17.100 --> 00:06:19.340
+É um arquivo bem grandinho.
+
+139
+00:06:19.820 --> 00:06:20.380
+Beleza.
+
+140
+00:06:20.720 --> 00:06:20.820
+Perfeito.
+
+141
+00:06:22.540 --> 00:06:22.560
+Temos aqui aquilo que nós precisamos, né?
+
+142
+00:06:25.740 --> 00:06:28.460
+Nós podemos aqui conferir, por exemplo, um dos usuários que eu criei foi o usuário classifier, e eu tenho esse usuário aqui
+
+143
+00:06:28.460 --> 00:06:30.180
+username classifier
+
+144
+00:06:30.180 --> 00:06:32.980
+first name usuário, last name classifier
+
+145
+00:06:32.980 --> 00:06:34.280
+tem o email fake aqui
+
+146
+00:06:34.280 --> 00:06:36.420
+utilizado, e eu tenho o hash também
+
+147
+00:06:36.420 --> 00:06:38.100
+da minha senha, certo?
+
+148
+00:06:38.700 --> 00:06:39.940
+então, tudo ok
+
+149
+00:06:39.940 --> 00:06:42.380
+nós podemos agora fazer o apply
+
+150
+00:06:42.380 --> 00:06:44.460
+desse arquivo, então vamos aqui no terminal
+
+151
+00:06:44.460 --> 00:06:46.580
+vou dar cubeubectl
+
+152
+00:06:46.580 --> 00:06:48.340
+apply-f
+
+153
+00:06:48.340 --> 00:06:49.980
+passando keycloak
+
+154
+00:06:49.980 --> 00:06:51.200
+import
+
+155
+00:06:51.200 --> 00:06:53.420
+keycloak import
+
+156
+00:06:53.420 --> 00:06:55.400
+.eml
+
+157
+00:06:55.400 --> 00:06:58.820
+deixa eu verificar aqui se o nome está certo
+
+158
+00:06:58.820 --> 00:07:01.220
+keycloak
+
+159
+00:07:01.220 --> 00:07:04.500
+aí, beleza, keycloak import
+
+160
+00:07:04.500 --> 00:07:06.520
+certinho, Vamos aguardar
+
+161
+00:07:06.520 --> 00:07:08.440
+aqui, verificar se nós não teremos nenhum erro, né?
+
+162
+00:07:09.440 --> 00:07:10.360
+E beleza. Foi
+
+163
+00:07:10.360 --> 00:07:12.700
+criado aqui. Nós podemos acompanhar o status
+
+164
+00:07:12.700 --> 00:07:14.340
+dessa importação
+
+165
+00:07:14.340 --> 00:07:16.680
+utilizando aqui este comando que o próprio
+
+166
+00:07:16.680 --> 00:07:18.760
+a própria documentação nos entrega.
+
+167
+00:07:18.860 --> 00:07:20.620
+Então você pode vir aqui na documentação
+
+168
+00:07:20.620 --> 00:07:22.220
+e utilizar este comando,
+
+169
+00:07:22.620 --> 00:07:24.540
+mas eu já tenho ele aqui preparado porque nós
+
+170
+00:07:24.540 --> 00:07:26.440
+precisamos de realizar alguns ajustes,
+
+171
+00:07:26.520 --> 00:07:28.240
+tá? Deixa eu colar ele aqui
+
+172
+00:07:28.240 --> 00:07:30.080
+para nós entendermos. Nós temos o
+
+173
+00:07:30.080 --> 00:07:32.060
+comando kubectl get e aqui
+
+174
+00:07:32.060 --> 00:07:33.560
+nós temos que cloak realm
+
+175
+00:07:33.560 --> 00:07:36.040
+imports barra o nome
+
+176
+00:07:36.040 --> 00:07:37.380
+do nosso cluster resource, tá?
+
+177
+00:07:38.040 --> 00:07:39.600
+Esse nome aqui que nós utilizamos,
+
+178
+00:07:39.720 --> 00:07:41.920
+kc-codeflix-realm, eu coloquei aqui.
+
+179
+00:07:42.280 --> 00:07:45.320
+E precisamos também especificar a nossa Namespace que é CodeFlix
+
+180
+00:07:45.320 --> 00:07:47.840
+E beleza, nós executamos
+
+181
+00:07:47.840 --> 00:07:49.000
+Aqui e nós teremos
+
+182
+00:07:49.000 --> 00:07:52.000
+Acesso aos nossos logs
+
+183
+00:07:52.000 --> 00:07:53.760
+Então o dono está como
+
+184
+00:07:53.760 --> 00:07:56.300
+Falso, ou seja, ainda não foi concluído a importação
+
+185
+00:07:56.300 --> 00:07:57.820
+Porém já foi iniciado
+
+186
+00:07:57.820 --> 00:07:59.200
+Então nós temos aqui que ele está
+
+187
+00:07:59.200 --> 00:08:01.300
+Rodando o import job
+
+188
+00:08:01.300 --> 00:08:04.020
+E não tem nenhum erro, ele não identificou nenhum erro
+
+189
+00:08:04.020 --> 00:08:06.300
+Até agora, agora basta nós esperarmos
+
+190
+00:08:06.300 --> 00:08:08.560
+aqui que a importação
+
+191
+00:08:08.560 --> 00:08:10.060
+aconteça com sucesso, tá
+
+192
+00:08:10.060 --> 00:08:12.440
+então assim que finalizar eu volto com a gravação
+
+193
+00:08:12.440 --> 00:08:14.460
+da aula, bom pessoal a importação
+
+194
+00:08:14.460 --> 00:08:16.240
+demorou cerca de 3 minutos, mas agora
+
+195
+00:08:16.240 --> 00:08:18.000
+já está concluído, então nós temos aqui o
+
+196
+00:08:18.000 --> 00:08:20.160
+done e 4, beleza
+
+197
+00:08:20.160 --> 00:08:22.220
+e agora nós vamos obter aqui as
+
+198
+00:08:22.220 --> 00:08:26.840
+credenciais, então nós vamos primeiro pegar o username para que a gente consiga acessar o console, né?
+
+199
+00:08:26.860 --> 00:08:28.400
+O admin lá do Keycloak.
+
+200
+00:08:29.080 --> 00:08:31.180
+E o nome do nosso usuário é admin.
+
+201
+00:08:31.460 --> 00:08:33.640
+E agora nós precisamos também da nossa senha, tá?
+
+202
+00:08:33.660 --> 00:08:34.440
+Do nosso password.
+
+203
+00:08:35.260 --> 00:08:36.760
+Então, deixa eu pegar aqui o comando.
+
+204
+00:08:37.200 --> 00:08:37.540
+Beleza?
+
+205
+00:08:37.600 --> 00:08:40.200
+Já mostrei como nós conseguimos executar esses comandos aqui.
+
+206
+00:08:47.840 --> 00:08:49.180
+Então, eu vou pegar aqui simplesmente a nossa password deixa eu copiar mas antes disso, claro que nós precisamos fazer um port forward, tá?
+
+207
+00:08:49.500 --> 00:08:52.300
+então vamos aqui fazer um port forward
+
+208
+00:08:52.300 --> 00:08:53.860
+a porta utilizada é a
+
+209
+00:08:53.860 --> 00:08:55.040
+porta 8080
+
+210
+00:08:55.040 --> 00:08:57.960
+e dessa forma nós vamos conferir se de fato
+
+211
+00:08:57.960 --> 00:08:59.800
+o nosso realm foi importado com sucesso
+
+212
+00:08:59.800 --> 00:09:02.180
+vou voltar aqui no meu navegador
+
+213
+00:09:02.180 --> 00:09:04.220
+vou acessar localhost
+
+214
+00:09:04.220 --> 00:09:07.720
+8080, beleza.
+
+215
+00:09:09.740 --> 00:09:12.220
+Ok, estamos acessando aqui o console.
+
+216
+00:09:14.480 --> 00:09:20.280
+Aqui na password eu vou colar a senha que eu já havia copiado e que é admin.
+
+217
+00:09:22.680 --> 00:09:28.540
+Beleza, autenticação realizada com sucesso e agora nós verificaremos se nós temos o nosso
+
+218
+00:09:28.540 --> 00:09:35.900
+Realm aqui dentro, tá? E temos FC3 CodeFlix, nós podemos visualizar aqui os nossos usuários, beleza?
+
+219
+00:09:36.120 --> 00:09:45.860
+Tem o usuário admin, classifier, unauthorized e usuário vídeos, os nossos grupos e assim por diante, tá? Então, a importação aconteceu com sucesso,
+
+220
+00:09:46.140 --> 00:09:50.180
+agora nós já temos o nosso MySQL sendo executado, né?
+
+221
+00:09:50.180 --> 00:09:51.900
+No momento em que nós criamos o nosso container,
+
+222
+00:09:52.000 --> 00:09:55.700
+nós já criamos os esquemas, os databases que nós vamos utilizar.
+
+223
+00:09:56.060 --> 00:09:57.280
+No momento em que nós subimos aqui,
+
+224
+00:09:57.280 --> 00:10:00.080
+também nós criamos todos esses recursos
+
+225
+00:10:00.080 --> 00:10:03.100
+para deixar aí o nosso Realm preparado
+
+226
+00:10:03.100 --> 00:10:05.080
+para nós realizarmos os nossos testes, tá bom?
+
+227
+00:10:05.540 --> 00:10:07.360
+Eu espero que você tenha gostado de mais essa aula,
+

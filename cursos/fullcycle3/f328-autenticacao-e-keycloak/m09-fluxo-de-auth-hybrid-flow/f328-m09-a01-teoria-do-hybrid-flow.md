@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Autenticação e Keycloak"
+modulo: "Fluxo de auth - Hybrid Flow"
+aula: 1
+titulo: "Teoria do Hybrid Flow"
+duracao: "08:45"
+status: transcrita
+conteudo_id: 11023
+video_id: "fe569693-f81a-4c22-ad2f-5dd5293df8b5"
+temas: []
+---
+
+# Teoria do Hybrid Flow
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Autenticação e Keycloak](../f328-autenticacao-e-keycloak.md) › [Fluxo de auth - Hybrid Flow](f328-m09-fluxo-de-auth-hybrid-flow.md)
+
+← [Implementando logout](../m08-fluxo-de-auth-implicit-flow/f328-m08-a10-implementando-logout.md) · [Testando o endereço de login e o retorno do code](../m09-fluxo-de-auth-hybrid-flow/f328-m09-a02-testando-o-endereco-de-login-e-o-retorno-do-code.md) →
+
+## Transcrição
+
+**[00:00]** Salve dez, beleza? Continuando a nossa saga aqui no curso de Key Cloak, o próximo fluxo de autenticação que nós vamos ver aqui no curso é semelhante ao Implicit Flow. A gente até falou nas últimas aulas um pouquinho dele, deu um spoiler de como que ele funciona. Ele tem a ver com o Implicit Flow. Na verdade, ele vai ser a junção, a gente pode falar que esse Hybrid Flow é a junção do Implicit Flow mais o Authorization Code. Mas como que isso vai funcionar na prática? A aula aqui é pra ver a teoria. Eu quero duplicar essa pasta do Implicit Flow porque a gente vai usar a mesma aplicação, porque o intuito do Hybrid Flow também é trabalhar com aplicações front-end.
+
+**[00:54]** Então, vou fazer aqui a duplicação. Vou colocar aqui Hybrid Flow. Aí a diferença é que o nomezinho aqui vai ser diferente. Eu já estou fazendo esse ajuste pra não esquecer. Aqui na pasta Workspaces tem que estar o Hybrid Flow também. Depois a gente faz o npm install pra ele... não vai mudar nada porque são os mesmos libs. Se bem que, tá certo aqui, eu coloquei isso e depois eu coloco o comando pra que a gente possa rodar no final das contas. Então, com essa pasta aqui, eu quero mudar esse arquivinho aqui, que vai ser o Hybrid Flow, e vou colocar o conteúdo aqui do plant.uml e vou até gerar o diagrama corrente. Deixa eu só selecionar tudo aqui e na pasta Alt, tá aqui o meu arquivo, que eu vou copiá-lo aqui pra raiz.
+
+**[02:13]** Então, esse carinha aqui morre e fica esses dois aqui. Inclusive, tem também a parte do Readme que eu tenho ela aqui, eu já vou colocar aqui também. Daqui a pouco a gente volta aqui pra esse ponto. Mas vamos abrir a imagem. O processo vai ser o seguinte, eu como usuário acesso ali o aplicativo ou aplicação através do browser do meu User Agent, aí eu vou solicitar uma autorização, que considero que é apenas o acesso, apenas uma formalização que eu estou tentando acessar ali a aplicação Client. Então, ele vai, eu não estou autenticado, ele vai solicitar uma autorização ali para o que Cloak Authorization serve, devolve-se a tela de login para o browser, usuário insere as credenciais, autentica o usuário, beleza.
+
+**[03:16]** Então, olha que interessante o que vai acontecer aqui. Nós vamos ter o retorno do código de autorização e dos tokens. Eu coloquei aqui apenas o ID token, a gente pode colocar aqui, inclusive, dá pra fazer a mudança aonde que está aqui o ID token. Vou colocar também, ID token e access token, porque nós podemos pedir somente o access token, somente o ID token ou os dois. Agora, eu vou pegar a imagem de volta, vou matar essa aqui, posicionar novamente, quem não tem chances para dúvida. Então, ele vai retornar os dois tokens, aí redirecionou ali para o Client com os dois tokens, mais o código de autorização. Como nós já temos acesso ali no front-end aos tokens, nós já estamos autenticados a princípio. Então, é aquela situação do implicit flow, de ter performance na comunicação, porque eu não preciso fazer mais uma etapa para estar autenticado, o usuário já sai usando a aplicação instantaneamente. Mas, como eu tenho acesso ao código de autorização, eu faço aquela chamada, que é feita no
+
+**[04:57]** authorization code, para poder fazer a troca do código de autorização, por uma nova dupla de access token e ID token, além do refresh token também, que vai vir nesse processo. Mas, por que isso está sendo feito? Isso aqui é para a gente poder trabalhar justamente com a forma híbrida. A gente trabalha das duas formas, permitindo uma segurança maior, mas ao mesmo tempo, trabalhando-se com performance. Porque dessa forma aqui, eu tenho aquele token, eu tenho aquele access token e ID token iniciais, depois acaba se trocando. Então, eu deixo de usar aqueles tokens iniciais, e tenho ali formalizado, até mesmo com o refresh token, permitindo que eu renove essa autenticação. Então, o fluxo é esse. Essa etapa aqui, ela é assíncrona, porque ela está sendo feita de forma silenciosa, por trás da aplicação do usuário. Então, pegando aqui o nosso readme, está explicado justamente isso que eu falei aqui. E esse método de autenticação, ele também trabalha com single sign-on, que a gente está batendo e redirecionando para o QCLOCK normalmente. E na hora de fazer a configuração da chamada, que vai gerar a URL de login, nós podemos passar um response type code, para ele poder retornar o código de autorização e o access token, ou eu coloco code token e ID token, se retorna os dois tokens, mais o código de autorização. E você sabe, é aquela história, se você não precisa do ID token,
+
+**[06:39]** mas no caso, ele é importante. Porque se eu passar no logout, ele faz o logout automaticamente. Então, vale a pena. A chamada que a gente teria é justamente de volta, seria essa aqui. E continua-se com a hashtag na URL. Então, esse trecho todo daqui para frente, não vai para o servidor. Então, esse fluxo aqui, também não é recomendado para aplicações back-end. Mas vem ali o status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, status, O que a gente tem que fazer na nossa aplicação no final das contas, por isso que eu dupliquei, porque é o mesmo sistema, é no momento do callback, que nós fazemos aqui o nosso login, eu vou manter o fluxo atual de já armazenar ali nos cookies, e o usuário já sai autentificado, mas eu acrescento aquela etapa de fazer a troca, fazer a troca é fazer uma chamada HTTP como foi feito lá no load, e aqui no front-end a gente pode inclusive usar o Fetch API da mesma forma, show de bola, então a gente não tem que desenvolver nada, só acrescentar, inclusive
+
+**[08:19]** tentar que mudar, aqui eu não coloquei título, depois a gente pode até colocar o título, achei que tinha um preço de flow aqui, só tem que mudar o processo ali final, o logout é a mesma coisa, o processo de login vai ser alterado com um pequeno detalhe, então é bem simples esse fluxo de autenticação aqui pessoal, então vamos seguindo a nossa nova saga aqui no curso de Keycloak, é isso aí e até a próxima.
+
+---
+
+← [Implementando logout](../m08-fluxo-de-auth-implicit-flow/f328-m08-a10-implementando-logout.md) · [Testando o endereço de login e o retorno do code](../m09-fluxo-de-auth-hybrid-flow/f328-m09-a02-testando-o-endereco-de-login-e-o-retorno-do-code.md) →

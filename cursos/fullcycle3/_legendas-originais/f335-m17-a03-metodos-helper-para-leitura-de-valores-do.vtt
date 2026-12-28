@@ -1,0 +1,202 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:10.000
+E bom, aproveitando que a gente está nessa onda de ajustes gerais, né,
+
+3
+00:00:10.000 --> 00:00:18.000
+que eu até renomei o nome do módulo porque era pra gente já ir pro módulo de Identity Provider,
+
+4
+00:00:18.000 --> 00:00:23.000
+mas não tem problema, né, já que a gente está nessa onda,
+
+5
+00:00:23.000 --> 00:00:32.000
+tem uma mudança que a gente pode fazer, que é bastante interessante, que nos permite ter menos problemas,
+
+6
+00:00:32.000 --> 00:00:37.000
+que é justamente criar um helperzinho pra justamente fazer isso aqui, né,
+
+7
+00:00:37.000 --> 00:00:42.000
+um helperzinho pra leitura de valores aqui do ResultSet.
+
+8
+00:00:42.000 --> 00:00:54.000
+Então, o que a gente vai fazer? Aqui no Utils eu vou criar um carinha novo chamado jdbc-utils,
+
+9
+00:00:54.000 --> 00:01:03.000
+que ele vai facilitar... ele até poderia estar aqui dentro do jdbc, tá?
+
+10
+00:01:03.000 --> 00:01:13.000
+Como a gente já tem aqui a parte de Utils, na verdade vamos fazer o seguinte, eu vou mover ele pro jdbc,
+
+11
+00:01:13.000 --> 00:01:19.000
+e esse http-client a gente poderia mover pra dentro aqui de gateway-clients, tá?
+
+12
+00:01:19.000 --> 00:01:23.000
+Não sei se ele está sendo usado em algum lugar, acho que ele nem está sendo usado ainda não,
+
+13
+00:01:23.000 --> 00:01:29.000
+então a gente aproveita e põe aqui, e aí já mata esse Utils aqui, beleza.
+
+14
+00:01:29.000 --> 00:01:32.000
+Então, o que a gente vai fazer aqui nesse jdbc-utils?
+
+15
+00:01:32.000 --> 00:01:41.000
+Primeiro, marcado como final, e construtor privado pra ninguém entender dele, public static,
+
+16
+00:01:41.000 --> 00:01:55.000
+a gente vai colocar aqui instant, getInstant, e aí vai ter basicamente ResultSet, rs, e string prop.
+
+17
+00:01:56.000 --> 00:02:10.000
+E a gente vai basicamente chamar rs.getObject, e ele pode lançar, esse aqui é Deception,
+
+18
+00:02:10.000 --> 00:02:13.000
+vou continuar lançando, não tem problema.
+
+19
+00:02:13.000 --> 00:02:21.000
+Só que tem um pequeno detalhe aqui, que é o seguinte, vamos fazer uma programação mais segura,
+
+20
+00:02:21.000 --> 00:02:41.000
+então if prop == nulo, ou prop == isBlank, ou rs == nulo, a gente já vai retornar nulo aqui,
+
+21
+00:02:41.000 --> 00:02:44.000
+então já é uma medida de segurança.
+
+22
+00:02:44.000 --> 00:02:52.000
+Depois, a gente vai obter, na verdade, esse cara, e nem vamos utilizar assim,
+
+23
+00:02:52.000 --> 00:03:10.000
+vamos utilizar, prop.getTimeStamp.toInstant, e dar um, ou melhor, esse cara pode ser nulo,
+
+24
+00:03:10.000 --> 00:03:28.000
+então var ts if ts == nulo, return nulo, senão ts.toInstant.
+
+25
+00:03:28.000 --> 00:03:35.000
+Então, dessa maneira, a gente cria esse helperzinho que já converte pra instant.
+
+26
+00:03:36.000 --> 00:03:43.000
+Aquele getObjectInstant, ele não funciona direito pra todas as bases.
+
+27
+00:03:43.000 --> 00:03:53.000
+E aqui a gente vai criar um outro que é localDate, então getLocalDate, que é basicamente a mesma coisa,
+
+28
+00:03:53.000 --> 00:04:01.000
+a única que muda aqui, que não é getTimeStamp, é getDate, e aí a gente, toLocalDate.
+
+29
+00:04:01.000 --> 00:04:07.000
+E aí esses aqui, isso já é suficiente.
+
+30
+00:04:07.000 --> 00:04:12.000
+Então, se prop == nulo, ou forBlank, ou rs == nulo, ele já retorna.
+
+31
+00:04:12.000 --> 00:04:25.000
+E aqui, por exemplo, a gente chama jdbcUtils.getInstant, passando rs e passando o eventDate.
+
+32
+00:04:25.000 --> 00:04:35.000
+E aí a gente até pode reutilizar esse cara em vários outros lugares.
+
+33
+00:04:35.000 --> 00:04:40.000
+Aqui, account jdbc, com certeza a gente também deve ter aqui.
+
+34
+00:04:40.000 --> 00:04:47.000
+Aqui a gente tem string, account, nossa, a gente nem tem datas aqui, né?
+
+35
+00:04:48.000 --> 00:04:55.000
+Então aqui temos getString, e aqui não temos nenhuma modificação no plano.
+
+36
+00:04:55.000 --> 00:05:04.000
+No plano a gente tem 1, 2, 3, inclusive.
+
+37
+00:05:05.000 --> 00:05:10.000
+1, 2, 3.
+
+38
+00:05:14.000 --> 00:05:17.000
+E na subscript a gente também tem.
+
+39
+00:05:17.000 --> 00:05:23.000
+A gente tem aqui, passando esse cara.
+
+40
+00:05:23.000 --> 00:05:35.000
+E a gente tem aqui, aqui e aqui, inclusive.
+
+41
+00:05:35.000 --> 00:05:47.000
+getLocalDate, doi, e aqui é createDate e updateDate.
+
+42
+00:05:47.000 --> 00:05:53.000
+Show de bola, hein?
+
+43
+00:05:53.000 --> 00:05:56.000
+Vamos mudar todos os testes?
+
+44
+00:05:56.000 --> 00:06:01.000
+Vamos mudar todos os testes para garantir que está tudo passando.
+
+45
+00:06:06.000 --> 00:06:07.000
+Boa!
+
+46
+00:06:07.000 --> 00:06:08.000
+Excelente!
+
+47
+00:06:08.000 --> 00:06:14.000
+Então todos os nossos testes estão passando corretamente, o que significa que é ótimo
+
+48
+00:06:14.000 --> 00:06:23.000
+e agora a gente está mais safe aqui nessas conversões de datas que podem apresentar esses problemas aí.
+
+49
+00:06:23.000 --> 00:06:25.000
+Então é isso, espero que vocês tenham gostado.
+
+50
+00:06:25.000 --> 00:06:27.000
+Vejo vocês na próxima aula.
+

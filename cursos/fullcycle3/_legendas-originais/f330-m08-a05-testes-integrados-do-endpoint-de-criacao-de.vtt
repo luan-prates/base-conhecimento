@@ -1,0 +1,742 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.440
+Olá, sejam bem-vindos a mais uma aula e na aula de hoje a gente vai criar o
+
+2
+00:00:04.440 --> 00:00:10.760
+primeiro TDD do teste do Endpoint de criação de categoria.
+
+3
+00:00:10.760 --> 00:00:15.520
+Então, apertem os cintos e bora lá. Primeiro, a gente já deixou um
+
+4
+00:00:15.520 --> 00:00:19.280
+testezinho dummy aqui, que é o teste, então vamos renomeá-lo para um nome mais
+
+5
+00:00:19.280 --> 00:00:25.000
+decente. E eu vou pegar aqui do nosso CreateCategoryUseCaseIntegrationTest
+
+6
+00:00:25.000 --> 00:00:31.000
+Eu vou copiar esse nomezinho aqui, e na verdade eu vou copiar até mais coisas.
+
+7
+00:00:31.000 --> 00:00:38.000
+Eu vou copiar isso aqui tudo, vou substituir, e aí a gente vê o que a gente vai usar.
+
+8
+00:00:38.000 --> 00:00:48.000
+Então, GiveAValidCommand, when calls CreateCategory, should return CategoryId.
+
+9
+00:00:48.000 --> 00:00:54.000
+Ok, então a gente tem aqui Films, Description, ok, não temos integração,
+
+10
+00:00:54.000 --> 00:00:57.000
+então a gente não precisa verificar que não tem nada no banco.
+
+11
+00:00:57.000 --> 00:01:04.000
+Aqui ele tem um comando, beleza. Aqui UseCase, a gente não tem UseCase,
+
+12
+00:01:04.000 --> 00:01:10.000
+também não temos isso, também não temos isso, nem isso, e beleza, isso aqui tudo
+
+13
+00:01:10.000 --> 00:01:14.000
+também a gente remove. Então, o que a gente vai fazer aqui, primeiro de tudo?
+
+14
+00:01:14.000 --> 00:01:19.000
+Eu vou mostrar pra vocês como é que a gente usa o MockMVC pra simular um post,
+
+15
+00:01:19.000 --> 00:01:23.000
+que é o nosso recurso, lá pro nosso controller. Então vamos lá,
+
+16
+00:01:23.000 --> 00:01:30.000
+dis.mvc.perform, então ele vai performar uma ação.
+
+17
+00:01:30.000 --> 00:01:33.000
+Que ação? Vamos criar aqui em cima essa ação.
+
+18
+00:01:33.000 --> 00:01:39.000
+Você vai utilizar a classe chamada MockMVCRequestBuilders, tá vendo?
+
+19
+00:01:39.000 --> 00:01:45.000
+Aprenda esse nome, MockMVCRequestBuilders, com S no final, que é normalmente as classes
+
+20
+00:01:45.000 --> 00:01:50.000
+úteis que ajudam no sector de métodos. Aprenda esse nome porque você vai usar muito,
+
+21
+00:01:50.000 --> 00:01:54.000
+principalmente fazendo esses testes de controller, é muito, muito, muito, muito.
+
+22
+00:01:54.000 --> 00:01:59.000
+Então MockMVCRequestBuilders. O que a gente vai usar? Post.
+
+23
+00:01:59.000 --> 00:02:04.000
+Então vamos fazer um post para a barra Categories.
+
+24
+00:02:04.000 --> 00:02:08.000
+E o que a gente vai passar de ContentType?
+
+25
+00:02:08.000 --> 00:02:12.000
+ContentType, vamos passar um application JSON.
+
+26
+00:02:12.000 --> 00:02:18.000
+E que JSON que a gente vai enviar? Bom, a gente vai enviar um content,
+
+27
+00:02:18.000 --> 00:02:25.000
+um content que é o conteúdo, content type não, um content,
+
+28
+00:02:25.000 --> 00:02:30.000
+que é justamente o nosso conteúdo. E quem que a gente vai enviar?
+
+29
+00:02:30.000 --> 00:02:36.000
+Bom, a gente poderia colocar o command, o command poderíamos colocar,
+
+30
+00:02:36.000 --> 00:02:43.000
+mas não vamos usar o command. Por quê? Porque este command está dentro de application.
+
+31
+00:02:43.000 --> 00:02:49.000
+E aqui a gente não tem anotações como JSONProperty, que é o bind da API.
+
+32
+00:02:49.000 --> 00:02:54.000
+Então a gente vai criar um cara novo, vamos abrir aqui o nosso project,
+
+33
+00:02:54.000 --> 00:03:00.000
+vamos até a parte do source main, Java, Category,
+
+34
+00:03:00.000 --> 00:03:06.000
+vamos criar aqui um cara chamado PackageModels,
+
+35
+00:03:06.000 --> 00:03:21.000
+e vamos criar um cara novo, que vai ser um record, createCategoryAPIInput.
+
+36
+00:03:21.000 --> 00:03:29.000
+Então esse cara, ele vai ser quem a gente espera no nosso contrato com a nossa API.
+
+37
+00:03:29.000 --> 00:03:35.000
+E quem que a gente espera então? A gente espera string name,
+
+38
+00:03:35.000 --> 00:03:42.000
+a gente espera uma string description, e a gente espera um boolean,
+
+39
+00:03:42.000 --> 00:03:50.000
+então vamos colocar aqui como maiúsculo, active.
+
+40
+00:03:50.000 --> 00:03:54.000
+E aí, aqui tem um grande truque.
+
+41
+00:03:54.000 --> 00:04:00.000
+Então o front-end, ele não vai mandar como active, ele vai mandar como isActive.
+
+42
+00:04:00.000 --> 00:04:04.000
+Então vamos usar aqui uma anotação chamada JSONProperty,
+
+43
+00:04:04.000 --> 00:04:10.000
+para definir como vai ser essa anotação, fazendo esse atributo com o bind do JSON.
+
+44
+00:04:10.000 --> 00:04:16.000
+Então esse cara aqui é name, como esse cara ele está como, ele é camel case,
+
+45
+00:04:16.000 --> 00:04:21.000
+mas ele não tem uma segunda palavra, não faria diferença a gente colocar.
+
+46
+00:04:21.000 --> 00:04:27.000
+A gente pode simplesmente não colocar, mas vamos colocar porque esse aqui precisa,
+
+47
+00:04:27.000 --> 00:04:29.000
+o isActive precisa.
+
+48
+00:04:29.000 --> 00:04:31.000
+E aí você pode estar se perguntando,
+
+49
+00:04:31.000 --> 00:04:36.000
+eu não poderia configurar o ObjectMapper da aplicação para fazer isso?
+
+50
+00:04:36.000 --> 00:04:42.000
+Sim, e a gente vai fazer na próxima aula a configuração do ObjectMapper especificamente.
+
+51
+00:04:42.000 --> 00:04:47.000
+Mas tem um pequeno detalhe, gafanhoto, que as classes records,
+
+52
+00:04:47.000 --> 00:04:56.000
+elas ainda não estão funcionando muito bem com o bind de snake case com o nosso querido ObjectMapper.
+
+53
+00:04:56.000 --> 00:05:00.000
+Então é interessante a gente declarar aqui o próprio JSONProperty,
+
+54
+00:05:00.000 --> 00:05:02.000
+especificando qual é o nome da propriedade.
+
+55
+00:05:02.000 --> 00:05:05.000
+Combinado? Então é apenas por isso que a gente está declarando aqui.
+
+56
+00:05:05.000 --> 00:05:08.000
+E beleza, então declaramos esse cara aqui,
+
+57
+00:05:08.000 --> 00:05:11.000
+agora a gente vai passar, a gente não vai passar um command,
+
+58
+00:05:11.000 --> 00:05:13.000
+a gente vai passar este carinha aqui,
+
+59
+00:05:23.000 --> 00:05:25.000
+A gente vai passar direto assim?
+
+60
+00:05:25.000 --> 00:05:27.000
+Não, a gente precisa de quem?
+
+61
+00:05:27.000 --> 00:05:29.000
+Do ObjectMapper.
+
+62
+00:05:29.000 --> 00:05:31.000
+Então, por hora, vamos fazer o seguinte,
+
+63
+00:05:31.000 --> 00:05:35.000
+vou injetar aqui o ObjectMapper,
+
+64
+00:05:35.000 --> 00:05:37.000
+o mapper da aplicação,
+
+65
+00:05:37.000 --> 00:05:39.000
+e a gente vai usar ele.
+
+66
+00:05:39.000 --> 00:05:45.000
+Então, dis.mapper.writeValueAsString ou AsBytes,
+
+67
+00:05:45.000 --> 00:05:47.000
+aqui é indiferente, ele aceita os dois,
+
+68
+00:05:47.000 --> 00:05:49.000
+mas vamos colocar AsString.
+
+69
+00:05:49.000 --> 00:05:52.000
+E esse cara, ele lança um exception,
+
+70
+00:05:52.000 --> 00:05:56.000
+então vamos colocar aqui no nosso método,
+
+71
+00:05:56.000 --> 00:05:58.000
+que ele faz um throws de exception mesmo.
+
+72
+00:05:58.000 --> 00:06:00.000
+Como é um método de teste, não tem problema.
+
+73
+00:06:00.000 --> 00:06:02.000
+Beleza, então é isso.
+
+74
+00:06:02.000 --> 00:06:05.000
+Fizemos aqui o post,
+
+75
+00:06:05.000 --> 00:06:08.000
+então final var request,
+
+76
+00:06:08.000 --> 00:06:12.000
+então esse cara é quem a gente vai passar para o perform,
+
+77
+00:06:12.000 --> 00:06:16.000
+e o perform vai performar, como o nome já disse,
+
+78
+00:06:16.000 --> 00:06:18.000
+esta requisição aqui.
+
+79
+00:06:18.000 --> 00:06:21.000
+E aí, o que a gente pode colocar aqui depois do perform?
+
+80
+00:06:21.000 --> 00:06:24.000
+Então, ele tem alguns caras,
+
+81
+00:06:24.000 --> 00:06:29.000
+tem o endExpect, endDo, endExpectedAll,
+
+82
+00:06:29.000 --> 00:06:31.000
+e tem o endReturn.
+
+83
+00:06:31.000 --> 00:06:34.000
+A gente vai utilizar por hora, primeiro o endDo,
+
+84
+00:06:34.000 --> 00:06:36.000
+e quem que a gente vai colocar aqui?
+
+85
+00:06:36.000 --> 00:06:38.000
+Quando ele recebe um ResultHandler?
+
+86
+00:06:38.000 --> 00:06:41.000
+ResultHandler,
+
+87
+00:06:41.000 --> 00:06:46.000
+mockMvcResultHandlers.log,
+
+88
+00:06:46.000 --> 00:06:49.000
+ou log, ou print, tanto faz.
+
+89
+00:06:49.000 --> 00:06:51.000
+Vamos colocar aqui o print,
+
+90
+00:06:51.000 --> 00:06:53.000
+vou importar estaticamente,
+
+91
+00:06:53.000 --> 00:06:56.000
+e agora a gente pode endExpectAll,
+
+92
+00:06:56.000 --> 00:07:00.000
+então aqui a gente vai passar uma lista de predicados.
+
+93
+00:07:00.000 --> 00:07:02.000
+Então, o que a gente espera, por exemplo?
+
+94
+00:07:02.000 --> 00:07:09.000
+Vamos lá, mockMvcResultMatchers,
+
+95
+00:07:09.000 --> 00:07:12.000
+agora a gente vai usar o matchers e não o handler,
+
+96
+00:07:12.000 --> 00:07:13.000
+esse aqui é o matchers,
+
+97
+00:07:13.000 --> 00:07:18.000
+a gente vai colocar aqui statusIsCreated.
+
+98
+00:07:18.000 --> 00:07:21.000
+Então, esse é um cara que a gente espera,
+
+99
+00:07:21.000 --> 00:07:23.000
+vamos importar estaticamente aqui para o...
+
+100
+00:07:23.000 --> 00:07:24.000
+Opa, peraí.
+
+101
+00:07:24.000 --> 00:07:27.000
+Vamos importar estaticamente aqui para que a gente possa,
+
+102
+00:07:27.000 --> 00:07:30.000
+com o autocomplete, ser mais prático.
+
+103
+00:07:30.000 --> 00:07:31.000
+Qual outro a gente espera?
+
+104
+00:07:31.000 --> 00:07:33.000
+A gente espera também que o header,
+
+105
+00:07:33.000 --> 00:07:39.000
+esse cara aqui, mockMvcResultMatchersHeader,
+
+106
+00:07:39.000 --> 00:07:41.000
+ponto, ponto não, né?
+
+107
+00:07:41.000 --> 00:07:45.000
+Qual é a propriedade, então string,
+
+108
+00:07:45.000 --> 00:07:50.000
+a gente espera que volte um header chamado location,
+
+109
+00:07:50.000 --> 00:07:53.000
+com o valor, barra, categories,
+
+110
+00:07:53.000 --> 00:07:58.000
+barra, 1, 2, 3, beleza?
+
+111
+00:07:58.000 --> 00:08:01.000
+E esse 1, 2, 3 vai vir da onde?
+
+112
+00:08:01.000 --> 00:08:03.000
+Bom, esse cara a gente precisa mockar.
+
+113
+00:08:03.000 --> 00:08:06.000
+Então, lembra que a gente injetou o mockbin aqui?
+
+114
+00:08:06.000 --> 00:08:08.000
+Vamos utilizá-lo.
+
+115
+00:08:08.000 --> 00:08:12.000
+Aqui a gente vai usar do, ou melhor,
+
+116
+00:08:12.000 --> 00:08:20.000
+when mockito.when createExecute com N mesmo,
+
+117
+00:08:20.000 --> 00:08:22.000
+não tem problema, né?
+
+118
+00:08:22.000 --> 00:08:24.000
+Deixa eu fazer o importe estático aqui
+
+119
+00:08:24.000 --> 00:08:27.000
+para ficar fácil de importar o N.
+
+120
+00:08:27.000 --> 00:08:29.000
+Then return,
+
+121
+00:08:29.000 --> 00:08:32.000
+a gente tem que retornar um header, lembra?
+
+122
+00:08:32.000 --> 00:08:35.000
+Então, um header de api.write,
+
+123
+00:08:35.000 --> 00:08:38.000
+vamos fazer o caso feliz,
+
+124
+00:08:38.000 --> 00:08:40.000
+vou importar estaticamente o write,
+
+125
+00:08:40.000 --> 00:08:42.000
+e aí ele espera um retorno,
+
+126
+00:08:42.000 --> 00:08:44.000
+que é o retorno do nosso caso de uso,
+
+127
+00:08:44.000 --> 00:08:46.000
+que é um categoryOutput.
+
+128
+00:08:46.000 --> 00:08:49.000
+Então aqui, new, categoryOutput,
+
+129
+00:08:49.000 --> 00:08:53.000
+e ele recebe uma categoria, tá vendo?
+
+130
+00:08:53.000 --> 00:08:55.000
+Só que esse cara,
+
+131
+00:08:55.000 --> 00:08:58.000
+a gente não precisa necessariamente
+
+132
+00:08:58.000 --> 00:09:00.000
+devolver uma categoria inteira,
+
+133
+00:09:00.000 --> 00:09:04.000
+a gente pode também criar um outro construtor
+
+134
+00:09:04.000 --> 00:09:08.000
+que recebe apenas o id da categoria.
+
+135
+00:09:08.000 --> 00:09:12.000
+Então, vamos lá, categoryId,
+
+136
+00:09:12.000 --> 00:09:17.000
+id, e aí ele devolve aqui o id,
+
+137
+00:09:17.000 --> 00:09:20.000
+e a gente vai usar esse cara aqui,
+
+138
+00:09:20.000 --> 00:09:27.000
+.from categoryId 1, 2, 3,
+
+139
+00:09:27.000 --> 00:09:31.000
+que é o que ele está esperando ali embaixo.
+
+140
+00:09:31.000 --> 00:09:32.000
+Ficou de bola.
+
+141
+00:09:32.000 --> 00:09:35.000
+Então, vamos executar o nosso teste.
+
+142
+00:09:35.000 --> 00:09:37.000
+Ah, calma aí, antes de executar o nosso teste,
+
+143
+00:09:37.000 --> 00:09:39.000
+a gente precisa do verify, né?
+
+144
+00:09:39.000 --> 00:09:40.000
+Aqui a gente colocou N,
+
+145
+00:09:40.000 --> 00:09:42.000
+então é importante a gente verificar.
+
+146
+00:09:42.000 --> 00:09:46.000
+Vamos colocar verify, createUseCase times 1,
+
+147
+00:09:46.000 --> 00:09:49.000
+eu espero que só tenha sido chamado
+
+148
+00:09:49.000 --> 00:09:52.000
+uma única vez o método execute,
+
+149
+00:09:52.000 --> 00:09:55.000
+com argdet,
+
+150
+00:09:55.000 --> 00:09:58.000
+então a gente vai utilizar,
+
+151
+00:09:58.000 --> 00:10:01.000
+fazer um verify do argumento que ele recebeu,
+
+152
+00:10:01.000 --> 00:10:03.000
+e a gente vai apelidar de cmd,
+
+153
+00:10:03.000 --> 00:10:04.000
+como se fosse um command,
+
+154
+00:10:04.000 --> 00:10:06.000
+e aqui a gente vai colocar,
+
+155
+00:10:06.000 --> 00:10:07.000
+vou quebrar uma linha,
+
+156
+00:10:07.000 --> 00:10:09.000
+então todas as verificações.
+
+157
+00:10:09.000 --> 00:10:11.000
+Quais são as verificações?
+
+158
+00:10:11.000 --> 00:10:14.000
+Vamos lá, objects,
+
+159
+00:10:14.000 --> 00:10:15.000
+igual a gente fez para os caras,
+
+160
+00:10:15.000 --> 00:10:19.000
+equals expectedName,
+
+161
+00:10:19.000 --> 00:10:23.000
+igual a comand.name,
+
+162
+00:10:23.000 --> 00:10:24.000
+que mais?
+
+163
+00:10:24.000 --> 00:10:30.000
+ee, expectedDescription,
+
+164
+00:10:30.000 --> 00:10:33.000
+comandDescription,
+
+165
+00:10:33.000 --> 00:10:37.000
+e ee aqui embaixo, expectedIsActive,
+
+166
+00:10:37.000 --> 00:10:41.000
+com o isActive aqui.
+
+167
+00:10:41.000 --> 00:10:42.000
+Show de bola.
+
+168
+00:10:42.000 --> 00:10:45.000
+Vamos executar o nosso teste?
+
+169
+00:10:45.000 --> 00:10:47.000
+Executa o nosso teste,
+
+170
+00:10:47.000 --> 00:10:49.000
+o primeiro teste do TDD,
+
+171
+00:10:49.000 --> 00:10:50.000
+então lembrando que no TDD o primeiro passo
+
+172
+00:10:50.000 --> 00:10:51.000
+ele vai ficar red,
+
+173
+00:10:51.000 --> 00:10:53.000
+vai ficar vermelho,
+
+174
+00:10:53.000 --> 00:10:55.000
+porque ele nem tem a implementação,
+
+175
+00:10:55.000 --> 00:10:58.000
+então o nosso teste quebrou,
+
+176
+00:10:58.000 --> 00:11:00.000
+e agora,
+
+177
+00:11:00.000 --> 00:11:01.000
+opa,
+
+178
+00:11:01.000 --> 00:11:02.000
+beleza,
+
+179
+00:11:02.000 --> 00:11:04.000
+o teste está quebrado,
+
+180
+00:11:04.000 --> 00:11:06.000
+então agora a gente vai,
+
+181
+00:11:06.000 --> 00:11:07.000
+na próxima aula,
+
+182
+00:11:07.000 --> 00:11:08.000
+começar a implementação de fato,
+
+183
+00:11:08.000 --> 00:11:11.000
+e corrigir esse nosso teste.
+
+184
+00:11:11.000 --> 00:11:12.000
+Combinado?
+
+185
+00:11:12.000 --> 00:11:14.000
+Vejo vocês então na próxima aula.
+

@@ -1,0 +1,59 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Fundamentos da arquitetura de software"
+modulo: "Fundamentos"
+aula: 3
+titulo: "Arquitetura de solução"
+duracao: "06:58"
+status: transcrita
+conteudo_id: 7459
+video_id: "6912b0fc-fa5b-4ad8-a55b-168ce6304114"
+temas: []
+---
+
+# Arquitetura de solução
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Fundamentos da arquitetura de software](../f315-fundamentos-da-arquitetura-de-software.md) › [Fundamentos](f315-m01-fundamentos.md)
+
+← [Arquitetura tecnológica e corporativa](../m01-fundamentos/f315-m01-a02-arquitetura-tecnologica-e-corporativa.md) · [O que e arquitetura de software](../m01-fundamentos/f315-m01-a04-o-que-e-arquitetura-de-software.md) →
+
+## Transcrição revisada pela plataforma
+
+Olá pessoal, tudo bem? No nosso vídeo anterior falamos um pouco sobre arquitetura tecnológica e arquitetura corporativa. Neste vídeo falaremos sobre arquitetura de soluções e arquitetura de software. Então vamos começar falando sobre arquitetura de soluções e para que ela serve.
+
+Normalmente escutamos falar muito: “eu sou arquiteto de soluções”. Vamos entender o que é esse arquiteto de soluções e como ele ajuda no dia a dia nas empresas. A primeira coisa que temos que entender é que a arquitetura de soluções fica entre a área de negócios e a área de software. É uma área realmente técnica, mas é uma área técnica com visão muito clara no negócio, então esse é um ponto importante que temos que entender. 
+
+Basicamente você consegue transformar um requisito de negócio em solução de software. Como eu consigo enxergar um monte de especificações, necessidades que as empresas têm (e muitas vezes as empresas têm necessidades tão malucas, tão grandes), os arquitetos de soluções têm que conseguir ir a fundo nesses problemas e pensar: “como eu posso fazer isso virar software?”. Um dos papéis diários de um arquiteto ou uma arquiteta de solução é fazer desenhos arquiteturais da solução para conseguir reproduzir como o software vai funcionar.
+
+Então se tem uma coisa que um arquiteto ou uma arquiteta de solução tem que saber fazer é desenhar. E obviamente existem diversas formas de você documentar, desenhar, de você conseguir expor o seu pensamento para solucionar um determinado problema em formatos de diagramas, por exemplo. O arquiteto de solução é uma pessoa bem focada em conseguir fazer essa expressão, transformar aquilo que está na cabeça dele, baseado em tudo o que ele pegou, em desenho. Então tem diversas formas de trabalhar. Ele faz, por exemplo, o diagrama C4, UML, BPMN. Tudo isso são formas de como você pode transformar algo que está na cabeça do cliente em solução de software. 
+
+Agora uma coisa super importante também é que o arquiteto ou arquiteta de soluções sempre vai analisar os impactos comerciais em relação a uma escolha tecnológica. Porque como sabemos, normalmente quando vamos desenvolver qualquer tipo de solução existem diversas formas de você fazer isso. Então o arquiteto de solução vai entender qual é o contexto que aquele determinado cliente está, para que ele consiga escolher qual tecnologia ele vai trabalhar. Vamos imaginar um exemplo muito simples: se toda a arquitetura, se todos os softwares e legado que tem naquela empresa está utilizando, por exemplo, AWS, você não vai fazer um cliente migrar toda sua infraestrutura para o Google somente porque você acha que o Google é melhor, a não ser que tenha um ponto financeiro que vai impactar muito fortemente ali, então perceba que depende muito do contexto. 
+
+Toda a base de dados central daquele sistema é Oracle, você não vai mudar um banco de dados para SQL Server, a não ser que faça muito sentido. Então esses impactos em relação a escolhas tecnológicas o arquiteto de solução vai ter que ser uma pessoa com muito bom senso para conseguir fazer algo que realmente faça sentido, tanto a curto quanto a médio e longo prazo ali no sistema. 
+
+E uma coisa que é muito comum de vermos é um arquiteto de solução fazendo reuniões com clientes no estágio de pré venda e de venda. Então muitas vezes um consultor, um closer, uma pessoa que vai lá para fechar uma venda, não é uma pessoa especialista em software, ela entende de forma geral como precificar, como é que o software funciona, como é que as coisas funcionam, mas muitas vezes ela precisa que um arquiteto de solução acompanhe a reunião para que ele consiga mostrar detalhes mais técnicos, conseguindo assim gerar soluções mais técnicas e apresentar para o cliente como que, tecnicamente, eles podem implantar determinada solução para auxiliar nesse processo de venda. Então é muito comum mesmo o arquiteto de solução estar perto do processo de vendas.
+
+O arquiteto de solução também vai conseguir fazer uma análise de custos para o negócio. Normalmente quando você vai vender um software, por exemplo, tem ali o quanto você vai gastar para implantar o meu software. Vamos imaginar que eu tenho um sistema que vai te ajudar de CRM por exemplo, eu tenho o meu custo, as minhas licenças, mas existem integrações, existem migrações e muitas vezes metrificar, quantificar tudo isso é um pouco mais complexo. Então a área de vendas pode conseguir ver licenças e o que for preciso, mas é o arquiteto de solução que vai conseguir gerar um pouco mais de previsibilidade em relação a custos para o negócio, para a solução como um todo depois que ela estiver implantada. 
+
+Então isso aqui que estamos falando é sobre a parte de arquitetura de solução. Arquiteto de solução é uma pessoa técnica, é um alguém que gosta de negócio, é uma pessoa que entende de tecnologia, é alguém que se comunica bem normalmente e consegue expressar em números, em diagramas aquilo que a empresa está precisando naquele determinado momento. 
+
+No nosso próximo vídeo vamos começar a falar sobre o famoso arquiteto ou arquiteta de software. Então vamos lá.
+
+## Transcrição
+
+**[00:00]** Olá pessoal, tudo bem? No nosso vídeo anterior a gente falou um pouco sobre arquitetura tecnológica e arquitetura corporativa. Já nesse vídeo a gente vai falar sobre arquitetura de soluções e arquitetura de software. Então vamos começar aqui falando sobre arquitetura de soluções e pra que serve essa parada. Normalmente a gente escuta muito falar, eu sou arquiteto de soluções. É um nome bonito, inclusive. Vamos entender o que é um arquiteto ou uma arquiteta de soluções, o que isso aí ajuda no dia a dia nas empresas. Então a primeira coisa que a gente tem que entender é que a arquitetura de soluções ela fica entre a área de negócios e a área de software. Então é uma área realmente técnica, mas é uma área técnica com visão muito clara no negócio. Então isso é um ponto importante que a gente tem que entender. Então basicamente você consegue transformar o requisito de negócio em solução de software.
+
+**[01:04]** Como que eu consigo enxergar um monte de especificações, um monte de necessidade que as empresas têm e muitas vezes as empresas têm necessidades tão malucas, tão grandes ali, que o arquiteto ou arquiteta de soluções tem que conseguir ir a fundo nesses problemas e pensar, como que eu posso fazer isso virar software. Então isso é um ponto super importante. Um dos papéis diários de um arquiteto ou uma arquiteta de solução é fazer desenhos arquiteturais da solução para conseguir reproduzir como que o software vai funcionar. Então se tem uma coisa que um arquiteto ou uma arquiteta de solução tem que saber fazer é desenhar.
+
+**[01:54]** Obviamente existem diversas formas de você documentar, de você desenhar, de você conseguir basicamente expor o seu pensamento para solucionar um determinado problema em formatos de diagramas, por exemplo. Então o arquiteto de solução é uma pessoa realmente bem focada em conseguir fazer essa expressão, transformar aquilo que está na cabeça dele baseado em tudo que ele pegou em desenho. Então esse cara desenha pra caramba. Então tem diversas formas de trabalhar, então faz, por exemplo, diagrama C4, UML, DPMN. Então tudo isso são formas de como que você pode transformar algo que está na cabeça do cliente em solução de software. Agora uma coisa super importante também é que o arquiteto ou arquiteta de soluções ele sempre vai analisar os impactos comerciais em relação a uma escolha tecnológica. Porque como a gente sabe, normalmente quando a gente vai desenvolver qualquer tipo de solução existem diversas formas de você fazer isso. Então o arquiteto de solução ele vai entender qual é o contexto que aquele determinado cliente está, pra que ele consiga escolher qual tecnologia que ele vai trabalhar. Vamos imaginar um exemplo muito simples, se toda arquitetura, se todo o software legado que tem naquela empresa está utilizando, por
+
+**[03:36]** exemplo, AWS, você não vai fazer eventualmente um cliente migrar toda a sua infraestrutura, sei lá, para o Google somente porque você acha que o Google é melhor ou qualquer coisa desse tipo. A não ser que tenha um ponto financeiro que vai impactar muito fortemente ali. Então perceba que depende muito do contexto. Toda a base de dados central daquele sistema é Oracle, você não vai fazer mudar um banco de dados para SQL Server, a não ser que faça muito sentido. Então esses impactos em relação a escolhas tecnológicas, o arquiteto de solução ele vai ter que ser uma pessoa com muito bom senso para conseguir fazer algo que realmente faça sentido, tanto a curto quanto a médio e quanto a longo prazo ali no sistema. E uma coisa que é muito comum de a gente ver, é um arquiteto de solução fazendo reuniões com clientes no estágio de pré-venda e de venda. Muitas vezes o que acontece? Um consultor, um closer, uma pessoa que vai lá para fechar uma venda, ela não é uma pessoa especialista em software, ela entende de forma geral como o preço fica, como é que o software funciona, como é que as coisas funcionam, mas muitas vezes ela precisa que um arquiteto de solução acompanhe a reunião para que ele consiga mostrar detalhes mais técnicos, para conseguir gerar soluções mais técnicas, apresentar para o cliente como que tecnicamente eles podem implantar determinada solução para auxiliar nesse processo de venda.
+
+**[05:13]** Então é muito, mas muito comum mesmo, o arquiteto de solução estar perto do processo de vendas. Então isso é um ponto super importante. E outra coisa, o arquiteto de solução, ele vai conseguir fazer uma análise de custos para o negócio. Como assim? Normalmente, quando você vai vender um software, por exemplo, tem ali o quanto você vai gastar para implantar o meu software. Vamos imaginar que eu tenho um sistema que vai te ajudar de CRM, por exemplo. Eu tenho meu custo, as minhas licenças e tudo mais, mas existem integrações, existem migrações e muitas vezes metrificar, quantificar tudo isso é um pouco mais complexo. Então a área de vendas pode conseguir ver licenças e tudo mais, mas é o arquiteto de solução que vai conseguir gerar um pouco mais de previsibilidade em relação a custos para o negócio, para a solução como um todo, depois que ela esteja implantada. Então isso é um ponto super importante para a gente conseguir trabalhar. Então isso aqui que a gente está falando é sobre a parte de arquitetura de solução. O arquiteto de solução é uma pessoa técnica, é uma pessoa que gosta de negócio, é uma pessoa que entende de tecnologia, é uma pessoa que se comunica bem normalmente e que consegue expressar em números, em diagramas, aquilo que a empresa está precisando naquele determinado momento. Maravilha? No nosso próximo vídeo a gente vai começar a falar sobre um outro camarada que é um famoso arquiteto ou
+
+**[06:53]** arquiteta de software. Então vamos lá!
+
+---
+
+← [Arquitetura tecnológica e corporativa](../m01-fundamentos/f315-m01-a02-arquitetura-tecnologica-e-corporativa.md) · [O que e arquitetura de software](../m01-fundamentos/f315-m01-a04-o-que-e-arquitetura-de-software.md) →

@@ -1,0 +1,314 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.920
+Bom, pessoal, a gente está chegando quase no final do nosso desenho aqui, né?
+
+2
+00:00:06.920 --> 00:00:13.240
+E olha só que interessante, então vamos recapitular, porque faltam chamadas assíncronas
+
+3
+00:00:13.240 --> 00:00:14.240
+aqui.
+
+4
+00:00:14.240 --> 00:00:20.560
+Basicamente, a nossa SPA vai poder bater na nossa Wallet Core para realizar transações,
+
+5
+00:00:20.560 --> 00:00:27.000
+vai poder capturar e ver o balance e também vai conseguir pegar os nossos statements.
+
+6
+00:00:27.000 --> 00:00:32.800
+Agora o que a gente tem que pensar aqui é o seguinte, como que os dados das nossas
+
+7
+00:00:32.800 --> 00:00:39.720
+transações para gerar o nosso balance, o nosso saldo, e para gerar o nosso extrato
+
+8
+00:00:39.720 --> 00:00:44.360
+vão aparecer aqui nesses micro-serviços?
+
+9
+00:00:44.360 --> 00:00:47.200
+Como que isso vai acontecer?
+
+10
+00:00:47.200 --> 00:00:52.720
+Então o que a gente tem que entender é que toda transação, ela vai cair sempre aqui
+
+11
+00:00:52.720 --> 00:00:59.400
+primeiro, e o que vai cair aqui, a gente vai esperar um evento falando que entrou
+
+12
+00:00:59.400 --> 00:01:05.200
+uma nova transação para o cliente tal, e daí esses caras aqui vão ter que sincronizar
+
+13
+00:01:05.200 --> 00:01:10.400
+essas informações de forma assíncrona, tá?
+
+14
+00:01:10.400 --> 00:01:16.120
+Então olha só que interessante, então por conta disso, a gente vai ter que fazer o que?
+
+15
+00:01:16.240 --> 00:01:22.680
+Tem um tópico que o Balance Service vai ler para pegar a alteração do Wallet Core, e
+
+16
+00:01:22.680 --> 00:01:29.920
+a gente vai ter um outro tópico que o Statement, a Microservice vai ler, e quem que vai publicar
+
+17
+00:01:29.920 --> 00:01:32.200
+é o nosso Wallet Core.
+
+18
+00:01:32.200 --> 00:01:37.240
+Então tudo que acontece no Wallet Core, o Balance pega o que interessa para ele, o Statement
+
+19
+00:01:37.240 --> 00:01:44.520
+pega o que serve para ele, e daí a gente tem esses três micro-serviços, mas a consistência
+
+20
+00:01:44.520 --> 00:01:52.360
+aqui é eventual, obviamente, mas o grande ponto é que tudo que acontece na nossa Wallet
+
+21
+00:01:52.360 --> 00:02:00.240
+Core, vai ser replicado para os nossos outros micro-serviços através de eventos, legal?
+
+22
+00:02:00.240 --> 00:02:04.280
+Como que a gente faz isso no final das contas, galera?
+
+23
+00:02:04.280 --> 00:02:09.600
+Basicamente eu não quero nesse caso especificar qual o sistema que a gente vai usar, se a
+
+24
+00:02:09.600 --> 00:02:13.560
+gente vai usar um SQS, se a gente vai usar um Kafka, se a gente vai usar o RebxMQ, isso
+
+25
+00:02:13.560 --> 00:02:18.560
+não interessa nesse momento aqui para a gente, o que interessa é que quando eu olhar eu
+
+26
+00:02:18.560 --> 00:02:20.720
+quero saber que isso vai acontecer.
+
+27
+00:02:20.720 --> 00:02:28.840
+Então o que eu vou fazer é o seguinte, eu vou criar um outro relacionamento aqui, da
+
+28
+00:02:28.840 --> 00:02:37.840
+minha Wallet Core, com o meu Balance Service, e esse Uses aqui eu vou chamar esse cara aqui
+
+29
+00:02:37.840 --> 00:02:42.400
+de Topic, por que Topic?
+
+30
+00:02:42.400 --> 00:02:50.520
+Porque ele vai ficar lendo um tópico de uma fila, ou alguma coisa desse tipo, para pegar
+
+31
+00:02:50.520 --> 00:02:59.600
+essas informações, e também a gente vai ter a mesma coisa para o Wallet Core por Statement
+
+32
+00:02:59.600 --> 00:03:06.080
+Service, ou seja, o Wallet Core publica um tópico e esse cara lê desse tópico aqui
+
+33
+00:03:06.080 --> 00:03:07.520
+para a gente.
+
+34
+00:03:07.520 --> 00:03:11.080
+Então olha só que interessante que vai ficar agora aqui.
+
+35
+00:03:11.080 --> 00:03:27.000
+Vamos olhar, vamos lá, então caiu na nossa SPA, aí a nossa Wallet Core, ela manda essa
+
+36
+00:03:27.000 --> 00:03:33.720
+informação para cá, está vendo, usando um tópico, a Wallet Core manda os dados para
+
+37
+00:03:33.720 --> 00:03:39.040
+cá também, usando um tópico também, entende?
+
+38
+00:03:39.040 --> 00:03:45.240
+Então as coisas aqui, elas começam a ficar um pouco mais claras aqui para a gente.
+
+39
+00:03:45.240 --> 00:03:52.800
+Porém, aqui para a gente, se você olhar, a visualização da chamada desse cara aqui,
+
+40
+00:03:52.800 --> 00:04:00.000
+está parecendo igual a chamada aqui, parece que tudo é síncrono, e aqui essa replicação
+
+41
+00:04:00.000 --> 00:04:02.960
+desses dados é algo assíncrono.
+
+42
+00:04:03.080 --> 00:04:05.400
+Então o que a gente pode fazer, galera?
+
+43
+00:04:05.400 --> 00:04:10.800
+Tem uma parada muito louca que dá para a gente fazer aqui, que é o seguinte, eu vou
+
+44
+00:04:10.800 --> 00:04:15.440
+pegar e vou colocar aqui em cima, basicamente é copiar e colar, tá galera?
+
+45
+00:04:15.440 --> 00:04:22.620
+Que a gente coloca assim, add rel tag, o nome da nossa tag vai ser assim, que o line style
+
+46
+00:04:22.620 --> 00:04:24.640
+vai ser dashed lines.
+
+47
+00:04:24.640 --> 00:04:26.800
+Então o que significa?
+
+48
+00:04:26.800 --> 00:04:35.160
+Que quando a gente chegar aqui embaixo no topic, eu posso colocar assim, tags é igual
+
+49
+00:04:35.160 --> 00:04:38.040
+a sync, tá vendo?
+
+50
+00:04:38.040 --> 00:04:42.280
+E aqui eu vou colocar tags é igual a sync também.
+
+51
+00:04:42.280 --> 00:04:50.760
+E quando eu fizer isso, vamos ver se ele já vai carregar aqui para mim, automático,
+
+52
+00:04:50.760 --> 00:04:56.920
+tá vendo aqui, virou tracejado essa chamada.
+
+53
+00:04:56.920 --> 00:05:03.280
+Então aqui para a gente está claro, é tracejado, vai chamar de forma assíncrona.
+
+54
+00:05:03.280 --> 00:05:06.960
+Então isso aqui é um dos pontos importantes.
+
+55
+00:05:06.960 --> 00:05:13.640
+Então olha só que interessante, com isso eu consigo ver tudo que está acontecendo.
+
+56
+00:05:13.640 --> 00:05:20.320
+Bateu na minha SPA, a SPA pode chamar o wallet core, a SPA pode chamar o microservice de
+
+57
+00:05:20.320 --> 00:05:26.400
+statement, pode chamar o microservice balance, o microservice de balance e statement são
+
+58
+00:05:26.400 --> 00:05:31.080
+sincronizados através do core, todo mundo tem seu próprio banco de dados.
+
+59
+00:05:31.080 --> 00:05:35.960
+Quando eu preciso de uma transação, eu vou bater no payment ACL para fazer um pagamento
+
+60
+00:05:35.960 --> 00:05:41.440
+e esse pagamento vai bater num sistema externo, que é o meu payment gateway.
+
+61
+00:05:41.440 --> 00:05:46.240
+Galera, ficou top, fala a verdade.
+
+62
+00:05:46.240 --> 00:05:52.760
+Então se você olhar, a gente não precisa de um monte de firula para conseguir entender
+
+63
+00:05:52.760 --> 00:05:59.640
+o nosso sistema, basta bater aqui e que está tudo certinho o que a gente faz, como é que
+
+64
+00:05:59.640 --> 00:06:01.280
+as chamadas acontecem.
+
+65
+00:06:01.280 --> 00:06:06.680
+Obviamente que a gente está fazendo essa chamada aqui muito mais pensando no que acontece,
+
+66
+00:06:06.680 --> 00:06:14.720
+a gente não está botando as camadas de infraestrutura, load balancer, kubernetes, etc, mas o mais
+
+67
+00:06:14.720 --> 00:06:19.640
+importante aqui para a gente é saber os sistemas, os containers que a gente vai trabalhar.
+
+68
+00:06:19.640 --> 00:06:24.200
+Infraestrutura daí é um outro caso, é uma outra seara aí.
+
+69
+00:06:24.200 --> 00:06:25.200
+Beleza?
+
+70
+00:06:25.200 --> 00:06:34.720
+Galera, estou mega feliz de a gente ter feito aqui em conjunto, se você percebeu, eu acredito
+
+71
+00:06:34.720 --> 00:06:42.600
+que não tem nenhuma pegadinha de forma geral trabalhar com o PlankOML, como você sabe
+
+72
+00:06:42.600 --> 00:06:49.280
+também, tem toda aquela documentação e aquela documentação sim vai te ajudar caso
+
+73
+00:06:49.280 --> 00:06:55.200
+você queira colocar outros tipos de elementos e etc, mas se você perceber, só com o que
+
+74
+00:06:55.200 --> 00:06:59.880
+a gente já fez hoje aqui, já dá para ter coisa para caramba.
+
+75
+00:06:59.880 --> 00:07:05.400
+Então eu queria sim que nós tivéssemos esse momento juntos para falar de diagrama
+
+76
+00:07:05.400 --> 00:07:11.200
+C4, para que a gente pudesse olhar aqui o nosso projeto com microserviços.
+
+77
+00:07:11.200 --> 00:07:12.200
+Maravilha?
+
+78
+00:07:12.200 --> 00:07:16.560
+Meu povo, muito obrigado e foi-se!
+

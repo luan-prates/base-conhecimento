@@ -1,0 +1,902 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal tudo bem? Sejam todos muito bem vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:15.000
+Na aula passada a gente adicionou a parte da segurança, agora a gente está seguro.
+
+3
+00:00:15.000 --> 00:00:26.520
+Só que se a gente executar todos os testes, temos hoje da parte do GraphQL,
+
+4
+00:00:28.520 --> 00:00:40.240
+eles estão rodando com o GraphQL test, que nesse GraphQL test ele não injeta a parte de segurança.
+
+5
+00:00:41.740 --> 00:00:45.400
+Ele só realmente testa a layer do GraphQL.
+
+6
+00:00:46.360 --> 00:00:54.900
+Então a gente precisa construir testes para garantir que de fato estamos seguros.
+
+7
+00:00:55.360 --> 00:00:55.840
+Não é mesmo?
+
+8
+00:00:56.300 --> 00:00:58.080
+Então o que eu vou fazer?
+
+9
+00:00:58.180 --> 00:01:17.100
+O que eu recomendo que façam nessa versão. A gente vai utilizar basicamente, ele não chega a ser um test end to end, mas ele vai subir o contexto inteiro do Spring como um teste integrado, tá?
+
+10
+00:01:18.240 --> 00:01:25.360
+Usando a annotation que a gente tem ali, arroba integration test, e inclusive a gente vai precis precisar não, não vamos precisar de nada
+
+11
+00:01:25.360 --> 00:01:26.400
+é ela mesmo
+
+12
+00:01:26.400 --> 00:01:29.840
+o que a gente vai precisar fazer sim é criar
+
+13
+00:01:29.840 --> 00:01:32.220
+um GraphQL Interceptor pra autenticar
+
+14
+00:01:32.220 --> 00:01:33.140
+o nosso usuário
+
+15
+00:01:33.140 --> 00:01:35.100
+mas a gente já faz isso, tá?
+
+16
+00:01:35.620 --> 00:01:37.260
+como que a gente vai fazer aqui, ó
+
+17
+00:01:37.260 --> 00:01:39.080
+eu vou pegar esse cara aqui
+
+18
+00:01:39.080 --> 00:01:40.580
+e vou criar
+
+19
+00:01:40.580 --> 00:01:42.080
+aqui dentro mesmo
+
+20
+00:01:42.080 --> 00:01:44.420
+uma outra classe chamada
+
+21
+00:01:44.420 --> 00:01:48.500
+CastMemberGraphQL
+
+22
+00:01:48.500 --> 00:01:54.500
+e eu vou chamar de it, de integrationTest
+
+23
+00:01:54.500 --> 00:02:00.940
+só que aqui a gente vai usar basicamente o arroba integrationTest e
+
+24
+00:02:00.940 --> 00:02:05.100
+vamos continuar mockando esse cara, vamos continuar mockando esse cara, vamos continuar mokando esse cara
+
+25
+00:02:05.100 --> 00:02:13.300
+a gente não vai usar o GraphQL test, a gente vai usar o GraphQL handler
+
+26
+00:02:13.300 --> 00:02:18.300
+a gente vai injetar ele direto, é web-graphql-handler
+
+27
+00:02:18.300 --> 00:02:26.000
+e a gente pode chamar ele de Graphic Handler é...
+
+28
+00:02:26.000 --> 00:02:28.000
+beleza
+
+29
+00:02:28.000 --> 00:02:30.000
+vou chamar dele Full, nome completo
+
+30
+00:02:30.000 --> 00:02:32.000
+a gente vai usar esse cara
+
+31
+00:02:32.000 --> 00:02:35.000
+e, por enquanto é só
+
+32
+00:02:35.000 --> 00:02:36.000
+o que eu vou fazer aqui?
+
+33
+00:02:36.000 --> 00:02:38.000
+eu vou apagar isso aqui
+
+34
+00:02:38.000 --> 00:02:40.000
+e a gente vai criar os testes na mão
+
+35
+00:02:40.000 --> 00:02:42.000
+então vamos fazer o primeiro teste, public void
+
+36
+00:02:42.000 --> 00:02:44.000
+é... given
+
+37
+00:02:44.000 --> 00:02:58.720
+é... Então vamos fazer o primeiro teste public void, given anonymous user when queries should
+
+38
+00:02:58.720 --> 00:02:59.720
+return unauthorized.
+
+39
+00:02:59.720 --> 00:03:06.000
+Então esse é o nosso primeiro teste para garantir que está tudo funcionando
+
+40
+00:03:06.000 --> 00:03:08.000
+e o que a gente vai fazer aqui? basicamente
+
+41
+00:03:08.000 --> 00:03:10.000
+a gente vai ter que instanciar
+
+42
+00:03:10.000 --> 00:03:12.000
+um GraphQL
+
+43
+00:03:12.000 --> 00:03:14.000
+Web GraphQL
+
+44
+00:03:14.000 --> 00:03:16.000
+Tester
+
+45
+00:03:16.000 --> 00:03:18.000
+Web GraphQL Tester
+
+46
+00:03:18.000 --> 00:03:20.000
+a partir
+
+47
+00:03:20.000 --> 00:03:22.000
+a gente pode usar o create direto
+
+48
+00:03:22.000 --> 00:03:24.000
+create
+
+49
+00:03:24.000 --> 00:03:35.720
+a partir do nosso handler, final var, a gente pode chamar ele de GraphQLTester mesmo,
+
+50
+00:03:36.600 --> 00:03:41.280
+a gente vai utilizar esse GraphQLTester para fazer os nossos testes,
+
+51
+00:03:41.280 --> 00:03:44.000
+então a gente vai passar aqui dentro de document, qual é a query,
+
+52
+00:03:44.000 --> 00:03:46.040
+os nossos testes. Então a gente vai passar aqui dentro de document qual é a query. Então, ó, final var
+
+53
+00:03:46.040 --> 00:03:51.960
+document igual a basicamente
+
+54
+00:03:51.960 --> 00:03:55.780
+query, na verdade é query
+
+55
+00:03:55.780 --> 00:03:59.900
+cast members. E aí vamos
+
+56
+00:03:59.900 --> 00:04:03.800
+passar tudo em line mesmo, porque não vai fazer muita diferença. Aí depois o recurso, né,
+
+57
+00:04:03.840 --> 00:04:08.400
+cast members. E a gente vai buscar só o id por exemplo
+
+58
+00:04:08.400 --> 00:04:14.220
+vamos passar esse cara aqui e vamos chamar o execute depois a gente vai
+
+59
+00:04:14.220 --> 00:04:46.000
+verificar os erros, contain, expect e aí vamos fazer a verificação aqui ó, a gente espera que retorne unauthorized equals er.getMessage é... message
+
+60
+00:04:46.000 --> 00:04:49.320
+e o path vai ser castNumbers
+
+61
+00:04:49.320 --> 00:04:50.440
+então equal
+
+62
+00:04:50.440 --> 00:04:52.960
+error.getpath
+
+63
+00:04:52.960 --> 00:04:55.620
+e aí a gente vai dar um verify
+
+64
+00:04:55.620 --> 00:04:59.520
+então esse é o nosso primeiro teste, então vamos ver
+
+65
+00:04:59.520 --> 00:05:01.860
+vamos executar ele
+
+66
+00:05:01.860 --> 00:05:05.040
+esse teste como ele é um teste integr integrado demora um pouquinho para ser
+
+67
+00:05:05.040 --> 00:05:08.580
+executado então vou executar só ele pra gente ver enquanto ele está sendo
+
+68
+00:05:08.580 --> 00:05:13.980
+executado aqui a gente vai fazer é vai terminar então o que a gente precisa
+
+69
+00:05:13.980 --> 00:05:19.080
+fazer né fazendo essa chamada aqui assim ele vai
+
+70
+00:05:19.080 --> 00:05:25.300
+dar erro porque a gente não tem nenhum usuário no contexto do Spring Security.
+
+71
+00:05:25.740 --> 00:05:29.480
+Então a gente vai ter que injetar um usuário no contexto do Spring Security
+
+72
+00:05:29.480 --> 00:05:34.140
+para testar o caso de sucesso também, não só o caso de erro.
+
+73
+00:05:34.340 --> 00:05:38.840
+Esse é o caso perfeito, deveria retornar unauthorized em caso de um usuário anônimo.
+
+74
+00:05:39.660 --> 00:05:43.860
+Agora a gente quer testar que de fato, se eu colocar uma role no usuário logado, ele vai passar.
+
+75
+00:05:44.340 --> 00:05:44.660
+Beleza?
+
+76
+00:05:50.680 --> 00:06:10.240
+Então o que eu vou fazer vou copiar esse cara aqui vou colocar aqui embaixo given user ó ele passou tá vendo given user with admin role when carriesars should return result. Então, ainda a gente vai usar esse cara aqui, vamos
+
+77
+00:06:10.240 --> 00:06:27.000
+usar esse carinha aqui, junto disso aqui, o expectedPage, a gente pode colocar zero aqui direto e perPage 10, que não vai fazer diferença pra gente.
+
+78
+00:06:27.000 --> 00:06:41.000
+Beleza, e aí a gente vai ter um carinha aqui que é finalVarExpectedIDs, que é basicamente isso aqui, .stream.mapId.toList.
+
+79
+00:06:41.000 --> 00:06:45.340
+E aí o que a gente vai fazer? Beleza.
+
+80
+00:06:46.180 --> 00:06:46.360
+A gente vai vir aqui.
+
+81
+00:06:48.420 --> 00:06:48.840
+O erro, ele não vai ter erro mais.
+
+82
+00:06:50.740 --> 00:06:50.900
+Vai ter um erro vazio com o verify.
+
+83
+00:06:52.460 --> 00:06:53.140
+Verificar que os erros estão vazios.
+
+84
+00:06:53.620 --> 00:06:54.260
+Vazios.
+
+85
+00:06:57.940 --> 00:06:59.780
+E a gente vai utilizar do path.
+
+86
+00:07:00.260 --> 00:07:01.260
+Path.
+
+87
+00:07:35.120 --> 00:07:40.900
+Que vai ser castMembers, e aí vou pegar todos os castMembers.id, a gente vai pegar todos os .entitylist do tipo string.class.isEqualToExpectedIDs Isso aqui eu coloquei aqui dentro para fazer essa verificação,
+
+88
+00:07:40.900 --> 00:07:44.740
+só que não necessariamente que precisa ser assim,
+
+89
+00:07:44.880 --> 00:07:46.060
+poderia ser tudo
+
+90
+00:07:46.060 --> 00:07:54.760
+fora então por exemplo pra esse pfd-scientist-list vai ser isso aqui
+
+91
+00:07:54.760 --> 00:07:59.620
+então esse primeiro passou porque ele retornou unauthorized
+
+92
+00:07:59.620 --> 00:08:04.480
+agora se a gente executar aqui ó vamos rodar esse teste pra gente ver ele
+
+93
+00:08:04.480 --> 00:08:06.000
+falhando ele vai quebrar porque ele vai quebrar porque a gente executar aqui, vamos rodar esse teste pra gente ver ele falhando, ele vai
+
+94
+00:08:06.000 --> 00:08:07.960
+quebrar, por que ele vai quebrar?
+
+95
+00:08:08.060 --> 00:08:09.980
+porque a gente não mudou nada, a gente já
+
+96
+00:08:09.980 --> 00:08:11.680
+adicionou só um mock ali, mas
+
+97
+00:08:11.680 --> 00:08:14.020
+esse mock não faz muita diferença
+
+98
+00:08:14.020 --> 00:08:15.880
+uma vez que ele nem entra no resolver
+
+99
+00:08:15.880 --> 00:08:17.880
+que é o que a gente está mockando aqui
+
+100
+00:08:17.880 --> 00:08:20.380
+então ele vai continuar falhando
+
+101
+00:08:20.380 --> 00:08:27.000
+então, está pensando mas ele já vai executar.
+
+102
+00:08:27.000 --> 00:08:30.000
+Enquanto isso, o que a gente vai fazer então para fazer dar certo?
+
+103
+00:08:30.000 --> 00:08:39.000
+Ele até passou aqui, response has one error unauthorized.
+
+104
+00:08:39.000 --> 00:08:43.000
+Na verdade, era o esperado, o teste falhou por conta disso, porque ele tem um erro unauthorized ali.
+
+105
+00:08:43.000 --> 00:08:46.400
+Então, o que a gente vai fazer? A gente vai abrir essa classe.
+
+106
+00:08:47.220 --> 00:08:49.620
+Lembra que a gente usou na notícia integration test?
+
+107
+00:08:49.720 --> 00:08:50.360
+Vamos entrar nela.
+
+108
+00:08:51.260 --> 00:08:54.340
+Ela tem aqui essa integration test configuration.
+
+109
+00:08:55.600 --> 00:08:57.960
+E aqui, a gente vai criar uma configuração nova.
+
+110
+00:08:58.580 --> 00:09:01.180
+A gente vai adicionar um interceptor do GraphQL.
+
+111
+00:09:01.760 --> 00:09:08.820
+Então, primeiro, vamos construir o interceptor. E depois, a primeiro vamos construir o interceptor e depois a gente cria
+
+112
+00:09:08.820 --> 00:10:07.000
+ele como bin aqui tá então vamos colocar ele aqui fora webgraphql interceptor Web GraphQL interceptor e aí basicamente o que a gente vai ter aqui? de string que é autorities
+
+113
+00:10:09.500 --> 00:10:12.500
+e ela é final
+
+114
+00:10:12.500 --> 00:10:17.500
+então uma vez que setou aqui a gente não consegue reutilizar
+
+115
+00:10:17.500 --> 00:10:22.500
+e justamente a gente vai inicializar ela como um array vazio
+
+116
+00:10:23.000 --> 00:10:27.000
+como um array vazio.
+
+117
+00:10:32.000 --> 00:10:41.000
+E aí a gente vai ter um método helper aqui, que é public void setAutorits que vai receber um array de rows, que no caso são as authorities.
+
+118
+00:10:44.000 --> 00:10:47.000
+Eu vou até mudar, ao invés de setAutoArts, setRows.
+
+119
+00:10:47.000 --> 00:11:27.840
+Ou então não, deixa setAutoArts mesmo. else.authorts.addAllArrays.screenRules.map string roles .map não é de string não
+
+120
+00:11:27.840 --> 00:11:29.560
+é de simple
+
+121
+00:11:29.560 --> 00:11:33.080
+gran
+
+122
+00:11:33.080 --> 00:11:33.960
+authority
+
+123
+00:11:33.960 --> 00:11:35.300
+a gente vai dar um map
+
+124
+00:11:35.300 --> 00:11:37.140
+simple gran authority .new
+
+125
+00:11:37.140 --> 00:11:39.420
+to list
+
+126
+00:11:39.420 --> 00:11:44.300
+basicamente isso
+
+127
+00:11:44.300 --> 00:11:52.000
+e aqui no interceptor a gente vai verificar if dis.authors.isempt
+
+128
+00:11:52.000 --> 00:12:11.000
+return chain.nextRequest se não a gente vai pegar o contexto do do Spring, então SpringContextHolder.getContext.setAuthentication
+
+129
+00:12:11.000 --> 00:12:28.000
+só que a gente precisa do aqui user password authentication token ponto
+
+130
+00:12:28.000 --> 00:12:32.000
+authenticated, aí o nome do
+
+131
+00:12:32.000 --> 00:12:36.000
+principal, então john doe
+
+132
+00:12:36.000 --> 00:12:40.000
+aí o password aqui é indiferente, e aí
+
+133
+00:12:40.000 --> 00:12:44.000
+authorities, final var user
+
+134
+00:12:44.000 --> 00:12:47.780
+e aí
+
+135
+00:12:47.780 --> 00:12:50.160
+feito isso a gente vai passar basicamente
+
+136
+00:12:50.160 --> 00:12:52.500
+chain.next request
+
+137
+00:12:52.500 --> 00:12:54.460
+e passar
+
+138
+00:12:54.460 --> 00:12:56.020
+aqui context write
+
+139
+00:12:56.020 --> 00:12:58.380
+reactive
+
+140
+00:12:58.380 --> 00:13:00.280
+security context holder
+
+141
+00:13:00.280 --> 00:13:01.520
+.with
+
+142
+00:13:01.520 --> 00:13:04.060
+security context
+
+143
+00:13:04.060 --> 00:13:07.980
+mono .justContext
+
+144
+00:13:07.980 --> 00:13:10.340
+Basicamente isso.
+
+145
+00:13:11.520 --> 00:13:16.120
+E aí, a gente já consegue utilizar esse interceptor.
+
+146
+00:13:16.180 --> 00:13:21.340
+Então, basicamente, quando instanciar ele, a gente coloca o Autorits vazio.
+
+147
+00:13:21.740 --> 00:13:29.700
+Através desse método, a gente vai conseguir manipular ele para colocar ou remover o autorities, se não passar nada aqui, é a mesma coisa que clear,
+
+148
+00:13:30.140 --> 00:13:37.160
+se passar alguma coisa ele sobrescreve, que é importante, se passar alguma coisa a gente
+
+149
+00:13:37.160 --> 00:13:53.000
+vai dar um clear e vai dar um add all, ou seja, é a mesma coisa de que sempre dar clear e se diferente de null a gente seta alguma coisa.
+
+150
+00:13:53.000 --> 00:14:02.000
+Lógicas, lógicas. E aqui vamos deixar lá em autores, igual a gente tá tratando ali.
+
+151
+00:14:02.000 --> 00:14:09.000
+Então beleza, esse cara a gente vai usar. Então ó, sempre de chamar o método ele dá um clear e dá um addAll se for diferente de nulo
+
+152
+00:14:09.000 --> 00:14:15.000
+e aqui basicamente se for vazio ele não seta nada, se for diferente de vazio
+
+153
+00:14:15.000 --> 00:14:18.000
+ele realmente tiver autóritos aqui a gente vai criar um usuário com essas autóritas
+
+154
+00:14:18.000 --> 00:14:22.000
+setar no contexto de segurança do Spring e boa
+
+155
+00:14:22.000 --> 00:14:27.380
+então aqui a gente tem que declarar esse bin public
+
+156
+00:14:27.380 --> 00:14:33.600
+basicamente new aqui beleza
+
+157
+00:14:33.600 --> 00:14:49.540
+arroba bin e aí a gente vai usar ele aqui ó private a gente vai usar esse cara aqui, o Interceptor, e vamos dar um AutoAird nele e usar ele para setar,
+
+158
+00:14:49.540 --> 00:14:58.480
+conseguir manipular as AutoArts em tempo de execução dos testes. Então para esse anônimo
+
+159
+00:14:58.480 --> 00:15:54.280
+a gente vai deixar sem AutoArts nenhuma, para esse aqui a gente vai passar roles.admin e aí a gente pode criar outros testes esse vídeo, é vídeo não, cast member, cast members role, então cast members subscriber, E todos os nossos testes passaram, tá vendo?
+
+160
+00:15:55.500 --> 00:15:57.820
+Então, show de bola.
+
+161
+00:15:57.820 --> 00:16:03.400
+Estamos garantindo que o que a gente fez de segurança realmente está fazendo sentido.
+
+162
+00:16:03.380 --> 00:16:04.120
+que o que a gente fez de segurança realmente está fazendo sentido.
+
+163
+00:16:10.600 --> 00:16:21.340
+E aí agora a gente pode replicar para todos os outros cantos. Então, vou fazer o mesmo aqui com o category, vou colocar aqui, vou tirar GraphQL IT.
+
+164
+00:16:27.620 --> 00:16:29.620
+e a gente muda aqui para arroba integration test
+
+165
+00:16:53.400 --> 00:17:07.880
+e deixa eu fechar esse vou colocar isso aqui na direita a gente basicamente se basear nele por isso é vamos colocar um copiar esse caso aqui acho que até fica mais fácil tira esses beleza então quando for anônimo o enquires a gente está falando de
+
+166
+00:17:07.880 --> 00:17:17.680
+categorias agora então categorias e dentro do path categories quando tiver admin
+
+167
+00:17:17.680 --> 00:17:26.620
+vamos só copiar esses usuários aqui pra justamente a gente utilizar aqui
+
+168
+00:17:26.620 --> 00:17:34.800
+categories e aqui é list category
+
+169
+00:17:34.800 --> 00:17:45.500
+list category categories e categories e aqui também categories pegar os catadores beleza então quando tiver o admin role
+
+170
+00:17:45.500 --> 00:18:07.080
+show de bola quando tiver o role de subscriber e quando tiver o role de Categories Categories
+
+171
+00:18:07.080 --> 00:18:09.740
+Então vamos rodar esse teste
+
+172
+00:18:09.740 --> 00:18:13.060
+E já ir fazendo os outros
+
+173
+00:18:13.060 --> 00:18:15.760
+Então copiar o do gênero
+
+174
+00:18:15.760 --> 00:18:17.780
+Gênero
+
+175
+00:18:17.780 --> 00:18:20.280
+IT
+
+176
+00:18:20.280 --> 00:18:22.120
+GraphQL IT
+
+177
+00:18:22.120 --> 00:18:24.240
+Aqui é
+
+178
+00:18:24.240 --> 00:18:32.320
+Arroba Integration Test isso aqui não usamos, vou trazer esses dois carinhas
+
+179
+00:18:32.320 --> 00:19:13.840
+pra cá e vou trazer esses testes aqui. aqui depois eu tiro aqui então pro teste eu vou precisar dos gêneros gênero gênero, list gênero, o teste passou lá embaixo já, list, deixa eu ver o resultado
+
+180
+00:19:13.840 --> 00:19:27.000
+desse cara, a taia output, então list gênero edge case ponto output, e eles de baixo a gente pode excluir
+
+181
+00:19:27.000 --> 00:19:35.000
+então aqui, gêneros, gêneros e gêneros
+
+182
+00:19:35.000 --> 00:19:41.000
+gêneros, gêneros, gêneros e beleza
+
+183
+00:19:41.000 --> 00:19:45.820
+e aí aqui role subscriber
+
+184
+00:19:45.820 --> 00:19:49.600
+subscriber
+
+185
+00:19:49.600 --> 00:19:51.920
+e role de
+
+186
+00:19:51.920 --> 00:19:55.180
+gênero mesmo
+
+187
+00:19:55.180 --> 00:19:59.060
+gênero
+
+188
+00:19:59.060 --> 00:20:00.520
+gêneros
+
+189
+00:20:00.520 --> 00:20:02.220
+boa
+
+190
+00:20:02.220 --> 00:20:28.600
+então já vou também rodar esses testes enquanto a gente faz agora o do vídeo integration test tá, tem tudo isso aqui
+
+191
+00:20:28.600 --> 00:20:30.620
+a gente vai mudar
+
+192
+00:20:30.620 --> 00:20:31.160
+esse
+
+193
+00:20:31.160 --> 00:20:34.620
+esses
+
+194
+00:20:34.620 --> 00:20:36.560
+aqui por isso aqui
+
+195
+00:20:36.560 --> 00:20:42.260
+vamos trazer
+
+196
+00:20:42.260 --> 00:20:49.680
+esses aqui pra gente conseguir construir os mocs certinhos
+
+197
+00:20:53.600 --> 00:20:56.600
+tá
+
+198
+00:20:57.240 --> 00:21:06.040
+esse aqui também
+
+199
+00:21:06.040 --> 00:21:11.540
+é necessário, e aqui a gente coloca zero e aqui a gente coloca
+
+200
+00:21:11.540 --> 00:21:15.540
+10
+
+201
+00:21:15.540 --> 00:21:19.000
+beleza
+
+202
+00:21:19.000 --> 00:21:44.520
+e Cadê, cadê, aqui ó, list, videos e case, output, na verdade aqui é os expected videos,
+
+203
+00:21:44.520 --> 00:21:47.000
+aqui é list vídeos e case
+
+204
+00:21:47.000 --> 00:21:49.200
+vídeos e vídeos
+
+205
+00:21:49.200 --> 00:21:56.200
+beleza, o resto a gente até pode tirar
+
+206
+00:22:02.200 --> 00:22:28.760
+bom, então aqui vai ser vídeos e aqui vídeos aqui vídeos e vídeos e vai ter o id vídeos aqui beleza esse cara a gente precisa verificar todos os membros dele né
+
+207
+00:22:28.760 --> 00:22:36.000
+vamos fazer primeiro não vai não vai não vai fazer muito sentido a gente fazer um
+
+208
+00:22:36.000 --> 00:22:39.880
+só o ideal é a gente fazer de todos então
+
+209
+00:22:39.880 --> 00:22:51.020
+beleza então que a gente quer? Vídeos dentro de vídeos. A gente quer Cast Members, e aí podemos colocar, sei lá, só o ID também.
+
+210
+00:22:51.020 --> 00:22:59.920
+A gente quer também os gêneros, só o ID também, e as categorias, e as categories.
+
+211
+00:23:01.060 --> 00:23:02.020
+Só o ID também.
+
+212
+00:23:02.660 --> 00:23:06.380
+só o id também isso aqui pra role
+
+213
+00:23:06.380 --> 00:23:07.620
+admin
+
+214
+00:23:07.620 --> 00:23:11.060
+depois pra role subscriber
+
+215
+00:23:11.060 --> 00:23:15.580
+subscriber
+
+216
+00:23:15.580 --> 00:23:18.260
+e aí pra role de
+
+217
+00:23:18.260 --> 00:23:19.940
+vídeos
+
+218
+00:23:19.940 --> 00:23:24.980
+vídeos
+
+219
+00:23:24.980 --> 00:23:27.180
+então vamos rodar todos os testes
+
+220
+00:23:41.180 --> 00:23:41.980
+papapá
+
+221
+00:23:41.980 --> 00:23:42.660
+papapá
+
+222
+00:23:42.660 --> 00:23:44.900
+e show de bola
+
+223
+00:23:44.900 --> 00:23:50.440
+então todos os testes passaram corretamente.
+
+224
+00:23:51.340 --> 00:24:00.280
+Estamos seguros de que estamos agora devidamente autorizados, na verdade.
+
+225
+00:24:10.340 --> 00:24:11.000
+verdade. Então, é isso. Espero que vocês tenham gostado. Vejo vocês na próxima aula.
+

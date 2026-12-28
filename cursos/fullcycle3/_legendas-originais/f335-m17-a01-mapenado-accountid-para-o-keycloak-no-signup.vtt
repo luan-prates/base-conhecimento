@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.960
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e bom na aula
+
+2
+00:00:05.960 --> 00:00:10.320
+de hoje a gente está começando oficialmente o módulo de Identity
+
+3
+00:00:10.320 --> 00:00:15.680
+Provider, a implementação do Gateway de Identity Provider, mas antes de
+
+4
+00:00:15.680 --> 00:00:22.720
+implementar esse Gateway vamos fazer uma pequena correção, uma melhoria
+
+5
+00:00:22.920 --> 00:00:28.800
+lá na parte de autenticação e na verdade não é nem autenticação, é criação de
+
+6
+00:00:28.800 --> 00:00:33.120
+usuário, tá bom? Só pra refrescar a mente de todo mundo, a gente já
+
+7
+00:00:33.120 --> 00:00:39.720
+implementou aqui o nosso Mediator Signup, onde a gente chama primeiro o
+
+8
+00:00:39.720 --> 00:00:47.480
+CreateDpUser, com o resultado desse cara a gente atualiza o request com o
+
+9
+00:00:47.480 --> 00:00:53.240
+com o ID do DpUser, aí a gente chama o CreateAccount pra depois
+
+10
+00:00:53.840 --> 00:01:01.000
+chamar o Signup, e aí lá no CreateAccount a gente faz a referência aqui pro
+
+11
+00:01:01.000 --> 00:01:06.080
+DpUser, que é o UserID, mas a gente vai fazer uma parada diferente, tá bom?
+
+12
+00:01:06.080 --> 00:01:12.440
+Por quê? Porque dessa forma o nosso Identity Provider, que no caso é o KeyCloak
+
+13
+00:01:12.440 --> 00:01:21.800
+ele não está com o ID do nosso account, ele está gerando um token
+
+14
+00:01:21.800 --> 00:01:26.920
+sendo o nosso ID principal, e o que acontece é que a gente teve que fazer aquela
+
+15
+00:01:26.920 --> 00:01:34.640
+sobrescrita aqui no JWT, que quando chegasse no JWT a gente precisava
+
+16
+00:01:34.640 --> 00:01:40.120
+gerar esse nosso usuário interno da
+
+17
+00:01:40.120 --> 00:01:47.400
+aplicação, e dentro do JWT a gente pega o AccountID como uma Client, se não
+
+18
+00:01:47.400 --> 00:01:52.080
+encontra AccountID, a gente tenta resolver esse cara a partir do usuário
+
+19
+00:01:52.080 --> 00:01:59.200
+IDP buscando na nossa tabela por UserID, e o que acontece na prática aqui é que
+
+20
+00:01:59.200 --> 00:02:03.080
+ele vai sempre na tabela, se a gente não tiver nenhum outro mecanismo que faz
+
+21
+00:02:03.080 --> 00:02:09.840
+essa atualização, esse sync do AccountID interno para o KeyCloak, e uma
+
+22
+00:02:09.840 --> 00:02:15.280
+maneira mais interessante talvez de fazer isso, sem que a gente tenha que
+
+23
+00:02:15.280 --> 00:02:22.920
+ter muita complexidade, é dessa maneira aqui, da gente inserindo no nosso
+
+24
+00:02:22.920 --> 00:02:32.360
+mediator o AccountRepository, melhor, o AccountGator, vamos até colocar aqui no
+
+25
+00:02:32.360 --> 00:02:45.240
+construtor, então temos mais um cara aqui, beleza, eu gosto de o quebradinho, e deixar
+
+26
+00:02:45.240 --> 00:02:49.960
+assim, show de bola, então temos mais um cara aqui, a gente tem que verificar que
+
+27
+00:02:49.960 --> 00:02:53.600
+ele é não nulo, e o que a gente vai fazer com ele, quando chegar a uma
+
+28
+00:02:53.600 --> 00:03:04.640
+Request, a gente vai dar um MaxedID, var AccountID, e aí a gente pode usar esse
+
+29
+00:03:04.640 --> 00:03:09.920
+AccountID aqui, que como o nosso AccountID é gerado através de um UID,
+
+30
+00:03:09.920 --> 00:03:14.280
+então não tem problema a gente usar dessa maneira, fica até interessante,
+
+31
+00:03:14.280 --> 00:03:20.240
+porque daí na hora de chamar o CreateUser aqui, a gente vai chamar ele já com o
+
+32
+00:03:20.360 --> 00:03:25.120
+AccountID que a gente criou dinamicamente, e aí se o CreateUser der
+
+33
+00:03:25.120 --> 00:03:32.960
+problema, não tem problema, já criou um AccountID, esse CreateUser vai ser
+
+34
+00:03:32.960 --> 00:03:40.560
+ignorado, e aí a gente vai novamente, sei lá, dar um Return na Request, cria um novo
+
+35
+00:03:40.560 --> 00:03:44.800
+AccountID aqui, tenta criar de novo, e depois cria localmente na nossa base de
+
+36
+00:03:44.800 --> 00:03:48.640
+dados, então vamos lá, o que a gente vai fazer, esse
+
+37
+00:03:48.640 --> 00:04:01.760
+CreateUser, agora ele tem que receber o Request.withAccountID, e a gente vai colocar o
+
+38
+00:04:01.760 --> 00:04:08.880
+AccountID ali, então o CreateSignUpRequestWithAccountID, que é
+
+39
+00:04:08.880 --> 00:04:16.680
+basicamente, retornar isso aqui, mas com uma nova propriedade, que é
+
+40
+00:04:16.720 --> 00:04:27.680
+o AccountID aqui, então, opa, aqui na verdade não tem, aqui vai ser vazio, né, quando vem
+
+41
+00:04:27.680 --> 00:04:37.640
+a Request vai estar vazio, mas aqui a gente vai setar, então aqui,
+
+42
+00:04:37.640 --> 00:04:55.160
+AccountID, e aí aqui, a gente vai setar userID, se tiver, que não vai ter, e setar
+
+43
+00:04:55.160 --> 00:05:04.280
+esse novo valor de AccountID aqui, .value, então, ele até pode se chamar, sei lá,
+
+44
+00:05:04.280 --> 00:05:09.160
+.with também, já que a gente está com esse padrão, então, vou chamar o .with, vamos lá no
+
+45
+00:05:09.160 --> 00:05:19.240
+Mediator, aqui a gente vai passar o .with, inclusive aqui, até para ficar mais
+
+46
+00:05:19.240 --> 00:05:26.920
+semântico, a gente pode melhorar esse cara para evitar ErrorPrones, do
+
+47
+00:05:26.920 --> 00:05:32.840
+tipo, não setei, não passei pra frente, então, o que a gente pode fazer aqui,
+
+48
+00:05:33.000 --> 00:05:36.840
+como a gente está numa pegada um pouquinho mais funcional aqui, eu já aproveito para ensinar
+
+49
+00:05:36.840 --> 00:05:43.480
+para vocês, um pouco mais de, justamente, de funcional do Java, né, então, aqui a gente
+
+50
+00:05:43.480 --> 00:05:51.000
+tem uma Request, e a Request, ela é imutável, o que a gente pode fazer, a gente pode criar um
+
+51
+00:05:51.000 --> 00:06:00.280
+método interno aqui, que é justamente, retornando essa nova Request, então, podemos
+
+52
+00:06:00.280 --> 00:06:09.560
+chamar de, sei lá, nextAccountID, e, na verdade, ela retorna, ela é uma Function
+
+53
+00:06:09.560 --> 00:06:20.120
+que recebe essa Request, e retorna esse cara, então, ela recebe aqui, a REC, vou chamar de IN,
+
+54
+00:06:20.200 --> 00:06:28.280
+e aí, a gente chama ela com esse .with, chamando disso .accountgate.nextID aqui,
+
+55
+00:06:28.280 --> 00:06:42.040
+é, cadê, ah tá, BadReturn, esse .with, ele é, ah, peraí, por que ele está falando que ele retorna
+
+56
+00:06:42.040 --> 00:06:52.760
+o próprio, ah tá, vamos falar que ele retorna o próprio cara aqui, então, nextAccountID,
+
+57
+00:06:52.760 --> 00:07:01.800
+que ela, na verdade, vai ser utilizada como uma Function mesmo, aí depois a gente tem aqui o
+
+58
+00:07:01.800 --> 00:07:20.040
+createDpUser, a gente vai chamar o createDpUser.execute com o IN, e ele, só isso, na verdade,
+
+59
+00:07:20.040 --> 00:07:29.000
+a gente vai chamar o IN.with.createDpUser, então, a gente, ao invés de passar ele como um Presenter
+
+60
+00:07:29.480 --> 00:07:35.560
+a gente está fazendo dessa maneira, então, ele vai ficar como IN.with, está executando esse cara
+
+61
+00:07:35.560 --> 00:07:40.680
+e utilizando esse construtor, e claro, a gente pode também utilizar o do Presenter aqui, não tem problema,
+
+62
+00:07:40.680 --> 00:07:53.640
+então, seria IN.with aqui, e por fim, o nosso createAccount, e é o createAccount, esse sim, ele vai ser
+
+63
+00:07:53.640 --> 00:08:00.920
+uma Function diferente, então, ele vai ser uma Function que retorna o response, então,
+
+64
+00:08:00.920 --> 00:08:10.600
+createAccount, createAccount, e ele recebe, como Presenter, esse FactoryMethod aqui, e aí como que a gente
+
+65
+00:08:10.600 --> 00:08:29.320
+vai chamar, então, return, nextAccountId, and then, createDpUser, and then, createAccount, ou melhor,
+
+66
+00:08:29.320 --> 00:08:43.720
+and then não, na verdade, .applyCreateAccount, ou, mentira, .applyRequest, and then, createAccount,
+
+67
+00:08:43.720 --> 00:08:55.480
+só que aí, esse cara, ele, deixa eu ver, createAccount aqui, que ele está igualando, signUpRequest,
+
+68
+00:08:55.480 --> 00:09:06.840
+ah, eu chamei o cara errado aqui em cima, show de bola, então, a gente passa a trabalhar com as funções,
+
+69
+00:09:06.840 --> 00:09:17.880
+fica mais funcional, então, temos aqui o nosso signUpRequest como sendo imutável, cada método, ele adiciona um valor
+
+70
+00:09:17.880 --> 00:09:24.040
+ao signUpRequest, mas gera uma nova instância, que a gente precisa retornar essa instância para o próximo,
+
+71
+00:09:24.200 --> 00:09:34.120
+e essa maneira, a gente garante que não tem nenhum typo, não tem nenhum vacilo, por assim dizer, tipo, ah, eu setei
+
+72
+00:09:34.120 --> 00:09:41.080
+o novo valor, mas não passei esse cara setado para o próximo método, eu passei o antigo, a gente não trabalha com nenhuma
+
+73
+00:09:41.080 --> 00:09:51.560
+referência shallow desse parâmetro, então, fica mais interessante, então, o que a gente tem aqui?
+
+74
+00:09:52.280 --> 00:10:03.640
+Obtemos o NextID, aí, esse ObterNextID, ele manipula o signUpRequest para setar esse cara, então, quando ele vier no
+
+75
+00:10:03.640 --> 00:10:14.200
+end-end e cair nesse create aqui, esse in, ele, a gente até pode chamar de REC mesmo, não tem problema, REC,
+
+76
+00:10:14.280 --> 00:10:24.280
+esse REC, ele já vai ter o AccountID, ele vai executar, depois, ele vai cair nesse REC with, que é o presenter,
+
+77
+00:10:24.280 --> 00:10:33.560
+então, vai setar o output dele para cá, e depois vai cair aqui, tendo o UserID dentro dele também, bacana, e esse UserID
+
+78
+00:10:33.560 --> 00:10:43.000
+aqui dentro, a gente até poderia tirar, já que a gente já está colocando no payload o AccountID aqui, mas, enfim,
+
+79
+00:10:43.000 --> 00:10:50.200
+agora, o que a gente tem que fazer aqui nesse cara? A gente também tem que trabalhar com ele aqui também, então, vamos lá,
+
+80
+00:10:50.200 --> 00:11:03.960
+o CreateIDP precisa agora receber o AccountID, então, aqui vai ter o AccountID, e aí, no CreateIDP, a gente vai
+
+81
+00:11:04.040 --> 00:11:18.040
+trabalhar com esse cara, e aqui no User também precisa ter, então, aqui vai ter o AccountID, AccountID aqui, aqui a mesma coisa,
+
+82
+00:11:18.040 --> 00:11:38.040
+vamos criar o getter, e vamos criar um setter também, com o privado, final, despontuar, sortNotNull, AccountID,
+
+83
+00:11:38.040 --> 00:11:54.040
+AccountID, not be null, então, sempre tem que ter o AccountID na hora de criar, aqui, a gente vai ter também o AccountID,
+
+84
+00:11:54.040 --> 00:12:12.040
+a gente vai passar o AccountID pra frente, vamos chamar aqui o setAccountID, beleza, beleza, aqui, newUserFinalAccountID, também temos que receber ele,
+
+85
+00:12:12.040 --> 00:12:32.040
+vamos passar ele pra frente, e aqui, no with, no with, esse cara a gente nem usa, né, mas, ele também tem que ter, então, AccountID, show de bola,
+
+86
+00:12:32.040 --> 00:12:46.040
+e aqui no CreateIDP, então, a gente tem que passar in.AccountID, esse cara sendo um newAccountID, e aí, também, temos que fazer isso no CreateAccount, afinal,
+
+87
+00:12:46.040 --> 00:13:12.040
+aqui, ele também tem que levar em conta o AccountID pré-gerado, se não, não adianta de nada, então, aqui, newAccountID, in.AccountID, e é isso aí, show de bola, então, vamos ver agora os testes,
+
+88
+00:13:12.040 --> 00:13:36.040
+vamos olhar todos os testes, opa, então, aqui já quebrou, porque aqui precisa do AccountID, GivenValidInputWhenCalled, tá bom, então, ExpectedAccountID igual a sessão do space,
+
+89
+00:13:36.040 --> 00:14:05.040
+então, a gente passa aqui, e boa, AssertEquals, o retorno dele só tem isso, então, beleza, aqui também quebrou, porque também precisa, AccountID, ACC, já tem ali, então, vou utilizar esse cara,
+
+90
+00:14:06.040 --> 00:14:35.040
+.value, beleza, opa, um teste quebrou, DefaultCreate, claro que esse cara quebrou, porque a gente tem que passar agora no CreateAccountID, ah, tá invertido aqui, boa,
+
+91
+00:14:37.040 --> 00:15:01.040
+Expected, ah, tá, esse cara não tem mais, então, não precisamos mocar, e show de bola, então, já, opa, esse cara falhou, claro que ele falhou, porque a gente tem que agora mocar,
+
+92
+00:15:01.040 --> 00:15:17.040
+PrivateAccountGateway, mock, e aí a gente precisa, cadê?
+
+93
+00:15:17.040 --> 00:15:47.040
+GivenValidInputWhenCalled, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .
+
+94
+00:15:47.040 --> 00:16:17.040
+.value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .
+
+95
+00:16:17.040 --> 00:16:47.040
+.value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .
+
+96
+00:16:47.040 --> 00:17:17.040
+.value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .
+
+97
+00:17:17.040 --> 00:17:47.040
+.value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .
+
+98
+00:17:47.040 --> 00:18:17.040
+.value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .
+
+99
+00:18:17.040 --> 00:18:47.040
+.value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .
+
+100
+00:18:47.040 --> 00:19:17.040
+.value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .
+
+101
+00:19:17.040 --> 00:19:47.040
+.value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .
+
+102
+00:19:47.040 --> 00:20:15.680
+.value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .value, .
+

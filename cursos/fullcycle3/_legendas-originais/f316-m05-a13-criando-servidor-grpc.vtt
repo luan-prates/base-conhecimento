@@ -1,0 +1,246 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.360
+Bom pessoal, agora que nós conseguimos fazer essa façanha de implementar esse nosso método,
+
+2
+00:00:08.360 --> 00:00:12.600
+a gente vai criar o nosso servidor gRPC, legal?
+
+3
+00:00:12.600 --> 00:00:16.080
+Como que nós vamos criar o nosso servidor gRPC?
+
+4
+00:00:16.080 --> 00:00:27.520
+Eu vou criar aqui a nossa pastinha cmd, vou criar aqui uma outra pasta chamada gRPC server,
+
+5
+00:00:27.520 --> 00:00:31.160
+e aqui eu vou criar o meu arquivo main.go.
+
+6
+00:00:31.160 --> 00:00:35.720
+No meu arquivo main.go, eu vou criar a minha função main, que é a minha função de
+
+7
+00:00:35.720 --> 00:00:41.640
+entry point, a minha função principal, quando eu acesso aqui a minha aplicação.
+
+8
+00:00:41.640 --> 00:00:43.640
+E agora, o que eu vou fazer?
+
+9
+00:00:43.640 --> 00:00:46.760
+Eu vou, primeira coisa, abrir a conexão com o banco de dados.
+
+10
+00:00:46.760 --> 00:00:54.200
+Então eu vou colocar db error sql.open, vou colocar que eu vou trabalhar com o SQLite
+
+11
+00:00:54.200 --> 00:00:56.600
+Tree aqui para mim.
+
+12
+00:00:56.600 --> 00:01:01.280
+Se tiver algum erro, ele vai dar um panic aqui para a gente, e depois eu vou dar um
+
+13
+00:01:01.280 --> 00:01:03.360
+defer close.
+
+14
+00:01:03.360 --> 00:01:05.760
+Agora, o que eu vou fazer?
+
+15
+00:01:05.760 --> 00:01:14.000
+Eu vou criar o meu category db, dois pontos igual a database.newcategory.
+
+16
+00:01:14.000 --> 00:01:17.040
+Estou com o meu banco de dados?
+
+17
+00:01:17.040 --> 00:01:18.040
+Estou.
+
+18
+00:01:18.040 --> 00:01:19.040
+O que eu preciso?
+
+19
+00:01:19.040 --> 00:01:29.280
+o meu category service, dois pontos igual a services.newcategory, recebendo o meu category
+
+20
+00:01:29.280 --> 00:01:38.680
+db aqui, e o meu category db aqui.
+
+21
+00:01:38.680 --> 00:01:46.640
+Agora que a gente recebeu esse nosso amigo, nós temos o servidor, o serviço criado aqui
+
+22
+00:01:46.640 --> 00:01:47.640
+para a gente.
+
+23
+00:01:47.640 --> 00:01:48.640
+Concorda comigo?
+
+24
+00:01:49.240 --> 00:01:52.040
+O meu serviço aqui criadão.
+
+25
+00:01:52.040 --> 00:01:55.640
+Tendo o meu serviço, agora eu vou fazer o que?
+
+26
+00:01:55.640 --> 00:02:06.720
+Eu vou criar o meu grpc server, e olha só como é complexo, grpc server, dois pontos
+
+27
+00:02:06.720 --> 00:02:09.320
+igual a grpc.newserver.
+
+28
+00:02:09.320 --> 00:02:13.560
+Prontinho pessoal, criei o meu grpc server.
+
+29
+00:02:13.560 --> 00:02:15.720
+Agora o que eu preciso fazer?
+
+30
+00:02:15.720 --> 00:02:22.120
+Eu preciso registrar esse nosso serviço no nosso servidor grpc server.
+
+31
+00:02:22.120 --> 00:02:24.120
+Como que eu faço isso?
+
+32
+00:02:24.120 --> 00:02:32.480
+Aqui ele já criou essa possibilidade para mim, ele tem um register, está vendo?
+
+33
+00:02:32.480 --> 00:02:40.120
+Esse register aqui resolve o nosso problema, ou seja, implementação zero do nosso lado.
+
+34
+00:02:40.120 --> 00:02:48.720
+Aqui eu vou dar um pb.register, onde eu vou passar o meu grpc server e o meu serviço.
+
+35
+00:02:48.720 --> 00:02:54.440
+Ou seja, agora eu estou atachando o meu serviço com o meu servidor grpc.
+
+36
+00:02:54.440 --> 00:03:04.520
+Agora que eu faço isso, eu preciso abrir uma conexão tcp para que eu consiga falar
+
+37
+00:03:04.520 --> 00:03:08.920
+com o grpc, ou seja, eu tenho que abrir uma porta tcp.
+
+38
+00:03:08.920 --> 00:03:11.040
+Como que eu faço isso com o Go?
+
+39
+00:03:11.040 --> 00:03:21.000
+É bem simples, a gente vai colocar um listener e um error, e eu vou falar net.listen tcp
+
+40
+00:03:21.000 --> 00:03:26.720
+e a porta padrão do grpc é a 50.0.51.
+
+41
+00:03:26.720 --> 00:03:33.120
+Somente dessa forma, a gente já está com essa porta aberta.
+
+42
+00:03:33.120 --> 00:03:35.480
+Agora o que vai acontecer?
+
+43
+00:03:35.480 --> 00:03:40.960
+Se eu não conseguir abrir, eu vou dar um panic e simplesmente eu vou inicializar o
+
+44
+00:03:40.960 --> 00:03:43.400
+meu servidor grpc.
+
+45
+00:03:43.400 --> 00:03:48.240
+Eu vou inicializar de uma forma que caso ele não consiga inicializar, ele já retorna
+
+46
+00:03:48.240 --> 00:03:49.240
+um erro para a gente.
+
+47
+00:03:49.240 --> 00:03:55.320
+Então eu vou colocar assim, if error, dois pontos igual a grpc server.server, se ele
+
+48
+00:03:55.320 --> 00:04:00.400
+tiver erro, for diferente de NULL, ele vai dar um panic aqui, legal?
+
+49
+00:04:00.400 --> 00:04:05.320
+E agora nós já temos o nosso servidor grpc implementado.
+
+50
+00:04:05.320 --> 00:04:11.760
+Pessoal, fala a verdade, isso aqui é a nossa implementação.
+
+51
+00:04:11.760 --> 00:04:16.440
+Uma outra coisa que eu quero fazer aqui pessoal, somente para a gente conseguir interagir,
+
+52
+00:04:16.440 --> 00:04:23.280
+nós vamos utilizar um client grpc chamado Evans, e para que ele funcione a gente precisa
+
+53
+00:04:23.280 --> 00:04:27.920
+utilizar Reflection, Reflection é quando ele consegue ler e processar sua própria
+
+54
+00:04:27.920 --> 00:04:29.520
+informação.
+
+55
+00:04:29.640 --> 00:04:39.720
+Então, para isso, o que eu vou fazer, eu vou colocar assim, reflection.register grpc
+
+56
+00:04:39.720 --> 00:04:56.560
+server, lembrando que ele está importando tudo isso aqui para a gente, Reflection com
+
+57
+00:04:56.560 --> 00:04:57.560
+grpc.
+
+58
+00:04:57.720 --> 00:05:01.840
+Você já vai entender o porquê que esse cara vai nos ajudar, legal?
+
+59
+00:05:01.840 --> 00:05:08.920
+Pessoal, criamos o nosso server grpc, nosso próximo passo vai ser fazer o que?
+
+60
+00:05:08.920 --> 00:05:12.040
+Vai ser interagir com esse servidor.
+
+61
+00:05:12.040 --> 00:05:12.960
+Então vamos lá.
+

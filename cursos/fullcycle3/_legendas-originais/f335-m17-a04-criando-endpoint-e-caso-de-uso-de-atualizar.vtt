@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.520
+Olá pessoal, tudo bem? Sejam todos bem-vindos a mais uma aula e bom, na aula de hoje a gente vai corrigir um
+
+2
+00:00:07.520 --> 00:00:18.880
+probleminha de fluxo que passou despercebido, que é o seguinte, a gente tem a nossa account, que ela tem o
+
+3
+00:00:18.880 --> 00:00:26.120
+endereço, o endereço de cobrança, se a gente for lá no nosso domênio, vamos abrir ele aqui, no
+
+4
+00:00:26.120 --> 00:00:34.520
+account a gente tem, cadê, aqui ó, a gente tem o nosso address, o nosso billing address, e na
+
+5
+00:00:34.520 --> 00:00:47.680
+subscription, a gente faz o vínculo da subscription com o nosso account e na parte de payment, cadê,
+
+6
+00:00:47.680 --> 00:00:54.600
+de payment, a gente espera receber um billing address também, né, um outro pojo aqui, a gente
+
+7
+00:00:54.600 --> 00:01:00.760
+também recebe o endereço de cobrança, que supostamente a gente teria aqui no account, mas qual
+
+8
+00:01:00.760 --> 00:01:08.120
+que é o problema? O problema é que nos nossos casos de uso, no create account,
+
+9
+00:01:08.120 --> 00:01:15.320
+a gente não recebe endereços, e a gente não criou nenhum caso de uso para atualizar o
+
+10
+00:01:15.320 --> 00:01:23.880
+usuário com o endereço de cobrança, então como que a gente vai fazer, já que a gente não tem o
+
+11
+00:01:23.880 --> 00:01:30.080
+endereço do usuário nunca na hora de criar a subscription, né, então o createSubscription aqui, se a gente for no
+
+12
+00:01:30.080 --> 00:01:37.760
+método aqui, a gente obtém a conta do usuário para poder pegar o endereço dele, cadê,
+
+13
+00:01:37.760 --> 00:01:46.880
+newSubscription, na verdade, não, na verdade a gente está criando a subscription aqui e depois
+
+14
+00:01:46.880 --> 00:01:56.760
+quando a gente vai cobrar a subscription, que a gente pega o usuário e aí a gente não tem o endereço do nosso
+
+15
+00:01:56.760 --> 00:02:04.200
+querido dito cujo, né, do nosso usuário, então a gente precisa corrigir essa situação, né, ou no
+
+16
+00:02:04.200 --> 00:02:19.880
+createSubscription, receber o usuário ou a gente precisa ter um boot, né, de uma maneira onde o nosso usuário
+
+17
+00:02:19.880 --> 00:02:24.880
+ele é alterado aqui para ter esse endereço de cobrança, né, que daí a gente usa aqui no newPaymentWith,
+
+18
+00:02:24.880 --> 00:02:40.640
+tá vendo, com o endereço que o usuário tem cadastrado, então vamos disponibilizar aqui um simples endpoint junto de um
+
+19
+00:02:40.640 --> 00:02:53.680
+caso de uso, né, onde o checkout supostamente chamaria para alterar o endereço de cobrança do usuário na hora de criar a
+
+20
+00:02:53.680 --> 00:02:59.680
+subscription, né, porque na hora de criar a subscription, vamos supor, né, vamos imaginar que seria uma tela onde ele selecionou o plano,
+
+21
+00:02:59.680 --> 00:03:08.680
+coloca o endereço de cobrança e clica em assinar. O nosso, esse nosso checkout, ele basicamente pega esse endereço de cobrança,
+
+22
+00:03:08.680 --> 00:03:19.680
+chama o account, né, para criar o endereço de cobrança, para que ele associar o endereço de cobrança àquela conta e depois ele chama o
+
+23
+00:03:19.680 --> 00:03:31.680
+createSubscription. Então, vamos lá, a gente já tem o nosso account restApp aqui, a gente precisa fazer basicamente a criação de um novo
+
+24
+00:03:31.680 --> 00:03:53.680
+método, que é retornar um responsiente para alguma coisa e updateBillingInfo, por exemplo, aqui. Esse cara vai ser, ó, um put, né, vai ter um
+
+25
+00:03:53.680 --> 00:04:12.680
+identificador aqui, onde é accountId, billingInfo, é, bom, como a gente está usando traço ali, vamos usar traço aqui também, então, e ele vai ser um putMapping
+
+26
+00:04:12.680 --> 00:04:35.680
+updateAccountBillingInformation e aí ele vai ter aqui, ó, 200 updated successfully, validationError e alguma coisa aconteceu fora do controle.
+
+27
+00:04:35.680 --> 00:04:59.680
+Então, um request, a gente vai ter uma nova request aqui, que é update, ou então, BillingInfoArmyRequest, ou então só BillingInfoRequest, tá tudo bem, e ele vai ser um RecordClass,
+
+28
+00:04:59.680 --> 00:05:20.680
+que vai ter os campos que a gente já conhece, né, então vou até pegar isso aqui, vou usar eles aqui, e deixa só eu ver, aqui no createPlanRequest, beleza, vou usar esse mesmo carinha aqui,
+
+29
+00:05:20.680 --> 00:05:39.680
+ó, ZipCode, ele não pode ser blank, ele tem que ter, é, se não me engano são oito, né, são oito, Number também vai ser NotBlank, complemento pode ser vazio e esse aqui também não vai ser NotBlank,
+
+30
+00:05:39.680 --> 00:06:05.680
+então a gente recebe dentro do RequestBody, opa, RequestBody com o valid, o BillingInfoRequest e a gente retorna, é, a gente retorna nada na verdade, vou colocar aqui que a gente retorna um void, a gente vai retornar um 202 accepted,
+
+31
+00:06:06.680 --> 00:06:32.680
+então o BillingInfoRequest tem sucesso hoje, beleza, é, aí, vamos aproveitar, deixa eu pensar, a gente não tem nenhum getUser aqui, né, vamos aproveitar só pra gente, ou melhor, fica a direção de casa, cria um endpoint que obtenha a informação do usuário, beleza,
+
+32
+00:06:32.680 --> 00:06:55.680
+é, então temos aqui o nosso cara, a gente vai criar aqui um novo caso de uso, né, então, Account, vou copiar aqui esse cara e vai ser UpdateBillingInfo, ele vai receber aquelas informações, né, da BillingInfoRequest,
+
+33
+00:06:55.680 --> 00:07:23.680
+deixa eu colocar aqui, StringZipCode, StringNumber, Complement, show de bola, e ele, é, pode, pelo menos, falar que passa o caso de uso, retorna um AccountId, não tem problema,
+
+34
+00:07:23.680 --> 00:07:45.680
+Input, Output, beleza, e aí aqui é o DefaultUpdateBillingInfo que implementa aqui do nosso, é, tá, tá, ele extende o nosso BillingInfo, beleza, e aqui, basicamente, a gente precisa do FinalAccountGateway,
+
+35
+00:07:45.680 --> 00:08:14.680
+e aí, aqui a gente já conhece bem, né, então, Object.RequiresNonNull, e aqui, é, no Input, ah tá, no Input até faltou também, ó, AccountId, é, o AccountId, beleza, BillingInfo,
+
+36
+00:08:15.680 --> 00:08:43.680
+AccountId, ZipCode, tá certo, tá certo, é, esse cara, cadê, vamos lá, então, aqui, e se Input igual a Nulo, ou, é bom, beleza, já Return, é,
+
+37
+00:08:43.680 --> 00:09:10.680
+ou, DomainException.if, InvalidInput, e aí, é, diz, AccountGateway.AccountOfId, NewAccountId, Input.AccountId, or else, DomainException.NotFoundAccount,
+
+38
+00:09:10.680 --> 00:09:39.680
+e aí, a gente precisa ter esse carinha aqui, um AccountId, FinalVar, um AccountId aqui, é isso, retorna, recebe uma classe de agregado, e um AccountId aqui,
+
+39
+00:09:41.680 --> 00:09:59.680
+beleza, então, FinalVar, Account, Unaccount.ExecuteNewChangeDocument, ChangeEmail, pô, a gente nem tem o ChangeBilling, né,
+
+40
+00:09:59.680 --> 00:10:20.680
+a gente já precisa criar, RecordChangeBillingAddress, ah, tem o ChangeProfileCommand, a gente vai usar aquele mesmo, então, ChangeProfileCommand, Unaccount.Name,
+
+41
+00:10:21.680 --> 00:10:43.680
+e, NewAddress, vou até colocar um método, deixa eu marcar aqui, NewBillingAddress, passando em Input, NewAddress,
+
+42
+00:10:44.680 --> 00:11:10.680
+Input.ZipCode, Input.Number, Complement, Input.Country, eu acho, ComplementCountry, é isso aí, então, Final, aqui, a gente atualizou esse cara, e, por fim, a gente retorna um NewOutput aqui,
+
+43
+00:11:10.680 --> 00:11:34.680
+passando, UnaccountId.Value, Dis.AccountGated.SaveUnaccount, é, só pra não ficar ruim, né,
+
+44
+00:11:34.680 --> 00:11:59.680
+Record, Output, AccountId, Implements, STD Output, Implements Output, e a gente retorna aqui um NewSTD, STD Output,
+
+45
+00:12:05.680 --> 00:12:25.680
+Beleza, então, temos o nosso DefaultUpdateBilinfo aqui, onde a gente pega esse cara, muda o endereço, beleza, agora a gente importa ele aqui no nosso, cadê, no nosso Controller,
+
+46
+00:12:26.680 --> 00:12:45.680
+PrivateFinalUpdateBilinfo, vamos colocar aqui como um novo parâmetro, Object.RequiresNonNull, e vamos adicionar um novo método aqui, né, então, UpdateBilinfo com o BilinfoRequest,
+
+47
+00:12:45.680 --> 00:13:09.680
+e aí a gente vai criar aqui um RecordClass, que é Input, que implementa o UpdateBilinfo.Input, e aí ele vai ter basicamente o String AccountId e os demais,
+
+48
+00:13:15.680 --> 00:13:29.680
+String ZipCode, String Number, String Complement, e String AccountId,
+
+49
+00:13:30.680 --> 00:13:50.680
+beleza, e aí é basicamente chamar dis.UpdateBilinfo.ExecuteNewInput,
+
+50
+00:13:50.680 --> 00:14:09.680
+passando, é, SecurityUtils, como que a gente está chamando mesmo, na verdade, deixa eu pegar aqui no, a forma como a gente usou aqui, que é CodeFlixUser,
+
+51
+00:14:09.680 --> 00:14:27.680
+então a gente tem que pegar o usuário logado, para pegar esse cara, então, cadê, Authenticated,
+
+52
+00:14:28.680 --> 00:14:51.680
+show de bola, então aqui a gente está pegando o Principal.AccountId, Rec, ZipCode, Rec.Number, Rec.Complement, e Rec.ShowDeBola,
+
+53
+00:14:51.680 --> 00:15:05.680
+chamamos o nosso Execute, e Responsient.Accepted.Body, é, nossa, ele é obrigado a devolver um Body,
+
+54
+00:15:05.680 --> 00:15:24.680
+bom, ok, a gente pode ver o meu Map, ponto, deixa eu ver o que a gente retorna aqui mesmo, no output, não vai, vamos fazer o, criar um, um para ele,
+
+55
+00:15:24.680 --> 00:15:39.680
+então, DefiningInfoResponseRecordClassStringAccountId,
+
+56
+00:15:39.680 --> 00:16:06.680
+renovar, Auth, Auth.AccountId.Value, e ShowDeBola, então temos tudo aqui,
+
+57
+00:16:06.680 --> 00:16:16.680
+basicamente, eu crio um RecordClass que está dentro desse método mesmo, para ele não ser acessível externamente, só vai ser acessado aqui, não tem problema,
+
+58
+00:16:16.680 --> 00:16:28.680
+é, poderíamos fazer o BillingRequest, ter aquele mesmo esquema, o IfAccountId, ele implementar, a gente pode fazer, mas é uma outra maneira que eu estou ensinando para vocês,
+
+59
+00:16:28.680 --> 00:16:38.680
+a gente cria aqui um RecordClass aqui dentro, só para conter tudo, implementar esse cara, é, então, vamos lá, vou subir a aplicação aqui agora,
+
+60
+00:16:38.680 --> 00:16:56.680
+subir a aplicação, ah, não configurei o caso de uso, então, Configuration, Musicases, Account, UpdateBillingInfo,
+
+61
+00:16:56.680 --> 00:17:22.680
+Return new DefaultUpdateBillingInfo, beleza, está de pé, então, se a gente for agora aqui,
+
+62
+00:17:22.680 --> 00:17:38.680
+vamos fazer esse próprio usuário aqui, esse próprio usuário que a gente criou, eu vou duplicar essa Request aqui, Duplicate, e a gente vai chamar Account, o Id desse cara,
+
+63
+00:17:38.680 --> 00:18:02.680
+e BillingInfo, com o Put, passando ZipCode, 1, 2, 1, 2, 3, 1, 2, 3, agora eu não lembro quando são no Brasil, deixa eu ver aqui, ZipCode,
+
+64
+00:18:02.680 --> 00:18:26.680
+1, 2, 1, 2, 3, 1, 2, 3, é isso mesmo, então são oito, passando um Number1, Complements, Casa1, e Account Brasil,
+
+65
+00:18:27.680 --> 00:18:41.680
+é, na verdade não pode ser esse cara, porque eu estou logando aqui com outro usuário, então tem que ser esse carinha aqui, que eu já nem lembro qual é o Id dele, então, pra gente ver o Id, basicamente, joga o WTIO,
+
+66
+00:18:41.680 --> 00:19:04.680
+eu vou colocar aqui, e vou ver que o Account Id dele é esse aqui, então, nem precisava ter Nova URL, se a gente colocasse 1, dava no mesmo, mas, beleza, e aí, se a gente for lá no nosso Account aqui,
+
+67
+00:19:04.680 --> 00:19:31.680
+e chamar, opa, não autorizado, ah, claro, a gente está sem o nosso AuthorizationReader aqui, então, Bidder, AccessToken, opa, ZipCode, tamanho deve ser entre 0 e 8,
+
+68
+00:19:32.680 --> 00:19:54.680
+0 e 8 não, né, a gente colocou um a mais aqui, então, chamei, caiu aqui, vamos buscar nosso Account, chamamos Execute, então agora a gente tem um, um Billing Address, e, boa, então estamos salvos aqui,
+
+69
+00:19:54.680 --> 00:20:14.680
+e se a gente vier aqui dentro de Accounts, esse nosso cara, a gente acabou de, de alterar ele aqui, então, show de bola, temos o nosso Billing Address, o nosso Endpoint de Billing Address funcionando, e aí, como eles são de casa, né, façam todos os testes pra esse novo Endpoint,
+
+70
+00:20:14.680 --> 00:20:33.680
+pra aquele novo Use Case, é, mas, agora a gente já consegue, é, dar continuidade, né, então, vamos continuar o nosso teste aqui, na verdade, vamos chamar agora, vou subir de novo o Server, vamos chamar agora o Create, Create Subscription,
+
+71
+00:20:33.680 --> 00:20:59.680
+que é o Create Subscription, que a gente tá recebendo só o Plan ID, e tá passando o usuário logado, estamos passando o usuário logado, logado de novo com o usuário, se a gente for chamar o Create Subscription, deixa eu ver se o nosso usuário logado, ele tem Subscription já, que eu não lembro se eu fiz algum teste, ah, ele tem, ó, vou fazer, vou deletar esse Subscription,
+
+72
+00:20:59.680 --> 00:21:23.680
+e vou chamar agora, vou até salvar esse cara aqui como, é, Update Billing Info, que tá dentro do CodeFlix, Assinatura, Account, e é o Create Subscription, vamos dar um Create aqui, e ó, Subscription criada com sucesso,
+
+73
+00:21:23.680 --> 00:21:52.680
+temos aqui o nosso Account, tá como Trailing, ele vai até, ó, do Idate, hoje é dia 18.06, um mês, tá bonito, tá bacana, hein, meu povo, tá bonito, tá bacana, se a gente for chamar aqui, a gente não tem nenhum Endpoint de Charge, né, de Cobrança, teoricamente isso é, é, ou um Job, ou vai ser Event Driven, né, mas a gente pode criar esse Endpoint de Cobrança aqui na próxima aula, pra gente conseguir simular.
+
+74
+00:21:53.680 --> 00:21:58.680
+Beleza? Então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

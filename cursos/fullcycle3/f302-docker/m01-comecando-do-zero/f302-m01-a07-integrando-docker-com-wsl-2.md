@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Docker"
+modulo: "Começando do zero"
+aula: 7
+titulo: "Integrando Docker com WSL 2"
+duracao: "08:27"
+status: transcrita
+conteudo_id: 6713
+video_id: "0be3c49d-1c9b-40b9-86ef-9cf182aa0142"
+temas: []
+---
+
+# Integrando Docker com WSL 2
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Docker](../f302-docker.md) › [Começando do zero](f302-m01-comecando-do-zero.md)
+
+← [Backup com WSL 2](../m01-comecando-do-zero/f302-m01-a06-backup-com-wsl-2.md) · [Dicas truques com WSL 2 e Windows Terminal](../m01-comecando-do-zero/f302-m01-a08-dicas-truques-com-wsl-2-e-windows-terminal.md) →
+
+## Transcrição
+
+**[00:00]** Salve devs, beleza? Agora que nós já aprendemos o básico do WSL2, agora a gente vai instalar o docker dentro dele, usar o docker como se fosse dentro do linux mesmo. Então, sem mais delongas, vamos lá! Então, para a gente poder começar, bem simples, chega lá no site do docker e baixa o docker desktop. Cuidado que o docker toolbox ainda está ativo, não baixe ele. Tem que ser o desktop. Lembrando também que tudo sobre essa instalação está aqui no nosso tutorial do nosso repositório do GitHub. Então, você vai baixar aqui o estável. Lembrando que você pode baixar o web se você quiser testar novas atualizações. No momento que eu estou gravando aqui o vídeo, está na versão 2.5.alguma coisa. Nem testei essa última versão ainda, mas é a versão estável. Então, você vai rodar a instalação. Vou nem mostrar aqui porque é bem simples. Aí, quando instalar, o docker vai ficar lá pertinho do relógio. Tem um relógio aqui no cantinho que eu estou olhando pra cá, não vou mostrar pra vocês, mas tem ele aqui com o símbolo lá do docker. Então, você vai clicar com o botão direito, ir em settings, aí vai abrir uma janelinha. Pela primeira vez que você vai abrir, ele vai mostrar aqui pra você um tutorial. Aí, você pode fazer um script tutorial pra chegar nessa parte aqui. Então, já está tudo configurado aqui, inclusive esse use-wsl2-engine. Não precisa fazer nada aqui. O que você precisa fazer é chegar aqui em resources, wsl-integration, habilita isso aqui se não
+
+**[01:45]** tiver habilitado e habilita a integração com a sua distribuição. Então, funciona assim. Tenho aí cinco distribuições wsl2 rodando na minha máquina. Posso habilitar o docker somente em uma ou somente em duas. Você escolhe. Aí, faz o refresh, faz um apply e restart e pronto. Então, a gente já tem o docker disponível aqui. Se eu rodar docker, ele já mostrou. O docker funcionou aqui. Mas também, o docker funciona fora do wsl2. Se você tiver aqui no PowerShell, rodar docker também vai funcionar, no git bash também vai funcionar, inclusive até no DOS. Mas a gente vai dar sempre preferência por rodar o docker dentro do Linux, porque é aí que a gente vai ganhar performance. Lembra do que eu falei do docker rodando com o Hyper-V que a gente tinha antes?
+
+**[02:50]** Esse docker rodando com o wsl2 pode ser até cinco vezes mais rápido. E eu vi essa evolução, mas é muito mais rápido que o que a gente tinha lá com o Hyper-V. Olha o docker funcionando aqui também. Pronto. Mas a gente vai rodar os nossos comandos aqui e fazer tudo o que a gente quiser aqui dentro. O docker composto também que a gente vai aprender aqui no curso já está funcionando também. Agora eu quero mostrar para vocês como funciona essa ideia agora que o docker roda aqui dentro do wsl2, que na versão 1 não era possível. Então, como a gente tem agora o kernel completo, a gente tem ali acesso às bases do sistema operacional, o docker, a empresa conseguiu fazer com que a ferramenta docker tivesse essa disponibilidade de rodar dentro do wsl. Mas o que acontece? Imagine que eu tenha várias distribuições aqui de Linux, Ubuntu, Cedora, Mint, etc. E aí pense que com essa habilitação de docker que a gente fez, teria-se que instalar o docker dentro de cada distribuição. E aí tem o ponto que quando você atualiza o docker, vai aparecer uma janelinha aí de vez em quando que sai uma nova versão do docker, atualiza. Teria que se atualizar. Então o que eu quero mostrar para vocês é que se o docker fosse instalado ali, hardcore, em cada distribuição a gente teria uma série de problemas para poder gerenciar um monte de coisas. Então o que a docker fez? Ao invés de instalar em cada distribuição, eles criaram uma distribuição
+
+**[04:34]** Linux separado, instalando ali que tem o docker tudo habilitado e fazendo o compartilhamento dessa ferramenta do docker de outra distribuição dentro das outras. Então quando a gente roda docker aqui, na verdade ele não está instalado dentro do Ubuntu, ele está rodando nessa outra distribuição que está aqui, chamada de docker desktop, que foi habilitada. É por isso que fica fácil habilitar nas outras distribuições e também quando sai uma nova versão é só atualizar as duas distribuições que existem aqui. Ah, mas por que existe essa outra aqui? Essa outra é um backup desse docker desktop e também o lugar onde a gente vai criar volumes, baixar as imagens, vocês vão entender isso quando o Wesley começar aí com os conceitos de docker, eu não vou falar disso agora para não confundir a cabeça de vocês. Então vai colocando-se tudo aqui, se você tiver um pouquinho mais avançado você pode até excluir algumas coisas se você quiser. Inclusive essas versões, elas são até acessíveis aqui diretamente no terminal. A gente sabe que o Ubuntu é o padrão, se eu digitar WSL já vai acessar aqui o Ubuntu, mas se eu quiser acessar aquele docker desktop, eu faço aqui WSL-D, coloco docker desktop. Olha que legal. Isso aqui é o meu docker desktop que eu estou acessando. Posso voltar aqui nos diretórios e acessar aqueles arquivos
+
+**[06:17]** que eu mostrei para vocês. Na verdade esse aqui eu não abri, é uma distribuição Linux comum. Então eu tenho acesso, a gente não vai acessar, mas é só título de curiosidade. Um outro ponto que eu recomendo vocês fazerem já de uma vez é até uma dica que está por aqui que é do profile. Para você até agilizar os seus builds com docker, já faça essa configuração aqui. Você vai acessar o arquivo .profile do seu Ubuntu, pode acessar com o Vim, se você quiser faz um Vim .profile do seu usuário e você vai colocar aquela instrução do docker buildkit aqui no finalzinho, que isso aqui vai acelerar o build do docker.
+
+**[07:14]** Essa dica aqui a gente não pode esquecer. Vai acelerar também a questão de multistage, que é algo que eu não vou falar agora também. Então a integração é bem simples agora com esse ambiente aqui você vai fazer show para desenvolver as suas aplicações. Excelente pessoal, configuramos então o nosso ambiente no Windows. Uma dica que eu vou deixar aqui no final, acho que eu já falei isso nas últimas aulas, é que eu recomendo que você use como ideia principal o seu desenvolvimento o VS Code. O Wesley vai falar disso também. Apesar que algumas aulas, principalmente minhas, vocês vão ver eu utilizando o PHPStorm, que é algumas aulas que já estavam gravadas, mas nessa época nem tinha o WSL2. Então hoje para ser show de bola, para a gente poder completar todo esse ambiente, instala o VS Code. Eu uso o VS Code, se você já tem ele instalado, o emote development que eu apontei lá na aula de instalação do WSL2. Então é isso aí e até a próxima.
+
+---
+
+← [Backup com WSL 2](../m01-comecando-do-zero/f302-m01-a06-backup-com-wsl-2.md) · [Dicas truques com WSL 2 e Windows Terminal](../m01-comecando-do-zero/f302-m01-a08-dicas-truques-com-wsl-2-e-windows-terminal.md) →

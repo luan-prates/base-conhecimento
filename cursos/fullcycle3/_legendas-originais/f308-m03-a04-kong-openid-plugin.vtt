@@ -1,0 +1,1238 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Bom, pessoal, na aula anterior a gente fez a configuração do OpenID Connect Provider.
+
+2
+00:00:06.000 --> 00:00:11.000
+A gente tem um contexto para a gente fazer a autenticação.
+
+3
+00:00:11.000 --> 00:00:17.000
+E agora a gente vai lá fazer a configuração do plugin do Kong em si.
+
+4
+00:00:17.000 --> 00:00:22.000
+Primeiro é só relembrar que a gente tem lá a nossa API exposta, localhost, API Batch.
+
+5
+00:00:22.000 --> 00:00:25.000
+Então, eu estou fazendo sem autorização.
+
+6
+00:00:25.000 --> 00:00:28.000
+Eu estou chegando nas aquisições lá.
+
+7
+00:00:28.000 --> 00:00:32.000
+Não tem nenhum plugin, então eu posso fazer o quanto eu quiser aqui, tudo certinho.
+
+8
+00:00:32.000 --> 00:00:34.000
+Esse não é o contexto que a gente quer.
+
+9
+00:00:34.000 --> 00:00:37.000
+A gente quer colocar a autenticação.
+
+10
+00:00:37.000 --> 00:00:42.000
+Então, vamos lá buscar o cliente do Kong.
+
+11
+00:00:42.000 --> 00:00:43.000
+Então, vamos lá.
+
+12
+00:00:43.000 --> 00:00:46.000
+Client, eu estou aqui em Batch, realmente.
+
+13
+00:00:46.000 --> 00:00:48.000
+Client, eu vou aqui pegar o Kong.
+
+14
+00:00:48.000 --> 00:00:52.000
+E eu vou pegar a Credential, que esse cara aqui é um cara importante para mim.
+
+15
+00:00:52.000 --> 00:00:53.000
+Vamos lá.
+
+16
+00:00:53.000 --> 00:00:56.000
+Então, vamos fazer a configuração.
+
+17
+00:00:57.000 --> 00:00:58.000
+Simples, né?
+
+18
+00:00:58.000 --> 00:01:03.000
+Então, Configuration Kong-HQ é um Kong plugin.
+
+19
+00:01:03.000 --> 00:01:04.000
+Isso é importante.
+
+20
+00:01:04.000 --> 00:01:07.000
+A gente está fazendo uma configuração de um plugin.
+
+21
+00:01:07.000 --> 00:01:15.000
+Eu estou usando o nome aqui, o IDC Batch, para o OpenID Context Batch.
+
+22
+00:01:15.000 --> 00:01:17.000
+O meu client ID, lembra?
+
+23
+00:01:17.000 --> 00:01:23.000
+O Kong precisa perguntar algumas coisas lá para o OpenID Connect.
+
+24
+00:01:23.000 --> 00:01:28.000
+O Kong e o meu Client Secret, esse novo que eu acabei de pegar aqui na tela.
+
+25
+00:01:28.000 --> 00:01:32.000
+Então, Client ID, Client Secret, né?
+
+26
+00:01:32.000 --> 00:01:33.000
+Beleza.
+
+27
+00:01:33.000 --> 00:01:39.000
+Uma parte importante é que a implementação de OpenID Connect Provider,
+
+28
+00:01:39.000 --> 00:01:46.000
+ela fala que ela tem que dar uma espécie de dicionário de métodos para você fazer a autenticação,
+
+29
+00:01:46.000 --> 00:01:51.000
+para você ver o que tem disponível naquela implementação de OpenID Connect.
+
+30
+00:01:51.000 --> 00:01:56.000
+Então, ela tem um endpoint que é chamado de Wellnome.
+
+31
+00:01:56.000 --> 00:01:58.000
+Todas as implementações tem isso.
+
+32
+00:01:58.000 --> 00:02:02.000
+Então, se a gente acessar esse cara aqui,
+
+33
+00:02:02.000 --> 00:02:03.000
+eu só vou colocar aqui.
+
+34
+00:02:03.000 --> 00:02:07.000
+No meu caso, eu vou usar localhost 8080, beleza?
+
+35
+00:02:07.000 --> 00:02:10.000
+Porque aqui está fora do contexto do Kubernetes.
+
+36
+00:02:10.000 --> 00:02:13.000
+Então, se eu vir aqui, 8080,
+
+37
+00:02:13.000 --> 00:02:18.000
+se a gente olhar aqui, deixa eu pegar um JSON Viewer aqui,
+
+38
+00:02:18.000 --> 00:02:21.000
+fica mais fácil da gente ver.
+
+39
+00:02:21.000 --> 00:02:27.000
+Ele, na verdade, ele mostrou, ele expôs um JSON para mim, né?
+
+40
+00:02:27.000 --> 00:02:36.000
+E esse JSON, na verdade, ele tem uma série de informações sobre aquele contexto de autenticação.
+
+41
+00:02:36.000 --> 00:02:40.000
+Ele fala qual que é o Grand Type Supported, se a gente olhar aqui, né?
+
+42
+00:02:40.000 --> 00:02:44.000
+Authorization Code, Implicit, uma série de coisas, né?
+
+43
+00:02:44.000 --> 00:02:49.000
+Então, ele fala os endpoints de buscar a autorização,
+
+44
+00:02:49.000 --> 00:02:54.000
+de fazer introspection, de fazer endpoints, de terminar a sessão, né?
+
+45
+00:02:54.000 --> 00:02:57.000
+Então, veja que isso é importante, né?
+
+46
+00:02:57.000 --> 00:03:01.000
+Porque ele dá um certo conhecimento sobre a ferramenta.
+
+47
+00:03:01.000 --> 00:03:04.000
+E o plugin de OpenID da comunidade, né?
+
+48
+00:03:04.000 --> 00:03:08.000
+Do Gong de OpenID Connect,
+
+49
+00:03:08.000 --> 00:03:12.000
+ele fala que você tem que formar uma URL de discovery.
+
+50
+00:03:12.000 --> 00:03:18.000
+No meu caso, eu usei Keycloak IAM como nome, né?
+
+51
+00:03:18.000 --> 00:03:21.000
+A primeira pergunta que vem é, por que você está usando Keycloak IAM?
+
+52
+00:03:21.000 --> 00:03:22.000
+Lembra, né?
+
+53
+00:03:22.000 --> 00:03:27.000
+Dentro do contexto do Kubernetes, eu posso chamar a notação de service, né?
+
+54
+00:03:27.000 --> 00:03:31.000
+Então, Keycloak dentro do namespace IAM.
+
+55
+00:03:31.000 --> 00:03:36.000
+Então, Keycloak.iam resolve para o meu Keycloak, né?
+
+56
+00:03:36.000 --> 00:03:38.000
+Através do mecanismo de rede do Kubernetes.
+
+57
+00:03:38.000 --> 00:03:41.000
+Então, por isso aqui, né, Keycloak IAM.
+
+58
+00:03:41.000 --> 00:03:44.000
+O padrão de disposição de OpenID Connect,
+
+59
+00:03:44.000 --> 00:03:48.000
+o OpenID Connect Wellnode do Keycloak,
+
+60
+00:03:48.000 --> 00:03:50.000
+segue esse padrãozinho aqui, né?
+
+61
+00:03:50.000 --> 00:03:55.000
+O nome do Helm, o nome, desculpa, palavra Helm, né?
+
+62
+00:03:55.000 --> 00:03:58.000
+O nome do Helm Wellnode OpenID Configuration, né?
+
+63
+00:03:58.000 --> 00:04:03.000
+E vocês viram aqui no browser, eu acessei e foi possível achar o nome lá.
+
+64
+00:04:03.000 --> 00:04:07.000
+Aqui o plugin, ele exige, né, se eu quiser fazer introspecção,
+
+65
+00:04:07.000 --> 00:04:11.000
+ele exige que eu informe essa URL de introspection aqui,
+
+66
+00:04:11.000 --> 00:04:19.000
+caso a configuração, né, do plugin fale para fazer introspection de tokens, né?
+
+67
+00:04:19.000 --> 00:04:20.000
+O que seria isso?
+
+68
+00:04:20.000 --> 00:04:23.000
+Se eu perguntar lá para o OpenID Connect,
+
+69
+00:04:23.000 --> 00:04:26.000
+se o escopo, por exemplo, um exemplo de implementação,
+
+70
+00:04:26.000 --> 00:04:33.000
+é perguntar lá se um token tem um escopo particular, né?
+
+71
+00:04:33.000 --> 00:04:38.000
+Eu poderia chamar essa URL e daí eu preciso informar o ClientID e o ClientSecret, né?
+
+72
+00:04:38.000 --> 00:04:40.000
+Porque daí tem a autenticação.
+
+73
+00:04:40.000 --> 00:04:42.000
+Então o plugin iria perguntar lá, por exemplo,
+
+74
+00:04:42.000 --> 00:04:45.000
+ah, esse token aqui tem um escopo X?
+
+75
+00:04:45.000 --> 00:04:47.000
+Usando esse ClientID e ClientSecret.
+
+76
+00:04:47.000 --> 00:04:49.000
+Então a gente tem que informar aqui, né?
+
+77
+00:04:49.000 --> 00:04:53.000
+Essa é uma configuração do plugin da comunidade, né?
+
+78
+00:04:53.000 --> 00:04:58.000
+Para mim, eu estou usando um mecanismo um pouco diferente de introspection, né?
+
+79
+00:04:58.000 --> 00:05:01.000
+Eu estou usando o BitterJWT, né?
+
+80
+00:05:01.000 --> 00:05:04.000
+O que é isso, né?
+
+81
+00:05:04.000 --> 00:05:10.000
+Na verdade, esse plugin, quando ele for fazer a autenticação,
+
+82
+00:05:10.000 --> 00:05:12.000
+o que ele faz no primeiro momento, né?
+
+83
+00:05:12.000 --> 00:05:15.000
+O Kong está subindo, a rota está subindo,
+
+84
+00:05:15.000 --> 00:05:17.000
+ela tem um mecanismo do OpenID,
+
+85
+00:05:17.000 --> 00:05:20.000
+ele vai bater nessa URL de discovery
+
+86
+00:05:20.000 --> 00:05:25.000
+e vai baixar a chave pública para a validação de tokens.
+
+87
+00:05:25.000 --> 00:05:27.000
+Então, se a gente olhar aqui,
+
+88
+00:05:27.000 --> 00:05:31.000
+nessa string aqui, deixa eu pegar aqui de novo,
+
+89
+00:05:31.000 --> 00:05:39.000
+se a gente olhar aqui nessa configuração aqui de OpenID,
+
+90
+00:05:39.000 --> 00:05:41.000
+em algum lugar, né?
+
+91
+00:05:41.000 --> 00:05:44.000
+Ele vai estar lá para falar jwks-url.
+
+92
+00:05:44.000 --> 00:05:47.000
+São as URLs que eu posso baixar as chaves públicas
+
+93
+00:05:47.000 --> 00:05:50.000
+para validar a assinatura do token.
+
+94
+00:05:50.000 --> 00:05:53.000
+E a gente vai usar esse mecanismo. Por quê, né?
+
+95
+00:05:53.000 --> 00:05:55.000
+Porque para a gente, né?
+
+96
+00:05:55.000 --> 00:06:01.000
+A gente quer evitar essa chamada a todo instante
+
+97
+00:06:01.000 --> 00:06:04.000
+à implementação de OpenID, ao keycloak, né?
+
+98
+00:06:04.000 --> 00:06:06.000
+Se eu usar introspection,
+
+99
+00:06:06.000 --> 00:06:09.000
+eu vou chamar a todo instante o keycloak
+
+100
+00:06:09.000 --> 00:06:11.000
+para validar um token, né?
+
+101
+00:06:11.000 --> 00:06:14.000
+Pode ser que isso seja importante para você?
+
+102
+00:06:14.000 --> 00:06:15.000
+Pode sim.
+
+103
+00:06:15.000 --> 00:06:17.000
+Em algum caso de uso, por exemplo,
+
+104
+00:06:17.000 --> 00:06:22.000
+que você precisa de uma consistência maior na autenticação,
+
+105
+00:06:22.000 --> 00:06:25.000
+você vai lá e pergunta toda vez para o IDP
+
+106
+00:06:25.000 --> 00:06:27.000
+para ver se aquele token ainda está válido.
+
+107
+00:06:27.000 --> 00:06:29.000
+Porque em algum momento você pode revogar aquele token
+
+108
+00:06:29.000 --> 00:06:31.000
+lá na sua implementação de OpenID.
+
+109
+00:06:31.000 --> 00:06:35.000
+Então, todo instante, ele vai lá e chama o keycloak.
+
+110
+00:06:35.000 --> 00:06:40.000
+Isso aumenta a consistência da sua autenticação.
+
+111
+00:06:40.000 --> 00:06:41.000
+Porém, né?
+
+112
+00:06:41.000 --> 00:06:43.000
+Lembra quando a gente, em geral,
+
+113
+00:06:43.000 --> 00:06:45.000
+quando a gente aumenta a consistência,
+
+114
+00:06:45.000 --> 00:06:48.000
+a gente perde um pouco em disponibilidade.
+
+115
+00:06:48.000 --> 00:06:52.000
+Lembra que todo o request vai passar para o seu IDP provider, né?
+
+116
+00:06:52.000 --> 00:06:55.000
+Pelo seu IDP OpenID Connect,
+
+117
+00:06:55.000 --> 00:06:57.000
+para validar o token.
+
+118
+00:06:57.000 --> 00:06:59.000
+No nosso caso, a gente vai falar,
+
+119
+00:06:59.000 --> 00:07:03.000
+não, eu não quero que vá lá toda vez no keycloak.
+
+120
+00:07:03.000 --> 00:07:07.000
+Eu quero usar a chave JWKS, né?
+
+121
+00:07:08.000 --> 00:07:10.000
+Através da autêntica do modelo.
+
+122
+00:07:10.000 --> 00:07:13.000
+Bidder JWK, alpha enable, bidder only
+
+123
+00:07:13.000 --> 00:07:16.000
+e essas audiences que eu quero aqui, né?
+
+124
+00:07:16.000 --> 00:07:19.000
+Então, essas duas configurações aqui
+
+125
+00:07:19.000 --> 00:07:20.000
+estão relacionadas a isso.
+
+126
+00:07:20.000 --> 00:07:22.000
+No momento em que o plugin do KOM subir,
+
+127
+00:07:22.000 --> 00:07:25.000
+ele vai bater na URL JWKS,
+
+128
+00:07:25.000 --> 00:07:27.000
+como a gente viu aqui, né?
+
+129
+00:07:27.000 --> 00:07:29.000
+Como a gente viu aqui, JWKS.
+
+130
+00:07:29.000 --> 00:07:31.000
+Ele vai baixar as chaves públicas
+
+131
+00:07:31.000 --> 00:07:33.000
+para validar a assinatura do token
+
+132
+00:07:33.000 --> 00:07:36.000
+e vai ficar local lá no KOM.
+
+133
+00:07:37.000 --> 00:07:39.000
+Toda vez que esse request chega,
+
+134
+00:07:39.000 --> 00:07:41.000
+em vez de ele usar essas duas configurações,
+
+135
+00:07:41.000 --> 00:07:44.000
+bidder only e bidder JWK alpha enable,
+
+136
+00:07:44.000 --> 00:07:47.000
+em vez de toda vez ele ir lá no IDP
+
+137
+00:07:47.000 --> 00:07:49.000
+perguntar sobre o token,
+
+138
+00:07:49.000 --> 00:07:51.000
+ele vai pegar aquela chave e vai validar.
+
+139
+00:07:51.000 --> 00:07:54.000
+O token está dentro da expiração, está ok,
+
+140
+00:07:54.000 --> 00:07:56.000
+porque ele pode, com a chave público,
+
+141
+00:07:56.000 --> 00:07:58.000
+ele consegue validar a assinatura, né?
+
+142
+00:07:58.000 --> 00:07:59.000
+E abrir esse token.
+
+143
+00:07:59.000 --> 00:08:02.000
+Está ok, ele não está expirado,
+
+144
+00:08:02.000 --> 00:08:05.000
+ele vem de um lugar correto, está certo.
+
+145
+00:08:05.000 --> 00:08:07.000
+Então, ele vai deixar passar.
+
+146
+00:08:07.000 --> 00:08:09.000
+Então, eu aumento as possibilidades,
+
+147
+00:08:09.000 --> 00:08:13.000
+mas lembra, eu perco um pouco da consistência, né?
+
+148
+00:08:13.000 --> 00:08:14.000
+Da validação do token,
+
+149
+00:08:14.000 --> 00:08:17.000
+porque toda vez eu não pergunto para o IDP, né?
+
+150
+00:08:17.000 --> 00:08:19.000
+Então, por isso a importância de tokens
+
+151
+00:08:19.000 --> 00:08:21.000
+com baixa expiração, né?
+
+152
+00:08:21.000 --> 00:08:23.000
+E eu estou falando, né,
+
+153
+00:08:23.000 --> 00:08:25.000
+para ele habilitar aí
+
+154
+00:08:25.000 --> 00:08:28.000
+audience com account, que é o padrão do KOM.
+
+155
+00:08:28.000 --> 00:08:30.000
+E o nome do plugin, né, OIDC.
+
+156
+00:08:30.000 --> 00:08:32.000
+Então, aqui, eu já estou pronto
+
+157
+00:08:32.000 --> 00:08:34.000
+para fazer essa configuração
+
+158
+00:08:34.000 --> 00:08:36.000
+e eu vou aplicar ela agora
+
+159
+00:08:36.000 --> 00:08:38.000
+no meu cluster aqui, né?
+
+160
+00:08:38.000 --> 00:08:40.000
+Eu vou pegar esse arquivo aqui, né?
+
+161
+00:08:40.000 --> 00:08:45.000
+Eu vou pegar aqui, vou dar um kubectl
+
+162
+00:08:46.000 --> 00:08:48.000
+Deixa eu subir essa tela aqui,
+
+163
+00:08:48.000 --> 00:08:50.000
+essa tela aqui não é importante.
+
+164
+00:08:50.000 --> 00:08:54.000
+kubectl apply-f
+
+165
+00:08:56.000 --> 00:08:59.000
+Aquele arquivo de OpenRG-nbet, né?
+
+166
+00:08:59.000 --> 00:09:02.000
+Beleza, criou, fez a configuração para mim.
+
+167
+00:09:02.000 --> 00:09:06.000
+E se eu vir aqui, ainda não tem nada, né?
+
+168
+00:09:06.000 --> 00:09:07.000
+Eu não habilitei, lembra?
+
+169
+00:09:07.000 --> 00:09:10.000
+Tipo, a minha configuração de ingress
+
+170
+00:09:10.000 --> 00:09:12.000
+lá no Betas API
+
+171
+00:09:12.000 --> 00:09:15.000
+estava comentada o plugin de OIDC, né?
+
+172
+00:09:15.000 --> 00:09:18.000
+Então, veja que, cara,
+
+173
+00:09:18.000 --> 00:09:21.000
+está funcionando certinho ainda, né?
+
+174
+00:09:21.000 --> 00:09:23.000
+Eu vou tirar esses caras aqui, né?
+
+175
+00:09:23.000 --> 00:09:24.000
+Por enquanto.
+
+176
+00:09:24.000 --> 00:09:26.000
+O que eu vou fazer agora?
+
+177
+00:09:26.000 --> 00:09:29.000
+Eu vou habilitar o plugin de OIDC, né?
+
+178
+00:09:29.000 --> 00:09:31.000
+Então, eu vim aqui usando a notation,
+
+179
+00:09:31.000 --> 00:09:34.000
+lembra, no objeto ingress do Kubernetes, né?
+
+180
+00:09:34.000 --> 00:09:36.000
+Eu vou usar essa notation,
+
+181
+00:09:36.000 --> 00:09:38.000
+pluginsOIDCbets.
+
+182
+00:09:38.000 --> 00:09:39.000
+Lembra, o nome tem que bater
+
+183
+00:09:39.000 --> 00:09:41.000
+com o nome do meu Pong plugin.
+
+184
+00:09:41.000 --> 00:09:44.000
+Então, agora, o que a gente vai fazer aqui, né?
+
+185
+00:09:44.000 --> 00:09:47.000
+A gente vai aplicar novamente
+
+186
+00:09:47.000 --> 00:09:48.000
+o Betas API, né?
+
+187
+00:09:48.000 --> 00:09:51.000
+E vamos ver o que vai acontecer
+
+188
+00:09:51.000 --> 00:09:53.000
+com esse cara aqui, né?
+
+189
+00:09:53.000 --> 00:09:56.000
+Na prática, eu espero que
+
+190
+00:09:56.000 --> 00:09:59.000
+o Kubernetes configure o Pong
+
+191
+00:10:00.000 --> 00:10:03.000
+para eu poder fazer revisões autenticadas.
+
+192
+00:10:03.000 --> 00:10:06.000
+Então, eu vim aqui,
+
+193
+00:10:06.000 --> 00:10:09.000
+eu já tive um comportamento diferente, né?
+
+194
+00:10:09.000 --> 00:10:11.000
+Eu já tive o Notorizer, né?
+
+195
+00:10:11.000 --> 00:10:14.000
+Significa que, cara, não estou enviando
+
+196
+00:10:16.000 --> 00:10:18.000
+um token, então, não vai fazer mais requisição,
+
+197
+00:10:18.000 --> 00:10:20.000
+acabou a brincadeira, né?
+
+198
+00:10:20.000 --> 00:10:22.000
+Se eu mandar um token velho aqui,
+
+199
+00:10:22.000 --> 00:10:24.000
+potencialmente eu vou tomar o Notorizer também,
+
+200
+00:10:24.000 --> 00:10:26.000
+porque esse token está expirado, né?
+
+201
+00:10:26.000 --> 00:10:28.000
+Então, o que a gente vai fazer agora?
+
+202
+00:10:28.000 --> 00:10:30.000
+A gente vai criar,
+
+203
+00:10:30.000 --> 00:10:31.000
+vamos ter que buscar um token.
+
+204
+00:10:31.000 --> 00:10:33.000
+Então, aqui na pastinha token,
+
+205
+00:10:33.000 --> 00:10:35.000
+vocês vão ver
+
+206
+00:10:35.000 --> 00:10:38.000
+uma configuração de pod aqui, né?
+
+207
+00:10:38.000 --> 00:10:40.000
+Para fazer um curve, né?
+
+208
+00:10:40.000 --> 00:10:44.000
+E a gente tem aqui para aplicar ele, né?
+
+209
+00:10:44.000 --> 00:10:47.000
+Para criar um pod para a gente poder pegar um token.
+
+210
+00:10:47.000 --> 00:10:49.000
+Então, na prática, eu subi um pod
+
+211
+00:10:49.000 --> 00:10:51.000
+no namespace default lá, né?
+
+212
+00:10:51.000 --> 00:10:53.000
+Para eu poder pegar o token lá, né?
+
+213
+00:10:53.000 --> 00:10:55.000
+Então, o que a gente vai fazer
+
+214
+00:10:55.000 --> 00:10:56.000
+para buscar o token?
+
+215
+00:10:56.000 --> 00:10:59.000
+Lembra que a gente vai ter que se conectar
+
+216
+00:10:59.000 --> 00:11:01.000
+ao pod, né?
+
+217
+00:11:01.000 --> 00:11:02.000
+Vamos fazer a conexão.
+
+218
+00:11:02.000 --> 00:11:04.000
+Eu estou dentro do Kubernetes,
+
+219
+00:11:04.000 --> 00:11:05.000
+dentro do pod de curl,
+
+220
+00:11:05.000 --> 00:11:07.000
+lá para eu buscar o token, né?
+
+221
+00:11:07.000 --> 00:11:10.000
+Então, o clientid é o Kong, né?
+
+222
+00:11:10.000 --> 00:11:11.000
+Aqui eu vou fazer uma requisição
+
+223
+00:11:11.000 --> 00:11:13.000
+para buscar um token, beleza?
+
+224
+00:11:13.000 --> 00:11:16.000
+Então, o clientid é o Kong.
+
+225
+00:11:16.000 --> 00:11:20.000
+Eu tenho que mudar aqui o meu
+
+226
+00:11:20.000 --> 00:11:21.000
+client secret, né?
+
+227
+00:11:21.000 --> 00:11:23.000
+Porque para buscar um token,
+
+228
+00:11:23.000 --> 00:11:26.000
+eu preciso passar o client secret correto, né?
+
+229
+00:11:26.000 --> 00:11:28.000
+Eu vou pegar um token para a Maria aqui, né?
+
+230
+00:11:28.000 --> 00:11:29.000
+Então, vamos lá.
+
+231
+00:11:29.000 --> 00:11:31.000
+Lembra, eu estou usando aqui
+
+232
+00:11:31.000 --> 00:11:34.000
+o modelo Grand Type Password, beleza?
+
+233
+00:11:34.000 --> 00:11:36.000
+E eu quero pegar no scope o PNAV.
+
+234
+00:11:36.000 --> 00:11:38.000
+É isso que eu estou fazendo, né?
+
+235
+00:11:38.000 --> 00:11:41.000
+Então, eu só me conectei lá dentro do pod
+
+236
+00:11:41.000 --> 00:11:42.000
+para buscar um token.
+
+237
+00:11:42.000 --> 00:11:44.000
+A pergunta pode ser,
+
+238
+00:11:44.000 --> 00:11:47.000
+Claudio, por que você se conectou
+
+239
+00:11:47.000 --> 00:11:49.000
+no pod para pegar o token
+
+240
+00:11:49.000 --> 00:11:52.000
+se a gente poderia pegar um token
+
+241
+00:11:52.000 --> 00:11:53.000
+pela interface aqui?
+
+242
+00:11:53.000 --> 00:11:55.000
+É, sim, poderia.
+
+243
+00:11:55.000 --> 00:11:57.000
+Mas o plugin do Kong, ele vai validar
+
+244
+00:11:57.000 --> 00:11:59.000
+uma propriedade do token
+
+245
+00:11:59.000 --> 00:12:01.000
+chamada ISS, que é o issuer,
+
+246
+00:12:01.000 --> 00:12:03.000
+quem emitiu aquele token.
+
+247
+00:12:03.000 --> 00:12:08.000
+Se eu pegar o token pela interface,
+
+248
+00:12:08.000 --> 00:12:10.000
+ele vai colocar como issuer para mim
+
+249
+00:12:10.000 --> 00:12:13.000
+localhost 8080.
+
+250
+00:12:13.000 --> 00:12:15.000
+Se a gente olhar a nossa configuração aqui,
+
+251
+00:12:15.000 --> 00:12:18.000
+do Discover, não está localhost 8080.
+
+252
+00:12:18.000 --> 00:12:22.000
+Então, a configuração, o Kong,
+
+253
+00:12:22.000 --> 00:12:24.000
+o plugin do PNAV, ele vai falar,
+
+254
+00:12:24.000 --> 00:12:26.000
+cara, o issuer é diferente do que você informou para mim
+
+255
+00:12:26.000 --> 00:12:27.000
+e eu não o autorizo.
+
+256
+00:12:27.000 --> 00:12:29.000
+Então, por isso que a gente vai se conectar
+
+257
+00:12:29.000 --> 00:12:32.000
+lá dentro do container
+
+258
+00:12:32.000 --> 00:12:34.000
+para buscar um token.
+
+259
+00:12:34.000 --> 00:12:36.000
+Maria, Maria, vou fazer um curl, né?
+
+260
+00:12:36.000 --> 00:12:38.000
+Usando aqui cloak, vamos ver.
+
+261
+00:12:38.000 --> 00:12:39.000
+Opa, tudo certo.
+
+262
+00:12:39.000 --> 00:12:44.000
+Veio aqui e para mim eu preciso do access token.
+
+263
+00:12:44.000 --> 00:12:46.000
+Eu peguei o access token aqui,
+
+264
+00:12:46.000 --> 00:12:48.000
+veio uma série de coisas, né?
+
+265
+00:12:48.000 --> 00:12:50.000
+Mas eu só quero o access token.
+
+266
+00:12:50.000 --> 00:12:52.000
+Se a gente pegar aqui, né?
+
+267
+00:12:52.000 --> 00:12:53.000
+Lembra o padrão, né?
+
+268
+00:12:53.000 --> 00:12:55.000
+Se a gente formar a bearer aqui
+
+269
+00:12:55.000 --> 00:12:57.000
+e eu vou substituir aqui o token
+
+270
+00:12:57.000 --> 00:12:59.000
+e se eu fazer a rejeição com o token válido,
+
+271
+00:12:59.000 --> 00:13:03.000
+eu consegui fazer a autenticação
+
+272
+00:13:03.000 --> 00:13:05.000
+com o meu token.
+
+273
+00:13:05.000 --> 00:13:07.000
+Então, se eu parar de mandar o token aqui,
+
+274
+00:13:09.000 --> 00:13:10.000
+o Naturalize, né?
+
+275
+00:13:10.000 --> 00:13:12.000
+Minha beira está protegida.
+
+276
+00:13:12.000 --> 00:13:14.000
+Nesse caso aqui, se eu mandar com o token,
+
+277
+00:13:14.000 --> 00:13:18.000
+eu consigo porque eu tenho um token válido.
+
+278
+00:13:18.000 --> 00:13:20.000
+Vamos dar uma olhada nesse token, né?
+
+279
+00:13:20.000 --> 00:13:24.000
+Só para a gente poder ver o que tem nesse token, né?
+
+280
+00:13:24.000 --> 00:13:27.000
+Para a gente poder explorar um pouquinho.
+
+281
+00:13:27.000 --> 00:13:29.000
+Então, vamos lá no JWTIO, né?
+
+282
+00:13:29.000 --> 00:13:32.000
+A gente vai aqui no JWTIO para ver esse token.
+
+283
+00:13:32.000 --> 00:13:33.000
+A gente copiou.
+
+284
+00:13:35.000 --> 00:13:36.000
+Vamos ver aqui, né?
+
+285
+00:13:36.000 --> 00:13:38.000
+Oh, beleza. Vamos lá.
+
+286
+00:13:38.000 --> 00:13:41.000
+O audience dele é a account, lembra que a gente falou?
+
+287
+00:13:41.000 --> 00:13:43.000
+O ISS aqui, olha que legal.
+
+288
+00:13:43.000 --> 00:13:46.000
+Cong, Helm e Betts foi onde eu busquei o token.
+
+289
+00:13:47.000 --> 00:13:51.000
+E aqui, a implementação de JWT do OpenID, né?
+
+290
+00:13:51.000 --> 00:13:54.000
+Algumas específicas aqui são do KeyCloak, né?
+
+291
+00:13:54.000 --> 00:13:57.000
+Mas isso não é especificação, é uma claim específica.
+
+292
+00:13:57.000 --> 00:14:02.000
+Veja, o plugin JWT, eu busquei esse...
+
+293
+00:14:02.000 --> 00:14:05.000
+Desculpa, o token JWT,
+
+294
+00:14:05.000 --> 00:14:09.000
+eu busquei esse token JWT lá dentro do KeyCloak,
+
+295
+00:14:09.000 --> 00:14:11.000
+passei ele para o Cong,
+
+296
+00:14:11.000 --> 00:14:13.000
+o Cong foi capaz de validar ele
+
+297
+00:14:14.000 --> 00:14:18.000
+e eu tenho a autenticação na minha API usando OpenID Connect
+
+298
+00:14:18.000 --> 00:14:24.000
+como especificação de segurança da minha aplicação.
+
+299
+00:14:24.000 --> 00:14:27.000
+É bem simples a gente fazer esse mecanismo
+
+300
+00:14:27.000 --> 00:14:29.000
+e agora a nossa API está protegida.
+
+301
+00:14:29.000 --> 00:14:32.000
+Então, pessoal, na próxima videoaula,
+
+302
+00:14:32.000 --> 00:14:35.000
+a gente vai fazer um comportamento um pouco interessante
+
+303
+00:14:35.000 --> 00:14:38.000
+que é, por exemplo, colocar rate limit por usuário.
+
+304
+00:14:38.000 --> 00:14:40.000
+A gente vai ver como fazer isso
+
+305
+00:14:40.000 --> 00:14:43.000
+usando a implementação de OpenID Connect
+
+306
+00:14:43.000 --> 00:14:46.000
+mais o plugin de rate limit do Cong.
+
+307
+00:14:46.000 --> 00:14:47.000
+Beleza, pessoal?
+
+308
+00:14:47.000 --> 00:14:49.000
+A gente está com a nossa API segura agora.
+
+309
+00:14:49.000 --> 00:14:51.000
+Na próxima aula, a gente vai colocar rate limit nela.
+

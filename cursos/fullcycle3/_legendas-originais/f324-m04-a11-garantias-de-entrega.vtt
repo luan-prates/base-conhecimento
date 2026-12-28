@@ -1,0 +1,402 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.960
+Bom pessoal, primeira coisa que eu vou falar pra você, no vídeo anterior onde a gente
+
+2
+00:00:05.960 --> 00:00:11.280
+estava falando sobre garantia de entrega com políticas de retry, eu mostrei aqueles gráficos
+
+3
+00:00:11.280 --> 00:00:20.200
+mas eu não falei da onde que esses gráficos eram, basicamente eram de benchmarks de um
+
+4
+00:00:20.200 --> 00:00:23.600
+camarada ali, de um artigo da Amazon.
+
+5
+00:00:23.600 --> 00:00:30.880
+Eu vou deixar aqui pra vocês essa referência pra vocês clicarem e poderem ver esse artigo
+
+6
+00:00:30.880 --> 00:00:31.880
+na íntegra.
+
+7
+00:00:31.880 --> 00:00:44.000
+Pessoal, seguinte, ainda falando sobre garantia de entrega, eu vou usar o exemplo do Kafka
+
+8
+00:00:44.000 --> 00:00:51.160
+aqui, mas poderia ser outro sistema de mensageria, de string de dados.
+
+9
+00:00:51.160 --> 00:00:56.440
+O que que eu estou falando, o que que eu estou querendo dizer, o que eu estou querendo dizer
+
+10
+00:00:56.440 --> 00:01:03.400
+pra vocês é que quando a gente vai mandar uma mensagem pra um message broker, ou seja,
+
+11
+00:01:03.400 --> 00:01:09.640
+a gente trabalha de forma síncrona pra evitar perda de mensagens e de repente você pode
+
+12
+00:01:09.640 --> 00:01:16.080
+perder sua mensagem simplesmente por desconhecer o seu sistema de mensageria.
+
+13
+00:01:16.080 --> 00:01:26.880
+E aqui eu quero dar um exemplo pra vocês de como um único parâmetro pode afetar completamente
+
+14
+00:01:26.880 --> 00:01:29.040
+a forma de como você trabalha.
+
+15
+00:01:29.040 --> 00:01:37.280
+E pelo fato de você não ter pesquisado, não ter aprendido um pouco mais a fundo como
+
+16
+00:01:37.280 --> 00:01:43.240
+funciona o seu message broker, você pode realmente se complicar e perder uma transação
+
+17
+00:01:43.240 --> 00:01:44.240
+valiosa.
+
+18
+00:01:44.240 --> 00:01:49.560
+Normalmente eu costumo falar que uma transação, penso que cada transação vale um milhão
+
+19
+00:01:49.560 --> 00:01:50.560
+de reais.
+
+20
+00:01:50.560 --> 00:01:54.240
+E aí, você gostaria de perder essa transação?
+
+21
+00:01:54.240 --> 00:01:55.960
+Acredito que não.
+
+22
+00:01:55.960 --> 00:02:00.160
+Então deixa eu dar um exemplo aqui no caso do Kafka, como você vai perceber como um
+
+23
+00:02:00.160 --> 00:02:04.880
+único parâmetro muda completamente o funcionamento dele.
+
+24
+00:02:04.880 --> 00:02:11.600
+Então vamos imaginar o seguinte, eu tenho o meu produtor, ele vai mandar uma mensagem
+
+25
+00:02:11.600 --> 00:02:15.520
+e na mensagem, na hora que eu vou mandar, tem um parâmetro lá, na hora que eu vou
+
+26
+00:02:15.520 --> 00:02:23.440
+fazer a configuração, onde eu quero fazer um acknowledge, o que significa?
+
+27
+00:02:23.440 --> 00:02:29.360
+Significa que quando eu vou mandar uma mensagem, se eu falar aqui o ack, o ack é zero, ele
+
+28
+00:02:29.360 --> 00:02:36.760
+significa none, ou seja, sem nenhum acknowledgement, ou seja, eu mando uma mensagem pro Kafka,
+
+29
+00:02:36.760 --> 00:02:43.640
+pro meu broker, e o meu broker, ele não vai dar nenhuma resposta pra mim se essa mensagem
+
+30
+00:02:43.640 --> 00:02:44.760
+chegou.
+
+31
+00:02:44.760 --> 00:02:51.760
+Então basicamente eu estou chutando, eu mando um monte de mensagem e eu não tenho certeza
+
+32
+00:02:51.760 --> 00:02:56.760
+se todas as mensagens que eu enviei, elas chegaram lá.
+
+33
+00:02:56.760 --> 00:03:03.400
+De uma forma ou de outra, existem casos que você pode até aceitar perder transações,
+
+34
+00:03:03.400 --> 00:03:09.040
+principalmente porque quando você trabalha dessa forma, você consegue enviar muito mais
+
+35
+00:03:09.040 --> 00:03:15.000
+mensagens, porque você não tem que esperar o outro cara te responder pra garantir que
+
+36
+00:03:15.000 --> 00:03:17.520
+aquela mensagem chegou, legal?
+
+37
+00:03:17.520 --> 00:03:20.840
+E quando que eu posso ter algo dessa forma?
+
+38
+00:03:20.840 --> 00:03:25.320
+Vou dar um exemplo bem claro aqui pra você, não estou dizendo que por exemplo o Uber
+
+39
+00:03:25.320 --> 00:03:30.280
+ou o iFood trabalham dessa forma, mas eu vou dar um exemplo aqui que talvez faça um pouco
+
+40
+00:03:30.280 --> 00:03:31.280
+de sentido.
+
+41
+00:03:31.400 --> 00:03:39.840
+Vou imaginar que eu tenho um entregador, e a cada meio segundo, ele dispare ali a localização
+
+42
+00:03:39.840 --> 00:03:48.040
+dele, e disparar essa localização, ele dispara ali direto pro Kafka da vida, show?
+
+43
+00:03:48.040 --> 00:03:55.880
+Vou imaginar que ele começa a disparar essas localizações e algumas vezes ele perde essa
+
+44
+00:03:55.880 --> 00:04:01.360
+localização, ou seja, chega no Kafka, dá algum erro e ele não garantiu a entrega e
+
+45
+00:04:01.360 --> 00:04:02.360
+perdeu.
+
+46
+00:04:02.360 --> 00:04:06.640
+Você acha que vai fazer muita falta ele perder uma localização ou outra?
+
+47
+00:04:06.640 --> 00:04:13.960
+Acredito que não, porque o tempo todo é mandado a localização do cara, então perder
+
+48
+00:04:13.960 --> 00:04:20.520
+uma ou outra não vai afetar o sistema como um todo.
+
+49
+00:04:20.520 --> 00:04:27.120
+Agora, se fosse uma transação de um milhão de reais, com certeza eu gostaria de ter mais
+
+50
+00:04:27.120 --> 00:04:32.520
+garantia que essa mensagem chegou, legal?
+
+51
+00:04:32.520 --> 00:04:38.080
+Então aqui é quando a gente trabalha com X, zero ou none, normalmente a gente manda
+
+52
+00:04:38.080 --> 00:04:44.320
+mensagem e esquece, normalmente a gente chama isso de fire and forget, ou seja, eu disparo
+
+53
+00:04:44.320 --> 00:04:46.840
+e esqueço, legal?
+
+54
+00:04:47.160 --> 00:04:53.040
+Agora, a gente tem um outro caso aqui, que é o seguinte, eu mando a mensagem, no caso
+
+55
+00:04:53.040 --> 00:05:00.520
+do Kafka, a gente tem um broker que é o líder e os outros são followers, ou seja, esse
+
+56
+00:05:00.520 --> 00:05:04.280
+aqui é o cara que realmente vai receber a mensagem.
+
+57
+00:05:04.280 --> 00:05:09.400
+Com o EC1, o que acontece, que é o EC do líder, vai acontecer o seguinte, eu mando
+
+58
+00:05:09.400 --> 00:05:18.400
+a mensagem, o líder vai receber essa mensagem, aí ele vai, assim que ele persistir a mensagem,
+
+59
+00:05:18.400 --> 00:05:24.600
+ele vai retornar uma mensagem para o producer falando, ô meu amigo, sabe aquela mensagem
+
+60
+00:05:24.600 --> 00:05:26.360
+que você me mandou?
+
+61
+00:05:26.360 --> 00:05:32.000
+Então, chegou aqui, tá tudo certo, e daí você fica mais tranquilo porque a mensagem
+
+62
+00:05:32.000 --> 00:05:34.800
+chegou ali no nosso message broker.
+
+63
+00:05:34.800 --> 00:05:39.960
+Então você vai perceber que a gente tem uma proteção muito maior do que esse caso
+
+64
+00:05:39.960 --> 00:05:42.400
+aqui, legal?
+
+65
+00:05:42.400 --> 00:05:49.600
+Porém, o que acontece, a vida é uma caixinha de surpresas, a gente pode ter uma situação
+
+66
+00:05:49.600 --> 00:05:54.040
+muito maluca, vai imaginar que a gente está mandando um monte de mensagem aqui para o
+
+67
+00:05:54.040 --> 00:05:59.480
+líder, o líder está confirmando essa mensagem, mas uma das mensagens, assim que o líder
+
+68
+00:05:59.480 --> 00:06:08.800
+confirmou e recebeu, ele caiu do ar, fritou o HD, aconteceu alguma coisa, e não deu tempo
+
+69
+00:06:08.800 --> 00:06:15.000
+dessa bendita mensagem ser replicada para os followers.
+
+70
+00:06:15.000 --> 00:06:24.800
+Então por mais que o líder tenha confirmado que a mensagem chegou, a mensagem foi perdida.
+
+71
+00:06:24.800 --> 00:06:26.160
+Olha só que loucura.
+
+72
+00:06:26.160 --> 00:06:32.680
+E aqui a gente já tem menos performance, porque a gente tem que esperar uma confirmação.
+
+73
+00:06:32.680 --> 00:06:37.680
+Então aqui tem menos performance do que essa versão.
+
+74
+00:06:37.680 --> 00:06:43.680
+Por outro lado, aqui a gente tem já uma segurança muito maior da entrega, mas mesmo assim pode
+
+75
+00:06:43.680 --> 00:06:48.760
+acontecer algum incidente ou outro que a gente perca essa mensagem, legal?
+
+76
+00:06:48.760 --> 00:06:56.520
+Lembre-se galera, é um parâmetro, 0, 1, e agora a gente tem o terceiro caso aqui,
+
+77
+00:06:56.520 --> 00:07:05.560
+o terceiro caso ele é chamado de all ou menos um, o que acontece aqui na história?
+
+78
+00:07:05.560 --> 00:07:14.520
+Eu mando a mensagem para o líder, o líder recebe, aí o líder manda essa mensagem para
+
+79
+00:07:14.520 --> 00:07:22.840
+os followers, os followers recebem, confirmam para o líder que a mensagem foi sincronizada,
+
+80
+00:07:22.840 --> 00:07:29.160
+e aí sim o líder manda essa mensagem aqui para o producer.
+
+81
+00:07:29.160 --> 00:07:32.880
+O que isso significa?
+
+82
+00:07:32.880 --> 00:07:36.080
+Significa que agora não tem erro.
+
+83
+00:07:36.080 --> 00:07:41.640
+Eu mando uma mensagem com menos um, se eu recebo a confirmação, significa que eu tenho
+
+84
+00:07:41.640 --> 00:07:49.120
+certeza que essa mensagem foi replicada em todos os followers, e se o líder cair agora
+
+85
+00:07:49.120 --> 00:07:54.680
+aqui, não tem problema porque eu sei que os followers têm uma cópia da mensagem.
+
+86
+00:07:54.680 --> 00:08:06.680
+Obviamente esse caso aqui é o mais custoso em relação à performance, pelo fato de
+
+87
+00:08:06.680 --> 00:08:11.720
+todas as confirmações, mas eu tenho uma garantia mais completa, aqui eu tenho uma
+
+88
+00:08:11.720 --> 00:08:16.200
+garantia mais intermediária e aqui eu não tenho garantia de entrega.
+
+89
+00:08:16.200 --> 00:08:24.640
+Então perceba que um parâmetro muda completamente o comportamento de como você vai trabalhar,
+
+90
+00:08:24.640 --> 00:08:30.720
+e você, e muitas vezes não é você quem vai escolher esse bendito parâmetro, isso
+
+91
+00:08:30.720 --> 00:08:34.840
+tem que estar alinhado com a área de risco da empresa.
+
+92
+00:08:34.840 --> 00:08:40.280
+Como o seu gestor está falando, e se você for um gestor você tem que pensar muito bem,
+
+93
+00:08:40.280 --> 00:08:47.680
+às vezes tem que falar com diretoria para explicar o que pode acontecer, legal?
+
+94
+00:08:47.680 --> 00:08:53.200
+Então garantia de entrega é algo muito importante, e isso aqui que eu estou falando é no Kafka,
+
+95
+00:08:53.200 --> 00:09:00.320
+o RabbitMQ trabalha de outra forma, então garantia de entrega de mensagens é algo sério,
+
+96
+00:09:00.320 --> 00:09:04.640
+e às vezes a gente não tem nem ideia que essas coisas existem.
+
+97
+00:09:04.640 --> 00:09:10.480
+Eu dei esse exemplo do Kafka, mas existem outros exemplos que você hoje em dia pode
+
+98
+00:09:10.480 --> 00:09:15.400
+estar trabalhando e nem sabia que essas paradas de direito existiam, beleza?
+
+99
+00:09:15.400 --> 00:09:20.840
+Então fica aqui essa dica em relação à parte de garantias de entrega.
+
+100
+00:09:20.840 --> 00:09:23.200
+Um grande abraço e até o nosso próximo vídeo.
+

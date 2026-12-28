@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá pessoal, tudo bem? No nosso vídeo anterior a gente botou o Ansible pra rodar dentro de
+
+2
+00:00:07.000 --> 00:00:11.520
+um container nosso aqui, a gente fez até o esquema do ping pong aqui, né? E agora
+
+3
+00:00:11.520 --> 00:00:16.840
+o que a gente vai fazer? A gente vai pegar uma outra máquina, subir, né? Mas a gente
+
+4
+00:00:16.840 --> 00:00:21.920
+quer ter certeza que o Ansible vai ser capaz de executar comandos nela. E a única forma
+
+5
+00:00:21.920 --> 00:00:27.880
+de a gente fazer isso é através de chaves, tá? Então vamos ver como é que toda essa
+
+6
+00:00:27.880 --> 00:00:33.000
+parada funciona, vamos lá. Então o que eu vou fazer aqui, pessoal? Eu vou copiar basicamente
+
+7
+00:00:33.000 --> 00:00:44.000
+esse cara aqui, vou chamar esse cara aqui que tá como control de node 1, legal? E não
+
+8
+00:00:44.000 --> 00:00:49.680
+vou compartilhar o volume. A gente não quer compartilhar o volume nessas máquinas. Show
+
+9
+00:00:49.680 --> 00:00:56.960
+de bola? Então agora eu vou criar aqui um outro terminal, vou dar um docker compose
+
+10
+00:00:56.960 --> 00:01:07.480
+app-d, vou subir o meu node 1 aqui, máquina tá subida, tá subindo, docker exec-it node
+
+11
+00:01:07.480 --> 00:01:15.120
+1 bash, estamos nessa máquina agora aqui. Agora a primeira coisa que a gente tem que
+
+12
+00:01:15.120 --> 00:01:21.080
+pensar é o seguinte, essa máquina do Ansible, aqui ó, não essa, deixa eu apagar esse cara
+
+13
+00:01:21.080 --> 00:01:29.320
+aqui, essa máquina aqui ó, do nosso control, ela tem que poder logar via SSH nessa máquina
+
+14
+00:01:29.320 --> 00:01:35.560
+aqui que é o node 1, tá? Então se eu fizer assim ó, ssh root arroba node 1, eu tenho
+
+15
+00:01:35.560 --> 00:01:40.600
+que conseguir entrar naquela máquina. E de cara que tá falando que o connection tá
+
+16
+00:01:40.600 --> 00:01:54.280
+refused, provavelmente porque o SH tá baixado o serviço, ssh start, opa, aí, e agora vamos
+
+17
+00:01:54.280 --> 00:02:01.640
+ver ó. Então se eu rodar aqui ó, sh arroba node 1, ele vai até pedir pra eu checar né,
+
+18
+00:02:01.640 --> 00:02:06.840
+é a primeira vez, ele vai pedir a senha aqui pra mim, mas o grande ponto aqui é que eu
+
+19
+00:02:06.840 --> 00:02:11.400
+não posso chegar e digitar full cycle, que eu sei qual é a senha né, eu não quero
+
+20
+00:02:11.400 --> 00:02:18.480
+fazer isso, eu quero que isso seja automático, e pra que isso seja automático, adivinha
+
+21
+00:02:18.480 --> 00:02:26.000
+só o que eu tenho que fazer, eu preciso ter uma chave, tá? Essa chave vai ser enviada
+
+22
+00:02:26.000 --> 00:02:30.280
+também pra outra máquina, tá? Eu vou ter uma chave privada, uma chave pública, eu
+
+23
+00:02:30.280 --> 00:02:36.280
+vou jogar a chave pública lá, e aí toda vez que eu tentar fazer login naquela máquina,
+
+24
+00:02:36.280 --> 00:02:39.960
+eu vou conseguir. Então olha só o que eu vou fazer, como que eu consigo fazer esse
+
+25
+00:02:39.960 --> 00:02:50.040
+processo, eu vou rodar o comando aqui ó, sh keygen, e vou dar um enter, vou dar um enter,
+
+26
+00:02:50.040 --> 00:02:54.240
+vou dar um enter, vou dar um enter, e ele gerou minha chave aqui ó. Então se você
+
+27
+00:02:54.240 --> 00:03:00.520
+olhar aqui no //root.ssh, ele gerou aqui uma chave pra mim privada, que é o idrsa,
+
+28
+00:03:00.520 --> 00:03:07.920
+e um idsra pub, que é a minha chave pública, tá? Então ó, se eu entrar aqui //root.ssh,
+
+29
+00:03:07.920 --> 00:03:14.000
+você vai ver aqui ó, que eu tenho aqui o meu R, o idrsa, e o idrsa pub. Essa chave
+
+30
+00:03:14.000 --> 00:03:19.160
+aqui você nunca dá pra ninguém, essa chave é quando você quer validar se os outros
+
+31
+00:03:19.160 --> 00:03:27.280
+podem. Agora como que eu posso fazer pra que toda vez que eu quiser logar naquele node1,
+
+32
+00:03:27.280 --> 00:03:34.640
+eu consiga utilizar a chave que eu quero? Então pra fazer isso, a gente vai ter que
+
+33
+00:03:34.640 --> 00:03:39.840
+fazer uma cópia dessa chave lá pra outra máquina, e botar no non-hosts dele inclusive.
+
+34
+00:03:39.840 --> 00:03:44.080
+Então o que que eu vou fazer nesse momento? A gente tem um comando próprio pra fazer
+
+35
+00:03:44.080 --> 00:03:52.480
+isso, tá? Que é o ssh copy id, né? Quando eu dou um ssh copy id, basicamente eu tô
+
+36
+00:03:52.480 --> 00:03:57.840
+falando que eu quero copiar a chave que tá aqui pra outra máquina pra eu fazer login.
+
+37
+00:03:57.840 --> 00:04:05.240
+E aqui eu vou passar root arroba node1, vou entrar, ele vai pedir aqui a senha, eu vou
+
+38
+00:04:05.240 --> 00:04:08.960
+digitar full cycle, vai ser a última vez que eu vou precisar digitar a senha aqui pra
+
+39
+00:04:08.960 --> 00:04:17.280
+mim, legal? Vamos dar enter, e prontinho, ele acabou de copiar a chave ali pra ele,
+
+40
+00:04:17.280 --> 00:04:22.880
+legal? Agora uma vez que essa chave tá lá, olha só que interessante agora. Eu vou dar
+
+41
+00:04:22.880 --> 00:04:29.360
+um ssh root arroba node1, vou dar um enter e eu já tenho que entrar lá direto, não
+
+42
+00:04:29.360 --> 00:04:35.280
+tenho que digitar a senha, não tenho que fazer nada, olha só. Pum, já tô lá naquela
+
+43
+00:04:35.280 --> 00:04:41.560
+máquina. Por quê? Porque eu dei um ssh copy id e ele joga aquilo ali pra mim, legal?
+
+44
+00:04:41.560 --> 00:04:46.720
+Então se eu for lá, um barra root, barra ssh, você vai ver que eu tenho um authorized
+
+45
+00:04:46.720 --> 00:04:53.800
+keys e essa authorized keys é aqui daquele meu root arroba control. E esse cara aqui
+
+46
+00:04:53.800 --> 00:05:00.400
+é o que me permite eu fazer o login, legal? Então essa que é a grande pegada aqui, galera.
+
+47
+00:05:00.400 --> 00:05:06.800
+Então agora, olha só que interessante, olha só. Eu vou sair daqui, né? Tô dentro do
+
+48
+00:05:06.800 --> 00:05:12.680
+control, deixa eu entrar barra root, barra ansible aqui, vou chegar aqui no meu Visual
+
+49
+00:05:12.680 --> 00:05:20.560
+Studio Code, eu vou mudar esse localhost, vou apagar ele e eu vou colocar aqui, node1,
+
+50
+00:05:20.560 --> 00:05:30.720
+tá? Aqui pra gente. Vamos ver o que que vai acontecer. Eu vou dar ansible-irhosts all
+
+51
+00:05:30.720 --> 00:05:43.680
+e olha só agora, ele conseguiu entrar no node1 e executar o ping pra gente. E isso
+
+52
+00:05:43.680 --> 00:05:51.000
+só aconteceu porque ele tinha permissão pra acessar aquela outra máquina. E baseado
+
+53
+00:05:51.000 --> 00:05:56.440
+nisso a gente tem um monte de comando que a gente consegue rodar. Por exemplo, eu posso
+
+54
+00:05:56.440 --> 00:06:05.240
+chegar e falar o seguinte, ansible-irhosts all-m, aí eu quero rodar um shell lá dentro
+
+55
+00:06:05.240 --> 00:06:10.280
+e eu posso colocar o shell-a, que são os argumentos, e eu vou colocar aqui, uptime,
+
+56
+00:06:10.280 --> 00:06:16.960
+esse cara aqui. E ele vai mostrar pra mim quanto tempo aquela máquina, por exemplo,
+
+57
+00:06:16.960 --> 00:06:23.400
+tá ligada ou quando ela foi criada e etc. Então essa que é a grande pegada, pessoal.
+
+58
+00:06:23.400 --> 00:06:29.280
+E se a gente quiser, a gente pode subir uma outra máquina. Vamos fazer isso rapidamente?
+
+59
+00:06:29.280 --> 00:06:46.960
+Vou chegar aqui, vou duplicar esse cara, vou chamar esse cara aqui de node2, node2, node2.
+
+60
+00:06:46.960 --> 00:07:07.800
+Vou chegar aqui, vou dar um docker compose app-d, docker exec-it, node2-bash, service-sh-start.
+
+61
+00:07:07.800 --> 00:07:16.440
+Agora o que que eu vou fazer? Vou chegar nesse meu cara aqui, eu vou dar um sh copy-id pra
+
+62
+00:07:16.440 --> 00:07:30.320
+node2, root-arroba-node2, vou dar um yes, qualquer senha, full cycle, e prontinho, agora
+
+63
+00:07:30.320 --> 00:07:37.880
+aqui pra mim. Adicionei a chave naquela outra máquina também. E agora, olha só que interessante,
+
+64
+00:07:37.880 --> 00:07:42.800
+eu vou chegar aqui e vou colocar aqui, node2. Então eu vou pedir pra ele rodar o meu comando
+
+65
+00:07:42.800 --> 00:07:49.820
+de ping, tanto no node1 quanto no node2. Então vamos fazer aqui, cadê meu comando
+
+66
+00:07:49.820 --> 00:07:58.440
+de ping? Vou dar um enter. E olha só, rodou o ping no node1, rodou o ping no node2. Então
+
+67
+00:07:58.440 --> 00:08:05.160
+estamos funcionando, galera. Temos uma máquina como controlador e outras duas máquinas aqui.
+
+68
+00:08:05.160 --> 00:08:10.280
+Somente pra você saber, tanto na máquina node1 e node2, eu não preciso ter o Ansible
+
+69
+00:08:10.280 --> 00:08:15.920
+instalado. Eventualmente eu preciso ter o Python instalado, alguma coisa do tipo, mas
+
+70
+00:08:15.920 --> 00:08:20.040
+de forma geral eu não preciso ter o Ansible instalado nessas máquinas. Eu tenho porque
+
+71
+00:08:20.040 --> 00:08:26.880
+eu estou usando a mesma imagem, mas eu não sou obrigado. Show de bola? Então agora a
+
+72
+00:08:26.880 --> 00:08:32.600
+gente tem o ambiente setado pra gente começar a fazer as nossas brincadeiras aqui com Ansible
+
+73
+00:08:32.600 --> 00:08:37.720
+e entender como tudo funciona. Maravilha? Um grande abraço e até o nosso próximo
+
+74
+00:08:37.720 --> 00:08:38.080
+vídeo.
+
+75
+00:08:40.280 --> 00:08:43.280
+Legendas pela comunidade Amara.org
+

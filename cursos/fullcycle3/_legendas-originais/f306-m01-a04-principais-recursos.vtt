@@ -1,0 +1,434 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.760
+Bom pessoal, então vamos entender um pouco melhor para que serve na
+
+2
+00:00:06.760 --> 00:00:12.200
+prática mesmo uma Service Mesh, ou até mesmo isso, quais são os recursos que
+
+3
+00:00:12.200 --> 00:00:16.800
+eles têm, que eles vão nos ajudar ali no dia a dia. Eu estou pegando os principais
+
+4
+00:00:16.800 --> 00:00:21.880
+recursos aqui, que normalmente são mais falados e que provavelmente muitos deles
+
+5
+00:00:21.880 --> 00:00:27.960
+a gente vai ver nesse nosso módulo, beleza? Mas é super importante a gente
+
+6
+00:00:27.960 --> 00:00:32.400
+dar uma passada geral para a gente conseguir trabalhar, beleza? Então vamos
+
+7
+00:00:32.400 --> 00:00:37.440
+lá. Uma das principais funções que quando a gente está trabalhando aí com
+
+8
+00:00:37.440 --> 00:00:42.240
+Service Mesh e também com isso, é a parte do gerenciamento de tráfego.
+
+9
+00:00:42.240 --> 00:00:46.120
+Como eu disse, as aplicações elas se comunicam o tempo inteiro e elas se
+
+10
+00:00:46.120 --> 00:00:52.200
+comunicam de diversas formas. Elas se comunicam via HTTP, via gRPC, via TCP, via
+
+11
+00:00:52.200 --> 00:00:56.320
+sistemas de mensageria e às vezes a gente precisa entender melhor esse
+
+12
+00:00:56.320 --> 00:00:59.800
+gerenciamento para a gente conseguir tomar algumas decisões.
+
+13
+00:00:59.800 --> 00:01:05.360
+Quais são essas decisões? Por exemplo, gateways. Muitas vezes, como eu posso
+
+14
+00:01:05.360 --> 00:01:13.600
+fazer com que as aplicações consigam entrar no meu ecossistema, através
+
+15
+00:01:13.600 --> 00:01:19.520
+da porta 443 em determinado serviço? Então eu tenho gateways que abrem e
+
+16
+00:01:19.520 --> 00:01:24.640
+expõem essas portas para que aplicações externas consigam sair.
+
+17
+00:01:24.640 --> 00:01:29.600
+Isso aí a gente chama de ingress. Provavelmente, se você trabalhou aí com
+
+18
+00:01:29.600 --> 00:01:33.760
+Kubernetes, a gente viu também que o Kubernetes tem um recurso de ingress
+
+19
+00:01:33.760 --> 00:01:36.800
+para resolver exatamente esses tipos de problemas.
+
+20
+00:01:36.800 --> 00:01:42.560
+Mas vamos imaginar aí que nesse caso o ingress, ou as ferramentas de gateways
+
+21
+00:01:42.560 --> 00:01:46.680
+que o Istio tem, são mais poderosas de forma geral do que a do próprio
+
+22
+00:01:46.680 --> 00:01:51.320
+Kubernetes. Outro ponto também é a saída, onde que a gente chama isso
+
+23
+00:01:51.320 --> 00:01:56.600
+normalmente de ingress. O que isso significa? Aplicações podem
+
+24
+00:01:56.600 --> 00:02:02.480
+entrar, aplicações externas podem fazer solicitações de entrada e as minhas
+
+25
+00:02:02.480 --> 00:02:08.160
+aplicações podem fazer solicitações fora da minha rede. Mas quais redes
+
+26
+00:02:08.160 --> 00:02:12.560
+ela pode acessar? Quais serviços externos ela pode acessar? Então eu consigo
+
+27
+00:02:12.560 --> 00:02:17.480
+colocar inclusive regras em relação a isso. Outra coisa que ele consegue fazer,
+
+28
+00:02:17.640 --> 00:02:23.000
+Load Balancing. Nossa Wesley, mas o Kubernetes também faz Load Balancing, por
+
+29
+00:02:23.000 --> 00:02:27.160
+exemplo. Ele tem toda a ferramenta de Service Discovery, que ele consegue
+
+30
+00:02:27.160 --> 00:02:33.480
+balancear isso com os nossos pods. Sim, mas o Istio possui ferramentas mais,
+
+31
+00:02:33.480 --> 00:02:38.520
+vamos dizer, com esteroides do que o Kubernetes, possibilitando a gente
+
+32
+00:02:38.520 --> 00:02:44.080
+realizar deploys de outras formas. Eu consigo explitar versões que eu vou
+
+33
+00:02:44.080 --> 00:02:49.160
+trabalhar, eu consigo trabalhar de uma forma mais inteligente e mais granular
+
+34
+00:02:49.160 --> 00:02:54.480
+do que quando eu estou trabalhando ali de forma mais padrão ali com o Kubernetes.
+
+35
+00:02:54.480 --> 00:02:59.840
+O que mais que o Istio consegue fazer? Timeout, gerenciamento de timeout. Isso é
+
+36
+00:02:59.840 --> 00:03:04.320
+fantástico. Como eu disse, eu quero chamar aquela aplicação e se ela não me
+
+37
+00:03:04.320 --> 00:03:10.240
+responder em três segundos eu desisto dela. Por quê? Porque isso aí vai evitar
+
+38
+00:03:10.240 --> 00:03:14.480
+que a minha aplicação fique lenta, segurando conexões, aguardando outra.
+
+39
+00:03:14.480 --> 00:03:20.520
+Então, para evitar que isso gere um efeito em cascata, dominó, eu consigo fazer com
+
+40
+00:03:20.520 --> 00:03:25.800
+que o Istio determine para mim. Eu falo, Istio, do serviço A para o serviço B, pode
+
+41
+00:03:25.800 --> 00:03:31.360
+ter no máximo três segundos de timeout. Se tiver mais do que isso, olha, pode
+
+42
+00:03:31.360 --> 00:03:36.480
+retornar 503, por exemplo, e segue o jogo porque a outra aplicação está com algum
+
+43
+00:03:36.480 --> 00:03:41.160
+problema e eu não quero segurar as conexões. Outra coisa também que a gente
+
+44
+00:03:41.160 --> 00:03:47.120
+pode colocar, políticas de retry. O que significa política de retry?
+
+45
+00:03:47.120 --> 00:03:51.080
+Vamos imaginar que eu vou chamar um microserviço de pagamento e
+
+46
+00:03:51.080 --> 00:03:54.440
+quando eu chamo um microserviço de pagamento, ele retorna para mim, olha,
+
+47
+00:03:54.440 --> 00:04:00.080
+estou temporariamente fora do ar. Aí eu vou desistir do meu pagamento? Não, eu vou
+
+48
+00:04:00.080 --> 00:04:05.560
+tentar novamente. Aí ele vai retornar, estou fora do ar temporariamente. Aí eu
+
+49
+00:04:05.560 --> 00:04:11.520
+vou tentar novamente. Mas já pensou a gente ficar codificando todas essas
+
+50
+00:04:11.520 --> 00:04:18.040
+tentativas, ficar programando retentativas no nosso sistema,
+
+51
+00:04:18.040 --> 00:04:22.880
+dizendo isso em nível de código fonte, como isso é trabalhoso em todas as
+
+52
+00:04:22.880 --> 00:04:27.800
+aplicações, isso dá uma loucura. Com Istio, não. Eu posso falar que o sistema A,
+
+53
+00:04:27.800 --> 00:04:32.560
+quando ele chamar o sistema B, ele vai tentar três vezes. Se o sistema B demorar,
+
+54
+00:04:32.560 --> 00:04:37.400
+ele tenta mais uma, tenta mais uma, tenta mais uma. E o sistema A, ele nem se toca
+
+55
+00:04:37.400 --> 00:04:42.000
+que ele está chamando o sistema B três vezes, porque o Istio consegue
+
+56
+00:04:42.000 --> 00:04:47.520
+manipular essa informação da rede, que o sistema A nem percebe em relação a isso.
+
+57
+00:04:47.520 --> 00:04:52.320
+Então eu consigo criar essas políticas de retry. Eu consigo trabalhar também com
+
+58
+00:04:52.320 --> 00:04:57.240
+circuit breaker. O que isso significa? Eu posso falar o seguinte, olha, essa
+
+59
+00:04:57.240 --> 00:05:01.480
+aplicação ela vai aguentar até 500 requisições por segundo, ou com
+
+60
+00:05:01.520 --> 00:05:08.120
+determinado tempo de timeout, etc, etc. Se ela passar desse limite,
+
+61
+00:05:08.120 --> 00:05:13.800
+eu vou dar um trip, eu vou abrir o circuito e todo mundo que chamar ela já
+
+62
+00:05:13.800 --> 00:05:18.960
+vai receber um erro de cara. E daí, depois de um tempo, ela começa a receber
+
+63
+00:05:18.960 --> 00:05:24.920
+solicitações, se vê que está tudo ok com ela, aí a gente abre, fecha o
+
+64
+00:05:24.920 --> 00:05:28.960
+circuito novamente para que as solicitações comecem a cair.
+
+65
+00:05:28.960 --> 00:05:33.320
+Então, isso é algo extremamente importante e você consegue configurar
+
+66
+00:05:33.320 --> 00:05:39.480
+isso de uma forma extremamente simples para que tudo isso seja automatizado e
+
+67
+00:05:39.480 --> 00:05:42.840
+você não tenha que digitar uma linha de código na aplicação.
+
+68
+00:05:42.840 --> 00:05:48.480
+Você vai gerenciar a rede para que ela tome esses cuidados aí pra gente.
+
+69
+00:05:48.480 --> 00:05:53.640
+Fault injection. Lembra que eu falei pra vocês? Às vezes eu quero criar alguns
+
+70
+00:05:53.760 --> 00:05:59.360
+erros na minha aplicação, na minha rede, para que eu consiga simular como que o
+
+71
+00:05:59.360 --> 00:06:04.960
+meu sistema vai se comportar, como que ele vai tentar se curar, como que ele vai
+
+72
+00:06:04.960 --> 00:06:09.560
+reagir a determinados tipos de erro. Então, eu posso colocar erros de
+
+73
+00:06:09.560 --> 00:06:12.680
+propósito utilizando esses tipos de recurso.
+
+74
+00:06:12.680 --> 00:06:16.480
+Além disso, o issue, nesse caso, ele vai ajudar a gente a trabalhar com
+
+75
+00:06:16.480 --> 00:06:21.360
+observabilidade. Agora, um ponto importante aqui, não
+
+76
+00:06:21.400 --> 00:06:26.440
+necessariamente você tem que ter o issue para ter observabilidade, principalmente
+
+77
+00:06:26.440 --> 00:06:31.200
+quando você está trabalhando no Kubernetes. Mas, sem dúvidas, o issue vai te ajudar
+
+78
+00:06:31.200 --> 00:06:35.840
+muito aí nesses aspectos. Então, o issue vai ajudar você a coletar
+
+79
+00:06:35.840 --> 00:06:40.240
+métricas, ele vai ajudar a gente a trabalhar com traces distribuídos para
+
+80
+00:06:40.240 --> 00:06:44.000
+que a gente consiga ver, essa aquisição chamou esse micro serviço, que chamou
+
+81
+00:06:44.000 --> 00:06:48.280
+esse, que chamou esse, que chamou esse, e o problema foi aqui. Então, fica muito mais
+
+82
+00:06:48.360 --> 00:06:53.080
+fácil a gente conseguir visualizar todos esses pontos, ele consegue coletar logs
+
+83
+00:06:53.080 --> 00:06:59.240
+para a gente conseguir trabalhar também. E um ponto extremamente que é
+
+84
+00:06:59.240 --> 00:07:05.760
+complexo por padrão, e o issue facilita essa vida, mesmo assim sendo complexo,
+
+85
+00:07:05.760 --> 00:07:10.480
+porque você tem que manjar diversos conceitos de segurança, é a parte
+
+86
+00:07:10.480 --> 00:07:16.080
+mesmo de segurança. Você consegue criptografar as chamadas
+
+87
+00:07:16.080 --> 00:07:21.120
+entre esses micro serviços, para que a gente evite aquele problema de man in the middle,
+
+88
+00:07:21.120 --> 00:07:26.080
+ou seja, que alguém consiga ali na rede SNIFAR, espufar a rede e pegar
+
+89
+00:07:26.080 --> 00:07:30.120
+aquela informação. Para que? Para conseguir pegar uma informação no meio do
+
+90
+00:07:30.120 --> 00:07:36.360
+caminho. Então, você consegue garantir ali TLS em todas as pontas que você está
+
+91
+00:07:36.360 --> 00:07:40.120
+trabalhando. Outra coisa também é a parte de mTLS,
+
+92
+00:07:40.120 --> 00:07:47.040
+Mutual TLS, que vai ajudar a gente em todo esse processo. E de forma
+
+93
+00:07:47.040 --> 00:07:51.640
+geral, a gente fala algo aí nesse caso, que a gente chama de AAA,
+
+94
+00:07:51.640 --> 00:07:58.600
+Authentication, Authorization e Audit. Ou seja, você consegue criar regras para
+
+95
+00:07:58.600 --> 00:08:02.360
+autenticação e autorização, você consegue criar, por exemplo,
+
+96
+00:08:02.360 --> 00:08:07.520
+Service Accounts específicas para conseguir executar determinadas
+
+97
+00:08:07.560 --> 00:08:13.320
+funções e determinadas regras que você vai conseguir trabalhar, e você consegue
+
+98
+00:08:13.320 --> 00:08:18.160
+auditar basicamente tudo o que está acontecendo ali na rede, exatamente para
+
+99
+00:08:18.160 --> 00:08:24.560
+conseguir tomar medidas focadas em segurança. Então, dá pra
+
+100
+00:08:24.560 --> 00:08:29.480
+perceber que essa ferramenta é só um tiquinho assim, é poderosa para a gente
+
+101
+00:08:29.480 --> 00:08:34.840
+conseguir trabalhar. E a gente vai focar, principalmente durante esse curso, nesses
+
+102
+00:08:34.840 --> 00:08:39.640
+principais pilares de tráfego e observabilidade. A gente não vai focar
+
+103
+00:08:39.640 --> 00:08:44.360
+muito nessa parte de segurança, mas de forma geral, a gente vai ver muitas boas
+
+104
+00:08:44.360 --> 00:08:49.360
+práticas aqui também. Maravilha? Então, eu acho que já deu para você ter uma
+
+105
+00:08:49.360 --> 00:08:54.080
+ideia de quais são os recursos e os principais recursos que a gente vai
+
+106
+00:08:54.080 --> 00:08:59.160
+utilizar durante esse curso, com muita mão na massa, com muitos exemplos
+
+107
+00:08:59.280 --> 00:09:05.440
+práticos para você ver realmente as coisas acontecendo ali em tempo real para
+
+108
+00:09:05.440 --> 00:09:10.200
+você. Maravilha? Basicamente era isso aí.
+

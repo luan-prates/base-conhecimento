@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.040
+Olá pessoal, tudo bem? Agora a gente vai falar agora sobre consumer, é isso mesmo,
+
+2
+00:00:08.040 --> 00:00:12.600
+a gente vai falar sobre os consumers e como que esses caras também têm esse
+
+3
+00:00:12.600 --> 00:00:18.120
+papel no Kafka. A gente entendeu como o Kafka funciona, como que as mensagens
+
+4
+00:00:18.120 --> 00:00:22.880
+são enviadas para o Kafka, agora a gente vai entender a dinâmica de como que os
+
+5
+00:00:22.880 --> 00:00:26.520
+consumidores trabalham aí nesse nosso caso. Vamos nessa.
+
+6
+00:00:26.640 --> 00:00:33.720
+Seguinte, consumers. Então eu tenho o meu produtor, eu tenho o meu tópico, que a parte são 0, 1 e 2,
+
+7
+00:00:33.720 --> 00:00:38.520
+e aí eu tenho o meu consumidor. O que que acontece? Quando eu mando a mensagem,
+
+8
+00:00:38.520 --> 00:00:46.360
+o meu consumidor, ele vai ter que ler, nesse meu caso, na parte que são 0, na 1 e na 2,
+
+9
+00:00:46.360 --> 00:00:54.640
+porque eu tenho o que? Apenas um consumidor. Então essa dinâmica é extremamente importante,
+
+10
+00:00:54.640 --> 00:00:58.600
+porque às vezes a gente fica pensando, poxa Wesley, eu tenho 5 partições, mas eu só tenho um
+
+11
+00:00:58.600 --> 00:01:05.360
+consumidor. O que será que vai acontecer? Vai dar problema? Ele só vai ficar lendo de uma partição?
+
+12
+00:01:05.360 --> 00:01:11.640
+Não. O que vai acontecer é, você tem um monte de partição, você tem um consumidor,
+
+13
+00:01:11.640 --> 00:01:16.880
+na prática, em relação à velocidade de processamento de mensagem, não vai mudar nada,
+
+14
+00:01:16.880 --> 00:01:22.320
+porque no final das contas você tem apenas um cara e ele vai ter que processar todas as mensagens.
+
+15
+00:01:22.400 --> 00:01:28.880
+Então isso aí é um fato que a gente tem. Por outro lado, a gente pode ter uma sensação,
+
+16
+00:01:28.880 --> 00:01:32.680
+um ponto muito importante, e é isso que eu quero que você preste atenção,
+
+17
+00:01:32.680 --> 00:01:40.040
+que é algo que a gente chama de Consumer Groups, ou seja, grupos de consumidores,
+
+18
+00:01:40.040 --> 00:01:45.600
+e preste muito bem atenção nessa parte, é muito importante mesmo.
+
+19
+00:01:45.600 --> 00:01:50.920
+Seguinte, eu mandei a mensagem, eu tenho 3 partições, e aí eu tenho um grupo,
+
+20
+00:01:50.920 --> 00:01:59.200
+eu vou chamar esse grupo de X, e o grupo X aqui. Nesse grupo X eu tenho o Consumer A e o Consumer B.
+
+21
+00:01:59.200 --> 00:02:05.440
+Então Wesley, o que é o Consumer A e o Consumer B? O Consumer A e o Consumer B pode ser exatamente
+
+22
+00:02:05.440 --> 00:02:10.080
+o mesmo software, rodando em máquinas diferentes, ou em processos diferentes.
+
+23
+00:02:10.080 --> 00:02:16.360
+Eles fazem a mesma coisa. Já que eles fazem a mesma coisa, eu vou colocá-los dentro do mesmo grupo.
+
+24
+00:02:16.360 --> 00:02:20.520
+E na hora que eu coloco esses caras dentro do mesmo grupo, o que vai acontecer?
+
+25
+00:02:21.640 --> 00:02:30.520
+A partição A vai ser lida pelo Consumer A, a partição 0 e 1 vai ser lida pelo Consumer A,
+
+26
+00:02:30.520 --> 00:02:39.240
+e a partição 2 vai ser lida pelo Consumidor B, aqui nesse caso.
+
+27
+00:02:39.240 --> 00:02:48.600
+Então quando eu tenho um grupo de consumidores, e eu falo que os consumidores estão dentro de um grupo,
+
+28
+00:02:48.600 --> 00:02:57.640
+aí a coisa muda de figura. Por quê? Porque daí esses consumidores, o Kafka consegue ajeitar
+
+29
+00:02:57.640 --> 00:03:04.040
+para que os consumidores consigam fazer o bem bolado das leituras da partição.
+
+30
+00:03:04.040 --> 00:03:10.360
+Agora eu vou dizer uma coisa, se eu tivesse, por exemplo, um Consumer Y,
+
+31
+00:03:10.360 --> 00:03:18.520
+não quero nem falar C para não misturar, um Consumer Y, e ele não estivesse no grupo X,
+
+32
+00:03:18.520 --> 00:03:25.480
+esse Consumer Y ia estar lendo a partição 0, 1 e 2.
+
+33
+00:03:25.480 --> 00:03:34.360
+Só está havendo a leitura da partição 0 e 1 por um Consumer, e a 2 pelo Consumer B,
+
+34
+00:03:34.360 --> 00:03:44.520
+porque eles estão no mesmo grupo. Se não tiver grupo, basicamente o Kafka trata que o próprio consumidor
+
+35
+00:03:44.520 --> 00:03:51.080
+é o próprio grupo, ou seja, só tem um no mesmo grupo dele, então ele vai ler de todas as partições.
+
+36
+00:03:51.080 --> 00:03:56.040
+Então a coisa mais comum do mundo mesmo, quando você está trabalhando com o Kafka,
+
+37
+00:03:56.040 --> 00:04:02.600
+é na hora de você consumir, você falar qual é o grupo que você está consumindo,
+
+38
+00:04:02.600 --> 00:04:09.640
+porque daí todo mundo que estiver no mesmo grupo vai ser distribuído para ler de partições diferentes
+
+39
+00:04:09.640 --> 00:04:14.440
+para conseguir ter uma melhor performance nessas leituras.
+
+40
+00:04:14.440 --> 00:04:23.480
+Então olha só que interessante também aqui, eu posso ter nesse momento, o meu grupo X agora, com três consumidores.
+
+41
+00:04:23.480 --> 00:04:29.160
+Então olha só o que vai acontecer, agora cada consumidor lê uma partição,
+
+42
+00:04:29.160 --> 00:04:36.120
+e nesse caso eu tenho o melhor dos mundos, porque cada cara está lendo de um,
+
+43
+00:04:36.120 --> 00:04:39.320
+então eu tenho a melhor performance, está todo mundo bonitinho.
+
+44
+00:04:39.400 --> 00:04:43.960
+E daí com certeza, eu sei que já deve ter passado pela sua cabeça.
+
+45
+00:04:43.960 --> 00:04:53.560
+Wesley, mas e se eu adicionar mais um cara aqui, o que vai acontecer?
+
+46
+00:04:53.560 --> 00:04:59.800
+Sabe o que vai acontecer? Nada, ele vai ficar idle, ele vai ficar parado.
+
+47
+00:05:00.520 --> 00:05:12.520
+Não tem como dois consumidores que estão no mesmo grupo lerem a mesma partição.
+
+48
+00:05:12.520 --> 00:05:25.560
+É sempre um consumer por partição, não tem como dois consumers no mesmo grupo lerem a mesma partição.
+
+49
+00:05:26.040 --> 00:05:31.000
+O que pode acontecer é eu ter dois consumers em grupos diferentes,
+
+50
+00:05:31.000 --> 00:05:35.960
+esses caras sim vão poder ler a mesma partição, porque eles estão em grupos diferentes.
+
+51
+00:05:35.960 --> 00:05:42.360
+Agora dentro de um mesmo grupo, cada consumer lê sempre uma partição no máximo.
+
+52
+00:05:42.360 --> 00:05:52.520
+Se tiver mais consumer do que partição, o consumer vai ficar parado ali sem ler nada enquanto isso.
+
+53
+00:05:52.600 --> 00:05:59.800
+Então isso aí é extremamente importante, porque já deu para perceber que não adianta sair criando um monte de partição,
+
+54
+00:05:59.800 --> 00:06:04.200
+se você tem pouco consumer, porque seus consumers vão ter que sair lendo um monte de partição.
+
+55
+00:06:04.200 --> 00:06:14.440
+Mas também não adianta encher de um monte de consumer, se a quantidade de consumers que você tem é maior do que a quantidade de partições.
+
+56
+00:06:14.440 --> 00:06:21.640
+Então o melhor dos mundos é sempre você ter a mesma quantidade de partições, ser a mesma quantidade de consumidores.
+
+57
+00:06:22.920 --> 00:06:28.120
+Se for menos, alguém vai ficar mais supercarregado, se for mais, alguém vai ficar parado.
+
+58
+00:06:28.120 --> 00:06:33.080
+Então isso aí é um ponto importantíssimo, coloque bem na sua cabeça.
+
+59
+00:06:33.080 --> 00:06:41.720
+Trabalhar com grupos de consumo é muito comum, você sempre vai ter que citar.
+
+60
+00:06:41.720 --> 00:06:47.320
+Se você não falar qual é o seu grupo, o grupo está sendo o próprio consumidor, é um grupo de um.
+
+61
+00:06:47.800 --> 00:06:53.240
+Sabe aquele usuário? Eu tenho um usuário Wesley, qual é o grupo do Wesley?
+
+62
+00:06:53.240 --> 00:06:56.200
+Ah, não tem grupo, então o nome do grupo é ele mesmo.
+
+63
+00:06:56.200 --> 00:07:03.640
+Então o Wesley tem um grupo Wesley, onde ele tem as permissões do grupo, porque o Wesley faz parte do próprio grupo dele.
+
+64
+00:07:03.640 --> 00:07:06.840
+Então é mais ou menos essa pegada aqui.
+
+65
+00:07:06.840 --> 00:07:11.800
+Então preste bem atenção, assista novamente esse vídeo se você achar necessário,
+
+66
+00:07:11.880 --> 00:07:18.840
+mas tente entender esse raciocínio, porque realmente faz muita diferença lá na frente se você não entender.
+
+67
+00:07:18.840 --> 00:07:22.360
+Fechou? Um grande abraço e até o nosso próximo vídeo.
+

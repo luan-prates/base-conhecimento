@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.400
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai
+
+2
+00:00:05.400 --> 00:00:11.080
+continuar a implementação dos testes integrados do nosso querido FindAll, que
+
+3
+00:00:11.080 --> 00:00:14.800
+da última aula a gente deu uma pausa porque a gente tinha feito bastante, são
+
+4
+00:00:14.800 --> 00:00:19.200
+bastante testes aqui. E agora a gente precisa fazer os testes parametrizados e
+
+5
+00:00:19.200 --> 00:00:26.000
+o teste entender o problema que estava acontecendo com a busca por termo.
+
+6
+00:00:26.000 --> 00:00:32.880
+Então, bora lá. A gente parou, se eu não me engano, aqui no all. Esse cara ele está
+
+7
+00:00:32.880 --> 00:00:38.200
+quebrando porque o termo que a gente está utilizando ele não está
+
+8
+00:00:38.200 --> 00:00:42.240
+funcionando direito. A gente está passando um termo e ele não está
+
+9
+00:00:42.240 --> 00:00:46.640
+retornando e quando não usa o termo ele retorna corretamente.
+
+10
+00:00:46.640 --> 00:00:51.280
+Então é o seguinte, para a gente fazer o teste do termo logo, ao invés de a gente
+
+11
+00:00:51.280 --> 00:00:55.160
+fazer um teste a parte só pra ele, a gente já tem aqui, que é o given a
+
+12
+00:00:55.160 --> 00:00:59.000
+valid term, que é o teste filtrando por termos.
+
+13
+00:00:59.000 --> 00:01:03.600
+Então vamos usar esse cara aqui para corrigir já o nosso problema.
+
+14
+00:01:03.600 --> 00:01:08.200
+Antes disso eu vou vir aqui no general mysql gate, só para trazer a
+
+15
+00:01:08.200 --> 00:01:12.800
+estrutura do teste de termo que tem aqui, para ficar um pouquinho mais fácil da
+
+16
+00:01:12.800 --> 00:01:18.960
+gente usar. Beleza. Então eu vou colocar aqui given a
+
+17
+00:01:18.960 --> 00:01:26.600
+valid term, é isso aqui que a gente precisa. mockvideos. E esse meu mouse
+
+18
+00:01:26.600 --> 00:01:34.320
+bugado aqui? Está bugado aqui pra mim. Mas enfim, mockvideos. A gente vai
+
+19
+00:01:34.320 --> 00:01:39.600
+fazer aqui por type, uma ordenação. Vai ser meio diferente isso, mas ok.
+
+20
+00:01:39.600 --> 00:01:48.560
+Vamos trazer estes dois aqui pra baixo, que são eles que a gente quer testar.
+
+21
+00:01:48.560 --> 00:01:56.160
+E aqui vai ser title. E aqui é expected video.
+
+22
+00:01:56.160 --> 00:02:07.360
+Beleza. Então, quando a gente buscar aqui por system, deveria retornar esse cara.
+
+23
+00:02:07.360 --> 00:02:17.400
+Então por system, deveria retornar esse cara. Quando a gente buscar por cometa, ou
+
+24
+00:02:17.440 --> 00:02:22.480
+microservice. Vamos usar aquele termo que é melhor.
+
+25
+00:02:22.480 --> 00:02:29.880
+Microservice, de microserviços.
+
+26
+00:02:31.760 --> 00:02:36.560
+Empreendedorismo, vamos colocar aqui.
+
+27
+00:02:38.200 --> 00:02:44.920
+Empreendedorismo, deveria retornar este aqui. E já, já, bom, como a gente criou quatro,
+
+28
+00:02:44.920 --> 00:02:50.000
+vamos fazer um teste buscando por quatro. Vamos colocar 21 e deveria retornar
+
+29
+00:02:50.000 --> 00:02:55.440
+esse cara aqui. Então 21, deveria retornar esse cara aqui.
+
+30
+00:02:55.440 --> 00:03:01.160
+Beleza, então aqui uma busca por termo deveria funcionar e retornar esse cara,
+
+31
+00:03:01.160 --> 00:03:05.160
+deveria retornar pelo menos um elemento pra cada um deles.
+
+32
+00:03:05.160 --> 00:03:09.280
+Vamos dar uma olhada pra ver se retorna, ou porque que não retorna.
+
+33
+00:03:09.320 --> 00:03:17.320
+Ok, não retornou, expect zero. Vamos dar uma olhada na query pra ver como é que tá.
+
+34
+00:03:17.320 --> 00:03:27.280
+Então, select video ID, description, created yet, updated yet, from videos,
+
+35
+00:03:27.280 --> 00:03:38.360
+inner join cast member, inner join categories, inner join genres,
+
+36
+00:03:38.360 --> 00:03:45.680
+where, alguma coisa tá nulo, ou seja, nulo é nulo? Não é, porque a gente filtrou por um termo.
+
+37
+00:03:45.680 --> 00:03:53.960
+Então, onde systems nulo, falso, are, upper title, like, system.
+
+38
+00:03:53.960 --> 00:04:00.960
+Eu acho que o problema tá aqui, galera. Aqui a gente tá dando um upper, e a gente colocou um upper lá,
+
+39
+00:04:00.960 --> 00:04:08.960
+like não colocamos, o like não tá com o upper. Então vamos criar um outro metodozinho, um helper,
+
+40
+00:04:08.960 --> 00:04:18.960
+que é o upper aqui, que ele simplesmente chama o toUpperCase, e se não for nulo, é claro.
+
+41
+00:04:18.960 --> 00:04:25.960
+Então aqui a gente chama o upper antes. Show de bola, chamou o upper antes.
+
+42
+00:04:25.960 --> 00:04:29.960
+Vamos agora rodar o teste de novo pra ver se ele vai passar.
+
+43
+00:04:31.960 --> 00:04:34.960
+Em tese, deveria passar.
+
+44
+00:04:34.960 --> 00:04:52.960
+E, opa, quase passou, expected, system, mockvideos, ah tá, é porque eu esqueci de tirar o,
+
+45
+00:04:52.960 --> 00:04:59.960
+esqueci de tirar aqui os parâmetros, né, por isso que assim não vai, né, guys, assim não vai.
+
+46
+00:04:59.960 --> 00:05:01.960
+Bora de novo.
+
+47
+00:05:04.960 --> 00:05:18.960
+Papapam, legal, passou, retornou 2, esse aqui retornou 0, qual que foi esse aqui?
+
+48
+00:05:18.960 --> 00:05:22.960
+Não cometa esses erros ao trabalhar com o micro.
+
+49
+00:05:22.960 --> 00:05:35.960
+Microserve, e esse aqui retornou 2, sendo que a gente só tem 1.
+
+50
+00:05:35.960 --> 00:05:45.960
+Tá, vamos colocar o nosso distinct aqui, né, pra ele fazer um distinct dos dados e não retornar dados duplicados.
+
+51
+00:05:46.960 --> 00:06:03.960
+Ok, agora vamos rodar de novo pra ver o porquê que esse cara aqui, ah tá, não, verdade, vamos ver se é algum type ali.
+
+52
+00:06:03.960 --> 00:06:18.960
+Beleza, passou, só esse aqui que não passou.
+
+53
+00:06:18.960 --> 00:06:29.960
+Não cometa esses erros ao trabalhar com o microserviços, tá sendo criado lá embaixo.
+
+54
+00:06:30.960 --> 00:06:32.960
+Vamos ver, vamos ver se a gente filtra por cometa.
+
+55
+00:06:41.960 --> 00:06:51.960
+Ah, não, entendi o que tá acontecendo, ó, esse cara ele não tá sendo retornado, não tá sendo retornado de qualquer forma,
+
+56
+00:06:51.960 --> 00:06:55.960
+por mais qualquer coisa que a gente filtre, então vamos voltar pro filtro aqui atual.
+
+57
+00:06:55.960 --> 00:07:02.960
+Sabe por que que ele não tá sendo retornado? Porque ele não tem relacionamento com ninguém, ó.
+
+58
+00:07:02.960 --> 00:07:12.960
+Tá vendo, ele não tem nenhum relacionamento com ninguém, e na nossa query a gente tá usando join, na verdade a gente tem que usar left join,
+
+59
+00:07:12.960 --> 00:07:19.960
+passou despercebido, porque mesmo que não tenha relacionamento com esses caras, eu quero trazer o vídeo se ele der match.
+
+60
+00:07:20.960 --> 00:07:26.960
+Se ele der match aqui, então vamos lá no teste de novo, vamos novamente executá-lo.
+
+61
+00:07:26.960 --> 00:07:37.960
+Voltei a string original que a gente tava usando, microservice, ela dá match com aquilo que tá escrito, então deveria retornar a questão com clue perfeito,
+
+62
+00:07:37.960 --> 00:07:44.960
+que era o left join. Excelente, então os dois problemas resolvidos, o problema da busca pro termo, que tava sem o upper,
+
+63
+00:07:44.960 --> 00:07:53.960
+esse aqui que é quando a gente tenta fazer uma busca pra um vídeo que não tem relacionamento, que faltou o left,
+
+64
+00:07:53.960 --> 00:08:00.960
+e o distinct que tava retornando, acho que pode ser algum bug do hfql mesmo, o h2, o banco de memória que a gente tá usando,
+
+65
+00:08:00.960 --> 00:08:06.960
+que sem o distinct tava retornando duplicado, então agora a gente já sanou esse problema também.
+
+66
+00:08:07.960 --> 00:08:16.960
+Genial, agora vamos pro próximo, a gente tem que trazer do sort and direction, é esse aqui, vamos trazer esse cara,
+
+67
+00:08:16.960 --> 00:08:32.960
+mockvideos, aqui vai ser por title, aqui por title também, aqui a gente vai mudar pra tudo que é 5 para 4, que é o que a gente tem no banco,
+
+68
+00:08:32.960 --> 00:08:46.960
+e aí quando for title ask, é este, não, é este cara aqui, porque tem um 2 na frente, title desk é este carinha aqui,
+
+69
+00:08:46.960 --> 00:08:59.960
+created at ask é este carinha aqui, e created desk é este aqui, é o aulas, ele foi o último a ser criado lá.
+
+70
+00:09:00.960 --> 00:09:12.960
+Perfeito, e aí a gente tem que mudar a query aqui, porque tá usando a query do, opa, tem que ir até aqui, beleza,
+
+71
+00:09:12.960 --> 00:09:24.960
+e aqui é title, e aqui é vídeo, show de bola, esse aqui tá feito, agora tem que fazer esse aqui do paging,
+
+72
+00:09:24.960 --> 00:09:40.960
+cadê, então vamos trazer o paging aqui pra nós, esse aqui é vídeos, mockvideo, por padrão vai ser title,
+
+73
+00:09:41.960 --> 00:10:02.960
+ok, a gente tem que substituir esse cara por estes aqui, e aqui é title também, e aqui é, opa, title, trazer pra cá,
+
+74
+00:10:02.960 --> 00:10:14.960
+e title aqui também, perfeito, já tamo aqui fazendo, agora é só ajustar esse cara aqui, então, como a gente tá buscando por 2,
+
+75
+00:10:14.960 --> 00:10:23.960
+a gente só vai ter 2 páginas, né, então na página 0, ao filtrar por per page 2, deveriam retornar 2 de 4,
+
+76
+00:10:23.960 --> 00:10:44.960
+e como é title ask, então deveria retornar esse, cadê, actual, acertei, actual title, deveria retornar esse,
+
+77
+00:10:44.960 --> 00:11:06.960
+e deveria retornar o aulas, que são os 2 primeiros, aqui, deveria retornar o aulas, depois vem o não cometa os erros,
+
+78
+00:11:07.960 --> 00:11:22.960
+e por último o system design, e por último o system design, perfeito, vamos rodar todos os nossos testes aqui, pra ver se todos estão passando
+
+79
+00:11:22.960 --> 00:11:35.960
+bonitos e bem feitos, excelente, então finalmente fizemos todos os nossos testes aqui, então o find all começa aqui,
+
+80
+00:11:35.960 --> 00:11:44.960
+given empty params, should call find all, empty videos, should call find all retorna vazio, dado uma categoria, dado um cast member,
+
+81
+00:11:44.960 --> 00:11:51.960
+dado um gênero, com todos os parâmetros refinando bem a busca, faz o teste de paginação, faz o teste de busca por termo,
+
+82
+00:11:51.960 --> 00:12:00.960
+faz o teste de ordenação, excelente, é isso que eu chamo de métodos bem testados, espero que vocês tenham gostado,
+
+83
+00:12:00.960 --> 00:12:02.960
+vejo vocês na próxima aula.
+

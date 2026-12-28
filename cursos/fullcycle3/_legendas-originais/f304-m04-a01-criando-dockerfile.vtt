@@ -1,0 +1,172 @@
+WEBVTT
+
+NOTE Transcrição da plataforma (Mostrar Transcrição); o player não oferece legenda desta aula.
+
+00:00:00.000 --> 00:00:05.940
+Olá pessoal, tudo bem? Agora a gente vai começar uma nova fase aqui nesse nosso
+
+00:00:05.940 --> 00:00:11.400
+processo de integração contínua, porque nós vamos começar a falar de imagens,
+
+00:00:11.400 --> 00:00:16.840
+containers, subir essas imagens no Docker Hub da vida, para que nós possamos
+
+00:00:16.840 --> 00:00:23.040
+utilizar essa imagem como base para o nosso deploy. Então está aí um dos
+
+00:00:23.040 --> 00:00:29.520
+assuntos que você não pode perder e ignorar de forma alguma. Nos dias de hoje
+
+00:00:29.520 --> 00:00:34.320
+trabalhar com containers é mais do que, virou quase que uma obrigação, e é por
+
+00:00:34.320 --> 00:00:37.680
+conta disso que a gente vai entender todos esses pontos.
+
+00:00:37.680 --> 00:00:42.560
+Bom, vamos lá. Parando onde a gente continuou, nós temos o pentelhinho aqui.
+
+00:00:42.560 --> 00:00:47.640
+Bom, o que está acontecendo aqui, somente para a gente fechar, é que a gente
+
+00:00:47.640 --> 00:00:52.520
+tinha um status check chamado check application e ele não existe mais,
+
+00:00:52.520 --> 00:00:56.880
+concorda? Porque a gente mudou para o status check chamado check application
+
+00:00:56.880 --> 00:01:02.760
+1.14, 1.15, que ele roda no nosso pull request. E como esse cara não existe mais,
+
+00:01:02.760 --> 00:01:07.880
+basicamente esse cara não vai rodar. Então, por conta disso, nós temos que
+
+00:01:07.880 --> 00:01:12.680
+desabilitar ele lá no nosso branch, para que ele não fique nos pentelhando aqui.
+
+00:01:12.680 --> 00:01:17.880
+Então vamos lá rapidamente, eu vou chegar aqui em settings, vou aqui em
+
+00:01:17.880 --> 00:01:24.160
+branch, na parte de branch eu vou aqui editar as regras do develop e você vai
+
+00:01:24.160 --> 00:01:29.680
+ver aqui, que o check application está ticado, mas eu vou colocar como required
+
+00:01:29.680 --> 00:01:35.120
+esses dois aqui no final das contas, que foram os novos que a gente colocou.
+
+00:01:35.120 --> 00:01:38.520
+Eu não lembro se a gente fez isso para o main, mas eu não estou preocupado no
+
+00:01:38.520 --> 00:01:42.680
+momento, deixa eu dar uma olhada se o main a gente fez alguma mudança, alguma coisa,
+
+00:01:42.680 --> 00:01:46.840
+mesma coisa aqui então para o main. Maravilha pessoal, então a gente está
+
+00:01:46.840 --> 00:01:51.680
+pronto aí para começar em relação a trabalhar com imagens. Então para a gente
+
+00:01:51.840 --> 00:01:57.440
+trabalhar com imagens, primeiramente eu vou criar um docker file aqui na nossa
+
+00:01:57.440 --> 00:02:05.960
+aplicação. Então vamos lá, vamos aqui, está aqui a nossa aplicação.
+
+00:02:05.960 --> 00:02:10.280
+Então vou chegar agora aqui e vou criar o nosso querido docker file.
+
+00:02:10.280 --> 00:02:15.200
+Esse nosso docker file, ele vai nos ajudar a gerar essa nossa imagem e eu
+
+00:02:15.200 --> 00:02:19.800
+quero que essa imagem seja utilizada como base para eu trabalhar lá no GitHub
+
+00:02:19.920 --> 00:02:25.320
+Então para cá, então vou colocar aqui from golang 2.latest
+
+00:02:25.320 --> 00:02:30.680
+Vou colocar latest aqui mesmo, somente para exemplificar, pessoal, de forma geral
+
+00:02:30.680 --> 00:02:35.040
+você nunca utiliza latest para gerar suas imagens, porque essa latest sempre
+
+00:02:35.040 --> 00:02:39.400
+está mudando, então normalmente você coloca uma versão fechada ou alguma
+
+00:02:39.400 --> 00:02:44.400
+coisa desse tipo. Agora aqui eu vou setar um workd, eu vou
+
+00:02:44.400 --> 00:02:51.720
+colocar, sei lá, barra app, por exemplo, e agora eu sei que eu tenho que gerar o
+
+00:02:51.720 --> 00:02:59.200
+build dessa minha aplicação. Então eu vou dar aqui um run, go build, eu vou dar um
+
+00:02:59.200 --> 00:03:05.320
+"-o", para escolher o nome do arquivo, eu vou chamar math, para ele gerar o
+
+00:03:05.320 --> 00:03:12.040
+nosso executável e depois disso eu vou rodar um comando, sendo que esse comando
+
+00:03:12.040 --> 00:03:19.480
+aqui, ele vai rodar o nosso math executável aqui, legal? Então essa que a
+
+00:03:19.480 --> 00:03:25.280
+nossa ideia, da nossa nosso docker file. Vamos ver se essa parada funciona, pessoal
+
+00:03:25.280 --> 00:03:30.040
+como que eu vejo se isso aqui funciona? Deixa eu tirar daqui, eu vou gerar uma
+
+00:03:30.040 --> 00:03:38.760
+imagem básica aqui, então vou dar um docker build "-t", só para ele
+
+00:03:38.760 --> 00:03:48.840
+gerar essa imagem aqui, docker build "-t", e ele não achou nenhum go file
+
+00:03:48.840 --> 00:03:58.600
+dentro da pasta, a go build "-a", claro, está faltando uma coisinha aqui, eu tenho
+
+00:03:58.600 --> 00:04:03.240
+que dar um copy, ponto para ponto, origem e destino, então o que eu estou
+
+00:04:03.240 --> 00:04:06.840
+fazendo, eu estou copiando todos esses arquivos aqui para dentro da minha
+
+00:04:06.840 --> 00:04:11.800
+imagem, para daí rodar o go build, se não, não ia funcionar mesmo, vamos lá, só fiz
+
+00:04:11.800 --> 00:04:15.680
+isso para ver se você estava esperto, tá? Então vamos rodar o docker build,
+
+00:04:15.680 --> 00:04:23.240
+aparentemente funcionou, agora eu vou dar um go, um go não, um docker run "-rm",
+
+00:04:23.240 --> 00:04:29.440
+teste aqui pra gente, vamos ver se ele vai imprimir 20, que é o resultado da
+
+00:04:29.440 --> 00:04:36.760
+nossa aplicação aqui pra gente, imprimiu 20, então significa que essa nossa imagem
+
+00:04:36.760 --> 00:04:41.880
+está bonitona, é isso mesmo, a nossa imagem está bonitona, então a partir de
+
+00:04:41.880 --> 00:04:47.600
+agora, o que nós temos aqui é o docker file do nosso programa,
+
+00:04:47.600 --> 00:04:55.160
+legal? Então por conta disso, nós vamos depois comitar esse nosso docker file, e
+
+00:04:55.160 --> 00:05:01.480
+também depois que nós comitarmos esse cara, nós também vamos fazer com que a
+
+00:05:01.480 --> 00:05:05.800
+gente consiga dar o build dessa imagem, e na hora que a gente der o build dessa
+
+00:05:05.800 --> 00:05:11.200
+imagem, a gente pode subir essa imagem, por exemplo, no docker run, legal? Então no
+
+00:05:11.200 --> 00:05:16.800
+nosso próximo vídeo, a gente vai iniciar e fazer todo esse processo, bora!
+

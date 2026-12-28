@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.180
+Olá pessoal, tudo bem? Seja muito bem-vindo a esse módulo onde a gente vai
+
+2
+00:00:04.180 --> 00:00:09.920
+colocar realmente a mão na massa. A nossa ideia é que a gente possa fazer, no
+
+3
+00:00:09.920 --> 00:00:14.280
+final das contas, uma aplicação bem simples utilizando esses conceitos que a
+
+4
+00:00:14.280 --> 00:00:18.000
+gente aprendeu sobre arquitetura hexagonal.
+
+5
+00:00:18.000 --> 00:00:23.480
+Agora, o grande ponto aqui que a gente tem que falar é o seguinte. Qual que é o
+
+6
+00:00:23.480 --> 00:00:28.720
+grande sentido da gente fazer isso? É isolar o que é a nossa aplicação, de
+
+7
+00:00:28.720 --> 00:00:33.880
+como que essa aplicação vai acessar pontos externos e como outros pontos
+
+8
+00:00:33.880 --> 00:00:38.120
+externos podem acessar nossa aplicação. E para isso a gente vai isolar uma
+
+9
+00:00:38.120 --> 00:00:42.240
+pequena aplicação de produtos, onde a gente vai poder ativar um produto, desativar
+
+10
+00:00:42.240 --> 00:00:46.880
+um produto, criar um novo produto, pegar um novo produto, mas ao mesmo tempo essa
+
+11
+00:00:46.880 --> 00:00:52.480
+aplicação vai poder ser acessada através de um web server ou também do
+
+12
+00:00:52.480 --> 00:00:55.720
+command-line interface. Então, olha só que interessante. Pelo
+
+13
+00:00:55.720 --> 00:01:00.040
+fato de a gente conseguir isolar essa aplicação, esses pontos externos vão
+
+14
+00:01:00.040 --> 00:01:04.560
+poder acessar esse camarada, essa nossa aplicação, de uma forma muito simples e
+
+15
+00:01:04.560 --> 00:01:09.200
+ao mesmo tempo nós vamos utilizar um banco de dados. Mas nós poderíamos estar
+
+16
+00:01:09.200 --> 00:01:13.720
+utilizando um file system, a gente poderia estar usando um banco de dados na nuvem,
+
+17
+00:01:13.720 --> 00:01:19.160
+não interessa porque a nossa aplicação ela vai estar totalmente isolada. E é por
+
+18
+00:01:19.160 --> 00:01:23.880
+isso que, se você entender bem esses conceitos, você consegue aplicar isso em
+
+19
+00:01:23.880 --> 00:01:29.560
+qualquer situação, em qualquer projeto. Obviamente que eu vou tentar seguir aqui
+
+20
+00:01:29.560 --> 00:01:36.800
+bem passo a passo, nós vamos realizar testes, nós vamos criar algo assim no
+
+21
+00:01:36.800 --> 00:01:42.040
+extremo purismo, vamos dizer, para que fique cada vez mais claro, para cada
+
+22
+00:01:42.040 --> 00:01:47.000
+interação que a gente possa fazer, fique mais claro todo esse processo.
+
+23
+00:01:47.000 --> 00:01:52.240
+Maravilha? Então vamos nessa aí comigo, porque tem bastante coisa, vai ter
+
+24
+00:01:52.240 --> 00:01:56.200
+bastante código para a gente digitar para fazer pouca coisa dessa vez, mas vai
+
+25
+00:01:56.200 --> 00:02:00.200
+ser bem interessante porque eu quero levar você nessa jornada para fixar um
+
+26
+00:02:00.200 --> 00:02:03.320
+pouco esses conhecimentos, acho que vale a pena aqui pra gente.
+
+27
+00:02:03.320 --> 00:02:07.040
+Beleza? Então vamos lá, como que a gente vai fazer esse processo?
+
+28
+00:02:07.040 --> 00:02:12.760
+Nós vamos utilizar aqui a linguagem Go, mas você poderia estar fazendo isso
+
+29
+00:02:12.760 --> 00:02:17.600
+basicamente em qualquer linguagem de programação. Para facilitar a sua vida,
+
+30
+00:02:17.600 --> 00:02:22.760
+eu vou deixar para você o docker file e o docker compose prontinho, então você
+
+31
+00:02:22.760 --> 00:02:32.000
+vai poder utilizar basicamente a qualquer ambiente que você tem o docker
+
+32
+00:02:32.000 --> 00:02:35.880
+instalado, então você não vai ter que perder tempo aí instalando ambiente, um
+
+33
+00:02:35.880 --> 00:02:41.680
+monte de coisa, basicamente é dar um docker compose app-d e você já vai ter
+
+34
+00:02:41.960 --> 00:02:47.680
+a aplicação rodando aí pra você. Maravilha? Então esse é um ponto.
+
+35
+00:02:47.680 --> 00:02:52.360
+Outro ponto é, você pode utilizar o Visual Studio Code com o plugin do Go,
+
+36
+00:02:52.360 --> 00:02:57.320
+você pode usar a Golang, a Golang que é uma ideia da JetBrains, eu vou
+
+37
+00:02:57.320 --> 00:03:02.120
+utilizar ela, mas você pode trabalhar aí da forma que você quiser. O grande
+
+38
+00:03:02.120 --> 00:03:07.480
+ponto é que a grande sacada aqui é que com esses arquivos você vai ter um
+
+39
+00:03:07.480 --> 00:03:09.880
+ambiente que você vai precisar para trabalhar.
+
+40
+00:03:09.880 --> 00:03:13.560
+Eu recomendo, de uma forma ou de outra, que você baixe, instale o Go na sua
+
+41
+00:03:13.560 --> 00:03:18.760
+máquina, fique cada vez mais, vamos dizer, solto em relação a isso, você vai se
+
+42
+00:03:18.760 --> 00:03:22.120
+acostumando a essa linguagem fantástica e quem sabe aprender uma linguagem nova
+
+43
+00:03:22.120 --> 00:03:26.240
+pra você não vai fazer uma boa diferença também, inclusive pra você
+
+44
+00:03:26.240 --> 00:03:30.680
+mercadologicamente falando. Bacana? Então uma coisa que eu quero fazer aqui,
+
+45
+00:03:30.680 --> 00:03:38.040
+inclusive eu já estou aqui no terminal, eu vou voltar do zero aqui pra começar do
+
+46
+00:03:38.040 --> 00:03:44.400
+zero aqui com você, então deixa eu matar aqui esse meu container pra daí a
+
+47
+00:03:44.400 --> 00:03:51.960
+gente subir tudo isso juntos. Maravilha? Então vamos lá, seguinte galera,
+
+48
+00:03:51.960 --> 00:03:57.480
+se você configurou seu ambiente e o dockerfile e o docker-compose estiverem
+
+49
+00:03:57.480 --> 00:04:00.920
+na mesma pasta, você vai chegar aqui e vai dar um
+
+50
+00:04:00.920 --> 00:04:07.960
+docker-compose-app-d e ele vai subir o ambiente aqui pra você, legal?
+
+51
+00:04:07.960 --> 00:04:13.360
+Você vai perceber que o nome do nosso container aqui vai se chamar, opa, o nome
+
+52
+00:04:13.360 --> 00:04:18.480
+do nosso container aqui vai se chamar app-product, legal?
+
+53
+00:04:18.480 --> 00:04:23.240
+Como que a gente vai acessar então esse camarada? Eu vou dar um docker, se você
+
+54
+00:04:23.240 --> 00:04:27.800
+dar um docker-compose-ps, você vai ver que está rodando aqui a nossa aplicação na
+
+55
+00:04:27.800 --> 00:04:32.160
+porta 9000, a gente vai trabalhar na porta 9000. Então eu vou fazer o
+
+56
+00:04:32.160 --> 00:04:40.920
+seguinte, vou dar um docker exec-it app-product-bash e agora eu estou
+
+57
+00:04:40.920 --> 00:04:47.320
+dentro do container, legal? E isso aqui já vai ser o suficiente pra gente começar a
+
+58
+00:04:47.320 --> 00:04:51.400
+brincar com a nossa aplicação. Como nós vamos trabalhar utilizando o
+
+59
+00:04:51.400 --> 00:04:57.080
+go-mod, que é uma forma de o Go gerenciar as dependências externas pra gente de
+
+60
+00:04:57.080 --> 00:05:04.460
+forma automática, a gente vai criar o nome do nosso módulo que a gente vai
+
+61
+00:05:04.460 --> 00:05:07.840
+trabalhar. Então como que a gente vai fazer? É um comando bem simples e você
+
+62
+00:05:07.840 --> 00:05:12.080
+vai ficar bem tranquilo para trabalhar dessa forma. Então eu vou dar um go-mod-init
+
+63
+00:05:12.080 --> 00:05:16.120
+e o nome do meu pacote, que eu vou colocar github.com
+
+64
+00:05:16.120 --> 00:05:23.240
+barracode edu barragô traço hexagonal, legal? Somente de eu fazer isso aqui, o
+
+65
+00:05:23.240 --> 00:05:27.200
+Go vai criar um arquivinho no final das contas aqui pra mim, chamado
+
+66
+00:05:27.200 --> 00:05:31.440
+go.mod e aqui a minha ideia já está falando que apareceu um go-mod se eu
+
+67
+00:05:31.440 --> 00:05:35.600
+quero ativar a integração. Então eu vou dar um ok, pra ele já fazer sempre os
+
+68
+00:05:35.600 --> 00:05:40.160
+downloads automáticos aqui na minha máquina. Se você abrir esse arquivo aqui
+
+69
+00:05:40.160 --> 00:05:44.600
+go.mod, você vai ver que está escrito o módulo e a linguagem, a versão da
+
+70
+00:05:44.600 --> 00:05:50.480
+linguagem que eu estou usando, que nesse caso é a versão 1.16 do Go. Então olha só
+
+71
+00:05:50.480 --> 00:05:56.080
+que bacana, o go-mod ele faz isso, toda vez que você utilizar um pacote externo
+
+72
+00:05:56.080 --> 00:06:00.400
+automaticamente ele vai colocar aqui na listinha o pacote e a versão que você
+
+73
+00:06:00.400 --> 00:06:07.160
+está utilizando. Então isso vai facilitar demais, demais mesmo a sua vida.
+
+74
+00:06:07.160 --> 00:06:12.600
+Então você ativa o go-mod e ele vai baixando os pacotes, a gente não vai ter
+
+75
+00:06:12.600 --> 00:06:16.680
+que ficar dando o go-get e etc pra gente poder trabalhar.
+
+76
+00:06:16.680 --> 00:06:21.880
+Legal? Então com isso aqui a gente já tem um mínimo pra nós começarmos a
+
+77
+00:06:21.880 --> 00:06:26.360
+nossa brincadeira. Então no próximo vídeo a gente vai começar a codificar e eu não
+
+78
+00:06:26.360 --> 00:06:29.280
+tenho dúvidas que a gente vai aprender muito durante esse processo. Um grande
+
+79
+00:06:29.280 --> 00:06:33.440
+abraço e a gente vê no próximo vídeo.
+

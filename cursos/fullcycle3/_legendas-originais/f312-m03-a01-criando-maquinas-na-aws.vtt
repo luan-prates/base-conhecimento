@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.080
+Olá pessoal, tudo bem? Agora, nesse capítulo, a gente vai avançar um pouco mais com o Ansible.
+
+2
+00:00:07.080 --> 00:00:12.960
+A gente vai entender o que é um Ansible Playbook, a gente vai entender o que é o Ansible Galaxy
+
+3
+00:00:12.960 --> 00:00:19.980
+e a gente vai conseguir botar uma aplicação simples no ar, utilizando o Ansible, configurando
+
+4
+00:00:19.980 --> 00:00:27.200
+todo o ambiente do zero, legal? Mas, para que a gente faça isso, eu quero fazer algo,
+
+5
+00:00:27.200 --> 00:00:32.360
+vamos dizer assim, mais interessante. Eu quero poder criar o meu ambiente, por exemplo,
+
+6
+00:00:32.360 --> 00:00:39.080
+no AWS, rodar esses comandos, por exemplo, da minha máquina ou de alguma outra máquina
+
+7
+00:00:39.080 --> 00:00:46.840
+e fazer com que o Ansible acesse a essa máquina da AWS e faça toda a mágica que ele sabe
+
+8
+00:00:46.840 --> 00:00:52.640
+fazer. Então, por conta disso, eu quero, nesse vídeo aqui, começar a setar o ambiente
+
+9
+00:00:52.640 --> 00:01:00.640
+aqui da AWS. Maravilha? Então, vamos lá, meu povo. Seguinte, somente para você saber,
+
+10
+00:01:00.640 --> 00:01:07.080
+eu tenho uma conta da AWS gratuita, que eu mesmo criei aqui para mim. Se você, inclusive,
+
+11
+00:01:07.080 --> 00:01:11.640
+em algum momento, fez nosso módulo de terraform, provavelmente você já viu todo esse processo
+
+12
+00:01:11.640 --> 00:01:17.920
+de criação. Mas, de uma forma geral, o que a gente vai fazer aqui agora vai ser o seguinte,
+
+13
+00:01:17.920 --> 00:01:24.040
+quando você logar na sua conta da AWS pela primeira vez, criar sua conta, tudo bonitinho,
+
+14
+00:01:24.040 --> 00:01:30.480
+você vai dar nesse console aqui, de qualquer forma. Nesse console, a gente vai utilizar um
+
+15
+00:01:30.480 --> 00:01:40.880
+recurso chamado de EC2, que é o Elastic Cloud Computing aqui da AWS. O que esse camarada faz
+
+16
+00:01:40.880 --> 00:01:47.280
+no final das contas? Ele nos permite criar máquinas virtuais aqui, para a gente conseguir rodar. E
+
+17
+00:01:47.280 --> 00:01:54.040
+é exatamente aqui que a gente vai criar essas nossas máquinas. Legal? Então, é isso que eu peço
+
+18
+00:01:54.040 --> 00:01:59.040
+nesse momento. Obviamente, você pode utilizar outros cloud providers para acompanhar. Eu estou
+
+19
+00:01:59.040 --> 00:02:06.000
+utilizando aqui a AWS. Legal? E, para deixar as nossas coisas mais interessantes, eu vou criar
+
+20
+00:02:06.000 --> 00:02:10.800
+três máquinas. Não apenas uma máquina, mas eu vou criar três máquinas aqui para a gente fazer
+
+21
+00:02:10.800 --> 00:02:15.040
+todo o nosso processo. Maravilha? Então, eu vou fazer o seguinte, eu vou clicar aqui em Launch
+
+22
+00:02:15.160 --> 00:02:20.440
+Appearances. Legal? Deixa eu aumentar aqui a minha fonte, para deixar você mais confortável,
+
+23
+00:02:20.440 --> 00:02:28.200
+para conseguir acompanhar. E eu vou escolher uma máquina aqui, Ubuntu. Ubuntu 20.04. Vou selecionar
+
+24
+00:02:28.200 --> 00:02:36.160
+essa máquina. Essa máquina aqui, eu vou utilizar uma T2 Micro. Aqui ela utiliza o Free Tier,
+
+25
+00:02:36.160 --> 00:02:41.400
+então não tem que pagar nada para utilizar. O grande ponto é que, como ela não é uma máquina
+
+26
+00:02:41.520 --> 00:02:46.600
+rápida, talvez alguns comandos que a gente rode demorem um pouquinho mais. Legal? Aí,
+
+27
+00:02:46.600 --> 00:02:51.840
+eu vou dar um avançar aqui, e ele vai perguntar aqui para mim, quantas instâncias dessa você quer?
+
+28
+00:02:51.840 --> 00:02:58.040
+Eu vou falar que eu quero três instâncias dessa. Ele já tem uma VPC padrão, ele já tem um Security
+
+29
+00:02:58.040 --> 00:03:03.800
+Group padrão. Tem tudo padrão aqui, somente para a gente conseguir trabalhar. Legal? E agora,
+
+30
+00:03:03.800 --> 00:03:09.640
+eu vou dar um Review and Launch. Ele vai mostrar aqui, que a gente vai utilizar uma T2 Micro. E
+
+31
+00:03:10.040 --> 00:03:17.920
+já vai mostrar aqui para mim, que no meu Security Group, ele já está liberando a porta 22, a porta
+
+32
+00:03:17.920 --> 00:03:24.640
+do SSH, para todo mundo. Basicamente é essa a pegada. Legal? Agora aqui, eu vou dar um Launch.
+
+33
+00:03:24.640 --> 00:03:30.600
+E agora, você tem que se ligar aqui, se você nunca trabalhou com a AWS. Na hora que você trabalha
+
+34
+00:03:30.600 --> 00:03:36.600
+com a AWS, você não recebe uma senha, você recebe uma chave. E essa chave privada, no final das
+
+35
+00:03:36.600 --> 00:03:41.960
+contas, é a que permite você ter acesso nas máquinas. É basicamente aquela chave que a
+
+36
+00:03:41.960 --> 00:03:50.880
+gente gerou manualmente, com SSH Keychain. A gente está fazendo isso agora aqui, pelo próprio sistema
+
+37
+00:03:50.880 --> 00:03:59.040
+da Amazon. Eu já tenho essa chave gerada aqui, mas se você quiser criar uma, basta mudar para criar
+
+38
+00:03:59.040 --> 00:04:07.400
+uma nova KeyPair. Quando você criar, ele vai fazer o download para você. Legal? Eu já tenho essa
+
+39
+00:04:07.400 --> 00:04:13.680
+chave aqui, eu já fiz o download da minha, somente para deixar tudo certinho para você. Maravilha?
+
+40
+00:04:13.680 --> 00:04:21.320
+Então agora, nesse momento aqui, o que a gente tem? Eu vou dar um Acknowledge aqui para mim. Vou
+
+41
+00:04:21.320 --> 00:04:30.840
+dar um Launch Instance. E agora, finalmente, nós vamos ver as nossas três máquinas subirem.
+
+42
+00:04:30.840 --> 00:04:38.120
+Eu vou colocar aqui, vou dar aqui View Instances, e você vai perceber que quando a minha máquina
+
+43
+00:04:38.120 --> 00:04:44.280
+começar a rodar, ela já vai começar a aparecer aqui. Aqui eu estou com um filtro para mostrar
+
+44
+00:04:44.280 --> 00:04:52.800
+todas as instâncias que elas já estão rodando. Eu posso dar um Clear Filters aqui. Tem uma máquina
+
+45
+00:04:52.800 --> 00:04:59.240
+que eu terminei aqui de utilizar, e aqui tem as máquinas que a gente está subindo. Por isso
+
+46
+00:04:59.240 --> 00:05:04.600
+que eu estava filtrando, exatamente para não ficar mostrando máquinas antigas. Então, eu vou colocar
+
+47
+00:05:04.600 --> 00:05:12.600
+máquinas que estão rodando aqui para mim. E aqui eu já tenho as minhas três máquinas bonitinhas
+
+48
+00:05:12.600 --> 00:05:19.880
+rodando, e eu tenho aqui essas máquinas inicializando aqui para mim. Somente para deixar claro, eu
+
+49
+00:05:19.880 --> 00:05:25.400
+posso colocar a minha tag aqui, o name da minha tag da minha máquina e tudo mais. Mas aqui eu estou
+
+50
+00:05:25.400 --> 00:05:32.040
+tranquilo, porque essas três máquinas a gente vai fazer basicamente o mesmo experimento. Wesley,
+
+51
+00:05:32.040 --> 00:05:37.840
+eu não sei muito de AWS, como é que funciona toda essa pegada? Acontece o seguinte, essa máquina
+
+52
+00:05:37.840 --> 00:05:43.840
+tem um status check, que quando ela tiver tudo ok aqui, a gente já vai estar podendo utilizar.
+
+53
+00:05:43.840 --> 00:05:50.280
+Então, daqui a pouco ela vai poder. Mas só de eu clicar aqui em cima, ele já me mostra um
+
+54
+00:05:50.280 --> 00:05:56.680
+console, onde ele já vai mostrar aqui, por exemplo, o IP da minha máquina, ele vai mostrar o IP
+
+55
+00:05:56.680 --> 00:06:05.200
+privado, caso eu entre lá pela VPC. Uma outra coisa que é importante aqui também é a parte
+
+56
+00:06:05.200 --> 00:06:10.520
+de mudança. Eu tenho o security group que a gente está utilizando, onde ele está mostrando aqui
+
+57
+00:06:10.520 --> 00:06:16.200
+que ele está liberando a porta 22. Depois a gente vai ter que fazer uma mudança para liberar a porta
+
+58
+00:06:16.200 --> 00:06:21.720
+80 aqui desse cara, porque a gente vai subir um webserver e tudo mais com o Ansible. Depois a
+
+59
+00:06:21.720 --> 00:06:28.480
+gente vai liberar a porta 80 desse cara. Mas de uma forma ou de outra, estamos felizes e contentes
+
+60
+00:06:28.480 --> 00:06:34.960
+com o nosso Ubuntu aqui no ar. A Amazon está um pouquinho lenta, normalmente ela inicializa mais
+
+61
+00:06:35.720 --> 00:06:41.560
+o status check, mas se bobear, se a gente tentar entrar nessa máquina, eu acho que já vai ficar,
+
+62
+00:06:41.560 --> 00:06:48.640
+provavelmente ela já deve estar de pé, alguma parada no status check. No nosso próximo vídeo,
+
+63
+00:06:48.640 --> 00:06:56.320
+o que nós vamos fazer no final das contas? A gente vai fazer o seguinte, a gente vai fazer um teste
+
+64
+00:06:56.320 --> 00:07:04.640
+dessa aqui pé, usando o Ansible. Como assim? Lembra aqueles comandos que a gente rodou localmente
+
+65
+00:07:04.800 --> 00:07:10.640
+nessa máquina? A gente vai rodar esses comandos nessas três máquinas lá em cima, sem estar
+
+66
+00:07:10.640 --> 00:07:17.600
+utilizando o Docker agora. E a gente também vai começar a trabalhar com usuários, porque por padrão
+
+67
+00:07:17.600 --> 00:07:23.600
+aqui, tudo que a gente estava utilizando era o usuário root. Por padrão, as máquinas da Amazon,
+
+68
+00:07:23.600 --> 00:07:30.800
+ele tem um wheel user, o wheel de volante, o que significa? Ele não te dá acesso a root diretamente,
+
+69
+00:07:30.800 --> 00:07:37.480
+você tem que logar com o usuário Ubuntu e depois entrar com o processo de root. Então a gente vai
+
+70
+00:07:37.480 --> 00:07:44.680
+ter que fazer essa configuração também. Maravilha? Então até o nosso próximo vídeo para a gente
+
+71
+00:07:44.680 --> 00:07:46.280
+colocar tudo isso aí em funcionamento.
+

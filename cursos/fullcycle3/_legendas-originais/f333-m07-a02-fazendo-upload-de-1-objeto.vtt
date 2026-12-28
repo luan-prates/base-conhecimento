@@ -1,0 +1,830 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.860
+Olá pessoal, tudo bem? Então vamos lá trabalhar com o nosso Upload Manager, tá?
+
+2
+00:00:06.160 --> 00:00:09.840
+O camarada que vai resolver a vida ali pra gente.
+
+3
+00:00:15.520 --> 00:00:20.580
+Então vamos lá. Uma coisa que é extremamente importante você se ligar
+
+4
+00:00:20.580 --> 00:00:25.040
+é que a gente vai criar um outro arquivinho aqui na parte de
+
+5
+00:00:25.040 --> 00:00:31.320
+serviços chamado de upload Manager tá então vamos lá upload Manager aqui
+
+6
+00:00:31.320 --> 00:00:38.720
+criado para mim nesse upload Manager eu vou criar aqui uma struct chamado vídeo
+
+7
+00:00:38.720 --> 00:00:46.000
+upload porque baseado nela eu consigo me organizar e saber quais vídeos a gente vai conseguir trabalhar, qual
+
+8
+00:00:46.000 --> 00:00:47.940
+é o caminho, qual é o bucket que esse cara vai
+
+9
+00:00:47.940 --> 00:00:49.940
+trabalhar e também caso a gente tenha
+
+10
+00:00:49.940 --> 00:00:51.840
+algum erro. Então aqui eu vou falar
+
+11
+00:00:51.840 --> 00:00:53.840
+paths, que são os caminhos
+
+12
+00:00:53.840 --> 00:00:55.540
+e eu posso ter diversos
+
+13
+00:00:55.540 --> 00:00:58.300
+porque são vários vídeos
+
+14
+00:00:58.300 --> 00:01:00.120
+aqui é o video path
+
+15
+00:01:00.120 --> 00:01:04.140
+que é o caminho que a gente vai trabalhar
+
+16
+00:01:04.140 --> 00:01:05.340
+da onde que o vídeo vai aqui tem o output bucket qual é o caminho que a gente vai trabalhar da onde que o vídeo vai.
+
+17
+00:01:06.200 --> 00:01:07.980
+Aqui tem o output bucket.
+
+18
+00:01:08.380 --> 00:01:09.700
+Qual é o bucket, né?
+
+19
+00:01:09.840 --> 00:01:13.480
+Que a gente vai guardar esse vídeo,
+
+20
+00:01:13.680 --> 00:01:14.700
+que a gente vai fazer o upload.
+
+21
+00:01:14.980 --> 00:01:17.100
+Output bucket.
+
+22
+00:01:19.780 --> 00:01:21.580
+E erros, né?
+
+23
+00:01:21.620 --> 00:01:23.240
+A gente pode ter diversos erros.
+
+24
+00:01:23.620 --> 00:01:24.780
+Então, eu vou colocar errors.
+
+25
+00:01:25.620 --> 00:01:28.520
+São várias strings aqui, um slide de string.
+
+26
+00:01:29.040 --> 00:01:30.620
+Então, esse é o nosso primeiro passo.
+
+27
+00:01:30.800 --> 00:01:32.460
+A gente consegue trabalhar dessa forma.
+
+28
+00:01:32.460 --> 00:01:36.060
+E eu vou fazer, obviamente, aquela funçãozinha marota,
+
+29
+00:01:36.620 --> 00:01:37.660
+vídeo upload,
+
+30
+00:01:38.560 --> 00:01:44.160
+que retorna pra mim um vídeo upload aqui pra mim,
+
+31
+00:01:47.040 --> 00:01:49.840
+que retorna aqui vídeo upload, né?
+
+32
+00:01:50.040 --> 00:01:53.860
+Dessa forma aqui, tudo bonitão, então agora eu consegui criar essa strategy.
+
+33
+00:01:54.260 --> 00:01:58.300
+Então o primeiro passo, na minha opinião, que a gente tem que pensar, tá?
+
+34
+00:01:58.600 --> 00:02:02.280
+É como que eu consigo fazer o upload de um vídeo, tá?
+
+35
+00:02:02.660 --> 00:02:05.880
+Lembra que eu falei pra vocês na hora que a gente estava fazendo o download?
+
+36
+00:02:06.420 --> 00:02:08.180
+A gente utilizou
+
+37
+00:02:08.180 --> 00:02:10.260
+um client, esse client
+
+38
+00:02:10.260 --> 00:02:11.920
+ele conseguiu configurar lá
+
+39
+00:02:11.920 --> 00:02:13.860
+o bucket e qual era o objeto que a gente
+
+40
+00:02:13.860 --> 00:02:15.880
+quer fazer o download. Dessa vez
+
+41
+00:02:15.880 --> 00:02:18.120
+é um pouquinho diferente. O que a gente vai fazer?
+
+42
+00:02:18.440 --> 00:02:19.960
+A gente vai abrir um arquivo que está
+
+43
+00:02:19.960 --> 00:02:22.000
+no nosso computador, a gente
+
+44
+00:02:22.000 --> 00:02:24.140
+vai pegar um client, mas esse client
+
+45
+00:02:24.140 --> 00:02:25.720
+ele vai ser um writer client,
+
+46
+00:02:26.020 --> 00:02:30.240
+ou seja, um client que a gente vai abrir para a gente falar que a gente vai subir esse arquivo lá.
+
+47
+00:02:30.680 --> 00:02:36.660
+Então na hora que eu fizer isso aí, a gente vai dar um copy do meu arquivo para o arquivo desse writer
+
+48
+00:02:36.660 --> 00:02:39.120
+e ele vai gravar lá no nosso client.
+
+49
+00:02:39.120 --> 00:02:42.020
+Então vai ficar um pouco claro agora aqui para a gente.
+
+50
+00:02:42.360 --> 00:02:45.580
+Então vamos fazer o seguinte, eu vou criar aqui um método, tá?
+
+51
+00:02:46.020 --> 00:02:48.240
+eu vou chamar aqui de VU, de Video Upload
+
+52
+00:02:48.240 --> 00:02:50.520
+tá? Video Upload
+
+53
+00:02:50.520 --> 00:02:51.920
+e eu vou falar que eu quero
+
+54
+00:02:51.920 --> 00:02:53.980
+fazer um Upload Object, tá?
+
+55
+00:02:54.340 --> 00:02:55.860
+lembra, eu não quero subir tudo
+
+56
+00:02:55.860 --> 00:02:57.740
+eu quero subir um único objeto
+
+57
+00:02:57.740 --> 00:03:00.120
+e daí a gente vai usar essa função múltiplas vezes
+
+58
+00:03:00.120 --> 00:03:02.020
+tá? então eu vou colocar aqui dentro
+
+59
+00:03:02.020 --> 00:03:06.120
+do vídeo, do Upload Object eu vou colocar aqui dentro do vídeo do upload object eu vou querer passar aqui o
+
+60
+00:03:06.120 --> 00:03:08.380
+object path
+
+61
+00:03:08.380 --> 00:03:10.320
+que é ou seja, qual é o caminho
+
+62
+00:03:10.320 --> 00:03:12.280
+do vídeo, né? Que eu quero
+
+63
+00:03:12.280 --> 00:03:13.520
+passar, que eu quero subir
+
+64
+00:03:13.520 --> 00:03:15.720
+e eu quero ter um client
+
+65
+00:03:15.720 --> 00:03:17.740
+então eu vou colocar aqui
+
+66
+00:03:17.740 --> 00:03:20.360
+storage.client, que é aqui do Google
+
+67
+00:03:20.360 --> 00:03:22.260
+tá? Deixa eu fazer
+
+68
+00:03:22.260 --> 00:03:23.140
+assim pra ficar melhor
+
+69
+00:03:23.140 --> 00:03:27.420
+e eu vou também ter que passar um context, tá? Deixa eu fazer assim pra ficar melhor. E eu vou também ter que passar um context, tá?
+
+70
+00:03:27.980 --> 00:03:31.460
+Context.context.
+
+71
+00:03:31.940 --> 00:03:32.420
+Legal?
+
+72
+00:03:33.340 --> 00:03:35.740
+Então é isso que eu preciso pra subir um arquivo.
+
+73
+00:03:36.160 --> 00:03:36.460
+Legal?
+
+74
+00:03:37.160 --> 00:03:38.400
+E caso dê alguma zica,
+
+75
+00:03:39.780 --> 00:03:41.820
+retorna um erro aqui pra mim na hora.
+
+76
+00:03:42.240 --> 00:03:43.200
+Então o que eu vou fazer?
+
+77
+00:03:43.600 --> 00:03:50.080
+Uma vez que eu tenho o path do objeto, e lembrando que ele é um caminho completo,
+
+78
+00:03:50.480 --> 00:03:54.660
+eu quero saber apenas o nome do arquivo que eu vou trabalhar.
+
+79
+00:03:55.080 --> 00:03:58.660
+Então uma das formas, eu posso separar o nome para o path.
+
+80
+00:03:59.100 --> 00:04:03.280
+Então o que eu posso fazer para separar o arquivo do caminho aonde ele está?
+
+81
+00:04:03.280 --> 00:04:10.260
+Eu posso criar aqui um path, umaável e eu falar que é uma string
+
+82
+00:04:10.260 --> 00:04:15.720
+a strings.split e olha só que maneiro que eu vou fazer eu vou passar aqui um
+
+83
+00:04:15.720 --> 00:04:24.500
+object path o as getenvy local storage path
+
+84
+00:04:22.660 --> 00:04:26.160
+env local storage path barra aqui.
+
+85
+00:04:26.940 --> 00:04:28.680
+O que eu estou dizendo aqui, pessoal?
+
+86
+00:04:29.000 --> 00:04:30.720
+Ele vai pegar o caminho completo.
+
+87
+00:04:30.820 --> 00:04:32.220
+Vamos imaginar o seguinte, tá?
+
+88
+00:04:32.340 --> 00:04:34.960
+Somente para você se ligar.
+
+89
+00:04:35.060 --> 00:04:37.120
+Imagina que eu tenho um arquivo assim, ó.
+
+90
+00:04:41.120 --> 00:04:42.040
+É...
+
+91
+00:04:42.040 --> 00:04:44.720
+Caminho barra x
+
+92
+00:04:44.720 --> 00:04:47.280
+barra v barra v
+
+93
+00:04:47.280 --> 00:04:49.740
+barra arquivo.mp4
+
+94
+00:04:49.740 --> 00:04:50.400
+tá?
+
+95
+00:04:51.180 --> 00:04:53.380
+e vamos imaginar que eu quero pegar apenas
+
+96
+00:04:53.380 --> 00:04:55.260
+o arquivo.mp4
+
+97
+00:04:55.260 --> 00:04:57.880
+então o que eu faço? eu vou dar um split
+
+98
+00:04:57.880 --> 00:05:00.520
+no
+
+99
+00:05:00.520 --> 00:05:04.240
+nesse cara aqui
+
+100
+00:05:04.240 --> 00:05:05.300
+e aí eu vou ter o que no final das contas? uma posição aqui Nesse cara aqui.
+
+101
+00:05:07.720 --> 00:05:08.580
+E aí eu vou ter o que no final das contas?
+
+102
+00:05:09.880 --> 00:05:12.240
+Uma posição aqui.
+
+103
+00:05:15.000 --> 00:05:16.360
+Eu vou ter uma posição, vamos dizer...
+
+104
+00:05:21.160 --> 00:05:23.000
+Que tem essa camarada inteira.
+
+105
+00:05:31.400 --> 00:05:36.680
+E eu vou ter uma posição que eu vou ter apenas o arquivo legal somente para você se ligar o que a gente consegue fazer com isso e agora uma vez
+
+106
+00:05:36.680 --> 00:05:49.520
+que eu tenho o nome do arquivo inclusive também é eu quero abrir também o arquivo inteiro. Então eu vou colocar f,error, dois pontos igual s, ponto open,
+
+107
+00:05:50.000 --> 00:05:52.180
+e aqui eu vou colocar o object path inteiro.
+
+108
+00:05:53.000 --> 00:05:59.200
+E agora eu vou fazer if error, diferente de new.
+
+109
+00:05:59.200 --> 00:06:04.520
+Eu não sei porque até hoje eu não criei uma macrozinha aqui na minha IDE
+
+110
+00:06:04.520 --> 00:06:06.080
+que digita isso para mim.
+
+111
+00:06:07.480 --> 00:06:09.580
+Return error aqui para mim.
+
+112
+00:06:10.220 --> 00:06:10.620
+Beleza?
+
+113
+00:06:10.820 --> 00:06:12.140
+Então, o que eu tenho aqui?
+
+114
+00:06:12.300 --> 00:06:14.340
+Eu abri esse arquivo todo bonitão.
+
+115
+00:06:14.820 --> 00:06:18.340
+E agora, esse arquivo vai ser fechado automaticamente.
+
+116
+00:06:19.160 --> 00:06:20.600
+O Go vai cuidar disso para mim.
+
+117
+00:06:21.280 --> 00:06:24.020
+E agora, a gente chega numa outra parte, tá?
+
+118
+00:06:24.020 --> 00:06:25.980
+E essa parte aqui é a
+
+119
+00:06:25.980 --> 00:06:28.100
+parte específica sobre
+
+120
+00:06:28.100 --> 00:06:29.960
+o Writer Client.
+
+121
+00:06:30.260 --> 00:06:32.020
+É o client que a gente vai se conectar
+
+122
+00:06:32.020 --> 00:06:33.540
+lá no Google Cloud Storage
+
+123
+00:06:33.540 --> 00:06:35.760
+e esse camarada ali
+
+124
+00:06:35.760 --> 00:06:38.020
+a gente vai conseguir gravar. Então eu vou colocar
+
+125
+00:06:38.020 --> 00:06:39.980
+wc, que é o Writer Client
+
+126
+00:06:39.980 --> 00:06:41.860
+é o Writer Client
+
+127
+00:06:41.860 --> 00:06:44.260
+eu vou colocar client.bucket
+
+128
+00:06:44.260 --> 00:06:46.940
+aí eu vou colocar o nomebucket aí eu vou colocar o nome
+
+129
+00:06:46.940 --> 00:06:49.100
+do meu bucket, então eu sei que é
+
+130
+00:06:49.100 --> 00:06:51.060
+vu.outputbucket
+
+131
+00:06:52.080 --> 00:06:52.920
+lembra que eu tenho aqui
+
+132
+00:06:52.920 --> 00:06:54.540
+vídeo upload, eu tenho
+
+133
+00:06:54.540 --> 00:06:56.980
+o output bucket, legal
+
+134
+00:06:56.980 --> 00:06:58.800
+.object
+
+135
+00:06:58.800 --> 00:07:00.840
+e aqui eu tenho que saber o nome do meu
+
+136
+00:07:00.840 --> 00:07:03.220
+object, e qual que é o nome do meu object
+
+137
+00:07:03.220 --> 00:07:08.700
+lembra que eu dei um split aqui pra mim baseado no object path?
+
+138
+00:07:08.700 --> 00:07:14.700
+Então nesse meu caso aqui eu simplesmente vou passar path 1, porque eu sei que o meu
+
+139
+00:07:14.700 --> 00:07:23.180
+arquivo está aqui. Beleza? E agora eu vou criar um new writer e vou passar o meu contexto.
+
+140
+00:07:23.180 --> 00:07:25.660
+Igualzinho como a gente fez com o new reader,
+
+141
+00:07:26.120 --> 00:07:29.420
+agora é new writer, porque agora tudo que eu mandar ele gravar,
+
+142
+00:07:29.520 --> 00:07:33.880
+ele vai gravar lá na minha conexão do Amazon.
+
+143
+00:07:34.260 --> 00:07:36.420
+No Amazon não, no Google Cloud Storage.
+
+144
+00:07:36.500 --> 00:07:42.320
+É muito louco como o Go implementou essa história de reader, writer,
+
+145
+00:07:42.320 --> 00:07:45.920
+você tem apenas um adaptador basicamente que você coloca
+
+146
+00:07:45.920 --> 00:07:48.040
+e ele trabalha com a mesma interface.
+
+147
+00:07:48.500 --> 00:07:49.820
+Agora eu vou fazer aqui
+
+148
+00:07:49.820 --> 00:07:51.580
+writerclient.acl
+
+149
+00:07:51.580 --> 00:07:53.980
+tá? Isso aqui é uma parada
+
+150
+00:07:53.980 --> 00:07:54.980
+do Google, tá pessoal?
+
+151
+00:07:55.720 --> 00:07:57.740
+storage.acl
+
+152
+00:07:57.740 --> 00:07:58.120
+rule
+
+153
+00:07:58.120 --> 00:08:00.760
+aí eu tenho
+
+154
+00:08:00.760 --> 00:08:04.060
+dentro dessa rule eu tenho uma entity
+
+155
+00:08:04.060 --> 00:08:05.160
+essa entity é um storage.allusers que tem Aí eu tenho, dentro dessa rule, eu tenho uma entity.
+
+156
+00:08:14.440 --> 00:08:14.760
+Essa entity é um storage.allusers, que tem a row storage.rowreader.
+
+157
+00:08:21.600 --> 00:08:26.240
+Basicamente, eu estou falando que a permissão que eu vou dar é para todos os usuários que têm a permissão de ler, né? Que tem a row de leitura de arquivos, vai poder acessar esse arquivo.
+
+158
+00:08:26.560 --> 00:08:28.300
+Legal? E agora eu vou
+
+159
+00:08:28.300 --> 00:08:30.360
+fazer o seguinte, agora eu vou fazer
+
+160
+00:08:30.360 --> 00:08:32.160
+a mágica, eu vou dar um copy
+
+161
+00:08:32.160 --> 00:08:33.800
+desse arquivo que eu abri
+
+162
+00:08:33.800 --> 00:08:36.060
+pro meu writer. Legal?
+
+163
+00:08:36.600 --> 00:08:37.980
+Então eu vou fazer o seguinte, if
+
+164
+00:08:37.980 --> 00:08:40.080
+isso aqui é muito louco do Google,
+
+165
+00:08:40.180 --> 00:08:42.300
+olha só que maneiro, if error
+
+166
+00:08:42.300 --> 00:08:44.360
+é igual a io.copy
+
+167
+00:08:44.360 --> 00:08:50.240
+e aí eu vou colocar o writer, onde eu quero copiar do arquivo que eu tenho.
+
+168
+00:08:51.400 --> 00:08:52.620
+Então olha só que muito louco.
+
+169
+00:08:52.800 --> 00:08:57.400
+Eu estou criando uma variável com o BlanchIdentifier e com o error aqui.
+
+170
+00:08:58.060 --> 00:08:58.300
+Legal?
+
+171
+00:08:59.700 --> 00:09:00.920
+Isso dentro de um if.
+
+172
+00:09:01.080 --> 00:09:01.880
+Olha só que louco.
+
+173
+00:09:02.460 --> 00:09:03.740
+E aí, o que acontece?
+
+174
+00:09:04.000 --> 00:09:05.420
+Caso o error que eu tiver aqui
+
+175
+00:09:05.420 --> 00:09:07.180
+for diferente de new
+
+176
+00:09:07.180 --> 00:09:10.120
+eu retorno o error, então eu não preciso
+
+177
+00:09:10.120 --> 00:09:12.140
+escrever uma linha pra copiar
+
+178
+00:09:12.140 --> 00:09:14.480
+e depois fazer o if
+
+179
+00:09:14.480 --> 00:09:16.200
+eu posso fazer tudo numa só
+
+180
+00:09:16.200 --> 00:09:18.120
+somente pra você se ligar
+
+181
+00:09:18.120 --> 00:09:20.140
+que dá pra gente trabalhar dessa forma aqui também
+
+182
+00:09:20.140 --> 00:09:22.340
+tá? então, se ele não conseguir
+
+183
+00:09:22.340 --> 00:09:24.160
+ele vai dar esse erro pra mim, tá?
+
+184
+00:09:24.560 --> 00:09:26.560
+e agora eu vou fazer if error
+
+185
+00:09:26.560 --> 00:09:28.600
+dois pontos igual
+
+186
+00:09:28.600 --> 00:09:30.120
+wc
+
+187
+00:09:30.120 --> 00:09:31.620
+ponto close
+
+188
+00:09:31.620 --> 00:09:36.200
+ponto close
+
+189
+00:09:36.200 --> 00:09:40.520
+error é diferente
+
+190
+00:09:40.520 --> 00:09:41.080
+de new
+
+191
+00:09:41.080 --> 00:09:44.060
+o que que ele vai fazer? return
+
+192
+00:09:44.060 --> 00:09:45.520
+error, tá? se ele tiver um problema aqui pra conseguir fechar essa conexão diferente de new o que ele vai fazer o return error
+
+193
+00:09:45.520 --> 00:09:49.840
+tá se ele tiver um problema aqui pra conseguir fechar essa conexão coisa e
+
+194
+00:09:49.840 --> 00:09:56.740
+agora eu vou dar um return new legal então pessoal essa parte aqui vai ser a parte
+
+195
+00:09:56.740 --> 00:10:02.080
+responsável por fazer o upload de um único arquivinho lá e dá pra perceber que
+
+196
+00:10:02.080 --> 00:10:06.020
+a gente vai chamar essa função um monte de vez pra gente
+
+197
+00:10:06.020 --> 00:10:07.900
+conseguir fazer o upload
+
+198
+00:10:07.900 --> 00:10:09.580
+dos arquivos que a gente precisa.
+
+199
+00:10:10.000 --> 00:10:11.880
+Legal? Então essa que é a nossa
+
+200
+00:10:11.880 --> 00:10:13.920
+ideia básica aqui do nosso
+
+201
+00:10:13.920 --> 00:10:15.900
+upload object.
+
+202
+00:10:16.200 --> 00:10:17.940
+Bacana? No nosso próximo
+
+203
+00:10:17.940 --> 00:10:20.100
+vídeo a gente vai conseguir pegar a
+
+204
+00:10:20.100 --> 00:10:21.700
+lista de todos os vídeos
+
+205
+00:10:21.700 --> 00:10:23.740
+que a gente quer trabalhar
+
+206
+00:10:23.740 --> 00:10:25.560
+pra gente fazer o upload. Então,
+
+207
+00:10:26.100 --> 00:10:26.560
+bora lá!
+

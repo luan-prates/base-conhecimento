@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.400
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai implementar
+
+2
+00:00:07.400 --> 00:00:15.480
+o findAll, o último método do nosso Gateway, que é um método bastante importante e o
+
+3
+00:00:15.480 --> 00:00:18.720
+método mais complicadinho também, então bora lá.
+
+4
+00:00:18.720 --> 00:00:25.280
+Vamos começar aqui colocando como final o nosso querido query, na verdade eu vou deixar
+
+5
+00:00:25.280 --> 00:00:29.760
+essa support aqui embaixo por enquanto, só pra não reclamar, e a gente vai começar
+
+6
+00:00:29.760 --> 00:00:32.320
+a codificar aqui em cima.
+
+7
+00:00:32.320 --> 00:00:38.000
+Então o que eu vou fazer, eu vou começar pegando aqui do nosso parâmetro de entrada
+
+8
+00:00:38.000 --> 00:00:50.560
+o texto, os terms na verdade, final var terms, porque a gente vai usar ele, eu vou pegar
+
+9
+00:00:50.560 --> 00:01:06.040
+também o currentPage, legal, então final var currentPage, beleza, a gente vai pegar
+
+10
+00:01:06.040 --> 00:01:22.760
+também o perPage, final var perPage, e aí agora a gente vai montar o sort e montar o
+
+11
+00:01:22.760 --> 00:01:23.760
+pageRequest.
+
+12
+00:01:23.760 --> 00:01:38.000
+Então vamos lá, o que a gente vai fazer, vamos montar o sortByDirectionFromStringAQuery.direction
+
+13
+00:01:38.000 --> 00:01:49.320
+e a gente vai montar o build, a gente vai criar um método helper aqui, buildSortAQuery.sort,
+
+14
+00:01:49.320 --> 00:01:57.080
+o que esse buildSort faz, vamos criar esse método aqui embaixo, esse buildSort ele
+
+15
+00:01:57.080 --> 00:02:05.240
+vai ver qual é este parâmetro e fazer uma tratativa em cima dele, por quê?
+
+16
+00:02:05.240 --> 00:02:14.080
+Eu vou implementar e vocês vão na hora ver se você já sacou o porquê, gênio, se você
+
+17
+00:02:14.080 --> 00:02:16.920
+não sacou não se preocupe, eu vou implementar aqui e você vai saber.
+
+18
+00:02:17.520 --> 00:02:22.480
+O que a gente vai fazer, a gente vai fazer um switch, a gente vai utilizar o SwitchExpressions,
+
+19
+00:02:22.480 --> 00:02:31.200
+o novo do Java, a gente vai fazer um switch pelo sort e case, se ele for name a gente
+
+20
+00:02:31.200 --> 00:02:51.560
+vai retornar sort.concat.keyword e default sort, ele vai dar uma reclamadinha aqui, porque
+
+21
+00:02:51.560 --> 00:02:58.160
+não tem muito statement pra isso, mas eu queria fazer o teste, não, eu queria mostrar
+
+22
+00:02:58.160 --> 00:03:10.960
+pra vocês o uso do switch, de fato, como tem apenas dois caras, ele não faz pra mim,
+
+23
+00:03:10.960 --> 00:03:30.920
+eu queria ser um if, if sort, if name.equals, isso aqui, return isso, else return sort,
+
+24
+00:03:30.920 --> 00:03:40.440
+a gente poderia fazer assim também, os dois funcionam, eu quis mostrar o switch pra vocês
+
+25
+00:03:40.440 --> 00:03:45.000
+porque é uma construção mais moderna da linguagem, mas de fato o que ele tá falando
+
+26
+00:03:45.000 --> 00:03:49.280
+aqui, agora tá falando que ele não tá alcançando, obviamente porque a gente já retornou aqui
+
+27
+00:03:49.280 --> 00:03:56.800
+em cima, mas como só tem duas cláusulas é mais fácil a gente usar um if, porque o
+
+28
+00:03:56.800 --> 00:04:02.960
+if é justamente pra isso, seria interessante se tivessem várias outras, concordo totalmente,
+
+29
+00:04:02.960 --> 00:04:10.760
+mas existem essas duas formas de fazer, então vou deixar o if, como ele mesmo recomendou,
+
+30
+00:04:10.760 --> 00:04:18.600
+e com o return earlier mesmo, não tem problema, esse cara aqui a gente pode extrair por uma
+
+31
+00:04:18.600 --> 00:04:27.240
+constante, name prop, e esse cara aqui a gente também pode extrair por uma constante lá
+
+32
+00:04:27.240 --> 00:04:35.760
+em cima, e aí a gente pode mudar esses dois para private, show de bola.
+
+33
+00:04:35.760 --> 00:04:40.760
+Então fizemos aqui o sort, se você já se tocou, obviamente, porque lembra que eu comentei
+
+34
+00:04:40.760 --> 00:04:50.120
+que o nosso category document, cadê o nosso document, lembra que eu comentei que o tipo
+
+35
+00:04:50.120 --> 00:04:57.480
+padrão dele é text, e o tipo padrão text ele não funciona pra fazer ordenação e
+
+36
+00:04:57.480 --> 00:05:03.080
+nem pra fazer busca exata, então a gente tem que usar o keyword, e é dessa forma que
+
+37
+00:05:03.080 --> 00:05:14.120
+a gente passa a property.keyword pra ordenação, então final var sort, beleza, e aí a gente
+
+38
+00:05:14.120 --> 00:05:28.400
+vai agora final var page, que é page request, .off, current page, per page, e o sort, beleza,
+
+39
+00:05:28.400 --> 00:05:34.760
+agora é o seguinte, o que a gente vai fazer, a gente vai montar dois tipos de query, vamos
+
+40
+00:05:34.760 --> 00:05:43.480
+declarar aqui o nosso query, esse query aqui do elasticsearch, e a gente vai verificar,
+
+41
+00:05:43.480 --> 00:05:57.440
+is not string útils, is not empty terms, else, alguma outra coisa, por que?
+
+42
+00:05:57.440 --> 00:06:06.160
+Porque se, vou fazer primeiro o else, se for vazio, a gente não tá filtrando por terms,
+
+43
+00:06:06.160 --> 00:06:18.880
+porque o query vai ser igual a query.findall.setPageablePage, ou seja, a gente vai fazer um findall mesmo,
+
+44
+00:06:18.880 --> 00:06:25.840
+paginado, a gente não tá querendo filtrar, agora se tiver terms, a gente vai filtrar,
+
+45
+00:06:25.840 --> 00:06:35.640
+e aí a gente vai instanciar o new criteria query, passando um criteria e o nosso page,
+
+46
+00:06:35.640 --> 00:06:45.400
+e aí quem que é o criteria, o criteria é uma forma muito comum e antiga de se fazer
+
+47
+00:06:45.400 --> 00:06:50.240
+filtros, antigamente quando a gente usava o hybrid puro, a gente usava os criteria pra
+
+48
+00:06:50.240 --> 00:06:58.080
+fazer esses filtros dinâmicos, depois que veio o Spring Data JPA, veio toda a implementação
+
+49
+00:06:58.080 --> 00:07:04.400
+de specification, que por debaixo dos panos usa o criteria, inclusive um dos parâmetros
+
+50
+00:07:04.400 --> 00:07:10.160
+do specification é o criteriaBuilder, como aqui a gente não tá trabalhando com o specification,
+
+51
+00:07:10.160 --> 00:07:16.800
+a gente vai trabalhar com o criteria, que é uma forma muito utilizada, que antigamente
+
+52
+00:07:16.800 --> 00:07:21.080
+não era bastante utilizada, depois acabou ficando medidado por conta do specification,
+
+53
+00:07:21.080 --> 00:07:30.680
+mas ainda é muito rico, né, e aí o que a gente vai colocar aqui, query ponto, deixa
+
+54
+00:07:30.680 --> 00:07:54.560
+eu só ver, a gente vai utilizar o criteria.query.where, beleza, name, contains, terms, or, e aí a
+
+55
+00:07:54.560 --> 00:08:02.560
+gente vai, deixa eu fazer o importe estático desse where, org.spring.data.search.core.query.criteria.where,
+
+56
+00:08:02.560 --> 00:08:21.120
+tá, a gente vai usar ele de novo, or, description.contains esse termo, finalvar.criteria, perfeito?
+
+57
+00:08:21.120 --> 00:08:28.480
+Bom, se veio o termo, a gente usa o termo aqui na busca, se não veio, é um find all,
+
+58
+00:08:28.480 --> 00:08:39.440
+e aí agora sim, a gente vai utilizar o this.search.operations.search, passando o query e retornando o nosso document,
+
+59
+00:08:39.440 --> 00:08:51.880
+e aí ele vai ter um resultado, esse resultado, a gente vai pegar o total hits, que é basicamente
+
+60
+00:08:51.880 --> 00:08:59.760
+finalvar total, né, ou a quantidade total, e dos resultados a gente vai fazer um string
+
+61
+00:08:59.760 --> 00:09:11.280
+pra mapear, né, pegando o getContent do search hit, ponto map de novo, toDomain, cadê,
+
+62
+00:09:11.280 --> 00:09:20.800
+categoryDocument, toDomain, toCategory, perdão, e aí toList, né, então, agora sim a gente
+
+63
+00:09:20.920 --> 00:09:31.840
+finalvar, categories, que são as categorias, e a gente vai retornar um new pagination de
+
+64
+00:09:31.840 --> 00:09:46.000
+currentPage, perPage, total, e categories. Show de bola? Então, é isso, né, vamos lá,
+
+65
+00:09:46.000 --> 00:09:57.760
+vamos rodar os nossos testes, com o debug, pra ver funcionando, e vamos esperar que funcione,
+
+66
+00:09:57.760 --> 00:10:04.360
+né, mas enquanto isso, a gente pode, deixa eu ver quanto tempo já foi, 10 minutos de
+
+67
+00:10:04.360 --> 00:10:08.880
+vídeo, tá tranquilo, né, vamos esperar que o nosso teste passar, e vamos, ó, já tá
+
+68
+00:10:08.880 --> 00:10:17.800
+executando, alguns quebraram aqui, filtro por termo, filtro corretamente, expected one,
+
+69
+00:10:17.800 --> 00:10:26.120
+actual tree, opa, acho que algum parâmetro ali a gente errou, vamos verificar então, vamos lá,
+
+70
+00:10:26.440 --> 00:10:38.840
+sort and direction, vamos lá no sort and direction, sort and direction, ah tá, total é 3, né, obviamente,
+
+71
+00:10:38.840 --> 00:10:49.080
+porque aqui a gente não tá filtrando por nada, e lá no de baixo, total 3, expected, esse aqui é
+
+72
+00:10:49.240 --> 00:10:59.320
+zero, né, zero de 3, porque nessa página realmente não voltou mais nada, vamos executar novamente os
+
+73
+00:10:59.320 --> 00:11:16.360
+testes, tá rodando, tá passando, beleza, corrigimos quase tudo, menos o sort and direction, vamos ver
+
+74
+00:11:16.360 --> 00:11:26.880
+se o sort and direction ainda tá reclamando, vamos ver qual das comparações, items count, data.size,
+
+75
+00:11:28.000 --> 00:11:41.680
+cadê, items count, total, ah tá, claro, começou cabeção, né, pô, mudei o total, tem que mudar o
+
+76
+00:11:41.680 --> 00:11:48.320
+item count também, vamos rodar tudo de novo, porque não tá filtrando, é novamente, Gabriel, não tá
+
+77
+00:11:48.320 --> 00:11:57.520
+filtrando, então é 3 de 3, para todos os cenários, aqui, item count, de fato aqui é 1, beleza,
+
+78
+00:11:58.320 --> 00:12:00.720
+e aqui tá 10, então retorno tudo,
+
+79
+00:12:03.440 --> 00:12:14.160
+ae, opa, 1 quebrou, created at desk,
+
+80
+00:12:14.880 --> 00:12:18.480
+ele quebrou,
+
+81
+00:12:20.880 --> 00:12:24.960
+porque eu falei que era para retornar lives e retornou aulas,
+
+82
+00:12:26.960 --> 00:12:29.160
+quem é o último a persistir aqui,
+
+83
+00:12:30.000 --> 00:12:36.640
+só se não, será que o save all não garante a ordenação que ele tá chegando lá,
+
+84
+00:12:36.640 --> 00:12:47.200
+ou também, na verdade, como tá muito, já sei o que pode ser, como a instância deles está muito
+
+85
+00:12:47.200 --> 00:12:53.760
+próxima uma da outra, talvez o instance ficou, ficou o mesmo, né, e por isso que ele tá com esse
+
+86
+00:12:53.760 --> 00:13:01.040
+comportamento randômico, então vamos mudar isso aqui, o seguinte, ó, o que eu vou fazer, eu vou selecionar esses 3,
+
+87
+00:13:02.000 --> 00:13:14.320
+vou deletar tudo, vou colar aqui os 3, vou selecionar os 3 de novo, eita, selecionar os 3 de novo,
+
+88
+00:13:14.320 --> 00:13:22.960
+home, disk, ponto category gate, ponto, opa, category não, category repository, ponto save,
+
+89
+00:13:23.920 --> 00:13:32.560
+colocar aqui dentro, end, ponto vírgula e remove esses dois, por que que eu tô fazendo isso?
+
+90
+00:13:32.560 --> 00:13:40.720
+Porque agora sim, ele vai instanciar esse cara, vai mudar o save, vai levar um tempinho, vai instanciar esse,
+
+91
+00:13:40.720 --> 00:13:48.400
+depois vai levar um tempinho, tá, o nosso teste é um pouco mais devagar, sim, mas a gente garante que de fato
+
+92
+00:13:48.640 --> 00:13:56.720
+o created at de cada um deles vai ser diferente por uns milisseconds aí, então beleza, passou,
+
+93
+00:13:56.720 --> 00:14:04.560
+passou, tudo passou bonitinho, eu queria antes de encerrar, mostrar pra vocês uma parada, que é o seguinte,
+
+94
+00:14:05.840 --> 00:14:16.400
+os erros do Elasticsearch, eles não são tão amigáveis, né, o que que eu fiz aqui, eu tirei,
+
+95
+00:14:17.120 --> 00:14:24.000
+eu tirei o lance do keyword, então ele vai utilizar uma propriedade inválida pra fazer a ordenação,
+
+96
+00:14:24.640 --> 00:14:30.320
+eu tô fazendo isso só pra mostrar pra vocês o erro que vai dar aqui, pra vocês se familiarizarem um pouco com esse erro,
+
+97
+00:14:30.320 --> 00:14:41.200
+que quando for um erro desse tipo, dá pra imaginar que possa ser alguma cagadinha, né, de tipos do Elasticsearch que ele aceita ou não,
+
+98
+00:14:41.520 --> 00:14:48.960
+então ó, ele dá esse erro clássico aqui ó, de searchFaceExecutionExceptionAllShardsFailed,
+
+99
+00:14:48.960 --> 00:14:57.200
+e aí ele não, ele simplesmente não fala muita coisa, né, esse é o erro, AllShardsFailed,
+
+100
+00:14:57.200 --> 00:15:03.440
+genial, né, muito bom, então quando você vê esse tipo de erro, AllShardsFailed, provavelmente é isso,
+
+101
+00:15:03.440 --> 00:15:09.040
+tipo, você tá tentando filtrar por um parâmetro inválido, tá tentando montar uma query inválida,
+
+102
+00:15:09.040 --> 00:15:15.120
+e aí você se torna esse cara e precisa ter paciência pra identificar o que é e o que não é.
+
+103
+00:15:15.120 --> 00:15:23.280
+Então, é isso, né, vamos fazer o seguinte ó, vamos rodar todos os testes da aplicação pra ver, né,
+
+104
+00:15:23.280 --> 00:15:31.840
+os nossos testes ganhando forma aqui, ó, 13 testes já passaram, vamos ver todos os testes passando bonitinho,
+
+105
+00:15:31.840 --> 00:15:41.840
+e aí a gente encerra essa nossa aula, e aí na próxima aula a gente faz um recap,
+
+106
+00:15:41.840 --> 00:15:50.320
+e também a gente já faz um teste regressivo, né, com persistência direta no Elasticsearch.
+
+107
+00:15:50.320 --> 00:15:57.440
+Então, show de bola, todos os testes passaram, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

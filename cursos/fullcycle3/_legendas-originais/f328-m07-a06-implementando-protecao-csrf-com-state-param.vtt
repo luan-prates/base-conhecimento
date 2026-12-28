@@ -1,0 +1,526 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.340
+Salve, Devs. Beleza? Continuar essa saga aqui no Key Cloaking.
+
+2
+00:00:04.460 --> 00:00:06.760
+Na última aula, nós vimos ali o tipo de ataque
+
+3
+00:00:06.900 --> 00:00:08.260
+que pode ser feito também
+
+4
+00:00:08.900 --> 00:00:13.340
+no nosso processo de autenticação, que é aquele velho CSRF.
+
+5
+00:00:13.900 --> 00:00:15.560
+Então, agora a gente já vai implementar.
+
+6
+00:00:16.600 --> 00:00:19.660
+E eu não vou nem explicar a teoria do state,
+
+7
+00:00:19.800 --> 00:00:22.200
+param, porque a gente já tem ali o nonce,
+
+8
+00:00:22.340 --> 00:00:25.040
+vai ser bem mais simples, inclusive,
+
+9
+00:00:25.160 --> 00:00:27.500
+para poder realizar essa implementação.
+
+10
+00:00:27.500 --> 00:00:30.940
+Inclusive, lembrando que está aqui a explicação
+
+11
+00:00:31.400 --> 00:00:34.100
+que a gente está vendo nessas aulas,
+
+12
+00:00:34.240 --> 00:00:36.240
+aqui o state, param.
+
+13
+00:00:36.660 --> 00:00:39.600
+Inclusive, tanto nonce quanto state, param,
+
+14
+00:00:39.740 --> 00:00:42.940
+estão lá na RFC do ALF.
+
+15
+00:00:44.540 --> 00:00:46.800
+Vindo para cá,
+
+16
+00:00:47.960 --> 00:00:50.360
+inclusive, deixa eu fazer aqui um commit,
+
+17
+00:00:50.500 --> 00:00:55.700
+só para implementação do nonce.
+
+18
+00:00:58.000 --> 00:00:59.500
+O que a gente vai fazer aqui, então,
+
+19
+00:00:59.640 --> 00:01:01.500
+para realizar essa proteção?
+
+20
+00:01:01.640 --> 00:01:05.360
+Nós vamos usar o mesmo código criptográfico
+
+21
+00:01:05.500 --> 00:01:08.240
+para poder gerar o meu parâmetro state,
+
+22
+00:01:08.360 --> 00:01:10.740
+e esse parâmetro também vai ser passado,
+
+23
+00:01:10.860 --> 00:01:16.040
+o Key Cloaking vai entender esse parâmetro.
+
+24
+00:01:16.160 --> 00:01:19.640
+Então, ele vem aqui na URL,
+
+25
+00:01:19.760 --> 00:01:23.400
+e a gente vai colocar aqui o nome do parâmetro,
+
+26
+00:01:24.000 --> 00:01:26.940
+então, ele vem aqui na URL,
+
+27
+00:01:27.560 --> 00:01:28.660
+ele já vai ser acrescentado.
+
+28
+00:01:28.800 --> 00:01:31.200
+Foi muito bom a gente ter usado a URL search params,
+
+29
+00:01:31.340 --> 00:01:32.740
+porque eu não preciso ficar me preocupando
+
+30
+00:01:32.860 --> 00:01:37.440
+com ficar interpolando aqui variável e nem nada disso.
+
+31
+00:01:38.060 --> 00:01:42.000
+Agora, lá no nosso logout,
+
+32
+00:01:42.140 --> 00:01:44.200
+o que a gente vai fazer aqui?
+
+33
+00:01:44.340 --> 00:01:45.540
+Deixa eu pensar.
+
+34
+00:01:46.660 --> 00:01:51.400
+Eu posso só pegar ali o if,
+
+35
+00:01:51.540 --> 00:01:55.660
+e já, logo aqui de cara, inclusive.
+
+36
+00:01:58.340 --> 00:02:00.400
+Na verdade, se eu já tiver alto indicado,
+
+37
+00:02:01.340 --> 00:02:03.360
+eu só redireciono para o admin,
+
+38
+00:02:03.500 --> 00:02:05.860
+então, essa verificação ficaria depois.
+
+39
+00:02:06.000 --> 00:02:10.660
+Então, eu tenho o rec carry.state,
+
+40
+00:02:10.800 --> 00:02:17.000
+se ele for diferente do session state
+
+41
+00:02:17.140 --> 00:02:20.340
+que eu esqueci de armazenar aqui em cima, lembrei agora,
+
+42
+00:02:22.400 --> 00:02:24.500
+eu vou utilizar aquele código aqui.
+
+43
+00:02:26.140 --> 00:02:30.800
+Se ele for diferente, a gente lasca aqui o 1401 também.
+
+44
+00:02:38.460 --> 00:02:39.660
+Só para colocar de praxe.
+
+45
+00:02:39.800 --> 00:02:42.260
+Esse caso aqui poderia acontecer de boa fé,
+
+46
+00:02:42.400 --> 00:02:45.060
+porque a sessão morreu,
+
+47
+00:02:45.200 --> 00:02:48.600
+aí eu poderia pedir para a gente colocar de praxe,
+
+48
+00:02:49.600 --> 00:02:55.060
+aí eu poderia pedir para o usuário reautenticar novamente,
+
+49
+00:02:55.200 --> 00:02:56.960
+redireciona lá para o login,
+
+50
+00:02:57.100 --> 00:02:59.340
+poderia ter uma situação nesse sentido também.
+
+51
+00:02:59.460 --> 00:03:00.540
+Vou até colocar aqui.
+
+52
+00:03:01.460 --> 00:03:07.760
+Poderia redirecionar para o login,
+
+53
+00:03:07.900 --> 00:03:10.260
+em vez de mostrar o erro.
+
+54
+00:03:14.200 --> 00:03:18.260
+Então, aqui, utilizo lá o meu expect erro,
+
+55
+00:03:18.360 --> 00:03:19.520
+a gente já tem vários,
+
+56
+00:03:19.660 --> 00:03:21.720
+lembrando que isso aqui não é uma recomendação,
+
+57
+00:03:21.860 --> 00:03:24.720
+apenas a gente está vendo aqui a base,
+
+58
+00:03:24.860 --> 00:03:27.660
+eu não quero aprofundar em questões de TypeScript
+
+59
+00:03:27.800 --> 00:03:29.200
+nesse momento aqui agora.
+
+60
+00:03:32.020 --> 00:03:34.620
+Então, é isso aqui, a proteção é bem simples,
+
+61
+00:03:34.760 --> 00:03:37.420
+ela é verificada aqui antes.
+
+62
+00:03:37.560 --> 00:03:42.320
+Então, vamos voltar para cá.
+
+63
+00:03:42.460 --> 00:03:46.620
+Agora, indo para login,
+
+64
+00:03:46.860 --> 00:03:53.280
+na verdade, eu fiz o commit anterior com teste,
+
+65
+00:03:55.080 --> 00:03:57.880
+mas não tem problema, mudo aqui para callback
+
+66
+00:03:59.120 --> 00:04:01.680
+e aqui para callback também.
+
+67
+00:04:06.080 --> 00:04:07.080
+Então, vamos lá.
+
+68
+00:04:08.560 --> 00:04:12.880
+Aqui a gente vai ver o state do ano passado.
+
+69
+00:04:13.140 --> 00:04:16.340
+Então, vou colocar um barra login, já deu tudo certo ali.
+
+70
+00:04:16.480 --> 00:04:18.140
+Na hora que ele foi fazer o redirecionamento,
+
+71
+00:04:18.280 --> 00:04:21.420
+o state foi passado, foi o nosso hashzinho.
+
+72
+00:04:22.540 --> 00:04:28.220
+Aí, no callback, ele retorna o state, o mesmo state.
+
+73
+00:04:28.340 --> 00:04:30.220
+Então, como eu armazenei na sessão,
+
+74
+00:04:30.940 --> 00:04:32.420
+eu consigo fazer a verificação.
+
+75
+00:04:32.540 --> 00:04:34.820
+Então, lá no nosso site do atacante,
+
+76
+00:04:34.940 --> 00:04:39.420
+por que ele não vai conseguir fazer esse ataque?
+
+77
+00:04:39.420 --> 00:04:45.480
+É porque quando ele for tentar passar aqui a chamada,
+
+78
+00:04:56.560 --> 00:04:59.160
+ele vai tentar fazer um callback,
+
+79
+00:04:59.280 --> 00:05:03.560
+ele não tem acesso ao state.
+
+80
+00:05:04.680 --> 00:05:07.480
+Ele não tem acesso ao hashzinho.
+
+81
+00:05:08.420 --> 00:05:12.620
+Ele não sabe, porque esse state foi gerado no login.
+
+82
+00:05:13.740 --> 00:05:17.420
+E mesmo que ele souber desse state,
+
+83
+00:05:17.540 --> 00:05:19.820
+por isso que o nonce é complemento do state,
+
+84
+00:05:19.940 --> 00:05:21.540
+um complemento ao outro.
+
+85
+00:05:23.020 --> 00:05:26.020
+Se ele souber do state, é passado aqui o state,
+
+86
+00:05:26.140 --> 00:05:28.540
+mas o nonce não vai bater.
+
+87
+00:05:29.180 --> 00:05:35.220
+Então, de uma forma ou de outra, a gente consegue se proteger.
+
+88
+00:05:35.820 --> 00:05:36.860
+Show de bola.
+
+89
+00:05:36.980 --> 00:05:38.780
+Então, a gente já conseguiu fazer essa implementação aqui.
+
+90
+00:05:38.920 --> 00:05:40.480
+Essa implementação, pessoal,
+
+91
+00:05:41.160 --> 00:05:44.520
+ela é a implementação mais básica
+
+92
+00:05:45.560 --> 00:05:48.260
+que a gente tem para o authorization code.
+
+93
+00:05:48.380 --> 00:05:52.560
+Existe ainda um tipo de ataque que pode acontecer,
+
+94
+00:05:54.420 --> 00:05:57.080
+e aí a gente vai ver como se proteger.
+
+95
+00:05:57.220 --> 00:06:01.280
+Eu não quero mostrar ele no momento,
+
+96
+00:06:01.420 --> 00:06:03.480
+a gente vai ver ele depois.
+
+97
+00:06:06.220 --> 00:06:08.860
+Eu quero trabalhar agora com outros fluxos de autenticação,
+
+98
+00:06:08.980 --> 00:06:15.380
+mas esse ataque, a gente vai trabalhar com uma prova de conceito,
+
+99
+00:06:15.520 --> 00:06:21.280
+uma prova de chave para poder gerar um código criptográfico,
+
+100
+00:06:21.420 --> 00:06:25.280
+e aí tanto a nossa aplicação quanto o KeyCloak
+
+101
+00:06:26.620 --> 00:06:27.880
+vão analisar esse código,
+
+102
+00:06:28.020 --> 00:06:30.960
+vão fazer um teste ali para ver se ele combina.
+
+103
+00:06:31.080 --> 00:06:34.080
+Não é só gerar o hash aqui, vai ter uma lógica envolvida.
+
+104
+00:06:34.080 --> 00:06:39.820
+Com isso, a gente consegue ter um nível bem mais elevado de proteção.
+
+105
+00:06:40.120 --> 00:06:45.080
+Mas esse authorization code com a prova de conceito,
+
+106
+00:06:46.320 --> 00:06:50.680
+ele vai servir muito bem para authorization code
+
+107
+00:06:50.820 --> 00:06:54.140
+em ambientes que não têm back-end,
+
+108
+00:06:54.280 --> 00:06:57.320
+ou seja, um HTML, um single-page application,
+
+109
+00:06:57.620 --> 00:07:01.980
+ou alguma aplicação que a gente está exposto ali
+
+110
+00:07:02.120 --> 00:07:03.520
+ao processo de autenticação.
+
+111
+00:07:03.580 --> 00:07:07.680
+Nesse caso, da nossa aplicação back-end,
+
+112
+00:07:07.820 --> 00:07:09.880
+o final desse processo não está exposto.
+
+113
+00:07:10.020 --> 00:07:12.780
+Na verdade, o processo, de certa forma, usou a web,
+
+114
+00:07:12.920 --> 00:07:15.180
+mas ele não está exposto porque ele é todo gerado no servidor.
+
+115
+00:07:15.920 --> 00:07:21.280
+Então, esse processo que a gente viu aqui do nonce e do state,
+
+116
+00:07:21.860 --> 00:07:23.820
+eles precisam estar dentro do seu projeto.
+
+117
+00:07:23.960 --> 00:07:25.660
+É aquela história, se você está fazendo um projeto,
+
+118
+00:07:25.780 --> 00:07:27.320
+às vezes, que não tem risco,
+
+119
+00:07:27.460 --> 00:07:29.720
+ou que é muito interno ali da empresa,
+
+120
+00:07:30.180 --> 00:07:31.880
+você está com esse risco aí,
+
+121
+00:07:31.980 --> 00:07:36.440
+mas a chance de ter alguém fazendo isso é quase nula.
+
+122
+00:07:36.580 --> 00:07:37.820
+Você não precisa implementar,
+
+123
+00:07:37.940 --> 00:07:42.640
+mas não custa nada fazer a implementação dos dois casos.
+
+124
+00:07:43.520 --> 00:07:44.640
+Maravilha, pessoal?
+
+125
+00:07:45.280 --> 00:07:47.180
+Essa prova do conceito eu vou mostrar depois,
+
+126
+00:07:47.320 --> 00:07:52.140
+justamente porque a gente vai ver outros fluxos de autenticação,
+
+127
+00:07:52.280 --> 00:07:55.280
+inclusive, até virando a chave lá para o front-end.
+
+128
+00:07:55.680 --> 00:07:58.780
+Vai ficar claro também o funcionamento dessas coisas
+
+129
+00:07:59.020 --> 00:08:03.240
+e por que a gente precisa de ter essa prova de conceito.
+
+130
+00:08:03.680 --> 00:08:05.540
+Então, vamos seguir na nossa saga.
+
+131
+00:08:05.680 --> 00:08:07.180
+É isso aí e até a próxima.
+

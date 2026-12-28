@@ -1,0 +1,818 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.680
+Olá pessoal, tudo bem?
+
+2
+00:00:02.180 --> 00:00:07.900
+Agora a gente também está chegando numa fase extremamente importante do nosso curso.
+
+3
+00:00:08.360 --> 00:00:09.700
+E por que eu estou dizendo isso?
+
+4
+00:00:10.060 --> 00:00:19.040
+Porque nós vamos iniciar o processo da utilização de filas nesse nosso micro serviço.
+
+5
+00:00:19.200 --> 00:00:20.460
+E por que eu estou dizendo isso?
+
+6
+00:00:21.440 --> 00:00:30.860
+Esse nosso micro serviço, no final das contas, ele vai ficar escutando uma fila o tempo todo e ele escutar essa fila significa toda vez que chegar uma
+
+7
+00:00:30.860 --> 00:00:37.700
+nova mensagem ele praticamente ele vai ver qual é o vídeo que está a sendo
+
+8
+00:00:37.700 --> 00:00:40.700
+enviado para ele fazer o processo de conversão
+
+9
+00:00:40.700 --> 00:00:46.000
+então nessa fila o que vai acontecer ele vai ter um campinho ali com o nome do vídeo
+
+10
+00:00:46.000 --> 00:00:53.020
+tá é do camarada ali para gente então baseado nesse nome do vídeo o que que a gente vai fazer
+
+11
+00:00:53.020 --> 00:01:00.040
+no final das contas a gente vai ler essa mensagem da fila e iniciar esse nosso processo todo de
+
+12
+00:01:00.040 --> 00:01:05.320
+conversão que a gente está fazendo agora o tempo todo. Então, se você começar a perceber,
+
+13
+00:01:08.740 --> 00:01:12.440
+agora a gente vai começar a precisar ter ferramentas para a gente se conectar com ambientes externos, né?
+
+14
+00:01:12.700 --> 00:01:14.380
+Uma camada mais para fora,
+
+15
+00:01:14.480 --> 00:01:18.040
+uma camada mais de infraestrutura necessariamente, né?
+
+16
+00:01:18.040 --> 00:01:20.980
+Que faz parte do nosso framework no final das contas
+
+17
+00:01:20.980 --> 00:01:24.220
+para que a gente consiga pegar a informação de fora
+
+18
+00:01:24.220 --> 00:01:26.620
+e jogar para o centro da nossa aplicação.
+
+19
+00:01:27.080 --> 00:01:30.500
+Então perceba, nós temos framework, a gente tem application
+
+20
+00:01:30.500 --> 00:01:33.000
+e a gente tem o domínio ali de forma geral.
+
+21
+00:01:33.000 --> 00:01:38.780
+O grande ponto que se você se ligar agora é que a informação vai vir lá de fora.
+
+22
+00:01:39.140 --> 00:01:42.620
+Ela poderia estar vindo em uma... vamos dizer o seguinte...
+
+23
+00:01:42.620 --> 00:01:44.940
+Opa! Vamos lá devagar, Wesley.
+
+24
+00:01:48.160 --> 00:01:55.420
+Ela poderia estar vindo através de uma requisição rest ela poderia estar vindo através de uma requisição GraphQL gRPC e nesse
+
+25
+00:01:55.420 --> 00:02:02.800
+caso ela vai estar vindo através de uma fila legal então por conta disso e como você já deve saber a
+
+26
+00:02:02.800 --> 00:02:06.200
+gente vai utilizar o RabbitMQ como nosso sistema de filas.
+
+27
+00:02:06.460 --> 00:02:09.520
+Então, o que a gente vai precisar, no final das contas,
+
+28
+00:02:09.980 --> 00:02:15.320
+é preparar a nossa aplicação Go para trabalhar com o RabbitMQ.
+
+29
+00:02:15.600 --> 00:02:19.800
+E para facilitar a nossa vida, eu tenho um arquivinho, uma biblioteca minha,
+
+30
+00:02:20.280 --> 00:02:23.520
+que inclusive eu vou publicar depois e deixar disponível para a comunidade,
+
+31
+00:02:23.660 --> 00:02:27.780
+que normalmente eu utilizo os meus projetos com Go para trabalhar com o RabbitMQ.
+
+32
+00:02:28.060 --> 00:02:28.280
+Legal?
+
+33
+00:02:28.560 --> 00:02:29.600
+Então o que eu vou fazer?
+
+34
+00:02:29.760 --> 00:02:33.980
+Eu vou copiar, colar, vou te explicar os principais pontos
+
+35
+00:02:33.980 --> 00:02:37.440
+e obviamente eu vou disponibilizar para você também.
+
+36
+00:02:37.760 --> 00:02:37.980
+Legal?
+
+37
+00:02:38.300 --> 00:02:43.660
+Então vamos lá que eu quero que você entenda qual que é a grande ideia aqui para a gente.
+
+38
+00:02:43.660 --> 00:02:49.360
+você entenda qual que é a grande ideia aqui pra gente.
+
+39
+00:02:52.120 --> 00:02:52.460
+Bom, pessoal, o seguinte, como eu falei pra você,
+
+40
+00:02:55.940 --> 00:02:56.080
+isso aqui, ele não vem na nossa camada de domínio,
+
+41
+00:02:57.680 --> 00:02:58.200
+não é a nossa camada de aplicação.
+
+42
+00:03:00.640 --> 00:03:00.720
+Essa nossa biblioteca, ela vai trabalhar aqui,
+
+43
+00:03:02.840 --> 00:03:03.340
+basicamente, na nossa camada de framework.
+
+44
+00:03:08.220 --> 00:03:14.400
+Lembrando que eu separei essas três camadas para tentar deixar mais claro tá é quais são as responsabilidades de cada parte do nosso sistema legal a não
+
+45
+00:03:14.400 --> 00:03:18.300
+necessariamente isso é uma forma correta ou incorreta é simplesmente um
+
+46
+00:03:18.300 --> 00:03:22.740
+posicionamento que eu tive pra tentar deixar o mais claro possível esses
+
+47
+00:03:22.740 --> 00:03:27.680
+níveis pra você legal então nessa de framework, o que eu vou fazer simplesmente?
+
+48
+00:03:27.980 --> 00:03:29.960
+Eu vou criar uma pastinha aqui, tá?
+
+49
+00:03:30.640 --> 00:03:33.260
+E o nome dessa pasta vai ser Q, legal?
+
+50
+00:03:33.640 --> 00:03:34.940
+Que vai ser a nossa fila.
+
+51
+00:03:35.220 --> 00:03:37.660
+E eu vou criar aqui um arquivinho chamado de...
+
+52
+00:03:37.660 --> 00:03:39.440
+Acho que eu consigo copiar e colar ele aqui.
+
+53
+00:03:39.540 --> 00:03:39.820
+Pera aí.
+
+54
+00:03:40.300 --> 00:03:41.760
+Vamos ver se fica melhor dessa forma.
+
+55
+00:03:42.440 --> 00:03:43.120
+Q.go.
+
+56
+00:03:43.780 --> 00:03:45.160
+Legal, show de bola.
+
+57
+00:03:46.180 --> 00:03:48.440
+Vamos ver se ele consegue importar automaticamente.
+
+58
+00:03:48.580 --> 00:03:52.440
+Deixa eu dar uns 5 dependencies aqui pra gente, pra ele tentar procurar.
+
+59
+00:03:54.900 --> 00:03:55.880
+E maravilha.
+
+60
+00:03:56.400 --> 00:04:02.620
+Pessoal, esse arquivo aqui, ele é um arquivo específico pra gente conseguir trabalhar com o RabbitMQ.
+
+61
+00:04:02.880 --> 00:04:06.680
+É uma forma que eu fiz aqui para organizar o nosso processo,
+
+62
+00:04:06.780 --> 00:04:08.460
+para a gente conseguir consumir uma fila,
+
+63
+00:04:08.660 --> 00:04:11.240
+para a gente conseguir mandar uma mensagem e tudo mais.
+
+64
+00:04:11.700 --> 00:04:14.480
+Então, deixa eu explicar essa parada aqui para você.
+
+65
+00:04:14.820 --> 00:04:15.200
+Vamos lá.
+
+66
+00:04:15.640 --> 00:04:18.660
+Se você olhar aqui, eu tenho uma struct chamada RabbitMQ.
+
+67
+00:04:19.100 --> 00:04:23.200
+Nessa struct aqui, eu tenho o usuário, o password, a porta, o vhost,
+
+68
+00:04:26.560 --> 00:04:26.860
+o nome do consumer, né?
+
+69
+00:04:29.280 --> 00:04:29.860
+Que vai consumir determinada fila, tá?
+
+70
+00:04:34.860 --> 00:04:35.000
+A gente vai ter o nome da fila, a gente vai falar se é auto-acknowledge,
+
+71
+00:04:39.300 --> 00:04:39.600
+ou seja, se toda vez que ele lê a mensagem, ele já fala ok, já li a mensagem,
+
+72
+00:04:40.960 --> 00:04:41.660
+ou se isso vai ser de forma manual.
+
+73
+00:04:49.300 --> 00:04:49.640
+E também a gente vai ter alguns argumentos que a gente vai poder passar para a gente poder trabalhar, por exemplo, com dead letter queues ou qualquer coisa desse tipo,
+
+74
+00:04:54.280 --> 00:04:54.680
+e aqui o channel que a gente vai precisar para conseguir estabelecer a comunicação.
+
+75
+00:04:54.880 --> 00:04:55.440
+Legal?
+
+76
+00:05:01.000 --> 00:05:01.400
+Então aqui no nosso caso, se você verificar, eu tenho aqui uma função chamada newRabbitMQ.
+
+77
+00:05:06.320 --> 00:05:08.140
+Essa nossa função, no final das contas, vai retornar aqui pra gente esse Revit MQ aqui. E esse Revit MQ
+
+78
+00:05:08.140 --> 00:05:10.660
+ele vai vir basicamente configurado
+
+79
+00:05:10.660 --> 00:05:12.320
+pro que a gente tá precisando.
+
+80
+00:05:12.600 --> 00:05:14.040
+Então olha só que interessante
+
+81
+00:05:14.040 --> 00:05:16.380
+essas configurações. Aqui eu criei
+
+82
+00:05:16.380 --> 00:05:18.440
+um argumento
+
+83
+00:05:18.440 --> 00:05:20.080
+a MQP table
+
+84
+00:05:20.080 --> 00:05:22.180
+onde eu vou falar aqui pra gente
+
+85
+00:05:22.180 --> 00:05:24.020
+que a gente vai ter uma dead letter
+
+86
+00:05:24.020 --> 00:05:25.140
+exchange. Se você assistiu o nosso módulo de Revit onde eu vou falar aqui pra gente que a gente vai ter uma Dead Letter Exchange, tá?
+
+87
+00:05:25.420 --> 00:05:28.140
+Se você assistiu o nosso módulo de RabbitMQ,
+
+88
+00:05:28.520 --> 00:05:30.940
+você deve entender o que é uma Dead Letter Exchange.
+
+89
+00:05:31.080 --> 00:05:32.960
+Basicamente, quando a gente tem um problema,
+
+90
+00:05:33.520 --> 00:05:40.060
+aquela mensagem vai para uma outra Exchange que publica aquela mensagem numa outra fila, legal?
+
+91
+00:05:40.600 --> 00:05:46.500
+Então aqui a gente está setando a nossa Dead Letter Exchange utilizando uma variável de ambiente.
+
+92
+00:05:46.980 --> 00:05:52.180
+E aqui a gente finalmente, simplesmente a gente está pegando o nosso RabbitMQ,
+
+93
+00:05:52.940 --> 00:05:56.560
+instanciando ele aqui, passando todos os argumentos que a gente precisa,
+
+94
+00:05:56.940 --> 00:06:01.600
+utilizando variáveis de ambiente, e aquele argumento aqui que a gente estava trabalhando
+
+95
+00:06:01.600 --> 00:06:05.520
+está sendo passado aqui para a gente e a gente está retornando
+
+96
+00:06:05.520 --> 00:06:12.640
+então aqui essa nossa struct. E baseado nessa struct a gente tem alguns métodos. O método inicial é o
+
+97
+00:06:12.640 --> 00:06:19.080
+connect, que no final das contas ele vai retornar um channel já ativo ali para você conseguir falar
+
+98
+00:06:19.080 --> 00:06:26.000
+com o WebTMQ. Você também vai ter aqui um consume. O que se consumir faz ele vai consumir
+
+99
+00:06:26.000 --> 00:06:31.120
+uma fila ali pra gente então quando você mandar de consumir você vai passar qual
+
+100
+00:06:31.120 --> 00:06:37.440
+é o canal que ele vai consumir aqui pra gente ele vai pegar a fila tá é vai
+
+101
+00:06:37.440 --> 00:06:41.720
+declarar filas a fila não existe ele acaba criando a fila e ele vai ficar
+
+102
+00:06:41.720 --> 00:06:46.360
+lendo a mensagem que está chegando legal e aqui que é um
+
+103
+00:06:46.360 --> 00:06:50.560
+dos pontos mais importantes que eu quero que você preste muito mais muito
+
+104
+00:06:50.560 --> 00:06:55.600
+atenção mesmo tá no fundo do meu coração que acontece o seguinte quando ele vai
+
+105
+00:06:55.600 --> 00:07:00.040
+começar a consumir uma fila ele vai criar uma fila ou a fila já vai existir
+
+106
+00:07:00.040 --> 00:07:05.980
+e aqui ele vai iniciar o processo de consumo, que é onde ele dá um consumo aqui para a gente.
+
+107
+00:07:06.400 --> 00:07:07.900
+E aqui vai estar a nossa mensagem.
+
+108
+00:07:08.760 --> 00:07:15.380
+Então vai ter a mensagem, o nome da fila, o consumer name, todos aqueles dados que a gente já definiu aqui antes.
+
+109
+00:07:16.720 --> 00:07:23.760
+Agora, o grande ponto e o pulo do gato aqui está nessa go routing aqui para a gente.
+
+110
+00:07:23.900 --> 00:07:26.000
+O que essa função faz aqui é uma função
+
+111
+00:07:26.000 --> 00:07:31.160
+assíncrona que ela vai ficar rodando e pra cada mensagem que chegar aqui nesse
+
+112
+00:07:31.160 --> 00:07:35.660
+nosso consumo ela vai pegar essa mensagem legal e vai
+
+113
+00:07:35.660 --> 00:07:45.760
+mandar essa mensagem aqui tá é um tênis basicamente aqui legal então a gente tem um camarada aqui chamado de mensagem
+
+114
+00:07:45.760 --> 00:07:53.320
+cheio legal e esse mensagem tênue aqui é o camarada que vai ser responsável a
+
+115
+00:07:53.320 --> 00:07:59.320
+pra pegar a mensagem que a gente vai trabalhar legal então isso aqui que você
+
+116
+00:07:59.320 --> 00:08:03.620
+tem que se ligar é um look que fica ali o tempo inteiro rodando esperando uma
+
+117
+00:08:03.620 --> 00:08:10.740
+mensagem chegar mensagem chegou ela pega essa mensagem que estava aqui e manda para esse message channel.
+
+118
+00:08:11.100 --> 00:08:19.100
+E provavelmente você já deve ter se ligado, que a gente vai poder inserir esse message channel aqui.
+
+119
+00:08:20.940 --> 00:08:22.240
+Então o que significa?
+
+120
+00:08:22.500 --> 00:08:25.060
+Que quando eu quiser ler uma fila, o que eu vou fazer? Eu de um é uma fila o que eu
+
+121
+00:08:25.060 --> 00:08:30.760
+vou fazer eu vou criar um tcheco vou passar esse tcheco no meu consumo e daí
+
+122
+00:08:30.760 --> 00:08:35.520
+o que vai acontecer simplesmente para cada mensagem que chegar eu vou receber
+
+123
+00:08:35.520 --> 00:08:39.540
+essa mensagem no tcheco e daí eu só faço um look e fico pegando essas
+
+124
+00:08:39.540 --> 00:08:44.280
+mensagens da forma que eu quiser legal então essa é a ideia principal eu não
+
+125
+00:08:44.280 --> 00:08:47.240
+sei se está exatamente claro nesse momento,
+
+126
+00:08:47.580 --> 00:08:49.680
+mas eu acredito que na hora que a gente for trabalhar
+
+127
+00:08:49.680 --> 00:08:51.280
+vai ficar muito mais simples.
+
+128
+00:08:51.600 --> 00:08:56.000
+A grande ideia mesmo é, eu passo um canal aqui no meu consumo, legal?
+
+129
+00:08:56.300 --> 00:08:57.740
+E esse canal que eu estou falando aqui
+
+130
+00:08:57.740 --> 00:09:05.660
+não é necessariamente aquele canal de comunicação, tá?
+
+131
+00:09:05.960 --> 00:09:07.500
+É um channel mesmo, tá?
+
+132
+00:09:07.560 --> 00:09:09.580
+Se você olhar aqui, ó, é um channel, tá vendo?
+
+133
+00:09:09.680 --> 00:09:12.380
+Um channel do tipo a MTP Delivery.
+
+134
+00:09:12.780 --> 00:09:15.460
+Mas o grande ponto é que pra cada mensagem que chega,
+
+135
+00:09:15.800 --> 00:09:18.080
+a gente manda essa mensagem pra esse cara.
+
+136
+00:09:18.760 --> 00:09:21.100
+E esse cara que recebe essa mensagem,
+
+137
+00:09:21.580 --> 00:09:25.980
+a gente vai poder manipular essas mensagens da forma como a gente quiser
+
+138
+00:09:25.980 --> 00:09:28.240
+e provavelmente você já sabe o que a gente
+
+139
+00:09:28.240 --> 00:09:30.040
+vai fazer. A gente vai pegar essa
+
+140
+00:09:30.040 --> 00:09:32.540
+mensagem e a gente vai processar
+
+141
+00:09:32.540 --> 00:09:34.160
+essa mensagem pra que ela
+
+142
+00:09:34.160 --> 00:09:36.540
+inicie ali o processo
+
+143
+00:09:36.540 --> 00:09:38.240
+de conversão do vídeo. Então a gente vai ter
+
+144
+00:09:38.240 --> 00:09:40.060
+que ler a mensagem, parceriar a mensagem,
+
+145
+00:09:40.420 --> 00:09:42.220
+validar pra ver se é um JSON, pra ver
+
+146
+00:09:42.220 --> 00:09:48.280
+se tem um campo vídeo certinho pra gente iniciar todo o nosso job que a gente acabou de criar.
+
+147
+00:09:48.540 --> 00:09:48.780
+Legal?
+
+148
+00:09:49.140 --> 00:09:52.260
+Então esse vídeo aqui, essa é a ideia principal.
+
+149
+00:09:52.620 --> 00:09:54.940
+A gente consegue consumir essa mensagem.
+
+150
+00:09:55.380 --> 00:09:59.580
+E por último, a gente tem um outro método aqui chamado de Notify.
+
+151
+00:10:00.020 --> 00:10:02.760
+Esse método aqui é o mais simples no final das contas
+
+152
+00:10:02.760 --> 00:10:06.480
+porque ele simplesmente publica a mensagem ali numa Exchange.
+
+153
+00:10:07.120 --> 00:10:10.980
+Então já dá para perceber que na hora que a gente terminar o nosso job,
+
+154
+00:10:11.240 --> 00:10:19.060
+a gente também vai querer notificar uma Exchange para dizer que aquele job foi concluído.
+
+155
+00:10:19.060 --> 00:10:27.700
+Para quê? Para que o nosso outro microserviço consiga ler uma fila que foi publicada para essa exchange,
+
+156
+00:10:28.080 --> 00:10:34.660
+para saber que está ok, para ele mudar o status do vídeo e falar que aquele vídeo está pronto para ser visualizado,
+
+157
+00:10:34.740 --> 00:10:36.860
+porque ele já foi convertido, por exemplo.
+
+158
+00:10:36.860 --> 00:10:42.620
+Então perceba que eu estou lendo uma fila, converto, publico uma mensagem em uma outra fila,
+
+159
+00:10:42.900 --> 00:10:49.580
+e o micro serviço, o outro micro serviço vai ler essa fila e vai conseguir fazer o que ele precisar.
+
+160
+00:10:49.800 --> 00:10:53.720
+Para mim, a única coisa que eu sei que eu preciso aqui é receber uma mensagem,
+
+161
+00:10:54.080 --> 00:10:55.900
+converter e retornar uma mensagem.
+
+162
+00:10:56.420 --> 00:10:57.580
+Quem vai utilizar isso aí?
+
+163
+00:10:57.860 --> 00:11:01.660
+Aí é uma outra história, mas dentro do nosso contexto a gente sabe
+
+164
+00:11:01.660 --> 00:11:05.380
+que é o nosso microserviço que vai rolar o nosso back-end lá
+
+165
+00:11:05.380 --> 00:11:07.660
+que vai mudar o status
+
+166
+00:11:07.660 --> 00:11:09.820
+pra dizer que aquele
+
+167
+00:11:09.820 --> 00:11:11.760
+vídeo tá pronto pra ser visto.
+
+168
+00:11:12.100 --> 00:11:13.760
+Legal? Então galera,
+
+169
+00:11:13.980 --> 00:11:15.640
+essa era a ideia básica aqui
+
+170
+00:11:15.640 --> 00:11:17.700
+desse arquivinho aqui com o
+
+171
+00:11:17.700 --> 00:11:19.880
+kill.go, onde a gente tá trabalhando com
+
+172
+00:11:19.880 --> 00:11:21.720
+o RabbitMQ. Não tem nada
+
+173
+00:11:21.720 --> 00:11:23.920
+demais assim. A grande
+
+174
+00:11:23.920 --> 00:11:26.180
+pegadinha, vamos dizer aqui, é essa
+
+175
+00:11:26.180 --> 00:11:28.320
+parte mesmo, quando a gente consegue, começa
+
+176
+00:11:28.320 --> 00:11:30.280
+a consumir, a gente recebe
+
+177
+00:11:30.280 --> 00:11:32.240
+a mensagem, manda o resultado
+
+178
+00:11:32.240 --> 00:11:34.340
+dessa mensagem pra esse canal
+
+179
+00:11:34.340 --> 00:11:36.140
+e a gente vai poder
+
+180
+00:11:36.140 --> 00:11:38.160
+ler depois esse canal e pegar todas as
+
+181
+00:11:38.160 --> 00:11:39.800
+mensagens conforme a gente precisa
+
+182
+00:11:39.800 --> 00:11:41.980
+beleza? Então, vamos
+
+183
+00:11:41.980 --> 00:11:44.240
+continuar firme e forte no próximo vídeo
+
+184
+00:11:44.240 --> 00:11:48.300
+lembrando que, agora a gente tem mais variáveis de ambiente.
+
+185
+00:11:49.060 --> 00:11:54.680
+O que eu vou fazer? Eu vou colocar essas variáveis de ambiente aqui pra gente também.
+
+186
+00:11:54.840 --> 00:11:59.600
+E é bastante, tá? É um monte de variável de ambiente do RabbitMQ.
+
+187
+00:12:00.340 --> 00:12:03.320
+Legal? Então eu vou colocar aqui pra gente.
+
+188
+00:12:03.320 --> 00:12:09.240
+Vamos lá. E tem mais uma variável aqui, que é a dead letter queue, né?
+
+189
+00:12:09.780 --> 00:12:14.700
+Então essas são as variáveis aqui que a gente vai precisar pro RabbitMQ.
+
+190
+00:12:17.760 --> 00:12:20.440
+Fora isso, o que a gente precisa também?
+
+191
+00:12:21.280 --> 00:12:23.480
+Ter o RabbitMQ funcionando no nosso ambiente.
+
+192
+00:12:23.620 --> 00:12:26.040
+Se a gente não tiver, nada vai funcionar.
+
+193
+00:12:26.460 --> 00:12:28.720
+Então aqui no meu docker-compose.json
+
+194
+00:12:28.720 --> 00:12:30.180
+até agora eu tenho apenas
+
+195
+00:12:30.180 --> 00:12:30.720
+o meu app.
+
+196
+00:12:32.240 --> 00:12:34.120
+A partir de agora, o que que eu vou fazer?
+
+197
+00:12:35.320 --> 00:12:36.200
+Eu vou pegar
+
+198
+00:12:36.200 --> 00:12:37.600
+aqui um serviço
+
+199
+00:12:37.600 --> 00:12:54.760
+do RabbitMQ. E agora quando eu subir
+
+200
+00:12:54.760 --> 00:12:57.080
+O meu Docker Compose
+
+201
+00:12:57.080 --> 00:12:59.800
+O meu RabbitMQ vai tá no ar
+
+202
+00:12:59.800 --> 00:13:03.580
+É isso aí
+
+203
+00:13:03.580 --> 00:13:05.560
+Maravilha então, galera
+
+204
+00:13:05.560 --> 00:13:07.720
+Até o nosso próximo vídeo
+

@@ -1,0 +1,474 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.920
+Bom, meu povo, agora a gente vai falar de um assunto que ele tem relação com
+
+2
+00:00:07.920 --> 00:00:14.800
+eventos, mas ele é um assunto importante por si só.
+
+3
+00:00:14.800 --> 00:00:19.680
+Faz parte desse mundo tanto de microserviços quanto de event-driven architecture.
+
+4
+00:00:19.680 --> 00:00:26.400
+Isso aí sempre acaba, você sempre vai encontrar alguém falando
+
+5
+00:00:26.400 --> 00:00:33.600
+sobre isso, a gente também vai fazer implementações disso, mas vamos falar.
+
+6
+00:00:33.600 --> 00:00:47.720
+Nosso assunto desse momento, a gente vai falar sobre CQRS, ou CQRS, que significa Command
+
+7
+00:00:47.720 --> 00:01:00.160
+Query Responsibility Segregation, tá?
+
+8
+00:01:00.160 --> 00:01:01.880
+Segregation é com dois Gs?
+
+9
+00:01:01.880 --> 00:01:11.560
+Deixa eu pegar aqui, não, não, tá certo, beleza, Command Query Responsibility Segregation
+
+10
+00:01:11.560 --> 00:01:16.200
+e a gente também vai falar mais event sourcing.
+
+11
+00:01:16.200 --> 00:01:27.240
+Bom, galera, o nosso foco aqui, quando a gente vai falar sobre CQRS, é importante a gente
+
+12
+00:01:27.240 --> 00:01:39.920
+saber que existe algo chamado de CQS também.
+
+13
+00:01:39.920 --> 00:01:50.840
+E o CQS versus o CQRS, eu não quero gastar muito tempo aqui, é que a maior diferença
+
+14
+00:01:50.840 --> 00:02:00.600
+é o nível de granularidade, tá?
+
+15
+00:02:00.600 --> 00:02:01.840
+Por que eu digo isso?
+
+16
+00:02:01.840 --> 00:02:08.600
+Porque quando a gente está falando sobre CQRS, ou CQS, a gente está falando de comandos,
+
+17
+00:02:08.600 --> 00:02:09.600
+CQS, tá?
+
+18
+00:02:09.600 --> 00:02:15.640
+Quando a gente está enviando esses comandos, e os comandos em si, quando você pede algo,
+
+19
+00:02:15.640 --> 00:02:22.240
+você não necessariamente precisa de um retorno, entende?
+
+20
+00:02:22.240 --> 00:02:23.240
+Interessante?
+
+21
+00:02:23.240 --> 00:02:28.760
+O CQS, ele também parte desse princípio, tá?
+
+22
+00:02:28.760 --> 00:02:35.680
+Mas o que acontece nesse nosso caso, o CQS em alguns momentos, porque ele está trabalhando
+
+23
+00:02:35.680 --> 00:02:42.280
+muito mais em nível de método, inclusive, ele precisa de retornos.
+
+24
+00:02:42.280 --> 00:02:47.720
+O CQRS eu posso mandar um comando, uma intenção do sistema e está tudo ok, eu posso ter um
+
+25
+00:02:47.720 --> 00:02:49.560
+void ali como um comando.
+
+26
+00:02:49.560 --> 00:02:53.520
+A gente inclusive já vai falar sobre isso com todos os detalhes.
+
+27
+00:02:53.520 --> 00:02:59.000
+Mas no caso do CQS, como eu estou normalmente a nível de método, a nível de código,
+
+28
+00:02:59.000 --> 00:03:03.240
+existem alguns momentos que eu preciso de retorno ali pra gente.
+
+29
+00:03:03.240 --> 00:03:10.840
+O exemplo muito claro é o exemplo da própria call stack, que você vai adicionando informações,
+
+30
+00:03:10.840 --> 00:03:17.920
+mas quando você vai removendo dados da sua pilha, você remove o último dado e tem que
+
+31
+00:03:17.920 --> 00:03:21.880
+retornar o que ficou ali pra você saber o próximo.
+
+32
+00:03:21.880 --> 00:03:28.320
+Então isso aí acaba quebrando um pouco toda essa história e por isso que existe essa
+
+33
+00:03:28.320 --> 00:03:31.960
+diferença, principalmente em nível de granularidade.
+
+34
+00:03:31.960 --> 00:03:37.720
+Quando a gente está falando de CQRS, a gente está falando do sistema em si, das ações
+
+35
+00:03:37.720 --> 00:03:40.120
+em si que a gente vai trabalhar.
+
+36
+00:03:40.120 --> 00:03:45.000
+Agora, por que o CQRS é algo tão importante?
+
+37
+00:03:45.000 --> 00:03:50.120
+Primeira coisa, tem um cara chamado Greg Young e ele começou a falar bastante sobre
+
+38
+00:03:50.120 --> 00:04:01.280
+esse tipo de assunto, sobre CQRS, e o que acontece, qual é a ideia do CQRS?
+
+39
+00:04:01.280 --> 00:04:05.280
+É você separar comando de consulta.
+
+40
+00:04:05.280 --> 00:04:07.280
+Como assim Wesley?
+
+41
+00:04:07.280 --> 00:04:19.240
+Vamos pensar no seguinte, vamos imaginar que eu tenho o meu sistema aqui, e esse meu sistema
+
+42
+00:04:19.240 --> 00:04:27.800
+agora ele é dividido em duas partes.
+
+43
+00:04:27.800 --> 00:04:36.160
+Uma parte são comandos e outras partes são consultas.
+
+44
+00:04:36.160 --> 00:04:56.200
+Agora, eu queria entender, eu queria que você pensasse junto comigo, por que isso faz sentido
+
+45
+00:04:56.200 --> 00:04:59.840
+em determinados casos aqui pra gente?
+
+46
+00:04:59.840 --> 00:05:07.000
+Bom, primeira coisa que a gente tem que se ligar é que um comando, deixa eu ver se consigo
+
+47
+00:05:07.000 --> 00:05:19.240
+aumentar essa fonte aqui, um comando, deixa assim mesmo, um comando ele é uma intenção
+
+48
+00:05:19.240 --> 00:05:36.000
+do usuário, um comando é uma intenção de mudança do usuário.
+
+49
+00:05:36.000 --> 00:05:40.600
+Exemplo, criar produto, legal?
+
+50
+00:05:40.600 --> 00:05:47.480
+Ou seja, isso aqui é uma intenção pra gente, show de bola?
+
+51
+00:05:47.480 --> 00:05:52.320
+Ou seja, criar um novo produto é uma intenção de mudança no meu sistema.
+
+52
+00:05:52.320 --> 00:06:00.200
+Agora, o por que é tão interessante eu entender desses comandos aqui pra gente?
+
+53
+00:06:00.200 --> 00:06:11.640
+Porque o lance é o seguinte, o comando em si, ele apenas muda algo, ele não tem o que?
+
+54
+00:06:11.640 --> 00:06:12.880
+Retorno.
+
+55
+00:06:12.880 --> 00:06:17.160
+Olha só que interessante, eu quero criar um produto, deixa eu falo pro meu sistema,
+
+56
+00:06:17.160 --> 00:06:23.360
+eu quero criar um produto aí, eu não quero saber, ah, produto foi criado, ah, o produto
+
+57
+00:06:23.360 --> 00:06:29.920
+isso, o produto, não, vamos fazer assim, cria um produto e acabou, entendeu?
+
+58
+00:06:29.920 --> 00:06:34.200
+Essa que é a ideia quando a gente está falando de comandos.
+
+59
+00:06:34.200 --> 00:06:40.040
+Já em consultas, a coisa fica bem interessante, tá?
+
+60
+00:06:40.040 --> 00:06:43.640
+E o por que que é muito interessante?
+
+61
+00:06:43.640 --> 00:06:54.200
+Porque normalmente, quando nós estamos executando comandos, nós temos o nosso modelo de domínio,
+
+62
+00:06:54.200 --> 00:07:02.240
+nós temos as nossas regras de negócio, nós temos uma pancada de coisa, legal?
+
+63
+00:07:02.240 --> 00:07:10.600
+Porém, quando nós precisamos consultar algo, vamos partir do princípio que a gente está
+
+64
+00:07:10.600 --> 00:07:18.360
+trabalhando com o DDD e eu tenho o meu repositório ali, o repositório do DDD, o que o repositório
+
+65
+00:07:18.360 --> 00:07:19.360
+faz?
+
+66
+00:07:19.360 --> 00:07:30.000
+Ele pega os dados, consulta, sei lá, de um banco de dados e hidrata o seu modelo de domínio
+
+67
+00:07:30.000 --> 00:07:36.200
+para que eu consiga receber os meus objetos de domínio, meus agregados, pra daí eu retornar
+
+68
+00:07:36.200 --> 00:07:37.440
+a informação pro usuário.
+
+69
+00:07:38.440 --> 00:07:47.760
+Agora, galera, isso aí pode ser extremamente complexo, tá?
+
+70
+00:07:47.760 --> 00:07:49.880
+Por que que eu estou dizendo isso?
+
+71
+00:07:49.880 --> 00:07:56.520
+Porque é complexo, eventualmente, você pegar um agregado, vou imaginar que eu tenho um
+
+72
+00:07:56.520 --> 00:08:02.680
+pedido que tem um item do pedido, o item do pedido tem um código de autorização, o
+
+73
+00:08:02.680 --> 00:08:09.200
+código de autorização tem um segundo código de autorização, o segundo código de autorização
+
+74
+00:08:09.200 --> 00:08:16.520
+tem uma assinatura e essa assinatura, ela tem uma pessoa que assinou, tá?
+
+75
+00:08:16.520 --> 00:08:19.480
+Vamos imaginar que isso é um agregado.
+
+76
+00:08:19.480 --> 00:08:29.240
+Quando eu estou acessando e eu peço o meu pedido no meu repositório, eu tenho que hidratar
+
+77
+00:08:29.240 --> 00:08:35.960
+os meus objetos, o meu agregado, até esse ponto e eu acredito que você já percebeu
+
+78
+00:08:35.960 --> 00:08:37.880
+que pode dar um baita trabalho.
+
+79
+00:08:37.880 --> 00:08:42.120
+Eu posso, eventualmente, ter que fazer um trilhão de joins, mais um outro trilhão
+
+80
+00:08:42.120 --> 00:08:50.960
+de joins, um monte de consulta pra eu conseguir hidratar esse meu objeto de domínio, né?
+
+81
+00:08:50.960 --> 00:08:53.160
+Esse meu agregado.
+
+82
+00:08:53.160 --> 00:08:54.600
+Isso tem complexidade.
+
+83
+00:08:55.400 --> 00:09:08.320
+Agora, se você separou o seu sistema numa parte onde você só tem consultas, você
+
+84
+00:09:08.320 --> 00:09:17.320
+simplesmente tá falando, dane-se o modelo de domínio, dane-se, entre aspas, o DDD.
+
+85
+00:09:17.320 --> 00:09:20.800
+Eu só quero esses dados e acabou.
+
+86
+00:09:20.880 --> 00:09:25.240
+Eu só quero, por exemplo, os meus pedidos.
+
+87
+00:09:25.240 --> 00:09:28.560
+Não quero nem o item do pedido.
+
+88
+00:09:28.560 --> 00:09:30.160
+Então o que eu vou fazer?
+
+89
+00:09:30.160 --> 00:09:35.600
+Eu vou fazer uma consulta, pode ser uma query, pode ter o RM, pode não ter, etc, etc, mas
+
+90
+00:09:35.600 --> 00:09:42.480
+o grande ponto é que eu trabalhar com consultas específicas pra retornar somente os dados
+
+91
+00:09:42.480 --> 00:09:50.600
+que a pessoa quer, é muito mais simples eu fazer dessa forma do que eu tendo que hidratar
+
+92
+00:09:50.600 --> 00:09:52.960
+todo o meu modelo de domínio.
+
+93
+00:09:52.960 --> 00:10:01.520
+Então você esquece do domínio da aplicação em relação a parte de consultas e apenas
+
+94
+00:10:01.520 --> 00:10:03.840
+foca no dado.
+
+95
+00:10:03.840 --> 00:10:04.840
+Legal?
+
+96
+00:10:04.840 --> 00:10:14.120
+Então, olha só que interessante, eu vou colocar aqui no caso, foca apenas no dado.
+
+97
+00:10:14.120 --> 00:10:17.240
+Legal?
+
+98
+00:10:17.240 --> 00:10:19.960
+Foca apenas no retorno.
+
+99
+00:10:19.960 --> 00:10:27.040
+Então aqui, no final das contas, as minhas consultas, elas são data-centric, tá?
+
+100
+00:10:27.040 --> 00:10:36.240
+Já os meus comandos, eles não são data-centric, os meus comandos, eles têm regras de domínio,
+
+101
+00:10:36.240 --> 00:10:42.040
+ele tem regra de negócio, o meu comando, ele tem uma pancada de coisa que vai fazer
+
+102
+00:10:42.040 --> 00:10:47.560
+com que o meu sistema gere evento, que vai fazer com que o meu sistema armazenhe informações
+
+103
+00:10:47.560 --> 00:10:54.800
+no banco de dados, vai fazer com que o meu sistema faça um monte de cálculos e etc.
+
+104
+00:10:54.800 --> 00:10:59.440
+Já nas minhas queries não, eu só estou retornando informações, então eu não preciso
+
+105
+00:10:59.440 --> 00:11:02.520
+ter esse nível de complexidade, entendeu?
+
+106
+00:11:02.520 --> 00:11:07.440
+Os meus repositórios, vamos dizer assim, eles são mais simples.
+
+107
+00:11:07.440 --> 00:11:13.280
+E o mais louco de tudo é que quando você está trabalhando apenas também com comandos,
+
+108
+00:11:13.280 --> 00:11:18.760
+os repositórios do seu comando onde você vai inserir ou alterar dados também vão
+
+109
+00:11:18.760 --> 00:11:25.280
+ser muito mais simples, porque você não vai ter, sei lá, um monte de informação
+
+110
+00:11:25.280 --> 00:11:30.840
+que você vai ter que trazer, no máximo você vai ter que ter um find by ID ou alguma coisa
+
+111
+00:11:30.840 --> 00:11:36.040
+assim pra você recuperar um dado pra poder fazer um update ou alguma coisa desse tipo,
+
+112
+00:11:36.040 --> 00:11:40.800
+mas fora isso, essa parte acaba ficando muito mais simples.
+
+113
+00:11:40.800 --> 00:11:47.920
+Então nesse ponto, quando nós estamos falando de CQRS, a gente tem que entender o porquê
+
+114
+00:11:47.920 --> 00:11:54.440
+da parada, e não simplesmente saber o que é cada coisa.
+
+115
+00:11:54.440 --> 00:12:00.160
+Então a gente separa escrita e alteração de leitura.
+
+116
+00:12:00.160 --> 00:12:01.160
+Legal?
+
+117
+00:12:01.160 --> 00:12:05.360
+No próximo vídeo a gente vai continuar falando um pouco mais sobre esse assunto.
+
+118
+00:12:05.360 --> 00:12:05.920
+Vamos nessa!
+

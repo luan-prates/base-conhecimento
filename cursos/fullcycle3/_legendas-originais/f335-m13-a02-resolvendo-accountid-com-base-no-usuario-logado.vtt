@@ -1,0 +1,574 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:06.000 --> 00:00:16.000
+E bom, chegou a fatídica aula de a gente resolver, né, descobrir o account ID a partir do usuário
+
+3
+00:00:16.000 --> 00:00:23.000
+logado, né. E existem algumas formas de fazer isso, tá bom, que eu gostaria de ensinar
+
+4
+00:00:23.000 --> 00:00:29.000
+pra vocês e depois mostrar qual é que a gente vai seguir. Então, a forma número 1 é
+
+5
+00:00:29.000 --> 00:00:42.000
+tornar o ID do IDP, né, do Identity Provider, que no nosso caso é o Key Cloak, o mesmo ID
+
+6
+00:00:42.000 --> 00:00:54.000
+do usuário interno da aplicação, que no caso é o account ID.
+
+7
+00:00:54.000 --> 00:01:03.000
+Essa é a opção número 1, né, e aí lá no nosso signup mediator, seria basicamente a gente vai criar o
+
+8
+00:01:03.000 --> 00:01:12.000
+IDP User aqui e aí no Create Account a gente utilizar, ao invés de chamar o Next ID, utilizar
+
+9
+00:01:12.000 --> 00:01:19.000
+esse User ID aqui e não precisaria daí nem mapear o User ID no caso, porque vai ser o mesmo
+
+10
+00:01:19.000 --> 00:01:27.000
+identificador. Essa é a solução número 1 que eu já vi muitas empresas fazendo isso, tá.
+
+11
+00:01:27.000 --> 00:01:35.000
+Tem os seus prós e contras. O pró é que a gente não vai precisar de nenhuma lógica específica para descobrir
+
+12
+00:01:35.000 --> 00:01:41.000
+o usuário interno da aplicação, é o mesmo usuário que o ID do seu Identity Provider, mas existem alguns
+
+13
+00:01:41.000 --> 00:01:46.000
+contras, como por exemplo o ID dos seus usuários vão estar acoplados ao ID do Identity Provider.
+
+14
+00:01:46.000 --> 00:01:53.000
+Se um dia esse Identity Provider deixar de ter manutenção, né, deixar de evoluir, você vai ficar
+
+15
+00:01:53.000 --> 00:01:59.000
+acoplado a uma ferramenta antiga ou então terá que usar algo novo com o Identity Provider, correndo um risco
+
+16
+00:01:59.000 --> 00:02:07.000
+de ter alguma fricção aí com os identificadores, com os IDs dos usuários. Precisa medir os prós e contras,
+
+17
+00:02:07.000 --> 00:02:13.000
+em qual nível de maturidade está a sua empresa ou então em qual nível os riscos que a sua empresa vai
+
+18
+00:02:13.000 --> 00:02:22.000
+quer tomar e enfim, não tem uma resposta certa ou errada, né, são prós e contras que devem ser analisados.
+
+19
+00:02:22.000 --> 00:02:42.000
+Uma segunda alternativa é descobrir o account ID com base no subject do JWT, ou seja, o subject do JWT
+
+20
+00:02:42.000 --> 00:02:51.000
+sempre vai ser o identificador do usuário ao qual aquele JWT pertence, do sujeito ao qual aquele JWT pertence.
+
+21
+00:02:51.000 --> 00:02:58.000
+Então, eu tenho o nosso Key Cloak aqui logado e aí a gente tem alguns users aqui, né, como o fulaninho, por exemplo.
+
+22
+00:02:58.000 --> 00:03:10.000
+Se eu for lá no Postman e fizer um login com o fulaninho, eu vou ter a informação dele aqui e aí se eu colocar aqui
+
+23
+00:03:10.000 --> 00:03:18.000
+vocês vão ver que o JWT é composto por três partes, né, a primeira delas é o header, a segunda parte é o payload,
+
+24
+00:03:18.000 --> 00:03:26.000
+ou seja, as informações complementares e a terceira parte é a assinatura para garantir que ele não foi manipulado
+
+25
+00:03:26.000 --> 00:03:35.000
+e aí na parte do meio, no payload, a gente tem aqui o subject, que é o sujeito, que é o ID com o qual aquele token se refere.
+
+26
+00:03:35.000 --> 00:03:43.000
+O sujeito com o qual aquele token se refere, se a gente for no fulaninho, a gente vai ver que o ID do fulaninho é o mesmo
+
+27
+00:03:43.000 --> 00:03:49.000
+que o ID do sujeito do token, né, então essa é uma opção.
+
+28
+00:03:49.000 --> 00:03:57.000
+Qual é os prós dessa opção? Os prós é que o identificador do Identity Provider não está acoplado ao nosso ID aqui.
+
+29
+00:03:57.000 --> 00:04:04.000
+A gente pode mudar o Identity Provider, a gente precisa só tomar cuidado porque a gente vai ter a referência desse ID
+
+30
+00:04:04.000 --> 00:04:11.000
+dentro da nossa tabela de account, né, mas de qualquer forma fica sempre sendo desacoplado.
+
+31
+00:04:11.000 --> 00:04:18.000
+É mais fácil, se eu quiser mudar o Identity Provider, eu só vou atualizar um campo a mais aqui no meu account ID e boa.
+
+32
+00:04:18.000 --> 00:04:23.000
+Qual que é um grande contra dessa abordagem? Um grande contra é que para cada request que chega,
+
+33
+00:04:23.000 --> 00:04:28.000
+a gente precisa ir no banco para descobrir qual que é o account ID e poder utilizar essa informação.
+
+34
+00:04:29.000 --> 00:04:53.000
+E aí que vem a opção número 3, que é utilizar, que é na verdade embedar, ou seja, colocar o account ID dentro dos claims do JWT.
+
+35
+00:04:53.000 --> 00:05:02.000
+Essa abordagem 3 que funciona junto com a 2 também, tá bom, as duas podem funcionar juntos, ou seja, a 2 seria um fallback do 3 na verdade.
+
+36
+00:05:02.000 --> 00:05:14.000
+A gente vai ver se dentro do claim do JWT tem um account ID, se não tiver, a gente tenta descobrir qual é o account ID daquele JWT,
+
+37
+00:05:15.000 --> 00:05:22.000
+daquele User ID no nosso banco de dados e utilizar essa informação para criar, para compor o nosso usuário.
+
+38
+00:05:22.000 --> 00:05:31.000
+É uma forma perfeitamente possível. E novamente, não existe certo ou errado, as empresas mudam a forma de fazer a autenticação,
+
+39
+00:05:31.000 --> 00:05:38.000
+vai variar de cada um para cada uma, então não tem como dizer o certo ou errado aqui, eu vou ensinar uma maneira para vocês
+
+40
+00:05:38.000 --> 00:05:49.000
+e o importante é vocês irem mais a fundo depois e estudarem sobre para saber várias abordagens diferentes.
+
+41
+00:05:49.000 --> 00:05:53.000
+Acho que o ponto é esse, isso vai variar de empresa para empresa.
+
+42
+00:05:53.000 --> 00:05:59.000
+Então vamos lá, o que a gente vai fazer? A gente vai precisar agora customizar um pouco a parte da autenticação do Spring.
+
+43
+00:06:00.000 --> 00:06:08.000
+A gente já fez isso uma vez, se a gente for lá dentro do SecurityConfig, a gente já tem aqui o KeyCloakJWTConverter
+
+44
+00:06:08.000 --> 00:06:14.000
+e a gente vai usar esse mesmo cara, só que tornar ele um pouco mais robusto.
+
+45
+00:06:16.000 --> 00:06:23.000
+E para isso, na verdade, o que a gente precisa fazer principalmente?
+
+46
+00:06:23.000 --> 00:06:35.000
+Eu vou pegar esse cara aqui, essa classe, e ao invés de a gente fazer dessa forma, onde a gente faz uma instância dela aqui na configuração,
+
+47
+00:06:35.000 --> 00:06:41.000
+a gente vai criar um Bean dela, porque ela vai utilizar de outros Beans do nosso sistema.
+
+48
+00:06:42.000 --> 00:06:57.000
+E para ficar um pouco menos complexo, eu vou fazer o seguinte, aqui dentro da parte de autenticação, eu vou criar um novo pacote chamado Client
+
+49
+00:06:57.000 --> 00:07:14.000
+e vou mover isso aqui tudo para dentro de Client, até pode ser diferente, ClientCredentials, por exemplo, só para fazer mais sentido.
+
+50
+00:07:14.000 --> 00:07:27.000
+E aí a gente move para lá, e eu vou criar um novo pacote aqui dentro de Autentication, chamado Token, por exemplo.
+
+51
+00:07:27.000 --> 00:07:40.000
+Enfim, pode ser qualquer coisa, deixa eu ver como estão aqui os testes dentro de Autentication, tem esses caras, deixa eu criar ClientCredentials
+
+52
+00:07:40.000 --> 00:07:46.000
+e vou mover isso aqui para lá, Refactor, beleza.
+
+53
+00:07:46.000 --> 00:08:06.000
+E aqui dentro de Token a gente vai ter basicamente, Token, talvez não seja um bom nome, LoggedUser, ou eu sei lá, Principal, Principal acho que pode ser um bom nome na verdade.
+
+54
+00:08:06.000 --> 00:08:30.000
+Então, o que a gente vai fazer basicamente aqui, a gente vai criar o conceito de usuário dentro do nosso sistema, então eu vou criar uma interface chamada User
+
+55
+00:08:30.000 --> 00:08:44.000
+e ela vai ter algumas propriedades, a gente precisa por enquanto o Name, o IdpUserId e o AccountId, por enquanto isso é suficiente para a gente.
+
+56
+00:08:44.000 --> 00:08:57.000
+E aí o que a gente vai criar aqui, vamos criar o CodefixUser, que é basicamente quem implementa o nosso usuário logado aqui e vai precisar dessas propriedades.
+
+57
+00:08:57.000 --> 00:09:14.000
+Então, Name, String, AccountId e StringIdpUserId, ou ExternalUserId, enfim, como quiser chamar.
+
+58
+00:09:14.000 --> 00:09:23.000
+E aí, o que mais a gente precisa, a gente vai precisar criar aqui, a gente vai precisar sobrescrever um pouco do mecanismo de autenticação do Spring Security.
+
+59
+00:09:23.000 --> 00:09:47.000
+É até interessante para a gente aprender mais sobre, e aí a gente vai então criar o nosso CodefixAuthentication, que implementa basicamente de AbstractAuthenticationToken
+
+60
+00:09:47.000 --> 00:09:56.000
+e a gente vai precisar implementar alguns métodos aqui e um construtor que recebe essas authorities.
+
+61
+00:09:56.000 --> 00:10:10.000
+E se vocês forem verem lá dentro do SecurityConfig, a gente hoje está retornando aqui dentro do nosso Kiko, que é o JWTConverter1, o JWTAuthenticationToken.
+
+62
+00:10:10.000 --> 00:10:18.000
+E aí a gente vai passar a retornar o nosso CodefixAuthentication, que daí ele estende de AbstractAuthenticationToken.
+
+63
+00:10:18.000 --> 00:10:29.000
+Bacana? E o nosso cara, ele recebe já, por exemplo, aqui, não é nem o principal, ele recebe o nome do cara, as authorities e o JWT em questão.
+
+64
+00:10:29.000 --> 00:10:36.000
+A gente até pode manter o JWT dentro do nosso token também, não é um problema.
+
+65
+00:10:36.000 --> 00:10:47.000
+Então, quem que basicamente a gente precisaria ter aqui? PrivateFinalJWT, não vejo problema de a gente continuar tendo esse cara.
+
+66
+00:10:48.000 --> 00:11:03.000
+PrivateFinal, basicamente, a gente vai mapear aqui nele o nosso, o credente, na verdade ele é o JWT, então a gente vai retornar aqui o JWT.
+
+67
+00:11:04.000 --> 00:11:26.000
+A gente vai mapear o nosso usuário, então, user, user, user aqui, e vamos mapear, acho que mais nada, acho que isso já é suficiente.
+
+68
+00:11:26.000 --> 00:11:35.000
+E aqui a gente pode utilizar o user ou até o CodefixUser direto, receber esse cara como parâmetro mesmo, a implementação ao invés da abstração.
+
+69
+00:11:35.000 --> 00:11:44.000
+Mas aí, acho que vai ser diferente, como aqui é CodefixAuthentication, a gente pode estar sim acompado ao CodefixUser, apesar de ter a interface lá.
+
+70
+00:11:45.000 --> 00:12:06.000
+E que mais, que mais, que mais, deixa eu só ver aqui o IsAuthentication, IsAuthenticated aqui, esse cara está como false, então a gente até pode sobrescrever esse cara, IsAuthenticated, true.
+
+71
+00:12:07.000 --> 00:12:31.000
+O principal, a gente vai retornar o user aqui, e aí a gente vai precisar de um construtor para esses caras, então um construtor que recebe, por exemplo, o JWT, depois ele recebe o user, e aí sim as authorities, e tá bom, é isso.
+
+72
+00:12:31.000 --> 00:12:51.000
+A gente já está fazendo milagre, bastante coisa aqui, e beleza, e aqui dentro do nosso Codefix, por exemplo, a gente pode ter um factory method public static CodefixUser from JWT,
+
+73
+00:12:51.000 --> 00:13:15.000
+onde a gente recebe o JWT aqui, e dá um return no new CodefixUser, pegando as informações, então jwt.getSubject, para o de baixo, .getClaimAsStringName,
+
+74
+00:13:15.000 --> 00:13:32.000
+e por fim, vou até pegar esse mesmo método aqui, só tirar esse cara, que vai ser o account.id, e tem um detalhe que o account.id pode estar nulo, lembra que a gente até falou de utilizar como um fallback,
+
+75
+00:13:32.000 --> 00:13:56.000
+então a gente pode, na verdade, ao invés de fazer isso aqui, a gente também pode ter um cara que é function string para string account.idResolver
+
+76
+00:13:56.000 --> 00:14:15.000
+from idpUserResolver, por exemplo, e aí é basicamente, esse cara aqui, ele pode ser nulo, então vamos colocar optional.ofNullable,
+
+77
+00:14:15.000 --> 00:14:35.000
+ou else getAccountId.apply, basicamente, isso aqui, então, final var idpUserId, igual a esse cara aqui,
+
+78
+00:14:35.000 --> 00:14:59.000
+aqui a gente, idpUserId, e basicamente, idpUserId aqui, aí dessa forma a gente vai buscar essa informação, inclusive, não, beleza, acho que isso já é suficiente.
+
+79
+00:14:59.000 --> 00:15:15.000
+E aí agora, então, o que a gente vai fazer? Basicamente, aqui no nosso Security Config, a gente pode pegar esse cara aqui, e extrair aqui pra fora, pra dentro do nosso querido principal,
+
+80
+00:15:15.000 --> 00:15:34.000
+então, aqui coloque jwtConverter, e aí vamos trazer isso aqui tudo lá pra fora, pra ficar sem acoplamento, e aí isso aqui a gente leva junto lá pra dentro.
+
+81
+00:15:34.000 --> 00:15:56.000
+Então, isso aqui, beleza, a gente traz pra cá, e aí isso aqui a gente tira fora, esse cara a gente vai injetar aqui, então, private final jwtConverter,
+
+82
+00:15:57.000 --> 00:16:17.000
+esse cara vai ser injetado aqui, e a gente vai passar o jwtConverter aqui. Beleza, agora esse cara aqui, o nosso jwtConverter, ele passa a ser um componente, a gente passa a precisar dele,
+
+83
+00:16:17.000 --> 00:16:33.000
+aqui a gente não tem mais, Security Authorities tá tudo aqui dentro mesmo, tudo isso aqui é stateless, então a gente não precisa se preocupar com isso, e aí agora o que a gente precisa customizar, basicamente, é aqui,
+
+84
+00:16:33.000 --> 00:16:48.000
+a gente não vai retornar mais um jwtAuthenticationToken, a gente vai retornar um CodeFlixAuthentication, Authorities aqui não tem problema, a gente vai manter a diferença que a gente tá mudando a ordem aqui,
+
+85
+00:16:48.000 --> 00:17:12.000
+e basicamente esse principal, na verdade eu vou até continuar chamando ele de Struct Principal, porque de fato agora ele vai ser um principal, mas ele vai ser o CodeFlixUser, e a gente vai precisar basicamente chamar o CodeFlixUser.from,
+
+86
+00:17:13.000 --> 00:17:37.000
+e por fim o idpUserId aqui vai ser enviado para o PrivateFinalAccountID, tanto faz né, Gator ou Repositories, vamos trabalhar aqui com o Gator mesmo, e a gente vai ter que usar um método extra desse cara,
+
+87
+00:17:38.000 --> 00:17:56.000
+que é AccountOfIdpUserId, então UserId aqui, acho que nem tá tratando como idp né, tá só como UserId,
+
+88
+00:17:56.000 --> 00:18:18.000
+e aí, a gente vai basicamente, na verdade, AccountIdOfUserId, esse cara aí na verdade retorna um Optional de Account,
+
+89
+00:18:18.000 --> 00:18:40.000
+e aí, ou else get, deixa eu só ver se tem aqui, talvez o OR seja mais interessante pra gente, porque daí a gente faz um map do UserId,
+
+90
+00:18:40.000 --> 00:19:02.000
+aí, opa, um map do ApplyOptionalAccount, map acc.userid aqui, .value, or else throw,
+
+91
+00:19:02.000 --> 00:19:22.000
+ou seja, estamos tentando resolver a informação do AccountId aqui, from idpUser, e a gente tá na verdade passando uma função aqui, esse cara a gente até pode facilitar tá,
+
+92
+00:19:22.000 --> 00:19:48.000
+a gente pode até criar aqui uma interface chamada, vou colocar mais um nome melhor, AccountFromUserIdResolver,
+
+93
+00:19:49.000 --> 00:20:06.000
+e aí ele basicamente estende disso aqui, aí a gente recebe esse cara, só pra facilitar aqui a nomenclatura né, AccountResolver, deixa mais curto aqui,
+
+94
+00:20:06.000 --> 00:20:19.000
+e aí a gente vai mapear pra esse cara, se não ele vai lançar uma exceção, e tudo vai continuar funcionando aqui perfeitamente, então, voltando lá para o nosso carinha aqui,
+
+95
+00:20:19.000 --> 00:20:39.000
+em CompatibilityStack, User, ah tá, é que demanda o UserId aqui, não tem problema, a gente pode simplesmente só adequar esse cara, que ele vai receber um UserId, e aqui a gente precisa um NewUserId, bacana, show de bola.
+
+96
+00:20:39.000 --> 00:20:54.000
+Então, com isso, a gente já tem um novo esquema de converter aqui, já estamos devolvendo o nosso CodeFlix Authentication, e agora a autenticação é esse nosso AbstractToken aqui,
+
+97
+00:20:54.000 --> 00:21:17.000
+então, isso tudo que a gente fez foi só uma parte, foi só pra resolver a autenticação, customizar a autenticação com as informações do usuário logado, ou seja, se não tiver, vamos lá no CodeFlix User,
+
+98
+00:21:17.000 --> 00:21:40.000
+se não tiver o AccountId, e na verdade é com underline, se não tiver o AccountId, se não tiver esse AccountId, a gente vai resolver buscando do usuário logado,
+
+99
+00:21:40.000 --> 00:22:04.000
+se já tiver no Claim, deu bom, tá ótimo, se não, a gente vai buscar, e aí vamos lançar no Exception, por padrão ele lança só no SearchElement, então não é interessante, a gente pode lançar um New, deixa eu ver se até o próprio Spring tem ForbiddenException, não,
+
+100
+00:22:04.000 --> 00:22:27.000
+então vamos criar um ForbiddenException aqui, que depois a gente até pode reutilizar esse ForbiddenException, vou pegar esse NotFoundException, vou copiar e vou criar o ForbiddenException aqui, ele estende do Nostack3, ele não estende do InternalError,
+
+101
+00:22:27.000 --> 00:22:50.000
+e aí a gente vai utilizar ele aqui, então ForbiddenException.if could not resolve account from user, e claro, como a gente adicionou essa complexidade aqui, a gente tem que também no GlobalExceptionRender, e criar um render customizado aqui,
+
+102
+00:22:50.000 --> 00:23:14.000
+PublicResponseEntity, de alguma coisa, HandleForbiddenException, Forbidden aqui, a gente vai receber esse cara, a gente precisa do ExceptionHandler aqui, recebendo essa classe, e vamos retornar basicamente, status, http status.
+
+103
+00:23:14.000 --> 00:23:38.000
+Vamos invadir um Authorizer, HandleForbidden e vamos mudar para um Authorizer, e aí NewError, Certifices, que é o do Domain Validation, Authentication, e aí usar o GetMessage aqui, esse Forbidden vamos mudar, não gostei do Forbidden, vamos utilizar o...
+
+104
+00:23:38.000 --> 00:24:07.000
+Não, na verdade é Forbidden mesmo, perdão, porque ele foi autorizado, ele só não está dando match, é isso, ele está autorizado, só não está dando match, então ele foi bloqueado para o recurso, beleza, é isso, deixa eu ver o que mais que falta, tá, então resolvemos a parte da autenticação,
+
+105
+00:24:08.000 --> 00:24:28.000
+que é o que falta basicamente, então o que falta é a gente resolver o principal aqui, a gente sabe que o nosso principal agora é o CodeFlixAuthentication, então a gente pode colocar aqui, CodeFlixAuthentication, e tem uma notation que é AuthenticationPrincipal,
+
+106
+00:24:28.000 --> 00:24:56.000
+que é justamente obter o usuário logado a partir do principal, então se a gente só mudar esse cara aqui em cima, AuthenticationPrincipal, aqui a gente não precisa nem dar notation, principal,
+
+107
+00:24:56.000 --> 00:25:24.000
+aqui a gente consegue agora, por exemplo, pegar o... aqui na verdade a gente vai ter o principal, mas ele, na verdade o nosso AuthenticationPrincipal nem é esse cara, é esse cara aqui, esse cara aqui, aquele ali é o Authentication, o principal é esse de baixo aqui,
+
+108
+00:25:24.000 --> 00:25:44.000
+e agora sim a gente tem o principal e a gente tem o AccountID, vou colocar um breakpoint aqui e vamos lá, na verdade falta uma última ponta que é ajustar o nosso próprio teste, SubscriptionRestAPI, aqui no admin a gente está colocando esse AccountID123,
+
+109
+00:25:44.000 --> 00:26:12.000
+o que a gente tem que fazer na verdade é converter esse cara aqui para a underline e receber por parâmetro, então string AccountID e utilizar aqui esse cara, e aí pra não quebrar os outros testes que utilizam, a gente pode criar até um vazio aqui e chamar o admin passando 123,
+
+110
+00:26:12.000 --> 00:26:35.000
+e aí no teste que a gente quiser customizar a gente passa aqui, por exemplo, o ExpectedAccountID, e vamos rodar então com o nosso modo debug, faltou aqui esse cara, basicamente a gente agora precisa fazer o tracking por AccountID,
+
+111
+00:26:35.000 --> 00:26:59.000
+então UserIDIndex, por exemplo, então AccountOfNullable, isso, UserDBindex.get, User.value, e aí aqui a gente precisa colocar no UserIndex, UserIDValue, show de bola.
+
+112
+00:27:00.000 --> 00:27:23.000
+Então, rodando o nosso teste, e opa, falhou, deixa eu ver, erro CreateBindJWTAnsatisfyingAccountGateway, claro, porque agora a gente adicionou uma camada de complexidade na nossa autenticação,
+
+113
+00:27:23.000 --> 00:27:51.000
+aqui a gente, aqui não, aqui a gente está trazendo o SecurityConfig, e vamos ser obrigados a trazer também, já que a gente está fazendo um teste de security, né, a trazer também o AccountMemoryRepository, então bora lá.
+
+114
+00:27:54.000 --> 00:28:16.000
+Opa, vamos ver, porque o principal está nulo, no pointer exception, então vou fazer o seguinte, deixa eu ver se ele caiu certinho aqui,
+
+115
+00:28:17.000 --> 00:28:32.000
+e aí também vou ver, vou pôr o breakpoint aqui, e vamos ver o que ele está resolvendo de principal, ele está falando que está nulo, né, caiu aqui,
+
+116
+00:28:32.000 --> 00:28:53.000
+pera aí, mas caiu aqui e não caiu lá no nosso, não caiu no nosso converter, hein, deixa eu só ver o porquê que não caiu no nosso converter,
+
+117
+00:28:53.000 --> 00:29:13.000
+ah tá, como a gente está usando a autenticação, essa autenticação customizada aqui, Admin, e a gente está usando um JWT aqui nele, ele deixa de funcionar o nosso cara, acabou, e a gente modificou,
+
+118
+00:29:13.000 --> 00:29:28.000
+o que a gente pode fazer na verdade é o seguinte, a gente pode modificar esse cara para, na verdade ele retorna um RequestProcessor aqui né, já começa simplificando dessa forma,
+
+119
+00:29:28.000 --> 00:29:49.000
+só que o que a gente vai utilizar é o SecurityRequestMockMvcRequestPostProcessor, utilizando a autentication, e aí já devolvemos o CodeFlixAuthentication aqui, que recebe JWT, CodeFlixUser e Authorities,
+
+120
+00:29:50.000 --> 00:30:12.000
+então aí a gente pode buildar esses caras aqui, então a new JWT, o JWT deixa eu ver se a gente consegue, é, consegue né, deixa eu ver como é que está sendo feito aqui, hum, tá, então a gente consegue fazer dessa forma, do mesmo jeito,
+
+121
+00:30:13.000 --> 00:30:31.000
+já que no fim a gente acabou ficando acoplado ao JWT, poxa, talvez, vou fazer o seguinte, eu vou até tirar a dependência do JWT aqui, a gente, a gente vai precisar, a gente vai precisar dar no credentials né, porque ele no fim ainda é um JWT token, ok, vou fazer o seguinte,
+
+122
+00:30:31.000 --> 00:30:57.000
+vamos fazer aqui, a gente não tem esse cara, a gente vai pegar esse cara e vai utilizar aqui, na verdade ó, Builder, New CodeFlixUser, que ele recebe o nome né, então ó, Name, BestUser,
+
+123
+00:30:57.000 --> 00:31:21.000
+ele recebe o IDPID né, então, sei lá, que cloak123, e ele recebe o AccountID, e aí por fim é uma lista de Authorities que a gente pode colocar isso aqui, e é isso,
+
+124
+00:31:21.000 --> 00:31:35.000
+e a gente dá um return nesse cara aqui, então a gente tá, é, criando um CodeFlixAuthentication e devolvendo aqui pra ele, vamos fazer o teste agora ó, vou rodar com o modo debug ali,
+
+125
+00:31:35.000 --> 00:32:01.000
+esse cara aqui a gente não precisa mais, ó, caiu aqui, agora a gente tem o principal certinho aqui, pegando o nosso AccountID que a gente passou pra ele, então agora a gente tá funcionando corretamente, e até, vamos ver se dá certo, é, subir a aplicação, a gente tem algum acoplamento pra subir a aplicação?
+
+126
+00:32:01.000 --> 00:32:20.000
+vamos ver ó, rodar com o modo debug, agora eu não lembro, se vai ter alguma coisa, bom, estartou, se a gente chamar ó, aqui tem o signup né, a gente chegou a testar o signup? agora eu não lembro se a gente chegou a testar o signup, mas não vou nem chamar o signup,
+
+127
+00:32:20.000 --> 00:32:39.000
+então vamos chamar esse local roxo, 2.8080, barra API, barra Subscriptions, que é justamente esse nosso controller aqui ó, SubscriptionController, vamos ver certinho a REST API, Subscription, é isso, e aí ele recebe aqui o PlanID,
+
+128
+00:32:50.000 --> 00:33:13.000
+e a gente precisa logar né, pegar um usuário, vou logar com o fulaninho, e vou mandar aqui nas, no Authorization, Bitter, e esse cara, vamos ver, ó, vai cair no nosso esquema de autenticação, a gente tem o JWT ali,
+
+129
+00:33:13.000 --> 00:33:37.000
+vamos ler o usuário, ele é o Resolver, a gente tem o DPUser, tem o nosso JWT, o nosso JWT no caso, ele tem o AccountID ó, tem o AccountID aqui, então no fim ele não vai cair aqui nesse nosso Resolver né, porque ele já tem o AccountID ali,
+
+130
+00:33:37.000 --> 00:33:51.000
+e aí se eu colocar um Breakpoint aqui por exemplo, ele vai ter o nosso User com todas as informações, tá vendo ó, que bacana, Name fulaninho, fulaninho, isso eu achei engraçado tá, o nome é esse mesmo?
+
+131
+00:33:51.000 --> 00:34:15.000
+ClaimsGivenName, Name fulaninho, fulaninho, é isso mesmo, beleza, então ó, ele, setSecurityHolder, ah é porque tá no modo Debug né, mas por isso, só que ele vai dar, talvez um Forbidden, the request was legal, deu um Forbidden, por que que deu um Forbidden?
+
+132
+00:34:15.000 --> 00:34:41.000
+Vamos ver aqui só, cadê o nosso Subscription, REST, resolveu o principal como CodeFlixUser, que que ele deu o Forbidden aqui? AuthenticatedToken, setSecurityContextHolder,
+
+133
+00:34:41.000 --> 00:35:09.000
+alguma coisa ele não deixou avançar em, a ver, é claro não deixou avançar por que ele não tem a role SubscriptionAdmin, que a gente tá demandando aqui, AnyRequestSubscriptionAdmin, na verdade esse cara não precisa ter essa role né, AnyRequestAuthenticated,
+
+134
+00:35:09.000 --> 00:35:38.000
+então ó, deixa eu até rodar de novo a aplicação, por que na verdade ele não precisa ter essa role de SubscriptionAdmin, ele só precisa, tá ok, beleza, getNotAllowed, se a gente fizer um post, aí agora sim tá funcionando, ele caiu aqui, a gente tem o nosso querido principal com todas as informações, bonitinho, agora só vai retornar erro por que de fato a gente não tem informação no banco persistida né, mas beleza, então é isso, né, espero que vocês tenham gostado,
+
+135
+00:35:39.000 --> 00:36:05.000
+eu sei que teve bastante coisa né, foi uma aula bem extensa, a gente teve que customizar o Spring Security, modificamos o teste pra ficar compliance com a nova configuração de segurança e também, essa aqui a gente já pode deletar né, e também criamos um método novo de fallback
+
+136
+00:36:05.000 --> 00:36:32.000
+pra descobrir a informação do usuário com base no UserID né, a gente teve que criar esse carinha aqui, acabou complicando um pouquinho os testes etc, mas tá funcionando, tá customizado, tá bem bacana de utilizar agora, e aí fica pendente pra próxima aula é fazer esse sync automático de colocar o AccountID lá no JWT
+
+137
+00:36:32.000 --> 00:36:54.000
+como o meu usuário já tinha, o que precisa ser feito basicamente é, vem aqui no Keycloak, dentro do seu ClientScopes, vem no Profile, que é o ClientScopes que todos eles tem, dentro de Mappers, a gente vai criar um novo Mapper by Configuration
+
+138
+00:36:54.000 --> 00:37:23.000
+chamado de UserAttribute, Mapper é CustomUserAttributeToClaim, e aí você vai colocar o nome aqui do Mapper, então o nome do Mapper normalmente é o Atribute, então AccountID, UserAttribute, AccountID que é o CustomAtribute que vai ter dentro do usuário, no TokenClaimName, AccountID também, do tipo String, adiciona o ID token, adiciona o AccessToken, adiciona o UserInfo e dá um Save
+
+139
+00:37:24.000 --> 00:37:47.000
+e agora ele vai tá aqui o AccountID, eu já tinha criado um aqui ó, que inclusive, esse cara eu posso até deletar, pra não ficar duplicado, e aí dentro do seu usuário, como aqui por exemplo o John Doe, dentro de Attributes, eu vou colocar esse novo Attribute chamado AccountID, do tipo John123 por exemplo, e vou dar um Save
+
+140
+00:37:47.000 --> 00:38:16.000
+e aí se a gente for logar com esse usuário, aqui ó, John Doe, a gente vai ter já o nosso novo AccountID aqui, John123, porque a gente adicionou esse CustomParam, e aí fica pendente só a gente criar junto o mecanismo de depois que a conta do usuário for criada, fazer o Patch, o Update do AccountID lá no IdentityProvider
+
+141
+00:38:17.000 --> 00:38:39.000
+e talvez na verdade até customizar antes, talvez identificar já lá no SignUp por exemplo, dentro do SignUp, Mediator, colocar aqui talvez o Gateway de User, de Account na verdade, pegar o NextID, passar o NextID pro IDP User e passar o NextID pro CreateAccount também
+
+142
+00:38:39.000 --> 00:38:55.000
+que assim a gente não tem muita quebra de contato e vai funcionar do mesmo jeito, ao invés de adicionar mais uma complexidade, EventDriven etc, assim funciona de maneira interessante, beleza?
+
+143
+00:38:55.000 --> 00:39:07.000
+Então é isso, espero que vocês tenham gostado, vejam essa aula várias e várias vezes pra ficar bem na cabeça de vocês e qualquer coisa me perguntem, estou aqui pra ajudar, até já!
+

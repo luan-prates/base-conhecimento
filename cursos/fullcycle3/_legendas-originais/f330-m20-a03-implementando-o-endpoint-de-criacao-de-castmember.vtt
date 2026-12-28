@@ -1,0 +1,246 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.200
+Olá, sejam todos muito bem-vindos a mais uma aula, e na aula de hoje a gente vai implementar
+
+2
+00:00:07.200 --> 00:00:13.280
+de fato o nosso método de createCastMember, então vamos finalizá-lo aqui, a gente fez
+
+3
+00:00:13.280 --> 00:00:19.360
+um TDD onde a gente estava quebrado porque não tinha ainda algumas coisas, então agora
+
+4
+00:00:19.360 --> 00:00:21.480
+a gente vai trabalhar nele.
+
+5
+00:00:21.480 --> 00:00:27.240
+Então, vamos vir até o CastMember aqui em cima, vamos seguir o mesmo padrão de models
+
+6
+00:00:27.240 --> 00:00:32.680
+aqui, então a gente vai criar um package chamado models, e a gente vai criar essa nova
+
+7
+00:00:32.680 --> 00:00:41.360
+record class, que é createCastMemberRequest, aqui a gente tem dois parâmetros, o nome
+
+8
+00:00:41.360 --> 00:00:49.200
+e o CastMemberType, que é o próprio type aqui.
+
+9
+00:00:49.200 --> 00:00:57.320
+No nosso controller, a gente vai falar que agora ele recebe esse createCastMemberRequest,
+
+10
+00:00:57.320 --> 00:01:09.480
+vamos corrigir lá na interface também, e é isso, e aí a gente retorna o que retornou
+
+11
+00:01:09.480 --> 00:01:11.560
+do nosso caso de uso.
+
+12
+00:01:11.560 --> 00:01:19.080
+Vamos injetar aqui o nosso caso de uso, então createCastMemberUseCase, vamos usar a
+
+13
+00:01:19.080 --> 00:01:25.520
+própria IDE para adicionar um construtor com esse parâmetro, e aqui a gente usa o
+
+14
+00:01:25.520 --> 00:01:31.000
+object requiresNoneNull para garantir que a injeção foi feita com sucesso.
+
+15
+00:01:31.000 --> 00:01:40.080
+Bom, vamos lá, o que a gente tem que fazer no nosso controller, vamos fazer basicamente
+
+16
+00:01:40.080 --> 00:01:45.240
+um destructuring do que veio na request para gerar um novo comando, passar para o caso
+
+17
+00:01:45.240 --> 00:01:47.240
+de uso, e então retornar.
+
+18
+00:01:47.240 --> 00:02:04.280
+Então vamos lá, createCastMemberCommand.if, input.name, input.type, finalvar a command.
+
+19
+00:02:04.280 --> 00:02:05.280
+Legal.
+
+20
+00:02:05.280 --> 00:02:14.960
+Agora, dis.createCastMemberUseCase com um comando, e esse cara, finalvar output, ele
+
+21
+00:02:15.040 --> 00:02:21.600
+vai gerar um retorno aqui, que a gente vai passar aqui para o nosso responsiente, .created
+
+22
+00:02:21.600 --> 00:02:42.880
+new uri barra castmembers mais output.id, que aqui é um create, e o body output aqui.
+
+23
+00:02:42.880 --> 00:02:45.080
+Bonito e bacana.
+
+24
+00:02:45.080 --> 00:02:54.840
+Bom, simples assim, vamos agora importar esse cara, beleza, ele parou de quebrar, vamos
+
+25
+00:02:54.840 --> 00:03:06.280
+rodar o nosso teste, vou rodar aqui com debug, para a gente ver que está indo aqui bonitinho,
+
+26
+00:03:06.280 --> 00:03:15.720
+e garantir que, opa, failed to load application context, vamos ver aqui o que está acontecendo.
+
+27
+00:03:15.720 --> 00:03:22.440
+Ah, perfeito, galera, o que está acontecendo?
+
+28
+00:03:22.440 --> 00:03:29.240
+Lembra nas aulas anteriores, quando a gente criou os casos de uso aqui do CastMember,
+
+29
+00:03:29.240 --> 00:03:40.120
+eu ensinei para vocês o lance do SealedClass, então, o SealedClass, ele, como eu expliquei
+
+30
+00:03:40.120 --> 00:03:46.320
+para vocês, ele controla quem vai poder estender essa classe, e a gente só está permitindo
+
+31
+00:03:46.320 --> 00:03:55.280
+aqui o default createCastMemberUseCase, então, a gente não consegue, na verdade, o moquito,
+
+32
+00:03:55.280 --> 00:04:00.520
+ele não vai conseguir gerar uma instância moque desse cara, porque a gente só está
+
+33
+00:04:00.520 --> 00:04:09.640
+permitindo o default createCastMemberUseCase, então, aqui tem uma jogada, a gente não
+
+34
+00:04:09.640 --> 00:04:24.420
+vai conseguir mocar o nosso querido createCastMemberUseCase, justamente porque ele não pode ser estendido
+
+35
+00:04:24.420 --> 00:04:27.740
+para quem quiser, porque a gente colocou o SealedClass.
+
+36
+00:04:27.740 --> 00:04:29.700
+O que a gente pode fazer aqui?
+
+37
+00:04:29.700 --> 00:04:36.700
+Primeiro, a gente poderia remover o SealedClass daqui, ou então, a gente poderia, no default
+
+38
+00:04:36.700 --> 00:04:40.900
+createCastMemberUseCase, que é o que a gente quer simular, a gente poderia, ao invés de
+
+39
+00:04:40.900 --> 00:04:48.020
+utilizar o final, a gente poderia usar o nonSealed, é claro, é tudo uma questão de semântica,
+
+40
+00:04:48.020 --> 00:04:54.380
+o nonSealed vai fazer com que o default createCastMemberUseCase possa ser estendido por qualquer pessoa.
+
+41
+00:04:55.100 --> 00:05:01.940
+E aí, acaba meio que quebrando o controle que a gente quis impor aqui no createCastMemberUseCase,
+
+42
+00:05:01.940 --> 00:05:08.300
+ele acaba que não faz tanto sentido assim, mas, do ponto de vista educacional, esse cara
+
+43
+00:05:08.300 --> 00:05:15.460
+vai fazer sentido, então, a gente vai mocar aqui, o moquebin vai ser para o default createCastMemberUseCase,
+
+44
+00:05:15.460 --> 00:05:21.340
+porque ele é nonSealed, então, o moquito vai conseguir gerar uma instância moque desse
+
+45
+00:05:21.340 --> 00:05:29.900
+cara, e aqui no createCastMemberUseCase, ele vai continuar ainda bloqueado, só permitindo
+
+46
+00:05:29.900 --> 00:05:30.900
+esse cara.
+
+47
+00:05:30.900 --> 00:05:31.900
+Beleza?
+
+48
+00:05:31.900 --> 00:05:40.220
+Então, apenas do ponto de vista aqui do nosso teste, a gente vai conseguir testar esse nosso
+
+49
+00:05:40.220 --> 00:05:46.020
+caso de uso, mocando direto a implementação, e não mais mocando a interface, como a gente
+
+50
+00:05:46.020 --> 00:05:47.020
+tinha fazendo.
+
+51
+00:05:47.020 --> 00:05:53.620
+Deixa eu só ver o que ele reclamou aqui, ah tá, tem que fazer isso para todos, então,
+
+52
+00:05:53.620 --> 00:06:06.260
+já vamos corrigir aqui, o default também, nonSealed, e aí, default, deleteCastMember,
+
+53
+00:06:06.260 --> 00:06:28.660
+default, e aí, já vamos fazer ele nonSealed, default aqui, nonSealed, e default aqui, nonSealed.
+
+54
+00:06:28.660 --> 00:06:29.660
+Beleza.
+
+55
+00:06:30.660 --> 00:06:33.660
+Então, agora vai, vou dar aqui como debug.
+
+56
+00:06:49.660 --> 00:06:50.660
+Excelente.
+
+57
+00:06:50.660 --> 00:06:56.500
+Então, agora já tá, o teste já tá executando com sucesso, já estamos vendo aqui que a
+
+58
+00:06:56.500 --> 00:07:05.620
+gente já recebeu os dados, agora a gente, é o dado correto, todos os testes passaram
+
+59
+00:07:05.620 --> 00:07:15.380
+com sucesso, e é isso, né, então a gente já testou o nosso, o nosso primeiro metodozinho
+
+60
+00:07:15.380 --> 00:07:21.540
+aqui, que é o metodozinho de criar um Cast Member.
+
+61
+00:07:21.540 --> 00:07:25.660
+Espero que vocês tenham gostado, vejo vocês na próxima aula.
+

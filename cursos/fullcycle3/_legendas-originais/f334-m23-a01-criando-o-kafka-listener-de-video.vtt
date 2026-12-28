@@ -1,0 +1,534 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.780
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:05.140 --> 00:00:12.520
+E bom, na aula de hoje a gente vai fazer o CDC, o Kafka Listener do CDC de vídeo.
+
+3
+00:00:13.020 --> 00:00:16.840
+E também já fazer os testes se der tempo.
+
+4
+00:00:17.000 --> 00:00:18.060
+Então, bora lá.
+
+5
+00:00:18.940 --> 00:00:23.540
+Vamos começar aqui mexendo no Application YAML.
+
+6
+00:00:23.700 --> 00:00:25.760
+Vamos fazer a configuração do Kafka primeiro.
+
+7
+00:00:25.760 --> 00:00:31.180
+Então a gente tem aqui o dos gêneros, vamos duplicar e colar aqui para ter o do
+
+8
+00:00:31.180 --> 00:00:49.760
+vídeos. Offset earliest, concurrency 1, Kafka Distance Generous, que aqui é vídeos, a gente vai ouvir aqui o tópico de vídeos, catálogo service, maxattempts
+
+9
+00:00:49.760 --> 00:00:54.120
+4. Show de bola, deixa eu verificar se tem mais algum lugar aqui que a gente precisa
+
+10
+00:00:54.120 --> 00:01:07.000
+mexer, mas eu acho que é isso mesmo. Beleza, aqui também nada de mudanças, né? Não, é isso mesmo. Então, show de bola.
+
+11
+00:01:08.680 --> 00:01:15.680
+Agora a gente vai lá no main, vamos no Kafka, a gente tem três, vamos criar mais um aqui,
+
+12
+00:01:16.400 --> 00:01:23.400
+vou copiar e colar o de genre e vou chamar de video, video, video. Genre event, a gente
+
+13
+00:01:22.000 --> 00:01:23.760
+vídeo vídeo
+
+14
+00:01:23.760 --> 00:01:24.980
+é
+
+15
+00:01:24.980 --> 00:01:26.940
+genre event
+
+16
+00:01:26.940 --> 00:01:30.560
+a gente vai ter a mesma coisa mas
+
+17
+00:01:30.560 --> 00:01:37.060
+aqui pra vídeo então deixa eu fazer um copy desse cara aqui no models
+
+18
+00:01:37.060 --> 00:01:39.080
+vídeo
+
+19
+00:01:39.080 --> 00:01:40.640
+event
+
+20
+00:01:40.640 --> 00:01:42.600
+id beleza
+
+21
+00:01:42.600 --> 00:01:51.760
+deixa eu substituir aqui por vídeo event e aqui vai ser vídeo message type
+
+22
+00:01:51.760 --> 00:02:02.260
+bom vamos lá onde é genre client na verdade é vídeo client aqui a mesma coisa vídeo client
+
+23
+00:02:02.260 --> 00:02:05.440
+eu vou mudar o parametro também para video client.
+
+24
+00:02:05.440 --> 00:02:12.620
+Onde é save genre é na verdade save video use case, e aqui eu vou mudar para save video
+
+25
+00:02:12.620 --> 00:02:17.600
+use case e também vou mexer no parametro ali.
+
+26
+00:02:17.600 --> 00:02:28.000
+E onde é o delete genre é delete video use case é... não
+
+27
+00:02:28.000 --> 00:02:32.000
+cancela, cancela
+
+28
+00:02:32.000 --> 00:02:36.000
+quero só mudar isso aqui, deixa eu até dar um ctrl z pra garantir que ele
+
+29
+00:02:36.000 --> 00:02:40.000
+ah, olha, já ia dar ruim ali, já ia mudar
+
+30
+00:02:40.000 --> 00:02:44.000
+eu não quero mudar, eu quero só delete
+
+31
+00:02:44.000 --> 00:02:46.280
+video use case, boa, agora sim
+
+32
+00:02:46.280 --> 00:02:47.340
+e é esse aqui
+
+33
+00:02:47.340 --> 00:02:50.680
+delete video use case
+
+34
+00:02:50.680 --> 00:02:52.180
+e também posso mudar aqui
+
+35
+00:02:52.180 --> 00:02:54.000
+o parâmetro, então
+
+36
+00:02:54.000 --> 00:02:55.600
+beleza, adequado
+
+37
+00:02:55.600 --> 00:02:57.860
+cá fica a lista, cá fica
+
+38
+00:02:57.860 --> 00:02:59.520
+consumers, aqui
+
+39
+00:02:59.520 --> 00:03:02.000
+tudo vai virar
+
+40
+00:03:02.960 --> 00:03:04.200
+videos
+
+41
+00:03:04.200 --> 00:03:12.120
+e aqui também vídeos topic strategy vai continuar a mesma coisa
+
+42
+00:03:12.120 --> 00:03:17.880
+receiveMessage a mesma coisa vai converter a mensagem que está vindo para vídeo
+
+43
+00:03:17.880 --> 00:03:32.960
+message payload operation e se for deleteVideoInput, se não a gente vai buscar o videoOfId, vamos gerar um saveVideoInput,
+
+44
+00:03:32.960 --> 00:03:35.760
+cadê o video input?
+
+45
+00:03:35.760 --> 00:03:45.460
+Está aqui embaixo, e ele é bem grande na verdade, então eu vou converter isso aqui para uma lambda function
+
+46
+00:03:45.460 --> 00:03:59.240
+to video to useCaseInput
+
+47
+00:03:59.240 --> 00:04:03.860
+só que eu vou fazer assim, diz ao invés dessa maneira
+
+48
+00:04:03.860 --> 00:04:08.400
+porque daí eu consigo receber o vídeo
+
+49
+00:04:08.400 --> 00:04:16.200
+DTO como parâmetro e retornar aqui esse cara e aí o function vai ser criado automaticamente,
+
+50
+00:04:16.200 --> 00:04:25.220
+show de bola, static DTO. DTO.id
+
+51
+00:04:25.220 --> 00:04:28.280
+e aqui tem um milhão de outras coisas
+
+52
+00:04:28.280 --> 00:04:30.840
+deixa eu ir lá no
+
+53
+00:04:30.840 --> 00:04:32.040
+teste
+
+54
+00:04:32.040 --> 00:04:34.040
+save video
+
+55
+00:04:34.040 --> 00:04:36.880
+use case
+
+56
+00:04:36.880 --> 00:04:39.100
+test, porque daqui com certeza
+
+57
+00:04:39.100 --> 00:04:40.540
+a gente deve conseguir pegar
+
+58
+00:04:40.540 --> 00:04:44.740
+deixa eu ver
+
+59
+00:04:44.740 --> 00:04:52.240
+aqui, acho que vai ser mais fácil vou pegar esses caras e vou colocar aqui
+
+60
+00:04:52.240 --> 00:05:09.240
+um quebra de linha e vou mudar isso aqui tudo para DTO, DTO, Year Launched, Categories IDs, Cast Members IDs e Gêneros IDs.
+
+61
+00:05:10.240 --> 00:05:29.240
+Categories, Cast Members, Gêneros, Created At, Updated At, Created At, Updated At, beleza, Rating, Launched, opa, Created At, Updated At, Rating, OpenPublished, beleza, isso tá certinho.
+
+62
+00:05:29.240 --> 00:05:36.560
+To useCase, deixa eu ver o que tá reclamando, ah tá, porque tá como estático aqui.
+
+63
+00:05:36.560 --> 00:05:45.340
+Beleza, é isso, então o listener é isso, né? Facinho.
+
+64
+00:05:49.420 --> 00:05:55.880
+Agora, vamos fazer o seguinte, vamos lá e vamos criar um teste para ele. Então, aqui dentro de Kafka, vou copiar o do gênero e vou só substituir para vídeo.
+
+65
+00:05:57.320 --> 00:06:01.900
+E aqui vai ser delete video use case.
+
+66
+00:06:03.600 --> 00:06:26.500
+Delete video use case. delete video use case, save video use case, save video use case, video e vídeo listener vídeo listener
+
+67
+00:06:26.500 --> 00:06:28.500
+aqui vai ser vídeos
+
+68
+00:06:28.500 --> 00:06:32.500
+e aqui é
+
+69
+00:06:32.500 --> 00:06:36.500
+opa, vídeo topics
+
+70
+00:06:36.500 --> 00:06:40.500
+show de bola, e o metadata, tá vendo porque é
+
+71
+00:06:40.500 --> 00:06:44.500
+muito bom quando você faz um teste de boa qualidade garantindo tudo
+
+72
+00:06:44.500 --> 00:06:47.000
+porque daí você até pode copiar e colar ele
+
+73
+00:06:47.000 --> 00:06:54.000
+vai ficar até mais fácil para as mudanças subsequentes, mas claro copiar e colar sempre tem seus motivos de preocupação
+
+74
+00:06:54.000 --> 00:07:07.600
+tem que saber o que está fazendo. Teste Video Topics, beleza, vai gerar esses vídeos, show de bola. Given an invalid response from handler, should we try until it goes to DLT?
+
+75
+00:07:08.500 --> 00:07:10.900
+Então, esses caras aqui são vídeos.
+
+76
+00:07:11.800 --> 00:07:29.240
+Aqui, categoria, categoria event, categorias, aulas, aulas event, delete, countdown countdown, nossa acho que isso aqui até passou em várias
+
+77
+00:07:29.240 --> 00:07:48.000
+dimension aqui, vídeos, system design, sd vou chamar de, não event system design ev
+
+78
+00:07:48.000 --> 00:07:52.000
+system design ev
+
+79
+00:07:52.000 --> 00:07:56.000
+aqui vai estourar, a gente vai ver garantia que passou aqui certinho
+
+80
+00:07:56.000 --> 00:08:00.000
+producer, video topics, espera um minuto, metadata, show de bola
+
+81
+00:08:00.000 --> 00:08:04.000
+given update operation when process goes ok
+
+82
+00:08:04.000 --> 00:08:05.600
+should end the operation.
+
+83
+00:08:05.600 --> 00:08:17.380
+Então, na verdade, até esse given and then está escrito de maneira meio equivocada,
+
+84
+00:08:17.380 --> 00:08:21.160
+porque o given na verdade é um statement daquilo que está o estado atual do sistema,
+
+85
+00:08:21.280 --> 00:08:21.920
+o pré-estado.
+
+86
+00:08:22.000 --> 00:08:24.000
+o estado atual do sistema ou pré-estado. Então, given
+
+87
+00:08:24.000 --> 00:08:26.000
+vídeo
+
+88
+00:08:26.000 --> 00:08:28.000
+given value vídeo
+
+89
+00:08:30.000 --> 00:08:32.000
+when
+
+90
+00:08:32.000 --> 00:08:34.000
+update operation
+
+91
+00:08:38.000 --> 00:08:40.000
+process goes ok
+
+92
+00:08:40.000 --> 00:08:42.000
+should
+
+93
+00:08:42.000 --> 00:08:44.000
+then
+
+94
+00:08:44.000 --> 00:08:48.000
+should end the operation beleza
+
+95
+00:08:48.000 --> 00:08:54.000
+vamos lá, videos, systems, ai não, vou pegar o mais fácil aqui, golang
+
+96
+00:08:54.000 --> 00:08:59.000
+golang, golang, golang ev
+
+97
+00:08:59.000 --> 00:09:02.000
+golang ev, golang ev
+
+98
+00:09:02.000 --> 00:09:10.500
+aqui vai ser golang e aqui vai ser save video use case.
+
+99
+00:09:10.500 --> 00:09:15.820
+Video DTO from goleng.
+
+100
+00:09:15.820 --> 00:09:18.240
+Esse cara não existe mas a gente pode criar aqui.
+
+101
+00:09:18.240 --> 00:09:28.760
+Opa pera aí, porque que tá? Ah, video event.
+
+102
+00:09:28.760 --> 00:09:33.340
+Esse cara aqui vai ser a partir de um video event.
+
+103
+00:09:33.340 --> 00:09:41.880
+Mas, na verdade, não é do video event, é a partir de um vídeo.
+
+104
+00:09:41.880 --> 00:09:46.240
+A partir de um vídeo. Beleza, agora sim. vídeo
+
+105
+00:09:46.240 --> 00:09:49.400
+beleza agora sim
+
+106
+00:09:49.400 --> 00:09:51.160
+e aí vídeo
+
+107
+00:09:51.160 --> 00:09:53.140
+e eu vou até pegar lá do
+
+108
+00:09:53.140 --> 00:09:54.760
+nosso querido
+
+109
+00:09:54.760 --> 00:09:57.500
+video listener
+
+110
+00:09:57.500 --> 00:09:59.000
+é isso aqui
+
+111
+00:09:59.000 --> 00:10:03.760
+eu vou colocar aqui
+
+112
+00:10:03.760 --> 00:10:10.100
+video detail return new video detail aqui. Video Detail, Return New, Video Detail, vou colocar esse cara aqui.
+
+113
+00:10:10.100 --> 00:10:28.000
+Boa, a diferença aqui é Launched Edge, Categories, Cast Members,Gêneros.vali
+
+114
+00:10:28.000 --> 00:10:45.000
+O duration aqui na verdade é description, lautedAt, rating, depois duration, Rating é o GetName
+
+115
+00:10:45.000 --> 00:10:54.000
+E esses caras aqui, a gente precisa de um diferente de NULL
+
+116
+00:10:54.000 --> 00:10:57.000
+dois pontos, NULL
+
+117
+00:10:57.000 --> 00:11:05.500
+MayProduceNewPointer, ah tá, esse cara não pode ser diferente de nulo.
+
+118
+00:11:05.500 --> 00:11:12.500
+CreatedJet também não vai ser diferente de nulo, também não vai ser diferente de
+
+119
+00:11:12.500 --> 00:12:26.000
+nulo, aqui o CreatedJet estão lá embaixo, vamos mover isso lá para baixo, agora sim beleza então vídeo off-id aqui também vídeo off-id goleng id e o save esperando equal reference de um save video use case passando tudo isso aqui basicamente a diferença aqui é launch edge, categories, cast members, gnews, esse ta invertido com getValue toString toString
+
+120
+00:12:26.000 --> 00:12:28.000
+ah tá
+
+121
+00:12:28.000 --> 00:12:30.000
+beleza, agora sim
+
+122
+00:12:30.000 --> 00:12:32.000
+show de bola
+
+123
+00:12:32.000 --> 00:12:34.000
+given createOperation
+
+124
+00:12:34.000 --> 00:12:36.000
+bom, createOperation
+
+125
+00:12:36.000 --> 00:12:38.000
+vai ser
+
+126
+00:12:38.000 --> 00:12:40.000
+basicamente a mesma coisa aqui
+
+127
+00:12:40.000 --> 00:12:42.000
+vou trazer
+
+128
+00:12:42.000 --> 00:12:44.000
+esses
+
+129
+00:12:44.000 --> 00:12:54.560
+aqui pra baixo também mudar ali só o create e a diferença é que
+
+130
+00:12:54.560 --> 00:14:34.680
+aqui é nulo, aqui é o before, no before é nulo, não tinha nada, aqui é goleng save video use case aqui video dto from goleng video of id goleng id e aqui save video use case show de bola então vou rodar E vamos ver se passa bonitão. Beleza, teste do retry, ele demora um pouquinho mesmo
+
+131
+00:14:34.680 --> 00:14:39.100
+E show de bola, então todos os testes passaram corretamente
+
+132
+00:14:39.100 --> 00:14:44.080
+Estamos a um passinho de terminar esse projeto
+
+133
+00:14:44.080 --> 00:14:47.860
+Show de bola, vejo vocês na próxima aula
+

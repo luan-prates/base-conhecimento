@@ -1,0 +1,198 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.440
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje vamos fazer o
+
+2
+00:00:05.440 --> 00:00:10.320
+teste integrado do caso de uso de atualizar um CastMember.
+
+3
+00:00:10.320 --> 00:00:16.760
+Então, bora lá! Assim como os outros, a gente vai começar criando uma pastinha
+
+4
+00:00:16.760 --> 00:00:25.040
+aqui chamada Update. Vamos até aqui em cima e copiar a classe de teste unitário.
+
+5
+00:00:25.760 --> 00:00:34.120
+Vou trazer aqui para baixo, mudar o sufixo para IT, Integration Test, vou remover
+
+6
+00:00:34.120 --> 00:00:39.800
+este cara e vou anotar aqui como Integration Test.
+
+7
+00:00:39.800 --> 00:00:46.960
+Legal, esse cara a gente vai injetar, vamos injetar o nosso caso de uso, vamos dar um
+
+8
+00:00:46.960 --> 00:00:53.440
+spybin na nossa interface para que o Spring injete a interface, injete a
+
+9
+00:00:53.440 --> 00:00:59.320
+implementação do Gateway juntamente, fazendo um spy do Mockito nela e vamos
+
+10
+00:00:59.320 --> 00:01:07.720
+também precisar do CastMemberRepository aqui, que ele vai nos ajudar a criar
+
+11
+00:01:07.720 --> 00:01:11.600
+alguns mocks e verificar algumas informações do banco de dados.
+
+12
+00:01:11.600 --> 00:01:18.880
+Beleza, então, Given a valid command, when calls looped, the CastMember should
+
+13
+00:01:18.920 --> 00:01:27.800
+return its identifier. Ok, então, vamos importar o fixture aqui, beleza, então a
+
+14
+00:01:27.800 --> 00:01:32.920
+gente criou um CastMember aqui, só que ele ainda não está persistido no banco,
+
+15
+00:01:32.920 --> 00:01:41.840
+então vamos persisti-lo, repository.saveandflush CastMember.a member.
+
+16
+00:01:41.840 --> 00:01:51.760
+Tá, então, beleza, criamos aqui um CastMember persistido no banco,
+
+17
+00:01:52.280 --> 00:01:57.320
+instanciamos o comando com os novos valores, né, então antes era Vindicial e
+
+18
+00:01:57.320 --> 00:02:02.600
+aí vai vir para um nome aleatório e antes era diretor vai se tornar ator.
+
+19
+00:02:02.600 --> 00:02:10.040
+Aqui não precisamos mais deste mock e este aqui também não precisamos mais.
+
+20
+00:02:10.160 --> 00:02:16.320
+Beleza, vamos executar aqui a chamada do useCase passando o nosso comando,
+
+21
+00:02:16.320 --> 00:02:22.280
+verificar, verificar, verificar o findByAd uma única vez, né, então aqui a gente pode
+
+22
+00:02:22.280 --> 00:02:29.880
+usar um N para garantir que foi uma única vez mesmo, e este cara aqui a gente não vai
+
+23
+00:02:29.880 --> 00:02:35.240
+precisar mais, ele vai ser um N também, mas a gente vai precisar sim dos assertions
+
+24
+00:02:35.400 --> 00:02:45.480
+dele, então vamos lá, vamos ir até o banco de dados, findById, expectedId.getValue.get
+
+25
+00:02:45.480 --> 00:03:02.280
+finalVar actualMember, só que na verdade, actualPersistedMember, era mais ou menos
+
+26
+00:03:02.360 --> 00:03:06.600
+esse padrão que a gente estava usando, então a partir deste actualPersistedMember a gente
+
+27
+00:03:06.600 --> 00:03:09.720
+vai fazer essas verificações aqui.
+
+28
+00:03:09.720 --> 00:03:13.640
+Então o id, vamos dar um bypass também, porque não precisa, a gente já está buscando
+
+29
+00:03:13.640 --> 00:03:24.640
+por id, vamos começar com o name, agora vamos para o type, gente, type, agora vamos para
+
+30
+00:03:24.640 --> 00:03:38.800
+o createdAt, então aMember, que é o membro atual que a gente criou lá em cima, getCreatedAt,
+
+31
+00:03:38.800 --> 00:04:00.800
+e agora vamos para o assertedTrue, getUpdatedAt is before actualPersisted.getUpdatedAt, ou
+
+32
+00:04:00.800 --> 00:04:07.440
+seja, depois que ele foi para o caso de uso, a gente espera que a data de atualização
+
+33
+00:04:07.520 --> 00:04:12.160
+não tenha sido alterada para uma data futura, beleza.
+
+34
+00:04:12.160 --> 00:04:17.040
+E aqui, neste update, a gente vai usar um simples N, para garantir que só foi chamado
+
+35
+00:04:17.040 --> 00:04:25.040
+uma única vez também o update, uma única vez o findById, excelente.
+
+36
+00:04:25.040 --> 00:04:33.360
+Bom, próximo cenário que a gente vai corrigir, given a, não né, uninvalidId, invalidName,
+
+37
+00:04:33.360 --> 00:04:43.280
+então, isso aqui a gente não precisa mais, esse mock a gente não precisa mais, aqui
+
+38
+00:04:43.280 --> 00:04:54.320
+a gente precisa de fato persistir este cara, então, aMember, beleza, vamos criar o comando,
+
+39
+00:04:54.320 --> 00:05:00.960
+vamos chamar, e aí vai retornar o erro aqui, e não vai ter chamado nenhuma única vez,
+
+40
+00:05:00.960 --> 00:05:13.120
+e o findById vai ter chamado uma única vez, ok, given, uninvalidType, whenCalledUpdate,
+
+41
+00:05:13.120 --> 00:05:23.680
+beleza, então aqui é a mesma coisa, então deixa eu trazer o saveAndFlush, beleza, a
+
+42
+00:05:23.680 --> 00:05:37.440
+gente não precisa mais mockar o find, N, e N aqui também, show de bola, given, uninvalidId,
+
+43
+00:05:37.440 --> 00:05:44.560
+whenCalledUpdateCastMember, shouldRowsNotFound, ah tá, então aqui é um cenário onde o
+
+44
+00:05:44.560 --> 00:05:48.800
+membro não foi persistido no banco, então não tem ninguém no banco, então ele vai
+
+45
+00:05:48.800 --> 00:05:52.160
+retornar int aqui, a gente também não precisa desse mock, porque a gente não tá persistindo
+
+46
+00:05:52.160 --> 00:06:01.600
+ninguém, e é isso aqui que a gente vai, excelente, bom, é isso, vamos rodar aqui a nossa classe
+
+47
+00:06:01.600 --> 00:06:27.120
+de teste, pra ver se tudo tá passando corretamente, queridinhos, queridinhos, legal, legal, legal,
+
+48
+00:06:27.120 --> 00:06:36.960
+então, todos os nossos testes passaram corretamente, podemos ver aqui as queries que foram executadas,
+
+49
+00:06:36.960 --> 00:06:44.000
+e show de bola, bom, é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

@@ -1,0 +1,386 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.360
+Bom pessoal, então bora falar um pouco mais sobre o nosso querido Kafka Connect,
+
+2
+00:00:06.360 --> 00:00:10.880
+como é que esse cara funciona, como que ele consegue nos ajudar no dia a dia
+
+3
+00:00:10.880 --> 00:00:16.000
+quando a gente está precisando principalmente integrar aplicações. Você
+
+4
+00:00:16.000 --> 00:00:20.080
+vai conseguir entender um pouco melhor como tudo isso funciona. Então vamos lá,
+
+5
+00:00:20.080 --> 00:00:25.600
+vamos falar um pouquinho sobre o Kafka Connect. Seguinte, o que é, afinal de
+
+6
+00:00:25.600 --> 00:00:31.320
+contas, o Kafka Connect? Vamos lá, o Kafka Connect, ele é um
+
+7
+00:00:31.320 --> 00:00:38.680
+componente gratuito e open source do Apache Kafka, que trabalha como um hub de
+
+8
+00:00:38.680 --> 00:00:45.360
+dados centralizados para integrações simples entre bancos de dados, key-value
+
+9
+00:00:45.360 --> 00:00:53.680
+source, search index e também file system. O que isso significa aqui pra gente?
+
+10
+00:00:53.680 --> 00:00:59.600
+Significa que muitas vezes a gente precisa integrar sistemas, e às vezes
+
+11
+00:00:59.600 --> 00:01:05.840
+essas integrações não são nem tão complexas, e pra nesses casos a gente tem
+
+12
+00:01:05.840 --> 00:01:10.920
+o Kafka Connect. O Kafka Connect funciona como um hub, como assim? Ele é um cara
+
+13
+00:01:10.920 --> 00:01:16.520
+centralizador, que ele consegue pegar dados de um lado e jogar dados para
+
+14
+00:01:16.520 --> 00:01:24.080
+outro lado. Lembrando pessoal, o Kafka Connect não é uma
+
+15
+00:01:24.080 --> 00:01:31.920
+ferramenta de ETL, ele não é uma ferramenta para integração de dados
+
+16
+00:01:31.920 --> 00:01:38.440
+mirabolantes, o Kafka Connect não é um Apache NiFi da vida, ele não tem
+
+17
+00:01:38.440 --> 00:01:45.400
+inclusive esse objetivo, mas o Kafka Connect, ele consegue utilizar o Kafka
+
+18
+00:01:45.400 --> 00:01:50.240
+de forma geral, para a gente conseguir jogar dados de um lado para o outro.
+
+19
+00:01:50.240 --> 00:01:55.840
+Isso aí nos ajuda demais, eu tenho amigos que trabalham com o Kafka
+
+20
+00:01:55.840 --> 00:02:02.680
+Connect já faz um tempo, em bancos e empresas dos mais diversos tipos, e o mais
+
+21
+00:02:02.680 --> 00:02:10.480
+bacana de tudo isso é o tempo e o esforço que esse camarada nos poupa,
+
+22
+00:02:10.480 --> 00:02:16.600
+porque realmente a utilização desse cara é algo bem simples mesmo.
+
+23
+00:02:16.600 --> 00:02:21.320
+Essa que é a pegada do Kafka Connect, estou deixando aí também pra
+
+24
+00:02:21.320 --> 00:02:27.520
+vocês darem uma olhada no próprio site da Confluent, tem a documentação
+
+25
+00:02:27.520 --> 00:02:33.520
+explicando mais sobre o Kafka Connect, e também no próprio site do Apache Kafka
+
+26
+00:02:33.520 --> 00:02:39.520
+você vai encontrar referências, grande parte da documentação é bem parecida.
+
+27
+00:02:39.520 --> 00:02:46.240
+Então vamos lá, agora o seguinte, qual é a dinâmica do Kafka Connect?
+
+28
+00:02:46.240 --> 00:02:51.680
+Como é que esse cara funciona afinal de contas, e como que ele pode nos ajudar e
+
+29
+00:02:51.680 --> 00:02:55.040
+parecer, entre aspas, que ele faz essa mágica?
+
+30
+00:02:55.040 --> 00:02:58.360
+A primeira coisa que a gente tem que entender quando a gente está
+
+31
+00:02:58.360 --> 00:03:05.400
+trabalhando com Kafka Connect, é que às vezes a gente tem o seguinte caso, vamos
+
+32
+00:03:05.400 --> 00:03:10.560
+imaginar o seguinte, vamos imaginar que eu tenho um CRM rodando ali com Salesforce,
+
+33
+00:03:10.560 --> 00:03:16.520
+e vamos imaginar que eu estou migrando, ou estou precisando dessas
+
+34
+00:03:16.520 --> 00:03:23.240
+informações desse CRM, para colocar em algum outro sistema meu, num banco de
+
+35
+00:03:23.240 --> 00:03:27.760
+dados que eu vou trabalhar com, sei lá, ciências de dados, ou num banco de dados
+
+36
+00:03:27.760 --> 00:03:32.800
+aonde eu vou utilizar para jogar para um outro CRM que eu estou fazendo uma
+
+37
+00:03:32.800 --> 00:03:37.480
+migração, ou para algum outro sistema, uma plataforma que eu estou trabalhando.
+
+38
+00:03:37.480 --> 00:03:40.720
+Vamos imaginar que eu tenho dados do Salesforce, e eu quero gravar num banco
+
+39
+00:03:40.720 --> 00:03:44.960
+mais sequer, então o que eu posso fazer no final das contas?
+
+40
+00:03:44.960 --> 00:03:54.840
+Eu posso conectar o Kafka Connect no Salesforce, pegar os dados do Salesforce
+
+41
+00:03:54.840 --> 00:04:00.560
+jogar para o Kafka, vai ficar gravado no entópico do Kafka, aí o que eu posso
+
+42
+00:04:00.560 --> 00:04:07.760
+fazer, eu posso pegar esse tópico do Kafka, e jogar essa informação no MySQL,
+
+43
+00:04:07.760 --> 00:04:14.600
+legal? E o mais bacana de tudo, é que eu não preciso programar nada, isso aí é o
+
+44
+00:04:14.600 --> 00:04:18.000
+mais bacana, vamos imaginar quanto tempo você não
+
+45
+00:04:18.000 --> 00:04:22.480
+gastaria para fazer uma integração desse tipo, ou mesmo uma integração, eu tenho
+
+46
+00:04:22.480 --> 00:04:26.640
+um dado no banco de dados MySQL, eu quero jogar no Mongo, quanto tempo você
+
+47
+00:04:26.720 --> 00:04:31.040
+demoraria para fazer isso? Dá um trabalhinho, não tem jeito, não dá pra
+
+48
+00:04:31.040 --> 00:04:37.680
+negar, mesmo nós sendo desenvolvedores, mesmo a gente, como eu posso dizer,
+
+49
+00:04:37.680 --> 00:04:42.920
+trabalhar bastante tempo nessa área ou não, tudo dá trabalho quando a gente vai
+
+50
+00:04:42.920 --> 00:04:48.000
+desenvolver, desde criar um pipeline de CI-ST, criar os testes, e eu não estou
+
+51
+00:04:48.000 --> 00:04:51.960
+falando nada disso em relação ao desenvolvimento, então perceba que
+
+52
+00:04:51.960 --> 00:04:56.400
+desenvolver sempre vai dar trabalho, sempre quando você puder evitar
+
+53
+00:04:56.400 --> 00:05:01.360
+desenvolver algo do zero, e utilizar alguma ferramenta que pode te ajudar, com
+
+54
+00:05:01.360 --> 00:05:05.080
+certeza isso vai ser bem-vindo em qualquer lugar que você for,
+
+55
+00:05:05.080 --> 00:05:09.600
+legal? Então como é que funciona a dinâmica do Kafka to Net? Vamos imaginar o
+
+56
+00:05:09.600 --> 00:05:14.840
+seguinte, eu tenho o Apache Kafka, e isso é o ponto principal, a gente já falou do
+
+57
+00:05:14.840 --> 00:05:19.680
+Apache Kafka, a gente entendeu a ideia dos tópicos, consumidor, produtor e tudo mais,
+
+58
+00:05:19.680 --> 00:05:26.280
+aí o que acontece? Eu tenho algo que eu vou chamar de Kafka Connect, e o Kafka
+
+59
+00:05:26.280 --> 00:05:32.200
+Connect, o que ele vai fazer? Ele vai ficar falando o tempo todo com o Kafka,
+
+60
+00:05:32.200 --> 00:05:38.760
+então todos os dados que o Kafka Connect for persistir, vai ser persistido ali no
+
+61
+00:05:38.760 --> 00:05:44.080
+Kafka, agora vamos imaginar o seguinte, eu tenho algo que eu vou chamar de
+
+62
+00:05:44.080 --> 00:05:50.520
+conectores, um connector, e esses conectores, eu posso ter diversos
+
+63
+00:05:50.520 --> 00:05:54.640
+conectores, de diversos tipos de conectores, e quando eu falo tipos, eu
+
+64
+00:05:54.640 --> 00:06:00.080
+posso ter conector com MySQL, com Mongo, eu posso ter conector com Elasticsearch,
+
+65
+00:06:00.080 --> 00:06:04.920
+eu posso ter conector com Salesforce, com sistema com AWS Lambda, eu posso ter
+
+66
+00:06:04.920 --> 00:06:09.240
+conector de tudo quanto é tipo de coisa, agora o grande ponto que a gente tem que
+
+67
+00:06:09.240 --> 00:06:15.400
+entender dessa ideia dos conectores, é o seguinte, eu tenho de um lado, conectores
+
+68
+00:06:15.400 --> 00:06:21.520
+focados em data source, o que isso significa? São conectores que pegam
+
+69
+00:06:21.520 --> 00:06:28.760
+dados de algum lugar e vão jogar para o Apache Kafka, então vamos imaginar que eu
+
+70
+00:06:28.760 --> 00:06:34.840
+tenho um conector do MySQL, então vou pegar dados do MySQL, através desse
+
+71
+00:06:34.840 --> 00:06:39.640
+conector, utilizando o Kafka Connect, e guardar no Kafka para mim, eu posso ter um
+
+72
+00:06:39.640 --> 00:06:44.000
+conector do MongoDB, eu posso ter um conector do Salesforce, como eu já falei
+
+73
+00:06:44.000 --> 00:06:47.160
+para vocês, então entenda que esse tipo de
+
+74
+00:06:47.160 --> 00:06:52.280
+conector, é um conector de source, é um conector de data source, ele vai pegar
+
+75
+00:06:52.280 --> 00:06:59.400
+dados de um lugar e vai jogar aqui para o Kafka, por outro lado, adivinha só, a gente
+
+76
+00:06:59.400 --> 00:07:03.640
+tem um outro tipo de conector, e esse tipo de conector a gente chama de
+
+77
+00:07:03.640 --> 00:07:12.880
+SYNC, basicamente o que o SYNC vai fazer, é pra onde a gente vai jogar essa
+
+78
+00:07:12.880 --> 00:07:19.120
+informação, pra onde que a gente vai dar vazão para essa informação,
+
+79
+00:07:19.120 --> 00:07:24.440
+então vamos imaginar que eu tenho ali um JDBC, vou imaginar que eu tenho um
+
+80
+00:07:24.440 --> 00:07:29.160
+Elasticsearch, vamos imaginar que eu tenho um AWS Lambda,
+
+81
+00:07:29.160 --> 00:07:34.520
+então o que acontece aqui pra mim, eu posso pegar o dado de uma MySQL, e pegar
+
+82
+00:07:34.520 --> 00:07:40.320
+cada informação dessa, e jogar para o AWS Lambda, ou eu posso pegar um dado do
+
+83
+00:07:40.320 --> 00:07:45.520
+Salesforce, mandar lá para o JDBC, e aí eu vou persistir, sei lá, em um banco de
+
+84
+00:07:45.520 --> 00:07:51.120
+dados, da forma como eu quiser, ou eu posso pegar o dado do MongoDB, e jogar
+
+85
+00:07:51.120 --> 00:07:56.040
+no Elasticsearch, ou eu posso pegar do MySQL e jogar para o AWS Lambda, ou posso jogar
+
+86
+00:07:56.080 --> 00:08:02.040
+para o JDBC, então o grande ponto é que não interessa como eu peguei
+
+87
+00:08:02.040 --> 00:08:07.640
+esses dados, mas eu consigo, através dos conectores, jogar esses dados para onde eu
+
+88
+00:08:07.640 --> 00:08:14.200
+quiser, porque esses dados, eles vão estar guardados num tópico do K, e o que o K
+
+89
+00:08:14.200 --> 00:08:19.720
+fica conectado, ele vai fazer, ele vai ficar pegando a todo momento esses dados,
+
+90
+00:08:19.720 --> 00:08:24.080
+ele vai ficar rodando uma tarefa, onde ele fica pegando o dado e jogando o K, aí ele
+
+91
+00:08:24.080 --> 00:08:28.600
+tem uma outra tarefa, que ele vai ficar pegando o dado K, e vai ficar jogando em
+
+92
+00:08:28.600 --> 00:08:35.080
+outro lugar. Então, essa que é a dinâmica básica de como que o K
+
+93
+00:08:35.080 --> 00:08:39.360
+Konect funciona. No próximo vídeo a gente vai entender um pouco melhor
+
+94
+00:08:39.360 --> 00:08:44.320
+como é que a anatomia de tudo isso, mas o grande ponto que você consiga entender
+
+95
+00:08:44.320 --> 00:08:52.640
+é o que o Konect faz. Se você entender isso, a coisa já vai começar a ficar um
+
+96
+00:08:52.640 --> 00:09:00.200
+pouco mais simples aí, em todo o caso. Maravilha? Então, até o nosso próximo vídeo!
+

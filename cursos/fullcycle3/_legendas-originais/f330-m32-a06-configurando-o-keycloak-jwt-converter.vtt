@@ -1,0 +1,574 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.040
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai
+
+2
+00:00:06.040 --> 00:00:11.920
+fazer, a gente vai terminar aqui a parte do Security Feature Chain e vamos fazer, na
+
+3
+00:00:11.920 --> 00:00:16.960
+verdade, a implementação do JWT Authentication Converter, porque, como eu
+
+4
+00:00:16.960 --> 00:00:22.640
+falei, cada servidor de autenticação e atualização ele tem um padrão de JWT,
+
+5
+00:00:22.640 --> 00:00:27.920
+o Qwok ele tem seu padrão, então a gente precisa fazer a parte da
+
+6
+00:00:27.920 --> 00:00:32.040
+conversão, para converter o que veio do Access Token, que foi convertido em
+
+7
+00:00:32.040 --> 00:00:38.560
+Claims e para o nosso usuário. Então vamos lá, o que a gente vai criar aqui?
+
+8
+00:00:38.560 --> 00:00:47.200
+Vou comentar esse cara, beleza, e aqui, se você entrar aqui nele, ele recebe um
+
+9
+00:00:47.200 --> 00:00:53.360
+converter disso aqui para isso aqui, então é isso que a gente vai criar e a
+
+10
+00:00:53.360 --> 00:01:05.680
+gente vai criar aqui embaixo, static class qwok-jwt-converter
+
+11
+00:01:05.680 --> 00:01:12.520
+implement isso aqui, e aí, na verdade, esse cara aqui não é um Abstract Token, ele
+
+12
+00:01:12.520 --> 00:01:17.320
+é, quer dizer, ele é só um Abstract Token, aí a gente vai apertar aqui o Alt
+
+13
+00:01:17.320 --> 00:01:30.720
+Enter, Implement Methods, perfeito, além disso, se você vier aqui no padrão, que é
+
+14
+00:01:30.720 --> 00:01:36.080
+esse aqui, vamos clicar nele, ele também tem outro cara que é para fazer a parte de
+
+15
+00:01:36.080 --> 00:01:42.920
+converter, de extrair do JWT o Collection Granted Authorities, daí ele tem uma
+
+16
+00:01:42.920 --> 00:01:49.280
+implementação aqui, padrão, que sabe ler apenas alguns Claims de Scope aqui,
+
+17
+00:01:49.280 --> 00:01:54.120
+então isso aqui a gente não vai usar, mas a gente vai usar isso aqui, essa
+
+18
+00:01:54.120 --> 00:01:58.440
+assinatura, a gente também vai fazer isso que é aparecido aqui embaixo, e vamos criar
+
+19
+00:01:58.440 --> 00:02:17.480
+uma outra classe, que é qwok-authorities-converter, que implementa isso aqui, Alt Enter, Implements,
+
+20
+00:02:17.480 --> 00:02:26.840
+show de bola, e aí, perfeito, vamos lá, então agora o que a gente vai fazer, a gente
+
+21
+00:02:26.840 --> 00:02:32.120
+vai começar a parte da conversão, ou seja, a gente tem aqui uma instância de JOTA, que
+
+22
+00:02:32.120 --> 00:02:37.440
+é, na verdade eu falo JWT, mas do inglês e na especificação eles falam que deveria
+
+23
+00:02:37.440 --> 00:02:45.720
+ser pronunciado JOTA, se fosse JOTA, então, aqui tem uma instância de JOTA, o JOTA é
+
+24
+00:02:45.720 --> 00:02:52.680
+basicamente composto por Readers, Claims, o Readers aqui é o cabeçalho, onde tem
+
+25
+00:02:52.680 --> 00:02:58.120
+informações de qual é o algoritmo, algumas informações extras, a gente vai ver já
+
+26
+00:02:58.120 --> 00:03:03.000
+já quando a gente chegar no nosso primeiro JWT, Claims, são os parâmetros que vão
+
+27
+00:03:03.000 --> 00:03:09.000
+ter dentro do body, então tem uma lista de Claims que são da especificação, e também
+
+28
+00:03:09.000 --> 00:03:16.160
+podem ter Claims customizados, e tem a parte da assinatura, que é pra saber se aquele
+
+29
+00:03:16.160 --> 00:03:21.240
+Access Token, se esse JOTA, ele foi de fato gerado por alguém de confiança, e não alguém
+
+30
+00:03:21.240 --> 00:03:28.400
+que meio que gerou, tentando roubar a seção de um usuário, então essas são as 3 partes
+
+31
+00:03:28.400 --> 00:03:29.400
+do JOTA.
+
+32
+00:03:29.400 --> 00:03:32.440
+Vamos lá, o que a gente vai fazer aqui então?
+
+33
+00:03:32.440 --> 00:03:37.880
+Vamos começar a parte da conversão, primeiro de tudo a gente vai colocar aqui um construtor,
+
+34
+00:03:37.880 --> 00:03:51.200
+então aqui ó, ALT INSERT, melhor, ALT ENTER, ALT INSERT CONSTRUCTOR, ele não vai ter nenhum
+
+35
+00:03:51.200 --> 00:03:59.160
+parâmetro, e a gente vai criar também um cara aqui ó, PRIVATE FINAL, KEY CLOAK AUTHORITIES
+
+36
+00:03:59.160 --> 00:04:14.680
+CONVERTER, e a gente vai instanciar ele aqui ó, igual ali, NEW KEY CLOAK AUTHORITIES CONVERTER,
+
+37
+00:04:14.680 --> 00:04:18.920
+a gente até poderia colocar esse cara por parâmetro aqui, e converter tudo aqui pra
+
+38
+00:04:18.920 --> 00:04:23.640
+BIM inclusive, mas como ele é simples demais, não vai fazer muito sentido a gente converter
+
+39
+00:04:23.640 --> 00:04:29.960
+ele pra BIM, beleza, então vamos aqui, vamos para a implementação de fato, o que a gente
+
+40
+00:04:29.960 --> 00:04:41.440
+vai fazer aqui ó, a gente vai fazer o seguinte, NEW JWT AUTHENTICATION TOKEN, essa classe
+
+41
+00:04:41.440 --> 00:04:48.120
+é uma classe que já vem com o nosso Spring Web Server, ele recebe 3 parâmetros, o JWT,
+
+42
+00:04:48.120 --> 00:04:54.600
+o JWT, as AUTHORITIES e o PRINCIPAL NAME, que é o nome do usuário né, vamos passar
+
+43
+00:04:54.600 --> 00:05:02.800
+aqui o primeiro, é o JWT, a gente vai criar um método chamado EXTRACT AUTHORITIES a partir
+
+44
+00:05:02.800 --> 00:05:12.360
+do JWT, e vamos criar um outro que é EXTRACT PRINCIPAL a partir do JWT também, então
+
+45
+00:05:12.360 --> 00:05:18.680
+vamos criar aqui o método EXTRACT AUTHORITIES, que ele vai devolver qualquer coisa que estende
+
+46
+00:05:18.680 --> 00:05:25.360
+aqui GRAND AUTHORITY, e é basicamente chamar o nosso AUTHORITIES CONVERTER, convert esse
+
+47
+00:05:25.360 --> 00:05:33.040
+cara, simples, e vamos criar aqui também o EXTRACT PRINCIPAL, que é basicamente chamar
+
+48
+00:05:33.040 --> 00:05:46.960
+jwt.getClaimAsString, e aí jwt.claimNames.sub, que é a parte do SUBJECT né, do assunto,
+
+49
+00:05:46.960 --> 00:05:57.360
+e normalmente é o PRINCIPAL, no KeyCloak o SUBJECT ele é o ID do cara, se eu não
+
+50
+00:05:57.360 --> 00:06:01.800
+me engano é o ID do cara, a gente precisa confirmar, mas eu acho que é o ID do cara.
+
+51
+00:06:01.800 --> 00:06:07.160
+Ok, então o nosso CONVERTER está criado, falta a parte de baixo ali, mas o nosso CONVERTER
+
+52
+00:06:07.160 --> 00:06:11.880
+em si está criado, a gente já pode colocar ele aqui, agora vamos fazer a parte de baixo
+
+53
+00:06:11.880 --> 00:06:16.320
+que aqui tem um pouquinho mais de lógica, e se você é um cara que domina o Java, você
+
+54
+00:06:16.320 --> 00:06:21.320
+vai tirar isso aqui de letra, se você tiver dificuldade, e se você for um Senior você
+
+55
+00:06:21.320 --> 00:06:27.680
+deveria tirar de letra, se você for um Pleno, um Pleno Médio, mais avançado, também deveria
+
+56
+00:06:27.680 --> 00:06:32.640
+tirar de letra, se não tirar de letra, me pinga lá no Instagram, arroba depois de sexta,
+
+57
+00:06:32.640 --> 00:06:36.600
+que daí eu ajudo vocês, a gente faz uns vídeos, ensino melhor pra vocês, mas vocês
+
+58
+00:06:36.600 --> 00:06:41.200
+deveriam estar tirando de letra isso aqui, então vamos lá, o que a gente vai fazer,
+
+59
+00:06:41.200 --> 00:06:58.440
+a gente vai extrair dois caras aqui, primeiro vamos fazer o seguinte, EXTRACT REALM ROLES
+
+60
+00:06:58.440 --> 00:07:11.920
+do JOTA, e aí a gente depois vai EXTRACT RESEARCH ROLES, vai criar os dois métodos
+
+61
+00:07:11.920 --> 00:07:22.440
+aqui, por quê? Porque o JOTA, do que coloca, ele tem essa divisão, de roles globais e
+
+62
+00:07:22.440 --> 00:07:27.520
+roles por usuários, por resources, então tem essas divisões, a gente no caso vai usar
+
+63
+00:07:27.520 --> 00:07:32.600
+mais essas globais, mas eu vou já mostrar a implementação pra vocês também, esse
+
+64
+00:07:32.600 --> 00:07:46.440
+cara ele vai retornar um string, vai retornar um string de string aqui, legal, então vamos
+
+65
+00:07:46.440 --> 00:07:52.160
+fazer o primeiro que é a do REALM ROLES, que inclusive é o mais fácil, vamos dar
+
+66
+00:07:52.160 --> 00:08:08.000
+um return aqui, OPTIONAL.OFFNULLABLEJOTA.GETCLAIMASMAP, e aí é basicamente uma propriedade chamada,
+
+67
+00:08:08.000 --> 00:08:14.640
+não é uma propriedade não, é um atributo, uma propriedade do JSON chamada REALM, a gente
+
+68
+00:08:14.640 --> 00:08:18.360
+vai começar nos RESOURCES, eu falei que ia fazer o de baixo, esse primeiro aqui é
+
+69
+00:08:18.360 --> 00:08:34.160
+mais fácil, REALM EXCESS, ok, e aí MAP, ou seja, ROLES, a gente vai basicamente fazer
+
+70
+00:08:34.160 --> 00:08:50.360
+ROLES, é basicamente RESOURCE.GETROLES, que daí ele tem a role dentro dele, e esse
+
+71
+00:08:50.360 --> 00:08:56.880
+ROLES, ele tá derrubando um ovo disso, mas a gente pode fazer um CAST para COLLECTION
+
+72
+00:08:56.880 --> 00:09:16.560
+de string, e aí a gente vai devolver aqui, por exemplo, um ORELS COLLECTIONS.EMPTYLIST,
+
+73
+00:09:16.560 --> 00:09:33.720
+e aí a gente vai devolver o STRING desses caras, a gente já vai encadear chamado STRING
+
+74
+00:09:33.720 --> 00:09:38.360
+aqui, por isso que a gente vai devolver um STRING aqui em cima, então é basicamente,
+
+75
+00:09:38.360 --> 00:09:45.240
+a gente vai entrar nesse atributo do JOTA, nesse CLAIM do JOTA, desse CLAIM, se ele não
+
+76
+00:09:45.320 --> 00:09:50.720
+for nulo, ele vai cair no MAP, que é pegar o atributo ROLES, que é uma lista, então
+
+77
+00:09:50.720 --> 00:09:56.320
+é uma COLLECTION de strings, uma lista de strings, se for nulo, qualquer um desses dois
+
+78
+00:09:56.320 --> 00:10:00.480
+caras, ele vai retornar uma lista vazia, e a gente vai devolver o STRING de uma lista
+
+79
+00:10:00.480 --> 00:10:10.680
+vazia, simples assim. E aqui em cima a gente vai colocar o FINALVAR REALM ROLES, e esse
+
+80
+00:10:10.680 --> 00:10:20.240
+aqui, FINALVAR RESEARCH ROLES. O de baixo agora, o RESEARCH ROLES, o que a gente quer?
+
+81
+00:10:20.240 --> 00:10:34.320
+A gente quer aqui, o RESEARCH ACCESS.MAP, e aí é basicamente, a gente vai buscar todos
+
+82
+00:10:34.320 --> 00:10:46.720
+os, esse cara, ele é um pouco mais complexo, porque ele é basicamente, dentro dele, ele
+
+83
+00:10:46.720 --> 00:10:54.200
+é um objeto, que contém cada aplicação, cada resource, e cada um desses resources
+
+84
+00:10:54.200 --> 00:11:01.120
+tem uma lista de ROLES, então é como se fosse um NESTED desse carinha aqui, a gente
+
+85
+00:11:01.120 --> 00:11:10.320
+inclusive até poderia usar um método parecido com esse, pra reutilização, no caso. Mas
+
+86
+00:11:10.320 --> 00:11:14.360
+vamos lá, então, como eu falei pra vocês, o GETCLAIMERS.MAP, então a gente vai ter
+
+87
+00:11:14.360 --> 00:11:27.120
+um MAP aqui de RESOURCES, o RESOURCES, ele vai ter cada um dos recursos, e cada um desses
+
+88
+00:11:27.120 --> 00:11:31.680
+recursos vão ter as suas ROLES, então é como se a gente estivesse aqui no nível
+
+89
+00:11:31.680 --> 00:11:40.400
+de cima ainda. Então o que a gente vai fazer aqui? A gente vai chamar o ENTRY SET, porque
+
+90
+00:11:40.400 --> 00:11:47.080
+a gente quer mapear cada uma das ROLES de cada aplicativo, vocês vão depois conseguir
+
+91
+00:11:47.080 --> 00:11:56.560
+visualizar melhor. ENTRY SET, e a gente até pode colocar esse cara aqui, criar um próximo
+
+92
+00:11:56.560 --> 00:12:07.400
+mapa chamado MAP RESOURCES, ou seja, a gente vai trabalhar aqui com esse cara, que é
+
+93
+00:12:07.400 --> 00:12:23.000
+FINAL FUNCTION, e recebe um ENTRY de STRING pra OBJECT, ele é o MAP RESOURCES, e ele
+
+94
+00:12:23.160 --> 00:12:35.160
+vai devolver uma COLLECTION de STRING. Perfeito, então é igual a RESOURCES, porque aqui é
+
+95
+00:12:35.160 --> 00:12:52.520
+um RESOURCES único, e aí a gente vai basicamente fazer aqui o trabalho de mapear cada um desses
+
+96
+00:12:52.520 --> 00:12:58.360
+caras. Na verdade, esse cara aqui, ENTRY SET, ele vai devolver um SET de ENTRY, beleza?
+
+97
+00:12:58.360 --> 00:13:06.200
+Então esse aqui é o MAP RESOURCES individual. O MAP RESOURCES, vamos criar aqui agora, exatamente.
+
+98
+00:13:06.200 --> 00:13:19.240
+FINAL FUNCTION, que recebe um SET, e ele vai retornar uma COLLECTION de STRING. Vamos lá.
+
+99
+00:13:19.240 --> 00:13:33.240
+Igual, RESOURCES.STRING.MAP, agora sim, MAP RESOURCES.TOLIST.
+
+100
+00:13:36.240 --> 00:13:43.240
+Coisa de bola, deixa eu trazer esse aqui pra cima, e a gente identa ele aqui. Ou a gente
+
+101
+00:13:43.240 --> 00:13:49.240
+traz tudo pra cá também, é mais fácil de ver assim. O que ele está reclamando aqui?
+
+102
+00:13:49.240 --> 00:13:56.240
+BAD RETURN LISTA DE ATAQUE. Aqui é um FLAT MAP, porque o MAP RESOURCES já retorna uma
+
+103
+00:13:56.240 --> 00:14:01.240
+LISTA, então a gente vai fazer LISTA de LISTAS, virar uma única listona com tudo. É por
+
+104
+00:14:01.240 --> 00:14:21.240
+isso que é o FLAT MAP. E aqui, OR ELSE, também, COLLECTIONS.EMPTY LIST. E por último, .STRING
+
+105
+00:14:21.240 --> 00:14:28.240
+aqui. Vamos agora terminar esse cara aqui. Esse cara aqui, ele recebe um ENTRY de STRING
+
+106
+00:14:28.240 --> 00:14:37.240
+para OBJECT e espera que retorne uma STRING. Então, é na verdade uma STRING aqui de STRING.
+
+107
+00:14:37.240 --> 00:14:44.240
+Beleza. O que a gente vai mapear aqui então? A gente vai fazer basicamente, RESEARCH.GET
+
+108
+00:14:44.240 --> 00:14:57.240
+KEY, que é o ID. Então, FINAL VAR KEY. E o RESEARCH.GET VALUE. O VALUE, ele é um JSON OBJECT
+
+109
+00:14:57.240 --> 00:15:13.240
+do Nimbus José. Então, ele é um VALUE. E aí, do VALUE, a gente vai pegar como OBJECTO o ROLES.
+
+110
+00:15:14.240 --> 00:15:23.240
+Porque cada um dele vai ter um ROLES e ele é um FINAL VAR ROLES, igual a esse cara, com o CAST para
+
+111
+00:15:23.240 --> 00:15:38.240
+COLLECTIONS de STRING. Beleza. Deixa eu ver aqui o que ele está reclamando.
+
+112
+00:15:39.240 --> 00:15:48.240
+GET OBJECT. Ok. E aí, a gente vai simplesmente fazer um mapeamento das ROLES.
+
+113
+00:15:48.240 --> 00:16:02.240
+Então, STRING, VALUE, JSON OBJECT. Ah tá, está com uma sexta aqui. Beleza. Agora sim.
+
+114
+00:16:02.240 --> 00:16:12.240
+STRING.MAP, que aí é cada ROLE individual. Então, a gente vai fazer basicamente KEY.CONCAT
+
+115
+00:16:12.240 --> 00:16:25.240
+.CONCAT de novo, ROLES. E retornar isso aqui. Porque a gente está retornando uma STRING, certo?
+
+116
+00:16:25.240 --> 00:16:34.240
+Então, beleza. É isso. Simples assim. E aqui a gente tem dois STRINGS, então a gente pode concatenar na
+
+117
+00:16:34.240 --> 00:16:43.240
+STRING.CONCAT, REALME, ROLES, RESEARCH, ROLES. E a gente vai usar aqui, inclusive, um MAP.
+
+118
+00:16:43.240 --> 00:16:56.240
+ROLES.TOUPPERCASE, lembra que eu falei para vocês. E a gente vai usar aqui, TOOTHET, para não ter duplicado.
+
+119
+00:16:57.240 --> 00:17:10.240
+Ah tá, faltou outra coisa. Não é só o TOOTHET como o NEW SIMPLE GRAND AUTHORITY. Passando o TOOTHET aqui.
+
+120
+00:17:10.240 --> 00:17:16.240
+Show de bola. Deixa eu quebrar o olho aqui para você enxergar melhor. E vamos passar por cada uma dessas coisas aqui. Vamos lá.
+
+121
+00:17:17.240 --> 00:17:28.240
+Como eu falei para vocês, o JWT do KEYCONCAT, ele tem dois tipos diferentes de ROLES. As ROLES dos REALMES e as ROLES de cada RESEARCH, de cada cliente.
+
+122
+00:17:28.240 --> 00:17:37.240
+Lembra que eu falei para vocês na aula passada? As do REALME, vamos mapear aqui embaixo. As do REALME ficam sobre o atributo REALME ACCESS.
+
+123
+00:17:38.240 --> 00:17:51.240
+Dentro de REALME ACCESS, que é um objeto, ele tem um atributo ROLES, que é uma lista de strings. Então a gente está buscando REALME ACCESS para buscar as ROLES para usar essas ROLES.
+
+124
+00:17:51.240 --> 00:18:04.240
+Isso aqui, boa prática, vamos levar para uma CONSTANTE, REALME ACCESS. Aqui a mesma coisa, CONSTANTE. E replace ali, ROLES.
+
+125
+00:18:05.240 --> 00:18:21.240
+Então aqui, ROLES já foi para lá. Aqui a mesma coisa, CONSTANTE, RESEARCH ACCESS. E esse aqui, CONSTANTE. Vamos colocar separator.
+
+126
+00:18:22.240 --> 00:18:28.240
+Beleza, então está tudo aqui, já vamos colocar aqui, PRIVATE, porque isso aqui não é usado para mais nenhum lugar.
+
+127
+00:18:29.240 --> 00:18:36.240
+Então tá, isso aqui mapeamos, agora vamos para o mais difícil, que é extrair as RESEARCH ROLES. O que a gente está fazendo aqui?
+
+128
+00:18:36.240 --> 00:18:42.240
+Isso aqui é só uma função que não vai ser chamada agora, uma função que também não vai ser chamada agora, aqui que está a mágica.
+
+129
+00:18:43.240 --> 00:18:56.240
+A gente está indo até o J, pegando a CLAIM RESEARCH ACCESS, que é um OBJETO. Dentro desse OBJETO, esse cara que é um OBJETO e é convertido para um MAPA,
+
+130
+00:18:56.240 --> 00:19:05.240
+a gente está convertendo ele para um ENTRY SET, ou seja, chave, ou seja, propriedade e valor, propriedade e objeto.
+
+131
+00:19:06.240 --> 00:19:14.240
+Só que o ENTRY SET retorna uma LISTA, porque o RESEARCH ACCESS é um OBJETO com várias PROPRIEDADES, então cada PROPRIEDADE vai se tornar um elemento dessa LISTA,
+
+132
+00:19:14.240 --> 00:19:19.240
+que vai ser um elemento de chave, que é a PROPRIEDADE e o valor é o OBJETO dela.
+
+133
+00:19:20.240 --> 00:19:31.240
+A gente vai então vir para cá, ou seja, a gente está iterando por cada item da LISTA, passando uma outra função, que é essa do MAP RESEARCH,
+
+134
+00:19:31.240 --> 00:19:40.240
+ou seja, para cada item da LISTA, a gente pega a KEY, que é a PROPRIEDADE, ou seja, o NOME daquele cliente, e pega as ROLES,
+
+135
+00:19:40.240 --> 00:19:49.240
+e aí no fim a gente devolve uma LISTA concatenando esse cara, NOME com ROLES, para que a gente possa diferenciar na nossa aplicação.
+
+136
+00:19:51.240 --> 00:19:57.240
+E aí para cada uma desses caras a gente faz um FLATMAP, ou seja, o que era uma LISTA de listas, a gente separa em uma única LISTA só.
+
+137
+00:19:58.240 --> 00:20:05.240
+Se está difícil de enxergar agora, vai ficar mais fácil na próxima aula, quando a gente for para o POSTMAN gerar o TOKEN e eu passar aqui,
+
+138
+00:20:05.240 --> 00:20:08.240
+debugando com vocês, vocês enxergando a conversão.
+
+139
+00:20:09.240 --> 00:20:19.240
+E aí dado que a gente tem os dois STRINGS, a gente está concatenando, gerando uma GRANTED AUTHORITY e colocando isso para um SET.
+
+140
+00:20:20.240 --> 00:20:30.240
+Então é isso na aula de hoje, a gente fez aqui o nosso conversor do Key Cloak JOTA, bem bacana, muita coisa legal aqui aprendida também.
+
+141
+00:20:30.240 --> 00:20:37.240
+Agora a gente está com um conversor bonito e na próxima aula a gente vai fazer o último passo, que é configurar apenas os YAMLs,
+
+142
+00:20:37.240 --> 00:20:41.240
+uma última configuraçãozinha e já subir o POSTMAN para já mostrar para vocês que está funcionando.
+
+143
+00:20:42.240 --> 00:20:47.240
+Então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

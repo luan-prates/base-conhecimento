@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Docker"
+modulo: "Iniciando com Docker"
+aula: 2
+titulo: "Executando Ubuntu"
+duracao: "09:46"
+status: transcrita
+conteudo_id: 6699
+video_id: "f1f5d907-4d31-4531-a95d-80e95a6daf99"
+temas: []
+---
+
+# Executando Ubuntu
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Docker](../f302-docker.md) › [Iniciando com Docker](f302-m03-iniciando-com-docker.md)
+
+← [Hello World](../m03-iniciando-com-docker/f302-m03-a01-hello-world.md) · [Publicando portas com nginx](../m03-iniciando-com-docker/f302-m03-a03-publicando-portas-com-nginx.md) →
+
+## Transcrição
+
+**[00:00]** Agora que você já entendeu como é que funciona o seu hello world aqui com o docker, a gente vai dar um passo à frente. Eu não sei se você lembra, mas quando nós rodamos aqui o hello world, ele falou o seguinte pra gente, experimenta dar um docker run menos iten, a gente vai falar sobre isso, ubuntu best. O que ele está querendo dizer aqui e é isso que a gente vai fazer agora. Eu quero que você entenda nesse momento o que está rolando. Então a primeira coisa que eu vou fazer aqui é aumentar minha fonte para ficar melhor pra gente ver, deixar aqui certinho pra gente, mesmo que a tabulação não fique a mesma coisa, e agora eu quero rodar e entender aqui pra você o que acontece nesse momento.
+
+**[00:50]** Então vamos lá. Quando eu digitar aqui docker run menos it, que foi como ele falou, ubuntu best, eu quero te mostrar alguns pontos que são extremamente importantes de você entender agora. Quando eu dou um docker run, eu vou executar alguma coisa, o menos it, sempre quando você tiver que passar parâmetros, você vai passar parâmetros depois do run, e aqui o ubuntu, ele vai usar o ubuntu aqui como o nome da imagem, igual como a gente fez o hello world. Então como eu não estou colocando nada aqui, dois pontos, ele vai partir do princípio que esse meu ubuntu é latest. Isso aqui é o nome da imagem e isso aqui é a tag da imagem, é como se fosse uma versão da imagem.
+
+**[01:42]** Então a gente tagueia as versões da imagem dessa forma aqui. E aqui é o comando que vai ser executado no container depois que a gente baixar essa imagem. Então o que vai acontecer, ele vai rodar essa imagem, ele vai ver que essa imagem não existe no meu computador, ele vai baixar a imagem e ele vai executar esse comando aqui. O comando best, o que ele faz no final das contas, ele vai executar o best. Agora o grande ponto aqui, que eu quero que você preste atenção, é o seguinte, esse menos it. Esse menos it é como se fosse menos i menos t. O que significa menos i? Menos i é modo interativo, ou seja, basicamente ele vai manter ali para você o stdin ativo para que você naquele momento mantenha o seu processo rodando para você conseguir interagir, vamos dizer assim, contra a máquina. Ou seja, ele vai liberar ali para você digitar alguma coisa no terminal. Agora o que é o grande ponto?
+
+**[02:54]** Quando ele faz isso, ele basicamente ataca o seu terminal com o container. Então essa é a ideia básica, o menos i ele vai manter esse best atachado com o nosso terminal, e vai manter o modo interativo. O menos t aqui pra gente, está rodando aqui dois menos i, o menos t, o que ele vai fazer aqui no final das contas, o menos t significa tty, ou seja, tty. O tty basicamente é pra gente poder digitar coisas no nosso terminal, uma coisa é eu prender o terminal, outra coisa é eu poder rodar comandos, e o tty basicamente o que ele faz é isso, a gente consegue rodar. Então tty é basicamente do menos t. Então quando eu rodar aqui, o que vai acontecer? Primeiramente ele não vai achar a imagem na minha máquina do Ubuntu, agora ele achou, e se você perceber agora aqui, ele já entrou no Ubuntu pra mim.
+
+**[04:07]** Então essa aqui é a nossa primeira coisa, e se você perceber eu consigo executar comandos no Ubuntu, porque eu tô com o tty ligado e em modo interativo, então era isso que eu precisava, e agora a partir desse momento eu consigo rodar e utilizar o Ubuntu, eu consigo dar um menos a, consigo ver aqui que eu tô rodando dentro de um Linux, a minha máquina padrão é um Mac, então já dá pra perceber que eu estou em outra máquina, consigo aqui cair no barra root, eu cair no barra root e eu consigo trabalhar aqui dentro do meu Ubuntu normalmente. Então essa aqui está sendo a primeira sacada. Agora se você perceber, esse container ele ainda está rodando, por quê? Porque ele está com o processo do bash ativo, e pelo fato dele estar com o processo do bash ativo, você vai perceber que o Ubuntu, o processo do Ubuntu está sendo segurado aqui. Olha só que interessante, eu vou criar uma nova janela aqui no meu terminal, eu vou dar um docker ps, e você vai ver aqui que eu tenho o Ubuntu rodando, o comando que está sendo executado lá, que é o bash, ou seja, o comando que está segurando o processo, ou seja, o nosso container ele só está ativo porque o bash está segurando todo o processo. E agora que ele foi criado e etc, é isso que a gente precisa entender. Então olha só, isso aqui é a prova de quando um container está rodando e eu der um docker ps, você vai ver que ele está funcionando aqui bonitinho. Então essa que é a nossa primeira
+
+**[05:48]** ideia, e você acabou de ver como que isso funciona. Agora o que vai acontecer? Se eu der um ctrl d aqui pra mim, ou sair do meu container, aqui, acabei de sair, o que vai acontecer aqui? Se eu der um docker ps, você vai ver que eu não tenho mais nenhum container rodando, mas se eu der um docker ps menos a, você vai ver que o meu processo do Ubuntu, o meu container do Ubuntu está aqui funcionando. Funcionando ou não? O meu processo do Ubuntu morreu, então ele saiu, então o processo caiu e o meu container não está mais funcionando nesse momento. Então agora que eu tenho dois containers aqui parados nesse momento, e se eu quiser voltar esses caras, eu posso até dar um docker start.
+
+**[06:38]** Então olha só que interessante, eu vou copiar o nome dessa imagem aqui, o nome da imagem bizarra, o nome da imagem não, o nome do container, e eu vou dar um docker start e o nome do meu container, e olha só, ele sobe e desce basicamente essa parada aqui pra mim. Então essa que é a nossa ideia, a gente consegue dar um start e a gente consegue dar um stop em um processo de um container. O grande ponto aqui nesse momento é que eu consegui entrar no Ubuntu, quando eu saí o processo morreu. Por que eu estou insistindo tanto nisso pra você? Porque essa é a base de tudo quando nós vamos trabalhar com container, você entender que um container é um processo e que se algum, e se aquilo que mantém o processo rodando estiver fora, o container cai. Isso aí é um ponto importante. Agora olha só que interessante pessoal, se eu der aqui um docker, deixa eu voltar aqui no meu Ubuntu, docker run menos it, e eu vou dar aqui um menos menos rm, e eu vou entrar aqui, o que vai acontecer?
+
+**[07:52]** Entrei no Ubuntu normal como eu fiz daquela vez. Então estou listando, estou dentro do Ubuntu e tudo mais, agora eu vou sair do Ubuntu, vou dar um docker ps menos a, e cadê aquele meu segundo container que estava aqui do Ubuntu? Eu rodei duas vezes, então era pra ter dois Ubuntus aqui. Então o que acontece pessoal, às vezes quando a gente quer executar algum comando de algum container e a gente sabe que a gente vai subir o container e quando a gente sai o container vai morrer, e eu não quero deixar esse container aqui como histórico, vamos dizer, rodando aqui na minha máquina, mesmo que ele esteja parado inativo, o que vai acontecer? Eu posso dar um menos menos rm, o menos menos rm significa o seguinte, olha, todo o processo de container que subir, na hora que ele sair você já remove automaticamente pra mim o container. Então essa que é a ideia nesse momento. Então estou dando um docker run menos it, menos menos rm, ele entrou no Ubuntu, quando eu saí do Ubuntu ele já removeu o meu container automaticamente pra mim, e por isso que eu só tenho um Ubuntu aqui, legal?
+
+**[09:01]** Então essa que é a ideia básica. Então nesse vídeo você aprendeu a entrar no container, entendeu a ideia de como que eu executo um comando específico naquele container pra mim, você entendeu que se eu der um menos menos rm, eu saio e removo o container, se eu der menos it, você entra no módulo interativo com o TTY ligado, então posso executar comandos contra o meu container ali de forma interativa. Então essa que era a ideia desse vídeo e você, espero que você tenha pegado amanhã, treine aí na sua máquina, porque isso a gente vai fazer pra caramba daqui pra frente.
+
+---
+
+← [Hello World](../m03-iniciando-com-docker/f302-m03-a01-hello-world.md) · [Publicando portas com nginx](../m03-iniciando-com-docker/f302-m03-a03-publicando-portas-com-nginx.md) →

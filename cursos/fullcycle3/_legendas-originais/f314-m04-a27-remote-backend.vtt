@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.820
+Bom pessoal, o nosso próximo passo é nós criarmos um workflow de CICD lá no GitHub Actions
+
+2
+00:00:04.820 --> 00:00:08.060
+para que o deploy da nossa aplicação aconteça de forma automatizada
+
+3
+00:00:08.060 --> 00:00:13.220
+sempre que nós fizermos um push lá na branch main, por exemplo, ou então abrirmos um pull request, tá?
+
+4
+00:00:13.900 --> 00:00:17.920
+A questão é que até agora nós temos trabalhado com TF State de forma local,
+
+5
+00:00:18.160 --> 00:00:29.660
+então o estado da nossa infraestrutura está armazenado aqui localmente na nossa máquina e isso começa a ser um problema quando nós vamos executar o nosso Terraform lá na nossa pipeline, lá no nosso workflow
+
+6
+00:00:29.660 --> 00:00:34.920
+ou quando alguma outra pessoa do nosso time precisa também trabalhar no mesmo projeto, tá bom?
+
+7
+00:00:35.280 --> 00:00:40.160
+Então, para isso, nós iremos utilizar um back-end remoto. Então, ao invés de armazenar o estado
+
+8
+00:00:40.160 --> 00:00:45.640
+de forma local, nós iremos armazenar o estado lá no s3 já que nós estamos trabalhando
+
+9
+00:00:45.640 --> 00:00:50.920
+com a WS tá caso estivéssemos trabalhando com algum outro cloud provider nós utilizaríamos
+
+10
+00:00:50.920 --> 00:00:57.220
+alguma outra solução junto com esse três nós iremos também trabalhar com Dynamo DB tá nós
+
+11
+00:00:57.220 --> 00:01:01.900
+iremos criar uma tabela lá no Dynamo porque nós iremos também utilizar o State Locking então
+
+12
+00:01:01.900 --> 00:01:05.720
+State Locking ele garante que o terraform apply será executado
+
+13
+00:01:05.720 --> 00:01:07.900
+uma única vez, não será executado de forma
+
+14
+00:01:07.900 --> 00:01:09.960
+simultânea, porque a execução de forma
+
+15
+00:01:09.960 --> 00:01:12.040
+simultânea do terraform apply
+
+16
+00:01:12.040 --> 00:01:13.820
+em um determinado módulo ali
+
+17
+00:01:13.820 --> 00:01:16.340
+do terraform, pode causar inconsistência
+
+18
+00:01:16.340 --> 00:01:17.960
+certo? Então vamos lá
+
+19
+00:01:17.960 --> 00:01:19.900
+eu acredito que você já tenha visto essa parte
+
+20
+00:01:19.900 --> 00:01:22.120
+back-end remoto, então não vai ser nenhuma surpresa
+
+21
+00:01:22.120 --> 00:01:23.000
+pra você, beleza?
+
+22
+00:01:26.080 --> 00:01:28.180
+Eu já estou aqui com os ajustes, tá, que eu realizei no projeto, então nós podemos observar
+
+23
+00:01:28.180 --> 00:01:30.180
+aqui no módulo de cluster, em providers,
+
+24
+00:01:30.720 --> 00:01:32.220
+que aqui na parte de
+
+25
+00:01:32.220 --> 00:01:34.340
+terraform, nas configurações do terraform,
+
+26
+00:01:34.440 --> 00:01:35.780
+depois de required providers,
+
+27
+00:01:36.220 --> 00:01:38.080
+eu coloquei aqui um back-end com o nome de
+
+28
+00:01:38.080 --> 00:01:40.140
+S3, e eu especifiquei
+
+29
+00:01:40.140 --> 00:01:41.980
+o bucket code flix terraform,
+
+30
+00:01:45.760 --> 00:01:53.200
+especifiquei o bucket codeflix terraform e especifiquei uma aqui então os nossos estados serão salvos em um objeto que tenha esse prefixo tá states terraform.cluster.tfstate e nós iremos
+
+31
+00:01:53.200 --> 00:01:58.420
+também utilizar o state locking junto com o DynamoDB e para isso nós iremos utilizar a tabela
+
+32
+00:01:58.420 --> 00:02:07.400
+tabela melhor dizendo tf state locking certo além disso eu fiz um pequeno ajuste aqui só para não não deixar passar eu
+
+33
+00:02:07.400 --> 00:02:13.440
+coloquei esse depende som aqui nesse nesse recurso cobernet service account para que esse recurso
+
+34
+00:02:13.440 --> 00:02:20.100
+seja criado Opa deixa eu ajustar aqui para que esse curso seja criado somente após a criação
+
+35
+00:02:20.100 --> 00:02:27.200
+com sucesso do nosso do nosso cluster tá do módulo do EKS beleza isso eu fiz porque eu tive alguns
+
+36
+00:02:27.200 --> 00:02:31.340
+problemas tá eu tive alguns erros alguns testes que eu fui executar não estava acontecendo antes
+
+37
+00:02:31.340 --> 00:02:36.080
+depois começou a acontecer isso que ele tentava criar aqui o que o Bernardo serve-se account
+
+38
+00:02:36.080 --> 00:02:42.720
+tentava criar esse serve-se account sem finalizar a criação do EKS sem finalizar a criação do
+
+39
+00:02:42.720 --> 00:02:45.940
+cluster então acabava que ele dava um erro, tá? Colocando esse depend zone
+
+40
+00:02:45.940 --> 00:02:48.000
+aqui, eu já não tive mais nenhum problema.
+
+41
+00:02:48.420 --> 00:02:50.100
+Beleza? Então, esse foi
+
+42
+00:02:50.100 --> 00:02:52.140
+o ajuste aqui no nosso providers do cluster,
+
+43
+00:02:52.340 --> 00:02:54.080
+porém nós precisamos realizar esses
+
+44
+00:02:54.080 --> 00:02:55.820
+mesmos ajustes nos nossos outros
+
+45
+00:02:55.820 --> 00:02:57.880
+módulos. Eu ajustei também o
+
+46
+00:02:57.880 --> 00:03:00.120
+providers aqui do CRDs,
+
+47
+00:03:00.420 --> 00:03:06.340
+bem semelhante, estamos utilizando aqui o mesmo bucket, isso não é um problema, nós vamos diferenciar através do prefixo, tá?
+
+48
+00:03:06.400 --> 00:03:10.680
+Então agora nós estamos utilizando aqui uma key diferente para o nosso state,
+
+49
+00:03:10.780 --> 00:03:16.820
+agora é terraform.crds.tfstate e a tabela também do Dynamo pode permanecer sendo a mesma, beleza?
+
+50
+00:03:17.680 --> 00:03:27.520
+Vamos lá, agora vamos para a última parte, que é a parte dos manifestos, também CodeFlix terraform, agora a nossa aqui é terraform.manifestos.tfstate
+
+51
+00:03:27.520 --> 00:03:35.200
+e a tabela é a mesma. Evidentemente, esses recursos, o bucket e a tabela, precisam já estar criadas.
+
+52
+00:03:35.740 --> 00:03:40.880
+E é muito simples, não tem nenhum segredo, você pode observar aqui que eu já tenho o bucket criado
+
+53
+00:03:40.880 --> 00:03:44.940
+e o que eu fiz foi simplesmente vir aqui no console, criar um novo bucket, por exemplo,
+
+54
+00:03:42.040 --> 00:03:44.020
+bucket criado, e o que eu fiz foi simplesmente vir aqui no console, criar um novo
+
+55
+00:03:44.020 --> 00:03:44.940
+bucket, por exemplo
+
+56
+00:03:44.940 --> 00:03:48.260
+terraform state
+
+57
+00:03:48.260 --> 00:03:50.080
+precisa ser um nome único
+
+58
+00:03:50.080 --> 00:03:52.060
+de forma global, e as demais
+
+59
+00:03:52.060 --> 00:03:54.320
+configurações eu deixei como padrão, então realmente
+
+60
+00:03:54.320 --> 00:03:55.560
+não tem nenhum segredo
+
+61
+00:03:55.560 --> 00:03:58.020
+a questão é que o seu usuário, o usuário que você
+
+62
+00:03:58.020 --> 00:03:59.220
+está utilizando ali
+
+63
+00:03:59.220 --> 00:04:01.840
+pra executar o terraform
+
+64
+00:04:01.840 --> 00:04:04.060
+precisa ter acesso a esse
+
+65
+00:04:04.060 --> 00:04:05.280
+bucket, tá?
+
+66
+00:04:06.520 --> 00:04:08.320
+Além disso, nós precisamos da tabela lá no Dynamo, então vamos procurar
+
+67
+00:04:08.320 --> 00:04:09.940
+aqui por Dynamo, DynamoDB,
+
+68
+00:04:10.600 --> 00:04:11.240
+beleza,
+
+69
+00:04:12.160 --> 00:04:13.860
+vamos aguardar aqui carregar,
+
+70
+00:04:16.160 --> 00:04:17.480
+vamos até tables,
+
+71
+00:04:18.440 --> 00:04:20.560
+e você pode observar aqui que eu tenho a table
+
+72
+00:04:20.560 --> 00:04:22.380
+tf state locking que
+
+73
+00:04:22.380 --> 00:04:24.520
+eu criei como a partition key lock
+
+74
+00:04:24.520 --> 00:04:25.960
+id, tá? Então sempre que nós estamos trabalhando aí com state locking que eu criei com uma partition key lock id, tá? Então sempre que
+
+75
+00:04:25.960 --> 00:04:27.760
+nós estamos trabalhando aí com state locking
+
+76
+00:04:27.760 --> 00:04:29.980
+utilizando DynamoDB, nós precisamos
+
+77
+00:04:29.980 --> 00:04:31.920
+criar uma tabela que
+
+78
+00:04:31.920 --> 00:04:33.700
+possua uma partition key, uma pk
+
+79
+00:04:33.700 --> 00:04:35.480
+com o nome state lock
+
+80
+00:04:35.480 --> 00:04:37.620
+do tipo, com o nome lock id
+
+81
+00:04:37.620 --> 00:04:39.840
+melhor dizendo, do tipo string
+
+82
+00:04:39.840 --> 00:04:41.620
+tá? E como nós fazemos isso?
+
+83
+00:04:41.700 --> 00:04:43.800
+Bem simples também, então colocar aqui
+
+84
+00:04:43.800 --> 00:04:50.580
+tf state locking, partition Key Lock ID, mantém aqui o tipo de dados como sendo String e é isso.
+
+85
+00:04:50.700 --> 00:04:56.420
+Você pode customizar aqui algumas configurações, mas eu deixei todas as configurações padrões.
+
+86
+00:04:56.700 --> 00:05:05.720
+Certo? Então, já temos tudo aquilo que nós precisamos para ter o nosso estado remoto e agora como último passo nós precisamos inicializar novamente o nosso projeto
+
+87
+00:05:05.720 --> 00:05:07.920
+para que então o Terraform mova o
+
+88
+00:05:07.920 --> 00:05:09.860
+estado do nosso projeto lá para
+
+89
+00:05:09.860 --> 00:05:12.020
+o nosso back-end remoto, então vamos
+
+90
+00:05:12.020 --> 00:05:13.500
+lá, vamos abrir aqui um terminal
+
+91
+00:05:13.500 --> 00:05:15.320
+eu vou acessar aqui
+
+92
+00:05:15.320 --> 00:05:17.460
+a pasta do meu cluster
+
+93
+00:05:17.460 --> 00:05:19.980
+Terraform cluster
+
+94
+00:05:19.980 --> 00:05:22.220
+e eu vou executar Terraform
+
+95
+00:05:22.220 --> 00:05:24.500
+init, inicializando
+
+96
+00:05:24.500 --> 00:05:26.280
+vamos aguardar um pouquinho e eu vou executar terraform init. Inicializando.
+
+97
+00:05:27.820 --> 00:05:28.160
+Vamos aguardar um pouquinho.
+
+98
+00:05:33.320 --> 00:05:33.720
+Ele dá um probleminha aqui porque eu não inicializei as minhas variáveis de ambiente.
+
+99
+00:05:35.820 --> 00:05:36.780
+Então deixa eu colocar aqui as variáveis de ambiente.
+
+100
+00:05:39.860 --> 00:05:40.860
+A AWS profile eu vou utilizar aqui.
+
+101
+00:05:43.560 --> 00:05:46.340
+Eu já tenho meu profile aqui na verdade em uma outra aba. Então eu vou até fechar essa aba aqui. Beleza? Aqui nessa outra aba eu já tenho as min aqui na verdade uma outra aba, tá? Então eu vou até fechar essa aba aqui, beleza?
+
+102
+00:05:46.700 --> 00:05:48.840
+Aqui nessa outra aba eu já tenho as minhas variáveis
+
+103
+00:05:48.840 --> 00:05:50.500
+de ambiente e eu vou só
+
+104
+00:05:50.500 --> 00:05:53.160
+garantir que a minha região
+
+105
+00:05:53.160 --> 00:05:54.580
+ela
+
+106
+00:05:54.580 --> 00:05:56.700
+está ok, tá? Então é importante
+
+107
+00:05:56.700 --> 00:05:58.660
+você colocar a região também correta aqui
+
+108
+00:05:58.660 --> 00:06:00.640
+no meu caso, s-ist2
+
+109
+00:06:00.640 --> 00:06:02.620
+agora sim, vamos
+
+110
+00:06:02.620 --> 00:06:03.580
+executar aqui
+
+111
+00:06:03.580 --> 00:06:06.120
+terraform init.
+
+112
+00:06:07.980 --> 00:06:10.100
+Beleza. Vamos aguardar alguns instantes.
+
+113
+00:06:10.220 --> 00:06:12.120
+Demora um pouquinho, tá? Ele vai pedir uma confirmação.
+
+114
+00:06:12.780 --> 00:06:13.940
+Ele pede uma
+
+115
+00:06:13.940 --> 00:06:16.220
+confirmação
+
+116
+00:06:16.220 --> 00:06:17.820
+para verificar se nós queremos
+
+117
+00:06:17.820 --> 00:06:19.840
+migrar ali o nosso estado
+
+118
+00:06:19.840 --> 00:06:21.860
+corrente para o nosso backend
+
+119
+00:06:21.860 --> 00:06:23.980
+já no S3. Eu vou colocar como sendo
+
+120
+00:06:23.980 --> 00:06:24.480
+yes.
+
+121
+00:06:27.860 --> 00:06:29.180
+Beleza. beleza configurou aqui
+
+122
+00:06:29.180 --> 00:06:31.940
+está verificando agora as versões
+
+123
+00:06:31.940 --> 00:06:33.740
+porque nós estamos rodando evidentemente
+
+124
+00:06:33.740 --> 00:06:35.960
+o Terraform init e perfeito
+
+125
+00:06:35.960 --> 00:06:38.080
+o nosso Terraform já foi
+
+126
+00:06:38.080 --> 00:06:40.200
+inicializado com sucesso e o nosso
+
+127
+00:06:40.200 --> 00:06:42.140
+state já foi
+
+128
+00:06:42.140 --> 00:06:43.540
+migrado, tá bom?
+
+129
+00:06:44.020 --> 00:06:51.460
+então dessa forma nós finalizamos essa aula nós estamos prontos agora para nós passarmos ali para a criação do workflow lá no GitHub Actions
+
+130
+00:06:51.460 --> 00:06:56.420
+e é claro que você precisa executar esse mesmo passo do terraform init nos demais módulos, tá?
+
+131
+00:06:56.500 --> 00:07:00.200
+Como você já aprendeu, eu não vou mostrar aqui do zero novamente.
+
+132
+00:07:00.660 --> 00:07:02.980
+Espero que você tenha gostado, vejo você na nossa próxima aula.
+

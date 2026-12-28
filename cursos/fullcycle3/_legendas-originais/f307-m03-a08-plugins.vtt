@@ -1,0 +1,390 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.500
+Bom pessoal, na aula anterior a gente viu um pouco sobre portas, é uma maneira legal
+
+2
+00:00:07.500 --> 00:00:12.000
+de configurar as entradas dos seus serviços, mapear endpoints e tudo mais.
+
+3
+00:00:12.000 --> 00:00:18.000
+Nessa aula a gente vai ver um pouquinho sobre plugins, vamos entender um pouco o que são
+
+4
+00:00:18.000 --> 00:00:19.000
+plugins.
+
+5
+00:00:19.000 --> 00:00:20.000
+Vamos lá.
+
+6
+00:00:20.000 --> 00:00:27.000
+Então, o plugin nada mais é do que um pedaço, entre aspas, de código que pode ser executado
+
+7
+00:00:27.000 --> 00:00:30.000
+através de um ciclo de vida de requisição HTTP.
+
+8
+00:00:30.000 --> 00:00:32.000
+O que significa isso?
+
+9
+00:00:32.000 --> 00:00:37.000
+Lembra que a gente quer colocar algumas características não funcionais em um API Gateway.
+
+10
+00:00:37.000 --> 00:00:44.000
+A gente quer colocar, por exemplo, rate limiting ou qualquer outra política de segurança,
+
+11
+00:00:44.000 --> 00:00:46.000
+política de login.
+
+12
+00:00:46.000 --> 00:00:50.000
+Então, é um código que precisa rodar.
+
+13
+00:00:50.000 --> 00:00:58.000
+No caso do Pong, em alguns outros APIs Gateway, você pode encontrar isso como policies, essa
+
+14
+00:00:58.000 --> 00:01:02.000
+oportunidade de você rodar um pedaço dentro de um código de HTTP.
+
+15
+00:01:02.000 --> 00:01:07.000
+Você pode encontrar como policies, mas no caso do Pong é chamado de plugins.
+
+16
+00:01:07.000 --> 00:01:13.000
+Então, esses plugins nada mais é do que um código que você coloca lá e executa
+
+17
+00:01:13.000 --> 00:01:15.000
+alguma função.
+
+18
+00:01:15.000 --> 00:01:21.000
+No caso do Pong, ele tem alguns plugins já montados pela própria equipe do Pong, pela
+
+19
+00:01:21.000 --> 00:01:25.000
+própria empresa Pong, e a gente vai ver alguns deles aqui.
+
+20
+00:01:25.000 --> 00:01:30.000
+Mas a ideia principal é, lembra, o plugin é um pedaço de código que eu quero que execute
+
+21
+00:01:30.000 --> 00:01:38.000
+dentro da minha requisição HTTP, tanto na fase do request, de montar o request, quanto
+
+22
+00:01:38.000 --> 00:01:40.000
+na fase do response.
+
+23
+00:01:40.000 --> 00:01:42.000
+Isso é bem importante.
+
+24
+00:01:42.000 --> 00:01:49.000
+Outra coisa importante para você entender é que existem, a gente não precisa se aprofundar
+
+25
+00:01:49.000 --> 00:01:56.000
+aqui, a gente vai usar o Pong mais como usuário final, pessoa que desenvolve o API, mas é
+
+26
+00:01:56.000 --> 00:02:03.000
+importante que você saiba algumas ordens de fases que o plugin executa, que os plugins
+
+27
+00:02:03.000 --> 00:02:04.000
+são executados.
+
+28
+00:02:04.000 --> 00:02:10.000
+Então, por exemplo, você tem a fase de inicialização do plugin, uma fase de rewrite, uma fase de
+
+29
+00:02:10.000 --> 00:02:13.000
+conteúdo e a fase de logo.
+
+30
+00:02:13.000 --> 00:02:21.000
+É importante você saber que nessas fases macro, existem outras pequenas fases que estão
+
+31
+00:02:21.000 --> 00:02:24.000
+executadas dentro do fluxo de vida de um request.
+
+32
+00:02:24.000 --> 00:02:26.000
+Entenda como se fosse um fluxo mesmo.
+
+33
+00:02:26.000 --> 00:02:34.000
+Então, primeiro o plugin inicializa, se conecta lá no runtime do Pong, depois ele faz algumas
+
+34
+00:02:34.000 --> 00:02:42.000
+configurações, coloca SSL, depois em algum momento você tem a fase de access, que é
+
+35
+00:02:42.000 --> 00:02:48.000
+poder validar alguma coisa ou reescrever alguma coisa no request, depois você tem a fase
+
+36
+00:02:48.000 --> 00:02:53.000
+de conteúdo que você manipula, o conteúdo da requisição e por último você tem a
+
+37
+00:02:53.000 --> 00:02:54.000
+fase de log.
+
+38
+00:02:54.000 --> 00:03:02.000
+É importante você saber que os plugins, em geral, atuam em uma fase ou alguns plugins
+
+39
+00:03:02.000 --> 00:03:03.000
+atuam em mais de uma fase.
+
+40
+00:03:03.000 --> 00:03:09.000
+Mas é importante ter na sua cabeça que existe uma ordem de execução das coisas dentro
+
+41
+00:03:09.000 --> 00:03:17.000
+do plugin, dentro do Pong, que são as fases, e o plugin atua em uma ou mais fases específicas.
+
+42
+00:03:17.000 --> 00:03:23.000
+Então, uma parte importante também que a gente pode utilizar é que os plugins podem
+
+43
+00:03:23.000 --> 00:03:29.000
+ser configurados tanto nas rotas dos serviços, nos consumers e ainda globalmente.
+
+44
+00:03:30.000 --> 00:03:34.000
+E é importante lembrar que existe uma precedência de configuração.
+
+45
+00:03:34.000 --> 00:03:43.000
+Por exemplo, se você fizer uma configuração na rota, a rota é o menor nível de configuração.
+
+46
+00:03:43.000 --> 00:03:49.000
+Ele vai sobrescrever a que está no serviço, que potencialmente pode sobrescrever o que
+
+47
+00:03:49.000 --> 00:03:53.000
+está no consumer e que potencialmente pode escrever o que está em global.
+
+48
+00:03:53.000 --> 00:03:56.000
+Existe uma precedência de configuração.
+
+49
+00:03:56.000 --> 00:04:00.000
+Em geral, é rota, serviço, consumer e global.
+
+50
+00:04:00.000 --> 00:04:04.000
+Então, quanto menor o nível, ele aplica a configuração.
+
+51
+00:04:04.000 --> 00:04:07.000
+Se não tiver, ele sobe para o nível de cima e assim vai.
+
+52
+00:04:07.000 --> 00:04:09.000
+Então, há uma precedência na configuração.
+
+53
+00:04:09.000 --> 00:04:14.000
+Tenho aqui o link para vocês consultarem.
+
+54
+00:04:14.000 --> 00:04:19.000
+Eu sugiro que vocês barem isso nos favoritos, porque em algum momento vocês vão precisar.
+
+55
+00:04:20.000 --> 00:04:25.000
+Então, um plugin eu posso colocar um pedaço que pode estar em uma rota específica,
+
+56
+00:04:25.000 --> 00:04:28.000
+quanto no serviço, no consumidor e no global.
+
+57
+00:04:28.000 --> 00:04:30.000
+Por que em uma rota específica?
+
+58
+00:04:30.000 --> 00:04:34.000
+Pode ser que eu, por exemplo, queira colocar a autenticação somente em uma rota descrita,
+
+59
+00:04:34.000 --> 00:04:36.000
+num post, por exemplo.
+
+60
+00:04:36.000 --> 00:04:39.000
+Então, por isso o Kong oferece essa configuração.
+
+61
+00:04:39.000 --> 00:04:44.000
+Porém, por exemplo, em outro cenário, eu gostaria que tivesse métrica no meu serviço.
+
+62
+00:04:44.000 --> 00:04:46.000
+Eu não vou colocar para o bot.
+
+63
+00:04:46.000 --> 00:04:48.000
+Eu não quero fazer essa configuração para o bot.
+
+64
+00:04:48.000 --> 00:04:51.000
+Eu vou colocar para o serviço, porque é meio que global do serviço.
+
+65
+00:04:51.000 --> 00:04:57.000
+E, por exemplo, eu poderia colocar, eu quero o log para qualquer rota e qualquer serviço.
+
+66
+00:04:57.000 --> 00:04:59.000
+Então, eu coloco o global.
+
+67
+00:04:59.000 --> 00:05:07.000
+Isso é bem importante, porque você pode fazer essas jogadinhas de global, serviço, rota e consumidor.
+
+68
+00:05:07.000 --> 00:05:13.000
+Só uma parte importante, o consumidor, para você configurar o plugin do consumidor,
+
+69
+00:05:13.000 --> 00:05:16.000
+em geral ele tem que estar autenticado, porque ele tem que passar por aquela fase
+
+70
+00:05:16.000 --> 00:05:19.000
+de identificar o consumidor.
+
+71
+00:05:19.000 --> 00:05:23.000
+Então, a gente vai ver também daqui a pouco o que é o consumidor.
+
+72
+00:05:23.000 --> 00:05:29.000
+Você pode, e essa é uma maneira, e essa é uma parte bem importante do Kong,
+
+73
+00:05:29.000 --> 00:05:32.000
+que ele permite que ele seja extensível.
+
+74
+00:05:32.000 --> 00:05:39.000
+Você estende as funcionalidades do Kong Application utilizando, fazendo e criando plugins.
+
+75
+00:05:39.000 --> 00:05:43.000
+E você pode escrever plugins utilizando algumas linguagens,
+
+76
+00:05:43.000 --> 00:05:46.000
+como é Lua, JavaScript e Golang.
+
+77
+00:05:46.000 --> 00:05:50.000
+Lembrando que o suporte, em geral, é bem maior para Lua,
+
+78
+00:05:50.000 --> 00:05:58.000
+porque o Kong foi feito em cima do Open REST, que foi codificado em Lua.
+
+79
+00:05:58.000 --> 00:06:04.000
+Então, em geral, as funcionamentos de Lua são mais maduras.
+
+80
+00:06:04.000 --> 00:06:09.000
+Mas também você pode escrever, ele tem um PDK chamado Plugin Development,
+
+81
+00:06:09.000 --> 00:06:12.000
+e JavaScript e Golang.
+
+82
+00:06:12.000 --> 00:06:17.000
+E você pode usar essas duas linguagens e fazer o seu plugin.
+
+83
+00:06:17.000 --> 00:06:20.000
+O Kong Application também possui alguns plugins de comunidade.
+
+84
+00:06:20.000 --> 00:06:27.000
+Então, por exemplo, existe o plugin de OpenID OpenSource.
+
+85
+00:06:27.000 --> 00:06:34.000
+E você pode instalar na versão Community e usar ele de maneira de boa,
+
+86
+00:06:34.000 --> 00:06:37.000
+usando o licenciamento dele, a parte B2.
+
+87
+00:06:37.000 --> 00:06:39.000
+Então, você pode utilizar sem nenhum problema.
+
+88
+00:06:39.000 --> 00:06:43.000
+Então, isso, na verdade, é o que é plugin.
+
+89
+00:06:43.000 --> 00:06:47.000
+Então, isso é importante, porque nos próximos vídeos,
+
+90
+00:06:47.000 --> 00:06:49.000
+a gente vai configurar alguns plugins.
+
+91
+00:06:49.000 --> 00:06:52.000
+Então, é importante que a gente entenda o que é um plugin.
+
+92
+00:06:52.000 --> 00:06:55.000
+E lembre-se, a macro IDE do plugin é um pedaço de código
+
+93
+00:06:55.000 --> 00:06:58.000
+que você vai executar dentro do conjunto de requisição.
+
+94
+00:06:58.000 --> 00:07:02.000
+No próximo vídeo, a gente vai configurar o nosso primeiro plugin.
+
+95
+00:07:02.000 --> 00:07:04.000
+A gente vai configurar o Relation ID.
+
+96
+00:07:04.000 --> 00:07:09.000
+E vamos ver qual vai ser o efeito dessa configuração no nosso request.
+
+97
+00:07:09.000 --> 00:07:10.000
+Então, até lá, pessoal.
+

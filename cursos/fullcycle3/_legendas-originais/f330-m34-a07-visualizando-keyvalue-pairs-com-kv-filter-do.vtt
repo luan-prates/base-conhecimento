@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.520
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje eu quero
+
+2
+00:00:05.520 --> 00:00:10.240
+ensinar pra vocês um plugin do Logstash, pra vocês entenderem o poder
+
+3
+00:00:10.240 --> 00:00:15.760
+da ferramenta, que é um plugin muito bacana, que é um plugin chamado KV, de
+
+4
+00:00:15.760 --> 00:00:22.400
+Key Value Filter. O que ele faz? Ele basicamente interpreta alguma
+
+5
+00:00:22.400 --> 00:00:27.600
+propriedade do evento que o Logstash recebe e ele busca certos padrões lá
+
+6
+00:00:27.600 --> 00:00:35.160
+dentro, ele extrai esse padrão e converte cada um desses caras num fio de
+
+7
+00:00:35.160 --> 00:00:39.280
+novo que a gente pode usar lá no Kibana. Se está difícil de entender, a gente vai
+
+8
+00:00:39.280 --> 00:00:44.400
+ver aqui na prática. Vamos abrir aqui a parte do Project, a gente vai fechar esse
+
+9
+00:00:44.400 --> 00:00:51.600
+cara, a gente vai vir aqui na LK, Logstash Pipeline aqui ó, configuração do Logstash.
+
+10
+00:00:51.600 --> 00:00:56.800
+Eu vou copiar aqui pra não ter margem de erro também, ainda mais que mexe com uma
+
+11
+00:00:56.800 --> 00:01:03.400
+regex, então também recomendo vocês copiarem aí. Eu adicionei dois filtros
+
+12
+00:01:03.400 --> 00:01:09.240
+novos aqui no meu Logstash. O primeiro dele é o filtro rub, que é basicamente
+
+13
+00:01:09.240 --> 00:01:18.240
+executar um código, executar um código aqui dentro do meu Logstash. E o que eu tô
+
+14
+00:01:18.240 --> 00:01:28.040
+fazendo? Eu tô pegando o event, event pra quem não sabe, é um objeto que o Logstash
+
+15
+00:01:28.040 --> 00:01:41.540
+recebe. Então ele recebe, por exemplo, um objeto com uma propriedade message, com uma
+
+16
+00:01:41.540 --> 00:01:46.640
+propriedade host, com várias propriedades aqui dependendo dos plugins, dos filtros que
+
+17
+00:01:46.640 --> 00:01:53.340
+você tá configurando. No caso, a gente vai trabalhar com a propriedade message, que
+
+18
+00:01:53.340 --> 00:01:59.240
+é o que veio de log, lembra lá no Kibana? Vamos lá mostrar pra vocês. Lembra lá aqui
+
+19
+00:01:59.240 --> 00:02:09.240
+mesmo, né? Cada um desses fields é um campo dentro desse event. No caso, a gente tá usando
+
+20
+00:02:09.240 --> 00:02:14.840
+message e tem um container name, então a gente tá usando message aqui. E aí a gente
+
+21
+00:02:14.840 --> 00:02:20.840
+tá usando esse cara pra rodar uma regex em cima dele. O que é essa regex aqui? Deixa
+
+22
+00:02:20.840 --> 00:02:32.640
+eu copiar ela e a gente vai dar uma olhada aqui. Regex. Vou colocar ela aqui. O que essa
+
+23
+00:02:32.640 --> 00:02:40.140
+regex captura? Ela captura dentro de um monte de texto, esse padrão aqui. Qualquer coisa
+
+24
+00:02:40.140 --> 00:02:50.340
+aqui dentro. Tudo que estiver dentro de chaves ou parênteses não. Chaves não, é só dentro
+
+25
+00:02:50.340 --> 00:02:59.140
+de square brackets, ou seja, só dentro das chaves. Chaves? Colchetes? Colchetes, né?
+
+26
+00:02:59.140 --> 00:03:05.240
+Colchetes. Agora deu branco. É, colchetes. Tudo que estiver dentro do colchetes, ele
+
+27
+00:03:05.240 --> 00:03:12.940
+vai capturar esse cara e vai extrair todos os colchetes e colocar dentro de uma propriedade
+
+28
+00:03:12.940 --> 00:03:19.440
+nova chamada kv-tags. Ele vai ser um array com todos os colchetes. A partir daí, ele
+
+29
+00:03:19.440 --> 00:03:25.040
+vai rodar o filtro kv, que é o que eu falei. O filtro kv, ou seja, filtro key-value, ele
+
+30
+00:03:25.040 --> 00:03:31.440
+vai ler com base nesse field que a gente acabou de criar, chamado kv-tags. Ele vai
+
+31
+00:03:31.440 --> 00:03:40.840
+splitar esses fields com base nos colchetes. Então, para cada um desses caras que tem
+
+32
+00:03:40.840 --> 00:03:46.440
+colchetes, ele vai fazer um split. E aí, para cada um dentro deles, ele vai fazer o value
+
+33
+00:03:46.440 --> 00:03:54.440
+split de dois pontos, ou seja, key, dois pontos, value. Então, ele vai identificar isso aqui
+
+34
+00:03:54.440 --> 00:04:00.340
+e vai fazer o trim desses caras. E aí, esse cara vai ser a key e esse cara vai ser o
+
+35
+00:04:00.340 --> 00:04:05.340
+value. Vamos ver como é que fica na prática isso aqui, para vocês verem que é legal?
+
+36
+00:04:05.340 --> 00:04:14.340
+Vamos adicionar um log lá no nosso main mesmo. Aqui no nosso main, vamos adicionar
+
+37
+00:04:14.340 --> 00:04:27.340
+private static final logger log igual logger factory.getlogger main.class. E aí, a gente
+
+38
+00:04:27.340 --> 00:04:39.340
+vai colocar aqui, log.info. Vamos colocar aqui uma tag chamada, sei lá, um simples
+
+39
+00:04:39.340 --> 00:04:45.340
+ranking aqui, o Steps.
+
+40
+00:04:52.340 --> 00:04:58.340
+Inicializando o Spring. E aí, aqui no final,
+
+41
+00:04:58.340 --> 00:05:15.340
+inicialize. Spring inicializado. Só para ser um exemplo mesmo. E a gente pode adicionar
+
+42
+00:05:15.340 --> 00:05:32.340
+mais, quantos a gente quiser. Então, sei lá, count2.1, count2.2. Então, sei lá, aqui vai ser qualquer coisa.
+
+43
+00:05:32.340 --> 00:05:44.340
+Vamos voltar lá para a nossa aplicação. A gente vai ter que executar compose build
+
+44
+00:05:44.340 --> 00:05:53.340
+no cache. A gente vai buildar ele de novo. Vamos gerar uma nova imagem para executar
+
+45
+00:05:53.340 --> 00:06:00.340
+novamente a aplicação. Enquanto a gente está fazendo isso, vamos no bash. A gente vai lá
+
+46
+00:06:00.340 --> 00:06:13.340
+no nosso querido sandbox e run.sh 14.29.15. A gente vai rodar novamente. Ah, ele não reiniciou.
+
+47
+00:06:13.340 --> 00:06:21.340
+Então, vamos fazer o seguinte. Vamos entrar na lk.docker.compose.euq-d-menos-force-recreate
+
+48
+00:06:21.340 --> 00:06:29.340
+logstash. A gente vai reinicializar o logstash porque a gente mudou a configuração dele.
+
+49
+00:06:29.340 --> 00:06:34.340
+Então, vamos dar um recreate nele. Enquanto isso, a gente está rebuildando a aplicação
+
+50
+00:06:34.340 --> 00:06:40.340
+porque a gente adicionou um novo código na aplicação. Ok, o logstash está pronto.
+
+51
+00:06:40.340 --> 00:06:45.340
+Vamos esperar a aplicação terminar de buildar para a gente poder executar, para a gente
+
+52
+00:06:45.340 --> 00:06:50.340
+poder ver o log dela no Kibana e para vocês poderem entender o que esse KB faz. É uma
+
+53
+00:06:50.340 --> 00:06:58.340
+forma bem legal de adicionar tags, que é um pouco do conceito de log estruturado.
+
+54
+00:07:00.340 --> 00:07:02.340
+Terminando de buildar.
+
+55
+00:07:02.340 --> 00:07:13.340
+E a infraestrutura está compilando a parte de infraestrutura.
+
+56
+00:07:16.340 --> 00:07:29.340
+Beleza, terminou. Agora é só basicamente executar o docker.compose.euq-d-menos-force-recreate app.
+
+57
+00:07:33.340 --> 00:07:36.340
+Acho que ele já vai pegar a nova imagem.
+
+58
+00:07:38.340 --> 00:07:44.340
+Vamos dar uma olhada só aqui, se ele pegou mesmo. É, pegou. Então o log já está lá certinho.
+
+59
+00:07:44.340 --> 00:07:47.340
+Vamos voltar aqui. Deixa eu apagar essa...
+
+60
+00:07:49.340 --> 00:07:53.340
+Apagando o regex. Vamos dar um refresh aqui.
+
+61
+00:07:53.340 --> 00:08:02.340
+Logou o nosso nome, step initializer.id. E vocês vão ver aqui agora, olha o que a gente tem aqui.
+
+62
+00:08:02.340 --> 00:08:17.340
+KvTags, step e id. Está vendo? Ou seja, esse filtro do logstash, ele entende a mensagem e captura
+
+63
+00:08:17.340 --> 00:08:24.340
+tudo que estiver dentro de colchetes e define como um campo indexado, filtrável.
+
+64
+00:08:24.340 --> 00:08:30.340
+Deixa eu tirar o message aqui e colocar, por exemplo, o step.
+
+65
+00:08:30.340 --> 00:08:36.340
+Nas mensagens que tem step, você consegue ver aqui. E o que a gente consegue fazer com isso?
+
+66
+00:08:36.340 --> 00:08:41.340
+A gente consegue vir aqui e criar dashboards. Vamos criar um dashboard, por exemplo.
+
+67
+00:08:41.340 --> 00:08:48.340
+Create visualization. A gente vai criar um visualization com base no step.
+
+68
+00:08:48.340 --> 00:08:53.340
+Vou adicionar aqui o step. E a gente vai mudar ele para um table.
+
+69
+00:08:55.340 --> 00:08:59.340
+E vamos... Cadê, cadê, cadê? Save and return.
+
+70
+00:09:00.340 --> 00:09:05.340
+Então, a gente consegue criar dashboards aqui. Deixa eu até mudar esse cara aqui.
+
+71
+00:09:05.340 --> 00:09:11.340
+Edit, edit lens, esse cara aqui.
+
+72
+00:09:15.340 --> 00:09:20.340
+Top values, será que eu não devo mudar esse nome? Rows, top values.
+
+73
+00:09:23.340 --> 00:09:28.340
+Steps, close, save and return.
+
+74
+00:09:29.340 --> 00:09:32.340
+Cadê?
+
+75
+00:09:33.340 --> 00:09:38.340
+Save aqui. Meu primeiro dashboard.
+
+76
+00:09:40.340 --> 00:09:44.340
+Então, a gente criou um dashboard com base em tags que tem lá.
+
+77
+00:09:44.340 --> 00:09:52.340
+E aí, por exemplo, o que você pode usar aqui? Você pode colocar, sei lá, ids de vídeo,
+
+78
+00:09:52.340 --> 00:09:59.340
+quantos vídeos estão sendo editados, qual passo da criação o vídeo está, se está draft.
+
+79
+00:09:59.340 --> 00:10:02.340
+Aqui você pode viajar, você pode adicionar qualquer tag que você quiser.
+
+80
+00:10:02.340 --> 00:10:06.340
+E pode ir criando vários, inclusive. Se eu quiser adicionar uma outra visualização,
+
+81
+00:10:06.340 --> 00:10:14.340
+tem step junto do identificador e ele é um table também, tá vendo?
+
+82
+00:10:14.340 --> 00:10:23.340
+Então eu consigo, olha, step, qual é o identificador desse cara e quantas vezes ele apareceu aqui no nosso log.
+
+83
+00:10:23.340 --> 00:10:27.340
+E aí dá pra viajar, a área, dá pra viajar.
+
+84
+00:10:30.340 --> 00:10:35.340
+Bom, é isso. Vamos sair sem salvar ali.
+
+85
+00:10:35.340 --> 00:10:39.340
+Agora a gente tem aqui os nossos logs, vamos adicionar mensagem de novo, vamos tirar o step.
+
+86
+00:10:40.340 --> 00:10:44.340
+Vamos aqui, então a gente consegue ver todos os nossos logs bonitinho.
+
+87
+00:10:44.340 --> 00:10:49.340
+Espero que vocês tenham gostado dessa dica aí, desse KVFilter.
+
+88
+00:10:49.340 --> 00:10:53.340
+É um filter muito bacana, lá no MercadoLibre a gente usa, inclusive.
+
+89
+00:10:53.340 --> 00:10:59.340
+Eu não sei se essa regex é a mais otimizada possível, então se você for por aí em produção,
+
+90
+00:10:59.340 --> 00:11:05.340
+toma cuidado com isso, mas fica aí a dica bem legal.
+
+91
+00:11:05.340 --> 00:11:09.340
+Espero que vocês tenham gostado, vejo vocês na próxima aula.
+

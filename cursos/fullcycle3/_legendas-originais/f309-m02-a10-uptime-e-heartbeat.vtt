@@ -1,0 +1,426 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.480
+Olá pessoal, tudo bem? Agora chegou a hora de a gente utilizar mais um
+
+2
+00:00:06.480 --> 00:00:13.080
+recurso interessante da família Bits, que vai nos ajudar a monitorar realmente
+
+3
+00:00:13.080 --> 00:00:20.120
+se as nossas aplicações elas estão ou se elas não estão de pé, legal? E a
+
+4
+00:00:20.120 --> 00:00:24.800
+gente está falando de um camarada chamado de HeartBeat, legal? Ou seja, o
+
+5
+00:00:24.800 --> 00:00:30.200
+beat do coração, ele verifica se a parada está rolando, legal? Então, vamos dar uma
+
+6
+00:00:30.200 --> 00:00:33.200
+olhada nesse cara para ver como é que ele funciona e como que a gente
+
+7
+00:00:33.200 --> 00:00:39.160
+conseguiria utilizar ele aqui dentro da nossa stack, tá? Então, novamente, estou aqui
+
+8
+00:00:39.160 --> 00:00:45.080
+na família Bits e você vai perceber que todos os beats, eles seguem exatamente o
+
+9
+00:00:45.080 --> 00:00:51.360
+mesmo padrão, ou seja, ele é um zip, um tar.gz que você baixa, ele tem um arquivo
+
+10
+00:00:51.360 --> 00:00:57.560
+de configuração YAML, legal? E você manda ele rodar e ele já integra ali com a sua
+
+11
+00:00:57.560 --> 00:01:02.960
+plataforma, legal? Então, essa que é a nossa grande sacada aqui desse cara.
+
+12
+00:01:02.960 --> 00:01:07.880
+Agora, uma coisa que é bem interessante aqui pra gente do HeartBeat é que a
+
+13
+00:01:07.880 --> 00:01:15.040
+gente consegue escolher diversos caras que a gente quer trabalhar para ele
+
+14
+00:01:15.040 --> 00:01:20.840
+monitorar. Então, o que eu vou fazer? Aqui dentro da nossa pastinha Bits, eu vou
+
+15
+00:01:20.840 --> 00:01:28.080
+criar um arquivo, uma pasta chamada HeartBeat, legal? E dentro dessa nossa
+
+16
+00:01:28.080 --> 00:01:37.120
+pastinha aqui, HeartBeat, eu vou pegar um arquivinho aqui bonitão, chamado de
+
+17
+00:01:37.120 --> 00:01:45.320
+HeartBeat.yaml. Esse arquivo aqui, HeartBeat.yaml, já dá pra ver o quão claro,
+
+18
+00:01:45.320 --> 00:01:51.080
+escancarado esse cara faz. Então, olha só que interessante, eu falo que a gente
+
+19
+00:01:51.080 --> 00:01:57.480
+tem o HeartBeat Monitors, e eu falo que é um tipo HTTP, a cada 5 segundos ele vai
+
+20
+00:01:57.480 --> 00:02:08.880
+acessar as URLs Elasticsearch 9200, Kibana 5601 e app 8000, legal? A app é um
+
+21
+00:02:08.880 --> 00:02:12.240
+outro container que eu tenho rodando, depois a gente vai chegar nele mais
+
+22
+00:02:12.240 --> 00:02:18.120
+especificamente. E uma outra parada aqui é o seguinte, com ICMP, ele vai dar um
+
+23
+00:02:18.120 --> 00:02:24.240
+ping no final das contas a cada 5 segundos, nos hosts, nesses caras aqui.
+
+24
+00:02:24.240 --> 00:02:30.560
+Então, basicamente essa é a configuração, legal? E uma outra coisa interessante é
+
+25
+00:02:30.560 --> 00:02:37.200
+que eu vou passar qual que é o usuário, qual que é o host, o usuário do
+
+26
+00:02:37.200 --> 00:02:41.440
+Elasticsearch, que vem por padrão, e a senha aqui que é Changeme, que é o padrão do
+
+27
+00:02:41.640 --> 00:02:47.080
+Elasticsearch, legal? Então, com isso galera, a gente tem o arquivo de
+
+28
+00:02:47.080 --> 00:02:52.120
+configuração do HeartBeat, a monitão aqui pra gente, e o que a gente vai
+
+29
+00:02:52.120 --> 00:02:57.720
+precisar fazer no final das contas, adivinha o que é? Pegar a configuração
+
+30
+00:02:57.720 --> 00:03:01.680
+dele do Docker Compose, deixa eu pegar ele aqui,
+
+31
+00:03:01.680 --> 00:03:10.080
+esse camaradinha, pra nos ajudar nesse processo. Então, vamos lá,
+
+32
+00:03:10.080 --> 00:03:17.680
+HeartBeat, docker-elastic.com, beats, HeartBeat.7.13, com o nome do
+
+33
+00:03:17.680 --> 00:03:22.920
+container name, eu vou colocar HeartBeat, no final das contas, o volume, eu vou
+
+34
+00:03:22.920 --> 00:03:28.560
+compartilhar aquele arquivo YAML que a gente fez, com o arquivo de, com o arquivo
+
+35
+00:03:28.560 --> 00:03:32.200
+beat de configuração que está instalado nesse container. Então, eu vou
+
+36
+00:03:32.200 --> 00:03:36.880
+substituir para seguir as nossas configurações. E uma das coisas aqui é
+
+37
+00:03:36.880 --> 00:03:40.240
+para que ele consiga fazer o setup dessa informação no Kibana
+
+38
+00:03:40.240 --> 00:03:43.080
+automaticamente. Então, eu coloquei com uma variável de
+
+39
+00:03:43.080 --> 00:03:49.200
+ambiente, que é o setup kibana-host igual a kibana-2.5601, legal?
+
+40
+00:03:49.200 --> 00:03:54.800
+Networks, aqui observability, e basicamente é isso que a gente precisa
+
+41
+00:03:54.800 --> 00:04:00.360
+para botar o nosso HeartBeat rodando. Então, eu vou dar um cubectl, não, né?
+
+42
+00:04:00.360 --> 00:04:07.520
+docker-compose-up-v, vamos subir aí o HeartBeat, e vamos ver como é que
+
+43
+00:04:07.520 --> 00:04:16.600
+tudo aqui se comporta. Vamos lá, docker-log-heartbeat, e já estabeleceu a conexão
+
+44
+00:04:16.600 --> 00:04:21.920
+aqui, um camarada. Então, vamos ver como é que esse cara aqui, ele acaba
+
+45
+00:04:21.920 --> 00:04:29.000
+trabalhando. Vamos lá aqui nesse meu monitor, eu vou chegar agora aqui, e eu vou
+
+46
+00:04:29.000 --> 00:04:35.640
+buscar a parte de uptime. O uptime é o que vai verificar, basicamente, os
+
+47
+00:04:35.640 --> 00:04:41.400
+nossos serviços. Se os nossos serviços estão no ar, se eles não estão, e tudo mais.
+
+48
+00:04:41.400 --> 00:04:48.800
+Então, vamos ver se ele já consegue sacar que tem um monitor começando a mandar as
+
+49
+00:04:48.800 --> 00:04:54.080
+informações aqui para o nosso Elasticsearch. Normalmente, ele demora um
+
+50
+00:04:54.080 --> 00:04:58.120
+pouquinho para quicar, vamos dizer assim, né?
+
+51
+00:04:58.120 --> 00:05:05.760
+Deixa eu colocar entre 2 e 3, eu vou dar um update. Prontinho.
+
+52
+00:05:06.320 --> 00:05:13.960
+Que bonitão, show de bola. Aqui está como unnamed, mas depois eu posso trabalhar
+
+53
+00:05:13.960 --> 00:05:19.200
+nisso, mas ele mostra o URL que a gente pode colocar, né? Então, olha só que
+
+54
+00:05:19.200 --> 00:05:23.720
+interessante, galera. Elasticsearch, app, ele está falando que esse
+
+55
+00:05:23.720 --> 00:05:29.120
+cara está down, porque a app 8000, nessa URL, por dentro, ele não está conseguindo
+
+56
+00:05:29.120 --> 00:05:34.320
+acessar. Então, olha só, ele está mostrando que esse cara já está down, esse cara está up,
+
+57
+00:05:34.320 --> 00:05:39.920
+esse cara aqui está up, esse cara aqui, esse cara aqui, e esse cara aqui, apm, está down.
+
+58
+00:05:40.440 --> 00:05:44.920
+Eu botei também para ele pingar o apm, que a gente vai instalar daqui a pouco.
+
+59
+00:05:44.920 --> 00:05:50.120
+Wesley, por que esse cara está down? Porque, provavelmente, esse app pode estar
+
+60
+00:05:50.120 --> 00:05:54.640
+em uma outra rede, alguma coisa desse tipo, depois a gente dá uma olhada. Mas, olha
+
+61
+00:05:54.640 --> 00:05:59.920
+só que maneiro, nesse momento, ele está trazendo aqui para a gente, e mostrando
+
+62
+00:05:59.920 --> 00:06:06.400
+que ele está monitorando 7 pontos, e nesse momento, desses 7 monitoramentos,
+
+63
+00:06:06.400 --> 00:06:13.840
+2 estão down e 5, nesse momento, estão up. E agora que a coisa vai ficando
+
+64
+00:06:13.840 --> 00:06:18.520
+realmente mais bacana para a gente conseguir trabalhar, porque ele consegue,
+
+65
+00:06:18.520 --> 00:06:23.200
+girando o gráfico aqui dos pings que ele vai trazendo,
+
+66
+00:06:23.200 --> 00:06:28.000
+a cada momento que ele vai trabalhando aqui, a gente consegue pegar essas
+
+67
+00:06:28.000 --> 00:06:32.720
+informações aqui para facilitar um pouquinho a nossa vida. A gente consegue
+
+68
+00:06:32.720 --> 00:06:38.520
+fazer a busca por HTTP e CMP, a gente consegue ver por portas que ele está
+
+69
+00:06:38.520 --> 00:06:43.000
+batendo, então perceba que ele já vai gerando todos os filtros que a gente
+
+70
+00:06:43.000 --> 00:06:47.400
+precisa aqui. Eu quero pegar todos que estão down, então ele já traz esse cara
+
+71
+00:06:47.400 --> 00:06:52.040
+aqui para mim. Cadê o status alerta? Aqui a gente vai ter que trabalhar com
+
+72
+00:06:52.040 --> 00:06:57.440
+ativação do mecanismo de alerta, e a gente vai falar disso por último, porque
+
+73
+00:06:57.440 --> 00:07:02.480
+para fazer isso, eu quero fazer isso na Elastic Cloud, para você ver ali como que
+
+74
+00:07:02.480 --> 00:07:06.520
+a gente consegue criar um cluster de verdade, no mundo real, para você
+
+75
+00:07:06.520 --> 00:07:13.000
+ver. Então, essa que é a grande pegada aqui, quando você está trabalhando com o
+
+76
+00:07:13.000 --> 00:07:17.280
+uptime. O uptime vai sempre nos ajudar e no
+
+77
+00:07:17.280 --> 00:07:22.160
+final das contas, o processo é bem simples em relação à parte de
+
+78
+00:07:22.160 --> 00:07:28.000
+configuração, porque a gente tem as URLs, ele traz a configuração aqui para
+
+79
+00:07:28.000 --> 00:07:33.120
+gente, os hosts que ele vai buscar, e está tudo certo. A gente já tem mais um
+
+80
+00:07:33.120 --> 00:07:39.040
+cara aqui de pé para nossa stack, para nos ajudar a monitorar e também
+
+81
+00:07:39.040 --> 00:07:43.400
+observar. Até agora, para a observabilidade, principalmente, que a
+
+82
+00:07:43.400 --> 00:07:47.360
+gente vai ter que ter, a gente tem métricas já. Então, daqui a pouco a
+
+83
+00:07:47.360 --> 00:07:52.560
+gente vai começar a adicionar outros caras no meio dessa história, para nos
+
+84
+00:07:52.560 --> 00:07:57.400
+ajudar durante todo esse processo. Um desses caras que a gente vai falar é o
+
+85
+00:07:57.400 --> 00:08:05.040
+que, no final das contas, a gente vai falar sobre tracing, e depois a
+
+86
+00:08:05.040 --> 00:08:10.440
+gente vai ter que falar com o log. Daí, a gente consegue fechar o ciclo, log,
+
+87
+00:08:10.440 --> 00:08:17.240
+tracing, métricas e uptime, aqui, quando a gente está falando com a Elastic Stack.
+
+88
+00:08:17.240 --> 00:08:22.680
+Está um pouquinho esquisitinho aqui para a gente, mas, basicamente, é porque eu
+
+89
+00:08:22.680 --> 00:08:26.080
+sempre estou trabalhando com um zoom maior aqui para vocês, para que você
+
+90
+00:08:26.080 --> 00:08:29.760
+consiga ver um pouquinho melhor. Mas, essa que é a grande pegada quando a
+
+91
+00:08:29.760 --> 00:08:34.240
+gente está trabalhando com Kibana. Obviamente, galera, quando você for
+
+92
+00:08:34.240 --> 00:08:39.680
+trabalhar em produção, e, normalmente, quando você faz isso, isso é um ponto
+
+93
+00:08:39.680 --> 00:08:44.560
+importante para eu falar para vocês. Aqui não é um treinamento de
+
+94
+00:08:44.560 --> 00:08:49.320
+engenheiro eléctrico e etc, que você vai sair configurando clusters e tudo mais,
+
+95
+00:08:49.320 --> 00:08:53.120
+porque não é nem o foco do curso. O foco do curso é você entender um pouco mais
+
+96
+00:08:53.120 --> 00:08:58.880
+sobre os conceitos de observabilidade. Então, tem opções de
+
+97
+00:08:58.880 --> 00:09:02.400
+trabalhar com certificados, configurações e tudo mais.
+
+98
+00:09:02.400 --> 00:09:07.560
+Aqui é o que ele usa para os índices que ele está usando, a expiração e tudo mais.
+
+99
+00:09:07.560 --> 00:09:12.920
+Mas, de forma geral, quando você for trabalhar isso em
+
+100
+00:09:12.920 --> 00:09:16.280
+produção, normalmente, na sua empresa, você vai ter uma pessoa que vai configurar
+
+101
+00:09:16.280 --> 00:09:20.680
+o cluster para você, ou você vai poder utilizar um serviço gerenciado da Elastic.
+
+102
+00:09:20.920 --> 00:09:25.800
+Hoje, na minha empresa, eu utilizo o serviço gerenciado da Elastic. A gente roda com
+
+103
+00:09:25.800 --> 00:09:31.280
+Elastic Stack, bonitona, perfeitinho, e a gente roda com o cluster gerenciado, para
+
+104
+00:09:31.280 --> 00:09:37.120
+que a gente não tenha que ficar escovando bit dos nossos clusters da Elastic.
+
+105
+00:09:37.120 --> 00:09:42.920
+Maravilha, meu povo! Então, está visto aqui mais um recurso bem bacana, que é o
+
+106
+00:09:42.920 --> 00:09:50.600
+recurso de Uptime. Bora, porque a gente tem mais coisa ainda para ver.
+

@@ -1,0 +1,538 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.240
+Olá pessoal, tudo bem? Agora a gente já tem o nosso Cluster Swarm funcionando e
+
+2
+00:00:06.240 --> 00:00:09.120
+chegou a hora de a gente fazer o deploy de uma aplicação.
+
+3
+00:00:09.120 --> 00:00:15.880
+Então vamos nessa, vamos criar mais um Galaxy, vamos trabalhar com o Galaxy para
+
+4
+00:00:15.880 --> 00:00:19.240
+criar mais uma role aqui para a gente conseguir trabalhar com o nosso
+
+5
+00:00:19.240 --> 00:00:24.480
+deployment, legal? Então vamos lá, vamos ver o que a gente consegue fazer aqui.
+
+6
+00:00:24.800 --> 00:00:31.560
+Primeira coisa que eu vou fazer aqui, vai ser voltar aqui para as minhas roles e
+
+7
+00:00:31.560 --> 00:00:39.280
+eu vou colocar aqui, vamos lá, Galaxy, Ansible Galaxy, Init e eu vou colocar aqui
+
+8
+00:00:39.280 --> 00:00:46.320
+o deploy, vou chamar isso aqui de deploy stack aqui pra gente. Vou entrar nesse
+
+9
+00:00:46.320 --> 00:00:50.720
+cara no deploy stack e no deploy stack o que a gente vai fazer? A gente vai
+
+10
+00:00:50.720 --> 00:00:55.600
+precisar de um docker-compose e a gente vai precisar da nossa tarefa para a
+
+11
+00:00:55.600 --> 00:01:01.120
+gente executar o nosso docker-compose. Eu vou criar aqui um docker-
+
+12
+00:01:01.120 --> 00:01:07.920
+compose.yaml, legal? E nesse nosso docker-compose.yaml, o que eu vou
+
+13
+00:01:07.920 --> 00:01:15.440
+fazer? Eu vou fazer o seguinte, eu vou colocar aqui o version 3 services, eu vou
+
+14
+00:01:15.440 --> 00:01:24.920
+chamar esse camarada aqui da minha aplicação, vou chamar isso aqui de app e
+
+15
+00:01:24.920 --> 00:01:31.200
+aqui eu vou colocar a minha imagem, legal? Vou deixar em ginex, mas a gente já atualiza, port e
+
+16
+00:01:31.200 --> 00:01:37.400
+agora a porta aqui, eu vou colocar a porta 3000 e aqui eu também vou colocar
+
+17
+00:01:37.400 --> 00:01:41.040
+na porta 3000. O porquê que eu estou dizendo isso? Porque aqui a gente vai
+
+18
+00:01:41.040 --> 00:01:49.560
+utilizar uma imagem que eu tenho chamada hello express e nesse meu hello
+
+19
+00:01:49.560 --> 00:01:54.280
+express eu estou rodando um express na porta 3000. Mas não é só isso galera,
+
+20
+00:01:54.280 --> 00:01:57.960
+quando a gente vai trabalhar com o docker swarm, a gente tem alguns outros
+
+21
+00:01:57.960 --> 00:02:02.320
+parâmetros que a gente pode passar, que são referentes ao nosso deploy. Por
+
+22
+00:02:02.320 --> 00:02:08.080
+exemplo, eu posso colocar que o mode dele é replicated, ou seja, ele vai ter
+
+23
+00:02:08.080 --> 00:02:13.760
+réplicas em todos os camaradas, ele vai poder replicar em qualquer um dos nossos
+
+24
+00:02:13.760 --> 00:02:18.080
+nodes. Outra coisa que eu vou falar, quantas réplicas eu vou querer desse
+
+25
+00:02:18.080 --> 00:02:23.200
+cara? Eu vou querer três réplicas, uma réplica em cada node aqui do meu
+
+26
+00:02:23.200 --> 00:02:30.120
+cluster e aqui eu vou colocar também um restart, restart policy e aqui eu vou
+
+27
+00:02:30.120 --> 00:02:34.920
+colocar condition on failure, não vou colocar aqui. Isso significa que se der
+
+28
+00:02:34.920 --> 00:02:38.560
+algum problema ele vai restartar o meu cluster, legal?
+
+29
+00:02:38.560 --> 00:02:42.440
+Agora uma coisa que você... o meu cluster não, o meu container.
+
+30
+00:02:42.440 --> 00:02:45.920
+Agora uma coisa que você deve estar pensando é, por que que eu coloquei esse
+
+31
+00:02:45.920 --> 00:02:51.560
+arquivo dentro aqui de files? Esse que é o nosso grande ponto que começa a fazer
+
+32
+00:02:51.560 --> 00:02:56.920
+mais sentido aqui pra gente. Quando nós estamos trabalhando com as
+
+33
+00:02:56.920 --> 00:03:02.000
+rows, você pode pegar esses arquivos que estão em files e conseguir copiar, por
+
+34
+00:03:02.000 --> 00:03:07.080
+exemplo, pra dentro da máquina de uma forma bem simples. Então vamos fazer
+
+35
+00:03:07.080 --> 00:03:14.000
+isso aqui funcionar. Vou aqui em tasks e agora que eu estou em tasks desse cara, a
+
+36
+00:03:14.000 --> 00:03:18.360
+primeira tarefa que eu vou rodar aqui vai ser o seguinte, olha só, name, vou
+
+37
+00:03:18.360 --> 00:03:27.440
+chamar de copy docker-compose-to-remotehost, legal?
+
+38
+00:03:27.440 --> 00:03:36.280
+E agora aqui eu vou dar um copy, legal? E eu vou dar um copy da seguinte forma, eu
+
+39
+00:03:36.280 --> 00:03:44.440
+vou falar aqui, eu vou falar o seguinte, o src vai se
+
+40
+00:03:44.440 --> 00:03:50.480
+chamar docker-compose.yml e o destino vai ser
+
+41
+00:03:50.480 --> 00:04:01.120
+docker-opt-docker-compose.yml, legal? O que significa? Eu estou falando o
+
+42
+00:04:01.120 --> 00:04:05.120
+seguinte, vai pegar o arquivo docker-compose.yml que está dentro aqui de
+
+43
+00:04:05.120 --> 00:04:14.240
+files e você vai jogar esse cara aqui no docker-compose.yml, legal? Lá do
+
+44
+00:04:14.240 --> 00:04:19.800
+servidor. Basicamente é isso que eu estou fazendo ele trabalhar nesse exato
+
+45
+00:04:19.800 --> 00:04:24.440
+momento. E depois que ele fizer isso, eu vou criar uma tarefa aqui chamado de
+
+46
+00:04:24.440 --> 00:04:32.880
+deploy-stack, que vai ser o seguinte, docker-stack e aqui dentro de docker-stack
+
+47
+00:04:32.880 --> 00:04:39.520
+eu vou ter um state que é present e eu vou chamar esse cara aqui de, o name eu
+
+48
+00:04:39.520 --> 00:04:48.120
+vou chamar de app e o compose file, o meu compose, ele vai ficar na onde?
+
+49
+00:04:48.120 --> 00:04:54.440
+Na opt-docker-compose.yml, aqui pra mim lá naquela máquina. Então o que vai
+
+50
+00:04:54.440 --> 00:04:59.680
+acontecer? Quando eu rodar isso aqui, ele vai fazer o deploy na minha aplicação.
+
+51
+00:04:59.680 --> 00:05:03.920
+Agora em qual máquina que eu vou rodar isso? Na minha manager, porque a manager é
+
+52
+00:05:03.920 --> 00:05:07.760
+o camarada que vai subir a minha stack e daí vai começar a replicar para as
+
+53
+00:05:07.760 --> 00:05:11.640
+outras máquinas. Então nesse nosso caso aqui, quando eu
+
+54
+00:05:11.640 --> 00:05:17.880
+chegar aqui no main, o que eu vou fazer? Eu vou copiar esse cara, vou jogar aqui
+
+55
+00:05:17.880 --> 00:05:22.960
+embaixo, tá? E aqui na manager eu vou falar o
+
+56
+00:05:22.960 --> 00:05:32.520
+seguinte, você vai rodar a role deploy-stack, legal? E agora a gente vai
+
+57
+00:05:32.520 --> 00:05:35.720
+botar isso pra rodar e ver se vai funcionar o que a gente acabou de
+
+58
+00:05:35.720 --> 00:05:40.640
+colocar, legal? Então vamos lá, eu vou dar um
+
+59
+00:05:40.640 --> 00:05:54.680
+"-i", não é ssh-i, é ansible-playbook. Vamos botar o cara pra rodar, ele vai
+
+60
+00:05:54.680 --> 00:05:57.760
+tentar inicializar o cluster swarm também ainda, né?
+
+61
+00:05:57.760 --> 00:06:04.600
+Eu acabei não comentando, mas deixa lá ele tentando dar o join e agora ele vai, subiu
+
+62
+00:06:04.600 --> 00:06:11.920
+já o arquivo e agora já conseguiu subir o deploy-stack aqui pra gente.
+
+63
+00:06:11.920 --> 00:06:17.520
+Então ele copiou o arquivo pra máquina e deu um deploy na nossa stack. Wesley,
+
+64
+00:06:17.520 --> 00:06:21.600
+como que eu vou saber agora se isso aqui está funcionando?
+
+65
+00:06:21.600 --> 00:06:26.880
+Bom, a primeira coisa que eu vou fazer aqui é a gente ter um pouco mais de
+
+66
+00:06:26.880 --> 00:06:30.400
+noção do que está acontecendo com o nosso docker swarm.
+
+67
+00:06:30.400 --> 00:06:35.720
+Então a gente lembra que a gente deu um docker swarm node-ls, a gente vê
+
+68
+00:06:35.720 --> 00:06:45.320
+todos os nodes rolando e agora eu consigo dar um docker-service-ps e eu
+
+69
+00:06:45.320 --> 00:06:50.960
+tenho que dar o nome do serviço aqui, nesse caso aqui pra gente. Deixa eu ver,
+
+70
+00:06:50.960 --> 00:06:56.680
+docker-service, ele tem o docker-service-ls que ele traz os meus
+
+71
+00:06:56.680 --> 00:07:03.640
+serviços e ele tem um serviço meu aqui chamado app-app, porque o nome do
+
+72
+00:07:03.640 --> 00:07:09.000
+meu serviço lá no meu docker-compose era app e no meu deploy-stack aqui era
+
+73
+00:07:09.000 --> 00:07:14.480
+também app. Então ele ficou app-app, ele tá um mode aqui replicated e
+
+74
+00:07:14.480 --> 00:07:20.280
+réplicas, três réplicas, legal? E olha só que interessante, ele está
+
+75
+00:07:20.280 --> 00:07:25.160
+rodando esse cara aqui na porta 3000. Wesley, como que eu consigo ter mais
+
+76
+00:07:25.160 --> 00:07:34.680
+detalhes desse serviço? Eu consigo dar um docker-service-ps, app-app e
+
+77
+00:07:34.680 --> 00:07:39.320
+agora aqui, deixa eu diminuir a fonte, mas vai ficar um pouco melhor pra você
+
+78
+00:07:39.320 --> 00:07:44.240
+apesar de ficar menor aí. Então recomendo que você bote a parada em full screen.
+
+79
+00:07:44.240 --> 00:07:49.280
+Eu vou rodar aqui e olha só que interessante, eu vou aumentar agora a
+
+80
+00:07:49.280 --> 00:07:55.280
+fonte, ele está falando que a réplica número 1 está rodando nessa máquina
+
+81
+00:07:55.280 --> 00:08:00.840
+aqui, essa outra está rodando nessa outra máquina e essa aqui está rodando nessa
+
+82
+00:08:00.840 --> 00:08:04.280
+outra máquina, legal? Agora uma coisa que é bem interessante
+
+83
+00:08:04.280 --> 00:08:15.120
+pra gente ver é que se eu dou, por exemplo, aqui um docker-ps, você vai
+
+84
+00:08:15.120 --> 00:08:19.360
+ver que eu vou ver o meu container rodando aqui nessa minha máquina, legal?
+
+85
+00:08:19.360 --> 00:08:24.120
+Então isso aqui que é bem interessante e se eu entrar nas outras máquinas
+
+86
+00:08:24.120 --> 00:08:27.880
+você vai perceber também que esse container está rodando, por quê? Porque
+
+87
+00:08:27.880 --> 00:08:33.120
+ele está sendo replicado automaticamente e se eu desse, por exemplo, um docker-service-scale
+
+88
+00:08:33.120 --> 00:08:44.880
+app-underline, app igual a 6, olha o que ele vai fazer, ele vai
+
+89
+00:08:44.880 --> 00:08:49.840
+iniciar mais três containers, porque a gente estava rodando com três, dentro
+
+90
+00:08:49.840 --> 00:08:56.240
+dessas outras máquinas. Então agora se eu der um docker-service-ps, você vai ver
+
+91
+00:08:56.240 --> 00:09:03.560
+que eu estou com seis containers rodando a mesma aplicação dentro dessas três
+
+92
+00:09:03.560 --> 00:09:09.560
+máquinas aqui pra mim. Então você consegue ver um container rodando em
+
+93
+00:09:09.560 --> 00:09:18.800
+cada host. E agora se eu der um service node-ls, você vai ver aqui que eu estou
+
+94
+00:09:18.800 --> 00:09:25.440
+com esse meu serviço, está replicado, rodando com seis réplicas, com essa
+
+95
+00:09:25.440 --> 00:09:30.160
+imagem na porta 3000. Wesley, mas como que eu sei que isso aqui está funcionando?
+
+96
+00:09:30.160 --> 00:09:35.920
+A gente pode fazer um teste, eu posso chegar aqui nas minhas instâncias, EC2,
+
+97
+00:09:35.920 --> 00:09:41.200
+posso clicar aqui, pegar o meu IP público, nesse meu IP eu sei que eu estou
+
+98
+00:09:41.200 --> 00:09:45.320
+rodando o indinex de cara, que a gente subiu, mas eu sei que se eu colocar na
+
+99
+00:09:45.320 --> 00:09:50.440
+porta 3000 aqui, eu tenho que ver aquele meu hello express que está escrito full
+
+100
+00:09:50.440 --> 00:09:57.240
+cycle aqui pra mim. Então olha só galera, a gente realizou desde a
+
+101
+00:09:57.240 --> 00:10:08.920
+configuração de um docker até o nosso processo de deploy da nossa máquina.
+
+102
+00:10:08.920 --> 00:10:14.840
+Agora tem um ponto muito, mas muito importante que eu não falei aqui pra
+
+103
+00:10:14.840 --> 00:10:17.760
+você, e o porquê que isso está funcionando.
+
+104
+00:10:17.760 --> 00:10:21.840
+Isso é importantíssimo eu falar, já estava esquecendo.
+
+105
+00:10:22.560 --> 00:10:27.600
+Você só está conseguindo fazer esse deploy por um único motivo, qual é o
+
+106
+00:10:27.600 --> 00:10:30.800
+motivo? Eu não sei se quando a gente estava
+
+107
+00:10:30.800 --> 00:10:36.600
+trabalhando na instalação do docker, eu mostrei alguns pacotes de dependências
+
+108
+00:10:36.600 --> 00:10:43.240
+pra instalar o docker compose.
+
+109
+00:10:43.240 --> 00:10:46.240
+Deixa eu fechar tudo aqui.
+
+110
+00:10:47.240 --> 00:10:53.920
+Vou fechar, que era na instalação do docker. Vamos aqui,
+
+111
+00:10:53.920 --> 00:11:05.040
+tasks, está aqui. Nesse cara aqui, eu fiz uma alteração.
+
+112
+00:11:05.040 --> 00:11:10.800
+Qual que é a alteração? Eu adicionei novamente a opção do python pip, virtualenv,
+
+113
+00:11:11.240 --> 00:11:19.320
+python3-reptaptools, e instalei o pacote jsondiff, porque esse pacote aqui é
+
+114
+00:11:19.320 --> 00:11:25.120
+necessário para que o nosso docker compose consiga parciar o json.
+
+115
+00:11:25.120 --> 00:11:32.320
+Provavelmente, se você rodou da forma como estava antes na sua aplicação,
+
+116
+00:11:32.320 --> 00:11:36.480
+o que acontece? Quando você tentou dar o deploy no stack,
+
+117
+00:11:36.480 --> 00:11:41.560
+provavelmente ele deve ter dado algum erro no docker compose, porque está
+
+118
+00:11:41.560 --> 00:11:47.720
+faltando esse camarada aqui. Então, dessa forma, eu fiz essa instalação.
+
+119
+00:11:47.720 --> 00:11:52.640
+Adicionei esses pacotes e também adicionei o jsondiff
+
+120
+00:11:52.640 --> 00:11:56.560
+aqui pra gente. Estou feliz e contente, não esqueça de
+
+121
+00:11:56.560 --> 00:12:02.080
+fazer alteração na sua máquina também. Um outro ponto também, sempre
+
+122
+00:12:02.080 --> 00:12:06.560
+lembrando, a gente só está conseguindo rodar o docker, todas essas coisas aqui,
+
+123
+00:12:06.560 --> 00:12:14.840
+porque a gente tem o plugin instalado do docker community, etc, que eu mostrei
+
+124
+00:12:14.840 --> 00:12:20.880
+pra vocês aqui em cima, do community docker. Para você conseguir trabalhar,
+
+125
+00:12:20.880 --> 00:12:24.920
+você tem que dar um ansible-galax collection install community docker,
+
+126
+00:12:24.920 --> 00:12:30.920
+senão não vai rodar. Isso aqui é super, super, super importante ser
+
+127
+00:12:30.920 --> 00:12:36.400
+lembrado aí pra você. Maravilha? Então, agora, nesse momento, a gente já está
+
+128
+00:12:36.400 --> 00:12:42.600
+feliz, nós estamos contentes, porque nós temos esse pedaço aqui,
+
+129
+00:12:42.600 --> 00:12:51.000
+esse achievement realizado. Porém, eu acredito que você deva estar pensando,
+
+130
+00:12:51.000 --> 00:12:56.480
+poxa Wesley, eu consegui fazer tanta coisa, mas eu só usei duas pastas até agora, daqui.
+
+131
+00:12:57.120 --> 00:13:02.160
+Para que servem as outras coisas? Então, no próximo capítulo, quando a gente for
+
+132
+00:13:02.160 --> 00:13:07.680
+falar mais sobre o ansible-galax, a gente vai trabalhar com alguns outros
+
+133
+00:13:07.680 --> 00:13:12.600
+camaradas para nos ajudar. Maravilha? Um grande abraço para você, tudo de bom e
+
+134
+00:13:12.600 --> 00:13:15.720
+até o nosso próximo vídeo.
+

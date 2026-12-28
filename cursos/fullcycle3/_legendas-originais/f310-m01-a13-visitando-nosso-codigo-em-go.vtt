@@ -1,0 +1,514 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.800
+Bom, pessoal, chegou a hora de a gente colocar um pouquinho a nossa mão na massa, tá?
+
+2
+00:00:07.800 --> 00:00:14.400
+O nosso objetivo aqui, pessoal, é o seguinte, é mostrar um pouco essa dinâmica da Open
+
+3
+00:00:14.400 --> 00:00:19.800
+Telemetry funcionando, principalmente na parte de tracing, porque log, a maioria das pessoas
+
+4
+00:00:19.800 --> 00:00:25.760
+já estão acostumadas que os dados do log vão, a gente tem muita coisa da Open Telemetry
+
+5
+00:00:25.760 --> 00:00:29.040
+que os logs ainda não estão prontos e tudo mais.
+
+6
+00:00:29.040 --> 00:00:33.120
+Então qual que é o nosso objetivo agora aqui?
+
+7
+00:00:33.120 --> 00:00:38.360
+Nosso objetivo vai ser o seguinte, nós vamos ter duas aplicações, uma aplicação desenvolvida
+
+8
+00:00:38.360 --> 00:00:44.440
+em Go e uma outra aplicação desenvolvida em Node.js.
+
+9
+00:00:44.440 --> 00:00:54.560
+A aplicação em Go, ela vai depender da aplicação em Node.js para poder exibir um JSON, um resultado
+
+10
+00:00:54.560 --> 00:00:55.560
+final.
+
+11
+00:00:55.560 --> 00:00:58.000
+Então, basicamente, o que vai acontecer?
+
+12
+00:00:58.000 --> 00:01:04.160
+A aplicação em Go vai fazer uma consulta de API na aplicação em Node.js e depois,
+
+13
+00:01:04.160 --> 00:01:11.160
+a aplicação em Node.js respondendo o que vai acontecer, a gente mostra o resultado.
+
+14
+00:01:11.160 --> 00:01:18.760
+Porém, contudo, todavia, entretanto, nós temos um desafio aí.
+
+15
+00:01:18.760 --> 00:01:27.880
+Esse resultado, para ele aparecer, está demorando um pouco e a gente não sabe se é a API do
+
+16
+00:01:27.880 --> 00:01:33.360
+Node.js que está demorando muito ou se é uma função que está rodando também em
+
+17
+00:01:33.360 --> 00:01:38.160
+conjunto no Go que está fazendo a nossa aplicação ficar lenta.
+
+18
+00:01:38.160 --> 00:01:47.320
+E ambas, né, ambas chamadas de API e a aplicação que faz um processamento no Go estão dentro
+
+19
+00:01:47.320 --> 00:01:48.400
+da mesma função.
+
+20
+00:01:48.400 --> 00:01:53.720
+Como que eu vou saber aonde está o meu gargalo?
+
+21
+00:01:53.720 --> 00:01:57.120
+E é por conta disso que a gente tem o que?
+
+22
+00:01:57.120 --> 00:02:04.160
+O nosso famoso Tracing, que é o nosso objetivo final aqui para a gente finalizar esse nosso
+
+23
+00:02:04.160 --> 00:02:11.800
+módulo, como que eu posso dizer, para a gente finalizar esse nosso módulo aí com chave
+
+24
+00:02:11.800 --> 00:02:12.800
+de ouro.
+
+25
+00:02:12.800 --> 00:02:13.800
+Legal?
+
+26
+00:02:13.800 --> 00:02:17.680
+Seguinte, pessoal, vamos aqui somente para você entender.
+
+27
+00:02:17.840 --> 00:02:24.120
+Se você chegar aqui, tem uma pastinha aqui chamada Hotel.
+
+28
+00:02:24.120 --> 00:02:26.720
+Eu fiz uma misturança aqui, mas não se preocupe.
+
+29
+00:02:26.720 --> 00:02:32.280
+A gente tem um arquivo Go aqui, o main.go, e a gente tem uma pastinha do Node.js com
+
+30
+00:02:32.280 --> 00:02:34.120
+a aplicação em Node.
+
+31
+00:02:34.120 --> 00:02:36.680
+Não se preocupe com isso por enquanto.
+
+32
+00:02:36.680 --> 00:02:41.640
+Eu tenho também um Docker Compose que ele vai subir para a gente uma aplicação chamada
+
+33
+00:02:41.640 --> 00:02:42.640
+Zipkin.
+
+34
+00:02:42.880 --> 00:02:48.200
+O Zipkin, inclusive, tem um padrão para a parte de Tracing, para a parte de rastreabilidade.
+
+35
+00:02:48.200 --> 00:02:51.680
+Ele é um concorrente do Jaeger para a gente.
+
+36
+00:02:51.680 --> 00:02:54.160
+Então o que a gente vai fazer?
+
+37
+00:02:54.160 --> 00:03:02.280
+Nosso objetivo é que todas as transações que acontecerem no nosso lado do Go e todas
+
+38
+00:03:02.280 --> 00:03:10.320
+as transações que acontecerem no lado do Node.js, elas vão ser enviadas para o Zipkin
+
+39
+00:03:10.320 --> 00:03:16.440
+e o Zipkin tem que ser capaz de mostrar o nosso Tracing aqui para a gente.
+
+40
+00:03:16.440 --> 00:03:17.440
+Legal?
+
+41
+00:03:17.440 --> 00:03:22.520
+Então esse é o nosso objetivo aqui, utilizando, obviamente, OpenTelemetry.
+
+42
+00:03:22.520 --> 00:03:26.920
+Então o nosso primeiro passo que eu vou fazer aqui, agora, vai ser o seguinte, eu vou dar
+
+43
+00:03:26.920 --> 00:03:33.160
+um Docker Compose app-d para eu subir o meu Zipkin aqui funcionando.
+
+44
+00:03:33.160 --> 00:03:34.160
+Legal?
+
+45
+00:03:34.160 --> 00:03:38.440
+Vamos esperar só alguns momentos para ver se esse cara está no ar mesmo, vou copiar
+
+46
+00:03:38.440 --> 00:03:39.440
+a porta.
+
+47
+00:03:39.760 --> 00:03:49.440
+Vou acessar aqui, localhost 2.940 e está aqui o nosso Zipkin funcionando.
+
+48
+00:03:49.440 --> 00:03:55.120
+Não tem nada aqui para ele buscar, não tem o ID do Tracing, não tem nada nesse momento
+
+49
+00:03:55.120 --> 00:03:56.120
+aqui.
+
+50
+00:03:56.120 --> 00:03:58.120
+É o que a gente estava esperando mesmo.
+
+51
+00:03:58.120 --> 00:04:06.720
+Agora, eu quero mostrar para você a análise do código em Go e a análise do nosso código
+
+52
+00:04:06.720 --> 00:04:07.720
+em Node.
+
+53
+00:04:07.720 --> 00:04:08.720
+Ok?
+
+54
+00:04:09.000 --> 00:04:10.000
+Então vamos lá, galera.
+
+55
+00:04:10.000 --> 00:04:15.120
+Vamos ver o nosso código em Go para você ver aonde vai estar o nosso problema.
+
+56
+00:04:15.120 --> 00:04:19.360
+Eu vou abrir a minha aplicação main.go e eu quero mostrar, deixa eu até apagar isso
+
+57
+00:04:19.360 --> 00:04:24.400
+aqui, e eu quero mostrar para você um pouco a estrutura dessa parada aqui.
+
+58
+00:04:24.400 --> 00:04:32.960
+Se você perceber, eu habilitei uma variável de Tracing, estartei aqui a minha configuração
+
+59
+00:04:32.960 --> 00:04:38.120
+do OpenTelemetry, falando que todas as opções, tudo que acontecer é para ele enviar para
+
+60
+00:04:38.520 --> 00:04:44.520
+o nosso Zipkin naquela porta que a gente já escolheu e eu estou criando uma nova rota
+
+61
+00:04:44.520 --> 00:04:49.840
+aqui para mim, para eu responder no Home Handler, ou seja, quando alguém acessar a home da
+
+62
+00:04:49.840 --> 00:04:54.920
+minha aplicação, a nossa aplicação tem que funcionar.
+
+63
+00:04:54.920 --> 00:05:01.720
+Mas eu não sei se você percebeu, eu estou adicionando aqui um middleware do OpenTelemetry.
+
+64
+00:05:01.720 --> 00:05:04.680
+O que isso vai significar para mim?
+
+65
+00:05:04.680 --> 00:05:10.280
+Vai significar que todas as vezes que rodar qualquer requisição HTTP, esse middleware
+
+66
+00:05:10.280 --> 00:05:16.040
+vai interceptar e vai conseguir adicionar dados de contexto e coisas do tipo.
+
+67
+00:05:16.040 --> 00:05:23.720
+E aqui vem a nossa jogada, e aqui vem o nosso grande poder quando nós estamos trabalhando
+
+68
+00:05:23.720 --> 00:05:26.000
+com o OpenTelemetry.
+
+69
+00:05:26.000 --> 00:05:31.760
+Se você olhar aqui, eu tenho essa minha função Home Handler, que é a função que vai responder
+
+70
+00:05:31.880 --> 00:05:36.640
+quando a gente acessar a barra, acessar a nossa aplicação com barra.
+
+71
+00:05:36.640 --> 00:05:43.640
+Então a gente tem aqui o response, a gente tem o request e a nossa primeira linha aqui,
+
+72
+00:05:43.640 --> 00:05:49.160
+se você perceber, nós estamos pegando o contexto da nossa requisição.
+
+73
+00:05:49.160 --> 00:05:51.160
+E o porquê que eu estou fazendo isso?
+
+74
+00:05:51.160 --> 00:05:57.560
+Porque são através dos contextos que a gente pode passar, por exemplo, o request ID, que
+
+75
+00:05:57.560 --> 00:06:03.600
+vai identificar dos dois lados que eles fazem parte da mesma request, por exemplo.
+
+76
+00:06:03.600 --> 00:06:09.280
+E agora, galera, vem exatamente aquele problema que eu falei para você.
+
+77
+00:06:09.280 --> 00:06:18.600
+A nossa aplicação vai executar dois processamentos dentro dessa nossa rota.
+
+78
+00:06:18.600 --> 00:06:23.800
+O primeiro processamento, eu o chamei de process file, ou seja, imagina que a gente lê um
+
+79
+00:06:23.960 --> 00:06:27.440
+arquivo gigante aqui e está demorando um tempão.
+
+80
+00:06:27.440 --> 00:06:36.080
+Então, usando o OpenTelemetry, eu criei aqui, se você perceber, uma variável chamada de
+
+81
+00:06:36.080 --> 00:06:45.200
+process file e aqui, se você perceber, eu dei um tracer start, passando o meu contexto
+
+82
+00:06:45.200 --> 00:06:50.600
+e eu dei um nome para essa parte, para essa rotina do meu programa.
+
+83
+00:06:50.880 --> 00:06:56.040
+Essa rotina a gente chama de expanse, só para você saber.
+
+84
+00:06:56.040 --> 00:06:57.360
+Então o que está acontecendo?
+
+85
+00:06:57.360 --> 00:07:02.400
+Eu iniciei essa rotina e, obviamente, para eu não ter que ler um arquivo grande, eu
+
+86
+00:07:02.400 --> 00:07:08.520
+fiz o meu programa dormir por 100 milissegundos e depois eu finalizei essa parte.
+
+87
+00:07:08.520 --> 00:07:15.840
+Pessoal, já pensou se para fazer isso com Elastic era uma coisa, com Datadog outra,
+
+88
+00:07:15.840 --> 00:07:19.360
+com Dynatrace outra?
+
+89
+00:07:19.360 --> 00:07:23.280
+Então aqui a gente está utilizando todos os padrões do OpenTelemetry.
+
+90
+00:07:23.280 --> 00:07:25.000
+Então o que acontece?
+
+91
+00:07:25.000 --> 00:07:29.600
+Isso aqui vai poder funcionar com qualquer tipo de vendor, beleza?
+
+92
+00:07:29.600 --> 00:07:35.120
+Então está aqui a nossa primeira rotina complicada, primeira rotina, rotina 1, que
+
+93
+00:07:35.120 --> 00:07:42.600
+é o nosso process file e agora nós temos a nossa rotina 2.
+
+94
+00:07:42.600 --> 00:07:51.640
+Olha só a gente inicializando a nossa rotina 2, fazer request HTTP.
+
+95
+00:07:51.640 --> 00:07:58.280
+Então olha só que interessante, para a gente começar essa rotina, eu coloquei aqui, HTTP
+
+96
+00:07:58.280 --> 00:08:03.640
+call, tracer start, igualzinho o que a gente fez aqui, legal?
+
+97
+00:08:03.640 --> 00:08:11.560
+E agora eu chamei ele de request remote json, aqui eu chamei de process file, aqui eu chamei
+
+98
+00:08:11.560 --> 00:08:14.480
+de request remote json.
+
+99
+00:08:14.480 --> 00:08:21.560
+E agora, o que eu vou fazer, deixa eu até colocar aqui localhost, aqui para a gente,
+
+100
+00:08:21.560 --> 00:08:23.440
+o que eu vou fazer?
+
+101
+00:08:23.440 --> 00:08:35.000
+Eu estou fazendo uma requisição para o nosso Node.js, passando inclusive o meu contexto.
+
+102
+00:08:35.000 --> 00:08:37.840
+O que significa passar o contexto?
+
+103
+00:08:37.840 --> 00:08:44.960
+Passar inclusive o meu request ID, para garantir que o meu Node.js saiba qual requisição
+
+104
+00:08:44.960 --> 00:08:48.760
+está chegando lá para ele também armazenar, legal?
+
+105
+00:08:48.760 --> 00:08:59.640
+Então eu estou preparando a minha requisição e aqui eu faço o do, ou seja, chamo a requisição,
+
+106
+00:08:59.640 --> 00:09:00.840
+faça o request.
+
+107
+00:09:00.840 --> 00:09:06.560
+Se tiver algum problema, don't fatal, agora eu vou pegar o corpo da requisição, vou
+
+108
+00:09:06.560 --> 00:09:14.120
+esperar 300 milissegundos, porque eu estou preguiçoso, e depois eu vou finalizar esse
+
+109
+00:09:14.120 --> 00:09:16.440
+meu outro spam.
+
+110
+00:09:16.440 --> 00:09:22.680
+Então não sei se você percebeu, aqui eu vou para a rotina número 1 e aqui eu vou
+
+111
+00:09:22.680 --> 00:09:25.840
+para a rotina número 2.
+
+112
+00:09:25.840 --> 00:09:32.720
+E agora eu vou para a rotina número 3 ainda aqui com vocês, qual que é?
+
+113
+00:09:32.720 --> 00:09:36.880
+É a nossa render content, o que é o render content?
+
+114
+00:09:36.880 --> 00:09:40.720
+O tempo de ele imprimir na tela o resultado.
+
+115
+00:09:40.720 --> 00:09:51.960
+Então aqui eu vou colocar a rotina 3, que é exibir resultado, legal?
+
+116
+00:09:51.960 --> 00:09:57.840
+E olha só que interessante, essa render content começa aqui, render content start, render
+
+117
+00:09:57.840 --> 00:10:06.240
+content, agora eu vou dormir 200 milissegundos, vou imprimir os headers, o resultado e vou
+
+118
+00:10:06.240 --> 00:10:09.400
+dar um end aqui no meu render content.
+
+119
+00:10:09.400 --> 00:10:16.700
+Então eu não sei se você conseguiu perceber aqui nesse momento, para todo mundo que chamar
+
+120
+00:10:16.700 --> 00:10:25.000
+essa minha função, essa meu HTTP, a gente vai separar por três spans diferentes.
+
+121
+00:10:25.040 --> 00:10:31.520
+Diferentemente de quando a gente não tem isso e o sistema só vai ver uma função
+
+122
+00:10:31.520 --> 00:10:32.800
+sendo executada.
+
+123
+00:10:32.800 --> 00:10:39.760
+Aqui eu consigo dar mais granularidade por toda a nossa aplicação.
+
+124
+00:10:39.760 --> 00:10:40.760
+Fechou?
+
+125
+00:10:40.760 --> 00:10:44.040
+No nosso próximo vídeo, o que nós vamos fazer?
+
+126
+00:10:44.040 --> 00:10:48.080
+Nós vamos ver o lado do Node.js aqui para a gente.
+
+127
+00:10:48.080 --> 00:10:49.080
+Maravilha?
+
+128
+00:10:49.080 --> 00:10:50.360
+Então vamos nessa!
+

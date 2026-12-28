@@ -1,0 +1,198 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.160
+Bom, fizemos a mudança de estado da subscription, o comando de incomplete subscription, agora
+
+2
+00:00:08.160 --> 00:00:14.360
+a gente vai fazer o próximo que é o renew subscription, ou seja, o pagamento deu erro,
+
+3
+00:00:14.360 --> 00:00:20.000
+foi pra incomplete, agora o pagamento deu bom, aí a gente vai executar o comando renew
+
+4
+00:00:20.000 --> 00:00:28.960
+que vai converter a nossa subscription pra active, então, given trial and subscription
+
+5
+00:00:28.960 --> 00:00:45.000
+when execute, renew command should transit to incomplete state, ou melhor, to active state.
+
+6
+00:00:45.000 --> 00:00:55.000
+Beleza, então temos aqui a nossa transaction, temos expected version, account id, plan id,
+
+7
+00:00:55.000 --> 00:01:05.280
+temos o status que vai ser active, created e updated, due date, o due date na verdade
+
+8
+00:01:05.280 --> 00:01:14.280
+deveria ser now.plusmonths1, e o due date aqui embaixo que ela vai estar na subscription
+
+9
+00:01:14.280 --> 00:01:19.640
+eu vou colocar esse now aqui mesmo, que é como se fosse agora, renovou hoje, então
+
+10
+00:01:19.640 --> 00:01:27.280
+a próxima due date deve ser daqui a um mês. Last renew date, o last renew date a gente
+
+11
+00:01:27.280 --> 00:01:33.400
+não vai conseguir fazer uma verificação dele, porque ele estava como nulo, já que
+
+12
+00:01:33.400 --> 00:01:39.400
+não tinha nenhuma cobrança, agora ele tem que ser só not nulo, então, assert not nulo,
+
+13
+00:01:39.400 --> 00:01:50.400
+last renew date, last transaction id, o reason, o reason não existe, e o event, a gente vai
+
+14
+00:01:50.400 --> 00:01:58.400
+esperar um event. Last renew date, last transaction id, beleza. Então, subscription aqui, a gente
+
+15
+00:01:58.400 --> 00:02:05.400
+vai passar o comando renew subscription, o renew subscription ele recebe um id de plano
+
+16
+00:02:05.400 --> 00:02:12.400
+e uma transação, na verdade é um id de plano, recebe um plan e uma transação, então
+
+17
+00:02:12.400 --> 00:02:26.400
+deixa eu trazer aqui, picture.plans.plus, expected plan, e aí o id na verdade é esse
+
+18
+00:02:26.400 --> 00:02:34.400
+expected plan.id, e o plan id aqui, vamos fazer um teste, sendo qualquer um aqui, então
+
+19
+00:02:34.400 --> 00:02:47.400
+plano id, 1,2,3, 1,2,3, beleza, por que? Porque o plano id até pode mudar na hora que a gente
+
+20
+00:02:47.400 --> 00:02:52.400
+marcar como renew, vamos supor que o cara mudou, se bem que no renew não, na verdade
+
+21
+00:02:52.400 --> 00:03:00.400
+estou equivocado, o renew ele não vai poder mudar, ele vai ser sempre o mesmo, renew subscription,
+
+22
+00:03:00.400 --> 00:03:16.400
+expected plan, e expected last transaction id, beleza, então vamos criar esse cara, vou
+
+23
+00:03:16.400 --> 00:03:27.400
+até fazer um copy paste aqui do incomplete, vou colocar renew, ele recebe um plan, ou
+
+24
+00:03:27.400 --> 00:03:40.400
+então selected plan, e a transaction id, beleza, transaction id não deveria ser nulo e tampouco
+
+25
+00:03:40.400 --> 00:03:56.400
+rst, então tampouco selected plan, assert not nulo, beleza, beleza, aqui já está, agora
+
+26
+00:03:56.400 --> 00:04:01.400
+a gente tem que fazer a implementação dele, então vou duplicar o apply, e vou colocar
+
+27
+00:04:01.400 --> 00:04:12.400
+aqui esse cara, com import, ele vai fazer a transição para active, a gente vai setar
+
+28
+00:04:12.400 --> 00:04:25.400
+o last transaction id, a gente vai setar set doidate, então doidate diferente de nulo,
+
+29
+00:04:25.400 --> 00:04:39.400
+doidate, ou melhor, local date, ponto now, dois pontos, doidate, e fazer isso aqui, ponto
+
+30
+00:04:39.400 --> 00:04:51.400
+plus one month, por que? O que representa isso? Se for, na verdade eu confundi aqui,
+
+31
+00:04:51.400 --> 00:04:57.400
+se for diferente de nulo, é doidate, se não é local date ponto now, mais um mês,
+
+32
+00:04:57.400 --> 00:05:10.400
+por que o doidate, deixa eu só ver, o doidate nunca pode ser nulo, quando eu chamo new,
+
+33
+00:05:10.400 --> 00:05:16.400
+a gente coloca o doidate, na verdade a gente não precisa dessa validação não, o doidate
+
+34
+00:05:16.400 --> 00:05:29.400
+nunca pode ser nulo, então é doidate, ponto plus one month, beleza, dez ponto sete, last
+
+35
+00:05:29.400 --> 00:05:38.400
+renew, instant utils, ponto now, dez ponto sete, last transaction, já está setando a
+
+36
+00:05:38.400 --> 00:05:45.400
+transação id ali em cima, e registrar o evento, era basicamente isso que estava faltando,
+
+37
+00:05:45.400 --> 00:05:55.400
+só que isso vai continuar faltando, então subscription renewed, e aqui a gente vai ter
+
+38
+00:05:55.400 --> 00:06:03.400
+o novo cara que é renew subscription aqui, beleza, vamos mudar o nosso teste, novamente
+
+39
+00:06:03.400 --> 00:06:08.400
+o objetivo dele é falhar, mas falhar por que não registrou um evento, e sucesso, ele
+
+40
+00:06:08.400 --> 00:06:13.400
+falou que não falhou por que não registrou um evento, então só recapitulando aqui, então
+
+41
+00:06:13.400 --> 00:06:18.400
+ela estava em trading, a gente vai executar o comando renew, e ele deveria ir para o status
+
+42
+00:06:18.400 --> 00:06:28.400
+de active, então expected id da subscription, expected version, account plan, é esse cara,
+
+43
+00:06:28.400 --> 00:06:35.400
+status, a gente vai esperar que vá para o active, e ele estava no trading, created at,
+
+44
+00:06:35.400 --> 00:06:45.400
+updated at é uma data aqui, doidate, o doidate a gente está esperando que seja o now com
+
+45
+00:06:45.400 --> 00:06:53.400
+o acréscimo de um mês, e o last transaction id a gente está esperando que seja esse, porque
+
+46
+00:06:53.400 --> 00:06:57.400
+a gente estava passando aqui e aqui estava nulo, e o last transaction id também, é isso
+
+47
+00:06:57.400 --> 00:07:03.400
+aí, beleza, então, show de bola, fizemos o teste desse comando, vamos partir para o
+
+48
+00:07:03.400 --> 00:07:09.400
+próximo que é o cancel, e depois fazer a implementação dos events, e aqui a gente,
+
+49
+00:07:09.400 --> 00:07:18.400
+claro né, aqui é outro, então comand renew events, bacana, até já.
+

@@ -1,0 +1,698 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.540
+Olá pessoal, tudo bem? Agora a gente vai falar ainda de ConfigMap, mas numa
+
+2
+00:00:06.540 --> 00:00:12.360
+perspectiva diferente. Muitas vezes a gente tem arquivos que
+
+3
+00:00:12.360 --> 00:00:18.980
+muitas vezes são dinâmicos. Como assim dinâmicos, Wesley? Vamos imaginar que eu
+
+4
+00:00:18.980 --> 00:00:23.920
+tenho que gerar um token em txt e esse token, esse arquivo, tem que estar na
+
+5
+00:00:23.920 --> 00:00:30.760
+raiz do meu projeto. E esse arquivo muda de projeto para projeto. Ou, muitas vezes,
+
+6
+00:00:30.760 --> 00:00:34.960
+sabe essas variáveis de ambiente que a gente trabalhou? A gente quer colocar um
+
+7
+00:00:34.960 --> 00:00:41.280
+arquivo chamado .env na raiz do seu projeto também. Então, isso também,
+
+8
+00:00:41.280 --> 00:00:47.480
+às vezes, a gente tem essa necessidade. Ou você quer fazer a substituição de um
+
+9
+00:00:47.480 --> 00:00:53.840
+arquivo que já existe no projeto para um outro arquivo que você quer criar
+
+10
+00:00:53.840 --> 00:00:58.040
+com uma configuração específica. Eu vou dar um exemplo muito claro pra você.
+
+11
+00:00:58.040 --> 00:01:04.800
+Vamos imaginar que eu tenho um nginx e, antes de eu subir o nginx, eu quero
+
+12
+00:01:04.800 --> 00:01:12.320
+ter o meu arquivo .conf, de configuração dele, e eu quero poder colocar esse
+
+13
+00:01:12.320 --> 00:01:19.080
+meu arquivo .conf lá no lugar do .conf do nginx. Porque, atualmente, o que
+
+14
+00:01:19.080 --> 00:01:24.800
+eu tenho que fazer? Eu tenho que fazer as alterações lá no nginx e, daí, eu tenho
+
+15
+00:01:24.800 --> 00:01:29.800
+que gerar uma imagem e subir. Mas, se eu tiver que mudar uma porta, se eu tiver
+
+16
+00:01:29.800 --> 00:01:33.160
+que mudar um domínio ou qualquer coisa desse tipo, eu teria que sair gerando
+
+17
+00:01:33.160 --> 00:01:38.080
+imagem. Como que eu consigo fazer isso de uma forma mais flexível? Então, por
+
+18
+00:01:38.080 --> 00:01:43.960
+conta disso, eu posso utilizar o config map para ser um arquivo, vamos dizer,
+
+19
+00:01:43.960 --> 00:01:48.960
+físico mesmo, que vai ser injetado lá no container para a gente conseguir
+
+20
+00:01:48.960 --> 00:01:55.520
+utilizar. Então, isso aí realmente é fantástico, é um recurso muito utilizado
+
+21
+00:01:55.520 --> 00:01:59.880
+mesmo quando se trata de kubernetes. Acredito que todo mundo já passou por
+
+22
+00:01:59.880 --> 00:02:04.200
+alguma situação que tem que fazer alguma configuração em algum arquivo e
+
+23
+00:02:04.200 --> 00:02:07.320
+você pode fazer isso pelo kubernetes para você não precisar ficar gerando
+
+24
+00:02:07.320 --> 00:02:13.080
+imagem toda hora. Então, vamos fazer o seguinte, vamos imaginar que eu quero
+
+25
+00:02:13.080 --> 00:02:20.280
+criar um arquivo de membros da minha família. É que eu tô meio ruim de
+
+26
+00:02:20.280 --> 00:02:26.160
+imaginação, então, eu vou fazer o seguinte, eu quero criar um arquivo go aqui
+
+27
+00:02:26.160 --> 00:02:33.240
+pra mim, nesse meu arquivo go, não, nesse meu cara, e eu vou fazer o seguinte, eu
+
+28
+00:02:33.240 --> 00:02:39.840
+vou botar esse cara aqui, eu vou criar uma função chamada config map,
+
+29
+00:02:39.840 --> 00:02:46.520
+legal, vai vendo, vai vendo o que eu vou fazer, vou chamar esse cara aqui de
+
+30
+00:02:46.520 --> 00:02:54.200
+config map, e agora, o que eu vou fazer no final das contas, nesse meu config map
+
+31
+00:02:54.200 --> 00:02:58.920
+vai ser o seguinte, eu quero ler um arquivo que vai estar dentro do meu
+
+32
+00:02:58.920 --> 00:03:02.680
+projeto, legal? Então, partindo do princípio que o meu
+
+33
+00:03:02.680 --> 00:03:07.240
+projeto aqui em go, ele vai ter que ler um arquivo txt, por exemplo, que está no
+
+34
+00:03:07.240 --> 00:03:12.480
+meu, na raiz lá, eu quero poder ler esse arquivo e imprimir o valor desse arquivo
+
+35
+00:03:12.480 --> 00:03:16.400
+aqui pra gente. Então, eu vou fazer uma leitura simples de arquivo com go, tá?
+
+36
+00:03:16.400 --> 00:03:20.920
+Você nunca viu, é bom que você aprende. Então, vamos lá, vou colocar data, error,
+
+37
+00:03:20.920 --> 00:03:30.240
+dois pontos, io, útil, ponto, read file, e aqui eu vou colocar assim, por exemplo,
+
+38
+00:03:30.240 --> 00:03:37.200
+myfamily, somente para não misturar, myfamily barra family ponto txt.
+
+39
+00:03:37.200 --> 00:03:41.840
+Então, vai ter um diretório chamado myfamily e o arquivo chamado family ponto txt.
+
+40
+00:03:41.840 --> 00:03:48.160
+E agora, eu vou verificar erro, se tiver erro nesse camarada, eu vou dar um log
+
+41
+00:03:48.160 --> 00:03:57.920
+fatal f e vou matar o meu programa, vou colocar error, read in file, e aqui eu vou
+
+42
+00:03:57.920 --> 00:04:07.320
+passar o erro aqui pra gente. Maravilha? E agora, que eu tenho o arquivo aqui comigo,
+
+43
+00:04:07.320 --> 00:04:12.160
+o que eu vou fazer? Eu vou fazer o seguinte,
+
+44
+00:04:13.160 --> 00:04:27.200
+vou colocar assim, myfamily, dois pontos, e aqui eu vou colocar as pessoas da
+
+45
+00:04:27.200 --> 00:04:35.560
+minha família, isso aqui vai ser uma string data, opa, aqui pra mim.
+
+46
+00:04:35.560 --> 00:04:40.240
+Então, basicamente, pessoal, se você não souber go, poderia fazer isso em qualquer
+
+47
+00:04:40.240 --> 00:04:45.120
+linguagem, eu tô lendo um arquivo chamado family ponto txt, se não tiver nenhum
+
+48
+00:04:45.120 --> 00:04:50.160
+erro ao ler isso, ele vai continuar e ele vai imprimir myfamily e vai
+
+49
+00:04:50.160 --> 00:04:57.040
+basicamente colocar o conteúdo que está nesse arquivo family ponto txt, aqui na
+
+50
+00:04:57.040 --> 00:05:05.440
+saída pra gente, basicamente é isso. Aqui tem que ser config map, tô criando
+
+51
+00:05:05.440 --> 00:05:11.000
+uma outra, um outro endpoint pra gente. Então, com isso feito, eu vou gerar uma
+
+52
+00:05:11.000 --> 00:05:22.800
+nova imagem aqui, vamos lá, build, agora vou gerar v5 pra gente, vamos lá, v5
+
+53
+00:05:22.800 --> 00:05:35.560
+maravilha, eu vou dar um push também na versão 5 aqui pra gente. Maravilha, tá
+
+54
+00:05:35.560 --> 00:05:41.320
+subindo, tudo bonitinho, não tenho nenhum problema com isso, agora nós temos aqui
+
+55
+00:05:41.320 --> 00:05:46.160
+uma nova imagem. Então, como eu quero colocar os membros da minha família, eu
+
+56
+00:05:46.160 --> 00:05:50.520
+vou criar um config map pra isso. Então, vou fazer o seguinte, eu vou criar um
+
+57
+00:05:50.520 --> 00:06:02.160
+config map, family ponto yml, e nesse meu config map, aqui, family, eu vou colocar o
+
+58
+00:06:02.160 --> 00:06:17.000
+seguinte, api version v1, kind, config map, metadeira, name, go-server,
+
+59
+00:06:18.000 --> 00:06:30.760
+config map, family, eu vou tirar o go-server, vai, config map, family, ok? E eu vou colocar
+
+60
+00:06:30.760 --> 00:06:36.080
+aqui, data, e eu vou colocar aqui, como membros da minha família, eu vou colocar,
+
+61
+00:06:36.080 --> 00:06:47.400
+vamos lá, Wesley, Mari, Sara, Davi, Rebeca e Alicia, é isso mesmo galera, eu tenho
+
+62
+00:06:47.400 --> 00:06:52.160
+quatro filhos, somente pra você saber. Maravilha, então eu tenho aqui o meu
+
+63
+00:06:52.160 --> 00:06:57.840
+config map, family, show de bola, então eu vou dar um cubectl,
+
+64
+00:06:57.840 --> 00:07:11.040
+apply-f, k8s, config map, family. Maravilha, está criado, aqui o nosso
+
+65
+00:07:11.040 --> 00:07:15.880
+config map. Agora que a gente já tem esse nosso config map criado, a imagem
+
+66
+00:07:15.880 --> 00:07:21.480
+criada, falta nós fazermos um ajuste no nosso deployment, pra gente conseguir
+
+67
+00:07:21.480 --> 00:07:27.320
+utilizar esse cara. E é nesse momento que eu quero que você preste bastante a
+
+68
+00:07:27.320 --> 00:07:30.440
+atenção, porque essa paradinha é um pouquinho diferente que a gente fez até
+
+69
+00:07:30.440 --> 00:07:36.840
+agora, tá? Eu vou apagar isso aqui galera, porque se não vai ficar, vai atrapalhar
+
+70
+00:07:36.840 --> 00:07:42.000
+um pouco a nossa visualização. Bom pessoal, o negócio é o seguinte, quando
+
+71
+00:07:42.000 --> 00:07:49.360
+nós estamos falando em pegar um arquivo que está no config map e injetar esse
+
+72
+00:07:49.360 --> 00:07:54.080
+arquivo na nossa aplicação, nós estamos falando em um volume, então
+
+73
+00:07:54.080 --> 00:08:00.280
+basicamente eu vou pegar o config map e transformá-lo em um volume. Uma vez que
+
+74
+00:08:00.280 --> 00:08:06.760
+eu tenho esse volume comigo, eu vou montar esse volume na minha aplicação.
+
+75
+00:08:06.760 --> 00:08:13.120
+Então eu preciso declarar um volume e montar esse volume na minha aplicação.
+
+76
+00:08:13.120 --> 00:08:18.720
+Wesley, como que eu faço isso? Parece tão difícil montar um volume, ou criar um
+
+77
+00:08:18.720 --> 00:08:23.440
+volume, ou qualquer coisa desse tipo. Na realidade não é, a gente só tem que
+
+78
+00:08:23.440 --> 00:08:27.680
+ficar ligado com algumas coisinhas. Então aqui, se você olhar na linha do
+
+79
+00:08:27.680 --> 00:08:32.400
+containers, porque o volume pode servir para qualquer container,
+
+80
+00:08:32.400 --> 00:08:37.200
+então aqui basicamente o que nós vamos fazer? Eu vou criar algo aqui que a gente
+
+81
+00:08:37.200 --> 00:08:42.960
+vai chamar de volumes, e no volumes aqui eu vou chamar esse volume de config, por
+
+82
+00:08:42.960 --> 00:08:48.120
+exemplo. Poderia chamar o nome desse volume do nome que eu quisesse, e aqui eu
+
+83
+00:08:48.120 --> 00:08:53.640
+vou falar que vai ser um config map, nesse config map eu vou falar o nome do
+
+84
+00:08:53.640 --> 00:08:57.640
+meu config map, que é o config map family, aqui pra mim.
+
+85
+00:08:57.640 --> 00:09:02.480
+Agora que eu tenho isso, eu vou falar quais são os itens que eu quero montar
+
+86
+00:09:02.480 --> 00:09:08.480
+pra esse volume do meu config map. Então eu vou falar o seguinte, itens, eu vou
+
+87
+00:09:08.480 --> 00:09:16.800
+colocar o seguinte, que vai ser members, e qual que vai ser o path que esse cara
+
+88
+00:09:16.800 --> 00:09:22.200
+vai estar no final das contas. Então eu tenho que falar como que vai ser o nome
+
+89
+00:09:22.200 --> 00:09:28.520
+desse cara, o nome desse arquivo que ele vai criar no final das contas, e eu vou
+
+90
+00:09:28.520 --> 00:09:36.040
+falar o seguinte, o path desse cara eu vou chamar ele de family.txt. Wesley, mas
+
+91
+00:09:36.040 --> 00:09:42.320
+aqui no go, você chamou myfamily barra family.txt. Calma, vamos devagar, aqui eu só
+
+92
+00:09:42.320 --> 00:09:48.200
+tomo a pena um volume com o nome family.txt, vamos devagar, ok?
+
+93
+00:09:48.200 --> 00:09:53.360
+Então eu acho que está claro isso aqui pra você, eu declarei um volume, o nome do
+
+94
+00:09:53.360 --> 00:10:01.320
+meu volume chama config, ele usa um config map, e os itens desse meu config
+
+95
+00:10:01.320 --> 00:10:07.320
+map é a minha aqui, members, vamos fechar aqui, members, que é esse cara
+
+96
+00:10:07.320 --> 00:10:12.960
+aqui, onde tem os nomes, o nome da minha família, e aqui eu coloco o path, aonde
+
+97
+00:10:12.960 --> 00:10:17.720
+vai ser o nome do meu arquivo. Maravilha, tá tudo pronto Wesley? Não, agora que eu
+
+98
+00:10:17.720 --> 00:10:23.240
+tenho o volume declarado, o que eu tenho que fazer, eu tenho que montar esse
+
+99
+00:10:23.240 --> 00:10:28.000
+volume no meu deployment, nesse meu container, legal? Então isso aqui que é
+
+100
+00:10:28.000 --> 00:10:33.080
+importante, então aqui dentro desse meu container, eu vou criar algo, vou até dar
+
+101
+00:10:33.080 --> 00:10:38.560
+um enter aqui, para ficar melhor, vou colocar assim, o volume mounts, o que o
+
+102
+00:10:38.560 --> 00:10:45.000
+volume mounts faz? Basicamente ele monta um volume que nós declaramos, então ele
+
+103
+00:10:45.000 --> 00:10:50.840
+vai colocar aqui para mim, mouse path, aqui eu vou colocar
+
+104
+00:10:50.840 --> 00:10:56.440
+barra go, que é a pasta onde o meu projeto está, barra myfamily, então eu
+
+105
+00:10:56.440 --> 00:11:01.920
+quero que ele monte o volume nesse endereço, então quando eu entrar nessa
+
+106
+00:11:01.920 --> 00:11:07.400
+pasta, barra go, barra myfamily, tudo que estiver naquele volume, que nesse caso
+
+107
+00:11:07.400 --> 00:11:15.600
+aqui, esse family.txt, vai aparecer ali dentro, e como que vai ser o nome do
+
+108
+00:11:15.600 --> 00:11:19.960
+volume que você quer montar? Opa, o nome do meu volume é config, então vou
+
+109
+00:11:19.960 --> 00:11:28.920
+colocar aqui config, show? Então eu estou montando o volume config, nessa
+
+110
+00:11:28.920 --> 00:11:35.680
+pasta, aqui dentro da minha aplicação, então se eu fizer isso, em tese a parada
+
+111
+00:11:35.680 --> 00:11:39.960
+vai funcionar, outra coisa que eu tenho que fazer é mudar minha aplicação aqui
+
+112
+00:11:39.960 --> 00:11:45.320
+para v5, show? Então agora nós vamos fazer o
+
+113
+00:11:45.320 --> 00:11:50.600
+seguinte, rodar o nosso deployment e rezar para funcionar, vamos lá, então vou
+
+114
+00:11:50.600 --> 00:11:58.680
+colocar aqui, deployment, show de bola, deixa eu ver se o meu pod já está montado,
+
+115
+00:11:58.680 --> 00:12:03.800
+já está rodando, show de bola, agora vou dar aqui um port forward, vamos ver se tudo
+
+116
+00:12:03.800 --> 00:12:11.480
+continua normal, 36 está aqui, e agora eu vou colocar o famoso config map, vamos
+
+117
+00:12:11.480 --> 00:12:18.760
+dar um enter, opa, porque que não funcionou?
+
+118
+00:12:18.760 --> 00:12:26.280
+porque que esse cara não funcionou? Será que eu errei em alguma coisa?
+
+119
+00:12:26.280 --> 00:12:33.600
+Duro que eu não errei, viu? Vamos fazer o seguinte, deixa eu só deletar meu deployment,
+
+120
+00:12:33.600 --> 00:12:43.760
+só para, porque se eu errei a gente já pega o erro agora, pera aí, port forward,
+
+121
+00:12:47.560 --> 00:12:51.840
+definitivamente eu errei, ele está dando um erro em algum lugar, ou eu errei na
+
+122
+00:12:51.840 --> 00:13:00.320
+minha aplicação, ou eu errei na minha configuração aqui do deployment,
+
+123
+00:13:00.320 --> 00:13:04.680
+então vamos juntos, está junto comigo nessa? Então vamos resolver essa parada,
+
+124
+00:13:04.680 --> 00:13:10.760
+como que eu consigo ver se aquele meu arquivo foi criado ali na prática?
+
+125
+00:13:10.760 --> 00:13:14.360
+Quando eu vou ver os meus pods, foi até bom que deu esse erro, porque eu quero
+
+126
+00:13:14.360 --> 00:13:20.200
+mostrar isso aqui pra você, ele até deu um restart aqui, então vamos ver, eu vou
+
+127
+00:13:20.200 --> 00:13:25.560
+pegar o nome do meu pod, vou copiar, eu vou fazer exatamente como a gente faz no
+
+128
+00:13:25.560 --> 00:13:30.840
+docker, vou dar um kubectl exec-it, então quer dizer que eu quero
+
+129
+00:13:30.840 --> 00:13:36.760
+entrar e acessar ali o bash do meu pod, então vou colocar o nome do meu pod,
+
+130
+00:13:36.760 --> 00:13:43.280
+tracinho, tracinho, e o comando que você quer rodar, que nesse caso é bash, e agora
+
+131
+00:13:43.280 --> 00:13:49.800
+olha só, estou dentro da pasta go, show, eu já estou vendo aqui que eu tenho uma pasta
+
+132
+00:13:49.800 --> 00:13:57.440
+chamada myfamily aqui dentro, então vou entrar na minha pasta aqui, myfamily,
+
+133
+00:13:59.000 --> 00:14:04.720
+dentro da pasta myfamily eu tenho o arquivo family.txt, vamos ver o que tem
+
+134
+00:14:04.720 --> 00:14:09.880
+aqui dentro, opa, então quer dizer que ele montou
+
+135
+00:14:09.880 --> 00:14:17.920
+esse cara, ele montou, de fato ele conseguiu montar aqui, então
+
+136
+00:14:17.920 --> 00:14:22.560
+provavelmente o erro que eu posso ter cometido não está no meu deployment e
+
+137
+00:14:22.560 --> 00:14:28.080
+etc, eu posso ter cometido esse erro na minha variável, quer dizer, no meu
+
+138
+00:14:28.080 --> 00:14:33.280
+programa em gol, então pode ser, pode ter acontecido isso, então vamos lá,
+
+139
+00:14:33.280 --> 00:14:38.640
+aqui está funcionando, então deu pra você perceber que está tudo certo, o que eu
+
+140
+00:14:38.640 --> 00:14:45.120
+errei agora aqui, myfamily barra family.txt,
+
+141
+00:14:45.760 --> 00:14:59.640
+e o Druk, cara, aqui está certo, vamos ver, o data, o error, io2 readfile, myfamily,
+
+142
+00:14:59.640 --> 00:15:07.360
+family.txt, if erro for different de null, log, fatal f, error reading file, passo
+
+143
+00:15:07.360 --> 00:15:16.960
+erro, fmt, printf, family, eu tenho que passar esse cara pra string, cara, está
+
+144
+00:15:16.960 --> 00:15:21.560
+tudo certo, o que está rolando aí?
+
+145
+00:15:27.360 --> 00:15:35.160
+Vamos ver, aparentemente está tudo certo, vamos ver, que eu quero ver onde que a
+
+146
+00:15:35.160 --> 00:15:45.920
+gente está nesse erro aqui, family members, ele montou, port forward, eu quero
+
+147
+00:15:45.920 --> 00:15:55.280
+fazer ele pegar esse erro, config map, deixa eu entrar no normal aqui, maravilha, e o
+
+148
+00:15:55.280 --> 00:16:05.040
+config map, ele está bugando mesmo, vamos tentar pegar o log que ele colocou,
+
+149
+00:16:05.040 --> 00:16:21.640
+vamos, kubectl get pod, kubectl log, e vou passar o nome do meu pod,
+
+150
+00:16:22.040 --> 00:16:28.960
+ah, então ele não conseguiu abrir o meu arquivo, foi isso que aconteceu, então está
+
+151
+00:16:28.960 --> 00:16:33.800
+aqui o nosso erro, a nossa aplicação Go está com esse problema de abrir o nosso
+
+152
+00:16:33.800 --> 00:16:39.560
+arquivo, ponto, então já conseguimos capturar o nosso problema, galera, até bom
+
+153
+00:16:39.560 --> 00:16:43.360
+que vocês veem como que é feito esse processo, como que você consegue ver o
+
+154
+00:16:43.360 --> 00:16:53.920
+log e etc, então é barra go, barra my family, ele está montando, barra family,
+
+155
+00:16:53.920 --> 00:17:02.320
+ponto, txt, aqui como que eu coloquei no meu server, my family, vou tentar colocar aqui
+
+156
+00:17:02.320 --> 00:17:13.560
+barra go, barra my family, family, ponto, txt, deixa eu dar um build na versão 5.1 da
+
+157
+00:17:13.560 --> 00:17:37.640
+nossa imagem, vamos lá, push, versão 5.1, maravilha, vou dar um apply no meu
+
+158
+00:17:37.640 --> 00:17:50.120
+deployment, tem que colocar aqui né, 5.1, 5.1, vou dar um apply no meu deployment,
+
+159
+00:17:50.120 --> 00:17:56.600
+vamos lá, configurou, deixa eu ver se o meu pod está rodando no ar, está rodando,
+
+160
+00:17:56.600 --> 00:18:05.960
+port forward, agora foi, era o caminho que eu coloquei errado, eu tinha colocado
+
+161
+00:18:06.280 --> 00:18:13.200
+barra go, mas eu nem precisava fazer isso, na realidade nem precisava mexer,
+
+162
+00:18:13.200 --> 00:18:22.120
+bastava eu colocar my family aqui no nosso deployment, era só ter colocado
+
+163
+00:18:22.120 --> 00:18:29.480
+my family aqui, ia dar tudo certo, bom de uma forma ou de outra, está aqui, my family,
+
+164
+00:18:29.480 --> 00:18:36.880
+Wesley, Mari, Sara, Davi, Rebeca, Alicia e de brinde você aprendeu inclusive como
+
+165
+00:18:36.880 --> 00:18:44.080
+entrar num pod, como ver os logs de um pod também aí, então assim, eu espero que
+
+166
+00:18:44.080 --> 00:18:50.840
+você tenha curtido e eu acredito que deu pra você pegar a ideia do que acontece,
+
+167
+00:18:50.840 --> 00:19:01.640
+você sim consegue simplesmente brincar, você consegue injetar arquivos dentro da
+
+168
+00:19:01.640 --> 00:19:06.760
+sua aplicação, para você garantir que esses arquivos eles nunca vão ser
+
+169
+00:19:06.760 --> 00:19:11.880
+modificados ou qualquer coisa aqui, você pode colocar um read-only through também,
+
+170
+00:19:11.880 --> 00:19:17.200
+caso você prefira, daí ninguém nem o seu próprio sistema ou qualquer coisa vai
+
+171
+00:19:17.200 --> 00:19:22.480
+conseguir modificar esse camarada também. Maravilha, espero que você tenha
+
+172
+00:19:22.480 --> 00:19:26.520
+curtido, eu sei que esse vídeo ficou longo, mas eu acho que valeu a pena, porque
+
+173
+00:19:26.520 --> 00:19:31.080
+você vai usar isso uma hora ou outra quando você for trabalhar com o Kubernetes,
+
+174
+00:19:31.080 --> 00:19:35.480
+fechou? Um grande abraço e a gente se fala!
+

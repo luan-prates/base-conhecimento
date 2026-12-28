@@ -1,0 +1,458 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.320
+Fala galera, como é que vocês estão? Eu espero que vocês estejam muito bem, eu estou muito bem,
+
+2
+00:00:04.320 --> 00:00:07.720
+sejam muito bem-vindos, sejam muito bem-vindas a mais uma das nossas aulas.
+
+3
+00:00:07.720 --> 00:00:12.200
+Galera, vamos lá, dando continuidade agora, a gente na última aula parou aqui já
+
+4
+00:00:12.200 --> 00:00:16.880
+criando o nosso db.json, o arquivo que vai servir como nosso banco de
+
+5
+00:00:16.880 --> 00:00:21.400
+dados local, é um mock, é um arquivo JSON, onde a gente vai estar estruturando aqui a
+
+6
+00:00:21.400 --> 00:00:26.080
+nossa API e o legal disso é que a gente pode criar ali relacionamento, a gente
+
+7
+00:00:26.080 --> 00:00:31.600
+pode fazer filtragem, a gente pode fazer muita coisa utilizando o JSON Server, e o
+
+8
+00:00:31.600 --> 00:00:35.360
+que a gente precisa fazer agora é criar uma camada de serviço, criar o nosso
+
+9
+00:00:35.360 --> 00:00:38.440
+service dentro da aplicação para que essa camada possa interagir com a nossa
+
+10
+00:00:38.440 --> 00:00:41.400
+API externa. Então vem aqui comigo e vamos pôr a
+
+11
+00:00:41.400 --> 00:00:45.720
+mão na massa, olha só. Então a gente tem aqui o nosso db.json já rodando aqui
+
+12
+00:00:45.720 --> 00:00:51.200
+dentro do nosso terminal, e aí o que a gente vai fazer em sequência, a gente vai
+
+13
+00:00:51.280 --> 00:00:57.880
+vir aqui, vai rodar esse servidor, e vamos então criar uma camada de serviço onde
+
+14
+00:00:57.880 --> 00:01:01.440
+eu possa vir aqui e consultar essas informações. Então a primeira coisa que
+
+15
+00:01:01.440 --> 00:01:05.080
+a gente vai fazer, vamos dar uma olhadinha como é que está estruturada aqui, e aí
+
+16
+00:01:05.080 --> 00:01:10.240
+lembrando pra vocês que uma das formas que a gente pode estar fazendo aqui, você
+
+17
+00:01:10.240 --> 00:01:14.200
+pode chamar essa pasta da forma que você quiser, eu gosto de deixar um pouco mais
+
+18
+00:01:14.200 --> 00:01:23.400
+explícita, então eu vou chamar ela de serviço, vou vir aqui, criar um novo folder, serviço, e aí
+
+19
+00:01:23.400 --> 00:01:27.760
+aqui dentro de serviço a gente vai ter basicamente dois arquivos, vai ser o
+
+20
+00:01:27.760 --> 00:01:32.800
+arquivo genérico, que vai ser a minha interface padrão para a aplicação inteira, e a
+
+21
+00:01:32.800 --> 00:01:37.560
+gente vai ter um arquivo para representar diferentes serviços que a
+
+22
+00:01:37.560 --> 00:01:43.560
+gente pode estar a criar. Então eu vou criar aqui o nosso API,
+
+23
+00:01:43.560 --> 00:02:00.800
+vou chamar de API, APIRequest.ts, e dentro desse carinha aqui a gente vai criar o
+
+24
+00:02:00.800 --> 00:02:05.000
+nosso serviço. Então imagina só o que a gente quer fazer, a gente quer requisitar
+
+25
+00:02:05.040 --> 00:02:08.920
+aquelas informações do back-end, então a primeira coisa que a gente vai precisar vai
+
+26
+00:02:08.920 --> 00:02:15.240
+ser de uma API URL, correto? Então pra isso, já deixar um pouco mais preparado
+
+27
+00:02:15.240 --> 00:02:24.040
+aqui dentro da nossa aplicação, eu vou criar um const, eu vou chamar de API URL, e aí eu vou
+
+28
+00:02:24.040 --> 00:02:28.720
+dizer que vai ser igual a um string qualquer, né, esse string vai ser o que o
+
+29
+00:02:28.720 --> 00:02:36.400
+nosso localhost, para a gente ter aqui o nosso localhost 3333, como vocês podem
+
+30
+00:02:36.400 --> 00:02:42.320
+ver aqui ele não está retornando ninguém, mas se eu vir aqui para movies, a gente tem o
+
+31
+00:02:42.320 --> 00:02:46.800
+nosso filminho aqui, então perfeito. Com isso a gente pode vir aqui agora e
+
+32
+00:02:46.800 --> 00:02:53.800
+continuar o nosso serviço. A segunda coisa que eu vou precisar fazer é criar
+
+33
+00:02:53.800 --> 00:02:58.440
+aqui duas interfaces, né, então a gente vai precisar, por exemplo, quais são as
+
+34
+00:02:58.440 --> 00:03:03.880
+opções que eu vou querer passar dentro da minha requisição, e quais vão ser as
+
+35
+00:03:03.880 --> 00:03:09.000
+opções padrões dessa requisição, né, então a gente pode chegar já lá, eu vou dar
+
+36
+00:03:09.000 --> 00:03:20.960
+aqui um export, a sync function, eu vou chamar de API request, e esse API
+
+37
+00:03:20.960 --> 00:03:24.760
+request, ele vai simplesmente vir aqui e fazer um
+
+38
+00:03:24.760 --> 00:03:32.680
+request para a nossa URL maravilhosa. No next, aqui né, o que a gente vai
+
+39
+00:03:32.680 --> 00:03:38.280
+utilizar vai ser puramente o fetch, então a gente vai ter aqui o nosso fetch, e aqui a
+
+40
+00:03:38.280 --> 00:03:43.160
+gente poderia retornar já o nosso response, o response.data, então uma das
+
+41
+00:03:43.160 --> 00:03:49.360
+coisas que a gente poderia estar fazendo é criar um endpoint genérico dessa
+
+42
+00:03:49.360 --> 00:03:54.040
+forma, então para isso a gente pode vir aqui e colocar ele dentro de um try-catch
+
+43
+00:03:54.040 --> 00:03:58.760
+também, então a gente vai dar um try-catch aqui, caso ele exista, a gente vai retornar esse
+
+44
+00:03:58.760 --> 00:04:03.160
+dado.json, caso não exista, a gente dá um console logo no nosso erro.
+
+45
+00:04:03.160 --> 00:04:09.160
+Então, aqui a gente já criou uma interface bem genérica do que seria um request
+
+46
+00:04:09.160 --> 00:04:14.120
+dentro da nossa aplicação, e o legal é que a partir disso a gente pode pensar um
+
+47
+00:04:14.120 --> 00:04:16.960
+pouquinho como é que a gente vai formular melhor. A gente tem dois
+
+48
+00:04:16.960 --> 00:04:26.240
+endpoints agora, a gente tem o featured e a gente tem o movies, então esses
+
+49
+00:04:26.240 --> 00:04:30.480
+endpoints aqui, eles vão retornar um pouquinho diferente e a gente vai
+
+50
+00:04:30.480 --> 00:04:34.240
+performar também pesquisas, então olha só, olha só porque é legal a gente ter
+
+51
+00:04:34.240 --> 00:04:42.400
+um API já rodando, porque aqui eu já posso pensar, olhando na nossa
+
+52
+00:04:42.400 --> 00:04:45.480
+aplicação, como é que a gente faria essas pesquisas, por exemplo, eu quero vir
+
+53
+00:04:45.520 --> 00:04:51.160
+aqui e ter um botão de pesquisa pelo título, então eu tenho de passar ali
+
+54
+00:04:51.160 --> 00:04:57.800
+opções que possam vir aqui a criar uma query string, onde eu posso dizer qual é a
+
+55
+00:04:57.800 --> 00:05:02.960
+página, qual é o título, qual é o limite, então imagino, por exemplo, que aqui eu não vou
+
+56
+00:05:02.960 --> 00:05:06.840
+pesquisar todos os filmes que são populares, eu vou simplesmente dizer, olha, me traz os
+
+57
+00:05:06.840 --> 00:05:12.440
+seis primeiros, e aqui também, e aqui também, então a gente já pode pensar como é que eu
+
+58
+00:05:12.440 --> 00:05:15.960
+faria isso dentro da minha aplicação. Então a primeira coisa que eu vou fazer, eu vou
+
+59
+00:05:15.960 --> 00:05:21.760
+ter que entender que eu vou ter endpoints aqui, então esses
+
+60
+00:05:21.760 --> 00:05:26.560
+endpoints a gente vai ter de passar para dentro do nosso request, então aqui eu já
+
+61
+00:05:26.560 --> 00:05:32.440
+vou dizer que ele vai ter um carinha chamado endpoint, endpoint aqui, que eu
+
+62
+00:05:32.440 --> 00:05:40.240
+posso estar requisitando, e o endpoint, no nosso caso, ele vai ser um string, e aí
+
+63
+00:05:40.240 --> 00:05:48.440
+deixa eu só ajustar aqui, não só isso, eu vou passar também
+
+64
+00:05:48.440 --> 00:05:54.480
+um possível query string, então aqui eu vou ter um outro parâmetro chamado query, e aí
+
+65
+00:05:54.480 --> 00:06:01.480
+ele vai ser baseado nos nossos parâmetros, então a gente vai ter que, a gente pode
+
+66
+00:06:01.480 --> 00:06:08.360
+dizer que o nosso, vou criar um API query parameters, genérico, então como é que eu
+
+67
+00:06:08.360 --> 00:06:19.360
+faria isso, eu faria export, interface, e aí a gente vai chamar de API, API query
+
+68
+00:06:19.360 --> 00:06:25.960
+parameters, perfeito, e aqui a gente pode simplesmente dizer que eu vou ter um key
+
+69
+00:06:25.960 --> 00:06:31.400
+string, aqui eu vou ter um número, posso ter um boolean também, então vai ser mais ou
+
+70
+00:06:31.400 --> 00:06:36.320
+menos um chave valor, contendo esses tipos aqui, e aqui eu posso simplesmente dizer
+
+71
+00:06:36.320 --> 00:06:43.200
+que a minha query, ela vai seguir esse padrão, beleza, show de bola, o que mais que eu
+
+72
+00:06:43.200 --> 00:06:47.480
+posso fazer, eu posso dizer que eu vou ter opções, por que essas opções, porque como
+
+73
+00:06:47.480 --> 00:06:51.640
+a gente falou, a gente pode requerir que, olha, eu quero só a primeira página, eu
+
+74
+00:06:51.640 --> 00:06:56.320
+quero só tipos de categoria que seja o top trending, né, então a gente ainda vai
+
+75
+00:06:56.320 --> 00:07:01.720
+ter mais uma aqui, algumas opções, então pensando nisso, olhando também ali na
+
+76
+00:07:01.720 --> 00:07:05.560
+documentação do JSON Server, eu vou criar aqui, basicamente, quais são as opções que
+
+77
+00:07:05.600 --> 00:07:14.440
+eu consigo pensar aqui, já de pronta, então vou ter aqui export, interface, vou
+
+78
+00:07:14.440 --> 00:07:19.000
+chamar de request options, vai ter aqui request options, e aí a gente vai ter aqui, por
+
+79
+00:07:19.000 --> 00:07:24.280
+exemplo, page, vai ser um número, a gente pode dizer qual é a página que eu vou
+
+80
+00:07:24.280 --> 00:07:31.480
+estar querendo requisitar, dentro do JSON Server, a gente tem um parâmetro
+
+81
+00:07:31.480 --> 00:07:38.160
+chamado underline limit, eu posso dizer quantos filmes eu quero resgatar, eu posso
+
+82
+00:07:38.160 --> 00:07:43.080
+dizer, olha, só me traz os seis primeiros, só me traz seis resultados, né, e aí outra
+
+83
+00:07:43.080 --> 00:07:46.720
+coisa que a gente vai usar muito, baseada aqui na nossa necessidade de emular o
+
+84
+00:07:46.720 --> 00:07:52.640
+Netflix da vida, né, vai ser a parte de rate, né, então, por exemplo, eu quero dizer
+
+85
+00:07:52.640 --> 00:07:56.880
+qual é a classificação indicativa, eu quero só filmes que sejam para crianças, por
+
+86
+00:07:56.880 --> 00:08:02.800
+exemplo, então posso vir aqui e dizer que eu vou ter o rating, e aí quando a gente
+
+87
+00:08:02.800 --> 00:08:07.560
+está fazendo uma pesquisa que é parcial, né, então a gente vai dar um método parcial
+
+88
+00:08:07.560 --> 00:08:13.560
+nessa string, a gente coloca underline like, isso aqui é do JSON Server, e aí a gente
+
+89
+00:08:13.560 --> 00:08:24.320
+vai ter aqui uma string, show de bola, com isso, a gente tem aqui já essas opções,
+
+90
+00:08:24.320 --> 00:08:28.640
+opções como o nome está falando, pois elas são opcionais, então vou vir aqui, vou
+
+91
+00:08:28.640 --> 00:08:37.360
+adicionar agora o nosso options como request options, e aí, com isso, a gente pode, você viu que ele
+
+92
+00:08:37.360 --> 00:08:41.840
+colocou alguns padrões aqui, é interessante que a gente já diga quais
+
+93
+00:08:41.840 --> 00:08:48.120
+são as opções padrões da nossa API, já até para deixar os nossos
+
+94
+00:08:48.120 --> 00:08:56.280
+requests subsequentes mais fáceis, né, então posso vir e dizer aqui export const default options,
+
+95
+00:08:56.280 --> 00:09:01.720
+que vai ser do tipo request options, e aí a gente vai ter, a página vai ser 1 e o limite 10,
+
+96
+00:09:01.720 --> 00:09:06.920
+e eu acho que isso aí está muito bom, e aqui a gente pode simplesmente agora dizer, olha, beleza,
+
+97
+00:09:06.920 --> 00:09:15.360
+você vai fazer esse request, e aqui a gente vai ter alguns valores default, né, e aqui
+
+98
+00:09:15.360 --> 00:09:21.800
+dentro a gente pode agora, de fato, começar a construir como é que esse request vai ser
+
+99
+00:09:21.800 --> 00:09:28.440
+feito, né, eu posso passar essas informações para cá, e aí, construir aqui o nosso request, beleza,
+
+100
+00:09:28.440 --> 00:09:33.400
+então vamos fazer isso para finalizar aqui a aula rapidinho, então, aqui a gente pode vir
+
+101
+00:09:33.400 --> 00:09:42.000
+agora e modificar esse set, já para dar a entender que a gente quer, sim, passar os nossos, primeiramente,
+
+102
+00:09:42.520 --> 00:09:48.920
+a gente vai ter aqui o nosso API, o nosso endpoint, e aí, aqui a gente vai ter como query string
+
+103
+00:09:48.920 --> 00:09:56.240
+algumas opções, né, então, por enquanto, vamos parar aqui, né, por enquanto a gente vai fazer esse response,
+
+104
+00:09:56.240 --> 00:10:02.440
+então, como é que a gente chamaria? A gente chamaria API request, passaria aqui o nosso endpoint, passaria
+
+105
+00:10:02.440 --> 00:10:09.040
+a nossa query, né, então a query vai vir aqui na sequência, e aí, com isso, a gente pode ter
+
+106
+00:10:09.040 --> 00:10:15.640
+alguns parâmetros opcionais, beleza, então, para não ficar muito complicado, a gente vai dar uma pausa aqui,
+
+107
+00:10:15.640 --> 00:10:21.480
+na próxima aula, a gente continua, agora, já fazendo como é que a gente vai, de fato, criar, né, as nossas
+
+108
+00:10:21.480 --> 00:10:26.120
+query strings dinamicamente, porque a gente pode ter vários valores lá, né, mas para essa aula não ficar
+
+109
+00:10:26.120 --> 00:10:31.560
+muito longa, a gente vai dividi-la em duas, e na próxima aula, a gente vai finalizar já o nosso set, beleza,
+
+110
+00:10:31.560 --> 00:10:35.720
+então é isso, galera, espero que você tenha curtido essa aula, se ficou alguma dúvida, me manda lá,
+
+111
+00:10:35.720 --> 00:10:40.360
+me adicione em todas as redes sociais, é vitormlnk em todas elas, tá certo? Às vezes eu demoro a responder,
+
+112
+00:10:40.360 --> 00:10:44.360
+mas eu sempre respondo vocês, eu sempre fico feliz quando vocês me mandam feedback lá também, então,
+
+113
+00:10:44.360 --> 00:10:49.200
+me adicione na LinkedIn, Instagram, GitHub, todas essas redes sociais, eu vou ficando por aqui,
+
+114
+00:10:49.200 --> 00:10:51.200
+e eu vejo você na próxima, valeu!
+

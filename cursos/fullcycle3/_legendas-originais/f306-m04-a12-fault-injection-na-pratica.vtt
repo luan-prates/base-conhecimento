@@ -1,0 +1,626 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.480
+Olá pessoal, tudo bem? Agora a gente vai falar de um assunto extremamente
+
+2
+00:00:05.480 --> 00:00:08.800
+importante, principalmente se você está trabalhando com microserviços, sistemas
+
+3
+00:00:08.800 --> 00:00:13.200
+distribuídos e tudo mais. Uma das coisas que todo mundo sabe é o
+
+4
+00:00:13.200 --> 00:00:17.880
+seguinte, se você tem um serviço com problema, esse serviço pode impactar em
+
+5
+00:00:17.880 --> 00:00:23.680
+muitos outros serviços que dependem dele. Ou esse cara pode estar fora do ar e
+
+6
+00:00:23.680 --> 00:00:29.720
+dar um problemão, ou esse cara pode estar lento e essa lentidão muitas vezes é
+
+7
+00:00:29.720 --> 00:00:33.720
+pior do que ele esteja fora do ar. Por quê? Porque essa lentidão vai gerando um
+
+8
+00:00:33.720 --> 00:00:39.920
+efeito cascado. O grande ponto é que por mais que nós, desenvolvedores, façamos
+
+9
+00:00:39.920 --> 00:00:44.680
+milhares de testes, milhares de testes de políticas de fallback, se esse
+
+10
+00:00:44.680 --> 00:00:49.480
+cara estiver fora do ar faz isso, se não faz aquilo, no final das contas o que a
+
+11
+00:00:49.480 --> 00:00:54.520
+gente precisa é conseguir verificar se essas regras que a gente colocou
+
+12
+00:00:54.520 --> 00:00:59.680
+realmente estão sendo eficientes. O que acontece se aqueles serviços
+
+13
+00:00:59.680 --> 00:01:03.480
+estiverem fora do ar? Como o meu sistema vai reagir? Como esse meu sistema vai
+
+14
+00:01:03.480 --> 00:01:07.680
+se curar? O que acontece se aquele microserviço estiver lento?
+
+15
+00:01:07.680 --> 00:01:12.480
+Então como eu consigo testar essas coisas de forma pontual e de forma
+
+16
+00:01:12.480 --> 00:01:16.440
+controlada para que eu realmente veja como é que o meu sistema está se
+
+17
+00:01:16.440 --> 00:01:21.880
+comportando para fazer os ajustes que eu estou precisando? E para isso o Istio
+
+18
+00:01:21.880 --> 00:01:26.440
+tem um recurso muito interessante que é chamado de false injection. O que é
+
+19
+00:01:26.440 --> 00:01:33.000
+isso? É uma injeção de falha que você coloca ali no seu sistema para simular
+
+20
+00:01:33.000 --> 00:01:36.560
+esses tipos de problemas. O mais bacana de tudo isso é que se você
+
+21
+00:01:36.560 --> 00:01:41.200
+quisesse trabalhar com false injection sem estar numa service mesh, por exemplo,
+
+22
+00:01:41.200 --> 00:01:45.640
+o que iria acontecer seria ter que sair mexendo nos microserviços. Mas nesse
+
+23
+00:01:45.640 --> 00:01:50.200
+caso, como a gente tem proxys para todos os lados, a gente configura os proxys para
+
+24
+00:01:50.200 --> 00:01:54.840
+responderem da forma como a gente quiser, e nesse caso a gente está
+
+25
+00:01:54.840 --> 00:01:59.960
+configurando os proxys para colocar falhas ali no processo para a gente se
+
+26
+00:01:59.960 --> 00:02:04.160
+virar. Então o que a gente vai fazer agora é ver na prática como que a
+
+27
+00:02:04.160 --> 00:02:08.960
+gente consegue trabalhar com false injection. Maravilha? Então vamos lá.
+
+28
+00:02:08.960 --> 00:02:15.000
+Eu estou aqui naquele meu consistent hash que a gente fez, mas para
+
+29
+00:02:15.000 --> 00:02:19.160
+facilitar um pouco a nossa vida, o que eu vou fazer? Eu vou duplicar esse arquivo
+
+30
+00:02:20.120 --> 00:02:25.720
+e nesse arquivo de cópia, eu vou chamar esse arquivo de false injection.
+
+31
+00:02:25.720 --> 00:02:32.240
+E o que eu vou colocar nesse arquivo de false injection?
+
+32
+00:02:32.240 --> 00:02:37.200
+Eu vou adicionar algo que a gente coloca que são os nossos pontos de falha de
+
+33
+00:02:37.200 --> 00:02:42.600
+forma geral. Então o que eu vou fazer? Eu não preciso necessariamente nem mexer
+
+34
+00:02:42.600 --> 00:02:49.040
+na minha rota, porque o que acontece? Tudo que vai chegar para o HTTP tem que
+
+35
+00:02:49.040 --> 00:02:54.320
+ter um destino, porque no final das contas o virtual service o que ele faz é
+
+36
+00:02:54.320 --> 00:02:59.760
+trabalhar e encaminhar as nossas rotas para um destino qualquer.
+
+37
+00:02:59.760 --> 00:03:04.960
+O grande ponto é que a gente tem que conseguir aplicar essa falha antes
+
+38
+00:03:04.960 --> 00:03:08.320
+dessa parada ir para um determinado destino.
+
+39
+00:03:08.320 --> 00:03:11.680
+Então o que eu vou fazer? Eu vou até fazer isso aqui para ficar um pouco mais
+
+40
+00:03:11.680 --> 00:03:15.840
+fácil. Eu vou adicionar um outro cara que
+
+41
+00:03:15.840 --> 00:03:23.040
+chamado false. Eu vou colocar minha rota aqui dentro. E dentro desse false, o que
+
+42
+00:03:23.040 --> 00:03:28.400
+eu vou fazer? Eu vou adicionar um delay.
+
+43
+00:03:28.400 --> 00:03:34.560
+Eu vou adicionar um delay. E dentro desse delay, o que eu vou colocar, adivinha, um
+
+44
+00:03:34.560 --> 00:03:39.760
+delay fixo aqui. Então eu vou colocar assim, fixe delay, eu vou colocar aqui de
+
+45
+00:03:39.760 --> 00:03:44.000
+10 segundos, por exemplo. Então eu vou colocar um delay de 10 segundos, vou colocar
+
+46
+00:03:44.000 --> 00:03:52.840
+percentage e aqui é value igual a 100%. Então o que eu estou dizendo aqui para o
+
+47
+00:03:52.840 --> 00:04:00.320
+nosso virtual service? Todas as chamadas HTTP, eu quero que você fixe um delay
+
+48
+00:04:00.320 --> 00:04:04.320
+para ela de 10 segundos. Então tudo que chegar aqui vai demorar 10
+
+49
+00:04:04.320 --> 00:04:09.080
+segundos para ser encaminhado. E isso você vai fazer com 100% do tráfego que
+
+50
+00:04:09.080 --> 00:04:14.920
+vai chegar. É basicamente isso que a gente está falando aqui. Vamos ver se
+
+51
+00:04:14.920 --> 00:04:19.160
+essa parada funciona? Vamos ver, ou se eu estou só de conversinha com vocês.
+
+52
+00:04:19.160 --> 00:04:27.400
+Octl apply-f, a false injection. Vamos ver se eu acertei de primeira.
+
+53
+00:04:27.400 --> 00:04:33.720
+Aqui ó, está aqui, se configurou. E agora a gente vai fazer um teste. Então como que eu
+
+54
+00:04:33.720 --> 00:04:39.000
+vou fazer? Eu vou usar o esquema do for to, né? For to load. Eu vou mandar ele rodar
+
+55
+00:04:39.000 --> 00:04:45.000
+por 200 segundos e vamos ver o que acontece. Então o for to agora aqui está
+
+56
+00:04:45.000 --> 00:04:50.360
+rodando. Eu vou abrir aqui ó, isso aqui eu tenho que mostrar para vocês daqui a
+
+57
+00:04:50.360 --> 00:04:54.920
+pouco, que é onde fica na documentação do lixo mostrando essa parada aqui.
+
+58
+00:04:54.920 --> 00:05:00.000
+Mas vamos agora aqui para o QIALY, vamos aguardar aqui as requisições desse
+
+59
+00:05:00.000 --> 00:05:02.960
+cara aqui.
+
+60
+00:05:03.240 --> 00:05:08.040
+Vamos lá. Pode ver, não está chegando a requisição ainda. Será que ele tem que
+
+61
+00:05:08.040 --> 00:05:12.080
+aguardar 10 segundos para começar a mandar essas requisições?
+
+62
+00:05:12.080 --> 00:05:19.640
+Então vamos aguardar. Agora a gente está recebendo as requisições aqui pra gente.
+
+63
+00:05:19.640 --> 00:05:25.400
+Show! Agora o grande ponto agora que a gente tem que se ligar é que as
+
+64
+00:05:25.400 --> 00:05:32.680
+requisições em si, elas não estão falhando. Elas estão demorando 10 segundos para
+
+65
+00:05:32.680 --> 00:05:38.880
+serem entregues. Então a demora está sendo entre o for to e o NGINX Service
+
+66
+00:05:38.880 --> 00:05:45.280
+retornar para o for to o resultado desse camarada aqui. Então isso aí que é um
+
+67
+00:05:45.280 --> 00:05:51.880
+ponto assim extremamente importante para você se ligar. Então isso aqui é assim um
+
+68
+00:05:51.880 --> 00:05:57.080
+ponto super importante para você ficar ligado. Lembrando que ele pode mandar
+
+69
+00:05:57.080 --> 00:06:00.760
+tanto para a versão A quanto para a versão B. A gente não colocou nenhuma
+
+70
+00:06:00.760 --> 00:06:06.240
+regra específica de peso. O que a gente está colocando é esse delay aí no meio de
+
+71
+00:06:06.240 --> 00:06:10.720
+toda a história. Lembrando que se você chegar aqui no
+
+72
+00:06:10.720 --> 00:06:18.800
+nosso service aqui e for dar um detalhe aqui nesse nosso serviço, você consegue
+
+73
+00:06:18.800 --> 00:06:23.720
+verificar aqui que nós temos as configurações do issue que a gente
+
+74
+00:06:23.720 --> 00:06:27.720
+colocou no nosso virtual service, que a gente consegue ver. A gente consegue ver
+
+75
+00:06:27.720 --> 00:06:32.760
+as nossas regras de tráfego. Então olha só o que está acontecendo. Está
+
+76
+00:06:32.760 --> 00:06:40.880
+entrando aqui 0.22 rps, 0.18 rps, ou seja, requisições por segundo que
+
+77
+00:06:40.880 --> 00:06:46.440
+esse cara está trazendo aqui pra gente. E a inbound matrix ele está trazendo aqui
+
+78
+00:06:46.440 --> 00:06:52.600
+pra gente as requisições por segundo, tempo de duração das requisições e
+
+79
+00:06:52.600 --> 00:06:58.000
+tudo mais. Então, assim é quando a gente consegue trabalhar para
+
+80
+00:06:58.000 --> 00:07:07.080
+conseguir entregar isso, mas com uma métrica, vamos dizer, fazendo com que ele
+
+81
+00:07:07.080 --> 00:07:13.280
+demore 100% das vezes para entregar as nossas mensagens.
+
+82
+00:07:13.280 --> 00:07:18.360
+Outra coisa que a gente pode fazer aqui pra gente,
+
+83
+00:07:18.360 --> 00:07:23.600
+deixa eu, eu demorei, botei 200 segundos, acho que não foi muito legal,
+
+84
+00:07:23.600 --> 00:07:30.560
+devia ter colocado por pouco tempo. Deixa eu ver se eu consigo colocar aqui
+
+85
+00:07:30.560 --> 00:07:35.920
+por apenas 10 segundos.
+
+86
+00:07:38.360 --> 00:07:46.560
+Vamos ver o que rola, vamos ver. Ele vai começar a mandar apenas por 10 segundos
+
+87
+00:07:49.360 --> 00:07:58.120
+Ele está mandando um monte de requisição por 10 segundos, vamos ver, até o
+
+88
+00:07:58.120 --> 00:08:03.040
+sórteo terminar essa parada aqui pra gente.
+
+89
+00:08:03.040 --> 00:08:11.880
+Agora que ele começou a iniciar esse cara com duas threads e prontinho.
+
+90
+00:08:11.920 --> 00:08:21.320
+Então, aqui ele consegue trazer aqui pra gente o target, e se você olhar aqui,
+
+91
+00:08:21.320 --> 00:08:26.960
+50%, 75%, vamos comparar isso aqui daqui a pouco.
+
+92
+00:08:26.960 --> 00:08:33.520
+Eu vou chegar agora aqui, eu vou colocar a porcentagem para 0% do nosso
+
+93
+00:08:33.520 --> 00:08:38.240
+tráfego, legal? Então vamos fazer o seguinte, vou dar um
+
+94
+00:08:38.240 --> 00:08:48.000
+apply de novo, vou mandar novamente o o fórtil rodar essa parada aí por 10
+
+95
+00:08:48.000 --> 00:08:54.120
+segundos, aqui pra gente, vamos ver, vamos ver.
+
+96
+00:08:54.120 --> 00:09:00.560
+Prontinho, já rodou, e olha só que interessante, aqui é o tempo de resposta
+
+97
+00:09:00.560 --> 00:09:09.200
+que ele teve para receber tal requisição. Se foram aqui, 0.003,
+
+98
+00:09:09.200 --> 00:09:17.360
+aqui, se você olhar pra cima, ele demorou 10.003, então você
+
+99
+00:09:17.360 --> 00:09:22.960
+consegue verificar como que isso faz diferença, ou seja, o fórtil, ele
+
+100
+00:09:22.960 --> 00:09:28.680
+demorou 10 segundos aqui para receber a resposta da requisição, e aqui, ele
+
+101
+00:09:28.680 --> 00:09:33.800
+demorou aqui menos de um segundo, porque a gente zerou esse camarada. Uma coisa
+
+102
+00:09:33.800 --> 00:09:38.640
+legal que dá pra fazer, dá pra colocar aqui, eu vou colocar 50% do tráfego
+
+103
+00:09:38.640 --> 00:09:43.800
+aqui nesse caso, vamos ver como é que ele acaba, opa, antes de eu fazer isso, eu
+
+104
+00:09:43.800 --> 00:09:50.920
+tenho que dar um apply, né? Então, vamos fazer isso agora para 50% dos
+
+105
+00:09:50.920 --> 00:09:55.680
+casos aqui do tráfego, somente para ver como é que ele aqui está se
+
+106
+00:09:55.680 --> 00:10:00.240
+comportando, vamos lá,
+
+107
+00:10:01.040 --> 00:10:12.840
+prontinho, 50% das vezes demorou 0.005, no restante aqui, demorou 10 segundos,
+
+108
+00:10:12.840 --> 00:10:18.480
+então, olha só que interessante, galera, ele consegue fazer essa distribuição,
+
+109
+00:10:18.480 --> 00:10:26.320
+porém, a gente não tem apenas essa opção, uma coisa é fazer uma
+
+110
+00:10:26.320 --> 00:10:29.880
+requisição demorar, e se eu quisesse falar que o meu serviço está com um
+
+111
+00:10:29.880 --> 00:10:37.280
+problema? Então, se você olhar aqui, você vai ver que eu tenho um formato de
+
+112
+00:10:37.280 --> 00:10:50.280
+delay, certo? Adicionando delay fault, mas eu também tenho uma outra opção aqui que
+
+113
+00:10:50.280 --> 00:10:56.560
+é o abort, legal? O abort é, ele simplesmente aborta a requisição, tá?
+
+114
+00:10:56.560 --> 00:11:04.680
+Então, olha só que interessante, aqui, eu vou até copiar e pular aqui, por quê?
+
+115
+00:11:04.680 --> 00:11:14.080
+Porque isso aqui eu vou comentar, tá? E aqui, eu vou mudar para abort, e no abort, eu
+
+116
+00:11:14.080 --> 00:11:21.080
+tenho HTTP status, eu vou falar para ele retornar um 500 mesmo, como se o serviço
+
+117
+00:11:21.080 --> 00:11:30.680
+estivesse dando um erro, e a porcentagem 100% aqui das requisições, legal?
+
+118
+00:11:31.680 --> 00:11:37.080
+Show de bola? Vamos ver se essa parada funciona? Vamos ver, então, eu vou aplicar
+
+119
+00:11:37.080 --> 00:11:44.680
+esse camarada, vou mandar o cara rodar, e de cara, ele já recebeu erro 500 aqui,
+
+120
+00:11:44.680 --> 00:11:49.280
+o forte nem está continuando, na hora que ele começou a disparar, ele já parou falando que
+
+121
+00:11:49.280 --> 00:11:54.080
+está recebendo aqui, erro 500, legal? Eu posso, inclusive, mudar um erro aqui,
+
+122
+00:11:54.080 --> 00:11:59.080
+acho que é 504, é gate timeout, se eu não me engano, eu acho que o forte vai
+
+123
+00:11:59.080 --> 00:12:07.480
+reagir da mesma forma. É, ele já está dando um abort aqui para a gente, e boas, tá?
+
+124
+00:12:07.480 --> 00:12:11.980
+Agora, tem uma coisa bem interessante que eu queria mostrar aqui para vocês, que é o
+
+125
+00:12:11.980 --> 00:12:18.480
+seguinte, no Kiali, você tem uma opção que você consegue trabalhar exatamente
+
+126
+00:12:18.480 --> 00:12:25.880
+dessa forma. Como assim, Wesley? Como assim? Se você for aqui nos gráficos, deixa eu voltar
+
+127
+00:12:25.880 --> 00:12:32.880
+aqui para o delay, tá? Não vou nem voltar para o delay, vou chegar aqui, ó.
+
+128
+00:12:32.880 --> 00:12:38.880
+Display nodes, aqui, cadê o meu service?
+
+129
+00:12:38.880 --> 00:12:45.880
+Indirect service, details, aí eu vou ver aqui nos meus caras, meu IstioConfig, eu vou
+
+130
+00:12:45.880 --> 00:12:51.880
+remover aqui o meu virtual service.
+
+131
+00:12:51.880 --> 00:13:04.880
+Show de bola! Vou botar esse cara aqui para ele dar um exec para a gente, está
+
+132
+00:13:04.880 --> 00:13:09.880
+executando a requisição, a gente vai começar a receber as requisições aqui,
+
+133
+00:13:09.880 --> 00:13:16.680
+mas olha só o que eu vou fazer, eu vou chegar agora no indirect service, vou em
+
+134
+00:13:16.680 --> 00:13:23.680
+detalhes, e nos detalhes, olha, já está funcionando agora, já está recebendo.
+
+135
+00:13:23.680 --> 00:13:31.680
+E nos detalhes, tá? Você vai perceber que você tem a opção aqui de fault injection, tá?
+
+136
+00:13:31.680 --> 00:13:36.680
+Eu vou colocar, mandar deletar todas as faltas de tráfego, e agora eu consigo colocar
+
+137
+00:13:36.680 --> 00:13:42.680
+aqui, ó, fault injection. E quando eu coloco aqui fault injection, eu falo, se eu quero
+
+138
+00:13:42.680 --> 00:13:49.680
+fazer um delay, e eu coloco o tempo do delay, e a porcentagem, ou se eu quero fazer um abort
+
+139
+00:13:49.680 --> 00:13:55.680
+de quantos porcento e o tipo de erro que eu vou colocar. Então, nesse caso aqui,
+
+140
+00:13:55.680 --> 00:13:59.680
+eu não vou nem colocar, vou colocar 100%, vou dar um create aqui para a gente,
+
+141
+00:13:59.680 --> 00:14:04.680
+automaticamente o Kiali já botou essa parada para funcionar.
+
+142
+00:14:04.680 --> 00:14:09.680
+A grande sacada que eu acho, tá, pessoal? Eu não gosto, se eu estou trabalhando de
+
+143
+00:14:09.680 --> 00:14:14.680
+forma geral com isso, usar o Kiali, olha aqui, ele já está mantendo aqui para a gente 503.
+
+144
+00:14:14.680 --> 00:14:20.680
+Eu não gosto, de forma geral, de utilizar o Kiali para fazer essas coisas,
+
+145
+00:14:20.680 --> 00:14:24.680
+porque você acaba perdendo um pouco o controle dos seus manifestos.
+
+146
+00:14:24.680 --> 00:14:30.680
+Porém, vamos imaginar que você está vendo ali na sua cara aquele problema, está afetando
+
+147
+00:14:30.680 --> 00:14:36.680
+a empresa inteira, e você fala, ai, cadê os meus manifestos, não sei o que.
+
+148
+00:14:36.680 --> 00:14:42.680
+Cara, no pior das hipóteses, você clica nessa parada, dá um abort, pum, acabou,
+
+149
+00:14:42.680 --> 00:14:47.680
+e você deixa dos seus serviços começarem a ficar lento para receber já um erro 503,
+
+150
+00:14:47.680 --> 00:14:51.680
+que é melhor do que ficar segurando um monte de conexão, legal?
+
+151
+00:14:51.680 --> 00:14:56.680
+Pessoal, era basicamente isso que eu queria passar para vocês aí sobre false injection.
+
+152
+00:14:56.680 --> 00:15:00.680
+Saiba que esse recurso, de forma geral, ele é extremamente útil.
+
+153
+00:15:00.680 --> 00:15:06.680
+Eu já acho que você já deve ter imaginado o que você poderia fazer com isso.
+
+154
+00:15:06.680 --> 00:15:12.680
+Eu sei, criatividade aqui é o limite, e eu acho que vale muito a pena você testar
+
+155
+00:15:12.680 --> 00:15:19.680
+e considerar isso antes de subir um sistema orientado, totalmente baseado em microserviços.
+
+156
+00:15:19.680 --> 00:15:23.680
+Maravilha? Um grande abraço e até o nosso próximo vídeo.
+

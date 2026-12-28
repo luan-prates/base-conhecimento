@@ -1,0 +1,414 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.280
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje eu vou ensinar
+
+2
+00:00:06.280 --> 00:00:12.060
+pra vocês a como criar toda a infraestrutura do RabbitMQ que a gente vai
+
+3
+00:00:12.060 --> 00:00:18.420
+precisar neste projeto de maneira automática através do RabbitAdmin
+
+4
+00:00:18.420 --> 00:00:22.500
+que o Spring provê pra gente, a integração do RabbitAdmin.
+
+5
+00:00:22.500 --> 00:00:28.020
+Então bora lá! O que a gente precisa fazer? A gente precisa ver em Configurations e a
+
+6
+00:00:28.020 --> 00:00:35.500
+mqpconfig, que a gente já tem a nossa configuração de mqpio. A gente vai
+
+7
+00:00:35.500 --> 00:00:46.660
+incluir aqui uma nova classe com o StaticClassAdmin, esse novo cara ele vai
+
+8
+00:00:46.660 --> 00:00:51.660
+ser super importante porque é através da declaração dos bins dele que o
+
+9
+00:00:51.660 --> 00:00:57.700
+Spring vai criar a infraestrutura do RabbitMQ toda vez que a gente
+
+10
+00:00:57.700 --> 00:01:04.260
+vai mudar essa aplicação e com a configuração de ativa para autocriar
+
+11
+00:01:04.260 --> 00:01:10.820
+então vamos colocar um arroba configuration aqui e aí vamos começar a
+
+12
+00:01:10.820 --> 00:01:20.540
+criar. Vamos começar pela Exchange, então public exchange
+
+13
+00:01:20.540 --> 00:01:26.140
+deste pacote aqui, Spring Framework mqpio-core, todos vão ser de mqpio-core
+
+14
+00:01:26.860 --> 00:01:34.660
+e aí vai se chamar video-events-exchange
+
+15
+00:01:34.660 --> 00:01:45.220
+e aí retorna new DirectExchange, que é uma exchange direta. Ela precisa
+
+16
+00:01:45.220 --> 00:01:52.300
+ter um nome, essa Exchange, e então como ela precisa ter um nome a gente vai
+
+17
+00:01:52.300 --> 00:02:00.340
+utilizar key-ui-properties, porque lá nas nossas props a gente já declarou qual o
+
+18
+00:02:00.340 --> 00:02:04.860
+nome que a gente vai utilizar aqui para essa Exchange. E aí, lembrando que a gente
+
+19
+00:02:04.860 --> 00:02:12.020
+aprendeu na última aula, a gente vai injetar o video-created-key-ui, porque é
+
+20
+00:02:12.020 --> 00:02:16.660
+através deste evento que a gente vai publicar aqui. Então aqui a gente vai
+
+21
+00:02:16.660 --> 00:02:22.780
+colocar o arroba bin e a gente vai colocar um outro arroba, que é o do video-events,
+
+22
+00:02:22.780 --> 00:02:32.580
+porque essa Exchange é da video-events. Beleza. Depois disso, com a Exchange pronta,
+
+23
+00:02:32.580 --> 00:02:39.220
+a gente pode partir para criar as filas. Então, key-ui, mqpio-core-key-ui,
+
+24
+00:02:39.220 --> 00:02:43.220
+video-created-key-ui.
+
+25
+00:02:45.780 --> 00:02:53.420
+Perfeito. Ela tem arroba bin, um bin de Spring, e ela vai ser video-created-key-ui.
+
+26
+00:02:53.420 --> 00:02:57.700
+O mesmo qualifier que a gente usou lá em cima para properties, a gente pode usar
+
+27
+00:02:57.700 --> 00:03:02.380
+aqui para baixo para esse outro bin também. E a gente vai precisar desse cara
+
+28
+00:03:02.380 --> 00:03:11.660
+aqui também, é das props, e vamos retornar nil-key-ui, props.key-ui.
+
+29
+00:03:11.660 --> 00:03:16.820
+Beleza. Eu vou copiar e colar esse cara aqui, vamos colar aqui embaixo, e a gente vai ter o
+
+30
+00:03:16.820 --> 00:03:28.380
+video-encoded-key-ui, video-encoded-key-ui, e aqui também, video-encoded-key-ui.
+
+31
+00:03:28.380 --> 00:03:33.620
+Beleza. Então, nessa altura do campeonato, a gente já tem a Exchange, que é do tipo
+
+32
+00:03:33.620 --> 00:03:41.180
+direct, e as duas queues. Agora, o que falta são as bindings. Então, vamos declarar aqui
+
+33
+00:03:41.180 --> 00:04:01.540
+em cima, public binding mqp-core, que vai ser video-created-binding, e aí a gente vai
+
+34
+00:04:01.540 --> 00:04:08.660
+precisar desse cara de três, três pins. Primeiro, a gente vai precisar da Exchange,
+
+35
+00:04:08.660 --> 00:04:14.460
+com a qual a gente vai fazer o bind. Depois, a gente vai precisar da key-ui, com a qual
+
+36
+00:04:14.460 --> 00:04:20.700
+a gente vai fazer o bind, e vamos precisar da routing-key, que está lá nas properties,
+
+37
+00:04:20.700 --> 00:04:29.300
+da key-ui que a gente vai fazer o bind. Então, esse cara, video-events, esse cara, video-created-key-ui,
+
+38
+00:04:29.300 --> 00:04:39.660
+e esse cara, video-created-key-ui, também. E a gente vai retornar, binding-builder, do
+
+39
+00:04:39.660 --> 00:05:02.300
+tipo mqp-core, ponto, bind-key-ui, exchange-with-routing-key, que é props.routing-key. E aí a gente vai
+
+40
+00:05:02.300 --> 00:05:17.100
+ter um arroba-bin aqui, e o que ele está reclamando? E aqui é direct-exchange, que
+
+41
+00:05:17.100 --> 00:05:23.580
+é justamente esse cara aqui. Beleza, então fizemos a primeira binding, agora a gente
+
+42
+00:05:23.580 --> 00:05:32.180
+até pode fazer a segunda aqui. Aqui é o encoded, aqui é o encoded. Essa bind, inclusive,
+
+43
+00:05:32.180 --> 00:05:38.260
+a gente pode declarar aqui também como encoded, e aqui a gente pode declarar a bind como sendo
+
+44
+00:05:38.260 --> 00:05:53.420
+a do created. E aí aqui o nome é diferente, o nome é encoded-binding. Beleza, direct-exchange-key-ui-key-properties-encoded-encoded-encoded.
+
+45
+00:05:53.420 --> 00:06:01.700
+Bom, isso aqui é a parte 1, tá? O que que significa? Por que que a gente fez essas declarações
+
+46
+00:06:01.700 --> 00:06:07.780
+de exchange, de key-ui, de binding, né? O que que isso significa? Do ponto de vista
+
+47
+00:06:07.780 --> 00:06:14.380
+da integração, da conexão com o RabbitMQ, isso aqui não muda nada, a gente nem precisa
+
+48
+00:06:14.380 --> 00:06:21.540
+declarar isso aqui. Isso aqui é exclusivamente para que o Spring consiga entender o que que
+
+49
+00:06:21.540 --> 00:06:27.780
+ele precisa criar de infraestrutura, né, através dos bins que a gente está declarando.
+
+50
+00:06:27.780 --> 00:06:32.700
+É como se fosse um infrastructure as code, tá? A gente está declarando aqui e ele vai
+
+51
+00:06:32.700 --> 00:06:42.020
+ser interpretado e vai ser criado, ok? Além disso, tem um cara a mais aqui que a gente
+
+52
+00:06:42.020 --> 00:06:50.940
+pode pôr, que é o seguinte, ó. Aqui nas propriedades do Spring, tá vendo? Tem um cara
+
+53
+00:06:50.940 --> 00:07:05.380
+que é Dynamic e esse cara, vamos colocar que ele vai ser o amqp.admin.autocreate,
+
+54
+00:07:05.380 --> 00:07:12.420
+que é basicamente isso aqui que a gente colocou, né? E tem um ponto a mais que é o seguinte,
+
+55
+00:07:12.420 --> 00:07:22.060
+olha aqui, o Spring, né, ele só vai criar as coisas do admin se ele tiver uma conexão
+
+56
+00:07:22.060 --> 00:07:30.260
+ativa com o Rabbit. Como a gente não está declarando nenhum listener e nenhum bin que
+
+57
+00:07:30.260 --> 00:07:35.820
+emite algum evento, ele não vai criar logo de cara. Então apenas para teste vamos criar
+
+58
+00:07:35.820 --> 00:07:49.380
+aqui um simples cara, dummyListener, que ele só vai ser um RabbitListener e aí ele
+
+59
+00:07:49.380 --> 00:08:10.180
+vai receber aqui uma queue, que vai ser video.encoded.queue, né? Simples assim e sem código algum também,
+
+60
+00:08:10.180 --> 00:08:19.860
+tá? Ele só vai ter isso aqui hardcoded para a gente poder verificar que a infraestrutura
+
+61
+00:08:19.860 --> 00:08:28.060
+foi criada corretamente, ok? E agora a gente vai acessar então aqui o admin do RabbitMQ,
+
+62
+00:08:28.060 --> 00:08:37.940
+deixa eu centralizar aqui na tela para vocês, beleza? Então, ó, esse é o admin do Rabbit,
+
+63
+00:08:37.940 --> 00:08:44.700
+ele não tem nenhuma exchange, não tem nenhuma queue, tá vendo? Vamos subir a aplicação
+
+64
+00:08:44.700 --> 00:09:13.940
+aqui agora, vamos subir a aplicação, pôr de bola. Beleza, então a aplicação subiu,
+
+65
+00:09:14.180 --> 00:09:20.580
+ele criou uma nova conexão aqui com o RabbitMQ, né, porque a gente tem justamente um listener,
+
+66
+00:09:20.580 --> 00:09:25.700
+então ele já forçou uma nova conexão para ouvir dessa fila e como ele forçou uma conexão,
+
+67
+00:09:25.700 --> 00:09:33.620
+ó lá, olha as nossas filas aqui criadas, ó, a nossa exchange com duas bindings para
+
+68
+00:09:33.620 --> 00:09:42.020
+as duas filas que a gente fez o setup lá. Bacana? Reforçando, né, reforçando. Se a
+
+69
+00:09:42.020 --> 00:09:46.140
+gente não declarar esse listener dummy aqui, ele não vai criar nada, porque ele não vai
+
+70
+00:09:46.140 --> 00:09:50.340
+ter uma conexão, ele não vai tentar ativar uma conexão. Vou mostrar isso para vocês
+
+71
+00:09:50.340 --> 00:09:57.300
+aqui agora, ó, na verdade eu vou comentar esse cara, vou pausar e agora eu vou, eu vou
+
+72
+00:09:57.300 --> 00:10:14.620
+simplesmente docker compose up-d --force recreate, eu vou recriar aqui os containers,
+
+73
+00:10:14.620 --> 00:10:20.020
+porque como a gente, como eu não declarei nenhum volume, então ele não vai ser durável,
+
+74
+00:10:20.020 --> 00:10:27.380
+vamos ver se, deixa eu esperar subir aqui, deixa eu ver se deu algum probleminha, docker
+
+75
+00:10:27.380 --> 00:10:37.540
+ps, tá, ainda tá subindo, aí, beleza, foi. Então, ó, tá limpo de novo, eu não vou
+
+76
+00:10:37.540 --> 00:10:47.900
+declarar nenhum RabbitListener ou nenhuma interação forçada com o nosso, com o nosso
+
+77
+00:10:47.900 --> 00:10:53.260
+Rabbit, então ele provavelmente não vai tentar criar uma conexão logo após o startup
+
+78
+00:10:53.260 --> 00:10:59.300
+da aplicação, consequentemente ele não vai criar o, o bin, ó, tá vendo, ele não
+
+79
+00:10:59.300 --> 00:11:05.580
+logou dessa vez que ele precisou de uma conexão com o Rabbit, então, consequentemente ele
+
+80
+00:11:05.580 --> 00:11:10.660
+não criou nada aqui ainda, ainda, que na primeira interação ele vai criar. Beleza,
+
+81
+00:11:10.660 --> 00:11:17.740
+vou pausar de novo o servidor, agora eu vou descomentar isso aqui novamente, só que agora
+
+82
+00:11:17.740 --> 00:11:23.500
+a gente vai testar esse outro cara aqui, ó, ele tá como true aqui, vamos por false,
+
+83
+00:11:23.500 --> 00:11:34.220
+tá, em tese, ele vai ser lido aqui no dynamic, né, se a gente for lá no, no, tem uma classe
+
+84
+00:11:34.220 --> 00:11:40.420
+que chama RabbitAutoConfiguration, ó, tá vendo aqui que ele tá lendo esse dynamic,
+
+85
+00:11:40.420 --> 00:11:44.300
+então vou até por um breakpoint aqui pra gente ver e vou rodar aqui no modo debug.
+
+86
+00:11:44.300 --> 00:11:48.900
+Como a gente colocou o autocreate falso, ele vai fazer o bind pra esse dynamic, que
+
+87
+00:11:48.900 --> 00:11:59.380
+vai dar como falso aqui, é, então provavelmente ele não vai configurar pra gente, vamos ver.
+
+88
+00:11:59.380 --> 00:12:14.260
+Vamos ver o que ele deu aqui de erro, channel error, é, beleza, ele tá dando channel porque
+
+89
+00:12:14.260 --> 00:12:19.380
+o carro não existe, né, não tem nenhuma fila encontrada com esse nome, justamente
+
+90
+00:12:19.380 --> 00:12:24.940
+porque ele não fez a autoconfiguração aqui pra gente, tá vendo, então se eu voltar
+
+91
+00:12:24.940 --> 00:12:34.100
+aqui o do development pra true e tentar rodar a aplicação de novo, aí sim ele vai criar
+
+92
+00:12:34.100 --> 00:12:42.540
+pra gente a fila e vai fazer o listener daquela fila, e vai ficar bonito e bacana.
+
+93
+00:12:42.540 --> 00:12:46.340
+Então, ó, subindo, ó, tá vendo, ó, connection factory, creation new connection e, ó, já
+
+94
+00:12:46.340 --> 00:12:55.380
+tá aqui criadinho pra gente, já tem uma conexão aqui, ó, é, de pé, é, bonita
+
+95
+00:12:55.380 --> 00:12:57.380
+e bem feita.
+
+96
+00:12:57.380 --> 00:13:02.300
+Se eu pausar o servidor, a conexão morre.
+
+97
+00:13:02.300 --> 00:13:06.420
+Então é isso, é, vou até, vamos tirar isso aqui, a gente não vai precisar, né, disso
+
+98
+00:13:06.420 --> 00:13:12.700
+aqui pra agora, a gente vai fazer isso depois, é, mas espero que vocês tenham gostado,
+
+99
+00:13:12.700 --> 00:13:16.700
+né, aprendendo um pouco mais sobre a parte admin do Red, né, reforçando, então a gente
+
+100
+00:13:16.700 --> 00:13:20.900
+só precisa do admin caso a gente precise fazer uma autoconfiguração, uma autocreation,
+
+101
+00:13:20.900 --> 00:13:26.420
+né, se não nem precisa declarar isso aqui at all, tá, só os listeners e os operations
+
+102
+00:13:26.420 --> 00:13:29.100
+de envio já é suficiente.
+
+103
+00:13:29.100 --> 00:13:33.220
+Então é isso, espero que vocês tenham gostado e vejo vocês na próxima aula.
+

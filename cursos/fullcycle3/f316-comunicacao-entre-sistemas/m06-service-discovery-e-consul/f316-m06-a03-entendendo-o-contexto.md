@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Comunicação entre sistemas"
+modulo: "Service Discovery e Consul"
+aula: 3
+titulo: "Entendendo o contexto"
+duracao: "09:07"
+status: transcrita
+conteudo_id: 7254
+video_id: "e0677940-6fbc-4b77-82f8-127a25f3fc2c"
+temas: []
+---
+
+# Entendendo o contexto
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Comunicação entre sistemas](../f316-comunicacao-entre-sistemas.md) › [Service Discovery e Consul](f316-m06-service-discovery-e-consul.md)
+
+← [Introdução ao capítulo](../m06-service-discovery-e-consul/f316-m06-a02-introducao-ao-capitulo.md) · [Visão geral do Consul](../m06-service-discovery-e-consul/f316-m06-a04-visao-geral-do-consul.md) →
+
+## Transcrição
+
+**[00:00]** Bom pessoal, então bora lá falar um pouco sobre os principais conceitos sobre Service Discovery. Vamos lá então. Seguinte, temos aqui o famoso Service Discovery, a gente vai entender um pouco como tudo isso funciona. Então vamos entender um pouquinho o cenário de aplicações distribuídas. A gente poderia estar falando de diversos outros tipos de aplicações distribuídas tá a gente poderia estar falando de diversas a outras outros tipos de aplicação e tudo mais mas vamos pensar ali que a gente está trabalhando ali com micro serviços e qualquer coisa desse tipo então vamos imaginar o seguinte eu tenho uma aplicação a aí eu tenho uma aplicação b aí eu tenho uma aplicação c então Então, o que acontece nesse momento que eu tenho esses diversos tipos de aplicação?
+
+**[00:48]** Eu preciso que essas aplicações comecem a se comunicar, legal? Então, eventualmente, eu falo para A fazer uma chamada para B, eu falo para B fazer uma chamada para C. O grande ponto aqui é que vamos imaginar que eu tenho um servidor A, né? Esse servidor tem um nome tenho um servidor A. Esse servidor tem um nome, esse servidor tem um IP, ok? O servidor B também está ali, o servidor C. Pode ser da forma como a gente quiser. E quando eu falo servidor, pode ser uma instância, por exemplo, EC2 da Amazon, não interessa. O grande ponto é que na hora que eu for chamar tá a minha aplicação lá para chamar aplicação B né eu tenho que saber qual é a máquina que eu tô chamando então eventualmente eu sei o IP eu sei a porta ou até mesmo eu sei o subdomínio que eu vou chamar então chamo subdomínio subdomínio tá configurado lá no DNS para apontar para determinado IP. O grande ponto é que a gente, por padrão, quando a gente está desenvolvendo aplicações, de forma geral, a gente sabe sempre qual é a máquina que a gente vai conseguir se comunicar.
+
+**[01:56]** Legal? Agora, vamos entender um outro ponto importante. Vamos imaginar esse cenário agora. Eu tenho a minha aplicação A, eu tenho a minha aplicação B e eu tenho a minha aplicação lá eu tenho a minha aplicação B e eu tenho a minha aplicação ser o grande ponto é que a nossa querida aplicação B ela começou a ser muito acessada e adivinha o que que aconteceu nesse momento a gente tava lá dentro de um grupo de alto esqueleto por exemplo e a gente gerou uma outra instância da aplicação B para conseguir vamos dizer ali é segurar toda essa carga agora a gente chegou no impasse porque quando aplicação a vai chamar a aplicação B? Qual dessas duas máquinas ela vai chamar? Qual é a regra que ela vai utilizar?
+
+**[02:48]** E se tiver uma outra máquina com uma aplicação B subindo, mas essa máquina ainda não está pronta? Então nesse momento, se você começa a perceber, a coisa começa a ficar um pouquinho mais difícil. Por quê? Porque agora eu tenho dois serviços exatamente iguais, rodando em IPs diferentes, rodando eventualmente em portas diferentes, eventualmente rodando em zonas de disponibilidade diferentes, quiçá até em data centers e clouds diferentes. Uma pode estar rodando na Amazon, a outra pode estar rodando na Azure, a outra pode estar rodando no GCP. Então, nesse ponto é, como que a gente consegue saber para qual dessas aplicações a gente vai chamar?
+
+**[03:36]** Você aí, como dono da aplicação A, como que você chamaria agora a aplicação B? Na realidade, fica um pouquinho complicado. E é por conta disso que a gente tem as principais perguntas. Qual máquina chamar? Qual porta eu vou utilizar? Eu preciso saber o IP de cada máquina? E eventualmente esses IPs mudam? Como ter certeza que aquela máquina está saudável para que eu possa chamá-la e garantir que eu vou ter uma resposta, e como saber se eu tenho inclusive permissão para acessar. Às vezes o serviço A está tentando chamar o B, mas existe uma regra, uma nova política na empresa, que eu não quero, por exemplo, deixar o micro serviço de catálogo de produtos acessar o micro serviço da transportadora algo que não tem nem sentido então por questões de segurança eu quero fazer esse tipo de controle também né então esses tipos de perguntas e eu vou dizer para você muito mais perguntas tem muito mais mais perguntas baseado somente nesse cenário que a gente pode fazer e são perguntas que de fato são muito desafiadoras e é nesse contexto que eu quero colocar você, porque você como desenvolvedor, desenvolvedora até mesmo, eventualmente trabalha na área de infra ou na área de DevOps, de uma forma ou de outra se você tiver essa noção vai começar a ficar um pouco mais claro que as coisas são muitos dinâmicas né e nada é mágico nessa vida né sempre existe algo por trás que faz com que a banda toque, legal? E é por isso que a gente, inclusive, resolveu fazer nessa parte aqui de comunicação,
+
+**[05:29]** falar sobre Service Discover, legal? Então, vamos lá. E agora vem o X da questão. Service Discover, né? Essa era a grande pergunta, essa é a grande pergunta do momento. Eu acredito que o nome dele já comece a te dar pistas em relação ao cenário que a gente já teve. Legal? Então, para que serve o Service Discover de forma geral? Grosso modo falando. Ele ajuda a gente a descobrir quais são as máquinas que a gente tem disponível para a gente acessar na hora que a gente for chamar um serviço. Às vezes eu tenho 10 máquinas rodando o serviço B, mas dessas 10, somente 8 estão saudáveis que eu posso jogar tráfego naquelas máquinas. Então o Service Discovery, em todo momento, ele vai saber quais são as máquinas que eu vou ter ali pra eu conseguir acessar.
+
+**[06:21]** Um outro ponto importante é que a gente vai poder trabalhar com algo que a gente chama de segmentation, segmentação. Eu consigo também segmentar como que essas máquinas vão acessar as outras e quais regras que eu vou utilizar para que uma máquina não acesse uma máquina, uma outra máquina que ela não deveria, sem a gente ficar, inclusive, maluco mexendo com Fire para tudo com telado legal um outro ponto importante é poxa se eu tenho um subdomínio se eu sei o nome do serviço eventualmente eu posso chamar em um subdomínio o nome do meu serviço internamente na minha rede né e eu tenho uma resolução através de DNS que vai me trazer ali de uma forma ou de outra todas as máquinas e os IPs das máquinas tá que estão registradas naquele serviço para que então eu acesse uma delas tá então quando a gente está falando de descoberta de serviço, a gente está falando em mecanismos de quando eu fizer uma chamada, eu conseguir agregar e agrupar esses tipos de serviço para eu conseguir trabalhar.
+
+**[07:36]** Legal? Um outro ponto também que normalmente quando a gente está trabalhando com o Service Discovery é a parte de Health Check Ativo. O que isso significa? Em tempos em tempos, o mecanismo que vai registrar os nossos serviços para propiciar, que nome, palavra bonita, toda essa parte de Service Discovery, ela consegue ficar fazendo pings, fazendo chamadas em porta HTTP, em endereços TCP, por exemplo, pra verificar se aquela máquina está saudável. Se ela não estiver, automaticamente ele desregistra essa máquina pra não ter perigo da gente mandar tráfego pra uma máquina que não está saudável. Legal? E também, essa parte de Service Discovery, de forma geral, a gente consegue trabalhar com segmentação e garantir que a gente não vai deixar uma máquina acessar uma a outra, tá?
+
+**[08:30]** Então, isso aí é um ponto assim, extremamente importante quando a gente tá falando sobre Service Discovery, legal? No nosso próximo vídeo, a gente vai continuar e a gente vai conseguir entender que existem ferramentas que nos ajudam pra esse tipo de situação e hoje a gente vai começar a entrar no mundo do consul e essa ferramenta ela vai nos ajudar bastante pra resolver especificamente esses tipos de problema maravilha? então vamos lá pro nosso próximo vídeo
+
+---
+
+← [Introdução ao capítulo](../m06-service-discovery-e-consul/f316-m06-a02-introducao-ao-capitulo.md) · [Visão geral do Consul](../m06-service-discovery-e-consul/f316-m06-a04-visao-geral-do-consul.md) →

@@ -1,0 +1,726 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá, sejam bem-vindos a mais uma aula. E na aula de hoje a gente vai começar o nosso primeiro testezinho,
+
+2
+00:00:07.000 --> 00:00:15.000
+o teste end-to-end, que é o teste de criar uma categoria. Se a gente pensar no fluxo do usuário,
+
+3
+00:00:15.000 --> 00:00:23.000
+ele vai basicamente entrar na tela de listar categorias. Provavelmente vai estar vazio.
+
+4
+00:00:23.000 --> 00:00:30.000
+Ele vai criar uma categoria nova, aí depois vai voltar pra listagem, vai listar de novo todas as categorias.
+
+5
+00:00:30.000 --> 00:00:39.000
+Depois ele pode editar a categoria, depois ele pode fazer filtros na categoria. A gente vai fazer todos esses testes.
+
+6
+00:00:39.000 --> 00:00:46.000
+E por último, deletar a categoria. Então, a gente vai fazer todos esses testes end-to-end,
+
+7
+00:00:46.000 --> 00:00:53.000
+mas vamos começar primeiro criando o de criar uma categoria. Então, vamos lá.
+
+8
+00:00:53.000 --> 00:00:57.000
+A gente já tinha deixado um testezinho pronto aqui na última aula, o testworks.
+
+9
+00:00:57.000 --> 00:01:01.000
+Eu vou só renomear esse teste e começar daqui mesmo. Então, vamos começar.
+
+10
+00:01:01.000 --> 00:01:07.000
+Em vez de ser given no end-end, vamos mudar um pouco agora pra ser pensado no caso de uso mesmo.
+
+11
+00:01:07.000 --> 00:01:26.000
+Então, vamos lá. As a catalog admin, I should be able to create a new category.
+
+12
+00:01:26.000 --> 00:01:35.000
+Show de bola. Então, é um caso de uso. Como um administrador de catálogo, eu deveria ser possível criar uma categoria.
+
+13
+00:01:35.000 --> 00:01:43.000
+With valid values. Então, com os valores válidos.
+
+14
+00:01:43.000 --> 00:01:49.000
+Esse cara a gente pode deixar pra garantir que sempre tá rodando o container antes do nosso teste, não tem problema.
+
+15
+00:01:49.000 --> 00:02:02.000
+E aí a gente vai pro nosso queridinho createCategoryUserCaseIT, apenas pra copiar esses caras aqui.
+
+16
+00:02:02.000 --> 00:02:12.000
+Vamos vir aqui. Beleza. Esse cara pode ser importante também pra gente verificar.
+
+17
+00:02:12.000 --> 00:02:17.000
+Além de que, vamos injetar aqui dois caras importantes.
+
+18
+00:02:17.000 --> 00:02:24.000
+DerivateMockMvc. Acabou não injetando no anterior.
+
+19
+00:02:24.000 --> 00:02:29.000
+Deixa eu só ver como é que a gente tá usando aqui.
+
+20
+00:02:30.000 --> 00:02:45.000
+CreateCategoryCategoryCpyTest. A gente tá chamando de MVC mesmo.
+
+21
+00:02:45.000 --> 00:02:52.000
+Então, MVC com auto-aliased. E o último cara é o CategoryRepository.
+
+22
+00:02:52.000 --> 00:03:04.000
+Que é a instância final pra interagir com o repositório pra gente eventualmente verificar se tem informação do banco persistido ou não.
+
+23
+00:03:04.000 --> 00:03:08.000
+Por exemplo, aqui a gente garante que não tem nada persistido no banco.
+
+24
+00:03:08.000 --> 00:03:14.000
+Beleza. Então, agora o que a gente vai fazer aqui? A gente já tem os parâmetros corretos.
+
+25
+00:03:14.000 --> 00:03:24.000
+Então, vamos criar um métodozinho helper chamado GivenACategory.
+
+26
+00:03:24.000 --> 00:03:35.000
+E aí a gente vai passar aqui os parâmetros. DescriptionExpectedIsActive.
+
+27
+00:03:35.000 --> 00:03:42.000
+E esse cara, ele vai retornar um ID. O ID da categoria recriada.
+
+28
+00:03:42.000 --> 00:03:54.000
+Esse métodozinho é um métodozinho helper. Apenas pra que a gente possa reutilizar em mais métodos.
+
+29
+00:03:54.000 --> 00:03:56.000
+Vai ser um pouquinho mais fácil.
+
+30
+00:03:56.000 --> 00:04:08.000
+String aName, final, string aDescription, final, boolean, is.
+
+31
+00:04:11.000 --> 00:04:17.000
+Ok. E aí o que a gente vai colocar nesse nosso GivenACategory?
+
+32
+00:04:17.000 --> 00:04:21.000
+É basicamente o que a gente já fez com o teste de API lá.
+
+33
+00:04:21.000 --> 00:04:30.000
+Não tem muita novidade. A gente vai fazer da mesma maneira que a gente está fazendo lá.
+
+34
+00:04:30.000 --> 00:04:32.000
+Então, como é que é? Vamos lá.
+
+35
+00:04:32.000 --> 00:04:38.000
+new CreateCategoryRequest. Passando esses caras.
+
+36
+00:04:38.000 --> 00:04:48.000
+aName, aDescription, isActive, finalVarRequest.
+
+37
+00:04:49.000 --> 00:04:53.000
+Beleza. Vamos criar aqui a nossa request.
+
+38
+00:04:53.000 --> 00:04:59.000
+mockMvcRequestBuilders.Posts.Categories.
+
+39
+00:04:59.000 --> 00:05:04.000
+A gente vai colocar aqui ContentType, MediaType, ApplicationJSON.
+
+40
+00:05:04.000 --> 00:05:11.000
+Content. A gente vai utilizar o nosso JSON.WriteValueAsString.
+
+41
+00:05:11.000 --> 00:05:13.000
+Passando a request.
+
+42
+00:05:13.000 --> 00:05:19.000
+Então, finalVarARequest.
+
+43
+00:05:21.000 --> 00:05:23.000
+É adicionado como um método estático.
+
+44
+00:05:25.000 --> 00:05:28.000
+Esse cara aqui, eu vou adicionar um RequestBody.
+
+45
+00:05:28.000 --> 00:05:34.000
+Só pra não confundir. ARequestBody, gerando um ARequest. Beleza.
+
+46
+00:05:34.000 --> 00:05:38.000
+Agora, vamos fazer a chamada de fato.
+
+47
+00:05:38.000 --> 00:05:49.000
+condis.mvc.performARequest.
+
+48
+00:05:49.000 --> 00:05:53.000
+E aí, a gente vai fazer até um expect aqui.
+
+49
+00:05:53.000 --> 00:06:08.000
+Na verdade, a gente vai deixar esse cara com os expects pra fazer aqui em baixo.
+
+50
+00:06:08.000 --> 00:06:30.000
+ExpectStatusMockMvcResultMatchers.Status.IsCreated.
+
+51
+00:06:30.000 --> 00:06:32.000
+Vamos colocar aqui.
+
+52
+00:06:33.000 --> 00:06:44.000
+E aí, depois que a gente verificar o create, a gente vai utilizar o endReturn.getResponse.getHeader.
+
+53
+00:06:44.000 --> 00:06:46.000
+A gente vai utilizar o header aqui.
+
+54
+00:06:46.000 --> 00:06:48.000
+Chamado location.
+
+55
+00:06:50.000 --> 00:06:55.000
+E a gente vai fazer um replace de //categories.
+
+56
+00:06:57.000 --> 00:06:59.000
+// pra string vazia.
+
+57
+00:06:59.000 --> 00:07:03.000
+Por quê? Porque esse cara é o id.
+
+58
+00:07:04.000 --> 00:07:10.000
+Lembra que a gente retorna... Também tem o retorno do body, né? Também dá pra ler do body.
+
+59
+00:07:10.000 --> 00:07:16.000
+Mas lembra que o nosso created retorna uma location, qual tem que ser chamado?
+
+60
+00:07:16.000 --> 00:07:21.000
+Então esse cara a gente vai usar pra descobrir o id.
+
+61
+00:07:21.000 --> 00:07:26.000
+Então, return category.fromActualId aqui.
+
+62
+00:07:27.000 --> 00:07:34.000
+Dentro do nosso... Se a gente for lá no CategoryController, a gente vê aqui que a gente tá retornando nesse output.
+
+63
+00:07:34.000 --> 00:07:36.000
+Ele tem uma string id.
+
+64
+00:07:36.000 --> 00:07:39.000
+A gente também poderia usar esse cara.
+
+65
+00:07:39.000 --> 00:07:41.000
+Mas qual que é o problema de usar esse cara?
+
+66
+00:07:41.000 --> 00:07:43.000
+Ele é um record e ele tá dentro de application.
+
+67
+00:07:43.000 --> 00:07:46.000
+E a gente não consegue colocar o disunproperty aqui.
+
+68
+00:07:46.000 --> 00:07:57.000
+Então a gente poderia ou criar um outro, ou converter o retorno pra um mapa e pegar o id, ou ler daqui.
+
+69
+00:07:57.000 --> 00:07:59.000
+Então todas as maneiras funcionam.
+
+70
+00:07:59.000 --> 00:08:02.000
+Vou até mostrar pra vocês uma outra maneira de fazer.
+
+71
+00:08:02.000 --> 00:08:06.000
+Qual que é uma outra maneira de fazer e pegar o id?
+
+72
+00:08:06.000 --> 00:08:08.000
+A gente pega o response aqui.
+
+73
+00:08:08.000 --> 00:08:13.000
+.getBody ou .getContent as string.
+
+74
+00:08:13.000 --> 00:08:16.000
+Então aqui a gente tem a string inteira.
+
+75
+00:08:16.000 --> 00:08:18.000
+E aí a gente poderia...
+
+76
+00:08:18.000 --> 00:08:20.000
+ActualJson.
+
+77
+00:08:20.000 --> 00:08:29.000
+A gente poderia chamar json.readValue para um mapa, por exemplo.
+
+78
+00:08:29.000 --> 00:08:33.000
+NewType...
+
+79
+00:08:33.000 --> 00:08:35.000
+Ele não vai receber ali.
+
+80
+00:08:35.000 --> 00:08:39.000
+Então a gente passaria um mapa.class.
+
+81
+00:08:40.000 --> 00:08:45.000
+E aí aqui a gente tem finalVarResponse.
+
+82
+00:08:45.000 --> 00:08:52.000
+A gente poderia usar response.getId e fazer um cache pra string.
+
+83
+00:08:52.000 --> 00:08:54.000
+Também funciona da mesma maneira.
+
+84
+00:08:54.000 --> 00:08:59.000
+Mas como a gente tem no location, a gente precisa ter esse header.
+
+85
+00:08:59.000 --> 00:09:03.000
+A gente pode usar de lá e tá de bom tamanho também.
+
+86
+00:09:04.000 --> 00:09:05.000
+Beleza.
+
+87
+00:09:05.000 --> 00:09:07.000
+Então, given a category...
+
+88
+00:09:07.000 --> 00:09:12.000
+Nossa category lança exceção, então a gente pode passar pra cima.
+
+89
+00:09:12.000 --> 00:09:14.000
+A gente tem o id.
+
+90
+00:09:14.000 --> 00:09:19.000
+Agora a gente precisa basicamente verificar.
+
+91
+00:09:19.000 --> 00:09:21.000
+E como é que a gente vai verificar?
+
+92
+00:09:21.000 --> 00:09:29.000
+A gente vai ter que fazer um get desse cara pra verificar se ele foi persistido corretamente.
+
+93
+00:09:29.000 --> 00:09:30.000
+Então vamos lá.
+
+94
+00:09:30.000 --> 00:09:34.000
+Retrieve a category.
+
+95
+00:09:34.000 --> 00:09:36.000
+Vamos criar um outro métodozinho.
+
+96
+00:09:36.000 --> 00:09:37.000
+Helper.
+
+97
+00:09:38.000 --> 00:09:39.000
+Category.
+
+98
+00:09:41.000 --> 00:09:42.000
+Expected.
+
+99
+00:09:43.000 --> 00:09:46.000
+ActualId.getValue.
+
+100
+00:09:47.000 --> 00:09:49.000
+FinalVar.
+
+101
+00:09:51.000 --> 00:09:53.000
+ActualCategory.
+
+102
+00:09:55.000 --> 00:09:57.000
+Vamos criar ele aqui embaixo.
+
+103
+00:09:57.000 --> 00:09:58.000
+Private.
+
+104
+00:09:59.000 --> 00:10:02.000
+Vai retornar um Category.
+
+105
+00:10:04.000 --> 00:10:09.000
+Porque ele não vai retornar a categoria em si, ele vai retornar a CategoryResponse.
+
+106
+00:10:11.000 --> 00:10:13.000
+Ele recebe um string.
+
+107
+00:10:15.000 --> 00:10:16.000
+Um id.
+
+108
+00:10:18.000 --> 00:10:23.000
+E aqui a gente vai começar a criar a nossa requisição.
+
+109
+00:10:24.000 --> 00:10:25.000
+Vamos lá.
+
+110
+00:10:26.000 --> 00:10:27.000
+Get.
+
+111
+00:10:27.000 --> 00:10:30.000
+Vamos usar o métodozinho do MockMvcRequestBuilders.
+
+112
+00:10:30.000 --> 00:10:31.000
+Get.
+
+113
+00:10:32.000 --> 00:10:33.000
+Categories.
+
+114
+00:10:34.000 --> 00:10:35.000
+Barra Categories.
+
+115
+00:10:36.000 --> 00:10:38.000
+Barra mais id.
+
+116
+00:10:41.000 --> 00:10:42.000
+Opa, unid.
+
+117
+00:10:43.000 --> 00:10:47.000
+Beleza, então FinalVarARequest.
+
+118
+00:10:48.000 --> 00:10:58.000
+Aí a gente vai chamar disso.mvc.performARequest.
+
+119
+00:10:59.000 --> 00:11:00.000
+Legal.
+
+120
+00:11:01.000 --> 00:11:02.000
+And.
+
+121
+00:11:02.000 --> 00:11:06.000
+A gente pode colocar aqui nExpected, então esperar que seja ok.
+
+122
+00:11:07.000 --> 00:11:13.000
+And return getResponse.getContentAsString.
+
+123
+00:11:14.000 --> 00:11:18.000
+FinalVarJson.
+
+124
+00:11:19.000 --> 00:11:21.000
+Vamos lançar o trolls aqui logo.
+
+125
+00:11:22.000 --> 00:11:23.000
+Beleza.
+
+126
+00:11:24.000 --> 00:11:32.000
+E aí a gente vai dar um return json.readValue.json para CategoryResponse.class.
+
+127
+00:11:33.000 --> 00:11:34.000
+Beleza.
+
+128
+00:11:34.000 --> 00:11:37.000
+Então agora ele tem a nossa categoria aqui.
+
+129
+00:11:38.000 --> 00:11:40.000
+Category.
+
+130
+00:11:41.000 --> 00:11:42.000
+Beleza.
+
+131
+00:11:42.000 --> 00:11:49.000
+Agora vamos lá no aqui, para eu pegar esses caras aqui e utilizar.
+
+132
+00:11:49.000 --> 00:11:50.000
+Então.
+
+133
+00:11:50.000 --> 00:11:52.000
+ExpectedName.
+
+134
+00:11:52.000 --> 00:12:04.000
+ActualCategory.name.description.active.createdJet.updatedJet.udeletedJet.
+
+135
+00:12:05.000 --> 00:12:07.000
+Beleza, então a gente está acertando esses caras.
+
+136
+00:12:08.000 --> 00:12:11.000
+Vamos rodar o nosso teste, para ver se está tudo ok.
+
+137
+00:12:12.000 --> 00:12:14.000
+E a gente tem o nosso primeiro teste end-to-end aqui.
+
+138
+00:12:15.000 --> 00:12:17.000
+Já com dois métodos helpers criados.
+
+139
+00:12:18.000 --> 00:12:22.000
+Que é como se fosse uma pequena, a ideia era criar uma pequena DSL, mas.
+
+140
+00:12:23.000 --> 00:12:25.000
+Claro que não é tão elegante assim.
+
+141
+00:12:26.000 --> 00:12:27.000
+Mas a gente já tem os dois caras aqui, então.
+
+142
+00:12:28.000 --> 00:12:31.000
+O givenAcategory ele cria uma categoria.
+
+143
+00:12:32.000 --> 00:12:36.000
+E o retrieveAcategory ele devolve essa categoria.
+
+144
+00:12:38.000 --> 00:12:40.000
+Então, vamos lá.
+
+145
+00:12:42.000 --> 00:12:44.000
+Opa, o teste falhou.
+
+146
+00:12:44.000 --> 00:12:46.000
+Vamos ver o que está quebrado aqui.
+
+147
+00:12:46.000 --> 00:12:48.000
+UnsatisfiedDependency.
+
+148
+00:12:50.000 --> 00:12:53.000
+ExpressedThroughFieldMVC.
+
+149
+00:12:53.000 --> 00:12:55.000
+NoSearchInMockMVC.
+
+150
+00:12:56.000 --> 00:12:59.000
+Tá, ele não conseguiu injetar o MockMVC, vamos ver aqui.
+
+151
+00:13:00.000 --> 00:13:05.000
+Ah tá, faltou o AutoconfigureMockMVC aqui.
+
+152
+00:13:08.000 --> 00:13:09.000
+Beleza, agora vai.
+
+153
+00:13:09.000 --> 00:13:13.000
+Então, esse é um outro fator por ter criado uma notation a parte.
+
+154
+00:13:13.000 --> 00:13:16.000
+Mas como a gente acabou copiando o conteúdo do integration test.
+
+155
+00:13:17.000 --> 00:13:19.000
+Eu acabei me esquecendo.
+
+156
+00:13:20.000 --> 00:13:22.000
+Mas a gente precisa do AutoconfigureMockMVC.
+
+157
+00:13:22.000 --> 00:13:27.000
+Porque é através do MockMVC que a gente vai executar nossos testes, então.
+
+158
+00:13:29.000 --> 00:13:30.000
+Vamos lá.
+
+159
+00:13:32.000 --> 00:13:33.000
+Fieldando, beleza.
+
+160
+00:13:34.000 --> 00:13:36.000
+A gente pode fazer aqui.
+
+161
+00:13:39.000 --> 00:13:40.000
+Opa, quebrou.
+
+162
+00:13:40.000 --> 00:13:42.000
+Vamos ver o que quebrou aqui.
+
+163
+00:13:52.000 --> 00:13:54.000
+Ele quebrou no post.
+
+164
+00:13:57.000 --> 00:14:00.000
+Categoria mais assistida, isActive.
+
+165
+00:14:01.000 --> 00:14:04.000
+Ah tá, ele quebrou no get.
+
+166
+00:14:05.000 --> 00:14:07.000
+Vamos só ver o porquê que ele...
+
+167
+00:14:08.000 --> 00:14:12.000
+Ah, é porque ele espera que tenha um ContentType ApplicationJson.
+
+168
+00:14:13.000 --> 00:14:15.000
+Vamos ver se vai passar agora.
+
+169
+00:14:16.000 --> 00:14:24.000
+Tem esse ContentType ApplicationJson, dizendo que o ContentType precisa ser ApplicationJson.
+
+170
+00:14:24.000 --> 00:14:30.000
+Inclusive até o Accept, importante também por ApplicationJson.
+
+171
+00:14:31.000 --> 00:14:34.000
+O Spring estava se perdendo no tipo do retorno esperado.
+
+172
+00:14:34.000 --> 00:14:37.000
+E ele estava dando 415 no método notSupport.
+
+173
+00:14:38.000 --> 00:14:40.000
+Então, agora vai.
+
+174
+00:14:43.000 --> 00:14:44.000
+E show de bola.
+
+175
+00:14:44.000 --> 00:14:46.000
+Então passou, demorou bastante, mas passou.
+
+176
+00:14:47.000 --> 00:14:49.000
+E a gente tem o nosso primeiro teste aqui.
+
+177
+00:14:49.000 --> 00:14:50.000
+Open Running.
+
+178
+00:14:50.000 --> 00:14:53.000
+E só uma coisa que a gente pode fazer é o seguinte.
+
+179
+00:14:54.000 --> 00:14:56.000
+Vamos deixar assim mesmo.
+
+180
+00:14:56.000 --> 00:14:57.000
+Então é isso.
+
+181
+00:14:57.000 --> 00:15:00.000
+Espero vocês na próxima aula.
+

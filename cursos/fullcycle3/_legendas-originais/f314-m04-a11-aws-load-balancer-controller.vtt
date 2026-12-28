@@ -1,0 +1,686 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.180
+Bom pessoal, na aula de hoje nós iremos instalar o AWS Load Balancer Controller no nosso cluster
+
+2
+00:00:05.180 --> 00:00:10.020
+para permitir o provisoramento do Network Load Balancer ou de um Application Load Balancer
+
+3
+00:00:10.020 --> 00:00:15.000
+dependendo do recurso que nós criamos no Kubernetes, da forma como eu expliquei na aula anterior.
+
+4
+00:00:15.760 --> 00:00:18.580
+Para nós instalarmos esse controller, nós utilizaremos o Helm.
+
+5
+00:00:18.880 --> 00:00:23.600
+Caso você nunca tenha ouvido falar, nada mais é que um gerenciador de pacotes para Kubernetes.
+
+6
+00:00:27.080 --> 00:00:27.540
+Então, fazendo uma analogia, ele seria como se fosse um NPM,
+
+7
+00:00:28.900 --> 00:00:29.340
+mas para Kubernetes.
+
+8
+00:00:33.120 --> 00:00:33.580
+E esses pacotes no mundo Helm são conhecidos como Charts.
+
+9
+00:00:36.800 --> 00:00:36.920
+Beleza? A ideia não é entrar a fundo aqui em detalhes sobre essa ferramenta,
+
+10
+00:00:39.880 --> 00:00:40.400
+sobre o Helm, simplesmente dar esse overview,
+
+11
+00:00:42.600 --> 00:00:43.200
+caso você nunca tenha ouvido falar sobre Helm.
+
+12
+00:00:46.920 --> 00:00:47.340
+Bom, eu estou com a documentação aberta aqui para a instalação desse controller,
+
+13
+00:00:49.280 --> 00:00:49.380
+porque nós temos uma série de pré-requisitos,
+
+14
+00:00:53.440 --> 00:00:53.780
+depois nós temos vários steps aqui que nós precisamos executar.
+
+15
+00:00:57.540 --> 00:01:03.240
+E é claro que nós não precisamos nos lembrar de todos esses pré-requisitos e esses steps de core, nós podemos confiar na documentação para isso, beleza?
+
+16
+00:01:03.860 --> 00:01:08.440
+Bom, então vamos dar uma olhada aqui, nós vamos simplesmente passar por alto nessa documentação,
+
+17
+00:01:08.600 --> 00:01:12.900
+entender aqui o que nós precisamos executar de uma forma mais genérica, mais por alto,
+
+18
+00:01:13.120 --> 00:01:14.840
+e depois nós partimos para a execução.
+
+19
+00:01:14.980 --> 00:01:17.700
+Então, já tem um script aqui preparado que vai facilitar bastante.
+
+20
+00:01:18.460 --> 00:01:23.740
+Bom, como pré-requisitos, nós precisamos de ter um cluster no EKS, o mais óbvio, beleza?
+
+21
+00:01:23.740 --> 00:01:24.620
+Já temos isso.
+
+22
+00:01:26.400 --> 00:01:28.080
+Nós precisamos de ter um cluster no EKS, o mais óbvio, beleza, já temos isso. Nós precisamos de ter habilitado no nosso cluster
+
+23
+00:01:28.080 --> 00:01:29.900
+o OpenID Connect Provider.
+
+24
+00:01:30.320 --> 00:01:32.240
+Esse carinha não é habilitado por padrão,
+
+25
+00:01:32.340 --> 00:01:33.700
+então nós vamos precisar habilitar.
+
+26
+00:01:34.180 --> 00:01:36.280
+Nós temos a descrição de como nós fazemos isso,
+
+27
+00:01:36.380 --> 00:01:38.060
+de como nós conseguimos verificar se
+
+28
+00:01:38.060 --> 00:01:39.500
+está habilitado ou não.
+
+29
+00:01:40.040 --> 00:01:41.320
+Se não estiver habilitado, nós
+
+30
+00:01:41.320 --> 00:01:43.620
+habilitamos, nós instalamos.
+
+31
+00:01:46.180 --> 00:01:46.420
+Mas Se não estiver habilitado, nós habilitamos, nós instalamos. Mas no nosso caso, como nós acabamos de criar o nosso cluster,
+
+32
+00:01:48.600 --> 00:01:49.300
+nós sabemos que nós não temos esse provider.
+
+33
+00:01:52.400 --> 00:01:52.900
+Além disso, nós precisamos ter alguns plugins também no nosso cluster.
+
+34
+00:01:58.000 --> 00:01:58.460
+Nós precisamos ter o VPC CNI, o KubeProxy e o CoreDNS.
+
+35
+00:02:01.100 --> 00:02:02.940
+Mas esses plugins nós já temos eles no nosso cluster, porque nós criamos pelo EKS CTL.
+
+36
+00:02:03.660 --> 00:02:06.060
+E aqui, quando nós criamos um cluster utilizando
+
+37
+00:02:06.060 --> 00:02:08.200
+essa ferramenta, nós podemos
+
+38
+00:02:08.200 --> 00:02:09.980
+verificar na tela do nosso cluster, aqui no
+
+39
+00:02:09.980 --> 00:02:11.760
+console da AWS, na aba
+
+40
+00:02:11.760 --> 00:02:14.080
+add-ons, que esses plugins já estão
+
+41
+00:02:14.080 --> 00:02:15.920
+ativos, tá? Então nós não precisamos
+
+42
+00:02:15.920 --> 00:02:18.160
+nos preocupar com esses três plugins.
+
+43
+00:02:18.900 --> 00:02:20.200
+Beleza? Nós temos
+
+44
+00:02:20.200 --> 00:02:22.140
+que ter familiaridade com a AWS Load Balancer,
+
+45
+00:02:22.740 --> 00:02:24.040
+nós temos que ter familiaridade com
+
+46
+00:02:24.040 --> 00:02:25.720
+Kubernetes Service Ingress
+
+47
+00:02:25.720 --> 00:02:27.980
+e nós temos que ter o Helm instalado
+
+48
+00:02:27.980 --> 00:02:29.980
+localmente. E para isso, nós temos também
+
+49
+00:02:29.980 --> 00:02:32.120
+a documentação do Helm. É bem simples,
+
+50
+00:02:32.220 --> 00:02:34.000
+caso você esteja utilizando o
+
+51
+00:02:34.000 --> 00:02:35.980
+MacOS, basta você rodar este comando
+
+52
+00:02:35.980 --> 00:02:38.100
+aqui, brew install helm. Eu já fiz
+
+53
+00:02:38.100 --> 00:02:39.960
+isso, eu já tenho o Helm aqui instalado na minha máquina.
+
+54
+00:02:40.560 --> 00:02:46.960
+Faça isso na sua máquina, dependendo do seu sistema operacional, claro Ele te dá várias opções aqui de instalação
+
+55
+00:02:46.960 --> 00:02:50.000
+Então garanta que o Helm esteja instalado na sua máquina
+
+56
+00:02:50.000 --> 00:02:53.840
+Voltando para a documentação, nós temos aqui agora de fato
+
+57
+00:02:53.840 --> 00:02:59.320
+O passo a passo para a instalação da AWS Load Balancer Controller
+
+58
+00:02:59.320 --> 00:03:02.340
+Primeiro nós precisamos de uma row e a em
+
+59
+00:03:02.340 --> 00:03:04.540
+Então nós precisamos primeiro criar uma policy
+
+60
+00:03:04.540 --> 00:03:27.280
+Ele já nos mostra aqui como nós fazemos o download dessa policy que já foi pré-deriação da nossa policy a partir deste arquivo JSON.
+
+61
+00:03:27.920 --> 00:03:34.560
+Nós, então, criamos a nossa row utilizando o EKS CTL, que nada mais é do que um service account, tá?
+
+62
+00:03:34.640 --> 00:03:39.560
+Então, ele tem essa associação service account com uma row no IAM, beleza?
+
+63
+00:03:40.300 --> 00:03:44.360
+Em seguida, nós fazemos, então, a instalação do AWS Load Balancer Controller
+
+64
+00:03:44.360 --> 00:03:49.580
+utilizando todos esses comandos aqui, através do Realm, perfeito?
+
+65
+00:03:49.940 --> 00:03:53.640
+Então, basta nós verificarmos aqui como último passo
+
+66
+00:03:53.640 --> 00:03:56.500
+se o nosso controller foi instalado com sucesso.
+
+67
+00:03:57.020 --> 00:04:00.280
+Então, são vários passos, porém, eu já criei um arquivo aqui,
+
+68
+00:04:00.280 --> 00:04:04.400
+um install.sh dentro da pasta AWS LB Controller,
+
+69
+00:04:06.280 --> 00:04:07.560
+com tudo o que nós precisamos tá, primeiro
+
+70
+00:04:07.560 --> 00:04:09.860
+nós vamos definir algumas variáveis aqui
+
+71
+00:04:09.860 --> 00:04:11.760
+o cluster name, o account
+
+72
+00:04:11.760 --> 00:04:13.880
+e a region e o vpc
+
+73
+00:04:13.880 --> 00:04:15.660
+id, o meu cluster name é o full cycle
+
+74
+00:04:15.660 --> 00:04:17.760
+coloquei meu account, minha region e aqui
+
+75
+00:04:17.760 --> 00:04:19.840
+a minha vpc id e você
+
+76
+00:04:19.840 --> 00:04:21.500
+pode conferir a sua vpc id
+
+77
+00:04:21.500 --> 00:04:23.640
+acessando a tela do seu cluster
+
+78
+00:04:23.640 --> 00:04:25.880
+e aqui em networking, na aba networking,
+
+79
+00:04:26.380 --> 00:04:34.580
+você terá acesso ao ID da sua VPC, beleza? Então copia este valor aqui, cole e atribua a essa variável VPC ID,
+
+80
+00:04:35.500 --> 00:04:40.320
+nós vamos executar passo a passo, eu não vou executar aqui o arquivo inteiro, para nós entendermos o que está acontecendo.
+
+81
+00:04:40.320 --> 00:04:49.300
+Então eu vou aqui na pasta, deixa eu acessar a WS LP controle beleza deixa eu
+
+82
+00:04:49.300 --> 00:04:55.000
+sentar essas variáveis deixa eu só verificar aqui se o meu Profile está sentado corretamente
+
+83
+00:04:55.000 --> 00:05:02.740
+WS Profile Default beleza é o profano que eu estou utilizando agora este comando que ele vai criar o
+
+84
+00:05:02.740 --> 00:05:05.080
+nosso Open ID Connect providerider no nosso cluster.
+
+85
+00:05:05.540 --> 00:05:09.560
+Então, basta nós executarmos, esperar aqui que dê tudo certo.
+
+86
+00:05:11.500 --> 00:05:16.900
+Temos um erro aqui, describe cluster, resource not found, full cycle.
+
+87
+00:05:17.060 --> 00:05:21.880
+Deixa eu verificar o nome do cluster aqui, se eu crio o nome do cluster corretamente.
+
+88
+00:05:22.920 --> 00:05:26.780
+Bom, eu acho que eu já sei o que é, o nome do tránsito está correto, porém, eu acho
+
+89
+00:05:26.780 --> 00:05:28.860
+que eu estou aqui com uma outra região
+
+90
+00:05:28.860 --> 00:05:30.900
+setada na minha
+
+91
+00:05:30.900 --> 00:05:33.020
+variável de ambiente, a wsRegion,
+
+92
+00:05:33.100 --> 00:05:34.920
+tá? E é por isso que eu estou tendo esse problema.
+
+93
+00:05:35.080 --> 00:05:36.860
+Então, eu vou setar
+
+94
+00:05:36.860 --> 00:05:38.800
+o valor correto para essa variável de ambiente
+
+95
+00:05:38.800 --> 00:05:40.740
+porque eu estou trabalhando
+
+96
+00:05:40.740 --> 00:05:42.680
+agora na região us
+
+97
+00:05:42.680 --> 00:05:44.560
+east2, beleza?
+
+98
+00:05:46.020 --> 00:05:48.140
+Então, já habilitei aqui a minha região, agora eu vou executar novamente
+
+99
+00:05:48.140 --> 00:05:50.460
+esse comando para fazer essa associação
+
+100
+00:05:50.460 --> 00:05:52.460
+desse OpenID Connect Provider
+
+101
+00:05:52.460 --> 00:05:53.740
+no nosso cluster.
+
+102
+00:05:54.160 --> 00:05:55.960
+Perfeito, o comando foi executado com sucesso,
+
+103
+00:05:56.120 --> 00:05:58.080
+agora nós precisamos baixar aqui o nosso
+
+104
+00:05:58.080 --> 00:06:00.180
+arquivo JSON com a definição
+
+105
+00:06:00.180 --> 00:06:02.260
+da policy que nós utilizaremos
+
+106
+00:06:02.260 --> 00:06:04.200
+na nossa role, beleza?
+
+107
+00:06:04.440 --> 00:06:06.080
+E nós podemos verificar aqui que nós
+
+108
+00:06:06.080 --> 00:06:08.100
+já temos esse arquivo JSON com
+
+109
+00:06:08.100 --> 00:06:09.900
+todas as nossas permissões, tá?
+
+110
+00:06:09.960 --> 00:06:12.040
+Nós não precisamos alterar esse arquivo, basta
+
+111
+00:06:12.040 --> 00:06:14.160
+nós utilizarmos esse arquivo
+
+112
+00:06:14.160 --> 00:06:15.340
+da forma como nós baixamos.
+
+113
+00:06:15.860 --> 00:06:17.500
+Em seguida, nós criamos aqui
+
+114
+00:06:17.500 --> 00:06:20.280
+a nossa policy utilizando
+
+115
+00:06:20.280 --> 00:06:21.360
+este comando, tá?
+
+116
+00:06:22.880 --> 00:06:23.700
+Referenciando aqui
+
+117
+00:06:23.700 --> 00:06:28.000
+o arquivo IAM policy que nós acabamos de baixar.
+
+118
+00:06:28.320 --> 00:06:32.780
+Eu tenho um erro, né? Acabei de ter um erro aqui na execução desse comando, porque eu já tenho essa policy
+
+119
+00:06:32.780 --> 00:06:38.820
+criada na minha conta, então não precisa me preocupar com isso, tá? Bom, em seguida nós criamos de fato
+
+120
+00:06:38.820 --> 00:06:45.960
+a nossa role através do comando IKSTL createServiceAccount. Da mesma forma como eu tenho aqui
+
+121
+00:06:45.960 --> 00:06:47.840
+no script, você não precisa alterar nada, porque
+
+122
+00:06:47.840 --> 00:06:49.960
+nós estamos utilizando as
+
+123
+00:06:49.960 --> 00:06:51.320
+variáveis que já foram setadas.
+
+124
+00:06:51.800 --> 00:06:53.980
+Então, deixa eu criar essa
+
+125
+00:06:53.980 --> 00:06:55.860
+row. Vamos aguardar
+
+126
+00:06:55.860 --> 00:06:57.800
+aqui alguns instantes, pode ser que demore
+
+127
+00:06:57.800 --> 00:07:00.300
+um pouquinho. Beleza.
+
+128
+00:07:02.060 --> 00:07:02.620
+Aparentemente,
+
+129
+00:07:03.000 --> 00:07:04.020
+está dando certo.
+
+130
+00:07:05.040 --> 00:07:10.140
+Nós temos aqui a criação de uma CloudStack, ou de uma CloudFormationStack, melhor dizendo,
+
+131
+00:07:10.680 --> 00:07:13.820
+na nossa conta para criar essa row, tá bom?
+
+132
+00:07:13.820 --> 00:07:20.780
+Então, no momento que nós excluirmos esse cluster, todas essas stacks criadas, elas também serão excluídas.
+
+133
+00:07:21.140 --> 00:07:25.780
+Bom, eu vou aguardar aqui a execução desse comando, dessa criação
+
+134
+00:07:25.780 --> 00:07:27.620
+de row e assim que finalizar
+
+135
+00:07:27.620 --> 00:07:29.380
+eu volto com a gravação da aula, tá?
+
+136
+00:07:30.600 --> 00:07:32.220
+Beleza, a nossa row já foi
+
+137
+00:07:32.220 --> 00:07:34.220
+criada e agora nós já
+
+138
+00:07:34.220 --> 00:07:35.960
+temos aqui todos os pré-requisitos. Nós
+
+139
+00:07:35.960 --> 00:07:38.220
+precisamos então de fato
+
+140
+00:07:38.220 --> 00:07:39.980
+instalar o nosso Load Balancer
+
+141
+00:07:39.980 --> 00:07:42.320
+Controller. Para isso nós adicionamos
+
+142
+00:07:42.320 --> 00:07:43.360
+aqui o repositório
+
+143
+00:07:43.360 --> 00:07:46.100
+EKS Charts localmente na nossa
+
+144
+00:07:46.100 --> 00:07:47.660
+máquina, utilizando o Helm
+
+145
+00:07:47.660 --> 00:07:50.180
+eu já tenho esse carinha aqui na minha
+
+146
+00:07:50.180 --> 00:07:52.360
+máquina, por isso que eu tive essa mensagem de erro
+
+147
+00:07:52.360 --> 00:07:53.780
+ou de erro não, é simplesmente
+
+148
+00:07:53.780 --> 00:07:56.420
+essa mensagem aqui informativa
+
+149
+00:07:56.420 --> 00:07:58.120
+eu vou executar também o Helm
+
+150
+00:07:58.120 --> 00:07:59.900
+repo update EKS
+
+151
+00:07:59.900 --> 00:08:02.060
+para garantir que todos os charts estão
+
+152
+00:08:02.060 --> 00:08:04.260
+atualizados e agora de fato
+
+153
+00:08:04.260 --> 00:08:07.700
+eu posso executar aqui o Realm Install.
+
+154
+00:08:07.960 --> 00:08:13.820
+Se você observar a documentação, ele mostra primeiro a instalação desse chart,
+
+155
+00:08:14.560 --> 00:08:17.140
+porém sem o region e o VPC, por default.
+
+156
+00:08:17.660 --> 00:08:20.820
+Porém, caso a gente esteja trabalhando com o Fargate, que é o nosso caso,
+
+157
+00:08:20.880 --> 00:08:23.820
+nós precisamos especificar aqui o region e o VPC.
+
+158
+00:08:28.700 --> 00:08:29.020
+Caso contrário, nós teremos a instalação acontecendo com sucesso, porém não vai funcionar, tá?
+
+159
+00:08:31.980 --> 00:08:32.920
+Então, é importante que você execute exatamente dessa forma.
+
+160
+00:08:36.200 --> 00:08:37.940
+Vamos lá, vamos aguardar aqui a instalação.
+
+161
+00:08:40.720 --> 00:08:43.920
+Geralmente é uma instalação bem rápida, tá? Não costuma demorar.
+
+162
+00:08:46.120 --> 00:08:48.060
+Perfeito, já está instalado, agora nós podemos verificar o status do
+
+163
+00:08:48.060 --> 00:08:49.620
+nosso controller, tá, então
+
+164
+00:08:49.620 --> 00:08:52.200
+vamos executar aqui o get deployment,
+
+165
+00:08:52.800 --> 00:08:53.960
+é claro que demora um pouquinho
+
+166
+00:08:53.960 --> 00:08:55.560
+para ficar habilitado,
+
+167
+00:08:56.060 --> 00:08:57.980
+nós vamos aguardar até que fique pronto,
+
+168
+00:08:58.060 --> 00:08:59.540
+na verdade eu acho que nós podemos então
+
+169
+00:08:59.540 --> 00:09:02.260
+finalizar essa aula, tá, porque pode ser que demore
+
+170
+00:09:02.260 --> 00:09:04.100
+daqui um pouquinho, não quero deixar você
+
+171
+00:09:04.100 --> 00:09:06.360
+esperando, vejo você na nossa próxima aula.
+

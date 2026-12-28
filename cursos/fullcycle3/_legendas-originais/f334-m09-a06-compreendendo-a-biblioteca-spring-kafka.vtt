@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:13.000
+E bom, na aula de hoje a gente vai de fato implementar o listener do Kafka na nossa aplicação.
+
+3
+00:00:13.000 --> 00:00:18.000
+O listener do CDC, que está sendo alimentado por um CDC.
+
+4
+00:00:18.000 --> 00:00:26.000
+E antes de só sair codificando, achei que seria interessante dar um pequeno overview sobre a biblioteca
+
+5
+00:00:26.000 --> 00:00:31.000
+e como a gente vai utilizá-la e como ela funciona um pouquinho por debaixo dos panos.
+
+6
+00:00:31.000 --> 00:00:37.000
+E claro, eu deixo super aberto e super recomendo que vocês vão até a documentação, olhar com calma,
+
+7
+00:00:37.000 --> 00:00:42.000
+ler direitinho para entender essa abstração, porque tem bastante coisa aqui.
+
+8
+00:00:42.000 --> 00:00:48.000
+Então eu vou dar um panorama geral, mas que com certeza vai ser muito melhor do que só mostrar o código para vocês.
+
+9
+00:00:48.000 --> 00:00:51.000
+Então vamos lá, vamos falar sobre o Spring Kafka.
+
+10
+00:00:51.000 --> 00:01:02.000
+A gente vai utilizar o KafkaListener, a annotation, lá no nosso, abre aspas, como se fosse um Relativo Controller,
+
+11
+00:01:02.000 --> 00:01:05.000
+o nosso CategoryListener, por exemplo.
+
+12
+00:01:05.000 --> 00:01:13.000
+No método principal a gente vai colocar um arroba KafkaListener, ler o que acontece por debaixo dos panos.
+
+13
+00:01:13.000 --> 00:01:21.000
+Esse KafkaListener a gente vai apontar para um Concurrent KafkaListenerContainerFactory.
+
+14
+00:01:21.000 --> 00:01:30.000
+Ela é uma Factory responsável por criar os diversos, os N ConcurrentListenerContainers.
+
+15
+00:01:30.000 --> 00:01:38.000
+Então ela é basicamente uma fábrica de Concurrent KafkaListenerContainers.
+
+16
+00:01:38.000 --> 00:01:43.000
+Que por sua vez, o que é esse tal de Concurrent KafkaListenerContainer?
+
+17
+00:01:43.000 --> 00:01:48.000
+Ou então Concurrent MessageListenerContainer, que é a abstração.
+
+18
+00:01:48.000 --> 00:01:56.000
+É uma outra abstração que gerencia múltiplos containers que ficam buscando informação do Kafka.
+
+19
+00:01:56.000 --> 00:02:00.000
+Por isso que é ConcurrentListenerContainer.
+
+20
+00:02:01.000 --> 00:02:08.000
+Não é com esse nome, mas se fosse só MessageListenerContainer, que na verdade é esse de baixo aqui,
+
+21
+00:02:08.000 --> 00:02:16.000
+isso é um container individual que fica fazendo um pool, que fica obtendo informação do Kafka. Um só.
+
+22
+00:02:16.000 --> 00:02:30.000
+O Concurrent MessageListenerContainer é o cara responsável por gerenciar N containers que estão ouvindo um ou mais tópicos,
+
+23
+00:02:30.000 --> 00:02:35.000
+um ou mais partições. Então o Concurrent gerencia N listeners.
+
+24
+00:02:36.000 --> 00:02:43.000
+O Listener aqui, por sua vez, é basicamente uma thread, single thread, consumer do Kafka.
+
+25
+00:02:43.000 --> 00:02:53.000
+Que ele tem uma inner class chamada ListenerConsumer, que por sua vez é quem de fato faz uma adaptação,
+
+26
+00:02:54.000 --> 00:03:08.000
+como se fosse um adapter da própria biblioteca oficial da parte Kafka, que é a classe Consumer da Liga Oficial.
+
+27
+00:03:08.000 --> 00:03:15.000
+Então é toda essa jornada aqui por debaixo dos planos que está sustentando aquela annotation.
+
+28
+00:03:16.000 --> 00:03:22.000
+E aí esse cara aqui é basicamente uma thread que fica num for, num while infinito,
+
+29
+00:03:22.000 --> 00:03:27.000
+obtendo informações do Kafka para despachar e serem processadas, records do Kafka.
+
+30
+00:03:28.000 --> 00:03:33.000
+Ok, então isso aqui é importante. E aí como que a gente configura esse KafkaListener?
+
+31
+00:03:33.000 --> 00:03:40.000
+Acho que também é importante que vocês tenham conhecimento. E aí acho que vai ficar mais claro aqui.
+
+32
+00:03:40.000 --> 00:03:44.000
+Eu até vou tirar isso aqui, grupo de consumidores. Na verdade é o seguinte.
+
+33
+00:03:44.000 --> 00:03:52.000
+Então imagine que a gente tem o nosso cluster aqui. Então eu estou simulando bem parecido com o local host mesmo.
+
+34
+00:03:52.000 --> 00:03:58.000
+É por isso que não tem any brokers. Idealmente em produção você vai ter uma redundância de broker,
+
+35
+00:03:58.000 --> 00:04:04.000
+um replication factor, etc. Mas simulando local host, para vocês entenderem o que a gente vai fazer,
+
+36
+00:04:04.000 --> 00:04:11.000
+vai ser um único cluster, vai ser um cluster composto por um único broker, o broker local.
+
+37
+00:04:11.000 --> 00:04:20.000
+E no caso ele vai ter um tópico que a gente vai consumir chamado admvideosmysql.admvideos.categories,
+
+38
+00:04:20.000 --> 00:04:24.000
+que é basicamente o nome do banco, o esquema e a tabela.
+
+39
+00:04:24.000 --> 00:04:33.000
+E no nosso exemplo local do Kafka Connect, ele cria para a gente tópicos que tem apenas uma partição.
+
+40
+00:04:33.000 --> 00:04:45.000
+Então por isso que na prática vai se dar desta maneira, com essa configuração que eu estou tentando ensinar para vocês.
+
+41
+00:04:46.000 --> 00:04:55.000
+O que significa isso aqui? Uma única seta, tenho três threads abertas e uma única seta consumindo esse tópico.
+
+42
+00:04:55.000 --> 00:05:01.000
+Isso se dá porque esse cara é apenas uma única partição.
+
+43
+00:05:01.000 --> 00:05:14.000
+Então deixa eu fazer o seguinte, partição, deixa eu pôr uma legenda aqui que talvez eu ache que fique mais claro.
+
+44
+00:05:14.000 --> 00:05:20.000
+Então esse pop-up dessa cor significa uma partição.
+
+45
+00:05:20.000 --> 00:05:27.000
+Então aqui no caso admvideosmysql.admvideos.categories, vamos colocar, sei lá, 1.
+
+46
+00:05:27.000 --> 00:05:34.000
+Então aqui, partition 1, para ficar mais claro.
+
+47
+00:05:34.000 --> 00:05:42.000
+Então esses parâmetros aqui, app, groupid, concurrency, outofset, reset, container, factory,
+
+48
+00:05:42.000 --> 00:05:47.000
+são propriedades que a gente vai setar lá na annotation da listener.
+
+49
+00:05:47.000 --> 00:05:58.000
+E qual que é a sacada? O groupid, como eu já ensinei aqui, é um parâmetro em comum para dizer qual grupo pertence à nossa aplicação.
+
+50
+00:05:58.000 --> 00:06:05.000
+E como a nossa aplicação pode ter N threads ouvindo um mesmo tópico, uma mesma partição,
+
+51
+00:06:05.000 --> 00:06:14.000
+um mesmo tópico, até que tem uma mesma partição também se eu tivesse um outro grupo, mas no caso aqui é agrupado por grupos.
+
+52
+00:06:14.000 --> 00:06:25.000
+Então como essa minha aplicação pode ter mais de um consumer, é importante a gente ter esse groupid.
+
+53
+00:06:25.000 --> 00:06:30.000
+E esse mesmo groupid é replicado entre a redundância da minha aplicação.
+
+54
+00:06:30.000 --> 00:06:33.000
+Então a gente consegue ter redundância em dois níveis.
+
+55
+00:06:33.000 --> 00:06:38.000
+Redundância dentro da aplicação, que é esse cenário, então é mais de uma thread consumer,
+
+56
+00:06:38.000 --> 00:06:41.000
+e redundância a nível de aplicação.
+
+57
+00:06:41.000 --> 00:06:48.000
+Então eu poderia executar uma segunda instância da minha app aqui que não haveria problema algum.
+
+58
+00:06:48.000 --> 00:06:53.000
+Então, inclusive, deixa eu até colocar aqui mais para o centro para ficar mais claro.
+
+59
+00:06:53.000 --> 00:07:10.000
+Então, aplicatálogo, vamos colocar aqui, por exemplo, instância 1, instância 2, tá vendo?
+
+60
+00:07:10.000 --> 00:07:17.000
+E por que nesse caso eu ainda tenho apenas uma única seta, e não mais setas aqui?
+
+61
+00:07:18.000 --> 00:07:36.000
+Isso se dá porque eu tenho apenas uma única partição nesse tópico.
+
+62
+00:07:36.000 --> 00:07:46.000
+Se eu tivesse mais, aí sim eu teria mais consumidores e consumiria em paralelo as mensagens.
+
+63
+00:07:46.000 --> 00:07:53.000
+A gente tem que sempre lembrar da regra, a gente só pode ter o número de consumidores,
+
+64
+00:07:53.000 --> 00:07:59.000
+paralelizar, concorrentizar, o número de consumidores igual ao mesmo número de partições.
+
+65
+00:07:59.000 --> 00:08:07.000
+A gente nunca vai conseguir conectar mais consumidores do que partições.
+
+66
+00:08:07.000 --> 00:08:11.000
+Então esses consumidores aqui, eles todos vão ficar ociosos.
+
+67
+00:08:11.000 --> 00:08:18.000
+Agora como eu adicionei mais partição, a gente poderia entender que ficaria algo assim.
+
+68
+00:08:18.000 --> 00:08:27.000
+E é aleatório, é feito um rebalance e aí não tem uma regra específica, mas ficaria tipo assim.
+
+69
+00:08:27.000 --> 00:08:34.000
+Agora, o contrário pode funcionar, ou seja, eu tenho mais partições do que consumidores.
+
+70
+00:08:35.000 --> 00:08:41.000
+Vou dar um exemplo aqui, vou excluir isso aqui, e depois eu volto.
+
+71
+00:08:41.000 --> 00:08:50.000
+E aí nesse cenário eu tenho um consumidor, então ele seria responsável por receber de todas as partições.
+
+72
+00:08:50.000 --> 00:09:00.000
+A quantidade de partições tem que sempre ser igual ou maior que a quantidade de consumers,
+
+73
+00:09:00.000 --> 00:09:03.000
+senão você vai ter consumer ocioso.
+
+74
+00:09:06.000 --> 00:09:11.000
+Bom, acho que isso era importante falar, os parâmetros aqui.
+
+75
+00:09:11.000 --> 00:09:16.000
+Concurrency é o que dita quantos consumidores a gente vai ter por aplicação.
+
+76
+00:09:16.000 --> 00:09:22.000
+Então na nossa prática lá, eu vou criar um outro tópico para mostrar para vocês isso funcionando na prática,
+
+77
+00:09:22.000 --> 00:09:29.000
+mas no tópico do Kafka Connect, o concurrency faz sentido ser apenas um.
+
+78
+00:09:29.000 --> 00:09:31.000
+A não ser que a gente tune isso.
+
+79
+00:09:31.000 --> 00:09:41.000
+AutoOffsetReset a gente usa o earliest, porque basicamente earliest é reprocessar desde a primeira,
+
+80
+00:09:41.000 --> 00:09:44.000
+latest é começar já pela última e ignorar o resto.
+
+81
+00:09:44.000 --> 00:09:48.000
+Então no caso a gente vai configurar sempre como para reprocessar tudo.
+
+82
+00:09:48.000 --> 00:09:55.000
+E a última propriedade, o containerFactory, é que a gente vai expor um bin, KafkaListenerFactory,
+
+83
+00:09:55.000 --> 00:10:02.000
+que é basicamente um bin desse cara aqui, e a gente vai associar ele aqui para utilizar ele como uma factory.
+
+84
+00:10:02.000 --> 00:10:04.000
+Combinado?
+
+85
+00:10:04.000 --> 00:10:10.000
+Bom, é isso né, um pouquinho do teórico, vamos para a aula prática.
+

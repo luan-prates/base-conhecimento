@@ -1,0 +1,142 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.500
+Olá, sejam bem-vindos a mais uma aula. E na aula anterior a gente começou o teste, fizemos o TDD do teste de criar uma categoria.
+
+2
+00:00:11.500 --> 00:00:17.500
+Então agora a gente vai implementar o nosso create. Vamos lá, a gente declarou o nosso model aqui.
+
+3
+00:00:17.500 --> 00:00:25.500
+Então a gente pode vir aqui no nosso category API e falar que aqui na assinatura do método,
+
+4
+00:00:25.500 --> 00:00:40.500
+agora ele recebe um objeto, ele recebe um JSON chamado input. E como que o Spring faz o bind do JSON que veio no body da requisição para um objeto?
+
+5
+00:00:40.500 --> 00:00:55.500
+Para ele fazer esse bind a gente precisa usar o arroba request body. Com esse request body o Spring vai fazer o bind do JSON aqui para a nossa entidade.
+
+6
+00:00:55.500 --> 00:01:04.500
+E é interessante também colocar o arroba valid. É que no caso não vai fazer diferença porque a gente não anotou a nossa propriedade aqui com arroba not null,
+
+7
+00:01:05.500 --> 00:01:21.500
+todas as validações do JavaX e do starter do validation que também a gente nem colocou ainda. Então não vamos precisar pôr, mas é uma opção que normalmente você vê muito nas APIs para já validar o input na camada do Spring.
+
+8
+00:01:21.500 --> 00:01:34.500
+Então colocamos aqui o nosso queridinho, agora a gente vai vir aqui no meu controller, ele está falando que a assinatura quebrou porque realmente quebrou, e a gente vai colocar aqui o nosso input.
+
+9
+00:01:34.500 --> 00:01:42.500
+Então agora a gente está recebendo esse nosso input, já até arrumou a assinatura do método, e aqui a gente pode começar a implementar.
+
+10
+00:01:42.500 --> 00:01:56.500
+Então o que a gente precisa fazer? Primeiro de tudo, o nosso querido dis.categoryusecase.execute recebe um comando, e esse comando a gente ainda não tem.
+
+11
+00:01:56.500 --> 00:02:19.500
+Então vamos criá-lo, vamos vir aqui, createCategoryCommand.if, então quem que vai ser? input.name, input.description e input.boolean, ou melhor, isActive ou Active.
+
+12
+00:02:19.500 --> 00:02:33.500
+Só que tem um detalhe, esse comando, o boolean dele, ele é um boolean do tipo primitivo, e classes do tipo primitivo não aceitam nulos.
+
+13
+00:02:33.500 --> 00:02:41.500
+O nosso input é um boolean do tipo da classe mesmo, e esse cara pode ser nulo, então a gente tem que fazer essa tratativa.
+
+14
+00:02:41.500 --> 00:03:03.500
+Então, input.active diferente de nulo, input.active, dois pontos true. Agora sim a gente está tratando, então se vier diferente de nulo, a gente vai colocar aqui como o default true, ou seja, ele vai colocar como ativo.
+
+15
+00:03:03.500 --> 00:03:28.500
+Então, final var a command. Show de bola, esse comando a gente vai passar aqui para o nosso caso de uso, o caso de uso de create, e agora a gente precisa tratar o retorno, porque o retorno ele é um either, então ele é um retorno de sucesso ou um retorno de falha.
+
+16
+00:03:28.500 --> 00:03:47.500
+Então o que a gente vai fazer aqui, para que vocês consigam ter uma legibilidade boa do que a gente está fazendo, eu vou criar os métodos aqui do fold em uma variável e passar a variável para cá, para que vocês possam ter 100% de compreensão do que está acontecendo.
+
+17
+00:03:47.500 --> 00:04:11.500
+Então vamos lá, quem que é o primeiro cara? O primeiro cara aqui do fold, ele é o cara que recebe notification, ou seja, ele é o cara que se deu alguma coisa errada, ele é o left mapper. Do contrário, o segundo método é o right, que é o cara que recebe então um category output, que é esse cara aqui, createCategoryOutput, que é o caso do right mapper.
+
+18
+00:04:11.500 --> 00:04:39.500
+Então o fold, ele recebe os dois, então a gente vai declarar aqui, final function de notification para response entity de interrogação, e aí esse cara vai se chamar onError, e ele é igual a notification e a implementação.
+
+19
+00:04:39.500 --> 00:05:02.500
+E que implementação que vai ser? responseEntity.onProcessAbleEntity.body passando notification, ou até para ser mais syntax sugar ainda, daria para ser algo assim, a gente não declara notification e passa direto como um method reference.
+
+20
+00:05:03.500 --> 00:05:17.500
+Então tá vendo? Se vier erro, a gente já vai devolver um onProcessAbleEntity direto. Apenas para legibilidade eu vou voltar ao jeito que estava, mas vocês podem fazer desse jeito também.
+
+21
+00:05:17.500 --> 00:05:44.500
+Agora, se vier um function, se vier o nosso createCategoryOutput, ele vai retornar um responseEntity.onProcess, e aí ele vai ter aqui o nosso output, e a gente vai retornar simplesmente um responseEntity.created.
+
+22
+00:05:44.500 --> 00:06:08.500
+E o created, ele recebe um uri.create, e é basicamente aquele cara lá, categories mais output.id.value, e aí a gente simplesmente chama o build aqui, porque a gente não precisa nem retornar um body.
+
+23
+00:06:08.500 --> 00:06:37.500
+A gente vai retornar direto o location desse cara criado, e do contrário, a gente também poderia retornar o body perfeitamente. Só tem um detalhe aqui, a gente está retornando o nosso categoryId aqui, vamos alterar esse cara para uma string, porque a gente não precisa devolver a entidade categoryId, o categoryId vai ficar lacrado dentro.
+
+24
+00:06:38.500 --> 00:06:52.500
+E aí a gente retorna aqui uma string, cadê, cadê, cadê, nosso controller, show de bola, então esse cara aqui a gente retorna a id direto, e aí aqui a gente vai retornar o output direto.
+
+25
+00:06:53.500 --> 00:06:59.500
+Beleza, então declaramos o onError e o onSuccess, agora a gente vai passar para o fold, onError, onSuccess.
+
+26
+00:06:59.500 --> 00:07:10.500
+E show de bola, o nosso método create está criado, chamando o nosso caso de uso aqui, só tem um detalhe, aqui está indiferente.
+
+27
+00:07:11.500 --> 00:07:23.500
+Agora vamos lá para o test que criamos, então categoryApiTest, aqui a gente mudou né, porque não é mais o id, é só a string direto, show de bola.
+
+28
+00:07:24.500 --> 00:07:42.500
+Agora vamos rodar o nosso teste, então run, simplesão, opa, ah tá, aqui a gente não tem mais o getValue, só vamos corrigir isso aqui, porque antes era o categoryId e agora não é mais né, agora é direto o id.
+
+29
+00:07:43.500 --> 00:07:57.500
+Então executando o teste, e ele passou, tá vendo, deixa eu entender aqui, eu vou mostrar os que passaram, e ele já passou aqui a categoria mais assistida, como ele printou né, que a gente colocou o print,
+
+30
+00:07:57.500 --> 00:08:13.500
+então ele mostra o que foi enviado, description, isActive, e ele mostra o que foi retornado, tá vendo, o id, o location, então além disso a gente pode colocar aqui também outras verificações,
+
+31
+00:08:13.500 --> 00:08:33.500
+então por exemplo, jsonPath, aqui, barra id, equalTo, vou usar o do matchers, do hamcrest.equalTo, 1, 2, 3, eu vou usar estático aqui,
+
+32
+00:08:33.500 --> 00:08:50.500
+então a gente também verifica o json, e a gente também pode verificar outros caras, como por exemplo, contentType, content, deixa eu ver se não tem um contentType aqui, não, então contentType,
+
+33
+00:08:50.500 --> 00:09:10.500
+e a mesma coisa que esse cara aqui, só que a versão string dele, então application.jsonValue, então isso tudo a gente pode acertar também, que ele já vai verificar pra gente, vou mudar o teste pra garantir que continua funcionando, e agora a gente já acertou bem mais coisas né,
+
+34
+00:09:10.500 --> 00:09:30.500
+por legibilidade também, a gente pode colocar cada um desses caras aqui em um andExpected tá, eu normalmente gosto de fazer assim, eu ponho cada um deles num andExpected isolado, eu não gosto de deixar ele solto assim, a andExpected all sabe,
+
+35
+00:09:30.500 --> 00:09:49.500
+mas é indiferente, então tá vendo, ele fica aqui juntinho, tudo do mesmo lado, andExpected status is created, andExpected header ele fica um pouco mais semântico né, diz mais né, então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

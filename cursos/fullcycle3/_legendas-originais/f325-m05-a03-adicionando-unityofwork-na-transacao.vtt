@@ -1,0 +1,514 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.000
+Bom pessoal, então vamos entender essa parada aqui de Unit of Work aqui no Go, tá?
+
+2
+00:00:08.000 --> 00:00:15.000
+Eu vou pegar uma lib que eu tenho aqui de Unit of Work e vou colocar aqui no nosso package, tá?
+
+3
+00:00:18.000 --> 00:00:24.000
+Deixa eu ver se eu consigo copiar esse camarada, se eu não conseguir copiar...
+
+4
+00:00:25.000 --> 00:00:30.000
+Aqui, Unit of Work vai dentro aqui de packages. Beleza!
+
+5
+00:00:30.000 --> 00:00:35.000
+Legal? Se você olhar aqui, tá escrito UOW, tá?
+
+6
+00:00:35.000 --> 00:00:38.000
+E eu quero mostrar o que esse cara faz aqui.
+
+7
+00:00:38.000 --> 00:00:43.000
+A gente registra todos os repositórios que a gente quer.
+
+8
+00:00:44.000 --> 00:00:49.000
+A gente pode pegar esse repositório e a gente pode executar a ação.
+
+9
+00:00:49.000 --> 00:00:53.000
+Se der algum problema na nossa ação, a gente dá um commit ou rollback.
+
+10
+00:00:54.000 --> 00:00:59.000
+É basicamente isso, é bem simples da forma como que a gente vai trabalhar.
+
+11
+00:00:59.000 --> 00:01:03.000
+E eu vou mostrar pra você agora como é que a gente vai fazer.
+
+12
+00:01:03.000 --> 00:01:08.000
+Então, o primeiro ponto que a gente vai fazer pra trabalhar com Unit of Work
+
+13
+00:01:08.000 --> 00:01:15.000
+é mudar um pouco aqui as assinaturas desse monte de cara que a gente está trazendo.
+
+14
+00:01:15.000 --> 00:01:19.000
+Por quê? Porque todos esses gateways aqui que a gente está trabalhando,
+
+15
+00:01:19.000 --> 00:01:23.000
+o Account Gateway e o Transaction Gateway,
+
+16
+00:01:23.000 --> 00:01:28.000
+a gente vai usar todos esses caras a partir de uma Unit of Work.
+
+17
+00:01:28.000 --> 00:01:30.000
+Então, essa que vai ser a ideia.
+
+18
+00:01:30.000 --> 00:01:35.000
+Então, a gente vai desconstruir um pouco o que a gente tem pra ficar um pouco mais claro.
+
+19
+00:01:35.000 --> 00:01:49.000
+Então, eu vou até aqui, Unit of Work, Unit of Work, ponto, Unit of Work, ponto, UO interface.
+
+20
+00:01:49.000 --> 00:01:50.000
+Legal?
+
+21
+00:01:50.000 --> 00:01:55.000
+E agora, com esse cara aqui, o que vai acontecer?
+
+22
+00:01:55.000 --> 00:02:02.000
+Vai ser a partir dele, e isso aí é um ponto importante, eu vou chamar aqui o UO,
+
+23
+00:02:02.000 --> 00:02:06.000
+é Unit of Work, aqui desse cara,
+
+24
+00:02:09.000 --> 00:02:14.000
+e eu vou tirar esse cara aqui também pra adicionar o nosso UO,
+
+25
+00:02:14.000 --> 00:02:21.000
+Unit of Work, que vai ser o nosso UO interface agora aqui.
+
+26
+00:02:21.000 --> 00:02:27.000
+Agora que a gente tem esse cara, esse cara vai consolidar, no final das contas,
+
+27
+00:02:27.000 --> 00:02:32.000
+os nossos repositórios, as nossas gateways que a gente acessa o banco de dados.
+
+28
+00:02:32.000 --> 00:02:36.000
+Então, pra ficar um pouco mais fácil aqui, o que eu vou fazer?
+
+29
+00:02:36.000 --> 00:02:44.000
+Eu vou criar duas funções aqui, dois métodos pra nos ajudar.
+
+30
+00:02:44.000 --> 00:02:48.000
+Eu vou fazer o seguinte, eu vou criar aqui,
+
+31
+00:02:48.000 --> 00:02:57.000
+CREATE TRANSACTION USE CASE, somente pra ficar mais fácil, eu vou dar um GET ACCOUNT REPOSITORY,
+
+32
+00:02:57.000 --> 00:03:02.000
+e aqui eu tenho um CONTEXT.CONTEXT aqui pra mim.
+
+33
+00:03:02.000 --> 00:03:07.000
+E esse cara aqui, ele vai retornar pra gente a nossa gateway,
+
+34
+00:03:08.000 --> 00:03:20.000
+opa, vamos lá, gateway.ACCOUNT, gateway aqui pra mim.
+
+35
+00:03:20.000 --> 00:03:23.000
+O que eu estou fazendo aqui no final, galera?
+
+36
+00:03:23.000 --> 00:03:28.000
+Ao invés de eu chamar essa nossa gateway aqui, ACCOUNT GATEWAY,
+
+37
+00:03:28.000 --> 00:03:35.000
+da forma como a gente passou por dependência, a gente vai chamar essa gateway através do nosso Unit of Work.
+
+38
+00:03:35.000 --> 00:03:39.000
+E, obviamente, antes de você pensar, quando a gente for usar o Unit of Work,
+
+39
+00:03:39.000 --> 00:03:43.000
+a gente vai registrar essa nossa gateway nele, legal?
+
+40
+00:03:43.000 --> 00:03:45.000
+Então, o que eu vou fazer agora aqui?
+
+41
+00:03:45.000 --> 00:03:49.000
+Eu vou verificar se esse cara existe, então eu vou colocar assim,
+
+42
+00:03:49.000 --> 00:03:57.000
+REPOSITORY ERROR, eu vou colocar UC.UO.GET REPOSITORY,
+
+43
+00:03:57.000 --> 00:04:08.000
+e agora eu vou passar o nome do cara que a gente vai trabalhar, que é o nosso ACCOUNT DB.
+
+44
+00:04:08.000 --> 00:04:12.000
+Se tiver algum erro, aqui pra mim é pra dar um panic mesmo,
+
+45
+00:04:12.000 --> 00:04:17.000
+senão a gente vai retornar esse nosso ACCOUNT GATEWAY aqui.
+
+46
+00:04:17.000 --> 00:04:21.000
+Quando eu estou retornando ele, eu estou tipando ele aqui, fazendo um casting,
+
+47
+00:04:21.000 --> 00:04:24.000
+porque eu sei qual é o cara que eu vou retornar.
+
+48
+00:04:24.000 --> 00:04:30.000
+E agora, eu vou fazer a mesma coisa com o GET TRANSACTION REPOSITORY.
+
+49
+00:04:30.000 --> 00:04:34.000
+Eu vou até usar o meu COPILOT aqui pra ele me ajudar.
+
+50
+00:04:34.000 --> 00:04:38.000
+Olha só, GET TRANSACTION REPOSITORY, aqui TRANSACTION DB,
+
+51
+00:04:38.000 --> 00:04:42.000
+e a gente vai retornar o TRANSACTION GATEWAY aqui pra mim.
+
+52
+00:04:42.000 --> 00:04:46.000
+Isso aqui, galera, vai fazer uma diferença gigantesca.
+
+53
+00:04:46.000 --> 00:04:48.000
+E o porquê que eu estou dizendo isso?
+
+54
+00:04:48.000 --> 00:04:53.000
+Porque na hora que eu vou utilizar, quando eu precisar ter acesso a minha account,
+
+55
+00:04:53.000 --> 00:04:55.000
+eu vou usar esse método.
+
+56
+00:04:55.000 --> 00:05:00.000
+Quando eu quiser acessar a minha transaction, eu vou usar esse método ainda.
+
+57
+00:05:00.000 --> 00:05:05.000
+Então, quando chegar aqui em cima, olha só o que a gente vai fazer.
+
+58
+00:05:05.000 --> 00:05:13.000
+Preste bem atenção agora, porque isso aqui muda um pouquinho a forma como a gente está trabalhando.
+
+59
+00:05:13.000 --> 00:05:21.000
+Eu quero que tudo isso que a gente esteja fazendo aconteça numa única transação.
+
+60
+00:05:21.000 --> 00:05:25.000
+Caso dê certo, deu. Caso não dê certo, ele faz o ROLLBACK.
+
+61
+00:05:25.000 --> 00:05:28.000
+Pra gente fazer isso, o que eu vou fazer?
+
+62
+00:05:28.000 --> 00:05:30.000
+Só pra você se organizar, tá?
+
+63
+00:05:30.000 --> 00:05:34.000
+Eu vou dar um CTRL-X aqui, tô dando um CTRL-X.
+
+64
+00:05:34.000 --> 00:05:45.000
+Vou fazer o seguinte, que o nosso OUTPUT vai ser um CREATE TRANSACTION OUTPUT.
+
+65
+00:05:45.000 --> 00:05:48.000
+E agora sim, eu vou trabalhar com o meu UNIT OF WORK.
+
+66
+00:05:48.000 --> 00:05:50.000
+Olha só que interessante.
+
+67
+00:05:50.000 --> 00:05:54.000
+Eu vou falar que o meu UOU é igual a DO.
+
+68
+00:05:54.000 --> 00:05:56.000
+O que esse DO faz?
+
+69
+00:05:56.000 --> 00:06:02.000
+Ele executa, numa única transação, essas informações.
+
+70
+00:06:02.000 --> 00:06:07.000
+Então, eu vou passar aqui um contexto que a gente vai ter que passar.
+
+71
+00:06:07.000 --> 00:06:14.000
+E eu vou passar uma função onde, nessa função, eu vou precisar ter o nosso UNIT OF WORK.
+
+72
+00:06:14.000 --> 00:06:16.000
+Mas eu não vou utilizar essa instância.
+
+73
+00:06:16.000 --> 00:06:20.000
+Então, eu vou colocar um UNDERLINE mesmo aqui pra gente.
+
+74
+00:06:20.000 --> 00:06:30.000
+E agora, uma vez que a gente tem esse cara aqui pra gente, o que eu vou simplesmente fazer?
+
+75
+00:06:30.000 --> 00:06:35.000
+Eu vou utilizar esse cara da seguinte forma.
+
+76
+00:06:35.000 --> 00:06:39.000
+Eu vou colocar as nossas transações aqui dentro.
+
+77
+00:06:39.000 --> 00:06:42.000
+É isso que a gente vai ter que fazer agora.
+
+78
+00:06:42.000 --> 00:06:48.000
+Somente pra ajustar o nosso caso de uso, eu vou colocar que a gente precisa ter um CONTEXT.
+
+79
+00:06:48.000 --> 00:06:55.000
+Se você não sabe o que é isso no Go, basicamente,
+
+80
+00:06:56.000 --> 00:07:02.000
+quando a gente trabalha com contextos no Go, a gente está simplesmente dizendo
+
+81
+00:07:02.000 --> 00:07:05.000
+Ah, se demorar tanto aquela requisição, eu posso cancelar.
+
+82
+00:07:05.000 --> 00:07:11.000
+Ah, se alguma coisa tiver acontecendo, eu posso invalidar, eu posso passar mais informações.
+
+83
+00:07:11.000 --> 00:07:17.000
+Mas relaxa com isso, a gente está trabalhando aqui de uma forma bem tranquila agora aqui.
+
+84
+00:07:17.000 --> 00:07:19.000
+Agora, o que eu vou fazer?
+
+85
+00:07:19.000 --> 00:07:23.000
+Eu vou colar aquelas informações que eu estava trabalhando aqui.
+
+86
+00:07:23.000 --> 00:07:30.000
+Porém, antes de eu fazer isso, eu tenho que ter acesso ao meu ACCOUNT e o meu TRANSACTION REPOSITORY
+
+87
+00:07:30.000 --> 00:07:32.000
+que são os caras que eu registrei aqui embaixo.
+
+88
+00:07:32.000 --> 00:07:33.000
+Então, o que eu vou fazer?
+
+89
+00:07:33.000 --> 00:07:42.000
+Eu vou fazer assim, ACCOUNT REPOSITORY, dois pontos igual, o C.GET ACCOUNT REPOSITORY
+
+90
+00:07:42.000 --> 00:07:47.000
+e o TRANSACTION REPOSITORY é GET TRANSACTION REPOSITORY.
+
+91
+00:07:47.000 --> 00:07:52.000
+E agora, eu vou colar aquela informação que a gente colocou.
+
+92
+00:07:52.000 --> 00:08:00.000
+Então, eu vou chegar aqui, eu vou colar e a única coisa que eu vou fazer agora é ajustar algumas coisas.
+
+93
+00:08:00.000 --> 00:08:08.000
+O ACCOUNT FROM ACCOUNT ERROR, ao invés de usar o ACCOUNT GATEWAY, eu vou usar o ACCOUNT REPOSITORY.
+
+94
+00:08:11.000 --> 00:08:15.000
+Aqui, mesma coisa, ACCOUNT REPOSITORY.
+
+95
+00:08:16.000 --> 00:08:24.000
+E o TRANSACTION aqui, que a gente vai utilizar, eu vou usar o TRANSACTION REPOSITORY,
+
+96
+00:08:24.000 --> 00:08:27.000
+mas aqui a gente está no ACCOUNT GATEWAY ainda.
+
+97
+00:08:27.000 --> 00:08:33.000
+Então, eu vou colocar aqui, ACCOUNT GATEWAY, para ele alterar o nosso balance.
+
+98
+00:08:35.000 --> 00:08:43.000
+Agora, o TRANSACTION GATEWAY, eu vou chamar esse cara aqui, onde ele vai ser o nosso TRANSACTION GATEWAY.
+
+99
+00:08:44.000 --> 00:08:50.000
+E agora, a gente começa a ter mais informações que vão nos ajudar aqui.
+
+100
+00:08:52.000 --> 00:08:56.000
+Quando eu consigo trabalhar dessa forma, o que eu vou fazer agora?
+
+101
+00:08:56.000 --> 00:08:59.000
+Eu vou apenas mudar o meu objeto de OUTPUT.
+
+102
+00:09:00.000 --> 00:09:06.000
+Então, eu vou colocar OUTPUT.ID é igual a TRANSACTION.ID
+
+103
+00:09:06.000 --> 00:09:19.000
+E, OUTPUT.ACCOUNT.ID FROM é TRANSACTION, não precisa nem ser TRANSACTION, que pode ser o meu próprio INPUT.
+
+104
+00:09:19.000 --> 00:09:30.000
+INPUT.ACCOUNT.ID FROM, ACCOUNT.ID TO é igual a ACCOUNT esse cara, e OUTPUT.AMOUNT é igual a esse cara aqui.
+
+105
+00:09:30.000 --> 00:09:36.000
+Então, como você pode perceber, nesse nosso caso aqui, o que a gente vai fazer?
+
+106
+00:09:36.000 --> 00:09:39.000
+Deixa eu dar um RETURN NEW agora aqui.
+
+107
+00:09:40.000 --> 00:09:48.000
+E agora, eu já consigo ter a nossa ideia aqui desse cara.
+
+108
+00:09:48.000 --> 00:09:50.000
+Vou verificar aqui se tem erro.
+
+109
+00:09:53.000 --> 00:09:57.000
+E agora aqui, eu dou meu payload e retorno meu OUTPUT.
+
+110
+00:09:57.000 --> 00:10:07.000
+Então, se você perceber, tudo está dentro dessa função, e se alguma coisa der errado aqui, ele vai dar o ROLLBACK pra gente.
+
+111
+00:10:08.000 --> 00:10:12.000
+E esse OUTPUT.ID FROM, OUTPUT não sei o que?
+
+112
+00:10:12.000 --> 00:10:22.000
+Bom, a gente vai ajustar esse nosso OUTPUT, porque agora, como OUTPUT, eu quero trazer quais foram os dados que eu retornei.
+
+113
+00:10:22.000 --> 00:10:39.000
+Então, eu vou colocar ACCOUNT.ID FROM, ACCOUNT.ID TO e o meu AMOUNT aqui, que eu vou retornar pra ele.
+
+114
+00:10:39.000 --> 00:10:45.000
+E então agora, meu povo, a gente conseguiu chegar onde a gente estava querendo.
+
+115
+00:10:45.000 --> 00:10:47.000
+Por que eu estou dizendo isso?
+
+116
+00:10:47.000 --> 00:10:53.000
+Porque agora, a gente está executando essa transação em BAT.
+
+117
+00:10:53.000 --> 00:11:00.000
+Ou seja, deu algum erro, a gente resolveu agora aqui utilizando esse padrão UNIT OF WORK.
+
+118
+00:11:00.000 --> 00:11:03.000
+Eu não quero, nesse momento, que você fique preso.
+
+119
+00:11:03.000 --> 00:11:06.000
+Ah, e como é que esse detalhe da UNIT OF WORK?
+
+120
+00:11:06.000 --> 00:11:10.000
+Galera, isso aí é um PATTERN que a gente tem uma biblioteca.
+
+121
+00:11:10.000 --> 00:11:13.000
+Você pode utilizar várias bibliotecas, entendeu?
+
+122
+00:11:13.000 --> 00:11:21.000
+O mais importante aqui é você entender que a gente conseguiu executar uma operação pra gente conseguir trabalhar.
+
+123
+00:11:21.000 --> 00:11:25.000
+Então, agora aqui a gente dá um DESPATCH pra executar o nosso evento.
+
+124
+00:11:25.000 --> 00:11:32.000
+E depois, em seguida, a gente consegue trabalhar e retornar os dados que a gente estava querendo.
+
+125
+00:11:32.000 --> 00:11:36.000
+No próximo vídeo, a gente vai ter um trabalho.
+
+126
+00:11:36.000 --> 00:11:38.000
+E adivinha qual vai ser esse trabalho?
+
+127
+00:11:38.000 --> 00:11:41.000
+Fazer isso aí passar os nossos testes.
+
+128
+00:11:41.000 --> 00:11:43.000
+Então, vamos nessa!
+

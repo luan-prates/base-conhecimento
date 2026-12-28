@@ -1,0 +1,386 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.280
+Fala pessoal, tudo bem? Agora a gente vai colocar a cereja no bolo.
+
+2
+00:00:05.280 --> 00:00:10.840
+O que você viu até agora aqui, acredito que deixou muito claro a flexibilidade
+
+3
+00:00:10.840 --> 00:00:15.120
+que a gente tem de conseguir trabalhar com dados persistentes, utilizando
+
+4
+00:00:15.120 --> 00:00:21.400
+StatefulSet, utilizando o Kubernetes, ok? A gente consegue criar ordens, a gente
+
+5
+00:00:21.400 --> 00:00:27.360
+consegue trabalhar com HeadlessServer, a gente consegue garantir um nome fixo para
+
+6
+00:00:27.360 --> 00:00:31.200
+cada pod, para que a gente nunca fique na mão.
+
+7
+00:00:31.200 --> 00:00:35.960
+O grande ponto é que, ao mesmo tempo, o nosso banco de dados vai precisar
+
+8
+00:00:35.960 --> 00:00:41.400
+gravar dados no banco, a gente vai precisar de um volume persistente para esses dados
+
+9
+00:00:41.400 --> 00:00:45.240
+ficarem guardados, afinal de contas, se um pode morrer, a gente não quer perder
+
+10
+00:00:45.240 --> 00:00:49.800
+todos os dados. Então a gente aprendeu que a gente pode criar um PersistentVolumeClaim
+
+11
+00:00:49.800 --> 00:00:55.880
+e esse PersistentVolumeClaim vai gerar um volume, e daí ele vai
+
+12
+00:00:55.880 --> 00:01:00.320
+dar um bind com o nosso pod e vai ficar tudo feliz.
+
+13
+00:01:00.320 --> 00:01:05.760
+O grande ponto é que, em alguns casos, você vai querer criar um banco de dados
+
+14
+00:01:05.760 --> 00:01:10.320
+por réplica. Por exemplo, eu tenho 5 MySQL, eu vou querer também, além de gerar
+
+15
+00:01:10.320 --> 00:01:14.840
+aplicação MySQL, eu vou querer criar 5 volumes persistentes para eu guardar os
+
+16
+00:01:14.840 --> 00:01:19.720
+dados desse meu MySQL. E isso eu não quero fazer manualmente, porque toda vez
+
+17
+00:01:19.720 --> 00:01:24.480
+que eu escalar, eu não quero sair criando na mão qual é um PersistentVolumeClaim
+
+18
+00:01:24.760 --> 00:01:29.040
+que eu quero fazer. E se tivesse uma forma de, toda vez que eu trabalhar com
+
+19
+00:01:29.040 --> 00:01:33.520
+StatefulSet e eu aumentar a minha quantidade de réplicas, automaticamente
+
+20
+00:01:33.520 --> 00:01:39.400
+ele gera um novo volume persistente para mim automaticamente. Sim, isso é
+
+21
+00:01:39.400 --> 00:01:47.840
+possível para a gente fazer. E ao invés, nesse caso, de a gente chegar aqui e
+
+22
+00:01:47.840 --> 00:01:53.040
+trabalhar aqui com o PersistentVolumeClaim e sair criando, basicamente o que a
+
+23
+00:01:53.040 --> 00:01:59.320
+gente vai fazer é botar um pedaço desse template aqui dentro do nosso
+
+24
+00:01:59.320 --> 00:02:06.040
+próspero StatefulSet. E aí, todas as vezes que nós criarmos novas réplicas,
+
+25
+00:02:06.040 --> 00:02:11.200
+novos volumes vão ser criados e atachados aí na nossa aplicação.
+
+26
+00:02:11.200 --> 00:02:15.760
+Wesley, eu quero aprender a fazer isso! Então vamos fazer essa parada aqui.
+
+27
+00:02:15.760 --> 00:02:19.920
+Basicamente, o que eu vou fazer aqui é, eu vou criar uma área chamada de
+
+28
+00:02:19.920 --> 00:02:29.680
+volumes, volumeClaimTemplate, legal?
+
+29
+00:02:29.680 --> 00:02:34.920
+Então aqui eu vou basicamente criar o template de volume que eu quero que seja
+
+30
+00:02:34.920 --> 00:02:40.480
+utilizado todas as vezes que eu escalar uma nova réplica minha, legal? Então aqui eu
+
+31
+00:02:40.480 --> 00:02:46.880
+vou colocar aqui, metadata, e dentro da minha metadata eu vou colocar name, eu vou
+
+32
+00:02:46.880 --> 00:02:58.120
+colocar aqui, maisqlvolume, por exemplo, eu vou chamar esse cara aqui.
+
+33
+00:02:58.600 --> 00:03:04.200
+Depois disso, eu vou ter que setar a especificação desse camarada, né?
+
+34
+00:03:04.200 --> 00:03:08.560
+Basicamente é isso, a metadata vai pra cá, a especificação vai pra cá.
+
+35
+00:03:08.560 --> 00:03:11.680
+Especificação, como é que funciona essa especificação?
+
+36
+00:03:11.760 --> 00:03:21.360
+Primeira coisa, AccessModes, e aqui eu vou colocar o que é o mais comum, o ReadWriteOnce.
+
+37
+00:03:21.360 --> 00:03:28.600
+É muito arriscado, nem todos os mecanismos permitem ReadWriteMany.
+
+38
+00:03:28.600 --> 00:03:33.120
+Na maioria das vezes você vai querer que somente você grave, você não vai poder ter
+
+39
+00:03:33.120 --> 00:03:39.280
+várias pods e nodes gravando ali no mesmo seu volume.
+
+40
+00:03:39.320 --> 00:03:44.080
+Então, não são todos os mecanismos que permitem. E agora, o que eu vou colocar
+
+41
+00:03:44.080 --> 00:03:51.920
+aqui também? Eu vou colocar Resources, e nesse meu Resources eu vou colocar
+
+42
+00:03:51.920 --> 00:03:59.360
+Requests, e no meu Requests eu vou colocar Storage, por exemplo, eu vou colocar 5GB.
+
+43
+00:03:59.360 --> 00:04:05.840
+Aqui pra mim. Isso é um ponto importante, ele está reclamando de alguma coisa
+
+44
+00:04:05.840 --> 00:04:10.640
+aqui pra mim. Unexpected Volume Claim Template.
+
+45
+00:04:10.640 --> 00:04:21.600
+Cara, é isso mesmo, não sei por que ele está me pentelhando aqui com Volume Claim Template.
+
+46
+00:04:21.600 --> 00:04:28.800
+É isso aí, metadata, o spec vai dentro aqui do metadata, aparentemente está tudo certo.
+
+47
+00:04:28.800 --> 00:04:32.400
+Não sei por que ele está reclamando com esse cara aqui.
+
+48
+00:04:32.400 --> 00:04:36.160
+Bom, eu vou ignorar, espero que esse erro não nos atrapalhe, se atrapalhar a gente
+
+49
+00:04:36.160 --> 00:04:41.440
+tenta descobrir o que está rolando. Agora que eu tenho esse template, será que
+
+50
+00:04:41.440 --> 00:04:45.520
+não é uma linha pra frente? Deixa eu ver uma coisa.
+
+51
+00:04:45.520 --> 00:04:53.680
+Ah, é nessa linha aqui. Eu acho que é nessa linha aqui dentro do spec, será que é?
+
+52
+00:04:53.680 --> 00:04:58.960
+Vamos ver. Agora, o que acontece aqui, galera?
+
+53
+00:04:59.200 --> 00:05:06.720
+Eu vou, nesse nosso caso, dentro do meu container aqui do meu MySQL, eu vou fazer o seguinte,
+
+54
+00:05:06.720 --> 00:05:12.640
+eu tenho a parte de variáveis de ambiente, e agora aqui eu vou colocar o meu famoso Volume
+
+55
+00:05:12.640 --> 00:05:19.120
+Mount, onde eu vou colocar o mount path, que é barra var, barra lib, barra mysql, que
+
+56
+00:05:19.120 --> 00:05:24.720
+é onde os arquivos do MySQL ficam gravados. E o name, eu vou colocar o nome do meu volume
+
+57
+00:05:24.720 --> 00:05:30.960
+que eu criei aqui ó, mysql volume. Então, o que eu estou querendo dizer aqui
+
+58
+00:05:30.960 --> 00:05:37.680
+nesse momento, é que a todo momento que eu criar uma nova réplica, o que vai acontecer,
+
+59
+00:05:37.680 --> 00:05:42.640
+ele vai gerar automaticamente uma claim, e vai separar um volume, e vai atachar esse
+
+60
+00:05:42.640 --> 00:05:51.040
+volume pra esse meu determinado pod. Legal? Vamos ver se essa parada funciona? Vamos.
+
+61
+00:05:51.040 --> 00:05:56.640
+Primeira coisa, pra garantir, eu vou dar um delete, não é nem o service que eu quero
+
+62
+00:05:56.640 --> 00:06:10.880
+deletar. Delete deploy mysql, não é nem o deploy né, é state full set. State, state
+
+63
+00:06:10.880 --> 00:06:23.680
+full set. Prontinho, deletei esse cara, e agora eu vou criar outro, kubectl apply-f
+
+64
+00:06:23.680 --> 00:06:35.720
+k8s state full set, e criou o nosso camarada. Vou dar um kubectl get pods, tá criando aqui
+
+65
+00:06:35.720 --> 00:06:41.960
+os meus pods, mysql 0, 1, daqui a pouco vai criar o 2, ele vai criando por ordem, mas
+
+66
+00:06:41.960 --> 00:06:47.760
+até então tudo bem. Mas como que eu quero saber se os meus volumes funcionaram? Então
+
+67
+00:06:47.760 --> 00:06:56.000
+nesse caso, o que eu vou fazer, eu vou dar um kubectl get pvc, persistent volume claim,
+
+68
+00:06:56.000 --> 00:07:04.800
+e olha só o que a gente tem aqui meu povo. Nós temos aqui os volumes que a gente criou
+
+69
+00:07:04.800 --> 00:07:17.480
+baseado no nosso mysql. Então olha só, mysql 0, 1, 2 e 3 aqui pra gente. Então a
+
+70
+00:07:17.480 --> 00:07:24.720
+gente já tem esses volumes prontinhos aqui pra gente rolando. Vamos dar um get pods,
+
+71
+00:07:24.720 --> 00:07:30.720
+então todos esses meus pvcs estão aqui, ou seja, ele criou um volume bonitinho pra
+
+72
+00:07:30.880 --> 00:07:36.800
+cada cara. Mas o mais legal de tudo isso não é isso, sabe o que é o mais legal? O mais
+
+73
+00:07:36.800 --> 00:07:44.640
+legal é o seguinte, vamos imaginar que o Wesley, ele vem aqui por algum motivo e delete
+
+74
+00:07:44.640 --> 00:07:51.640
+esse pod aqui, mysql 1, por algum motivo. Se eu deletar o mysql 1, o que vai acontecer?
+
+75
+00:07:51.640 --> 00:07:57.600
+O scheduler do kubernetes vai perceber que eu matei um pod, que um pod morreu, ele vai
+
+76
+00:07:57.600 --> 00:08:08.240
+criar um outro, e esse volume 1 vai ser reatachado nesse cara, ou seja, mesmo esse pod tendo
+
+77
+00:08:08.240 --> 00:08:15.800
+morrido, o volume não foi apagado, e muito pelo contrário, quando esse mysql novo subiu
+
+78
+00:08:15.800 --> 00:08:26.600
+aqui, esse volume foi atachado com ele. Então realmente galera, essa é uma pegada muito
+
+79
+00:08:26.600 --> 00:08:33.480
+mas muito forte, porque você consegue trabalhar de uma forma extremamente eficiente, trabalhando
+
+80
+00:08:33.480 --> 00:08:40.640
+com statefulset. Basicamente, você consegue criar réplicas de forma ordenada, matar as
+
+81
+00:08:40.640 --> 00:08:46.200
+réplicas de ordem ordenada, você consegue criar um headless server, serve-se pra fazer
+
+82
+00:08:46.200 --> 00:08:51.520
+a sua requisição cair no serviço que você quer, e você consegue criar templates de
+
+83
+00:08:51.520 --> 00:08:58.000
+volumes, que a cada pod que é criado, ele gera um volume e atacha nesse template. E
+
+84
+00:08:58.000 --> 00:09:05.040
+o mais legal é que se você mata um determinado pod, o volume não vai ser removido, muito
+
+85
+00:09:05.040 --> 00:09:12.200
+pelo contrário, assim que esse pod for recriado, ele reatacha naquele volume. Então a gente
+
+86
+00:09:12.200 --> 00:09:18.920
+acaba tendo uma solução mais do que completa, para que você consiga trabalhar com aplicações
+
+87
+00:09:18.920 --> 00:09:26.160
+que necessitam guardar dados, trabalhar com volumes persistentes, que precisam ter ordem
+
+88
+00:09:26.160 --> 00:09:33.160
+de criação, ordem de remoção, que você consiga contar com o índice do nome do seu
+
+89
+00:09:33.160 --> 00:09:39.800
+pódio. Por exemplo, eu sei que sempre o mysql-0 é o meu master. Acabou, eu quero fazer leitura,
+
+90
+00:09:39.800 --> 00:09:46.080
+é pro meu master. Acabou, não tem problema nenhum aqui nesses casos, beleza? Pessoal,
+
+91
+00:09:46.080 --> 00:09:52.480
+de coração, eu espero que você tenha entendido. Eu recomendo, obviamente, que você refaça
+
+92
+00:09:52.480 --> 00:09:59.280
+esses exercícios aqui, porque vai ajudar a você brincar, a entender, a bater um pouco
+
+93
+00:09:59.280 --> 00:10:04.200
+a cabeça, para você conseguir simular isso que a gente fez, e entender realmente esses
+
+94
+00:10:04.200 --> 00:10:12.600
+benefícios de quando a gente está trabalhando com o Stateful Set. No próximo vídeo, todavia,
+
+95
+00:10:12.600 --> 00:10:20.720
+eu vou dar a minha opinião sobre o que eu acho de aplicações Stateful Set no Kubernetes.
+
+96
+00:10:20.720 --> 00:10:23.920
+Então, bora para o nosso próximo vídeo.
+

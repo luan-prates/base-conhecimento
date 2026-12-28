@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.720
+Olá pessoal, tudo bem? Agora a gente chegou numa parte bem interessante aqui
+
+2
+00:00:04.720 --> 00:00:10.080
+quando a gente está falando sobre o Kubernetes, tá? A parada é o seguinte, eu acredito que
+
+3
+00:00:10.080 --> 00:00:15.160
+você já deva ter ouvido falar em Health Check, basicamente é uma forma para você
+
+4
+00:00:15.160 --> 00:00:19.880
+verificar se a sua aplicação está saudável e se essa aplicação estiver
+
+5
+00:00:19.880 --> 00:00:25.440
+saudável, tá tudo bem, mas se ela não estiver a gente tem que tomar alguma ação.
+
+6
+00:00:25.440 --> 00:00:30.800
+O grande problema é que a nossa aplicação e principalmente o ciclo de
+
+7
+00:00:30.800 --> 00:00:36.680
+vida dela são bem distintos e é por conta disso que a gente tem que entender
+
+8
+00:00:36.680 --> 00:00:41.640
+que quando nós estamos trabalhando ali com o Health Check, nós temos que entender
+
+9
+00:00:41.640 --> 00:00:47.360
+os momentos da nossa aplicação, é isso mesmo, a gente tem que entender esses
+
+10
+00:00:47.360 --> 00:00:53.360
+momentos e esses momentos definitivamente eles vão nos ajudar a
+
+11
+00:00:53.360 --> 00:00:58.760
+garantir que nossa aplicação sempre esteja disponível. E nesse ponto você
+
+12
+00:00:58.760 --> 00:01:03.560
+deve estar pensando, Wesley, mas quais momentos que você está falando?
+
+13
+00:01:03.560 --> 00:01:08.640
+Vamos lá, se a sua aplicação está funcionando no ar e está tudo bem, está tudo ok
+
+14
+00:01:08.640 --> 00:01:13.800
+funcionando, você precisa de algum mecanismo que fique verificando em
+
+15
+00:01:13.800 --> 00:01:19.280
+tempos em tempos ali na sua aplicação, tá? Se está tudo ok com ela, se ela não
+
+16
+00:01:19.280 --> 00:01:25.720
+estiver, o que nós podemos fazer? No caso do Kubernetes, provavelmente a gente vai
+
+17
+00:01:25.720 --> 00:01:30.840
+reiniciar o nosso container, a gente reinicia aquele processo do container
+
+18
+00:01:30.840 --> 00:01:36.880
+para que a aplicação volte ao normal, isso é uma opção.
+
+19
+00:01:36.880 --> 00:01:43.440
+Por outro lado, existe um outro fator, o fator de quando nós estamos subindo a
+
+20
+00:01:43.440 --> 00:01:48.520
+nossa aplicação ali pela primeira vez, como que eu sei se ela está pronta para
+
+21
+00:01:48.760 --> 00:01:53.080
+ir para a produção? Vamos dar um exemplo, eu estou subindo um banco de dados e às
+
+22
+00:01:53.080 --> 00:01:58.920
+vezes o banco de dados ele demora 10 segundos para iniciar, correto? 10, 20, 30,
+
+23
+00:01:58.920 --> 00:02:02.760
+não interessa. Nesse momento que esse banco de dados
+
+24
+00:02:02.760 --> 00:02:08.000
+ele está iniciando, eu não quero jogar tráfego para esse cara, porque
+
+25
+00:02:08.000 --> 00:02:12.440
+provavelmente quem mandar e quem cair nesse pódio, o que vai acontecer no
+
+26
+00:02:12.440 --> 00:02:17.120
+final das contas, simplesmente vai se dar conta de um erro.
+
+27
+00:02:17.120 --> 00:02:21.120
+Então, o que acontece? Nós temos que garantir que na hora que a gente está
+
+28
+00:02:21.120 --> 00:02:24.320
+subindo a nossa aplicação, a gente só vai mandar tráfego quando a nossa aplicação
+
+29
+00:02:24.320 --> 00:02:30.440
+estiver pronta. Então perceba, a gente já tem dois pontos, dois momentos
+
+30
+00:02:30.440 --> 00:02:33.640
+importantes quando a gente está trabalhando, quando a aplicação está no ar e
+
+31
+00:02:33.640 --> 00:02:38.200
+quando a aplicação ainda está sendo inicializada.
+
+32
+00:02:38.200 --> 00:02:43.120
+Agora, a gente tem um outro ponto, vamos imaginar que a aplicação está no ar,
+
+33
+00:02:43.120 --> 00:02:48.120
+está tudo funcionando e essa aplicação dê problema.
+
+34
+00:02:48.120 --> 00:02:53.680
+Obviamente que a gente pode reiniciar o processo, mas às vezes, antes mesmo de
+
+35
+00:02:53.680 --> 00:02:58.640
+reiniciar o processo, a primeira coisa que eu tenho que fazer é fazer com que o
+
+36
+00:02:58.640 --> 00:03:05.360
+tráfego não seja mais enviado para aquele determinado pódio, porque
+
+37
+00:03:05.360 --> 00:03:09.280
+senão o pessoal vai continuar tendo um erro. É mesmo aquela história, eu sei que
+
+38
+00:03:09.280 --> 00:03:13.080
+está com problema, por que eu vou continuar mandando o tráfego para aquele
+
+39
+00:03:13.080 --> 00:03:18.720
+local? Então, nesse momento eu tenho que parar de mandar, de enviar tráfego e
+
+40
+00:03:18.720 --> 00:03:23.280
+reiniciar o meu container. Então, se você perceber, existem
+
+41
+00:03:23.280 --> 00:03:29.080
+determinadas situações que você queira garantir que a sua aplicação esteja
+
+42
+00:03:29.080 --> 00:03:36.160
+funcionando bonitinha. E é exatamente isso que a gente vai falar.
+
+43
+00:03:36.160 --> 00:03:42.400
+Nós vamos falar sobre liveness probe, nós vamos falar sobre readiness probe e nós
+
+44
+00:03:42.400 --> 00:03:47.160
+vamos também falar sobre startup probe. Então, isso é um assunto
+
+45
+00:03:47.160 --> 00:03:53.040
+extremamente importante e eu vou ser bem honesto com você, eu já caí em algumas
+
+46
+00:03:53.040 --> 00:03:57.640
+filadas para trabalhar com esses recursos e eu vou tentar explicar essas
+
+47
+00:03:57.640 --> 00:04:02.600
+filadas para você, para evitar que você cometa os mesmos erros, porque afinal de
+
+48
+00:04:02.600 --> 00:04:09.440
+contas, quando a gente começa a misturar esses fatores, você pode encontrar
+
+49
+00:04:09.440 --> 00:04:15.000
+algumas situações que talvez você não tenha pensado nisso antes e que vai ser
+
+50
+00:04:15.000 --> 00:04:20.800
+bem nociva para a sua aplicação. Maravilha? Então, o que nós vamos fazer
+
+51
+00:04:20.800 --> 00:04:27.560
+agora? Nós simplesmente vamos mandar pau e botar para rolar os nossos exemplos
+
+52
+00:04:27.560 --> 00:04:38.720
+utilizando a probes aqui para a gente, liveness startup e readiness. Maravilha?
+
+53
+00:04:38.720 --> 00:04:42.280
+Então, vamos lá meu povo!
+

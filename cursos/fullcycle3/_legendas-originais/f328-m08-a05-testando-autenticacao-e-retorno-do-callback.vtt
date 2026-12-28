@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.960
+Continuando essa saga no Key Cloak, na última aula nós fizemos a primeira parte aqui do
+
+2
+00:00:06.960 --> 00:00:13.520
+nosso fluxo de autenticação e o botão desabotou, e nós conseguimos fazer o redirecionamento
+
+3
+00:00:13.520 --> 00:00:19.680
+da nossa aplicação SPA React para o Key Cloak, então só para refrescar aqui a memória,
+
+4
+00:00:19.680 --> 00:00:30.960
+só fazer aqui um localhost na porta 3000 barra login, ele vem aqui para o Key Cloak,
+
+5
+00:00:30.960 --> 00:00:38.640
+e é mostrado um loading ali também que é conveniente, porque as vezes o redirecionamento
+
+6
+00:00:38.640 --> 00:00:43.800
+pode ser a rede limitada, então fica carregando ali e o usuário sabe que está acontecendo
+
+7
+00:00:43.800 --> 00:00:50.800
+alguma coisa também, lembrando que sempre aqui no React a gente precisa retornar alguma
+
+8
+00:00:50.800 --> 00:00:54.320
+coisa, então é conveniente trabalhar ou redirecionando para o admin estiver autenticado
+
+9
+00:00:54.320 --> 00:01:00.840
+aqui pelo nosso contexto, ou mostrando o próprio login, e a gente tem aqui a nossa funçõezinha,
+
+10
+00:01:00.840 --> 00:01:06.640
+nós estamos pedindo para vir direto o access token e o ID token conforme eu expliquei na
+
+11
+00:01:06.640 --> 00:01:15.360
+aula passada. Beleza, então o que vai acontecer, quando ele fizer a volta aqui e cair no callback,
+
+12
+00:01:15.360 --> 00:01:23.240
+nós vamos ter acesso ao que vem lá na URL, como que a gente vai fazer a captura dessas informações?
+
+13
+00:01:23.240 --> 00:01:29.280
+Nessa aula aqui eu quero só mostrar o retorno desse fluxo, eu não quero ainda fazer a autenticação,
+
+14
+00:01:29.280 --> 00:01:37.960
+então o próprio React Router que administra aqui o nosso roteamento é capaz de nos dar essa
+
+15
+00:01:37.960 --> 00:01:46.640
+informação, a gente vai usar aqui o use location, que é o React Rook do React Router para poder lidar
+
+16
+00:01:46.640 --> 00:02:01.160
+com a rota, e aí eu quero acessar aqui o hash, quando eu tenho um location na mão,
+
+17
+00:02:01.160 --> 00:02:14.160
+inclusive a gente tem acesso a todas as informações do roteamento, tem essa interface location
+
+18
+00:02:14.160 --> 00:02:22.720
+que está programada ali do router do React Router, aí vai para esse path, aí do path nós temos essas informações aqui,
+
+19
+00:02:22.720 --> 00:02:29.640
+o path name vai ser qual é o, não o domínio, mas qual é o path da rota que a gente está acessando,
+
+20
+00:02:29.640 --> 00:02:37.680
+o search, o que está depois da interrogação, lembrando, vai vir hashtag, então a gente tem que acessar
+
+21
+00:02:37.680 --> 00:02:46.720
+o que está no hash, senão a gente não consegue capturar, então a princípio aqui a gente pode fazer um console log
+
+22
+00:02:46.720 --> 00:02:57.280
+passando o hash, porque aí nós vamos conseguir ver todas as informações, show de bola, eu tô rodando aqui a aplicação,
+
+23
+00:02:57.280 --> 00:03:10.200
+beleza, a gente vai colocar aqui o user.com e a senha, tá aqui, então vamos ver o que ele retornou que está bem grandinho,
+
+24
+00:03:10.200 --> 00:03:18.680
+ele mostrou aqui duas vezes por conta da própria questão do React de fazer a re-renderização dos componentes,
+
+25
+00:03:18.680 --> 00:03:27.680
+mas a gente tem o state, então veio na hashtag, como eu já tinha falado lá na teoria do implicit flow, isso aqui não é enviado
+
+26
+00:03:27.680 --> 00:03:37.280
+para o servidor, também até uma questão de segurança, o servidor não tem acesso a essas informações da sua aplicação front-end,
+
+27
+00:03:38.280 --> 00:03:49.600
+sempre depois do hash não fica, então tem aqui o state que termina aqui, o session state que vai até aqui, até esse izinho,
+
+28
+00:03:49.600 --> 00:04:01.080
+aí tem o id token, agora eu já achei aqui, e aqui o access token, então os dois vieram, e no final aqui a gente tem informação
+
+29
+00:04:01.080 --> 00:04:17.080
+de qual é o tipo do token bearer para a gente poder usar em headers e qual é a expiração, beleza, então lembrando que eu não preciso
+
+30
+00:04:17.080 --> 00:04:25.080
+aqui do escopo, que a gente já colocou esses dois tokens aqui, colocando o id token ele vai vir ali no meio da url,
+
+31
+00:04:25.080 --> 00:04:33.080
+então lembrando que como a gente, no caso do QCloak, ele já coloca as informações usuárias, as informações mais básicas ali,
+
+32
+00:04:33.080 --> 00:04:40.080
+você não precisaria colocar o id token, e se eu estou trabalhando com implicit flow, eu quero velocidade, porque eu estou diminuindo uma etapa
+
+33
+00:04:40.080 --> 00:04:47.080
+do fluxo do authorization code, então se a url é menor, também vai ser mais rápido para poder lidar com toda a comunicação,
+
+34
+00:04:47.080 --> 00:04:59.080
+então retire essa informação se você não precisa dela, a url vai ficar menor, beleza, então você tem essas informações aqui,
+
+35
+00:04:59.080 --> 00:05:08.080
+qual seria agora o próximo passo? A gente vai simplesmente armazenar essas informações no cookie do browser, e a gente já está autenticado,
+
+36
+00:05:08.080 --> 00:05:18.080
+o que vai garantir a autenticação no nosso front-end é se tem lá o cookie, a primeira etapa, poderia verificar, por exemplo,
+
+37
+00:05:18.080 --> 00:05:28.080
+se o token meu está válido, e aí eu desautentifico a pessoa, poderia até validar, a gente tem condição de fazer a validação desse token
+
+38
+00:05:28.080 --> 00:05:36.080
+ou diretamente no QCloak, mas aí não seria produtivo, ou pegando o certificado lá no QCloak que valida o token,
+
+39
+00:05:36.080 --> 00:05:43.080
+e aí também eu tenho mais independência ainda, enfim, mas o mínimo seria verificar se existe esse token lá no access token
+
+40
+00:05:43.080 --> 00:05:51.080
+para poder trabalhar, mesmo que alguém injetasse alguma coisa na posição do cookie do access token, na hora que fosse fazer a comunicação
+
+41
+00:05:51.080 --> 00:05:58.080
+com o servidor, o token não seria válido, a única coisa que a pessoa conseguiria fazer é acessar o interior do seu SPA,
+
+42
+00:05:58.080 --> 00:06:07.080
+que já está todo ali no próprio JavaScript, então a verificação se existe ali o token já é um primeiro passo,
+
+43
+00:06:07.080 --> 00:06:14.080
+já está a princípio de bom tamanho, mas a gente poderia fazer coisas mais sofisticadas, tem que deixar isso claro.
+
+44
+00:06:14.080 --> 00:06:23.080
+Você pode se perguntar o seguinte, poxa, tem aquela informação lá do refresh token, a gente não fez refresh token ainda no curso,
+
+45
+00:06:24.080 --> 00:06:34.080
+mas ele serve para poder renovar, gerar um novo access token, ele não veio, teria como ele vir ali no retorno?
+
+46
+00:06:34.080 --> 00:06:44.080
+Não, inclusive nós podemos trabalhar com implicit flow de forma mista, o que seria isso?
+
+47
+00:06:45.080 --> 00:06:53.080
+Eu estou querendo performance, trabalhando com implicit flow, já vem os tokens, aí quando chegou para mim o access token,
+
+48
+00:06:53.080 --> 00:07:02.080
+eu consigo chegar lá, o Kiklok fazendo uma chamada aqui HTTP internamente ali no browser, sem o usuário saber que está acontecendo,
+
+49
+00:07:02.080 --> 00:07:13.080
+silenciosa, me dá um refresh token ou ele vai gerar um novo par, ele gera um novo access token e um novo refresh token.
+
+50
+00:07:13.080 --> 00:07:25.080
+Então você armazena o primeiro access token recebido aqui pelo callback, faz a chamada para poder gerar o refresh token,
+
+51
+00:07:25.080 --> 00:07:33.080
+porque aí você consegue ficar renovando a sua autenticação, ficar ali com um token válido e o usuário já está utilizando a aplicação,
+
+52
+00:07:33.080 --> 00:07:41.080
+isso aí pode demorar, então percebe como que esse fluxo é bom para performance, apesar daqueles riscos que a gente estava falando lá,
+
+53
+00:07:41.080 --> 00:07:49.080
+então isso é bem normal, já chegou aqui, faz uma chamada lá, enquanto pode demorar, vai usando o token, o access token retornado aqui,
+
+54
+00:07:49.080 --> 00:08:00.080
+quando renovar, armazena no Kuk novamente e você passa a usar esse access token e o refresh token quando for necessário para poder fazer a nova renovação.
+
+55
+00:08:00.080 --> 00:08:06.080
+Então o que a gente vai ter que fazer aqui é terminar o nosso processo para poder capturar essas informações,
+
+56
+00:08:06.080 --> 00:08:18.080
+o caso aqui é basicamente extrair cada informação, tem o state, tem o nonce também a ser extraído e criar com o react uma estrutura
+
+57
+00:08:18.080 --> 00:08:25.080
+que a gente consiga lidar com essa autenticação, que ela fique disponível para os componentes, então agora está bem facilitado,
+
+58
+00:08:25.080 --> 00:08:32.080
+uma vez que a gente já está conhecendo aqui o Kikloke, as coisas vão ficando mais fáceis pessoal e cada vez que a gente vai avançando dos fluxos
+
+59
+00:08:32.080 --> 00:08:45.080
+vai se reaproveitando cada vez mais código também. Um detalhe que até acabei dando um spoiler aqui, essa outra forma de trabalhar aqui,
+
+60
+00:08:45.080 --> 00:08:56.080
+a gente acaba fazendo uma nova chamada lá para poder gerar um novo access token para vir o refresh token, é chamado de fluxo híbrido,
+
+61
+00:08:56.080 --> 00:09:07.080
+a gente não vai ver ele agora, vai ser o próximo, basicamente a gente vai reaproveitar a aplicação react já existente e só acrescentar esse fluxo,
+
+62
+00:09:07.080 --> 00:09:19.080
+então você pode trabalhar exatamente com fluxo híbrido ou com implícito, basicamente fica bem claro né, implícito justamente porque
+
+63
+00:09:19.080 --> 00:09:34.080
+eu não tenho essa outra chamada ali explícita para poder fazer a troca, é implícito e o híbrido é a mistura basicamente de implícito mais o autorization code,
+
+64
+00:09:34.080 --> 00:09:40.080
+que é híbrido misto, foi de bola, então vamos seguir na nossa saga, é isso aí e até a próxima.
+

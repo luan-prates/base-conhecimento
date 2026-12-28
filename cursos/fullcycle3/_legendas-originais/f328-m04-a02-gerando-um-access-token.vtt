@@ -1,0 +1,1230 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.700
+Salve, Daz, beleza?
+
+2
+00:00:01.840 --> 00:00:03.440
+Continuando a nossa saga aqui no Kikloke,
+
+3
+00:00:03.560 --> 00:00:07.560
+agora nós vamos ter o nosso primeiro contato com um token
+
+4
+00:00:07.700 --> 00:00:09.400
+que vai ser gerado ali pelo Kikloke,
+
+5
+00:00:09.540 --> 00:00:13.840
+utilizando o Open End Connect, que é o access token.
+
+6
+00:00:13.960 --> 00:00:19.600
+O nosso objetivo aqui da aula é gerar e ver como que esse token JWT,
+
+7
+00:00:19.740 --> 00:00:21.640
+que a gente já começou na última aula,
+
+8
+00:00:21.760 --> 00:00:23.740
+que é gerado pela própria ferramenta.
+
+9
+00:00:23.860 --> 00:00:27.200
+Então, para a gente poder realizar essa comunicação,
+
+10
+00:00:27.860 --> 00:00:32.960
+uma vez que a gente tem acesso ao painel administrativo do Kikloke,
+
+11
+00:00:33.100 --> 00:00:36.800
+nós vamos precisar, toda vez que eu me autentico,
+
+12
+00:00:36.940 --> 00:00:39.260
+a gente já foi conversando aqui durante as aulas,
+
+13
+00:00:39.400 --> 00:00:42.940
+que eu preciso passar um cliente,
+
+14
+00:00:43.060 --> 00:00:47.600
+através sempre desse cliente que eu faço a minha autenticação.
+
+15
+00:00:47.740 --> 00:00:49.740
+Nós vamos ver ainda durante o curso
+
+16
+00:00:49.860 --> 00:00:52.640
+vários modos de fazer essa autenticação.
+
+17
+00:00:52.700 --> 00:00:54.540
+Existem vários fluxos,
+
+18
+00:00:54.680 --> 00:00:58.140
+e esses fluxos são baseados ali no próprio OAuth2,
+
+19
+00:00:58.280 --> 00:00:59.640
+que ele já estabelece,
+
+20
+00:00:59.780 --> 00:01:01.780
+e o Open End Connect acaba importando,
+
+21
+00:01:01.900 --> 00:01:03.700
+porque é aquela questão do Open End Connect
+
+22
+00:01:03.840 --> 00:01:06.800
+ser uma camada em cima do próprio OAuth2.
+
+23
+00:01:06.940 --> 00:01:14.040
+Então, a gente poderia usar até um admin CLI aqui,
+
+24
+00:01:14.180 --> 00:01:16.200
+que daria acesso à parte administrativa.
+
+25
+00:01:16.340 --> 00:01:18.580
+Se eu me autenticar nesse cliente,
+
+26
+00:01:18.700 --> 00:01:21.500
+eu consigo acesso à parte administrativa.
+
+27
+00:01:22.440 --> 00:01:27.240
+Mas seria interessante a gente sempre trabalhar com um novo cliente.
+
+28
+00:01:27.360 --> 00:01:29.500
+Eu tenho aqui um new cliente.
+
+29
+00:01:29.640 --> 00:01:31.240
+Eu acho que eu vou criar um novo.
+
+30
+00:01:32.500 --> 00:01:36.500
+Vou colocar aqui no SuperFullCycle.
+
+31
+00:01:38.540 --> 00:01:40.600
+Cliente, acho que é um bom nome.
+
+32
+00:01:40.740 --> 00:01:43.500
+Está bom, não é? Beleza.
+
+33
+00:01:43.640 --> 00:01:47.140
+Aí aqui é só clicar em Next, Next novamente,
+
+34
+00:01:47.260 --> 00:01:49.700
+não preciso colocar outras informações ali,
+
+35
+00:01:49.760 --> 00:01:51.700
+e vou salvar, beleza.
+
+36
+00:01:51.840 --> 00:01:55.560
+Então, criamos um cliente padrão
+
+37
+00:01:55.700 --> 00:01:58.560
+com o mínimo de informação possível,
+
+38
+00:01:58.700 --> 00:02:01.760
+apenas do ID do nosso cliente.
+
+39
+00:02:01.900 --> 00:02:07.200
+Agora, lá no VS Code, nós vamos fazer uma chamada HTTP
+
+40
+00:02:07.340 --> 00:02:10.660
+para poder gerar o access token.
+
+41
+00:02:10.800 --> 00:02:14.960
+Então, eu quero usar aqui uma extensão
+
+42
+00:02:15.100 --> 00:02:18.040
+que eu normalmente passo nas aulas para os alunos,
+
+43
+00:02:18.140 --> 00:02:20.400
+para não ficar trocando de tela, é bem conveniente também,
+
+44
+00:02:20.540 --> 00:02:21.540
+que é o REST Client.
+
+45
+00:02:21.680 --> 00:02:24.040
+Você pode usar o Postman ou o Insonia.
+
+46
+00:02:24.180 --> 00:02:26.480
+Tanto faz qual extensão que você vai utilizar,
+
+47
+00:02:26.600 --> 00:02:30.040
+mas o bom é que já fica no próprio projeto
+
+48
+00:02:30.180 --> 00:02:35.480
+que vocês vão poder utilizar no cliente HTTP que você quiser.
+
+49
+00:02:35.600 --> 00:02:40.000
+Então, vou criar aqui um API.http,
+
+50
+00:02:40.140 --> 00:02:41.300
+que acaba de um modo ou de outro,
+
+51
+00:02:41.440 --> 00:02:43.840
+a gente está acessando a API do Qt Cloak.
+
+52
+00:02:44.840 --> 00:02:48.400
+Então, para a gente poder fazer a nova emissão de token,
+
+53
+00:02:48.540 --> 00:02:52.140
+a gente vai fazer uma requisição post
+
+54
+00:02:52.280 --> 00:02:58.040
+para http://localhost na porta 8080,
+
+55
+00:02:58.180 --> 00:03:00.100
+que é o endereço do Qt Cloak.
+
+56
+00:03:00.240 --> 00:03:02.200
+Aí, eu coloco //helms.
+
+57
+00:03:03.440 --> 00:03:06.600
+E aí, que eu tenho que escolher qual o helm que eu vou me autenticar.
+
+58
+00:03:06.740 --> 00:03:09.240
+Inclusive, eu até criei esse cara aqui,
+
+59
+00:03:09.440 --> 00:03:10.940
+eu pensei,
+
+60
+00:03:12.400 --> 00:03:14.400
+apesar da gente ter um novo helm,
+
+61
+00:03:16.780 --> 00:03:20.580
+para a gente poder fazer algumas coisas aqui, seria interessante,
+
+62
+00:03:23.900 --> 00:03:26.300
+apesar de eu ter criado esse carinha aqui,
+
+63
+00:03:26.440 --> 00:03:27.840
+então, eu vou excluir ele,
+
+64
+00:03:28.800 --> 00:03:31.000
+eu vou criar aqui um novo helm,
+
+65
+00:03:32.980 --> 00:03:34.280
+que vai ser
+
+66
+00:03:34.280 --> 00:03:36.280
+fullcyclehelm.
+
+67
+00:03:36.420 --> 00:03:39.020
+Sempre colocar um label no finalzinho.
+
+68
+00:03:40.720 --> 00:03:42.520
+E agora, eu crio esse client aqui,
+
+69
+00:03:42.640 --> 00:03:44.920
+vai ser melhor a gente ter um novo client
+
+70
+00:03:45.040 --> 00:03:47.080
+para poder fazer essas brincadeiras.
+
+71
+00:03:47.220 --> 00:03:48.520
+Então,
+
+72
+00:03:49.280 --> 00:03:52.880
+é só clicar em next, next e save, beleza.
+
+73
+00:03:54.780 --> 00:03:56.080
+Então, agora,
+
+74
+00:03:57.320 --> 00:03:59.920
+eu vou passar aqui o nome do meu client,
+
+75
+00:04:00.040 --> 00:04:01.720
+que é o qt-cloak.
+
+76
+00:04:02.720 --> 00:04:05.980
+Eu vou passar aqui o fullcyclehelm,
+
+77
+00:04:06.120 --> 00:04:09.380
+que é o nome do helm que eu criei ali.
+
+78
+00:04:10.520 --> 00:04:12.520
+Aí, eu passo o protocol
+
+79
+00:04:13.780 --> 00:04:16.080
+barra openid
+
+80
+00:04:16.760 --> 00:04:18.360
+traço connect,
+
+81
+00:04:18.880 --> 00:04:20.120
+traço token.
+
+82
+00:04:20.260 --> 00:04:23.460
+Então, esse endereço aqui é a API do qt-cloak,
+
+83
+00:04:23.780 --> 00:04:26.360
+que vai permitir que a gente emita esse novo token.
+
+84
+00:04:26.920 --> 00:04:29.120
+Como nós vamos ter que passar algumas informações
+
+85
+00:04:29.260 --> 00:04:30.520
+no border da requisição,
+
+86
+00:04:30.580 --> 00:04:33.560
+então, é bom aqui desse REST Client
+
+87
+00:04:33.680 --> 00:04:36.760
+que a gente sempre faça o HTTP como ele é,
+
+88
+00:04:36.880 --> 00:04:38.260
+na verdade, com o protocolo texto,
+
+89
+00:04:38.380 --> 00:04:39.760
+que é digitado dessa forma.
+
+90
+00:04:40.680 --> 00:04:42.180
+O formato de envio de dados,
+
+91
+00:04:42.320 --> 00:04:44.960
+apesar de ele trabalhar lá com JSON Web Tokens,
+
+92
+00:04:45.380 --> 00:04:48.480
+mas ele trabalha com o formato convencional
+
+93
+00:04:48.620 --> 00:04:50.120
+ali do próprio HTML,
+
+94
+00:04:50.260 --> 00:04:53.260
+que é o form URL encoded,
+
+95
+00:04:53.380 --> 00:04:55.620
+e a gente acrescenta aqui o xwww.
+
+96
+00:04:56.160 --> 00:04:57.420
+Mas esse formato aqui,
+
+97
+00:04:57.560 --> 00:04:58.960
+você pode se perguntar,
+
+98
+00:04:59.060 --> 00:05:01.600
+mas por que o qt-cloak utiliza esse formato
+
+99
+00:05:01.900 --> 00:05:03.400
+e não o application JSON,
+
+100
+00:05:03.520 --> 00:05:04.960
+para já enviar um JSON,
+
+101
+00:05:05.300 --> 00:05:06.900
+sendo que o JSON domina?
+
+102
+00:05:07.660 --> 00:05:08.960
+Porque o qt-cloak
+
+103
+00:05:09.820 --> 00:05:12.800
+quer facilitar o trabalho de aplicações,
+
+104
+00:05:12.920 --> 00:05:16.160
+de projetos que são bem mais antigos.
+
+105
+00:05:16.760 --> 00:05:17.760
+Então,
+
+106
+00:05:18.500 --> 00:05:20.600
+é uma escolha do projeto,
+
+107
+00:05:20.720 --> 00:05:24.420
+pode ser que um tempo para frente também aceite JSON,
+
+108
+00:05:24.760 --> 00:05:27.200
+mas eles fazem exatamente por causa disso,
+
+109
+00:05:27.300 --> 00:05:28.840
+porque esse formato já funciona
+
+110
+00:05:29.600 --> 00:05:34.340
+desde lá dos primórdios da web, etc.
+
+111
+00:05:34.800 --> 00:05:37.300
+Então, a gente vai usar esse cara.
+
+112
+00:05:37.440 --> 00:05:39.960
+Aí eu vou passar o username,
+
+113
+00:05:41.200 --> 00:05:43.000
+que no caso eu terei que criar,
+
+114
+00:05:43.840 --> 00:05:45.860
+como eu não tenho aqui nenhum usuário,
+
+115
+00:05:46.900 --> 00:05:48.600
+como a gente está fazendo tudo do zero.
+
+116
+00:05:49.040 --> 00:05:52.040
+Então, eu vou criar um user,
+
+117
+00:05:52.160 --> 00:05:53.740
+arroba user.com,
+
+118
+00:05:53.860 --> 00:05:56.240
+para user eu vou colocar o e-mail a mesma coisa,
+
+119
+00:05:56.900 --> 00:05:58.400
+só para não deixar vazio,
+
+120
+00:05:58.540 --> 00:06:00.280
+vou falar que o e-mail já está verificado.
+
+121
+00:06:01.100 --> 00:06:02.600
+E aqui vem a minha senha,
+
+122
+00:06:02.740 --> 00:06:04.500
+que eu vou colocar como secret.
+
+123
+00:06:08.380 --> 00:06:09.800
+Ela não é temporária.
+
+124
+00:06:11.300 --> 00:06:13.640
+E aqui o password já está atribuído.
+
+125
+00:06:13.780 --> 00:06:15.340
+Então, eu tenho o user,
+
+126
+00:06:15.880 --> 00:06:17.440
+arroba user.com.
+
+127
+00:06:17.880 --> 00:06:19.940
+Como é o form URL encoded?
+
+128
+00:06:20.080 --> 00:06:22.880
+Eu coloco um i para passar o próximo parâmetro,
+
+129
+00:06:23.000 --> 00:06:25.480
+é como se fosse uma URL de uma carry string
+
+130
+00:06:26.240 --> 00:06:27.500
+que a gente está passando,
+
+131
+00:06:27.640 --> 00:06:29.280
+e eu vou colocar na parte de baixo,
+
+132
+00:06:29.400 --> 00:06:31.980
+password secret.
+
+133
+00:06:34.540 --> 00:06:35.980
+Aí eu vou passar aqui
+
+134
+00:06:37.340 --> 00:06:38.380
+o grant type,
+
+135
+00:06:38.800 --> 00:06:41.380
+que é qual o fluxo de autenticação que eu estou utilizando.
+
+136
+00:06:41.500 --> 00:06:44.280
+Esse parâmetro aqui é usado no AutoTool.
+
+137
+00:06:44.400 --> 00:06:45.740
+Eu tenho vários fluxos.
+
+138
+00:06:46.180 --> 00:06:48.640
+Então, aqui eu estou falando que eu estou me autenticando
+
+139
+00:06:48.780 --> 00:06:50.340
+via usuário e senha.
+
+140
+00:06:50.600 --> 00:06:52.040
+É o que significa.
+
+141
+00:06:52.180 --> 00:06:55.280
+E eu preciso falar qual é o meu
+
+142
+00:06:56.580 --> 00:06:57.980
+id de client,
+
+143
+00:06:58.100 --> 00:06:59.980
+que é o full cycle client.
+
+144
+00:07:00.100 --> 00:07:03.080
+Ele não colocou corretamente, que não daria certo.
+
+145
+00:07:03.980 --> 00:07:04.980
+A gente tem
+
+146
+00:07:07.040 --> 00:07:09.740
+o nosso full cycle traço client.
+
+147
+00:07:09.880 --> 00:07:13.480
+Então, são esses dados aqui que a gente precisa a princípio.
+
+148
+00:07:13.600 --> 00:07:15.240
+Ao fazer a requisição,
+
+149
+00:07:16.140 --> 00:07:18.540
+nós temos o nosso token JWT.
+
+150
+00:07:19.800 --> 00:07:22.140
+Aqui tem todos os headers da requisição.
+
+151
+00:07:22.280 --> 00:07:23.480
+É bem legal de ver
+
+152
+00:07:24.480 --> 00:07:25.940
+tudo isso aqui acontecendo.
+
+153
+00:07:26.140 --> 00:07:29.180
+Apesar dele aceitar
+
+154
+00:07:29.300 --> 00:07:30.940
+como envio
+
+155
+00:07:31.540 --> 00:07:33.000
+o formula URL encoded,
+
+156
+00:07:33.140 --> 00:07:35.100
+ele devolve um JSON.
+
+157
+00:07:35.440 --> 00:07:38.180
+Nós temos o token de acesso
+
+158
+00:07:38.540 --> 00:07:41.240
+e o refresh token, que serve para a gente poder renovar
+
+159
+00:07:41.380 --> 00:07:43.340
+esse token de acesso, porque é um token
+
+160
+00:07:43.680 --> 00:07:47.640
+que normalmente tem uma expiração.
+
+161
+00:07:47.940 --> 00:07:50.840
+Então, eu poderia usar esse token em uma outra operação
+
+162
+00:07:50.980 --> 00:07:52.140
+para poder fazer uma renovação.
+
+163
+00:07:52.280 --> 00:07:54.040
+Qual é o tipo desse token?
+
+164
+00:07:54.040 --> 00:07:55.400
+Vai ser o bearer, que é...
+
+165
+00:07:55.540 --> 00:07:58.100
+Se eu quiser consumir algo do próprio Key Cloak,
+
+166
+00:07:58.380 --> 00:08:00.240
+eu tenho que passar a autorização bearer
+
+167
+00:08:00.480 --> 00:08:02.180
+mais o meu access token.
+
+168
+00:08:02.300 --> 00:08:04.280
+E aqui tem outras informações também,
+
+169
+00:08:04.740 --> 00:08:08.400
+como a sessão que foi criada lá no Key Cloak.
+
+170
+00:08:08.900 --> 00:08:12.340
+Então, esse session state é relativo à sessão do usuário
+
+171
+00:08:12.840 --> 00:08:15.240
+que foi criado lá, mas a gente nem está...
+
+172
+00:08:15.740 --> 00:08:19.200
+Não vai ter nem valia aqui para o nosso contexto.
+
+173
+00:08:19.640 --> 00:08:22.840
+E o scope, que são as informações que vão...
+
+174
+00:08:22.900 --> 00:08:25.500
+A gente vai tratar disso ainda no curso,
+
+175
+00:08:25.900 --> 00:08:29.800
+mas são as informações que nós queremos acessar.
+
+176
+00:08:29.940 --> 00:08:32.580
+Pode ser alguma informação do próprio Key Cloak
+
+177
+00:08:32.700 --> 00:08:35.940
+como pode ser alguma informação específica do usuário.
+
+178
+00:08:36.080 --> 00:08:38.000
+Então, a gente está acessando a informação do perfil
+
+179
+00:08:38.480 --> 00:08:40.840
+e o e-mail dele, que é o que é básico.
+
+180
+00:08:41.700 --> 00:08:44.440
+Então, vamos pegar aqui esse access token,
+
+181
+00:08:47.500 --> 00:08:51.340
+fazer uma inspeção lá no JWTO.
+
+182
+00:08:51.480 --> 00:08:52.500
+Vou colar ele aqui.
+
+183
+00:08:53.080 --> 00:08:59.440
+Observe a diferença em relação ao JWT padrão que vem no JWT.io,
+
+184
+00:08:59.580 --> 00:09:03.380
+que nós estamos utilizando o algoritmo criptográfico,
+
+185
+00:09:03.780 --> 00:09:06.080
+que é o HS256.
+
+186
+00:09:06.500 --> 00:09:08.900
+Esse algoritmo aqui é uma chave.
+
+187
+00:09:09.200 --> 00:09:12.580
+Ele é apenas uma chave, que pode ser um 23456.
+
+188
+00:09:12.840 --> 00:09:15.040
+É uma string, um hashzinho.
+
+189
+00:09:15.180 --> 00:09:17.540
+É a chave que garante que eu consiga,
+
+190
+00:09:17.880 --> 00:09:20.680
+nesse caso, eu não tenho outras chaves,
+
+191
+00:09:20.680 --> 00:09:23.440
+nesse caso, eu não tenho outra informação,
+
+192
+00:09:23.580 --> 00:09:26.680
+eu tanto consigo emitir, como verificar o token.
+
+193
+00:09:26.820 --> 00:09:27.820
+Isso aqui é ruim,
+
+194
+00:09:28.340 --> 00:09:30.880
+porque eu não posso compartilhar isso com outras pessoas,
+
+195
+00:09:31.020 --> 00:09:32.980
+mas o Key Cloak trabalha
+
+196
+00:09:33.880 --> 00:09:37.280
+com um outro algoritmo criptográfico, que é o certificado.
+
+197
+00:09:37.720 --> 00:09:42.120
+Então, nós trabalhamos com o RS256.
+
+198
+00:09:43.680 --> 00:09:44.920
+Na verdade, isso aqui, no final das contas,
+
+199
+00:09:45.040 --> 00:09:47.480
+é o certificado que trabalha com o SHA256.
+
+200
+00:09:48.020 --> 00:09:50.180
+Então, o Key Cloak tem uma chave privada,
+
+201
+00:09:50.280 --> 00:09:51.520
+que fica somente com ele,
+
+202
+00:09:52.080 --> 00:09:54.180
+e a pública, que eu posso compartilhar
+
+203
+00:09:54.320 --> 00:09:56.240
+com outras aplicações, com quem eu quiser,
+
+204
+00:09:56.380 --> 00:09:58.480
+que eles conseguem verificar se esse token, de fato,
+
+205
+00:09:58.620 --> 00:10:02.740
+foi emitido ali pelo Key Cloak, baseado naquele certificado.
+
+206
+00:10:03.220 --> 00:10:04.940
+Então, a gente vê que o token é bem maior,
+
+207
+00:10:05.080 --> 00:10:06.980
+porque, claro, o payload dele,
+
+208
+00:10:07.940 --> 00:10:10.240
+até mesmo o header, tem mais informações,
+
+209
+00:10:10.380 --> 00:10:13.180
+como é Base64, quanto mais informações eu tiver
+
+210
+00:10:13.320 --> 00:10:14.520
+para poder codificar,
+
+211
+00:10:15.040 --> 00:10:18.280
+o Base64 vai ficando maior.
+
+212
+00:10:18.680 --> 00:10:22.020
+Ficar mais grande, acho que é ruim para anunciar dessa forma.
+
+213
+00:10:22.640 --> 00:10:25.820
+Aqui no payload, nós temos muitas informações,
+
+214
+00:10:25.940 --> 00:10:29.220
+como as informações convencionais de um token JWT,
+
+215
+00:10:29.620 --> 00:10:31.180
+como a informação de expiração,
+
+216
+00:10:31.320 --> 00:10:33.480
+esse número aqui é um timestamp.
+
+217
+00:10:33.620 --> 00:10:35.420
+Então, esse token que foi gerado,
+
+218
+00:10:35.740 --> 00:10:38.040
+baseado no horário que eu estou aqui,
+
+219
+00:10:38.480 --> 00:10:42.780
+ele vai expirar, acho que o fuso está errado,
+
+220
+00:10:42.940 --> 00:10:48.540
+que ele colocou, que vai expirar às 11h52,
+
+221
+00:10:50.780 --> 00:10:54.340
+tem que ver exatamente como está o tempo de expiração,
+
+222
+00:10:54.480 --> 00:10:56.780
+que a gente configura tudo isso no painel do Key Cloak.
+
+223
+00:10:57.120 --> 00:10:59.720
+Mas esse horário aqui, eu estou à frente desse horário,
+
+224
+00:10:59.840 --> 00:11:00.840
+esse horário está errado.
+
+225
+00:11:00.980 --> 00:11:05.180
+Provavelmente é o timezone que está marcado errado.
+
+226
+00:11:05.620 --> 00:11:08.740
+Nós temos o ID do usuário, que é esse subjeto,
+
+227
+00:11:08.840 --> 00:11:12.800
+você pode colocar o mouse aqui para ver todas as informações.
+
+228
+00:11:12.940 --> 00:11:16.140
+O subject é quem é o dono desse token.
+
+229
+00:11:16.280 --> 00:11:19.980
+Então, o próprio usuário que a gente tem aqui,
+
+230
+00:11:20.540 --> 00:11:25.400
+que tem o UID, que começa com 6,
+
+231
+00:11:26.280 --> 00:11:28.600
+essa mesma informação aqui, o tipo é bearer,
+
+232
+00:11:28.740 --> 00:11:29.940
+que a gente já tinha visto.
+
+233
+00:11:30.800 --> 00:11:34.900
+No caso, quem fez essa autorização de acesso,
+
+234
+00:11:35.040 --> 00:11:36.400
+que é o próprio client,
+
+235
+00:11:36.900 --> 00:11:42.900
+então, o authorizador, que é o full-cycle client aqui.
+
+236
+00:11:43.260 --> 00:11:45.700
+Além disso, nós temos informações relativas
+
+237
+00:11:45.840 --> 00:11:48.000
+às permissões do próprio usuário.
+
+238
+00:11:48.340 --> 00:11:52.000
+Essas informações, elas são nativas de serem colocadas
+
+239
+00:11:52.440 --> 00:11:54.040
+dentro do próprio access token.
+
+240
+00:11:54.300 --> 00:11:59.840
+Isso vai variar de aplicação de servidor de identidade
+
+241
+00:11:59.960 --> 00:12:01.200
+para servidor de identidade.
+
+242
+00:12:01.340 --> 00:12:04.960
+Essas informações aqui, elas podem ser removidas também
+
+243
+00:12:05.060 --> 00:12:06.700
+para o seu token ficar menor.
+
+244
+00:12:07.020 --> 00:12:09.920
+E isso é uma discussão que a gente pode fazer mais à frente.
+
+245
+00:12:10.860 --> 00:12:15.560
+Mas aqui embaixo, nós temos as informações relativas ao perfil,
+
+246
+00:12:15.700 --> 00:12:18.120
+como o e-mail, o nome que nós não colocamos,
+
+247
+00:12:18.860 --> 00:12:24.560
+qual que é o usuário referente à autenticação.
+
+248
+00:12:24.920 --> 00:12:27.000
+Essas são informações todas personalizadas,
+
+249
+00:12:27.120 --> 00:12:31.960
+elas vão fazer parte do padrão do JWT, o escopo e etc.
+
+250
+00:12:32.060 --> 00:12:34.100
+Então, esse token aqui,
+
+251
+00:12:35.020 --> 00:12:38.100
+ele precisa ficar bem claro na sua cabeça
+
+252
+00:12:38.560 --> 00:12:43.820
+que esse token não representa a autenticação que foi feita.
+
+253
+00:12:44.060 --> 00:12:47.960
+Esse access token é o token de autorização
+
+254
+00:12:48.720 --> 00:12:54.160
+que nós estamos dando, o QCLO que está permitindo,
+
+255
+00:12:54.800 --> 00:12:59.760
+que você, como usuário, consuma lá os recursos do full-cycle.
+
+256
+00:13:00.160 --> 00:13:02.020
+Então, esse token de acesso
+
+257
+00:13:02.400 --> 00:13:06.360
+é o token que a gente acaba passando de volta para o QCLO,
+
+258
+00:13:06.500 --> 00:13:09.660
+que se eu quiser consumir alguma informação aqui interna,
+
+259
+00:13:10.520 --> 00:13:14.960
+ou para a aplicação, o recurso-alvo, o resource server.
+
+260
+00:13:15.220 --> 00:13:17.600
+Vamos supor que seja alguma coisa do full-cycle,
+
+261
+00:13:17.820 --> 00:13:19.060
+eu passaria ali,
+
+262
+00:13:21.500 --> 00:13:24.560
+faria uma requisição qualquer, get, post, etc.,
+
+263
+00:13:25.160 --> 00:13:26.860
+com um authorization,
+
+264
+00:13:27.860 --> 00:13:30.460
+bearer, mais esse token.
+
+265
+00:13:30.920 --> 00:13:33.500
+Nessa aula aqui eu não vou mostrar o ID token,
+
+266
+00:13:33.620 --> 00:13:36.820
+que é o token que representa a autenticação.
+
+267
+00:13:37.060 --> 00:13:40.060
+Então, esse access token representa
+
+268
+00:13:41.400 --> 00:13:44.260
+a sua autorização para poder acessar os recursos.
+
+269
+00:13:44.400 --> 00:13:45.460
+Esse seria o token aqui,
+
+270
+00:13:45.600 --> 00:13:47.600
+eu não sei se ele copiou necessariamente esse token,
+
+271
+00:13:47.720 --> 00:13:49.900
+não, ele inventou um token qualquer aqui.
+
+272
+00:13:54.060 --> 00:13:56.620
+Esse fluxo de autenticação que a gente acabou utilizando
+
+273
+00:13:56.620 --> 00:13:59.880
+é um fluxo de password que a gente vai ver depois também,
+
+274
+00:14:00.280 --> 00:14:03.780
+e nós vamos entender, a partir desses fluxos,
+
+275
+00:14:04.180 --> 00:14:06.620
+aonde usar determinado fluxo.
+
+276
+00:14:06.760 --> 00:14:10.060
+Existem vários e existem as ocasiões que a gente deve utilizar.
+
+277
+00:14:10.180 --> 00:14:11.620
+Cada vez que eu fizer aqui uma requisição,
+
+278
+00:14:11.760 --> 00:14:13.880
+ele vai gerar um novo token para mim,
+
+279
+00:14:14.020 --> 00:14:15.080
+com uma nova inspiração,
+
+280
+00:14:15.220 --> 00:14:18.420
+tem as informações aqui de quanto tempo
+
+281
+00:14:18.560 --> 00:14:19.920
+que o refresh token vai durar,
+
+282
+00:14:20.060 --> 00:14:21.880
+que eu posso renovar o acesso,
+
+283
+00:14:22.820 --> 00:14:24.020
+aí é gerado um novo token,
+
+284
+00:14:24.160 --> 00:14:27.960
+e quanto tempo também são 300 segundos.
+
+285
+00:14:28.180 --> 00:14:30.380
+Então, está um tempo bem pequeno,
+
+286
+00:14:30.520 --> 00:14:34.960
+ele está com 300 segundos dá 5 minutos.
+
+287
+00:14:35.780 --> 00:14:36.580
+É isso aí.
+
+288
+00:14:36.720 --> 00:14:38.320
+Então, eu tenho 5 minutos por padrão,
+
+289
+00:14:38.460 --> 00:14:41.960
+que acho que era o padrão mesmo do próprio Key Cloak.
+
+290
+00:14:42.980 --> 00:14:44.820
+Então, a partir disso aqui,
+
+291
+00:14:45.920 --> 00:14:49.420
+eu não precisaria necessariamente ter o ID token
+
+292
+00:14:49.960 --> 00:14:52.420
+para poder garantir que eu estou autenticado.
+
+293
+00:14:52.520 --> 00:14:53.980
+Se eu tiver o token de acesso,
+
+294
+00:14:54.120 --> 00:14:56.920
+a gente já tem essa informação,
+
+295
+00:14:57.060 --> 00:15:00.080
+porque no final das contas, tem o OpenID Connect
+
+296
+00:15:00.220 --> 00:15:03.020
+que fez essa autenticação para mim.
+
+297
+00:15:03.560 --> 00:15:05.720
+O que é mais utilizado é o token de acesso.
+
+298
+00:15:05.860 --> 00:15:07.620
+Inclusive, o token de acesso
+
+299
+00:15:08.020 --> 00:15:13.280
+não era usual dele ter informações, por exemplo, do usuário,
+
+300
+00:15:13.420 --> 00:15:16.480
+mas acaba que é conveniente já ter nesse cara.
+
+301
+00:15:16.820 --> 00:15:19.120
+Então, só isso ali já permitiria
+
+302
+00:15:19.460 --> 00:15:24.080
+que a gente conseguiria fazer toda a comunicação necessária
+
+303
+00:15:24.220 --> 00:15:27.260
+com as outras aplicações e etc.
+
+304
+00:15:27.560 --> 00:15:31.280
+Mas na próxima aula, a gente vai ver o ID token
+
+305
+00:15:31.420 --> 00:15:34.380
+e ver as diferenças entre um e outro.
+
+306
+00:15:35.180 --> 00:15:36.880
+Então, pessoal, vamos seguir a nossa saga.
+
+307
+00:15:37.020 --> 00:15:38.980
+É isso aí e até a próxima.
+

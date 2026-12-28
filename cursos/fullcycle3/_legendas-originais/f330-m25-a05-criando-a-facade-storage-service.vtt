@@ -1,0 +1,414 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai
+
+2
+00:00:06.000 --> 00:00:15.360
+criar o Storage Service. A ideia desse serviço é ele ser como na literatura
+
+3
+00:00:15.360 --> 00:00:22.200
+um Application Service, um serviço na camada de infraestrutura
+
+4
+00:00:22.200 --> 00:00:27.600
+basicamente que é para abstrair algumas complexidades do código da
+
+5
+00:00:27.600 --> 00:00:33.040
+infraestrutura mesmo e a necessidade dele não é apenas para abstrair as
+
+6
+00:00:33.040 --> 00:00:40.040
+complexidades mas também porque ele vai ser uma façade, do pattern façade
+
+7
+00:00:40.040 --> 00:00:46.640
+para trabalhar com o Google Cloud Storage. Por que? Porque a biblioteca do
+
+8
+00:00:46.640 --> 00:00:53.400
+Google Cloud Storage ela não é muito fácil de mocar e tampouco é muito fácil de
+
+9
+00:00:53.400 --> 00:01:01.440
+usar em testes. Então, no nosso ambiente local a gente não vai, no ambiente local
+
+10
+00:01:01.440 --> 00:01:06.360
+para teste no caso, a gente não vai usar, não vai estar trabalhando diretamente
+
+11
+00:01:06.360 --> 00:01:11.920
+com esse storage aqui, justamente porque ele é complicadíssimo de testar, ele é
+
+12
+00:01:11.920 --> 00:01:16.040
+bem chato. Então, por isso a gente vai criar uma
+
+13
+00:01:16.040 --> 00:01:22.160
+façade e bora lá que vocês vão entender. Estamos aqui, estamos aqui
+
+14
+00:01:22.160 --> 00:01:28.760
+no nosso infrastructure e aqui a gente tem o nosso pacote principal. Aqui dentro
+
+15
+00:01:28.760 --> 00:01:35.880
+do pacote principal eu vou criar um novo pacote chamado services. Nesse pacote
+
+16
+00:01:35.880 --> 00:01:45.920
+chamado services a gente vai trazer aqui uma interface chamada Storage Service
+
+17
+00:01:45.960 --> 00:01:52.400
+Essa interface ela será a façade a qual a gente vai trabalhar com o storage a
+
+18
+00:01:52.400 --> 00:02:00.200
+partir dentro, a partir do nosso projeto. Então, é muito similar, muito similar ao
+
+19
+00:02:00.200 --> 00:02:07.320
+repository. Lembra que os nossos gateways usam uma interface que no caso é, por exemplo,
+
+20
+00:02:07.320 --> 00:02:14.200
+a video repository e aí essa video repository em tempo de execução tem uma
+
+21
+00:02:14.200 --> 00:02:20.160
+implementação criada pelo Spring. Aqui a gente vai criar a implementação antes, não vai
+
+22
+00:02:20.160 --> 00:02:24.040
+ser em tempo de execução, mas a ideia é a mesma, a gente vai conversar com o
+
+23
+00:02:24.040 --> 00:02:28.120
+storage através dessa interface e aí a gente vai mudar a implementação dessa
+
+24
+00:02:28.120 --> 00:02:31.840
+interface de acordo com o profile que a gente está usando.
+
+25
+00:02:31.840 --> 00:02:35.440
+Então, quando for um profile development ou production, ele vai subir a
+
+26
+00:02:35.440 --> 00:02:39.920
+implementação real integrando com o Google Cloud. Quando for o profile de
+
+27
+00:02:39.920 --> 00:02:46.960
+teste, teste integrado, ele vai subir a implementação mocada, local, em memória.
+
+28
+00:02:46.960 --> 00:02:53.680
+Então, bora lá. O que a gente vai ter nessa interface aqui que, pelo menos por
+
+29
+00:02:53.680 --> 00:03:01.400
+agora, é fundamental para a gente manusear com o nosso storage? Então, primeiro
+
+30
+00:03:01.400 --> 00:03:12.800
+void store, que seria armazenar, e a gente vai passar um string id, vamos passar um
+
+31
+00:03:12.800 --> 00:03:19.560
+name, que é o nome do arquivo, e vamos passar um resource, que é aquele
+
+32
+00:03:19.560 --> 00:03:24.320
+resource que a gente já trabalhou com ele, que inclusive depois a gente vai dar uma
+
+33
+00:03:24.320 --> 00:03:28.880
+modificada nele nas próximas aulas para ficar um pouquinho mais coeso, mas vocês
+
+34
+00:03:28.880 --> 00:03:36.800
+vão ver. Depois, a gente vai precisar de um resource get, passando um name também,
+
+35
+00:03:36.800 --> 00:03:42.240
+então vamos armazenar, vamos obter, trazer ele aqui para cima para manter em ordem
+
+36
+00:03:42.240 --> 00:03:48.040
+alfabética. Depois, a gente tem aqui em cima o void
+
+37
+00:03:48.040 --> 00:04:04.720
+delete all, que recebe uma collection de string id names, e aí depois a gente tem
+
+38
+00:04:04.720 --> 00:04:17.720
+aqui, list de string, e aí ele vai se chamar list mesmo, e ele vai
+
+39
+00:04:17.720 --> 00:04:23.960
+receber uma string chamada prefix, ou seja, esse método aqui, ele vai filtrar
+
+40
+00:04:23.960 --> 00:04:28.240
+todos os elementos do storage que começam com o prefix xpto, então, por
+
+41
+00:04:28.240 --> 00:04:34.520
+exemplo, com o prefix id do vídeo. Legal, já temos aqui a nossa interface.
+
+42
+00:04:34.520 --> 00:04:39.480
+Agora, dentro de services, a gente vai criar dois pacotes, o primeiro deles é o
+
+43
+00:04:39.480 --> 00:04:47.360
+impl, é um padrão muito comum aqui no Java, e o segundo é o local, a gente vai
+
+44
+00:04:47.360 --> 00:04:52.640
+ter a implementação e a gente vai ter a versão local. Então, vamos começar aqui com a
+
+45
+00:04:52.640 --> 00:05:02.120
+versão local. Então, o local eu vou chamar de InMemoryStorageService, ele
+
+46
+00:05:02.120 --> 00:05:12.440
+implementa o StorageService aqui, e traz junto consigo todos esses métodos.
+
+47
+00:05:12.440 --> 00:05:16.480
+Legal, deixa eu minimizar aqui pra gente focar no centro da tela.
+
+48
+00:05:16.480 --> 00:05:22.640
+Bom, o InMemory, como o próprio nome já diz, ele vai ter todas as informações em
+
+49
+00:05:22.640 --> 00:05:30.720
+memória, então a gente vai declarar um map aqui de string para resource, e aí
+
+50
+00:05:30.720 --> 00:05:38.360
+aqui vai ser chamado storage, deixa eu importar um map, e aí toda vez que
+
+51
+00:05:38.360 --> 00:05:45.440
+instanciar o nosso InMemoryStorageService, esse cara vai ser inicializado com um
+
+52
+00:05:45.440 --> 00:05:53.480
+concurrent map, um concurrent hash map. Legal, vamos lá, então, primeira
+
+53
+00:05:53.480 --> 00:06:00.520
+implementação aqui, deleteAll, é basicamente names.forEach,
+
+54
+00:06:01.080 --> 00:06:08.520
+getDisk.storage.remove, então pra cada um desses caras a gente vai solicitar a remoção.
+
+55
+00:06:08.520 --> 00:06:21.200
+getDisk.storage.getName, list, esse aqui é o único que tem uma logiquinha um pouco
+
+56
+00:06:21.200 --> 00:06:39.080
+diferente, mas, disk.storage.keyset.string.filterEach.startsWith
+
+57
+00:06:39.080 --> 00:06:49.400
+prefix, e aí a gente vai passar toList, perfeito, e aí também esse cara, a gente
+
+58
+00:06:49.400 --> 00:06:58.880
+pode adicionar uma validação, se for nulo, returne, vamos retornar um empty list mesmo,
+
+59
+00:06:58.880 --> 00:07:12.400
+e aí por último o nosso store, que é o armazenar, que é basicamente disk.storage.putNameResource,
+
+60
+00:07:12.400 --> 00:07:21.600
+perfeito, e aí a gente vai criar um metodozinho helper aqui também, chama public void reset,
+
+61
+00:07:21.600 --> 00:07:33.400
+e aí é basicamente disk.storage.reset, ou clear, beleza, então já temos aqui o nosso
+
+62
+00:07:33.400 --> 00:07:41.400
+InMemoryStorage, ah tá, e um outro cara importante também, pra facilitar os testes,
+
+63
+00:07:41.400 --> 00:07:51.400
+é a gente devolver o próprio storage pra gente verificar as informações dentro dele,
+
+64
+00:07:51.400 --> 00:08:05.400
+que estão de fato no mapa, então vamos criar um cara aqui chamado storage.return disk.storage,
+
+65
+00:08:05.400 --> 00:08:18.400
+perfeito, bom, já demos a versão InMemory, agora a gente vai ter a versão Google Cloud Storage,
+
+66
+00:08:18.400 --> 00:08:34.400
+GC Storage Service, Implements, Storage Service, e aí vamos trazer aqui todos os metodozinhos.
+
+67
+00:08:35.400 --> 00:08:44.400
+Bom, o que a gente vai fazer aqui então agora? Vamos começar injetando as dependências aqui,
+
+68
+00:08:44.400 --> 00:08:54.400
+private final string bucket, a gente vai precisar do bucket o qual a gente vai gerenciar os arquivos,
+
+69
+00:08:54.400 --> 00:09:06.400
+além disso vamos precisar também do storage, o storage que a gente criou lá na nossa outra aula,
+
+70
+00:09:06.400 --> 00:09:15.400
+na configuração dos bins do Google Cloud, então beleza, já temos aqui o básico que a gente precisa
+
+71
+00:09:15.400 --> 00:09:23.400
+pra começar a trabalhar com ele. Vamos lá, deleteAll, o que a gente vai fazer no deleteAll?
+
+72
+00:09:23.400 --> 00:09:32.400
+Bom, se a gente for analisar o storage aqui, ele tem um método chamado delete, que ele recebe blobId,
+
+73
+00:09:32.400 --> 00:09:43.400
+iterable de blobId, bucket, blobId, blobSourceOptions, bucket, blob, blobOptions, blobId,
+
+74
+00:09:43.400 --> 00:09:52.400
+no caso estamos interessados neste aqui, iterable de blobId, entretanto a gente não tem um blobId,
+
+75
+00:09:52.400 --> 00:10:02.400
+a gente tem uma string, certo? Então a gente vai precisar converter esse cara para um blobId,
+
+76
+00:10:02.400 --> 00:10:15.400
+e pra criar um blobId é basicamente eu usar o bucket e usar o it, que dá o nome aqui aos dois,
+
+77
+00:10:15.400 --> 00:10:28.400
+então ele é um name, e aí toList, e aí a gente passa a ter os blobs aqui. Com os blobs a gente vai passar
+
+78
+00:10:28.400 --> 00:10:39.400
+pra serem deletados, simples assim. Get, vamos lá, getzinho, getzinho, então o get é basicamente
+
+79
+00:10:39.400 --> 00:10:58.400
+dis.storage.get, dis.bucket, name, finalvar, blob. Esse cara, ele, só vamos ver uma paradinha,
+
+80
+00:10:58.400 --> 00:11:08.400
+returns the request all nulls se não for encontrado, então é interessante a gente encapsular esse cara aqui,
+
+81
+00:11:08.400 --> 00:11:20.400
+o resource do get pode ser nulo, então o ideal é que esse cara retorne um optional, uma vez que ele pode ser nulo aqui.
+
+82
+00:11:21.400 --> 00:11:37.400
+Então, optional.ofnullable, e aí vamos dar um return direto nesse cara e vamos mapear, se tiver presente
+
+83
+00:11:37.400 --> 00:11:48.400
+a gente tem o blob aqui, a gente vai retornar um new resource, deixa eu ver, então a gente vai retornar um new resource
+
+84
+00:11:48.400 --> 00:12:06.400
+com todos esses dados aqui. Beleza, então bora lá, é basicamente blob.getcontent, blob.getcrctoex, que é o,
+
+85
+00:12:06.400 --> 00:12:18.400
+aqui nem tem o checksum ainda, aqui é o content-type, name e o type, a gente vai precisar alterar isso já na próxima aula,
+
+86
+00:12:18.400 --> 00:12:28.400
+mas então vamos deixar de acordo com o que ele está pedindo aqui, então é basicamente content-type, nome e o tipo,
+
+87
+00:12:28.400 --> 00:12:44.400
+o tipo a gente não tem, aqui a gente não tem infelizmente, então vamos colocar como nulo e beleza, esse cara é um construtor
+
+88
+00:12:44.400 --> 00:12:55.400
+privado, ok, funcionou, então por enquanto vai ser assim, na próxima aula a gente vai refatorar essa classe de resource,
+
+89
+00:12:55.400 --> 00:13:06.400
+mas daí eu explico na próxima aula. O get então está implementado, agora list, vamos lá list, dis.storage.list,
+
+90
+00:13:06.400 --> 00:13:28.400
+dis.bucket, e aí storage.bloblistoptions.prefix, e passando o prefix aqui, finalvar, blobs, legal, com os blobs a gente vai utilizar
+
+91
+00:13:28.400 --> 00:13:47.400
+do stringsupport.string, blobs.iterator.splitterator e falso para lismo, a gente vai utilizar map.getBlobId,
+
+92
+00:13:47.400 --> 00:13:59.400
+vou passar um método reference aqui para a gente obter as informações do BlobId lá de dentro, e também map.getName, e aí depois o toList,
+
+93
+00:13:59.400 --> 00:14:17.400
+ou seja, a partir do prefixo a gente recebeu, listou os arquivos do bucket, aí a partir desse cara que é um page, um page da própria classe,
+
+94
+00:14:17.400 --> 00:14:28.400
+a gente utilizou desse page para pegar o iterator dele, para a gente iterar sobre todos os elementos, converter esse cara para um splitterator,
+
+95
+00:14:28.400 --> 00:14:36.400
+para a gente poder converter para um string, só para trabalhar com o string mesmo, e aí quando convertemos para um string a gente consegue pegar o BlobId,
+
+96
+00:14:36.400 --> 00:14:48.400
+depois pegar o nome, e aí retornar para uma lista para poder retornar uma string de nomes. Perfeito, e aí por último temos aqui o nosso querido store,
+
+97
+00:14:48.400 --> 00:15:04.400
+dis.storage.create, e aí o create recebe um BlobInfo, um content e possíveis options, então vamos ter que criar esse BlobInfo,
+
+98
+00:15:04.400 --> 00:15:24.400
+BlobInfo.newBuilder, dis.bucket, name, e aí setContentType, a gente tem aqui no nosso resource, setCheckSum, CRFromRex, por enquanto vamos deixar
+
+99
+00:15:24.400 --> 00:15:37.400
+esse string vazia porque a gente ainda não tem o CheckSum, isso aqui é CheckSum, e aí a gente vai incluir na próxima aula no refactor do resource, e a gente vem aqui e muda também.
+
+100
+00:15:37.400 --> 00:16:04.400
+Então, BlobInfo, BlobInfo.resource.content. Perfeito. Bom, é isso, a gente criou esses dois caras, como essa aula já ficou extensa, porque a gente acabou criando as duas implementações
+
+101
+00:16:04.400 --> 00:16:20.400
+aqui, nas próximas, aqui a gente tem que mudar também, nas próximas aulas a gente vai fazer os testes, aqui é optional, a gente mudou a interface, e aqui é optionalOfNullable.
+
+102
+00:16:20.400 --> 00:16:41.400
+Nas próximas aulas a gente vai refatorar o resource para ele ficar mais coeso como sendo apenas um resource, que representa um conteúdo em memória, e vamos também criar os testes para essas duas classes, facades, e depois também criar o Gateway, implementar, utilizar esse cara.
+
+103
+00:16:41.400 --> 00:16:47.400
+Mas, por hora é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

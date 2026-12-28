@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e bem-vindos a mais um módulo, né?
+
+2
+00:00:07.000 --> 00:00:13.000
+Este módulo é um módulo muito especial, eu estava aguardando um bom tempo para gravar ele
+
+3
+00:00:13.000 --> 00:00:18.000
+e neste módulo a gente vai falar sobre a persistência da nossa aplicação.
+
+4
+00:00:18.000 --> 00:00:23.000
+Só que a persistência a gente vai fazer num jeito diferente, vou mostrar uma outra abordagem pra vocês
+
+5
+00:00:23.000 --> 00:00:29.000
+que é uma abordagem que faz muito sentido quando a gente fala de micro-serviços, enxutos, né?
+
+6
+00:00:29.000 --> 00:00:37.000
+Porque no primeiro módulo, quando a gente fez o admin, eu mostrei pra vocês como utilizar o data.jpa
+
+7
+00:00:37.000 --> 00:00:45.000
+Tinha bastante relacionamento, tinha um pouco do uso do ORM e fazia bastante sentido
+
+8
+00:00:45.000 --> 00:00:50.000
+Neste aqui, no subscription service, a gente não tem relacionamento, ele é bem mais enxuto
+
+9
+00:00:50.000 --> 00:00:55.000
+Até pode ter relacionamento, mas no fim a gente não precisa mais mapeá-los
+
+10
+00:00:56.000 --> 00:01:03.000
+Por isso a gente também não precisa de um ORM ou do JPA, a especificação para ORMs em Java
+
+11
+00:01:03.000 --> 00:01:14.000
+Então por isso a gente vai utilizar o Spring Data JDBC, que é uma fina camada em cima da API JDBC do Java
+
+12
+00:01:14.000 --> 00:01:21.000
+Que é uma API só focada em especificar como deve ser a conectividade com o banco de dados
+
+13
+00:01:21.000 --> 00:01:27.000
+As SQL statements em si é bem mais puro, bem mais enxuto
+
+14
+00:01:27.000 --> 00:01:32.000
+Inclusive tem um novo client que a gente vai utilizar do Spring, que é o JDBC Client
+
+15
+00:01:32.000 --> 00:01:42.000
+Que ele facilitou ainda mais o uso do JDBC para os micro-serviços que não precisam deste canhão do ORM
+
+16
+00:01:42.000 --> 00:01:49.000
+Então, bora lá né? Chega de papo, o que a gente vai fazer aqui nessa aula?
+
+17
+00:01:49.000 --> 00:01:56.000
+A gente vai começar a brincadeira, então primeiro vamos ver o build.gradle aqui
+
+18
+00:01:56.000 --> 00:02:04.000
+E a gente vai adicionar o Spring Boot Starter Data JDBC
+
+19
+00:02:04.000 --> 00:02:10.000
+E junto dele a gente precisa trazer mais pessoas
+
+20
+00:02:10.000 --> 00:02:20.000
+Então vamos trazer aqui o Maven, H2, então vamos trazer esse cara
+
+21
+00:02:23.000 --> 00:02:28.000
+Show de bola, como teste implementation mesmo
+
+22
+00:02:28.000 --> 00:02:39.000
+E aí sem especificar a versão que o próprio Spring traz para a gente
+
+23
+00:02:39.000 --> 00:02:46.000
+MySQL Connector J, que é a versão mais recente
+
+24
+00:02:49.000 --> 00:02:54.000
+Deixa eu trazer isso aqui, sem comments please
+
+25
+00:02:55.000 --> 00:03:03.000
+Vamos trazer esse cara, sem versão também, o Spring vai trazer para a gente
+
+26
+00:03:03.000 --> 00:03:12.000
+E teste implementation H2, JDBC, deixa eu ver, acho que é só isso que a gente precisa
+
+27
+00:03:12.000 --> 00:03:18.000
+Acho que já é suficiente, então eu vou dar um sync ali
+
+28
+00:03:19.000 --> 00:03:27.000
+Esperar syncar, beleza, syncado, se a gente for tentar por exemplo subir a aplicação
+
+29
+00:03:27.000 --> 00:03:33.000
+Provavelmente ele vai reclamar porque não temos configuração, se é que eu tirei a configuração
+
+30
+00:03:33.000 --> 00:03:40.000
+Deixa eu ver se eu tirei a configuração, é, tirei a configuração, então ele vai reclamar que não tem configuração de banco de dados
+
+31
+00:03:40.000 --> 00:03:46.000
+Então já está importando com sucesso a configuração
+
+32
+00:03:46.000 --> 00:03:51.000
+O que a gente vai fazer agora é trazer a mesma configuração que a gente tinha por exemplo no admin
+
+33
+00:03:51.000 --> 00:03:58.000
+Eu vou abrir aqui o admin com uma new window, recomendo que vocês façam o mesmo
+
+34
+00:03:58.000 --> 00:04:08.000
+E aí eu vou lá nos nossos resources, dentro do teste integration e vou trazer essa configuração aqui
+
+35
+00:04:08.000 --> 00:04:17.000
+Vou trazer isso aqui tudo, vai ter que trazer tudo mesmo, tudo para a nossa configuração aqui
+
+36
+00:04:17.000 --> 00:04:24.000
+Vou tirar só essa do Rabbit, não faz sentido para a gente, vou trazer aqui também
+
+37
+00:04:24.000 --> 00:04:29.000
+Então agora nos nossos testes a gente já tem a configuração
+
+38
+00:04:29.000 --> 00:04:35.000
+No sandbox vamos fazer a mesma coisa aqui, vou trazer essas configurações do MySQL
+
+39
+00:04:35.000 --> 00:04:45.000
+Então vai ficar aqui, o esquema na verdade é subscription
+
+40
+00:04:45.000 --> 00:05:00.000
+Beleza, possivelmente a gente vai precisar desse cara aqui no prod, mas no prod a gente pega das variáveis de ambiente mesmo
+
+41
+00:05:00.000 --> 00:05:08.000
+E deixa eu só ver se no prod a gente criou, por esquema a gente considera sempre o mesmo
+
+42
+00:05:08.000 --> 00:05:13.000
+Pro do development a gente pode colocar a mesma coisa aqui
+
+43
+00:05:13.000 --> 00:05:18.000
+Root, subscription, development, mesma coisa
+
+44
+00:05:18.000 --> 00:05:23.000
+Podemos deixar também com as variáveis de ambiente, não faz diferença
+
+45
+00:05:23.000 --> 00:05:31.000
+E pro do application a gente precisa trazer ali a configuração do MySQL e do Ricari também
+
+46
+00:05:31.000 --> 00:05:37.000
+DataSource como um todo aqui, tem até do JPA aqui, vamos trazer tudo
+
+47
+00:05:37.000 --> 00:05:41.000
+A gente já viu isso aqui na outra aula, então a gente traz tudo
+
+48
+00:05:42.000 --> 00:05:45.000
+Então aqui, deixa eu ver se colo certinho
+
+49
+00:05:45.000 --> 00:05:56.000
+DataSource, JPA, show de bola, siga o esquema, username, show de bola
+
+50
+00:05:56.000 --> 00:05:59.000
+Quando a gente está, deixa eu ver as configurações que a gente tem aqui
+
+51
+00:05:59.000 --> 00:06:04.000
+Environment variable, estamos sem nenhuma environment variable
+
+52
+00:06:04.000 --> 00:06:17.000
+Or.envfiles, que interessante, agora ele é de .envfiles também, eu acho que ele não lia antes
+
+53
+00:06:17.000 --> 00:06:30.000
+Vamos fazer um teste, vou criar aqui um .env.local, ele é ignorado no nosso git, até o .env também é
+
+54
+00:06:31.000 --> 00:06:37.000
+E aí se a gente colocar aqui, deixa eu ver quais eram as variáveis de ambiente que a gente utilizava aqui
+
+55
+00:06:39.000 --> 00:06:47.000
+Colocar essas mesmas aqui, tirar só essas aqui que não fazem sentido pra cá
+
+56
+00:06:48.000 --> 00:06:55.000
+Essas outras até podemos deixar, então MySQL, não MySQL não, porque a gente está rodando fora
+
+57
+00:06:55.000 --> 00:07:03.000
+.localhost, .keycloak, .internal, beleza
+
+58
+00:07:05.000 --> 00:07:08.000
+Ah, falta esse cara aqui também né
+
+59
+00:07:09.000 --> 00:07:29.000
+id e secret, cadê, .env.local, .keycloak, id, a, e o secret, b, não tem problema
+
+60
+00:07:29.000 --> 00:07:35.000
+Beleza, vamos rodar a nossa aplicação pra ver o que acontece, ela vai rodar com o profile sandbox
+
+61
+00:07:35.000 --> 00:07:43.000
+Ele vai tentar, mas não vai conseguir, porque de fato o MySQL não está de pé
+
+62
+00:07:44.000 --> 00:07:47.000
+Mas deixa eu só ver se ele tentou conectar na URL certa
+
+63
+00:07:49.000 --> 00:07:52.000
+Cadê, qual URL você tentou conectar meu querido
+
+64
+00:07:54.000 --> 00:07:56.000
+Conexão recusada
+
+65
+00:07:57.000 --> 00:08:00.000
+Server, server
+
+66
+00:08:02.000 --> 00:08:06.000
+Ele não está logando aqui qual lugar ele tentou se conectar
+
+67
+00:08:14.000 --> 00:08:17.000
+Enfim, não tem problema, não seria porque eu to gastando tempo aqui
+
+68
+00:08:17.000 --> 00:08:24.000
+O que a gente vai fazer, a gente já tem uma instância do MySQL rodando
+
+69
+00:08:25.000 --> 00:08:33.000
+Deixa eu ver, catálogo, admin, MySQL, a gente tem o admin do MySQL aqui
+
+70
+00:08:34.000 --> 00:08:38.000
+A gente pode utilizar ele, não tem problema nenhum
+
+71
+00:08:41.000 --> 00:08:43.000
+Vou rodar ele
+
+72
+00:08:43.000 --> 00:08:45.000
+Opa
+
+73
+00:08:53.000 --> 00:08:56.000
+Admin, MySQL
+
+74
+00:08:56.000 --> 00:08:58.000
+Admin, MySQL
+
+75
+00:09:10.000 --> 00:09:12.000
+Bom, já está rodando
+
+76
+00:09:13.000 --> 00:09:17.000
+Vamos ver se agora ele consegue se conectar, mesmo não tendo o schema
+
+77
+00:09:18.000 --> 00:09:20.000
+Opa
+
+78
+00:09:21.000 --> 00:09:24.000
+Show de bola
+
+79
+00:09:24.000 --> 00:09:28.000
+Então agora ele está reclamando que de fato não tem o banco de dados subscription
+
+80
+00:09:28.000 --> 00:09:31.000
+Então a gente pode criar
+
+81
+00:09:33.000 --> 00:09:38.000
+Vamos lá, deixa eu abrir o meu datagrip
+
+82
+00:09:38.000 --> 00:09:40.000
+Beleza, estou com o meu datagrip aqui
+
+83
+00:09:40.000 --> 00:09:45.000
+Então o que eu vou fazer é dar um new aqui
+
+84
+00:09:45.000 --> 00:09:48.000
+New data source, MySQL
+
+85
+00:09:48.000 --> 00:09:50.000
+Oh, data source não
+
+86
+00:09:50.000 --> 00:09:55.000
+New schema subscription, ok
+
+87
+00:09:56.000 --> 00:09:59.000
+E ele já criou aqui o schema para mim
+
+88
+00:09:59.000 --> 00:10:04.000
+E como a gente não tem tabela nenhuma, não tem informação nenhuma, nem rota P.A.
+
+89
+00:10:04.000 --> 00:10:08.000
+Está tudo bem, ele não vai tentar executar nenhum comando
+
+90
+00:10:09.000 --> 00:10:12.000
+Deixa eu só ver o que quebrou aqui
+
+91
+00:10:12.000 --> 00:10:21.000
+Ah tá, quebrou a conexão com o nosso querido KeyCloak
+
+92
+00:10:21.000 --> 00:10:27.000
+Porque de fato eu coloquei uma informação qualquer ali de
+
+93
+00:10:34.000 --> 00:10:37.000
+Credentials, mas aí eu posso pegar aqui rapidinho
+
+94
+00:10:37.000 --> 00:10:39.000
+A gente até precisa de um novo, inclusive
+
+95
+00:10:39.000 --> 00:10:43.000
+Vou criar um client, client é de FC3
+
+96
+00:10:43.000 --> 00:10:47.000
+SubscriptionService
+
+97
+00:10:48.000 --> 00:10:56.000
+Nome FC3, CodeFlix, SubscriptionService
+
+98
+00:10:58.000 --> 00:11:01.000
+Next, ClientAuthentication
+
+99
+00:11:01.000 --> 00:11:04.000
+Podemos habilitar o ServiceAccountRoles
+
+100
+00:11:05.000 --> 00:11:09.000
+Authorization for Neighbor, Authorization for Client
+
+101
+00:11:09.000 --> 00:11:12.000
+Agora não lembro se a gente precisa desse cara
+
+102
+00:11:12.000 --> 00:11:15.000
+Acho que não precisa
+
+103
+00:11:15.000 --> 00:11:19.000
+E aí, vou exibir aqui mesmo
+
+104
+00:11:19.000 --> 00:11:25.000
+E vamos colocar lá no nosso env.local como secret
+
+105
+00:11:25.000 --> 00:11:29.000
+E o nosso client
+
+106
+00:11:29.000 --> 00:11:31.000
+Opa, não copiou
+
+107
+00:11:31.000 --> 00:11:33.000
+Agora sim, então vamos lá
+
+108
+00:11:33.000 --> 00:11:36.000
+Vamos rodar a nossa querida aplicação
+
+109
+00:11:36.000 --> 00:11:39.000
+E agora ela não vai funcionar de novo
+
+110
+00:11:39.000 --> 00:11:41.000
+Eita
+
+111
+00:11:46.000 --> 00:11:49.000
+Ele não deixou
+
+112
+00:11:49.000 --> 00:11:52.000
+Deixa eu só ver se está pegando a propriedade correta
+
+113
+00:11:52.000 --> 00:11:55.000
+Porque lá a gente tem valores padrão
+
+114
+00:11:55.000 --> 00:11:58.000
+Às vezes ele não está pegando
+
+115
+00:11:58.000 --> 00:12:00.000
+É, era o que eu temia
+
+116
+00:12:00.000 --> 00:12:03.000
+Eu acho que ele não está pegando
+
+117
+00:12:03.000 --> 00:12:06.000
+Não, peraí, Properties
+
+118
+00:12:08.000 --> 00:12:10.000
+ClientID e ClientSecret
+
+119
+00:12:10.000 --> 00:12:14.000
+Ele não está fazendo a interpolação correta do .env
+
+120
+00:12:14.000 --> 00:12:18.000
+E se eu mudar para só .env? Vamos ver se vai
+
+121
+00:12:19.000 --> 00:12:23.000
+Ah, talvez eu tenha que colocar aqui dentro de Infrastructure, vamos ver
+
+122
+00:12:24.000 --> 00:12:28.000
+Eu não sei da onde que a ideia é, não, não está indo
+
+123
+00:12:28.000 --> 00:12:32.000
+Vamos ver se colocar dentro de Infrastructure
+
+124
+00:12:32.000 --> 00:12:36.000
+Não, mas é estranho porque o Gradle está ali fora
+
+125
+00:12:38.000 --> 00:12:40.000
+Peraí, ó
+
+126
+00:12:44.000 --> 00:12:46.000
+Vamos só fazer o teste, o que é aqui?
+
+127
+00:12:46.000 --> 00:12:48.000
+Environment
+
+128
+00:12:49.000 --> 00:12:52.000
+Or.env.file
+
+129
+00:12:52.000 --> 00:12:56.000
+Talvez eu só devo usar o FC3 Java
+
+130
+00:12:56.000 --> 00:12:58.000
+Colocar o .env aqui
+
+131
+00:13:06.000 --> 00:13:09.000
+Ah não, ele não está pegando corretamente
+
+132
+00:13:11.000 --> 00:13:14.000
+Tá bom, então vamos fazer o seguinte
+
+133
+00:13:15.000 --> 00:13:19.000
+Eu vou colocar só esses dois aqui
+
+134
+00:13:22.000 --> 00:13:24.000
+Boa
+
+135
+00:13:24.000 --> 00:13:28.000
+Mas não sei porque ele não pegou o meu .env, deveria pegar, né?
+
+136
+00:13:28.000 --> 00:13:31.000
+Mas agora vai, ó
+
+137
+00:13:31.000 --> 00:13:34.000
+Diz que colocou o que Properties, agora ele
+
+138
+00:13:34.000 --> 00:13:38.000
+Sobrescreveu, beleza, então
+
+139
+00:13:38.000 --> 00:13:40.000
+É isso para essa primeira aula, né?
+
+140
+00:13:40.000 --> 00:13:43.000
+Na verdade, colocamos a integração com o banco de dados
+
+141
+00:13:43.000 --> 00:13:45.000
+E só o .env.
+
+142
+00:13:45.000 --> 00:13:47.000
+Beleza, então
+
+143
+00:13:47.000 --> 00:13:49.000
+É isso para essa primeira aula, né?
+
+144
+00:13:49.000 --> 00:13:52.000
+Na verdade, colocamos a integração com o banco de dados
+
+145
+00:13:52.000 --> 00:13:55.000
+Expliquei a diferença do JPA para o JDBC
+
+146
+00:13:55.000 --> 00:13:58.000
+E agora a gente vai começar a brincar
+
+147
+00:14:00.000 --> 00:14:03.000
+Com os nossos gateways JDBC
+
+148
+00:14:03.000 --> 00:14:06.000
+Então é isso, vejo vocês na próxima aula
+

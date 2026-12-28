@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.960
+Bom pessoal, agora que nós já temos essa pegada toda funcionando, nós temos que dar
+
+2
+00:00:08.960 --> 00:00:12.980
+mais um avanço em toda essa história, que no final das contas, deixa eu até fechar
+
+3
+00:00:12.980 --> 00:00:18.320
+todos os arquivos aqui, para deixar tudo mais simples aqui para a gente poder visualizar,
+
+4
+00:00:18.320 --> 00:00:26.840
+que é o seguinte, quando nós executarmos a criação do nosso evento, o que que o nosso
+
+5
+00:00:26.840 --> 00:00:33.320
+evento acontecer, o evento de uma nova transação, que é o transaction created, a gente vai
+
+6
+00:00:33.320 --> 00:00:39.440
+criar um handler, e esse handler ele vai ser o camarada que vai mandar uma mensagem, adivinha
+
+7
+00:00:39.440 --> 00:00:40.440
+para quem?
+
+8
+00:00:40.440 --> 00:00:45.280
+Para o Apache Kafka, é isso mesmo, então para isso, o que que a gente vai precisar
+
+9
+00:00:45.280 --> 00:00:46.280
+fazer?
+
+10
+00:00:46.280 --> 00:00:53.920
+A gente vai precisar rodar a nossa aplicação em Go dentro de um container que tenha o Go
+
+11
+00:00:53.920 --> 00:01:01.480
+obviamente, e também a librdkafka, que vai ser responsável para conseguir falar com
+
+12
+00:01:01.480 --> 00:01:08.000
+o Kafka internamente, lembrando que a lib que a gente vai usar da Confluent, ela exige
+
+13
+00:01:08.000 --> 00:01:15.040
+isso, existem outras bibliotecas que você não necessariamente precisa ter o librdkafka,
+
+14
+00:01:15.040 --> 00:01:20.000
+ela não depende, ela foi 100% utilizada o Go, beleza?
+
+15
+00:01:20.000 --> 00:01:21.000
+Então o que que eu vou fazer?
+
+16
+00:01:21.080 --> 00:01:25.480
+Para que a gente possa fazer isso, eu vou criar um docker file aqui para gente, e nesse
+
+17
+00:01:25.480 --> 00:01:36.560
+docker file eu vou fazer o seguinte, from golang 2.1.20, por exemplo, e agora dentro,
+
+18
+00:01:36.560 --> 00:01:40.040
+não é sbuilder, não vou usar nada, e agora o que que eu vou fazer?
+
+19
+00:01:40.040 --> 00:01:49.120
+Eu vou fazer o seguinte, workdir barra app, barra app só tá bom aqui para gente, e agora
+
+20
+00:01:49.240 --> 00:02:05.800
+eu vou dar um run aqui, apt-get update, e apt-get install menos y, e agora eu vou colocar
+
+21
+00:02:05.800 --> 00:02:12.160
+aqui a nossa librdkafka, essa lib aqui é o que o Go vai precisar para poder falar com
+
+22
+00:02:12.160 --> 00:02:13.920
+o Kafka, legal?
+
+23
+00:02:13.920 --> 00:02:23.380
+E agora depois disso eu vou dar um cmd e eu vou colocar um tail menos f barra dev barra
+
+24
+00:02:23.380 --> 00:02:25.520
+nu, o que que isso significa?
+
+25
+00:02:25.520 --> 00:02:31.400
+Significa que eu tô prendendo o meu container num processo que não vai fazer nada, mas
+
+26
+00:02:31.400 --> 00:02:36.520
+para o nosso container ficar de pé, basicamente é isso que a gente vai fazer, galera.
+
+27
+00:02:36.520 --> 00:02:39.640
+Então como que a gente resolve esse ponto agora aqui?
+
+28
+00:02:39.640 --> 00:02:46.360
+Eu vou criar aqui no nosso docker compose, onde a gente já tem o nosso mysql, eu vou
+
+29
+00:02:46.360 --> 00:02:50.920
+colocar aqui, eu vou chamar esse cara aqui, gol app, legal?
+
+30
+00:02:50.920 --> 00:03:00.040
+E nesse gol app eu vou colocar o seguinte, eu não vou precisar colocar uma imagem, eu
+
+31
+00:03:00.040 --> 00:03:05.680
+vou colocar simplesmente build ponto, porque daí ele vai utilizar o docker file que a
+
+32
+00:03:05.680 --> 00:03:08.680
+gente tem aqui, legal?
+
+33
+00:03:08.720 --> 00:03:13.440
+Outra coisa que eu vou precisar fazer aqui é acertar os volumes, então eu vou colocar
+
+34
+00:03:13.440 --> 00:03:21.040
+aqui volumes, aqui pra mim, e eu vou falar que esse volume ele vai utilizar ponto, dois
+
+35
+00:03:21.040 --> 00:03:27.680
+pontos barra app, ou seja, ele vai compartilhar o volume do meu computador com a pasta barra
+
+36
+00:03:27.680 --> 00:03:32.240
+app que a gente criou aqui, beleza?
+
+37
+00:03:32.240 --> 00:03:34.720
+O que mais que a gente precisa fazer?
+
+38
+00:03:34.720 --> 00:03:35.720
+Porta, né?
+
+39
+00:03:35.720 --> 00:03:42.240
+A gente precisa trabalhar com as portas e a gente trabalha com a porta 8080 aqui na
+
+40
+00:03:42.240 --> 00:03:47.560
+nossa aplicação, então toda vez que eu acessar a porta 8080 eu vou conseguir acessar
+
+41
+00:03:47.560 --> 00:03:50.080
+de dentro do container, beleza?
+
+42
+00:03:50.080 --> 00:03:55.920
+Então esse aqui é o nosso primeiro passo, vamos rodar esse camarada aqui para ver como
+
+43
+00:03:55.920 --> 00:03:57.880
+é que fica, tá?
+
+44
+00:03:57.880 --> 00:04:09.240
+Eu vou dar um docker compose app, e ele vai dar um build agora aqui nesse meu docker file
+
+45
+00:04:09.240 --> 00:04:14.160
+pra gente acessar, ele tá fazendo o build pela primeira vez, e maravilha, se eu der
+
+46
+00:04:14.160 --> 00:04:20.680
+agora um docker compose ps, tá rodando aqui a minha aplicação, então o que eu vou fazer?
+
+47
+00:04:20.680 --> 00:04:29.040
+Eu vou dar um docker compose exec app bash, opa, é go app, né?
+
+48
+00:04:29.040 --> 00:04:35.600
+Go app bash, e prontinho meu povo, tô dentro aqui do container com todos os meus arquivos,
+
+49
+00:04:35.600 --> 00:04:41.320
+tudo bonitão, e tudo que a gente executar aqui a gente vai conseguir rodar com o Kafka.
+
+50
+00:04:41.320 --> 00:04:42.600
+Porém, o que que acontece?
+
+51
+00:04:42.600 --> 00:04:45.000
+A gente precisa subir o Kafka, tá?
+
+52
+00:04:45.000 --> 00:04:50.280
+E como que o Kafka sobe no final das contas?
+
+53
+00:04:50.280 --> 00:04:58.240
+A gente precisa do zookeeper, que é um camarada que é o serviço de descoberta e orquestração
+
+54
+00:04:58.240 --> 00:05:02.320
+dos clusters Kafka, e o Kafka rodando aqui pra gente.
+
+55
+00:05:02.320 --> 00:05:07.160
+Então eu tenho esse cara aqui numa colinha, isso mesmo galera, eu vou copiar esse cara
+
+56
+00:05:07.160 --> 00:05:14.800
+aqui pra gente poder colocar, depois você pega aí no repositório.
+
+57
+00:05:14.800 --> 00:05:18.080
+O que que esse cara faz aqui no final das contas?
+
+58
+00:05:18.080 --> 00:05:22.200
+Opa, ele colocou o zookeeper dentro do MySQL, né?
+
+59
+00:05:22.200 --> 00:05:23.720
+Então o que que esse cara faz?
+
+60
+00:05:23.720 --> 00:05:31.280
+A gente sobe o zookeeper e a gente sobe o Kafka aqui pra gente, e depois a gente consegue
+
+61
+00:05:31.280 --> 00:05:32.640
+acessar o Kafka.
+
+62
+00:05:32.640 --> 00:05:35.240
+Novamente, como é que eu vou fazer?
+
+63
+00:05:35.240 --> 00:05:44.960
+Eu vou docker compose app-d para eu poder subir o Kafka aqui pra gente, legal?
+
+64
+00:05:44.960 --> 00:05:54.440
+Ele tá dando uma, vamos ver se ele subiu, docker compose ps, e o Kafka tá rodando aqui
+
+65
+00:05:54.440 --> 00:05:56.720
+pra gente, né?
+
+66
+00:05:56.720 --> 00:06:01.880
+Show de bola, então o Kafka subiu, então eu tô feliz da vida que estamos com o nosso
+
+67
+00:06:01.880 --> 00:06:08.840
+ambiente setado pra gente poder utilizar o Kafka para que nós possamos mandar as mensagens
+
+68
+00:06:08.840 --> 00:06:13.720
+quando alguma coisa acontecer, quando o evento, vamos começar pelo evento de criar uma nova
+
+69
+00:06:13.760 --> 00:06:14.760
+transação.
+
+70
+00:06:14.760 --> 00:06:15.760
+Beleza?
+
+71
+00:06:15.760 --> 00:06:17.640
+Então vamos nessa até o nosso próximo vídeo.
+

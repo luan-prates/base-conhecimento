@@ -1,0 +1,502 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.100
+Olá pessoal, tudo bem? Agora que você aí já está craque e nós conseguimos botar
+
+2
+00:00:06.100 --> 00:00:10.820
+essa parada para funcionar, a gente está trabalhando com o StatefulSet, nosso MySQL
+
+3
+00:00:10.820 --> 00:00:18.760
+está funcionando, nós temos um probleminha. Seguinte, eu tenho diversos pods, mas vamos
+
+4
+00:00:18.760 --> 00:00:29.340
+imaginar que, vamos voltar aqui na nossa apresentação, esse cara aqui, esse nosso master aqui, ele
+
+5
+00:00:29.340 --> 00:00:40.140
+é o cara que vai gravar informações, ou seja, o write vai todo para esse cara, vamos
+
+6
+00:00:40.140 --> 00:00:48.580
+imaginar, ok? Esse cara é um cara de write e esses caras aqui é só de leitura. O problema
+
+7
+00:00:48.580 --> 00:00:54.700
+é que a gente sabe que se, quando nós estamos trabalhando com o Kubernetes e a gente coloca
+
+8
+00:00:54.700 --> 00:01:02.780
+um service no meio, vamos imaginar que a gente tem aqui um service, o service, o que
+
+9
+00:01:02.780 --> 00:01:08.980
+que ele faz? Ele faz o load balancing, então vamos imaginar que eu vou criar aqui algo
+
+10
+00:01:08.980 --> 00:01:29.300
+que eu chamo aqui de MySQLService, cor bem insana né? MySQLService que a gente tem aqui.
+
+11
+00:01:29.300 --> 00:01:34.860
+Vamos imaginar que esse cara aqui é o nosso load balancer, então todo mundo que manda
+
+12
+00:01:34.860 --> 00:01:38.940
+uma requisição, uma hora ele manda para esse, uma hora ele manda para esse, uma hora
+
+13
+00:01:38.940 --> 00:01:43.220
+ele manda para esse, e assim vai, que nem a gente aprendeu. O grande ponto é que quando
+
+14
+00:01:43.220 --> 00:01:47.500
+eu quero gravar, eu quero mandar só para esse, quando eu quero ler, eu quero mandar
+
+15
+00:01:47.500 --> 00:01:53.960
+para os outros, e da forma como esse load balancer aqui funciona, não vai resolver
+
+16
+00:01:53.960 --> 00:02:00.400
+esse meu problema. Então, na realidade, o que eu precisaria? Eu precisaria de um serviço
+
+17
+00:02:00.400 --> 00:02:10.720
+desse para cada pódio e-mail. Por quê? Porque quando eu quiser, por exemplo, gravar, por
+
+18
+00:02:10.720 --> 00:02:17.640
+exemplo, alguma coisa, eu vou mandar no service MySQL zero. Quando eu quiser ler, eu vou
+
+19
+00:02:17.640 --> 00:02:24.400
+mandar do 1 para frente, por exemplo. Ok? Como que eu consigo fazer isso? Então, uma
+
+20
+00:02:24.400 --> 00:02:29.000
+forma de a gente fazer isso utilizando o Kubernetes é trabalhando com algo que a gente chama
+
+21
+00:02:29.000 --> 00:02:37.720
+de Headless Server. O que um Headless Service faz? O Headless Service, basicamente, é um
+
+22
+00:02:37.720 --> 00:02:46.480
+serviço que é criado, a gente força ele não ter um IP interno dentro da aplicação,
+
+23
+00:02:46.480 --> 00:02:52.840
+e ele, basicamente, é apenas um apontamento de DNS. Então, significa que quando eu crio
+
+24
+00:02:52.840 --> 00:02:59.960
+um Headless Server, mandando MySQL Service Master, ele vai apontar para aquele meu pod
+
+25
+00:02:59.960 --> 00:03:10.840
+master. MySQL H, de Headless, Slave1, ele vai apontar para o Slave1. Não tem um IP feito
+
+26
+00:03:10.840 --> 00:03:19.080
+nesse cara. Ele, simplesmente, é um apontamento de DNS que o Kubernetes faz internamente.
+
+27
+00:03:19.080 --> 00:03:24.800
+A gente precisa fazer isso para que nós possamos ter essa flexibilidade de conseguir
+
+28
+00:03:24.800 --> 00:03:29.520
+escolher para qual pod a gente quer cair, porque a gente sabe que cada pod tem uma função
+
+29
+00:03:29.520 --> 00:03:36.200
+diferente dentro do nosso processo, porque esses caras são StatefulSet. Como que a gente
+
+30
+00:03:36.200 --> 00:03:40.480
+consegue fazer isso? Galera, é mais fácil do que você imagina. Acho que o mais importante
+
+31
+00:03:40.480 --> 00:03:45.720
+aqui é, realmente, você conseguir entender esse conceito. Então, ao invés de eu ter
+
+32
+00:03:45.720 --> 00:03:51.120
+uma barreira aqui, que fica balanceando toda essa carga, eu vou ter aqui, no final das
+
+33
+00:03:51.120 --> 00:04:10.480
+contas, um serviço aqui. Eu vou ter um serviço aqui, eu vou ter um serviço aqui, eu vou
+
+34
+00:04:10.480 --> 00:04:16.360
+ter um serviço aqui, e toda vez que eu chamar esse serviço, ele aponta para cá. Não vai
+
+35
+00:04:16.360 --> 00:04:20.960
+ser um IP, não vai ser nada. Vai ser uma resolução de nome que eu consigo chegar
+
+36
+00:04:20.960 --> 00:04:28.240
+nesse meu pod, através de um Headless Service. E agora eu vou mostrar para você o quão
+
+37
+00:04:28.240 --> 00:04:34.920
+complexo é fazer isso no Kubernetes. É muito louco, pessoal. O Kubernetes, de forma geral,
+
+38
+00:04:34.920 --> 00:04:40.600
+é complexo. Mas uma coisa que a gente não pode esquecer, é que a grande complexidade que
+
+39
+00:04:40.600 --> 00:04:45.320
+vem através do Kubernetes, é muito mais pelos conceitos, e não necessariamente pela
+
+40
+00:04:45.320 --> 00:04:53.040
+implementação. Eu vou duplicar esse nosso serviço aqui, e eu vou chamar esse serviço de
+
+41
+00:04:53.040 --> 00:05:03.680
+MySQL Service H. Eu estou colocando H na frente, porque é de Headless. Então, eu vou
+
+42
+00:05:03.680 --> 00:05:07.200
+colocar esse cara aqui, eu vou chamar esse cara aqui do nome do meu serviço, eu vou chamar ele de
+
+43
+00:05:07.200 --> 00:05:17.840
+MySQL. Legal? O selector aqui é MySQL, basicamente, aqui para mim. O que eu vou
+
+44
+00:05:17.840 --> 00:05:22.160
+fazer agora aqui, ao invés de ficar colocando type, etc, porque o type padrão é
+
+45
+00:05:22.160 --> 00:05:28.200
+cluster IP, o que eu vou fazer? Eu vou fazer o seguinte, eu vou falar que a
+
+46
+00:05:28.200 --> 00:05:36.720
+porta que ele vai usar, vou até tirar daqui, deixar mais enxuto possível, vou falar que a
+
+47
+00:05:36.720 --> 00:05:44.600
+porta que ele vai usar é a 3306, aqui bonitinha, vou colocar o selector que a
+
+48
+00:05:44.600 --> 00:05:52.200
+gente já tem aqui, que é o appMySQL, e agora vem o nosso segredo.
+
+49
+00:05:52.200 --> 00:05:57.960
+Nosso segredo é o seguinte, eu vou colocar que o cluster IP é igual a None.
+
+50
+00:05:57.960 --> 00:06:02.400
+Quando eu coloco o cluster IP igual a None, o serviço sabe que ele não vai
+
+51
+00:06:02.400 --> 00:06:06.040
+trabalhar com IP para fazer as relações, ele vai fazer com o DNS.
+
+52
+00:06:06.040 --> 00:06:12.680
+Mas aí nesse ponto ele vai falar, como que eu sei, então, quais são todos os
+
+53
+00:06:12.680 --> 00:06:17.200
+pods que eu preciso criar esse tipo de Headless Service. Então ele vai fazer isso
+
+54
+00:06:17.200 --> 00:06:24.320
+através do service name, olha só, nesse meu, deixa eu fechar isso aqui, nesse meu
+
+55
+00:06:24.320 --> 00:06:27.720
+StatefulSet, eu criei algo aqui chamado de
+
+56
+00:06:27.720 --> 00:06:33.680
+service name, se você perceber. Então esse service name aqui do meu StatefulSet,
+
+57
+00:06:33.680 --> 00:06:43.680
+ele tem que ser idêntico ao nome do meu serviço aqui, então o que vai
+
+58
+00:06:43.680 --> 00:06:47.080
+acontecer? O Kubernetes vai falar, olha, eu estou
+
+59
+00:06:47.080 --> 00:06:52.640
+criando um serviço chamado MySQLH, legal? Na hora que eu for criar aqui esse meu
+
+60
+00:06:52.640 --> 00:06:59.520
+StatefulSet, eu sei que existe o MySQLH, e ele é o cluster IP None, então ele vai
+
+61
+00:06:59.520 --> 00:07:04.480
+resolver pra mim tudo isso via DNS, independente da quantidade de réplicas
+
+62
+00:07:04.480 --> 00:07:10.680
+que eu for tendo aqui pra gente. Então é basicamente isso que vai
+
+63
+00:07:10.680 --> 00:07:17.480
+acontecer durante todo esse nosso ponto. Então lembre-se, o service name do
+
+64
+00:07:17.480 --> 00:07:22.040
+StatefulSet tem que bater com o service name do serviço que você está criando
+
+65
+00:07:22.040 --> 00:07:28.360
+pra ele, e o cluster IP tem que ser None. Baseado nisso, você vai conseguir o seu
+
+66
+00:07:28.360 --> 00:07:35.280
+tão sonhado Headless Service. O que eu vou fazer agora aqui, somente pra
+
+67
+00:07:35.280 --> 00:07:46.840
+garantir, eu vou dar um kubectl delete StatefulSetMySQL, maravilha, e agora o que
+
+68
+00:07:46.840 --> 00:07:54.040
+que eu vou fazer? Eu vou dar um kubectl apply-f StatefulSet, deixa eu colocar
+
+69
+00:07:54.040 --> 00:08:04.560
+algumas réplicas aqui, tem réplicas? Vou colocar aqui réplicas 3, 4 réplicas, vai.
+
+70
+00:08:04.560 --> 00:08:20.200
+StatefulSet, e agora aqui eu vou criar o meu MySQLServiceH, que é o Headless.
+
+71
+00:08:20.200 --> 00:08:25.000
+Criei agora aqui esse cara aqui pra mim, legal?
+
+72
+00:08:25.000 --> 00:08:30.880
+Vamos ver na prática o que que isso está gerando pra mim. Vou dar um kubectl get pods,
+
+73
+00:08:30.880 --> 00:08:36.040
+ele criou aqui os meus 4 pods aqui do MySQL, eu parto do princípio que o meu
+
+74
+00:08:36.040 --> 00:08:39.800
+master sempre é o 0, então sempre quando alguém precisar copiar alguma coisa eu
+
+75
+00:08:39.800 --> 00:08:45.880
+falo, vai no 0, porque o 0 é um índice que eu consigo controlar. E agora eu vou
+
+76
+00:08:45.880 --> 00:08:55.800
+dar um kubectl get service, e você vai perceber agora aqui o seguinte, que eu vou
+
+77
+00:08:55.800 --> 00:09:04.680
+chegar naquele ponto que eu tenho o meu MySQLH aqui, cluster IP é none,
+
+78
+00:09:04.680 --> 00:09:11.120
+external, ele está batendo na porta aqui 3386 aqui pra mim.
+
+79
+00:09:11.120 --> 00:09:17.560
+Nossa Wesley, mas é só um MySQLH? Como é que funciona todas essas paradas aqui?
+
+80
+00:09:17.560 --> 00:09:23.800
+Vamos devagar, é isso aqui que eu quero te explicar, uma vez que eu criei esse
+
+81
+00:09:23.880 --> 00:09:31.760
+stateful set, e esses caras estão sendo criados, o service name é o MySQL-H
+
+82
+00:09:31.760 --> 00:09:43.200
+o meu matlabels é FMySQL, aqui o meu matlabels é FMySQL-Port, etc.
+
+83
+00:09:43.200 --> 00:09:50.720
+O que que vai acontecer? Eu preciso agora que quando eu vá trabalhar com esse
+
+84
+00:09:50.720 --> 00:09:57.600
+meu service, ele gere inclusive o service de outros camaradas eventualmente, vou
+
+85
+00:09:57.600 --> 00:10:11.600
+fazer o seguinte, kubectl delete service MySQL-H, vou dar um apply, kubectl get
+
+86
+00:10:12.600 --> 00:10:21.920
+service, e esse cara aqui ele gerou esse headless service agora aqui pra mim.
+
+87
+00:10:21.920 --> 00:10:28.640
+Wesley, é só isso? Como que funciona toda essa história agora aqui com o seu
+
+88
+00:10:28.640 --> 00:10:35.320
+querido headless service? Basicamente o que acontece agora vai ser o
+
+89
+00:10:35.320 --> 00:10:45.040
+seguinte, todas as vezes que eu precisar chamar o meu master ou qualquer coisa
+
+90
+00:10:45.040 --> 00:10:52.160
+desse tipo, eu vou fazer o seguinte, deixa eu tentar deixar mais claro possível
+
+91
+00:10:52.160 --> 00:10:57.440
+aqui pra mim, vamos lá, deixa eu entrar dentro de um pod que vai
+
+92
+00:10:57.440 --> 00:11:10.520
+ficar mais fácil, kubectl get po, kubectl exec-it, menos menos bash, vou dar aqui um
+
+93
+00:11:10.520 --> 00:11:16.520
+ping, ele tem ping? Tem, ping MySQL-H
+
+94
+00:11:18.760 --> 00:11:25.280
+olha só o que está acontecendo, ele está caindo aqui em MySQL-1
+
+95
+00:11:25.440 --> 00:11:34.040
+.MySQL-H, .default e etc, mas olha agora só que eu consigo fazer
+
+96
+00:11:34.040 --> 00:11:43.000
+MySQL-0 .MySQL-H
+
+97
+00:11:45.720 --> 00:11:51.640
+consegue entender o que está acontecendo nesse momento? Eu consigo através
+
+98
+00:11:51.800 --> 00:12:01.800
+desse serviço, baseado no nome, chamar o pod que eu quero, ok? Isso aqui é o mais
+
+99
+00:12:01.800 --> 00:12:07.120
+importante, ok? Então se eu quiser chamar o MySQL-0, está aqui, eu quero chamar o
+
+100
+00:12:07.120 --> 00:12:14.160
+MySQL-3, ele vai chamar o MySQL-3, tá vendo? Se eu quiser chamar o
+
+101
+00:12:14.160 --> 00:12:23.000
+MySQL-4, tem MySQL-4? Não tem o MySQL-4, né? Então agora eu
+
+102
+00:12:23.000 --> 00:12:30.600
+consigo ir aqui de 0, 1, o 2, o 3, posso colocar aqui 1, eu consigo chamar esse
+
+103
+00:12:30.600 --> 00:12:37.320
+camarada aqui, então com esse headless server, basta eu, serve-se, basta eu
+
+104
+00:12:37.320 --> 00:12:47.080
+colocar o cara que eu quero chamar na frente, .MySQL-H e ele vai
+
+105
+00:12:47.080 --> 00:12:54.440
+conseguir me redirecionar exatamente para o pod que eu estava precisando
+
+106
+00:12:54.440 --> 00:12:59.760
+chegar, legal? É muito maneiro você conseguir fazer isso, porque basicamente
+
+107
+00:12:59.760 --> 00:13:07.200
+acabam sendo apontamentos dinâmicos de DNS, então se eu coloco aqui o MySQL-0
+
+108
+00:13:07.680 --> 00:13:15.600
+opa, 10 não, coloquei 10 não, MySQL-0 aqui na frente, olha só, ele vai estar
+
+109
+00:13:15.600 --> 00:13:21.600
+chamando esse nosso camarada aqui, eu tenho client MySQL? MySQL? Não, né?
+
+110
+00:13:21.600 --> 00:13:28.240
+Mas maravilha, basicamente é isso então pessoal, agora para cada pod eu consigo
+
+111
+00:13:28.240 --> 00:13:36.720
+chamar baseado nessa convenção, tá? Basicamente o nome do meu pod, ponto, o
+
+112
+00:13:36.720 --> 00:13:40.960
+nome do meu serviço, ponto, o meu namespace, a gente vai falar de namespace
+
+113
+00:13:40.960 --> 00:13:45.440
+depois, ponto, serve-se, ponto, cluster, ponto, local.
+
+114
+00:13:45.440 --> 00:13:49.520
+Obviamente o Kubernetes deixa você fazer uma resolução mais simples para você
+
+115
+00:13:49.520 --> 00:13:54.080
+não precisar ficar passando todo o seu caminho, a não ser que você tenha um
+
+116
+00:13:54.080 --> 00:13:58.920
+namespace diferente ou qualquer coisa desse tipo aqui. Galera, isso quebra um
+
+117
+00:13:58.920 --> 00:14:03.720
+galho gigantesco, porque a partir de agora o que você vai fazer é, preciso
+
+118
+00:14:03.720 --> 00:14:08.600
+falar com o master, é MySQL-0, eu sei que o MySQL-0 é sempre o master, acima
+
+119
+00:14:08.600 --> 00:14:15.200
+disso eu sei que eu vou conseguir falar com os outros caras aqui, tá? Então essa
+
+120
+00:14:15.200 --> 00:14:21.320
+ideia de você conseguir trabalhar com stateful set e headless server sempre vai
+
+121
+00:14:21.320 --> 00:14:27.360
+nos ajudar bastante. Maravilha? Espero que você tenha entendido, eu sei que pode
+
+122
+00:14:27.360 --> 00:14:31.880
+parecer um pouco tricky, um pouco confuso, mas eu espero que você tenha
+
+123
+00:14:31.880 --> 00:14:37.280
+entendido. Faça e refaça, brinque, lembre-se, o grande segredo mesmo é o
+
+124
+00:14:37.280 --> 00:14:46.360
+nome do serviço ser o mesmo nome do service name que está setado aqui no
+
+125
+00:14:46.360 --> 00:14:53.880
+nosso stateful set. Um grande abraço pra você e até o nosso próximo vídeo.
+

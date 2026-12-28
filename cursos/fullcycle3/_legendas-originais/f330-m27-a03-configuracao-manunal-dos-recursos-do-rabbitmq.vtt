@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.300
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje, como eu falei,
+
+2
+00:00:06.300 --> 00:00:13.620
+a gente vai fazer a configuração manual do RabbitMQ. E aí na próxima aula eu vou ensinar
+
+3
+00:00:13.620 --> 00:00:22.660
+pra vocês a como fazer a configuração através do admin do RabbitMQ do Spring, uma configuração
+
+4
+00:00:22.660 --> 00:00:28.060
+programática. A gente vai declarar os bins e ele vai entender e vai criar a infraestrutura
+
+5
+00:00:28.060 --> 00:00:33.740
+pra gente, assim como funciona também com o banco de dados, quando a gente usa o DDL
+
+6
+00:00:33.740 --> 00:00:40.940
+Create, o Update do Hibernate. Nesse a gente vai aprender a fazer manual, que é importantíssimo
+
+7
+00:00:40.940 --> 00:00:47.340
+também a gente saber fazer manualmente, porque normalmente no nosso ambiente de desenvolvimento
+
+8
+00:00:47.340 --> 00:00:53.780
+local, a parte automatizada que entra em jogo. A gente quer usar a parte automática do Spring
+
+9
+00:00:53.780 --> 00:00:58.420
+pra construir isso, pra ganhar agilidade com o desenvolvimento. Toda vez que vier uma pessoa nova
+
+10
+00:00:58.420 --> 00:01:03.980
+no time, ou toda vez que você perder o seu Rabbit, quando você subir a máquina, ele já configure
+
+11
+00:01:03.980 --> 00:01:09.100
+pra gente o RabbitMQ. Mas nos ambientes produtivos e de homologação, por exemplo, nos ambientes
+
+12
+00:01:09.100 --> 00:01:15.220
+cloud mesmo, finais, não é através do Spring que a gente quer fazer. Normalmente será feito
+
+13
+00:01:15.220 --> 00:01:23.020
+manualmente por alguém que cuida do RabbitMQ, ou pelo time de DevOps. Então é importante
+
+14
+00:01:23.020 --> 00:01:32.020
+que você saiba fazer manual. Sem mais delongas, o que a gente vai fazer aqui? Bom, basicamente
+
+15
+00:01:32.020 --> 00:01:38.900
+essa é a estrutura que a gente vai criar. Então vamos criar uma, dentro do nosso broker
+
+16
+00:01:38.900 --> 00:01:46.620
+aqui, dentro do nosso RabbitMQ, a gente vai criar uma Direct Exchange, chamada Video Event.
+
+17
+00:01:46.620 --> 00:01:54.020
+Bom, essa Exchange é pra todos os consumidores usarem pra publicar eventos pertinentes aos
+
+18
+00:01:54.020 --> 00:02:00.860
+vídeos, ao agregado de vídeos. Aí a gente vai ter duas filas, então vamos ter a fila
+
+19
+00:02:00.860 --> 00:02:11.540
+de VideoCreatedKiwi e a fila de VideoEncodedKiwi, e cada uma dessas filas vão ter um binding
+
+20
+00:02:11.540 --> 00:02:21.740
+através de uma binding que vai ligar a nossa Exchange. Então, a primeira fila, VideoCreated,
+
+21
+00:02:21.740 --> 00:02:29.060
+a primeira Kiwi VideoCreated, ela vai ter uma binding através da Routing Key chamada VideoCreated,
+
+22
+00:02:29.060 --> 00:02:34.020
+e a segunda Kiwi, que é a VideoEncodedKiwi, vai ter uma binding com a Exchange de Video
+
+23
+00:02:34.020 --> 00:02:40.380
+Events através da Routing Key VideoEncoded. E aí o nosso microserviço, na hora que ele
+
+24
+00:02:40.380 --> 00:02:47.940
+vai publicar uma mensagem para um destinatário, ele fala, bom, eu quero publicar para essa
+
+25
+00:02:47.940 --> 00:02:59.260
+Exchange Video Events com a Routing Key VideoCreated, e ele vai ser redirecionado a VideoCreatedKiwi.
+
+26
+00:02:59.260 --> 00:03:03.300
+O outro microserviço, por exemplo, de Encoded, depois que ele finalizar o Encoded, ele vai
+
+27
+00:03:03.300 --> 00:03:10.300
+publicar na VideoExchanging com a Routing Key VideoEncoded, e aí vai vir para VideoEncodedKiwi.
+
+28
+00:03:10.300 --> 00:03:18.300
+Que o nosso microserviço vai consumir. Então, beleza, é isso, né? Então, bora para o hands-on.
+
+29
+00:03:18.300 --> 00:03:23.300
+Vamos começar criando a Exchange. Então, aqui a gente vai na linha de Exchange, a gente tem as
+
+30
+00:03:23.300 --> 00:03:34.300
+Exchanges padrões aqui, a gente vai criar uma nova, e a gente vai chamar de Video.Events.
+
+31
+00:03:34.300 --> 00:03:43.300
+E aí, o tipo Direct, Durable, AutoDelete não, e Internal não. Então, Edge.
+
+32
+00:03:43.300 --> 00:03:48.300
+Beleza, agora a gente vai vir aqui em Kiwis, não temos nenhuma, a gente vai criar as duas filas.
+
+33
+00:03:48.300 --> 00:04:01.300
+Então, o tipo clássico mesmo, a gente vai criar a Video.Created.Kiwi, AutoDelete não, Durável sim, beleza.
+
+34
+00:04:01.300 --> 00:04:13.300
+E aí, vamos agora para a próxima, que é Video.Encoded.Kiwi, Durável sim, AutoDelete não, beleza.
+
+35
+00:04:13.300 --> 00:04:19.300
+Agora a gente vai entrar em cada uma dessas filas. É possível fazer aqui através da Exchange também,
+
+36
+00:04:19.300 --> 00:04:26.300
+aqui tem as Bindings que a gente pode adicionar, mas vamos fazer aqui pela própria fila mesmo,
+
+37
+00:04:26.300 --> 00:04:34.300
+ordem fatores não altera o produto, mas vamos aqui, entrei na Video.Created, e ela vai ter uma Exchange,
+
+38
+00:04:34.300 --> 00:04:41.300
+uma Binding, perdão, vamos fechar essas abinhas aqui, aqui tem a abinha de Binding, está vendo?
+
+39
+00:04:41.300 --> 00:04:50.300
+Ele já tem uma que é a Binding Default, a gente vai criar uma nova, a partir da Exchange Video.Events,
+
+40
+00:04:50.300 --> 00:04:59.300
+que é a Exchange, através da Routing Key Video.Created e Binding.
+
+41
+00:04:59.300 --> 00:05:07.300
+Então, neste exato momento, a gente já fez esse, já fez esse, já fez esse e já fizemos este.
+
+42
+00:05:07.300 --> 00:05:19.300
+Agora a gente vai para o próximo, que é ir para a segunda fila de Encoded, aqui no Exchange é Video.Events,
+
+43
+00:05:19.300 --> 00:05:34.300
+e a Routing Key é Video.Encoded, só isso, Video.Encoded, que vai para Video.Encoded.Query.
+
+44
+00:05:34.300 --> 00:05:37.300
+Beleza, Bind criado.
+
+45
+00:05:37.300 --> 00:05:44.300
+Se a gente for lá na Exchange, a gente também consegue entrar na Video.Events, naquele Exchange que a gente criou,
+
+46
+00:05:44.300 --> 00:05:52.300
+se a gente entrar nela e vir até Bindings, a gente vai ver as duas Bindings aqui.
+
+47
+00:05:52.300 --> 00:05:59.300
+Então, neste exato momento, a gente já tem toda essa estrutura aqui criada corretamente.
+
+48
+00:05:59.300 --> 00:06:01.300
+Vamos fazer um teste?
+
+49
+00:06:01.300 --> 00:06:10.300
+Então, se a gente fechar Binding e ir em Publish Message na Exchange, e aí colocar a Routing Key Video.Created,
+
+50
+00:06:10.300 --> 00:06:30.300
+vamos colocar um JSON simples aqui, Video.Underline.IG, e na verdade é dois pontos, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6, beleza.
+
+51
+00:06:30.300 --> 00:06:33.300
+Publish Message, então Message Published.
+
+52
+00:06:33.300 --> 00:06:41.300
+Eu vou dar um Close, eu vou abrir aqui a linha de Query, vamos até a Video.Created, mas já dá para ver aqui, está vendo?
+
+53
+00:06:41.300 --> 00:06:42.300
+Total Ready.
+
+54
+00:06:42.300 --> 00:06:52.300
+Vamos até a Video.Created, temos um cara aqui, se a gente der um Get Message aqui, olha quem está aqui, Message 1,
+
+55
+00:06:52.300 --> 00:06:57.300
+que é a nossa mensagem que a gente acabou de publicar.
+
+56
+00:06:57.300 --> 00:06:58.300
+Show de bola.
+
+57
+00:06:58.300 --> 00:07:08.300
+Vou voltar agora, na verdade vou fazer o seguinte, vou dar um Purge, eu vou limpar a fila, QE Purged, a gente vai em QE de novo,
+
+58
+00:07:08.300 --> 00:07:14.300
+já já ele vai refrescar esse cara e vai deixar sem nenhum.
+
+59
+00:07:14.300 --> 00:07:16.300
+Olha lá, pronto, refrescou, apagou tudo.
+
+60
+00:07:16.300 --> 00:07:23.300
+Agora a gente vai vir aqui na Exchange novamente, selecionar Video Events, dentro de Publish Message,
+
+61
+00:07:23.300 --> 00:07:27.300
+e vai publicar agora com a Browsing Key Encoded.
+
+62
+00:07:27.300 --> 00:07:41.300
+E aí vamos colocar um atributo a mais aqui, que é Encoded Location, dois pontos, e vamos colocar isso lá, barra temp.
+
+63
+00:07:41.300 --> 00:07:49.300
+Publish Message, Message was Published, se a gente for aqui nas Queues, e der um Refresh,
+
+64
+00:07:50.300 --> 00:07:57.300
+olha lá, Encoded, está com uma mensagem pronta para ser consumida, se a gente vier em Get Message aqui,
+
+65
+00:07:57.300 --> 00:08:03.300
+a gente tem a nossa mensagenzinha aqui, e está bonito.
+
+66
+00:08:03.300 --> 00:08:14.300
+Vou dar um Purge também, Purged, voltar para Queues, e aqui simplesmente Overview, então é isso.
+
+67
+00:08:14.300 --> 00:08:20.300
+Configuramos manualmente o nosso RabbitMQ, ele já está pronto para ser usado,
+
+68
+00:08:20.300 --> 00:08:26.300
+mas na próxima aula eu já vou ensinar para vocês a como fazer a configuração manual,
+
+69
+00:08:26.300 --> 00:08:30.300
+e também como fazer a configuração já dos bins que a gente precisa,
+
+70
+00:08:30.300 --> 00:08:34.300
+a gente vai começar com o nosso RendZone, ok?
+
+71
+00:08:34.300 --> 00:08:39.300
+Então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

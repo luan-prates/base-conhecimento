@@ -1,0 +1,662 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.880
+Bom pessoal, o seguinte, no vídeo anterior a gente falou aqui sobre os nossos contextos
+
+2
+00:00:05.880 --> 00:00:12.520
+e agora eu quero que a gente comece a pensar, poxa vida, eu tenho tudo isso que eu tenho
+
+3
+00:00:12.520 --> 00:00:20.840
+que desenvolver, talvez se cada cara desse aqui fosse um módulo e cada módulo desse
+
+4
+00:00:20.840 --> 00:00:28.640
+aqui fosse cada vez mais independente, talvez eu posso dizer que esse cara vai ser o meu
+
+5
+00:00:28.640 --> 00:00:34.760
+sistema monolítico e cada contexto vai ser um módulo dentro do meu sistema.
+
+6
+00:00:34.760 --> 00:00:44.440
+A minha grande questão é que, invariavelmente, esses módulos vão precisar se comunicar,
+
+7
+00:00:44.440 --> 00:00:50.280
+e uma vez que eu faço a comunicação de um módulo para o outro dentro do mesmo sistema
+
+8
+00:00:50.280 --> 00:00:52.200
+eu estou gerando o que?
+
+9
+00:00:52.200 --> 00:00:53.200
+Acoplamento.
+
+10
+00:00:53.200 --> 00:00:57.720
+E o que a gente quer fazer é reduzir o acoplamento.
+
+11
+00:00:57.800 --> 00:01:02.400
+E para reduzir o acoplamento, o que normalmente você faz?
+
+12
+00:01:02.400 --> 00:01:07.880
+Você separa bem essas coisas, mas como a gente está falando de sistemas monolíticos,
+
+13
+00:01:07.880 --> 00:01:10.960
+como que eu vou isolar esses contextos?
+
+14
+00:01:10.960 --> 00:01:15.000
+Como que eu vou fazer com que um cara não dependa diretamente do outro?
+
+15
+00:01:15.000 --> 00:01:18.080
+Aí que está a grande questão.
+
+16
+00:01:18.080 --> 00:01:23.760
+Aí que está o grande pulo do gato para que você consiga realmente criar sistemas monolíticos
+
+17
+00:01:23.760 --> 00:01:30.040
+modulares de uma forma que você evite ao máximo o acoplamento.
+
+18
+00:01:30.040 --> 00:01:33.840
+Sempre vai ter um acoplamento dentro do sistema monolítico, o que você tem que fazer é
+
+19
+00:01:33.840 --> 00:01:40.240
+criar estratégias para reduzir isso ao máximo, e para você conseguir reduzir esse acoplamento,
+
+20
+00:01:40.240 --> 00:01:45.280
+uma forma de você conseguir fazer isso é fazer os caras se comunicarem através de
+
+21
+00:01:45.280 --> 00:01:50.400
+fachadas, como assim Wesley?
+
+22
+00:01:50.400 --> 00:02:01.040
+O que acontece é o seguinte, vamos imaginar que para que eu consiga fazer a compra, o
+
+23
+00:02:01.040 --> 00:02:06.120
+checkout de um produto, eu tenho que ter acesso aos dados desse produto.
+
+24
+00:02:06.120 --> 00:02:10.920
+Mas eu não quero que o meu checkout chegue aqui, eu vou fazer assim para ficar um pouco
+
+25
+00:02:10.920 --> 00:02:11.920
+mais fácil.
+
+26
+00:02:11.920 --> 00:02:19.560
+Eu vou chegar aqui, vou colocar bem assim dessa forma, Database, chamar esse cara aqui
+
+27
+00:02:19.560 --> 00:02:23.640
+de banco de dados para ficar mais claro.
+
+28
+00:02:23.640 --> 00:02:34.040
+Eu não quero que o meu sistema de checkout venha aqui na tabelona de produtos que a gente
+
+29
+00:02:34.040 --> 00:02:39.160
+tem e faça a consulta do produto, por quê?
+
+30
+00:02:39.160 --> 00:02:44.360
+Porque cada hora eu estou tendo mais acoplamento, porque quem está mexendo nessa tabela é
+
+31
+00:02:44.360 --> 00:02:46.920
+esse cara aqui e esse cara aqui.
+
+32
+00:02:46.920 --> 00:02:56.240
+Então eu começo a evitar esse tipo de mudança, isso não significa que um módulo ou outro
+
+33
+00:02:56.240 --> 00:03:00.840
+não podem ter acesso à mesma tabela dentro de um sistema monolítico, principalmente
+
+34
+00:03:00.840 --> 00:03:05.120
+quando você está trabalhando apenas com um single database e não com múltiplos databases
+
+35
+00:03:05.120 --> 00:03:08.160
+embaixo de um sistema monolítico.
+
+36
+00:03:08.160 --> 00:03:14.680
+Então para evitar isso, eu preciso fazer com que esse cara fale com esse cara para
+
+37
+00:03:15.080 --> 00:03:20.360
+quando eu passar o ID do meu produto, eu consiga recuperar os dados desse produto para eu
+
+38
+00:03:20.360 --> 00:03:23.000
+exibir lá no checkout.
+
+39
+00:03:23.000 --> 00:03:25.520
+Agora o que acontece?
+
+40
+00:03:25.520 --> 00:03:35.640
+Vamos imaginar que eu vou chegar e vou falar para esse cara chamar esse aqui.
+
+41
+00:03:35.640 --> 00:03:45.840
+Esse cara aqui tem um use case de retornar produtos, uma API de retornar produtos com
+
+42
+00:03:45.840 --> 00:03:52.880
+o JSON onde eu passo o ID do produto e eu retorno os dados desse meu produto, legal?
+
+43
+00:03:52.880 --> 00:03:58.480
+Agora vamos imaginar que um usuário quer fazer o checkout, então na hora que ele faz o checkout
+
+44
+00:03:58.480 --> 00:04:03.720
+ele vai bater no checkout, ele vai acessar o use case daqui e esse checkout vai acessar
+
+45
+00:04:03.720 --> 00:04:06.800
+o use case daqui.
+
+46
+00:04:06.800 --> 00:04:08.280
+Isso aí galera, não rola.
+
+47
+00:04:08.280 --> 00:04:19.920
+Um use case chamar o outro não faz sentido, porque o use case tem um objetivo único,
+
+48
+00:04:19.920 --> 00:04:24.600
+que é retornar a intenção de um usuário, legal?
+
+49
+00:04:24.600 --> 00:04:31.080
+O grande ponto que a gente tem que pensar é que se eu fizer com que esse cara fale
+
+50
+00:04:31.080 --> 00:04:37.120
+diretamente com esse cara, eu estou gerando um acoplamento muito forte.
+
+51
+00:04:37.120 --> 00:04:42.880
+Se um dia eu quiser desmembrar esse sistema num microserviço e esse num outro, vai ficar
+
+52
+00:04:42.880 --> 00:04:48.560
+muito difícil, porque o meu checkout está dependendo de um método específico desse
+
+53
+00:04:48.560 --> 00:04:49.560
+cara.
+
+54
+00:04:49.560 --> 00:04:53.800
+Se esse cara mudar esse método, ferrou aqui.
+
+55
+00:04:53.800 --> 00:04:59.480
+Esse cara no final das contas tem que saber a implementação desse cara, ele tem que
+
+56
+00:04:59.480 --> 00:05:05.720
+saber quais são os use cases que ele tem, então consegue perceber que quanto mais
+
+57
+00:05:05.720 --> 00:05:14.280
+eu fizer isso, quanto mais um módulo chamar diretamente um outro, mais complexo vai ficar
+
+58
+00:05:14.280 --> 00:05:20.120
+o meu sistema e mais acoplado vai ficar esse meu sistema, legal?
+
+59
+00:05:20.120 --> 00:05:24.000
+Então como que eu consigo resolver esse tipo de problema?
+
+60
+00:05:24.000 --> 00:05:27.080
+Eu consigo resolver esse problema através de façades.
+
+61
+00:05:27.080 --> 00:05:30.560
+O que a minha façade faz?
+
+62
+00:05:30.560 --> 00:05:36.640
+Esse meu checkout jamais vai falar direto com o meu catálogo de produtos.
+
+63
+00:05:36.640 --> 00:05:45.040
+Esse meu checkout vai falar com a minha façade de catálogo de produtos, ou seja, essa façade
+
+64
+00:05:45.040 --> 00:05:54.840
+aqui, ela tem um contrato, ou seja, ela tem uma interface de implementação.
+
+65
+00:05:54.840 --> 00:06:04.240
+Então quando o checkout fizer a chamada, ele vai fazer a chamada somente para o que
+
+66
+00:06:04.240 --> 00:06:08.000
+esse meu catálogo quer disponibilizar.
+
+67
+00:06:08.000 --> 00:06:16.360
+Esse checkout, ele não tem ideia de como é retornado esse meu ID.
+
+68
+00:06:16.360 --> 00:06:21.200
+Esse meu checkout, ele não tem ideia se quando eu chamar a minha façade, se essa minha façade
+
+69
+00:06:21.200 --> 00:06:26.960
+ela vai fazer uma chamada HTTP para retornar um serviço.
+
+70
+00:06:26.960 --> 00:06:33.880
+Ele não sabe se essa façade está chamando um microserviço, ele não sabe se essa minha
+
+71
+00:06:33.880 --> 00:06:37.640
+façade está chamando um use case, por exemplo.
+
+72
+00:06:37.640 --> 00:06:39.000
+Por quê?
+
+73
+00:06:39.000 --> 00:06:42.040
+Porque eu estou querendo evitar o meu acoplamento.
+
+74
+00:06:42.040 --> 00:06:48.480
+Então, nesse momento, o meu checkout conseguiu realmente desacoplar.
+
+75
+00:06:48.480 --> 00:06:53.640
+Se eu tiver uma mudança nos use cases, criar outra coisa aqui, ou utilizar uma estrutura
+
+76
+00:06:53.640 --> 00:07:02.400
+totalmente diferente, se esse cara aqui estiver conseguindo falar com ele, não tem problema,
+
+77
+00:07:02.400 --> 00:07:06.240
+eu não quebro esse cara aqui.
+
+78
+00:07:06.240 --> 00:07:13.720
+Então, desde que eu implemente uma interface, eu vou ficar tranquilo entre a comunicação
+
+79
+00:07:13.720 --> 00:07:15.440
+entre os sistemas.
+
+80
+00:07:15.440 --> 00:07:22.840
+Lembrando um ponto importante aqui, que nesse caso eu estou falando, quando um módulo chama
+
+81
+00:07:22.840 --> 00:07:27.520
+diretamente o outro, eu não estou falando de eventos.
+
+82
+00:07:27.520 --> 00:07:30.880
+Quando a gente trabalha com uma arquitetura baseada em eventos, você vai ver que a gente
+
+83
+00:07:30.880 --> 00:07:36.280
+tem eventos de domínio, e a gente tem eventos de integração.
+
+84
+00:07:36.280 --> 00:07:42.880
+Mas nesse nosso ponto aqui, o que eu quero que você entenda é que a comunicação entre
+
+85
+00:07:42.880 --> 00:07:46.600
+um módulo e outro são feitas através de fachadas.
+
+86
+00:07:46.600 --> 00:07:50.000
+E essas fachadas são as que chamam os módulos internos.
+
+87
+00:07:50.000 --> 00:07:51.000
+Legal?
+
+88
+00:07:51.000 --> 00:07:56.120
+Como que, no nosso caso aqui, como que vai ser a dinâmica de como que a gente pensou
+
+89
+00:07:56.120 --> 00:08:01.080
+isso aqui?
+
+90
+00:08:01.080 --> 00:08:13.560
+O meu catálogo, ele vai precisar chamar um banco de dados, onde a gente vai ter a nossa
+
+91
+00:08:13.560 --> 00:08:15.000
+tabelinha lá de produtos.
+
+92
+00:08:15.000 --> 00:08:24.760
+A minha administração de produtos também vai chamar essa mesma tabela.
+
+93
+00:08:25.760 --> 00:08:28.640
+Wesley, mas isso é ruim, não gera um acoplamento?
+
+94
+00:08:28.640 --> 00:08:29.640
+Gera.
+
+95
+00:08:29.640 --> 00:08:36.280
+Mas galera, se eu quiser separar totalmente as duas tabelas aqui, em duas tabelas diferentes
+
+96
+00:08:36.280 --> 00:08:39.320
+os meus produtos, o que vai acontecer?
+
+97
+00:08:39.320 --> 00:08:49.640
+Eu estou gerando uma complexidade que eventualmente acaba sendo complexa dentro do meu próprio
+
+98
+00:08:49.640 --> 00:08:50.640
+sistema.
+
+99
+00:08:50.640 --> 00:08:55.440
+Eu estou em um sistema monolítico, a não ser que eu crie um database para cada situação,
+
+100
+00:08:55.440 --> 00:09:00.760
+mas se eu estou utilizando o mesmo banco de dados, o que eu vou ter que me policiar aqui
+
+101
+00:09:00.760 --> 00:09:08.440
+é para que esse cara não mude a estrutura da tabela desse cara aqui, da mesma tabela,
+
+102
+00:09:08.440 --> 00:09:10.360
+que vai quebrar esse cara.
+
+103
+00:09:10.360 --> 00:09:11.800
+Você tem esse risco?
+
+104
+00:09:11.800 --> 00:09:12.800
+Tem esse risco.
+
+105
+00:09:12.800 --> 00:09:16.600
+Qual é a outra forma para evitar esse risco?
+
+106
+00:09:17.040 --> 00:09:21.520
+Criar um banco de dados por módulo.
+
+107
+00:09:21.520 --> 00:09:28.120
+Criar um banco de dados por módulo gera uma outra complexidade, porque quando eu adicionar
+
+108
+00:09:28.120 --> 00:09:34.040
+um novo produto aqui, eu vou ter que enviar um evento de domínio, esse cara vai pegar
+
+109
+00:09:34.040 --> 00:09:41.000
+esse evento e vai ter que atualizar a tabela dele e vai duplicar os dados ali que importam
+
+110
+00:09:41.000 --> 00:09:42.000
+para ele.
+
+111
+00:09:42.000 --> 00:09:44.200
+Então, olha só que coisa interessante.
+
+112
+00:09:44.880 --> 00:09:50.760
+Então, você vai perceber que não existe almoço grátis, você sempre vai ter uma
+
+113
+00:09:50.760 --> 00:09:51.760
+desvantagem.
+
+114
+00:09:51.760 --> 00:09:58.360
+A vantagem de eu utilizar a mesma tabela reduz a complexidade, separar as tabelas significa
+
+115
+00:09:58.360 --> 00:10:06.720
+que eu aumento a complexidade, mas diminuo o risco de gerar conflito, e aí você vai
+
+116
+00:10:06.720 --> 00:10:07.720
+ter que definir.
+
+117
+00:10:08.680 --> 00:10:14.360
+O importante é que você sabe as opções que você tem.
+
+118
+00:10:14.360 --> 00:10:20.000
+Você sabendo as opções, você sabe os seus riscos e fica mais fácil para você poder
+
+119
+00:10:20.000 --> 00:10:21.840
+tomar a sua decisão.
+
+120
+00:10:21.840 --> 00:10:22.840
+Legal?
+
+121
+00:10:22.840 --> 00:10:30.120
+Outra coisa que vai acontecer aqui é que o nosso checkout vai precisar ter acesso a
+
+122
+00:10:30.120 --> 00:10:31.120
+quem?
+
+123
+00:10:31.120 --> 00:10:33.760
+Ao nosso cliente.
+
+124
+00:10:33.760 --> 00:10:35.920
+Por quê?
+
+125
+00:10:35.920 --> 00:10:40.360
+Esse cara pode querer fazer login nesse, esse cara vai precisar na hora de fazer a
+
+126
+00:10:40.360 --> 00:10:47.160
+contratação criar uma nova conta, e quando ele criar uma nova conta, ele tem que inserir
+
+127
+00:10:47.160 --> 00:10:48.160
+o cliente em algum lugar.
+
+128
+00:10:48.160 --> 00:10:49.640
+Onde que ele vai inserir?
+
+129
+00:10:49.640 --> 00:10:50.640
+Nesse módulo.
+
+130
+00:10:50.640 --> 00:10:52.600
+Mas ele vai ter acesso direto ao cliente?
+
+131
+00:10:52.600 --> 00:10:53.600
+Não.
+
+132
+00:10:53.600 --> 00:10:58.760
+Ele vai inserir os dados numa façade, uma espécie de um DTO aqui.
+
+133
+00:10:58.760 --> 00:11:05.520
+Essa façade recebe essa informação, repassa essa informação para esse cara aqui dentro
+
+134
+00:11:05.520 --> 00:11:08.640
+e esse cara aqui dentro executa a operação.
+
+135
+00:11:08.640 --> 00:11:09.640
+Legal?
+
+136
+00:11:09.640 --> 00:11:15.960
+Da mesma forma que quando eu trabalhar com o meu checkout, o que vai acontecer?
+
+137
+00:11:15.960 --> 00:11:18.040
+Ele vai mandar a gente realizar o pagamento.
+
+138
+00:11:18.040 --> 00:11:19.040
+O que vai acontecer?
+
+139
+00:11:19.040 --> 00:11:25.360
+Quando a gente for fazer o pagamento, opa, quando eu for realizar o pagamento, deixa
+
+140
+00:11:25.360 --> 00:11:33.600
+eu colocar aqui, quando eu for realizar o pagamento, tá difícil hein, aqui, quando
+
+141
+00:11:33.600 --> 00:11:39.920
+eu for realizar o pagamento, o checkout vai falar com esse cara e ele nunca vai saber
+
+142
+00:11:39.920 --> 00:11:47.840
+existe um módulo que pode, por exemplo, fazer com que uma gateway use uma gateway ou outra
+
+143
+00:11:47.840 --> 00:11:51.800
+de pagamento, ele não sabe direto se eu tô falando com uma gateway direto ou se eu tô
+
+144
+00:11:51.800 --> 00:11:57.040
+falando com um módulo do sistema, porque eu só consigo ver a façade.
+
+145
+00:11:57.040 --> 00:12:01.240
+Quando o checkout também acontecer, o que ele pode fazer?
+
+146
+00:12:01.240 --> 00:12:08.040
+Eu aqui sendo o pago, ele pode mandar essa informação para essa façade para que essa
+
+147
+00:12:08.040 --> 00:12:12.120
+façade aqui gere a nota fiscal.
+
+148
+00:12:12.120 --> 00:12:16.400
+Quando eu mando essa informação para essa façade, eu não sei se eu tô gerando a nota
+
+149
+00:12:16.400 --> 00:12:20.800
+fiscal de forma assíncrona ou assíncrona, porque quando eu mando para cá, pode ser
+
+150
+00:12:20.800 --> 00:12:27.040
+que eu bote essa façade numa fila interna desse módulo para que esse módulo gere uma
+
+151
+00:12:27.040 --> 00:12:36.800
+nota fiscal de forma assíncrona, ou eu posso gerar isso de forma assíncrona, legal?
+
+152
+00:12:36.800 --> 00:12:41.560
+Então isso aí são opções, o grande ponto é que não é de responsabilidade do meu
+
+153
+00:12:41.560 --> 00:12:49.960
+checkout emitir a nota, e para emitir a nota, quem sabe se isso vai ser gerado de forma
+
+154
+00:12:49.960 --> 00:12:56.360
+assíncrona ou assíncrona, vai ser esse meu módulo, ele que vai definir a forma de trabalho
+
+155
+00:12:57.080 --> 00:13:03.720
+O que esse cara sabe que ele precisa fazer é mandar a chamada diretamente para esse
+
+156
+00:13:03.720 --> 00:13:09.720
+cara, e esse cara vai passar para esse, e aí acabou, aí esse cara que vai decidir
+
+157
+00:13:09.720 --> 00:13:12.200
+como que ele vai fazer, legal?
+
+158
+00:13:12.200 --> 00:13:18.440
+Então o que eu tô querendo dizer aqui para vocês, galera, é que a gente tem um desafio
+
+159
+00:13:18.440 --> 00:13:26.080
+bem legal para a gente criar, obviamente nós vamos trabalhar de uma forma bem simplificada,
+
+160
+00:13:26.080 --> 00:13:30.120
+evitando um monte de validação, somente para a gente conseguir entender como que
+
+161
+00:13:30.120 --> 00:13:36.640
+a gente pode falar através dessas façades, através dessas chamadas, legal?
+
+162
+00:13:36.640 --> 00:13:40.080
+E eu acredito que vai ser um processo bem divertido.
+
+163
+00:13:40.080 --> 00:13:45.400
+Por outro lado, você deve estar se perguntando, mas como que o usuário final acessa a loja?
+
+164
+00:13:45.400 --> 00:13:48.320
+Isso aí a gente vai falar no nosso próximo vídeo, beleza?
+
+165
+00:13:48.320 --> 00:13:50.520
+Um grande abraço e até o nosso próximo vídeo.
+

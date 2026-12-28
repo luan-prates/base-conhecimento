@@ -1,0 +1,446 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.640
+Olá, sejam todos muito bem-vindos a mais uma aula, e na aula de hoje a gente vai fazer
+
+2
+00:00:06.640 --> 00:00:13.800
+a configuração básica do Elasticsearch aqui no nosso projeto, mas antes de configurar
+
+3
+00:00:13.800 --> 00:00:18.480
+vamos fazer um teste, na aula passada a gente incluiu as dependências do Elasticsearch,
+
+4
+00:00:18.480 --> 00:00:23.920
+então vamos ver se a nossa aplicação ainda sobe sem as dependências do Elasticsearch,
+
+5
+00:00:23.920 --> 00:00:29.840
+e ó, pra nossa surpresa ela subiu e nem comentou nada, não, ela até comentou alguma coisinha
+
+6
+00:00:29.840 --> 00:00:42.000
+aqui de Elasticsearch, mas ela subiu sem falhar, sem nada, então, ok, ela subiu com a configuração
+
+7
+00:00:42.000 --> 00:00:49.520
+padrão do Elasticsearch, né, vamos fazer o seguinte, a gente vai, deixa só pra ter
+
+8
+00:00:49.520 --> 00:00:58.080
+certeza, build clean, agora eu vou rodar de novo aqui com o development só pra ver se
+
+9
+00:00:58.080 --> 00:01:01.760
+não era algum tipo de cache, não, é isso mesmo, ele subiu com as configurações padrões,
+
+10
+00:01:01.760 --> 00:01:02.760
+ok.
+
+11
+00:01:02.760 --> 00:01:07.920
+Então agora a gente vai configurar de fato o Elasticsearch, né, pra que ele não use
+
+12
+00:01:07.920 --> 00:01:15.280
+essas configurações padrões, então, eu abri aqui o application.yml, e aqui no application.yml
+
+13
+00:01:15.280 --> 00:01:22.320
+a gente vai configurar na raiz o Elasticsearch, igual a gente está fazendo pros outros, né,
+
+14
+00:01:22.320 --> 00:01:27.520
+a gente tem um recurso novo, a gente faz a configuração desse recurso, e depois faz
+
+15
+00:01:27.520 --> 00:01:32.600
+a interpolação pro Spring aqui, e entre os profiles a gente só fica brincando com as
+
+16
+00:01:32.600 --> 00:01:38.960
+propriedades desse recurso, né, em vez de ter que ficar subscrevendo tudo do Spring.
+
+17
+00:01:38.960 --> 00:01:46.480
+Então o que a gente vai usar aqui, nessa raiz, a gente vai usar apenas dois atributos,
+
+18
+00:01:46.480 --> 00:01:51.600
+o socketTimeout e o connectTimeout.
+
+19
+00:01:51.600 --> 00:01:56.600
+O connectTimeout, ele tem um valor baixo, que é o tempo que a gente vai esperar até
+
+20
+00:01:56.600 --> 00:02:01.840
+que a gente consiga abrir uma conexão HTTP com o... uma conexão TCP, né, mas em cima
+
+21
+00:02:01.840 --> 00:02:09.040
+do HTTP, com o servidor, um nó, né, do Elasticsearch.
+
+22
+00:02:09.040 --> 00:02:15.520
+O socketTimeout é o tempo que a gente vai esperar até ter um... é o tempo entre o
+
+23
+00:02:15.520 --> 00:02:22.320
+intervalo entre os pacotes HTTP de uma request, né, de uma conexão com o Elasticsearch.
+
+24
+00:02:22.320 --> 00:02:27.240
+Ou seja, é o tempo que a gente vai esperar até ter uma resposta, né, a grosso modo.
+
+25
+00:02:27.240 --> 00:02:32.480
+Então, normalmente esse cara é um pouco maior, colocando aqui, ó, mil, né, que seria
+
+26
+00:02:32.480 --> 00:02:39.320
+um segundo, mil milissegundos, né, um segundo em produção 400ms, normalmente tá muito
+
+27
+00:02:39.320 --> 00:02:44.800
+bom também, isso vai depender muito de infraestrutura pra infraestrutura, de onde tá o cluster,
+
+28
+00:02:44.800 --> 00:02:49.360
+onde tá a sua máquina, da sua aplicação, mas, é, vou deixar aqui o padrãozinho de
+
+29
+00:02:49.360 --> 00:02:52.520
+um segundo e tá ok.
+
+30
+00:02:52.520 --> 00:02:59.120
+Agora, aqui embaixo, a gente vai passar por Spring essas configurações.
+
+31
+00:02:59.120 --> 00:03:02.720
+E é aqui que a gente vai passar do jeito que a gente já conhece, que é através das
+
+32
+00:03:02.720 --> 00:03:13.480
+interpolações, né, então o connect vai ler desse cara e o socket vai ler do socketTimeout.
+
+33
+00:03:13.480 --> 00:03:23.280
+Além desses, a gente precisa de outras três pessoas, que são os URIs, as URLs de conexão,
+
+34
+00:03:23.280 --> 00:03:34.560
+o username e o password, né, então a gente precisa desses três caras aqui, né, para
+
+35
+00:03:34.560 --> 00:03:35.560
+o Elasticsearch.
+
+36
+00:03:36.440 --> 00:03:44.320
+O URIs, né, são as URLs dos nós do Elasticsearch, né, a gente pode passar uma só, a gente
+
+37
+00:03:44.320 --> 00:03:51.200
+pode passar todas, a gente pode passar algumas, é, por que que funciona assim, né, e não
+
+38
+00:03:51.200 --> 00:03:54.080
+passar uma única URL de um único nó?
+
+39
+00:03:54.080 --> 00:03:58.040
+Porque basicamente, assim, todo o Elasticsearch foi pensado pra ter uma alta escalabilidade,
+
+40
+00:03:58.040 --> 00:04:03.560
+ele foi pensado pra ser resiliente a falhas, principalmente, e se você passar uma única,
+
+41
+00:04:03.560 --> 00:04:10.040
+um único IP de uma única instância do cluster, se essa instância cair, por exemplo,
+
+42
+00:04:10.040 --> 00:04:15.200
+a gente vai ficar sem se comunicar com o cluster, né, e aí toda a preocupação com a resiliência
+
+43
+00:04:15.200 --> 00:04:20.440
+a falhas, escalabilidade, a gente meio que perde, só porque a nossa aplicação se conectou
+
+44
+00:04:20.440 --> 00:04:24.960
+num único nó que morreu, né, então por isso que ele suporta configuração de vários
+
+45
+00:04:24.960 --> 00:04:30.720
+nós no client, né, então você passa mais de uma URL, se um deles falhar, ele vai usando
+
+46
+00:04:30.720 --> 00:04:35.440
+as outras, né, então é um conceito importante.
+
+47
+00:04:35.440 --> 00:04:40.520
+Aqui pro development, a gente não vai configurar agora, mas a gente vai usar, vai voltar já
+
+48
+00:04:40.520 --> 00:04:41.520
+já.
+
+49
+00:04:41.520 --> 00:04:45.520
+Aqui pro production a gente vai fazer igual a gente já conhece, né, então a gente vai
+
+50
+00:04:45.520 --> 00:04:54.320
+tentar buscar da variável de ambiente Elasticsearch underline URIs, se não conseguir a gente,
+
+51
+00:04:54.320 --> 00:04:57.080
+na verdade assim, vai tentar buscar, vai ter que buscar, a gente não vai usar o valor
+
+52
+00:04:57.080 --> 00:05:02.080
+default em production, né, a gente acabou colocando esses aqui de valor default só
+
+53
+00:05:02.080 --> 00:05:06.920
+por, porque a gente tava testando local, mas na real é pega da variável de ambiente,
+
+54
+00:05:06.920 --> 00:05:17.080
+então username, Elasticsearch username, Elasticsearch password, Elasticsearch URIs, beleza.
+
+55
+00:05:17.080 --> 00:05:23.840
+Pro sandbox, aí sim, pro sandbox a gente pode assumir uns valores default aqui, então
+
+56
+00:05:23.840 --> 00:05:34.560
+se ele não encontrar, ele vai em http//localhost 2.9200, e aqui a senha padrão normalmente
+
+57
+00:05:34.560 --> 00:05:38.840
+é elastic e o username padrão normalmente é elastic também.
+
+58
+00:05:38.840 --> 00:05:45.200
+Agora eu vou copiar isso aqui, pro test end to end, a gente não precisa ter variável
+
+59
+00:05:45.200 --> 00:05:58.080
+de ambiente, vamos deixar hardcoded esses valores aqui, elastic elastic localhost 9200,
+
+60
+00:05:58.080 --> 00:06:06.880
+e aqui para o nosso querido integration a mesma coisa.
+
+61
+00:06:06.880 --> 00:06:11.000
+Agora a gente vai voltar aqui no development, e lembra, seguindo a filosofia de que no ambiente
+
+62
+00:06:11.000 --> 00:06:16.400
+de desenvolvimento a gente quer subir e descer rápido para poder testar algumas lógicas,
+
+63
+00:06:16.400 --> 00:06:22.160
+algumas regras de negócio, mas com grande parte do efetivo mocado, né, para não ser
+
+64
+00:06:22.160 --> 00:06:27.760
+pesado e lento, então vamos continuar com essa filosofia, mas fique à vontade para
+
+65
+00:06:27.760 --> 00:06:30.640
+mudar né, se você quiser, né, o ambiente de desenvolvimento, subir todos os containers
+
+66
+00:06:30.640 --> 00:06:33.840
+do Docker também, fique à vontade.
+
+67
+00:06:33.840 --> 00:06:36.000
+Mas vamos lá, quem que a gente precisa excluir então?
+
+68
+00:06:36.400 --> 00:06:52.680
+A gente precisa excluir o elasticsearch restclient-autoconfiguration e o elasticsearch repositories-autoconfiguration,
+
+69
+00:06:52.680 --> 00:07:04.240
+e aí vamos só copiar o path dele inteiro, né, então copia, opa, faltou ali o finalzinho,
+
+70
+00:07:04.320 --> 00:07:12.240
+perfeito, então agora se a gente tentar subir a nossa aplicação com o profile de development,
+
+71
+00:07:12.240 --> 00:07:23.840
+ela vai subir, né, legal, perfeito, se a gente tentar subir a aplicação agora com
+
+72
+00:07:23.840 --> 00:07:40.880
+o profile de sandbox, ela também deve subir, bonito e bem feito, só, peraí, deixa eu
+
+73
+00:07:40.880 --> 00:07:51.680
+ver uma parada, porque eu acho que tava com cache aqui, deixa eu ver, tasks, build, clean,
+
+74
+00:07:51.680 --> 00:08:02.960
+vamos limpar tudo, vamos voltar aqui para o development, e vamos executar novamente
+
+75
+00:08:02.960 --> 00:08:21.640
+a aplicação, tá, ele, bootstrap Spring Data Elasticsearch Repository, peraí, vamos
+
+76
+00:08:21.640 --> 00:08:27.520
+verificar, deixa eu desligar aqui o nosso container para ver se ele vai, vamos pausar
+
+77
+00:08:27.520 --> 00:08:33.680
+o container, vamos subir aqui, porque eu acho que o meu IntelJ cacheou aqui, não, se bem
+
+78
+00:08:33.680 --> 00:08:41.160
+que ele subiu, né, beleza, então acho que, ok, se eu for aqui para o sandbox, aí ele
+
+79
+00:08:41.160 --> 00:08:59.240
+deve dar erro, cadê, não deu erro, mas eu nem tô com o meu container rodando, né,
+
+80
+00:08:59.240 --> 00:09:07.600
+então tem alguma coisa errada aqui, vamos ver o que que é, ah tá, na verdade acho
+
+81
+00:09:07.600 --> 00:09:15.960
+que já sei o que pode ser, como a gente não tem nenhum repositório, ele simplesmente
+
+82
+00:09:15.960 --> 00:09:25.160
+nem tentou continuar, nem tentou criar uma conexão com o Elasticsearch, configurar o
+
+83
+00:09:25.160 --> 00:09:31.640
+repositório, porque não fazia sentido, vamos apenas para teste, fazer um exemplo aqui,
+
+84
+00:09:31.720 --> 00:09:46.720
+category repository, elasticsearch repository, extends elasticsearch repository, e aí a gente
+
+85
+00:09:46.720 --> 00:09:51.000
+precisa passar a entidade, que a gente no caso não tem, né, vamos só, deixa eu só
+
+86
+00:09:51.000 --> 00:10:05.160
+fazer um category document, ele é um document do documentsearch, que recebe o name, ou o
+
+87
+00:10:05.160 --> 00:10:18.080
+name não, um index name, e aí tem por exemplo um string id aqui, e aí é assim, agora sim,
+
+88
+00:10:18.160 --> 00:10:27.720
+category document e string, e esse cara aqui é uma interface, beleza, agora se a gente
+
+89
+00:10:27.720 --> 00:10:33.160
+tentar rodar a aplicação com o profile de sandbox, ele falhou, né, porque ele tentou
+
+90
+00:10:33.160 --> 00:10:39.960
+abrir uma conexão e de fato não conseguiu, mas agora se a gente rodar com o de development,
+
+91
+00:10:40.880 --> 00:10:52.280
+ele, no host, ele falhou também, então o que que ele não excluiu aqui, cadê,
+
+92
+00:10:53.280 --> 00:11:04.320
+Elasticsearch repositories, Elasticsearch client auto-configuration, Elasticsearch client
+
+93
+00:11:04.320 --> 00:11:11.760
+auto-configuration, opa, faltou, excluir esse aqui, então vamos aqui ordenar, vamos mover esse
+
+94
+00:11:11.760 --> 00:11:19.040
+pra cima, se eu não me engano ele tá no mesmo nível ali, né, Elasticsearch client, Elasticsearch
+
+95
+00:11:19.040 --> 00:11:28.480
+client, é isso, então agora sim a gente exclui este também, subir a aplicação aqui pra ver,
+
+96
+00:11:29.200 --> 00:11:49.880
+e, a component required, tá, tá, beleza, ele tentou, ele tentou, ele como não tem o template, ele reclamou, né,
+
+97
+00:11:49.880 --> 00:11:56.920
+mas isso é porque a gente não, calma aí, a gente não excluiu corretamente esse aqui, ó, esse aqui não
+
+98
+00:11:56.920 --> 00:12:02.840
+é excluído corretamente, não é Elasticsearch client auto-configuration, acho que eu copiei errado, é repositories
+
+99
+00:12:02.840 --> 00:12:17.040
+auto-configuration, vamos de novo, agora sim, o problema era esse, o type, gente, o type, é, na verdade é o seguinte,
+
+100
+00:12:17.040 --> 00:12:25.360
+esse client aqui nem precisa, vamos executar aqui de novo pra ver, o que precisa é o repositories
+
+101
+00:12:25.360 --> 00:12:39.000
+auto-configuration, porque daí ele já nem vai configurar os repositórios, é, e o próprio, né, Elasticsearch,
+
+102
+00:12:39.560 --> 00:12:57.600
+ah, pera aí, ó, eu conf, eu mudei os types, era esse, esse aqui é o REST client, esse é o REST client, aquele lá é o Elasticsearch,
+
+103
+00:12:57.600 --> 00:13:08.120
+é isso mesmo, só que na verdade, ó, esse aqui, por exemplo, nem precisa, tá, então, agora sim, a gente só tira o, a parte
+
+104
+00:13:08.120 --> 00:13:16.480
+de auto-configuração dos repositórios, como a gente não vai auto-configurar repositório nenhum, então, a gente não precisa também
+
+105
+00:13:16.480 --> 00:13:26.080
+excluir o outro, porque o outro só vai ser auto-configurado se depender de algum repositório, e no caso aqui, a gente não depende,
+
+106
+00:13:26.080 --> 00:13:33.800
+né, então se a gente mudar pra sandbox de novo, ele vai falhar, porque ele não vai conseguir abrir uma conexão, mas se a gente
+
+107
+00:13:34.440 --> 00:13:47.600
+estartar os containers, né, vamos aqui agora, cd sandbox, run, vamos executar o nosso Elasticsearch, ele está subindo,
+
+108
+00:13:49.600 --> 00:13:58.760
+agora sim a gente vai conseguir, com o sandbox, fazer funcionar, porque a gente vai conseguir se conectar com ele, bacaninha, ó,
+
+109
+00:13:58.760 --> 00:14:11.040
+até fez um teste aqui, porque ele teve que criar essa nossa entidade que não existia, né, então, é isso, eu vou até aproveitar aqui,
+
+110
+00:14:11.040 --> 00:14:20.400
+né, eu já vou excluir esses dois caras que a gente criou apenas por teste, tá, então, é isso, e aqui a gente vai voltar pra development também,
+
+111
+00:14:20.400 --> 00:14:24.680
+então é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

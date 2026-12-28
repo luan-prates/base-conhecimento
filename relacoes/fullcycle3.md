@@ -1,0 +1,3177 @@
+---
+tipo: relacoes
+curso: "Full Cycle 3.0"
+estado: sugestao
+---
+
+# Relações sugeridas: Full Cycle 3.0
+
+Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de vocabulário. São sugestões automáticas, ainda não revisadas.
+
+
+## Comece por aqui
+
+- [Primeiros passos](../cursos/fullcycle3/f301-comece-por-aqui/m01-primeiros-passos/f301-m01-a01-primeiros-passos.md)
+  - fullcycle: [Como pedir suporte](../cursos/fullcycle/fc01-comece-por-aqui/m02-primeiros-passos-no-curso/fc01-m02-a03-como-pedir-suporte.md) — Comece por aqui, 29%
+
+## Docker
+
+- [Introdução](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a01-introducao.md)
+  - fullcycle4: [Isolamento de recursos com namespaces e cgroups](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a05-isolamento-de-recursos-com-namespaces-e-cgroups.md) — Containers Deep Dive, 34%
+  - fullcycle4: [Conceitos básicos sobre containers](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a02-conceitos-basicos-sobre-containers.md) — Docker na prática, 31%
+  - fullcycle4: [O que vamos aprender](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a02-o-que-vamos-aprender.md) — Containers Deep Dive, 31%
+- [Instalando Docker](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a02-instalando-docker.md)
+  - fullcycle4: [Instalação do Docker e Docker Desktop](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a07-instalacao-do-docker-e-docker-desktop.md) — Docker na prática, 68%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 56%
+  - fullcycle4: [Docker](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a06-docker.md) — Containers Deep Dive, 55%
+- [Conhecendo o WSL 2](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a03-conhecendo-o-wsl-2.md)
+  - fullcycle4: [Preparando o Ambiente de Trabalho](../cursos/fullcycle4/f405-docker-para-producao/m02-pontape-inicial/f405-m02-a05-preparando-o-ambiente-de-trabalho.md) — Docker para produção, 42%
+  - fullcycle4: [Configuração do ambiente de desenvolvimento](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a01-configuracao-do-ambiente-de-desenvolvimento.md) — RabbitMQ, 41%
+  - fullcycle4: [Instalando Docker no Windows com Luiz Carlos](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a08-instalando-docker-no-windows-com-luiz-carlos.md) — Docker na prática, 40%
+- [Instalando WSL 2 do zero](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a04-instalando-wsl-2-do-zero.md)
+  - fullcycle4: [Instalando Docker no Windows com Luiz Carlos](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a08-instalando-docker-no-windows-com-luiz-carlos.md) — Docker na prática, 38%
+  - fullcycle4: [Build com windows](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a07-build-com-windows.md) — Docker para produção, 33%
+  - fullcycle4: [Configuração do ambiente de desenvolvimento](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a01-configuracao-do-ambiente-de-desenvolvimento.md) — RabbitMQ, 33%
+- [Backup com WSL 2](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a06-backup-com-wsl-2.md)
+  - fullcycle4: [Instalando Docker no Windows com Luiz Carlos](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a08-instalando-docker-no-windows-com-luiz-carlos.md) — Docker na prática, 32%
+  - fullcycle4: [Configuração do ambiente de desenvolvimento](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a01-configuracao-do-ambiente-de-desenvolvimento.md) — RabbitMQ, 28%
+  - fullcycle4: [Preparando o Ambiente de Trabalho](../cursos/fullcycle4/f405-docker-para-producao/m02-pontape-inicial/f405-m02-a05-preparando-o-ambiente-de-trabalho.md) — Docker para produção, 25%
+- [Integrando Docker com WSL 2](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a07-integrando-docker-com-wsl-2.md)
+  - fullcycle4: [Instalação do Docker e Docker Desktop](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a07-instalacao-do-docker-e-docker-desktop.md) — Docker na prática, 51%
+  - fullcycle4: [Integracao básica com Docker](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a01-integracao-basica-com-docker.md) — Docker para desenvolvimento, 49%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 49%
+- [Dicas truques com WSL 2 e Windows Terminal](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a08-dicas-truques-com-wsl-2-e-windows-terminal.md)
+  - fullcycle4: [Instalando Docker no Windows com Luiz Carlos](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a08-instalando-docker-no-windows-com-luiz-carlos.md) — Docker na prática, 45%
+  - unipds: [Aula Complementar para Windows](../cursos/unipds/d00-ambientacao/b02-aula-complementar-para-windows/d00-b02-a01-aula-complementar-para-windows.md) — Ambientação, 39%
+  - fullcycle4: [Configuração do ambiente de desenvolvimento](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a01-configuracao-do-ambiente-de-desenvolvimento.md) — RabbitMQ, 36%
+- [Hello World](../cursos/fullcycle3/f302-docker/m03-iniciando-com-docker/f302-m03-a01-hello-world.md)
+  - fullcycle4: [Executando nosso primeiro container com hello world](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a02-executando-nosso-primeiro-container-com-hello.md) — Docker na prática, 60%
+  - fullcycle: [O problema do Hello World](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m05-projetos-green-field/fc08-m05-a03-o-problema-do-hello-world.md) — Desenvolvimento de Software e Aplicações com IA, 45%
+  - fullcycle4: [Nomeando containers e entendendo diferentes execuções](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a03-nomeando-containers-e-entendendo-diferentes.md) — Docker na prática, 35%
+- [Executando Ubuntu](../cursos/fullcycle3/f302-docker/m03-iniciando-com-docker/f302-m03-a02-executando-ubuntu.md)
+  - fullcycle4: [Executando nosso primeiro container com hello world](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a02-executando-nosso-primeiro-container-com-hello.md) — Docker na prática, 30%
+  - fullcycle4: [Instalando Docker no Linux](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a11-instalando-docker-no-linux.md) — Docker na prática, 26%
+  - fullcycle4: [Integracao básica com Docker](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a01-integracao-basica-com-docker.md) — Docker para desenvolvimento, 25%
+- [Publicando portas com nginx](../cursos/fullcycle3/f302-docker/m03-iniciando-com-docker/f302-m03-a03-publicando-portas-com-nginx.md)
+  - fullcycle4: [Entendendo o host.docker.internal](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a06-entendendo-o-host-docker-internal.md) — Docker na prática, 40%
+  - fullcycle4: [Publicando portas](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a08-publicando-portas.md) — Docker na prática, 34%
+  - fullcycle4: [Network do tipo Host](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a05-network-do-tipo-host.md) — Docker na prática, 33%
+- [Removendo containers](../cursos/fullcycle3/f302-docker/m03-iniciando-com-docker/f302-m03-a04-removendo-containers.md)
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a01-introducao.md) — Containers Deep Dive, 45%
+  - fullcycle4: [Introdução à cenários avançados](../cursos/fullcycle4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a01-introducao-a-cenarios-avancados.md) — Testcontainers, 43%
+  - fullcycle4: [O que vamos aprender](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a02-o-que-vamos-aprender.md) — Containers Deep Dive, 37%
+- [Acessando e alterando arquivos de um container](../cursos/fullcycle3/f302-docker/m03-iniciando-com-docker/f302-m03-a05-acessando-e-alterando-arquivos-de-um-container.md)
+  - fullcycle4: [Debugging de imagens com container](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a07-debugging-de-imagens-com-container.md) — Docker para produção, 32%
+  - fullcycle4: [Criando os primeiros serviços](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a02-criando-os-primeiros-servicos.md) — Docker na prática, 25%
+  - fullcycle4: [Segurança e usuários não root](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a04-seguranca-e-usuarios-nao-root.md) — Docker na prática, 24%
+- [Iniciando com bind mounts](../cursos/fullcycle3/f302-docker/m03-iniciando-com-docker/f302-m03-a06-iniciando-com-bind-mounts.md)
+  - fullcycle4: [Fazendo nosso primeiro bind mount](../cursos/fullcycle4/f402-docker-na-pratica/m04-volumes-e-bind-mounts/f402-m04-a03-fazendo-nosso-primeiro-bind-mount.md) — Docker na prática, 60%
+  - fullcycle4: [Utilizando o parâmetro mount](../cursos/fullcycle4/f402-docker-na-pratica/m04-volumes-e-bind-mounts/f402-m04-a04-utilizando-o-parametro-mount.md) — Docker na prática, 60%
+  - fullcycle4: [Realizando montagem de um volume e copiando arquivos](../cursos/fullcycle4/f402-docker-na-pratica/m04-volumes-e-bind-mounts/f402-m04-a06-realizando-montagem-de-um-volume-e-copiando.md) — Docker na prática, 47%
+- [Trabalhando com volumes](../cursos/fullcycle3/f302-docker/m03-iniciando-com-docker/f302-m03-a07-trabalhando-com-volumes.md)
+  - fullcycle4: [Criando e inspecionando volumes](../cursos/fullcycle4/f402-docker-na-pratica/m04-volumes-e-bind-mounts/f402-m04-a05-criando-e-inspecionando-volumes.md) — Docker na prática, 58%
+  - fullcycle4: [Trabalhando com volumes](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a06-trabalhando-com-volumes.md) — Docker na prática, 52%
+  - fullcycle4: [Volumes e persistência de dados](../cursos/fullcycle4/f412-testcontainers/m05-gerenciamento-avancado-de-containers/f412-m05-a03-volumes-e-persistencia-de-dados.md) — Testcontainers, 46%
+- [Entendendo imagens e DockerHub](../cursos/fullcycle3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a01-entendendo-imagens-e-dockerhub.md)
+  - fullcycle4: [Filtrando imagens e verificando utilização em disco](../cursos/fullcycle4/f402-docker-na-pratica/m05-explorando-imagens-docker/f402-m05-a03-filtrando-imagens-e-verificando-utilizacao-em.md) — Docker na prática, 47%
+  - fullcycle4: [Imagens e dicas fundamentais](../cursos/fullcycle4/f402-docker-na-pratica/m05-explorando-imagens-docker/f402-m05-a01-imagens-e-dicas-fundamentais.md) — Docker na prática, 47%
+  - fullcycle4: [Gerenciando e imagens com profundidade](../cursos/fullcycle4/f402-docker-na-pratica/m05-explorando-imagens-docker/f402-m05-a02-gerenciando-e-imagens-com-profundidade.md) — Docker na prática, 38%
+- [Criando primeira imagem com Dockerfile](../cursos/fullcycle3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a02-criando-primeira-imagem-com-dockerfile.md)
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 38%
+  - fullcycle4: [Criando uma aplicação e imagem personalizada](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a02-criando-uma-aplicacao-e-imagem-personalizada.md) — Docker na prática, 32%
+  - fullcycle4: [docker debug](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a09-docker-debug.md) — Docker para produção, 28%
+- [Avançando com Dockerfile](../cursos/fullcycle3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a03-avancando-com-dockerfile.md)
+  - fullcycle4: [Encerramento](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a08-encerramento.md) — Pipelines, GitOps e ArgoCD, 30%
+  - fullcycle4: [Cache storage backends](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a06-cache-storage-backends.md) — Docker para produção, 28%
+  - fullcycle4: [Cache nos layers e dockerignore](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a06-cache-nos-layers-e-dockerignore.md) — Docker na prática, 28%
+- [ENTRYPOINT vs CMD](../cursos/fullcycle3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a04-entrypoint-vs-cmd.md)
+  - fullcycle4: [ENTRYPOINT vs CMD](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a10-entrypoint-vs-cmd.md) — Docker na prática, 43%
+  - fullcycle4: [CMD e Entrypoint no Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a03-cmd-e-entrypoint-no-docker-compose.md) — Docker para desenvolvimento, 38%
+  - fullcycle4: [Executando nosso primeiro container com hello world](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a02-executando-nosso-primeiro-container-com-hello.md) — Docker na prática, 35%
+- [Docker entrypoint exec](../cursos/fullcycle3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a05-docker-entrypoint-exec.md)
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 47%
+  - fullcycle4: [docker debug](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a09-docker-debug.md) — Docker para produção, 46%
+  - fullcycle4: [CMD vs ENTRYPOINT](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m03-dockerfile-para-desenvolvimento/f403-m03-a09-cmd-vs-entrypoint.md) — Docker para desenvolvimento, 40%
+- [Publicando imagem no DockerHub](../cursos/fullcycle3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a06-publicando-imagem-no-dockerhub.md)
+  - fullcycle4: [Criando uma aplicação e imagem personalizada](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a02-criando-uma-aplicacao-e-imagem-personalizada.md) — Docker na prática, 38%
+  - fullcycle4: [Encerramento](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a08-encerramento.md) — Pipelines, GitOps e ArgoCD, 34%
+  - fullcycle4: [docker debug](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a09-docker-debug.md) — Docker para produção, 34%
+- [Entendento tipos de Network](../cursos/fullcycle3/f302-docker/m05-networks/f302-m05-a01-entendento-tipos-de-network.md)
+  - fullcycle4: [Network do tipo Host](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a05-network-do-tipo-host.md) — Docker na prática, 52%
+  - fullcycle4: [Network mode](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a07-network-mode.md) — Docker para produção, 46%
+  - fullcycle4: [Rede bridge na prática](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a02-rede-bridge-na-pratica.md) — Docker na prática, 45%
+- [Trabalhando com bridge](../cursos/fullcycle3/f302-docker/m05-networks/f302-m05-a02-trabalhando-com-bridge.md)
+  - fullcycle4: [Rede bridge na prática](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a02-rede-bridge-na-pratica.md) — Docker na prática, 57%
+  - fullcycle4: [Networks](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a08-networks.md) — Docker na prática, 38%
+  - fullcycle4: [Networks e host.docker.internal - parte 1](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a08-networks-e-host-docker-internal-parte-1.md) — Docker para desenvolvimento, 33%
+- [Trabalhando com host](../cursos/fullcycle3/f302-docker/m05-networks/f302-m05-a03-trabalhando-com-host.md)
+  - fullcycle4: [Network do tipo Host](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a05-network-do-tipo-host.md) — Docker na prática, 56%
+  - fullcycle4: [Entendendo o host.docker.internal](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a06-entendendo-o-host-docker-internal.md) — Docker na prática, 53%
+  - fullcycle4: [Networks e host.docker.internal - parte 2](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a09-networks-e-host-docker-internal-parte-2.md) — Docker para desenvolvimento, 46%
+- [Container acessando nossa maquina](../cursos/fullcycle3/f302-docker/m05-networks/f302-m05-a04-container-acessando-nossa-maquina.md)
+  - fullcycle4: [Entendendo o host.docker.internal](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a06-entendendo-o-host-docker-internal.md) — Docker na prática, 46%
+  - fullcycle4: [Networks e host.docker.internal - parte 2](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a09-networks-e-host-docker-internal-parte-2.md) — Docker para desenvolvimento, 38%
+  - fullcycle4: [Introdução à cenários avançados](../cursos/fullcycle4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a01-introducao-a-cenarios-avancados.md) — Testcontainers, 36%
+- [Instalando framework em um container](../cursos/fullcycle3/f302-docker/m06-colocando-em-pratica/f302-m06-a01-instalando-framework-em-um-container.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+- [Ativando entrypoint e command](../cursos/fullcycle3/f302-docker/m06-colocando-em-pratica/f302-m06-a02-ativando-entrypoint-e-command.md)
+  - fullcycle4: [docker debug](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a09-docker-debug.md) — Docker para produção, 32%
+  - fullcycle4: [CMD e Entrypoint no Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a03-cmd-e-entrypoint-no-docker-compose.md) — Docker para desenvolvimento, 31%
+  - fullcycle4: [Criando uma aplicação e imagem personalizada](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a02-criando-uma-aplicacao-e-imagem-personalizada.md) — Docker na prática, 30%
+- [Criando aplicação Node.js sem o Node](../cursos/fullcycle3/f302-docker/m06-colocando-em-pratica/f302-m06-a03-criando-aplicacao-node-js-sem-o-node.md)
+  - fullcycle4: [Criando uma aplicação e imagem personalizada](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a02-criando-uma-aplicacao-e-imagem-personalizada.md) — Docker na prática, 33%
+  - fullcycle4: [Iniciando um projeto Node](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a04-iniciando-um-projeto-node.md) — Docker na prática, 31%
+  - fullcycle4: [Organizando primeiros passos do projeto com Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a04-organizando-primeiros-passos-do-projeto-com.md) — Docker para desenvolvimento, 29%
+- [Gerando imagem da aplicação Node.js](../cursos/fullcycle3/f302-docker/m06-colocando-em-pratica/f302-m06-a04-gerando-imagem-da-aplicacao-node-js.md)
+  - fullcycle4: [Criando uma aplicação e imagem personalizada](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a02-criando-uma-aplicacao-e-imagem-personalizada.md) — Docker na prática, 40%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 34%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 33%
+- [Otimização utilizando Multistage Building](../cursos/fullcycle3/f302-docker/m07-otimizando-imagens/f302-m07-a01-otimizacao-utilizando-multistage-building.md)
+  - fullcycle4: [Multi stage build](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a11-multi-stage-build.md) — Docker para produção, 32%
+  - fullcycle4: [Multistage Build e Aplicação em Golang](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a09-multistage-build-e-aplicacao-em-golang.md) — Docker na prática, 31%
+  - fullcycle4: [docker init](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a02-docker-init.md) — Docker para produção, 27%
+- [Nginx como proxy reverso](../cursos/fullcycle3/f302-docker/m07-otimizando-imagens/f302-m07-a02-nginx-como-proxy-reverso.md)
+  - fullcycle4: [Fazendo build de nossa aplicação](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a03-fazendo-build-de-nossa-aplicacao.md) — Docker na prática, 28%
+  - fullcycle4: [Entendendo o host.docker.internal](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a06-entendendo-o-host-docker-internal.md) — Docker na prática, 26%
+  - fullcycle4: [Rede bridge na prática](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a02-rede-bridge-na-pratica.md) — Docker na prática, 24%
+- [Iniciando com Docker-compose](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a01-iniciando-com-docker-compose.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 70%
+  - fullcycle4: [Escolha do nome de arquivo Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a01-escolha-do-nome-de-arquivo-docker-compose.md) — Docker para desenvolvimento, 62%
+  - fullcycle4: [Docker compose build](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a04-docker-compose-build.md) — Docker para desenvolvimento, 56%
+- [Buildando images com Docker-compose](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 77%
+  - fullcycle4: [Docker compose build](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a04-docker-compose-build.md) — Docker para desenvolvimento, 71%
+  - fullcycle4: [Escolha do nome de arquivo Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a01-escolha-do-nome-de-arquivo-docker-compose.md) — Docker para desenvolvimento, 69%
+- [Criando banco de dados MySQL](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a03-criando-banco-de-dados-mysql.md)
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 59%
+  - fullcycle4: [Instalando o Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a01-instalando-o-mysql.md) — MySQL, 46%
+  - fullcycle4: [Boas Vindas ao Curso de Mysql](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a01-boas-vindas-ao-curso-de-mysql.md) — MySQL, 40%
+- [Configurando app node com docker-compose](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a04-configurando-app-node-com-docker-compose.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 49%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 48%
+  - fullcycle4: [Docker](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a06-docker.md) — Containers Deep Dive, 45%
+- [Node vs MySQL](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a06-node-vs-mysql.md)
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 50%
+  - fullcycle4: [Instalando o Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a01-instalando-o-mysql.md) — MySQL, 43%
+  - fullcycle4: [Boas Vindas ao Curso de Mysql](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a01-boas-vindas-ao-curso-de-mysql.md) — MySQL, 39%
+- [Dependência entre containers](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a07-dependencia-entre-containers.md)
+  - fullcycle4: [docker debug](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a09-docker-debug.md) — Docker para produção, 35%
+  - fullcycle4: [CMD e Entrypoint no Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a03-cmd-e-entrypoint-no-docker-compose.md) — Docker para desenvolvimento, 35%
+  - fullcycle4: [Debugging de imagens com container](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a07-debugging-de-imagens-com-container.md) — Docker para produção, 35%
+- [Desafio](../cursos/fullcycle3/f302-docker/m09-desafio/f302-m09-a01-desafio.md)
+  - fullcycle4: [docker init](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a02-docker-init.md) — Docker para produção, 20%
+
+## Padrões e técnicas avançadas com Git e Github
+
+- [Introdução](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m01-introducao/f303-m01-a01-introducao.md)
+  - fullcycle: [Fazendo commits com IA](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a12-fazendo-commits-com-ia.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+  - fullcycle4: [Code Review](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a08-code-review.md) — {Bônus} Prompt Engineering para Devs, 21%
+- [Adicionando outro email na chave](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m03-assinatura-de-commits/f303-m03-a03-adicionando-outro-email-na-chave.md)
+  - fullcycle4: [Zero trust](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a06-zero-trust.md) — Api Gateway, 23%
+  - fullcycle: [Superfícies de ataque e trust boundaries em aplicações com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a02-superficies-de-ataque-e-trust-boundaries-em.md) — Arquitetura na Era da IA, 21%
+- [Protegendo branches](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m04-prs-e-code-review/f303-m04-a01-protegendo-branches.md)
+  - fullcycle: [PR e proximos passos](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a10-pr-e-proximos-passos.md) — Desenvolvimento em modo agente, 23%
+  - fullcycle: [Fazendo commits com IA](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a12-fazendo-commits-com-ia.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Criando nossa primeira PR](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m04-prs-e-code-review/f303-m04-a03-criando-nossa-primeira-pr.md)
+  - fullcycle: [PR e proximos passos](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a10-pr-e-proximos-passos.md) — Desenvolvimento em modo agente, 26%
+  - fullcycle: [Fazendo commits com IA](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a12-fazendo-commits-com-ia.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+  - fullcycle: [Finalizando wave 3](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a13-finalizando-wave-3.md) — Desenvolvimento em modo agente, 24%
+- [Criando template para PRs](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m04-prs-e-code-review/f303-m04-a04-criando-template-para-prs.md)
+  - fullcycle4: [Go Template Parte 1](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a14-go-template-parte-1.md) — Helm, 27%
+  - unipds: [TEMPLATE INICIAL E ARQUITETURA + BOAS PRÁTICAS DE ORGANIZAÇÃO DE CÓDIGO E ESTRUTURA DE PROJETO](../cursos/unipds/d03-model-context-protocol-mcp/m05/d03-m05-a01-template-inicial-e-arquitetura-boas-praticas-de.md) — Model Context Protocol (MCP), 26%
+  - unipds: [TEMPLATE INICIAL E ARQUITETURA + BOAS PRÁTICAS DE ORGANIZAÇÃO DE CÓDIGO E ESTRUTURA DE PROJETO](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a01-template-inicial-e-arquitetura-boas-praticas-de.md) — Model Context Protocol (MCP), 25%
+- [Iniciando com Code Review](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m04-prs-e-code-review/f303-m04-a05-iniciando-com-code-review.md)
+  - fullcycle4: [Code Review](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a08-code-review.md) — {Bônus} Prompt Engineering para Devs, 37%
+- [Protegendo branch para Code Review](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m04-prs-e-code-review/f303-m04-a06-protegendo-branch-para-code-review.md)
+  - fullcycle4: [Code Review](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a08-code-review.md) — {Bônus} Prompt Engineering para Devs, 34%
+  - fullcycle: [PR e proximos passos](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a10-pr-e-proximos-passos.md) — Desenvolvimento em modo agente, 28%
+  - fullcycle: [Finalizando wave 3](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a13-finalizando-wave-3.md) — Desenvolvimento em modo agente, 24%
+- [Extensão do Github para o VSCode](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m04-prs-e-code-review/f303-m04-a08-extensao-do-github-para-o-vscode.md)
+  - fullcycle: [Instalação e primeiro contato com Github Copilot](../cursos/fullcycle/fc20-nivelamento-github-copilot/m01-introducao/fc20-m01-a02-instalacao-e-primeiro-contato-com-github-copilot.md) — Nivelamento: Github Copilot, 30%
+  - fullcycle: [As configurações do Github Copilot](../cursos/fullcycle/fc20-nivelamento-github-copilot/m01-introducao/fc20-m01-a03-as-configuracoes-do-github-copilot.md) — Nivelamento: Github Copilot, 26%
+  - fullcycle: [Símbolos de prompt do Github Copilot](../cursos/fullcycle/fc20-nivelamento-github-copilot/m02-chats/fc20-m02-a03-simbolos-de-prompt-do-github-copilot.md) — Nivelamento: Github Copilot, 21%
+- [Semantical versioning](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m05-semver-e-conventional-commits/f303-m05-a01-semantical-versioning.md)
+  - fullcycle: [Prompts utilizados por projetos de IA](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a05-prompts-utilizados-por-projetos-de-ia.md) — Prompt Engineering, 31%
+- [Checando padrões de commit com commitsar](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m05-semver-e-conventional-commits/f303-m05-a05-checando-padroes-de-commit-com-commitsar.md)
+  - fullcycle: [Fazendo commits com IA](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a12-fazendo-commits-com-ia.md) — Desenvolvimento de Software e Aplicações com IA, 30%
+  - fullcycle4: [Commit](../cursos/fullcycle4/f419-apache-kafka/m05-consumindo-mensagens/f419-m05-a03-commit.md) — Apache Kafka, 23%
+  - fullcycle: [Fazendo pull e controle de versão](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a16-fazendo-pull-e-controle-de-versao.md) — Prompt Engineering, 22%
+- [Commitando com Commitizen](../cursos/fullcycle3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m05-semver-e-conventional-commits/f303-m05-a06-commitando-com-commitizen.md)
+  - fullcycle4: [Integração com Visual Studio](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a03-integracao-com-visual-studio.md) — Docker para desenvolvimento, 23%
+
+## Integração contínua
+
+- [Iniciando com Integração contínua](../cursos/fullcycle3/f304-integracao-continua/m01-introducao/f304-m01-a01-iniciando-com-integracao-continua.md)
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 41%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 37%
+  - fullcycle4: [Conceitos Workflow](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md) — Pipelines, GitOps e ArgoCD, 32%
+- [Criando primeiro workflow](../cursos/fullcycle3/f304-integracao-continua/m03-iniciando-com-ci/f304-m03-a02-criando-primeiro-workflow.md)
+  - fullcycle4: [Conceitos Workflow](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md) — Pipelines, GitOps e ArgoCD, 35%
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 32%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 28%
+- [Fazendo github actions não passar](../cursos/fullcycle3/f304-integracao-continua/m03-iniciando-com-ci/f304-m03-a03-fazendo-github-actions-nao-passar.md)
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 68%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 38%
+  - fullcycle4: [Integração contínua](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a07-integracao-continua.md) — Testcontainers, 30%
+- [Ativando status check](../cursos/fullcycle3/f304-integracao-continua/m03-iniciando-com-ci/f304-m03-a04-ativando-status-check.md)
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 30%
+  - fullcycle: [PR e proximos passos](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a10-pr-e-proximos-passos.md) — Desenvolvimento em modo agente, 24%
+- [Trabalhando com Strategy Matrix](../cursos/fullcycle3/f304-integracao-continua/m03-iniciando-com-ci/f304-m03-a05-trabalhando-com-strategy-matrix.md)
+  - fullcycle4: [Trabalhando com Strategy pattern](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m04-ocp/f413-m04-a02-trabalhando-com-strategy-pattern.md) — SOLID na prática - Princípios e aplicações em design de software, 27%
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 24%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 22%
+- [Criando Dockerfile](../cursos/fullcycle3/f304-integracao-continua/m04-ci-com-docker/f304-m04-a01-criando-dockerfile.md)
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 45%
+  - fullcycle4: [Docker compose build](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a04-docker-compose-build.md) — Docker para desenvolvimento, 42%
+  - fullcycle4: [docker debug](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a09-docker-debug.md) — Docker para produção, 34%
+- [Gerando build da imagem via CI](../cursos/fullcycle3/f304-integracao-continua/m04-ci-com-docker/f304-m04-a03-gerando-build-da-imagem-via-ci.md)
+  - fullcycle4: [Demo Cloud Build](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a07-demo-cloud-build.md) — Pipelines, GitOps e ArgoCD, 39%
+  - fullcycle4: [Encerramento](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a08-encerramento.md) — Pipelines, GitOps e ArgoCD, 36%
+  - fullcycle4: [Demo CI Docker](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md) — Pipelines, GitOps e ArgoCD, 35%
+- [Dando push na imagem automaticamente](../cursos/fullcycle3/f304-integracao-continua/m04-ci-com-docker/f304-m04-a04-dando-push-na-imagem-automaticamente.md)
+  - fullcycle4: [Demo CI Docker](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md) — Pipelines, GitOps e ArgoCD, 34%
+  - fullcycle4: [Primeira definição do Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a04-primeira-definicao-do-github-actions.md) — Docker para produção, 31%
+  - fullcycle4: [Mount Secret](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a02-mount-secret.md) — Docker para produção, 27%
+- [Iniciando com Sonarqube](../cursos/fullcycle3/f304-integracao-continua/m05-sonarqube/f304-m05-a01-iniciando-com-sonarqube.md)
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 21%
+  - fullcycle4: [Docker](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a06-docker.md) — Containers Deep Dive, 20%
+  - fullcycle4: [Docker init](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a01-docker-init.md) — Docker na prática, 20%
+- [Instalando primeiro projeto](../cursos/fullcycle3/f304-integracao-continua/m05-sonarqube/f304-m05-a03-instalando-primeiro-projeto.md)
+  - fullcycle4: [Como o scanner de vulnerabilidades funciona](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a04-como-o-scanner-de-vulnerabilidades-funciona.md) — Docker para produção, 24%
+- [Trabalhando com cobertura de código](../cursos/fullcycle3/f304-integracao-continua/m05-sonarqube/f304-m05-a04-trabalhando-com-cobertura-de-codigo.md)
+  - fullcycle: [Cobertura de código pode ser um vilão](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a04-cobertura-de-codigo-pode-ser-um-vilao.md) — Desenvolvimento de Software e Aplicações com IA, 36%
+- [Preparando ambiente para o SonarCloud](../cursos/fullcycle3/f304-integracao-continua/m05-sonarqube/f304-m05-a06-preparando-ambiente-para-o-sonarcloud.md)
+  - fullcycle: [Pipeline de Segurança pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a09-pipeline-de-seguranca-pt3.md) — DevOps e SRE com IA, 23%
+- [Executando SonarCloud](../cursos/fullcycle3/f304-integracao-continua/m05-sonarqube/f304-m05-a07-executando-sonarcloud.md)
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 30%
+  - fullcycle: [Pipeline de Segurança pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a09-pipeline-de-seguranca-pt3.md) — DevOps e SRE com IA, 23%
+  - fullcycle4: [Integração contínua](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a07-integracao-continua.md) — Testcontainers, 22%
+- [Trocando de Quality Gate](../cursos/fullcycle3/f304-integracao-continua/m05-sonarqube/f304-m05-a08-trocando-de-quality-gate.md)
+  - fullcycle: [Criando gates de qualidade no CI](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a26-criando-gates-de-qualidade-no-ci.md) — Arquitetura na Era da IA, 31%
+  - fullcycle: [AGENTS.md improver](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m10-nova-feature-desafio-inicial/fc09-m10-a07-agents-md-improver.md) — Desenvolvimento em modo agente, 21%
+
+## Kubernetes
+
+- [Introdução ao Kubernetes](../cursos/fullcycle3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a01-introducao-ao-kubernetes.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 65%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 61%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 54%
+- [Instalando Kind](../cursos/fullcycle3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a02-instalando-kind.md)
+  - fullcycle4: [Instalando o KIND](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a01-instalando-o-kind.md) — Kubernetes, 60%
+  - fullcycle4: [Kind](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a01-kind.md) — Api Gateway, 45%
+  - fullcycle4: [Criando Clusters K8S](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a03-criando-clusters-k8s.md) — Kubernetes, 35%
+- [Criando primeiro cluster com Kind](../cursos/fullcycle3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a04-criando-primeiro-cluster-com-kind.md)
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 63%
+  - fullcycle4: [Instalando o KIND](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a01-instalando-o-kind.md) — Kubernetes, 60%
+  - fullcycle4: [Criando Clusters K8S](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a03-criando-clusters-k8s.md) — Kubernetes, 56%
+- [Criando cluster multi node](../cursos/fullcycle3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a05-criando-cluster-multi-node.md)
+  - fullcycle4: [Criando Clusters K8S](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a03-criando-clusters-k8s.md) — Kubernetes, 61%
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 59%
+  - fullcycle4: [Control Plane e Workers](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a04-control-plane-e-workers.md) — Kubernetes, 46%
+- [Mudança de contexto e extensão do VSCod](../cursos/fullcycle3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a06-mudanca-de-contexto-e-extensao-do-vscod.md)
+  - fullcycle4: [O Famoso KUBECTL](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a02-o-famoso-kubectl.md) — Kubernetes, 47%
+  - fullcycle4: [Criando Clusters K8S](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a03-criando-clusters-k8s.md) — Kubernetes, 29%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 26%
+- [Criando aplicação exemplo e imagem](../cursos/fullcycle3/f305-kubernetes/m03-primeiros-passos-na-pratica/f305-m03-a01-criando-aplicacao-exemplo-e-imagem.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 37%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 33%
+  - fullcycle4: [Encerramento](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a08-encerramento.md) — Pipelines, GitOps e ArgoCD, 32%
+- [Trabalhando com Pods](../cursos/fullcycle3/f305-kubernetes/m03-primeiros-passos-na-pratica/f305-m03-a02-trabalhando-com-pods.md)
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 46%
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 41%
+  - fullcycle4: [Acessando o pod com port-forward](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a07-acessando-o-pod-com-port-forward.md) — Kubernetes, 41%
+- [Criando primeira ReplicaSet](../cursos/fullcycle3/f305-kubernetes/m03-primeiros-passos-na-pratica/f305-m03-a03-criando-primeira-replicaset.md)
+  - fullcycle4: [Manifest](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a07-manifest.md) — Pipelines, GitOps e ArgoCD, 39%
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 39%
+  - fullcycle4: [Criando PODs e escalando](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a05-criando-pods-e-escalando.md) — Kubernetes, 30%
+- [O problema do ReplicaSet](../cursos/fullcycle3/f305-kubernetes/m03-primeiros-passos-na-pratica/f305-m03-a04-o-problema-do-replicaset.md)
+  - fullcycle4: [Criando PODs e escalando](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a05-criando-pods-e-escalando.md) — Kubernetes, 33%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 32%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 31%
+- [Implementando Deployment](../cursos/fullcycle3/f305-kubernetes/m03-primeiros-passos-na-pratica/f305-m03-a05-implementando-deployment.md)
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 51%
+  - fullcycle4: [Criando PODs e escalando](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a05-criando-pods-e-escalando.md) — Kubernetes, 40%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 40%
+- [Rollout e Revisões](../cursos/fullcycle3/f305-kubernetes/m03-primeiros-passos-na-pratica/f305-m03-a06-rollout-e-revisoes.md)
+  - fullcycle4: [Comandos de Rollout (desfazer atualização)](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a04-comandos-de-rollout-desfazer-atualizacao.md) — Kubernetes, 50%
+  - fullcycle4: [Criando PODs e escalando](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a05-criando-pods-e-escalando.md) — Kubernetes, 31%
+  - fullcycle4: [Conceitos Rollback](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m07-rollback-recuperacao-deploy/f425-m07-a07-conceitos-rollback.md) — Pipelines, GitOps e ArgoCD, 29%
+- [Entendendo o conceito de services](../cursos/fullcycle3/f305-kubernetes/m04-services/f305-m04-a01-entendendo-o-conceito-de-services.md)
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 59%
+  - fullcycle4: [Acessando o pod com port-forward](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a07-acessando-o-pod-com-port-forward.md) — Kubernetes, 57%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 47%
+- [Utilizando ClusterIP](../cursos/fullcycle3/f305-kubernetes/m04-services/f305-m04-a02-utilizando-clusterip.md)
+  - fullcycle4: [Manifest](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a07-manifest.md) — Pipelines, GitOps e ArgoCD, 41%
+  - fullcycle4: [Acessando o pod com port-forward](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a07-acessando-o-pod-com-port-forward.md) — Kubernetes, 37%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 36%
+- [Diferenças entre Port e targetPort](../cursos/fullcycle3/f305-kubernetes/m04-services/f305-m04-a03-diferencas-entre-port-e-targetport.md)
+  - fullcycle4: [Acessando o pod com port-forward](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a07-acessando-o-pod-com-port-forward.md) — Kubernetes, 55%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 34%
+  - fullcycle4: [Criando um service](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a08-criando-um-service.md) — Kubernetes, 31%
+- [Utilizando proxy para acessar API do Kubernetes](../cursos/fullcycle3/f305-kubernetes/m04-services/f305-m04-a04-utilizando-proxy-para-acessar-api-do-kubernetes.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 70%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 58%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 56%
+- [Trabalhando com LoadBalancer](../cursos/fullcycle3/f305-kubernetes/m04-services/f305-m04-a06-trabalhando-com-loadbalancer.md)
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 44%
+  - fullcycle4: [Criando um service](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a08-criando-um-service.md) — Kubernetes, 43%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 40%
+- [Entendendo objetos de configuração](../cursos/fullcycle3/f305-kubernetes/m05-objetos-de-configuracao/f305-m05-a01-entendendo-objetos-de-configuracao.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 52%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 41%
+  - fullcycle4: [Conceitos Helm Papel Kubernetes](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a03-conceitos-helm-papel-kubernetes.md) — Helm, 38%
+- [Utilizando variáveis de ambiente](../cursos/fullcycle3/f305-kubernetes/m05-objetos-de-configuracao/f305-m05-a02-utilizando-variaveis-de-ambiente.md)
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 27%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 26%
+  - fullcycle4: [Publicando aplicação no DockerHub](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a01-publicando-aplicacao-no-dockerhub.md) — Kubernetes, 26%
+- [Variáveis de ambiente com ConfigMap](../cursos/fullcycle3/f305-kubernetes/m05-objetos-de-configuracao/f305-m05-a03-variaveis-de-ambiente-com-configmap.md)
+  - fullcycle4: [Criando e usando ConfigMaps](../cursos/fullcycle4/f423-kubernetes/m05-configmap-e-secrets/f423-m05-a01-criando-e-usando-configmaps.md) — Kubernetes, 30%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 25%
+  - fullcycle: [Criando API Keys](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m03-primeiros-passos/fc18-m03-a02-criando-api-keys.md) — Nivelamento: Introdução ao LangChain, 24%
+- [Injetando ConfigMap na aplicação](../cursos/fullcycle3/f305-kubernetes/m05-objetos-de-configuracao/f305-m05-a04-injetando-configmap-na-aplicacao.md)
+  - fullcycle4: [Acessando o pod com port-forward](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a07-acessando-o-pod-com-port-forward.md) — Kubernetes, 28%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 26%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 26%
+- [Secrets e variáveis de ambiente](../cursos/fullcycle3/f305-kubernetes/m05-objetos-de-configuracao/f305-m05-a05-secrets-e-variaveis-de-ambiente.md)
+  - fullcycle4: [Trabalhando com Secrets no K8S](../cursos/fullcycle4/f423-kubernetes/m05-configmap-e-secrets/f423-m05-a03-trabalhando-com-secrets-no-k8s.md) — Kubernetes, 34%
+  - fullcycle4: [Config e secret do Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a11-config-e-secret-do-swarm.md) — Docker para produção, 28%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 28%
+- [Entendendo health check](../cursos/fullcycle3/f305-kubernetes/m06-probes/f305-m06-a01-entendendo-health-check.md)
+  - fullcycle4: [Probes](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a05-probes.md) — Kubernetes, 42%
+  - fullcycle4: [Demo Probe](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m07-rollback-recuperacao-deploy/f425-m07-a02-demo-probe.md) — Pipelines, GitOps e ArgoCD, 35%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 21%
+- [Criando endpoint Healthz](../cursos/fullcycle3/f305-kubernetes/m06-probes/f305-m06-a02-criando-endpoint-healthz.md)
+  - fullcycle4: [Probes](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a05-probes.md) — Kubernetes, 29%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 25%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 24%
+- [Liveness na prática](../cursos/fullcycle3/f305-kubernetes/m06-probes/f305-m06-a03-liveness-na-pratica.md)
+  - fullcycle4: [Probes](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a05-probes.md) — Kubernetes, 26%
+- [Entendendo readiness](../cursos/fullcycle3/f305-kubernetes/m06-probes/f305-m06-a04-entendendo-readiness.md)
+  - fullcycle4: [Probes](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a05-probes.md) — Kubernetes, 36%
+  - fullcycle4: [Acessando o pod com port-forward](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a07-acessando-o-pod-com-port-forward.md) — Kubernetes, 23%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m07-rollback-recuperacao-deploy/f425-m07-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 21%
+- [Combinando Liveness e Readiness](../cursos/fullcycle3/f305-kubernetes/m06-probes/f305-m06-a05-combinando-liveness-e-readiness.md)
+  - fullcycle4: [Probes](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a05-probes.md) — Kubernetes, 28%
+- [Trabalhando com startupProbe](../cursos/fullcycle3/f305-kubernetes/m06-probes/f305-m06-a06-trabalhando-com-startupprobe.md)
+  - fullcycle4: [Probes](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a05-probes.md) — Kubernetes, 46%
+  - fullcycle4: [Demo Probe](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m07-rollback-recuperacao-deploy/f425-m07-a02-demo-probe.md) — Pipelines, GitOps e ArgoCD, 32%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 21%
+- [Instalando metrics-server](../cursos/fullcycle3/f305-kubernetes/m07-resources-e-hpa/f305-m07-a01-instalando-metrics-server.md)
+  - fullcycle4: [Instalar o service metrics no K8S](../cursos/fullcycle4/f423-kubernetes/m04-metrics-e-escala/f423-m04-a01-instalar-o-service-metrics-no-k8s.md) — Kubernetes, 45%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 30%
+  - fullcycle4: [O Famoso KUBECTL](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a02-o-famoso-kubectl.md) — Kubernetes, 30%
+- [Entendendo utilização de Resources](../cursos/fullcycle3/f305-kubernetes/m07-resources-e-hpa/f305-m07-a02-entendendo-utilizacao-de-resources.md)
+  - fullcycle4: [Definir resources (request and limits) de CPU e Memória](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a07-definir-resources-request-and-limits-de-cpu-e.md) — Kubernetes, 32%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 22%
+- [Aplicando deployment com resources](../cursos/fullcycle3/f305-kubernetes/m07-resources-e-hpa/f305-m07-a03-aplicando-deployment-com-resources.md)
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 40%
+  - fullcycle4: [Criando PODs e escalando](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a05-criando-pods-e-escalando.md) — Kubernetes, 30%
+  - fullcycle4: [PV com EmptyDir](../cursos/fullcycle4/f423-kubernetes/m06-volumes-e-persistencia/f423-m06-a02-pv-com-emptydir.md) — Kubernetes, 26%
+- [Criando e configurando HPA](../cursos/fullcycle3/f305-kubernetes/m07-resources-e-hpa/f305-m07-a04-criando-e-configurando-hpa.md)
+  - fullcycle4: [Criando HPA](../cursos/fullcycle4/f423-kubernetes/m04-metrics-e-escala/f423-m04-a02-criando-hpa.md) — Kubernetes, 76%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 43%
+  - fullcycle4: [Teste de stress nos pods](../cursos/fullcycle4/f423-kubernetes/m04-metrics-e-escala/f423-m04-a03-teste-de-stress-nos-pods.md) — Kubernetes, 34%
+- [Teste de stress com fortio](../cursos/fullcycle3/f305-kubernetes/m07-resources-e-hpa/f305-m07-a06-teste-de-stress-com-fortio.md)
+  - fullcycle4: [Teste de stress nos pods](../cursos/fullcycle4/f423-kubernetes/m04-metrics-e-escala/f423-m04-a03-teste-de-stress-nos-pods.md) — Kubernetes, 33%
+  - fullcycle4: [Criando HPA](../cursos/fullcycle4/f423-kubernetes/m04-metrics-e-escala/f423-m04-a02-criando-hpa.md) — Kubernetes, 31%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 29%
+- [Entendendo volumes persistentes](../cursos/fullcycle3/f305-kubernetes/m08-statefulsets-e-volumes-persistentes/f305-m08-a01-entendendo-volumes-persistentes.md)
+  - fullcycle4: [Volumes e Persistência](../cursos/fullcycle4/f423-kubernetes/m06-volumes-e-persistencia/f423-m06-a01-volumes-e-persistencia.md) — Kubernetes, 31%
+  - fullcycle4: [Volumes e persistência de dados](../cursos/fullcycle4/f412-testcontainers/m05-gerenciamento-avancado-de-containers/f412-m05-a03-volumes-e-persistencia-de-dados.md) — Testcontainers, 29%
+  - fullcycle4: [Criando e inspecionando volumes](../cursos/fullcycle4/f402-docker-na-pratica/m04-volumes-e-bind-mounts/f402-m04-a05-criando-e-inspecionando-volumes.md) — Docker na prática, 29%
+- [Criando volume persistente e montando](../cursos/fullcycle3/f305-kubernetes/m08-statefulsets-e-volumes-persistentes/f305-m08-a02-criando-volume-persistente-e-montando.md)
+  - fullcycle4: [Volumes e Persistência](../cursos/fullcycle4/f423-kubernetes/m06-volumes-e-persistencia/f423-m06-a01-volumes-e-persistencia.md) — Kubernetes, 34%
+  - fullcycle4: [Usando PVC na prática](../cursos/fullcycle4/f423-kubernetes/m06-volumes-e-persistencia/f423-m06-a04-usando-pvc-na-pratica.md) — Kubernetes, 32%
+  - fullcycle4: [Criando PV e PVC](../cursos/fullcycle4/f423-kubernetes/m06-volumes-e-persistencia/f423-m06-a03-criando-pv-e-pvc.md) — Kubernetes, 32%
+- [Entendendo Stateless vs Stateful](../cursos/fullcycle3/f305-kubernetes/m08-statefulsets-e-volumes-persistentes/f305-m08-a03-entendendo-stateless-vs-stateful.md)
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 24%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 22%
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 21%
+- [Criando StatefulSet](../cursos/fullcycle3/f305-kubernetes/m08-statefulsets-e-volumes-persistentes/f305-m08-a04-criando-statefulset.md)
+  - fullcycle4: [Rollback](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a12-rollback.md) — Helm, 24%
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 23%
+  - fullcycle4: [Criando PODs e escalando](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a05-criando-pods-e-escalando.md) — Kubernetes, 22%
+- [Criando headless service](../cursos/fullcycle3/f305-kubernetes/m08-statefulsets-e-volumes-persistentes/f305-m08-a05-criando-headless-service.md)
+  - fullcycle4: [Criando um service](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a08-criando-um-service.md) — Kubernetes, 28%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 28%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 26%
+- [Criando volumes dinamicamente com statefulset](../cursos/fullcycle3/f305-kubernetes/m08-statefulsets-e-volumes-persistentes/f305-m08-a06-criando-volumes-dinamicamente-com-statefulset.md)
+  - fullcycle4: [Volumes](../cursos/fullcycle4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a03-volumes.md) — Docker na prática, 29%
+  - fullcycle4: [Criando e inspecionando volumes](../cursos/fullcycle4/f402-docker-na-pratica/m04-volumes-e-bind-mounts/f402-m04-a05-criando-e-inspecionando-volumes.md) — Docker na prática, 28%
+  - fullcycle4: [Trabalhando com volumes](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a06-trabalhando-com-volumes.md) — Docker na prática, 27%
+- [Devo usar meu banco de dados no kubernetes](../cursos/fullcycle3/f305-kubernetes/m08-statefulsets-e-volumes-persistentes/f305-m08-a07-devo-usar-meu-banco-de-dados-no-kubernetes.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 75%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 59%
+  - fullcycle4: [Conceitos Helm Papel Kubernetes](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a03-conceitos-helm-papel-kubernetes.md) — Helm, 54%
+- [Visao geral](../cursos/fullcycle3/f305-kubernetes/m09-ingress/f305-m09-a01-visao-geral.md)
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 38%
+  - fullcycle4: [Hands on - Load balancer DNS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a07-hands-on-load-balancer-dns.md) — Api Gateway, 35%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 33%
+- [Configurando aplicação no GKE](../cursos/fullcycle3/f305-kubernetes/m09-ingress/f305-m09-a02-configurando-aplicacao-no-gke.md)
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 29%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 29%
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 26%
+- [Instalando ingress nginx controller](../cursos/fullcycle3/f305-kubernetes/m09-ingress/f305-m09-a03-instalando-ingress-nginx-controller.md)
+  - fullcycle4: [Kind](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a01-kind.md) — Api Gateway, 28%
+  - fullcycle4: [Instalação](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a06-instalacao.md) — Helm, 27%
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 24%
+- [Configurando Ingress e DNS](../cursos/fullcycle3/f305-kubernetes/m09-ingress/f305-m09-a04-configurando-ingress-e-dns.md)
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 34%
+  - fullcycle: [Instrumentação e Consultas pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a06-instrumentacao-e-consultas-pt2.md) — DevOps e SRE com IA, 28%
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 27%
+- [Instalando cert manager](../cursos/fullcycle3/f305-kubernetes/m10-cert-manager/f305-m10-a01-instalando-cert-manager.md)
+  - fullcycle4: [Conceitos Helm Papel Kubernetes](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a03-conceitos-helm-papel-kubernetes.md) — Helm, 29%
+  - fullcycle4: [Kong Manager](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a08-kong-manager.md) — Api Gateway, 27%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a01-introducao.md) — Helm, 26%
+- [Configurando e emitindo certificado](../cursos/fullcycle3/f305-kubernetes/m10-cert-manager/f305-m10-a02-configurando-e-emitindo-certificado.md)
+  - fullcycle: [Certificado de conclusão](../cursos/fullcycle/fc01-comece-por-aqui/m02-primeiros-passos-no-curso/fc01-m02-a04-certificado-de-conclusao.md) — Comece por aqui, 37%
+  - fullcycle4: [Introdução hands on](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a02-introducao-hands-on.md) — Api Gateway, 22%
+  - fullcycle4: [Praticando com Notary v2](../cursos/fullcycle4/f405-docker-para-producao/m07-sbom-attestation-e-assinatura-de-imagens/f405-m07-a06-praticando-com-notary-v2.md) — Docker para produção, 21%
+- [Namespaces](../cursos/fullcycle3/f305-kubernetes/m11-namespaces-e-service-accounts/f305-m11-a01-namespaces.md)
+  - fullcycle4: [Criando e Removendo namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a02-criando-e-removendo-namespaces.md) — Kubernetes, 61%
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 37%
+  - fullcycle4: [Isolamento de recursos com namespaces e cgroups](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a05-isolamento-de-recursos-com-namespaces-e-cgroups.md) — Containers Deep Dive, 33%
+- [Contextos por namespace](../cursos/fullcycle3/f305-kubernetes/m11-namespaces-e-service-accounts/f305-m11-a02-contextos-por-namespace.md)
+  - fullcycle4: [Criando e Removendo namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a02-criando-e-removendo-namespaces.md) — Kubernetes, 51%
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 43%
+  - fullcycle4: [Namespaces no K8S](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a01-namespaces-no-k8s.md) — Kubernetes, 36%
+- [Entendendo Service Accounts](../cursos/fullcycle3/f305-kubernetes/m11-namespaces-e-service-accounts/f305-m11-a03-entendendo-service-accounts.md)
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 44%
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 40%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 40%
+- [Criando Service Account e Roles](../cursos/fullcycle3/f305-kubernetes/m11-namespaces-e-service-accounts/f305-m11-a04-criando-service-account-e-roles.md)
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 28%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 26%
+  - fullcycle4: [Criando um service](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a08-criando-um-service.md) — Kubernetes, 26%
+- [ClusterRole](../cursos/fullcycle3/f305-kubernetes/m11-namespaces-e-service-accounts/f305-m11-a05-clusterrole.md)
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 22%
+  - fullcycle4: [Namespaces no K8S](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a01-namespaces-no-k8s.md) — Kubernetes, 20%
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 20%
+
+## Service Mesh com Istio
+
+- [Introdução](../cursos/fullcycle3/f306-service-mesh-com-istio/m01-introducao/f306-m01-a01-introducao.md)
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 36%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 35%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 28%
+- [Service mesh vs Istio](../cursos/fullcycle3/f306-service-mesh-com-istio/m01-introducao/f306-m01-a03-service-mesh-vs-istio.md)
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 49%
+- [Principais recursos](../cursos/fullcycle3/f306-service-mesh-com-istio/m01-introducao/f306-m01-a04-principais-recursos.md)
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 27%
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 25%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 25%
+- [Arquitetura do istio](../cursos/fullcycle3/f306-service-mesh-com-istio/m01-introducao/f306-m01-a05-arquitetura-do-istio.md)
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 24%
+- [Sobre o processo de instalação](../cursos/fullcycle3/f306-service-mesh-com-istio/m03-instalacao/f306-m03-a01-sobre-o-processo-de-instalacao.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 46%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 38%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 37%
+- [Instalando k3d](../cursos/fullcycle3/f306-service-mesh-com-istio/m03-instalacao/f306-m03-a02-instalando-k3d.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a01-introducao.md) — DevOps e SRE com IA, 25%
+  - fullcycle: [Pipeline de Deploy pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a05-pipeline-de-deploy-pt4.md) — DevOps e SRE com IA, 23%
+- [Criando cluster](../cursos/fullcycle3/f306-service-mesh-com-istio/m03-instalacao/f306-m03-a03-criando-cluster.md)
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 61%
+  - fullcycle4: [Criando Clusters K8S](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a03-criando-clusters-k8s.md) — Kubernetes, 38%
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 34%
+- [Instalando istio no cluster](../cursos/fullcycle3/f306-service-mesh-com-istio/m03-instalacao/f306-m03-a05-instalando-istio-no-cluster.md)
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 22%
+- [Injetando sidecar proxy](../cursos/fullcycle3/f306-service-mesh-com-istio/m03-instalacao/f306-m03-a06-injetando-sidecar-proxy.md)
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 34%
+  - fullcycle: [LiteLLM Proxy na prática - parte 2](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a15-litellm-proxy-na-pratica-parte-2.md) — Arquitetura na Era da IA, 32%
+  - fullcycle4: [Criando e Removendo namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a02-criando-e-removendo-namespaces.md) — Kubernetes, 26%
+- [Configurando addons](../cursos/fullcycle3/f306-service-mesh-com-istio/m03-instalacao/f306-m03-a07-configurando-addons.md)
+  - fullcycle4: [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md) — Arquitetura Multitenant, 36%
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 34%
+  - fullcycle: [Instrumentação e Consultas pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a05-instrumentacao-e-consultas-pt3.md) — DevOps e SRE com IA, 29%
+- [Falando sobre gerenciamento de tráfego](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a01-falando-sobre-gerenciamento-de-trafego.md)
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 32%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 31%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 30%
+- [Conceitos básicos](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a02-conceitos-basicos.md)
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 26%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 22%
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 21%
+- [Resumindo conceitos](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a03-resumindo-conceitos.md)
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 26%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 21%
+- [Criando versões de deployments](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a04-criando-versoes-de-deployments.md)
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 30%
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 28%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 26%
+- [Criando deploy canário manualmente](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a05-criando-deploy-canario-manualmente.md)
+  - unipds: [ORQUESTRAÇÃO E SRE ASSISTIDA POR IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m03/d06-m03-a01-orquestracao-e-sre-assistida-por-ia-pt-1.md) — Ferramentas de IA para DevOps, 26%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 25%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 22%
+- [Criando virtual service e destination rule](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a07-criando-virtual-service-e-destination-rule.md)
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 25%
+- [Tipos de load balancer](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a08-tipos-de-load-balancer.md)
+  - fullcycle4: [Hands on - Load balancer DNS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a07-hands-on-load-balancer-dns.md) — Api Gateway, 45%
+  - fullcycle4: [Desprovisionamento](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a10-desprovisionamento.md) — Api Gateway, 34%
+  - fullcycle4: [Teste de stress nos pods](../cursos/fullcycle4/f423-kubernetes/m04-metrics-e-escala/f423-m04-a03-teste-de-stress-nos-pods.md) — Kubernetes, 32%
+- [Stick session e consistent hash](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a09-stick-session-e-consistent-hash.md)
+  - fullcycle4: [Introdução ao balanceamento de carga](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a01-introducao-ao-balanceamento-de-carga.md) — Api Gateway, 21%
+- [Fault injection na prática](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a12-fault-injection-na-pratica.md)
+  - fullcycle: [Deploy do Fault Injection MCP](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a08-deploy-do-fault-injection-mcp.md) — DevOps e SRE com IA, 35%
+- [Circuit breaker](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a13-circuit-breaker.md)
+  - fullcycle4: [Circuit Breaker na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a05-circuit-breaker-na-pratica.md) — Design de API's, 61%
+  - fullcycle4: [Introdução aos testes de estresse](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m06-teste-de-carga-e-estresse/f411-m06-a02-introducao-aos-testes-de-estresse.md) — Testes avançados: Padrões, tipos e ferramentas, 35%
+- [Preparando ambiente para circuit breaker](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a14-preparando-ambiente-para-circuit-breaker.md)
+  - fullcycle4: [Circuit Breaker na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a05-circuit-breaker-na-pratica.md) — Design de API's, 59%
+  - fullcycle4: [Introdução aos testes de estresse](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m06-teste-de-carga-e-estresse/f411-m06-a02-introducao-aos-testes-de-estresse.md) — Testes avançados: Padrões, tipos e ferramentas, 33%
+- [Circuit breaker na prática](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a15-circuit-breaker-na-pratica.md)
+  - fullcycle4: [Circuit Breaker na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a05-circuit-breaker-na-pratica.md) — Design de API's, 65%
+  - fullcycle4: [Introdução aos testes de estresse](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m06-teste-de-carga-e-estresse/f411-m06-a02-introducao-aos-testes-de-estresse.md) — Testes avançados: Padrões, tipos e ferramentas, 36%
+  - fullcycle: [Host, Client e Server](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m03-arquitetura-mcp/fc16-m03-a01-host-client-e-server.md) — Protocolos de Comunicação, 21%
+- [Iniciando com gateways](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a16-iniciando-com-gateways.md)
+  - fullcycle4: [Criando um service](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a08-criando-um-service.md) — Kubernetes, 22%
+  - fullcycle4: [Criando PODs e escalando](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a05-criando-pods-e-escalando.md) — Kubernetes, 21%
+- [Configurando ingress gateway](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a17-configurando-ingress-gateway.md)
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 23%
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 21%
+  - fullcycle4: [Kind](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a01-kind.md) — Api Gateway, 21%
+- [Reconfigurando virtual service](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a18-reconfigurando-virtual-service.md)
+  - unipds: [BIBLIOTECA VIRTUAL](../cursos/unipds/d00-ambientacao/b05-academico/d00-b05-a02-biblioteca-virtual.md) — Ambientação, 26%
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 20%
+  - fullcycle: [LiteLLM Proxy - Fluxo da requisição](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a09-litellm-proxy-fluxo-da-requisicao.md) — Arquitetura na Era da IA, 20%
+- [Trabalhando com prefixos](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a19-trabalhando-com-prefixos.md)
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 23%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 21%
+- [Configurando domínios](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a20-configurando-dominios.md)
+  - fullcycle4: [Extras Hosts](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a09-extras-hosts.md) — Docker na prática, 27%
+
+## API Gateway
+
+- [Introdução](../cursos/fullcycle3/f307-api-gateway/m01-conceitos-basicos/f307-m01-a01-introducao.md)
+  - fullcycle4: [Inconsistências em times distribuidos](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a04-inconsistencias-em-times-distribuidos.md) — Design de API's, 20%
+- [O que é Gateway](../cursos/fullcycle3/f307-api-gateway/m01-conceitos-basicos/f307-m01-a03-o-que-e-gateway.md)
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a01-introducao.md) — Api Gateway, 23%
+- [Tipos API Gateway](../cursos/fullcycle3/f307-api-gateway/m01-conceitos-basicos/f307-m01-a04-tipos-api-gateway.md)
+  - fullcycle4: [Comparativo técnico](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a06-comparativo-tecnico.md) — Api Gateway, 23%
+- [Papel API Gateway](../cursos/fullcycle3/f307-api-gateway/m01-conceitos-basicos/f307-m01-a05-papel-api-gateway.md)
+  - fullcycle: [Governança mínima - acesso, custo e limites](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a12-governanca-minima-acesso-custo-e-limites.md) — Arquitetura na Era da IA, 23%
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 21%
+  - unipds: [GOVERNANÇA DE IA](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m01/d10-m01-a01-governanca-de-ia.md) — Segurança e Governança em IA, 21%
+- [Vantagens e desvantagens API Gateway](../cursos/fullcycle3/f307-api-gateway/m01-conceitos-basicos/f307-m01-a06-vantagens-e-desvantagens-api-gateway.md)
+  - fullcycle4: [Overview de aplicação front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a01-overview-de-aplicacao-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 27%
+  - fullcycle4: [Microsserviços - Vantagens e Desvantagens](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a04-microsservicos-vantagens-e-desvantagens.md) — Decomposição de monolíticos para microsserviços, 26%
+  - unipds: [GOVERNANÇA DE IA](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m01/d10-m01-a01-governanca-de-ia.md) — Segurança e Governança em IA, 23%
+- [Como escolher API Gateway](../cursos/fullcycle3/f307-api-gateway/m01-conceitos-basicos/f307-m01-a07-como-escolher-api-gateway.md)
+  - fullcycle4: [Comparativo técnico](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a06-comparativo-tecnico.md) — Api Gateway, 21%
+- [kong API Gateway](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a01-kong-api-gateway.md)
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 49%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 41%
+  - fullcycle4: [Kong Manager](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a08-kong-manager.md) — Api Gateway, 41%
+- [Subscriptions](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a02-subscriptions.md)
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 27%
+  - fullcycle4: [Kong Manager](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a08-kong-manager.md) — Api Gateway, 26%
+  - fullcycle4: [Plugins](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a03-plugins.md) — Api Gateway, 23%
+- [Modelos Deployment](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a03-modelos-deployment.md)
+  - fullcycle4: [Control Plane e Workers](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a04-control-plane-e-workers.md) — Kubernetes, 28%
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 25%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 25%
+- [Docker Compose](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a04-docker-compose.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 43%
+  - fullcycle4: [Escolha do nome de arquivo Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a01-escolha-do-nome-de-arquivo-docker-compose.md) — Docker para desenvolvimento, 38%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 38%
+- [Konga](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a05-konga.md)
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 22%
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 20%
+- [Serviços](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a06-servicos.md)
+  - fullcycle4: [Criação de serviços](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a02-criacao-de-servicos.md) — Api Gateway, 33%
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 29%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 26%
+- [Rotas](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a07-rotas.md)
+  - fullcycle4: [Criação de serviços](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a02-criacao-de-servicos.md) — Api Gateway, 27%
+- [Plugins](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a08-plugins.md)
+  - fullcycle4: [Configuração de ambiente do capítulo para manipular os plugins](../cursos/fullcycle4/f418-rabbitmq/m09-plugins/f418-m09-a04-configuracao-de-ambiente-do-capitulo-para.md) — RabbitMQ, 45%
+  - fullcycle4: [Introdução aos plugins](../cursos/fullcycle4/f418-rabbitmq/m09-plugins/f418-m09-a01-introducao-aos-plugins.md) — RabbitMQ, 43%
+  - fullcycle4: [Construção de plugins](../cursos/fullcycle4/f418-rabbitmq/m09-plugins/f418-m09-a09-construcao-de-plugins.md) — RabbitMQ, 41%
+- [Correlation id](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a09-correlation-id.md)
+  - fullcycle4: [Plugins](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a03-plugins.md) — Api Gateway, 30%
+  - fullcycle4: [Rate Limit](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a08-rate-limit.md) — Api Gateway, 26%
+- [Rate limiting ip](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a10-rate-limiting-ip.md)
+  - fullcycle4: [Rate Limit](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a08-rate-limit.md) — Api Gateway, 39%
+  - fullcycle4: [Plugins](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a03-plugins.md) — Api Gateway, 38%
+  - fullcycle4: [Rate Limit distribuído](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a09-rate-limit-distribuido.md) — Api Gateway, 36%
+- [Response tranformer](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a11-response-tranformer.md)
+  - fullcycle4: [Plugins](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a03-plugins.md) — Api Gateway, 27%
+- [Consumers](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a12-consumers.md)
+  - fullcycle4: [Consumers - Pagamentos](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a11-consumers-pagamentos.md) — Decomposição de monolíticos para microsserviços, 25%
+  - fullcycle4: [Consumers - Reservas](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a13-consumers-reservas.md) — Decomposição de monolíticos para microsserviços, 24%
+- [Basic auth](../cursos/fullcycle3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a13-basic-auth.md)
+  - fullcycle4: [Autenticação na Web](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a06-autenticacao-na-web.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 26%
+  - fullcycle4: [Rate Limit](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a08-rate-limit.md) — Api Gateway, 23%
+- [Características não funcionais](../cursos/fullcycle3/f307-api-gateway/m04-decisoes-na-escolha-do-api-gateway/f307-m04-a01-caracteristicas-nao-funcionais.md)
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 24%
+  - fullcycle4: [Kong Manager](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a08-kong-manager.md) — Api Gateway, 21%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 21%
+- [Monitoramento](../cursos/fullcycle3/f307-api-gateway/m05-observabilidade/f307-m05-a01-monitoramento.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 45%
+  - fullcycle4: [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md) — Arquitetura Multitenant, 34%
+  - fullcycle: [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a01-introducao.md) — DevOps e SRE com IA, 30%
+- [Logging](../cursos/fullcycle3/f307-api-gateway/m05-observabilidade/f307-m05-a02-logging.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 22%
+- [Tracing](../cursos/fullcycle3/f307-api-gateway/m05-observabilidade/f307-m05-a03-tracing.md)
+  - fullcycle: [Enviando traces para o Jaeger via OTLP](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a07-enviando-traces-para-o-jaeger-via-otlp.md) — Arquitetura na Era da IA, 38%
+  - fullcycle4: [Gerenciamento de contexto multi-tenant com distributed tracing](../cursos/fullcycle4/f416-arquitetura-multitenant/m07-escalabilidade-microsservicos-e-design/f416-m07-a03-gerenciamento-de-contexto-multi-tenant-com.md) — Arquitetura Multitenant, 36%
+  - fullcycle4: [Handling de erros e status codes](../cursos/fullcycle4/f409-design-de-api-s/m04-design-patterns-e-otimizacoes-em-apis/f409-m04-a01-handling-de-erros-e-status-codes.md) — Design de API's, 34%
+- [Day two](../cursos/fullcycle3/f307-api-gateway/m05-observabilidade/f307-m05-a04-day-two.md)
+  - fullcycle4: [Comparativo técnico](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a06-comparativo-tecnico.md) — Api Gateway, 29%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 22%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 21%
+
+## API Gateway com Kong e Kubernetes
+
+- [Principais conceitos](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m01-conceitos-basicos/f308-m01-a01-principais-conceitos.md)
+  - fullcycle4: [Kong Manager](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a08-kong-manager.md) — Api Gateway, 25%
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 24%
+  - fullcycle4: [Rate Limit](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a08-rate-limit.md) — Api Gateway, 24%
+- [Kubernetes ingress kong](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m01-conceitos-basicos/f308-m01-a02-kubernetes-ingress-kong.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 51%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 49%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 47%
+- [Modelos deployment kong kubernetes](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m01-conceitos-basicos/f308-m01-a03-modelos-deployment-kong-kubernetes.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 53%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 49%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 47%
+- [Instalando kong](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m01-conceitos-basicos/f308-m01-a04-instalando-kong.md)
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 49%
+  - fullcycle4: [Kind](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a01-kind.md) — Api Gateway, 47%
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 44%
+- [Ferramentas adicionais](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m01-conceitos-basicos/f308-m01-a05-ferramentas-adicionais.md)
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 26%
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 25%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 24%
+- [Crd plugins](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m03-kong-kubernetes/f308-m03-a01-crd-plugins.md)
+  - fullcycle4: [Rate Limit](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a08-rate-limit.md) — Api Gateway, 47%
+  - fullcycle4: [Rate Limit distribuído](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a09-rate-limit-distribuido.md) — Api Gateway, 39%
+  - fullcycle4: [Plugins](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a03-plugins.md) — Api Gateway, 37%
+- [Kong ingress](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m03-kong-kubernetes/f308-m03-a02-kong-ingress.md)
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 47%
+  - fullcycle4: [Kind](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a01-kind.md) — Api Gateway, 36%
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 35%
+- [Open id provider](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m03-kong-kubernetes/f308-m03-a03-open-id-provider.md)
+  - fullcycle4: [Introdução hands on](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a02-introducao-hands-on.md) — Api Gateway, 23%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 23%
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 21%
+- [Kong openid plugin](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m03-kong-kubernetes/f308-m03-a04-kong-openid-plugin.md)
+  - fullcycle4: [Introdução hands on](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a02-introducao-hands-on.md) — Api Gateway, 31%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 31%
+  - fullcycle4: [Kong Manager](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a08-kong-manager.md) — Api Gateway, 31%
+- [APIOps](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a01-apiops.md)
+  - fullcycle: [DevOps e SRE](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a01-devops-e-sre.md) — Bônus MBA, 23%
+  - unipds: [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a12-o-que-podemos-fazer-com-ia-em-devops-pt-1.md) — Ferramentas de IA para DevOps, 21%
+- [GitOps](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a02-gitops.md)
+  - fullcycle4: [Encerramento](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a04-encerramento.md) — Pipelines, GitOps e ArgoCD, 43%
+  - fullcycle4: [Benefícios](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a02-beneficios.md) — Pipelines, GitOps e ArgoCD, 30%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 29%
+- [Ferramentas necessárias](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a03-ferramentas-necessarias.md)
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 42%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 24%
+  - fullcycle4: [Argo CD Interface](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a03-argo-cd-interface.md) — Pipelines, GitOps e ArgoCD, 21%
+- [Validando openapi lint](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a04-validando-openapi-lint.md)
+  - fullcycle: [Desenvolvendo config, openapi e msw do Next.js - parte 2](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a14-desenvolvendo-config-openapi-e-msw-do-next-js.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+  - fullcycle: [Criando OpenAPI do projeto - implementação](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a07-criando-openapi-do-projeto-implementacao.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+  - fullcycle: [Desenvolvendo config, openapi e msw do Next.js - parte 1](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a13-desenvolvendo-config-openapi-e-msw-do-next-js.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+- [Instalando_argo](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a06-instalando-argo.md)
+  - fullcycle4: [Argo CD Install](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a04-argo-cd-install.md) — Pipelines, GitOps e ArgoCD, 64%
+  - fullcycle4: [Argo CD Interface](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a03-argo-cd-interface.md) — Pipelines, GitOps e ArgoCD, 59%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 44%
+- [Rodando pipeline](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a07-rodando-pipeline.md)
+  - fullcycle: [Pipeline de Segurança pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a10-pipeline-de-seguranca-pt4.md) — DevOps e SRE com IA, 33%
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 31%
+- [K6 testkube](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m05-iniciando-com-testes-de-carga/f308-m05-a01-k6-testkube.md)
+  - fullcycle4: [O Famoso KUBECTL](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a02-o-famoso-kubectl.md) — Kubernetes, 26%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 21%
+- [Preparando cluster](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m05-iniciando-com-testes-de-carga/f308-m05-a02-preparando-cluster.md)
+  - fullcycle4: [Criando HPA](../cursos/fullcycle4/f423-kubernetes/m04-metrics-e-escala/f423-m04-a02-criando-hpa.md) — Kubernetes, 33%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 30%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 28%
+- [Aplicando cargas](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m05-iniciando-com-testes-de-carga/f308-m05-a03-aplicando-cargas.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 41%
+  - fullcycle: [Instrumentação e Consultas pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a06-instrumentacao-e-consultas-pt2.md) — DevOps e SRE com IA, 26%
+  - fullcycle4: [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md) — Arquitetura Multitenant, 25%
+- [Configurando apps logs](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m06-kong-em-ambientes-produtivos/f308-m06-a01-configurando-apps-logs.md)
+  - fullcycle4: [Argo CD Install](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a04-argo-cd-install.md) — Pipelines, GitOps e ArgoCD, 21%
+- [Configurando coleta logs kong](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m06-kong-em-ambientes-produtivos/f308-m06-a02-configurando-coleta-logs-kong.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 20%
+- [Analisando kong](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m06-kong-em-ambientes-produtivos/f308-m06-a03-analisando-kong.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 29%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 22%
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 21%
+
+## Observabilidade
+
+- [Introdução](../cursos/fullcycle3/f309-observabilidade/m01-introducao/f309-m01-a01-introducao.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 46%
+  - fullcycle: [Checklist de produção para observabilidade com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a16-checklist-de-producao-para-observabilidade-com-ia.md) — Arquitetura na Era da IA, 39%
+  - fullcycle: [Ferramentas de mercado e categorias de observabilidade](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a12-ferramentas-de-mercado-e-categorias-de.md) — Arquitetura na Era da IA, 31%
+- [O que realmente e observabilidade](../cursos/fullcycle3/f309-observabilidade/m01-introducao/f309-m01-a02-o-que-realmente-e-observabilidade.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 67%
+  - fullcycle: [Checklist de produção para observabilidade com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a16-checklist-de-producao-para-observabilidade-com-ia.md) — Arquitetura na Era da IA, 56%
+  - fullcycle: [Ferramentas de mercado e categorias de observabilidade](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a12-ferramentas-de-mercado-e-categorias-de.md) — Arquitetura na Era da IA, 46%
+- [Observabilidade vs Monitoramento](../cursos/fullcycle3/f309-observabilidade/m01-introducao/f309-m01-a03-observabilidade-vs-monitoramento.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 56%
+  - fullcycle: [Checklist de produção para observabilidade com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a16-checklist-de-producao-para-observabilidade-com-ia.md) — Arquitetura na Era da IA, 46%
+  - fullcycle4: [Observabilidade Multi-Tenant com OpenTelemetry](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a04-observabilidade-multi-tenant-com-opentelemetry.md) — Arquitetura Multitenant, 39%
+- [Os 3 pilares](../cursos/fullcycle3/f309-observabilidade/m01-introducao/f309-m01-a04-os-3-pilares.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 36%
+  - fullcycle: [Ferramentas de mercado e categorias de observabilidade](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a12-ferramentas-de-mercado-e-categorias-de.md) — Arquitetura na Era da IA, 27%
+  - fullcycle: [Checklist de produção para observabilidade com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a16-checklist-de-producao-para-observabilidade-com-ia.md) — Arquitetura na Era da IA, 24%
+- [Introdução ao Elastic Stack](../cursos/fullcycle3/f309-observabilidade/m02-elastic-stack/f309-m02-a02-introducao-ao-elastic-stack.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 21%
+- [Beats e Elastic Stack](../cursos/fullcycle3/f309-observabilidade/m02-elastic-stack/f309-m02-a05-beats-e-elastic-stack.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 20%
+- [Visão geral do Kibana](../cursos/fullcycle3/f309-observabilidade/m02-elastic-stack/f309-m02-a08-visao-geral-do-kibana.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 28%
+  - fullcycle: [Ferramentas de mercado e categorias de observabilidade](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a12-ferramentas-de-mercado-e-categorias-de.md) — Arquitetura na Era da IA, 22%
+- [Metricbeat](../cursos/fullcycle3/f309-observabilidade/m02-elastic-stack/f309-m02-a09-metricbeat.md)
+  - fullcycle4: [Instalar o service metrics no K8S](../cursos/fullcycle4/f423-kubernetes/m04-metrics-e-escala/f423-m04-a01-instalar-o-service-metrics-no-k8s.md) — Kubernetes, 24%
+- [Uptime e Heartbeat](../cursos/fullcycle3/f309-observabilidade/m02-elastic-stack/f309-m02-a10-uptime-e-heartbeat.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 21%
+- [Configurando nginx](../cursos/fullcycle3/f309-observabilidade/m02-elastic-stack/f309-m02-a14-configurando-nginx.md)
+  - fullcycle4: [Fazendo build de nossa aplicação](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a03-fazendo-build-de-nossa-aplicacao.md) — Docker na prática, 30%
+  - fullcycle4: [Criando configuração do Nginx como proxy reverso e proxy cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a05-criando-configuracao-do-nginx-como-proxy-reverso.md) — REST e Níveis de Maturidade na prática, 29%
+  - fullcycle4: [Arquitetura do projeto que usaremos com Docker Compose](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a04-arquitetura-do-projeto-que-usaremos-com-docker.md) — Docker para produção, 26%
+- [Fazendo deploy na Elastic Cloud](../cursos/fullcycle3/f309-observabilidade/m02-elastic-stack/f309-m02-a16-fazendo-deploy-na-elastic-cloud.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 23%
+- [Prometheus](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a02-prometheus.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 46%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 46%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 45%
+- [Conceitos iniciais](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a03-conceitos-iniciais.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 45%
+  - fullcycle4: [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md) — Arquitetura Multitenant, 34%
+  - fullcycle4: [Alertas por Tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a07-alertas-por-tenant.md) — Arquitetura Multitenant, 32%
+- [Dinâmica de funcionamento](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a04-dinamica-de-funcionamento.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 32%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 30%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 29%
+- [Prometheus vs pull](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a05-prometheus-vs-pull.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 44%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 41%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 41%
+- [Dinâmica dos exporters](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a06-dinamica-dos-exporters.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 23%
+- [Arquitetura do Prometheus](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a07-arquitetura-do-prometheus.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 48%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 40%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 39%
+- [Trabalhando com dados](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a08-trabalhando-com-dados.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 30%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 26%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 25%
+- [Tipos de métricas](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a09-tipos-de-metricas.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 23%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 21%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 21%
+- [PromQL](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a10-promql.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 35%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 31%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 31%
+- [Tour no prometheus.io](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a11-tour-no-prometheus-io.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 46%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 38%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 36%
+- [Executando prometheus pela primeira vez](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a12-executando-prometheus-pela-primeira-vez.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 53%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 41%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 41%
+- [Visão geral do dashboard padrão](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a13-visao-geral-do-dashboard-padrao.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 36%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 26%
+- [Utilizando cAdvisor](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a14-utilizando-cadvisor.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 33%
+  - fullcycle: [C2-Containers](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a04-c2-containers.md) — Design Docs com IA, 30%
+  - fullcycle4: [Prática - Reuso de containers com Docker Compose](../cursos/fullcycle4/f412-testcontainers/m07-reuso-de-containers/f412-m07-a05-pratica-reuso-de-containers-com-docker-compose.md) — Testcontainers, 29%
+- [Apresentando o Grafana](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a15-apresentando-o-grafana.md)
+  - fullcycle4: [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md) — Arquitetura Multitenant, 60%
+  - unipds: [OBSERVABILIDADE PREDITIVA COM IA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a03-observabilidade-preditiva-com-ia-pt-3.md) — Ferramentas de IA para DevOps, 51%
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 45%
+- [Preparando ambiente Golang](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a16-preparando-ambiente-golang.md)
+  - fullcycle4: [docker init](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a02-docker-init.md) — Docker para produção, 25%
+  - fullcycle4: [Multistage Build e Aplicação em Golang](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a09-multistage-build-e-aplicacao-em-golang.md) — Docker na prática, 25%
+  - fullcycle4: [Integração com Visual Studio](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a03-integracao-com-visual-studio.md) — Docker para desenvolvimento, 23%
+- [Criando métrica do tipo Gauge](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a17-criando-metrica-do-tipo-gauge.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 23%
+- [Trabalhando com Counter](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a18-trabalhando-com-counter.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 22%
+- [Criando histogram](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a19-criando-histogram.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 23%
+  - fullcycle: [Observabilidade de Agentes pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a13-observabilidade-de-agentes-pt3.md) — DevOps e SRE com IA, 22%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 21%
+- [Ativando novo target no Prometheus](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a20-ativando-novo-target-no-prometheus.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 47%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 43%
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 42%
+- [Criando dashboard usando Gauge](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a21-criando-dashboard-usando-gauge.md)
+  - unipds: [OBSERVABILIDADE PREDITIVA COM IA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a03-observabilidade-preditiva-com-ia-pt-3.md) — Ferramentas de IA para DevOps, 41%
+  - fullcycle4: [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md) — Arquitetura Multitenant, 35%
+  - fullcycle: [Instrumentação e Consultas pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a05-instrumentacao-e-consultas-pt3.md) — DevOps e SRE com IA, 27%
+- [Adicionando painel Counter](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a22-adicionando-painel-counter.md)
+  - fullcycle: [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 30%
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 30%
+  - fullcycle: [Observabilidade de Agentes pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a12-observabilidade-de-agentes-pt2.md) — DevOps e SRE com IA, 26%
+- [Configurando alerta no Grafana](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a24-configurando-alerta-no-grafana.md)
+  - fullcycle4: [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md) — Arquitetura Multitenant, 45%
+  - unipds: [OBSERVABILIDADE PREDITIVA COM IA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a03-observabilidade-preditiva-com-ia-pt-3.md) — Ferramentas de IA para DevOps, 44%
+  - unipds: [OBSERVABILIDADE PREDITIVA COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a01-observabilidade-preditiva-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 34%
+- [Disparando alarmes](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a25-disparando-alarmes.md)
+  - fullcycle4: [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 29%
+  - fullcycle4: [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md) — Arquitetura Multitenant, 28%
+  - unipds: [OBSERVABILIDADE PREDITIVA COM IA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a03-observabilidade-preditiva-com-ia-pt-3.md) — Ferramentas de IA para DevOps, 27%
+
+## Introdução a OpenTelemetry
+
+- [Introdução ao OTEL](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a01-introducao-ao-otel.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 74%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 71%
+  - fullcycle: [Instrumentando o pipeline com OpenTelemetry](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a04-instrumentando-o-pipeline-com-opentelemetry.md) — Arquitetura na Era da IA, 57%
+- [Agenda](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a03-agenda.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 49%
+  - fullcycle: [Agenda](../cursos/fullcycle/fc14-empreendedorismo/m01-introducao/fc14-m01-a02-agenda.md) — Empreendedorismo, 49%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 43%
+- [Revisitando observabilidade](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a04-revisitando-observabilidade.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 63%
+  - fullcycle: [Ferramentas de mercado e categorias de observabilidade](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a12-ferramentas-de-mercado-e-categorias-de.md) — Arquitetura na Era da IA, 46%
+  - fullcycle: [Checklist de produção para observabilidade com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a16-checklist-de-producao-para-observabilidade-com-ia.md) — Arquitetura na Era da IA, 46%
+- [Centralização e customização de telemetria](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a05-centralizacao-e-customizacao-de-telemetria.md)
+  - fullcycle: [Ferramentas de mercado e categorias de observabilidade](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a12-ferramentas-de-mercado-e-categorias-de.md) — Arquitetura na Era da IA, 35%
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 30%
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 30%
+- [OpenTelemetry Seja bem vindo](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a06-opentelemetry-seja-bem-vindo.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 72%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 70%
+  - fullcycle: [Instrumentando o pipeline com OpenTelemetry](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a04-instrumentando-o-pipeline-com-opentelemetry.md) — Arquitetura na Era da IA, 55%
+- [O que é OpenTelemetry](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a08-o-que-e-opentelemetry.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 78%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 70%
+  - fullcycle4: [Observabilidade Multi-Tenant com OpenTelemetry](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a04-observabilidade-multi-tenant-com-opentelemetry.md) — Arquitetura Multitenant, 62%
+- [Componentes principais do OTEL](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a09-componentes-principais-do-otel.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 73%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 66%
+  - fullcycle: [Instrumentando o pipeline com OpenTelemetry](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a04-instrumentando-o-pipeline-com-opentelemetry.md) — Arquitetura na Era da IA, 57%
+- [Navegando pelo opentelemetry.io](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a10-navegando-pelo-opentelemetry-io.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 75%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 69%
+  - fullcycle4: [Observabilidade Multi-Tenant com OpenTelemetry](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a04-observabilidade-multi-tenant-com-opentelemetry.md) — Arquitetura Multitenant, 60%
+- [Tipos de Collector](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a11-tipos-de-collector.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 34%
+  - fullcycle: [Controlando captura de conteúdo por ambiente](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a11-controlando-captura-de-conteudo-por-ambiente.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 23%
+- [Instrumentação manual vs automática](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a12-instrumentacao-manual-vs-automatica.md)
+  - fullcycle: [Instrumentação e Consultas pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a04-instrumentacao-e-consultas-pt1.md) — DevOps e SRE com IA, 44%
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 35%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 28%
+- [Visitando nosso código em Go](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a13-visitando-nosso-codigo-em-go.md)
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 35%
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 32%
+  - fullcycle: [Instrumentando o pipeline com OpenTelemetry](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a04-instrumentando-o-pipeline-com-opentelemetry.md) — Arquitetura na Era da IA, 26%
+- [Tracing na pratica com Zipkin](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a14-tracing-na-pratica-com-zipkin.md)
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 32%
+  - fullcycle4: [Handling de erros e status codes](../cursos/fullcycle4/f409-design-de-api-s/m04-design-patterns-e-otimizacoes-em-apis/f409-m04-a01-handling-de-erros-e-status-codes.md) — Design de API's, 31%
+  - fullcycle: [Enviando traces para o Jaeger via OTLP](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a07-enviando-traces-para-o-jaeger-via-otlp.md) — Arquitetura na Era da IA, 28%
+- [Principais repositórios](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a16-principais-repositorios.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 47%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 42%
+  - fullcycle4: [Observabilidade Multi-Tenant com OpenTelemetry](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a04-observabilidade-multi-tenant-com-opentelemetry.md) — Arquitetura Multitenant, 35%
+
+## Terraform
+
+- [Introdução](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a01-introducao.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 38%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 25%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 24%
+- [Sobre o Terraform](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a02-sobre-o-terraform.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 47%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 33%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 30%
+- [idempotência](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a03-idempotencia.md)
+  - fullcycle4: [Declarativa x Interativa](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a04-declarativa-x-interativa.md) — Api Gateway, 25%
+- [Terraform vs Ansible](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a04-terraform-vs-ansible.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 35%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 20%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 20%
+- [Gerenciamento de estado](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a05-gerenciamento-de-estado.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 39%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 28%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 24%
+- [Tour pelo Terraform.io](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a01-tour-pelo-terraform-io.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 44%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 30%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 27%
+- [Instalando o Terraform](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a02-instalando-o-terraform.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 46%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 31%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 29%
+- [Executando o Terraform pela primeira vez](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a03-executando-o-terraform-pela-primeira-vez.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 42%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 30%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 29%
+- [Trabalhando com variáveis](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a04-trabalhando-com-variaveis.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 29%
+- [Outputs](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a05-outputs.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 24%
+- [Conceitos de VPC na AWS](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a02-conceitos-de-vpc-na-aws.md)
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 27%
+  - fullcycle4: [Demonstração](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a06-demonstracao.md) — Api Gateway, 20%
+- [Entendendo conceitos no console da AWS](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a03-entendendo-conceitos-no-console-da-aws.md)
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 21%
+- [Criando user admin na AWS](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a04-criando-user-admin-na-aws.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 22%
+- [Configurando AWS CLI](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a05-configurando-aws-cli.md)
+  - fullcycle4: [Instalando Docker Desktop no Mac](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a09-instalando-docker-desktop-no-mac.md) — Docker na prática, 21%
+- [Criando VPC](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a06-criando-vpc.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 23%
+- [Criando subnets](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a07-criando-subnets.md)
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 29%
+  - fullcycle4: [Criação de load balancers](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a05-criacao-de-load-balancers.md) — Api Gateway, 21%
+- [Refatorando subnets](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a08-refatorando-subnets.md)
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 28%
+  - fullcycle4: [Criação de load balancers](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a05-criacao-de-load-balancers.md) — Api Gateway, 21%
+- [Internet Gateway e Route Table](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a09-internet-gateway-e-route-table.md)
+  - fullcycle4: [Criando e Deletando Tabelas](../cursos/fullcycle4/f427-mysql/m03-ddl/f427-m03-a03-criando-e-deletando-tabelas.md) — MySQL, 21%
+- [Criando security group](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a10-criando-security-group.md)
+  - fullcycle4: [Aplicando Row Level Security](../cursos/fullcycle4/f416-arquitetura-multitenant/m05-seguranca-e-isolamento/f416-m05-a02-aplicando-row-level-security.md) — Arquitetura Multitenant, 21%
+- [Criando role e policies](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a11-criando-role-e-policies.md)
+  - fullcycle4: [Policies e health scores](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a13-policies-e-health-scores.md) — Docker para produção, 31%
+  - fullcycle: [Role Prompting](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a05-role-prompting.md) — Prompt Engineering, 22%
+  - fullcycle4: [Dead Letter Exchange - Argumentos vs Policies](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a10-dead-letter-exchange-argumentos-vs-policies.md) — RabbitMQ, 21%
+- [Cluster EKS no ar](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a12-cluster-eks-no-ar.md)
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 33%
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 28%
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 25%
+- [Criando Workers para o Cluster](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a13-criando-workers-para-o-cluster.md)
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 27%
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 21%
+- [Criando Kubeconfig](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a15-criando-kubeconfig.md)
+  - fullcycle4: [O Famoso KUBECTL](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a02-o-famoso-kubectl.md) — Kubernetes, 21%
+- [Criando deployment e destruindo cluster](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a16-criando-deployment-e-destruindo-cluster.md)
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 29%
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 28%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 27%
+- [Introdução aos módulos](../cursos/fullcycle3/f311-terraform/m04-modulos/f311-m04-a01-introducao-aos-modulos.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 34%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 22%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 22%
+- [Iniciando módulo do EKS](../cursos/fullcycle3/f311-terraform/m04-modulos/f311-m04-a03-iniciando-modulo-do-eks.md)
+  - fullcycle4: [Hands on - Simulação AWS e EKS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a05-hands-on-simulacao-aws-e-eks.md) — Api Gateway, 29%
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 21%
+- [Criando nosso cluster com Modules](../cursos/fullcycle3/f311-terraform/m04-modulos/f311-m04-a05-criando-nosso-cluster-com-modules.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 29%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 22%
+- [Vendo resultado final](../cursos/fullcycle3/f311-terraform/m04-modulos/f311-m04-a06-vendo-resultado-final.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 38%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 24%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 24%
+- [Falando sobre o tfstate](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a01-falando-sobre-o-tfstate.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 21%
+- [Jogando tfstate no S3](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a02-jogando-tfstate-no-s3.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 32%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 27%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 22%
+- [Palavras finais](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a03-palavras-finais.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 44%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 30%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 27%
+
+## Ansible
+
+- [Ansible vs Terraform](../cursos/fullcycle3/f312-ansible/m01-iniciando-com-ansible/f312-m01-a02-ansible-vs-terraform.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 35%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 24%
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 22%
+- [Rodando primeiro ping](../cursos/fullcycle3/f312-ansible/m01-iniciando-com-ansible/f312-m01-a03-rodando-primeiro-ping.md)
+  - fullcycle4: [Configuração do ambiente de desenvolvimento](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a01-configuracao-do-ambiente-de-desenvolvimento.md) — RabbitMQ, 21%
+- [Configurando Ubuntu com Ansible e Docker](../cursos/fullcycle3/f312-ansible/m01-iniciando-com-ansible/f312-m01-a04-configurando-ubuntu-com-ansible-e-docker.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 38%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 35%
+  - fullcycle4: [Escolha do nome de arquivo Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a01-escolha-do-nome-de-arquivo-docker-compose.md) — Docker para desenvolvimento, 34%
+- [Configurando nodes e configurando chaves](../cursos/fullcycle3/f312-ansible/m01-iniciando-com-ansible/f312-m01-a05-configurando-nodes-e-configurando-chaves.md)
+  - fullcycle4: [Mount SSH](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a03-mount-ssh.md) — Docker para produção, 32%
+  - fullcycle4: [Logando no container com usuário root](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a05-logando-no-container-com-usuario-root.md) — Docker para desenvolvimento, 25%
+  - fullcycle4: [Segurança e usuários não root](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a04-seguranca-e-usuarios-nao-root.md) — Docker na prática, 22%
+- [Criando máquinas na AWS](../cursos/fullcycle3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a01-criando-maquinas-na-aws.md)
+  - fullcycle4: [Containers vs Maquinas virtuais](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a04-containers-vs-maquinas-virtuais.md) — Containers Deep Dive, 22%
+  - fullcycle4: [Containers vs Maquinas Virtuais](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a03-containers-vs-maquinas-virtuais.md) — Docker na prática, 21%
+- [Pingando máquinas na AWS](../cursos/fullcycle3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a02-pingando-maquinas-na-aws.md)
+  - fullcycle4: [Extras Hosts](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a09-extras-hosts.md) — Docker na prática, 22%
+- [Instalando docker usando ansible role](../cursos/fullcycle3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a05-instalando-docker-usando-ansible-role.md)
+  - fullcycle4: [Instalando Docker no Linux](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a11-instalando-docker-no-linux.md) — Docker na prática, 45%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 45%
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 44%
+- [Instalando docker compose](../cursos/fullcycle3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a06-instalando-docker-compose.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 63%
+  - fullcycle4: [Escolha do nome de arquivo Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a01-escolha-do-nome-de-arquivo-docker-compose.md) — Docker para desenvolvimento, 56%
+  - fullcycle4: [Docker compose build](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a04-docker-compose-build.md) — Docker para desenvolvimento, 51%
+- [Inicializando docker swarm](../cursos/fullcycle3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a07-inicializando-docker-swarm.md)
+  - fullcycle4: [Criando cluster do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a10-criando-cluster-do-docker-swarm.md) — Docker para produção, 71%
+  - fullcycle4: [Arquitetura do projeto que usaremos com Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a09-arquitetura-do-projeto-que-usaremos-com-docker.md) — Docker para produção, 61%
+  - fullcycle4: [Arquitetura do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a08-arquitetura-do-docker-swarm.md) — Docker para produção, 57%
+- [Realizando join no manager](../cursos/fullcycle3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a08-realizando-join-no-manager.md)
+  - fullcycle4: [Criando cluster do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a10-criando-cluster-do-docker-swarm.md) — Docker para produção, 38%
+  - fullcycle4: [Arquitetura do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a08-arquitetura-do-docker-swarm.md) — Docker para produção, 29%
+  - fullcycle4: [Arquitetura do projeto que usaremos com Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a09-arquitetura-do-projeto-que-usaremos-com-docker.md) — Docker para produção, 26%
+- [Fazendo deploy da stack](../cursos/fullcycle3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a09-fazendo-deploy-da-stack.md)
+  - fullcycle4: [Deploy do projeto com Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a12-deploy-do-projeto-com-swarm.md) — Docker para produção, 39%
+  - fullcycle4: [Arquitetura do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a08-arquitetura-do-docker-swarm.md) — Docker para produção, 36%
+  - fullcycle4: [Criando cluster do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a10-criando-cluster-do-docker-swarm.md) — Docker para produção, 34%
+- [Criando app com express](../cursos/fullcycle3/f312-ansible/m04-outras-funcionalidades/f312-m04-a01-criando-app-com-express.md)
+  - fullcycle4: [Criando uma aplicação e imagem personalizada](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a02-criando-uma-aplicacao-e-imagem-personalizada.md) — Docker na prática, 25%
+- [Rodando npm remotamente](../cursos/fullcycle3/f312-ansible/m04-outras-funcionalidades/f312-m04-a02-rodando-npm-remotamente.md)
+  - unipds: [PUBLICANDO SERVIDORES MCP EM NPM REGISTRY (PUBLICO) E VERDACCIO (PRIVADO)](../cursos/unipds/d03-model-context-protocol-mcp/m07/d03-m07-a01-publicando-servidores-mcp-em-npm-registry-publico.md) — Model Context Protocol (MCP), 22%
+  - fullcycle4: [Iniciando um projeto Node](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a04-iniciando-um-projeto-node.md) — Docker na prática, 21%
+- [Criando service para nossa app](../cursos/fullcycle3/f312-ansible/m04-outras-funcionalidades/f312-m04-a04-criando-service-para-nossa-app.md)
+  - fullcycle4: [Criando um service](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a08-criando-um-service.md) — Kubernetes, 25%
+- [Configurando nginx como proxy reverso](../cursos/fullcycle3/f312-ansible/m04-outras-funcionalidades/f312-m04-a05-configurando-nginx-como-proxy-reverso.md)
+  - fullcycle4: [Criando configuração do Nginx como proxy reverso e proxy cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a05-criando-configuracao-do-nginx-como-proxy-reverso.md) — REST e Níveis de Maturidade na prática, 36%
+  - fullcycle4: [Arquitetura do projeto que usaremos com Docker Compose](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a04-arquitetura-do-projeto-que-usaremos-com-docker.md) — Docker para produção, 21%
+  - fullcycle: [LiteLLM Proxy na prática - parte 2](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a15-litellm-proxy-na-pratica-parte-2.md) — Arquitetura na Era da IA, 20%
+- [Considerações finais](../cursos/fullcycle3/f312-ansible/m04-outras-funcionalidades/f312-m04-a06-consideracoes-finais.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 24%
+  - fullcycle4: [Criando cluster do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a10-criando-cluster-do-docker-swarm.md) — Docker para produção, 22%
+
+## GitOps
+
+- [Relembrando fluxo tradicional](../cursos/fullcycle3/f313-gitops/m01-conceitos-basicos/f313-m01-a02-relembrando-fluxo-tradicional.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 40%
+  - fullcycle4: [Encerramento](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a04-encerramento.md) — Pipelines, GitOps e ArgoCD, 37%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 36%
+- [Como GitOps funciona](../cursos/fullcycle3/f313-gitops/m01-conceitos-basicos/f313-m01-a03-como-gitops-funciona.md)
+  - fullcycle4: [Encerramento](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a04-encerramento.md) — Pipelines, GitOps e ArgoCD, 45%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 34%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 32%
+- [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 75%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 60%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 59%
+- [Criando imagem Docker](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a03-criando-imagem-docker.md)
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 65%
+  - fullcycle4: [Docker compose build](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a04-docker-compose-build.md) — Docker para desenvolvimento, 54%
+  - fullcycle4: [docker debug](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a09-docker-debug.md) — Docker para produção, 52%
+- [Criando fluxo de geração de imagem](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a04-criando-fluxo-de-geracao-de-imagem.md)
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 44%
+  - fullcycle4: [Demo Cloud Build](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a07-demo-cloud-build.md) — Pipelines, GitOps e ArgoCD, 41%
+  - fullcycle4: [Demo CI Docker](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md) — Pipelines, GitOps e ArgoCD, 39%
+- [Criando e configurando repositório](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a05-criando-e-configurando-repositorio.md)
+  - fullcycle4: [Primeira definição do Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a04-primeira-definicao-do-github-actions.md) — Docker para produção, 41%
+  - fullcycle4: [Mount Secret](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a02-mount-secret.md) — Docker para produção, 38%
+  - fullcycle4: [Demo CI Docker](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md) — Pipelines, GitOps e ArgoCD, 36%
+- [Criando manifesto Kubernetes](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 81%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 65%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 60%
+- [Iniciando com Kustomize](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a07-iniciando-com-kustomize.md)
+  - fullcycle4: [Kustomize](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a11-kustomize.md) — Pipelines, GitOps e ArgoCD, 35%
+  - fullcycle4: [Helm Kustomize](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a05-helm-kustomize.md) — Helm, 30%
+  - fullcycle4: [Conceitos Helm Papel Kubernetes](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a03-conceitos-helm-papel-kubernetes.md) — Helm, 26%
+- [Criando fluxo de CD](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a08-criando-fluxo-de-cd.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 27%
+  - fullcycle4: [Demo CI Docker](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md) — Pipelines, GitOps e ArgoCD, 26%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 25%
+- [Finalizando fluxo de CD](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a09-finalizando-fluxo-de-cd.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 37%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 36%
+  - fullcycle4: [O Famoso KUBECTL](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a02-o-famoso-kubectl.md) — Kubernetes, 35%
+- [Instalando ArgoCD](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a10-instalando-argocd.md)
+  - fullcycle4: [Argo CD Interface](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a03-argo-cd-interface.md) — Pipelines, GitOps e ArgoCD, 53%
+  - fullcycle4: [Argo CD Install](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a04-argo-cd-install.md) — Pipelines, GitOps e ArgoCD, 49%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 36%
+- [Fazendo deploy com ArgoCD](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a11-fazendo-deploy-com-argocd.md)
+  - fullcycle4: [Kustomize](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a11-kustomize.md) — Pipelines, GitOps e ArgoCD, 34%
+  - fullcycle4: [Argo CD Interface](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a03-argo-cd-interface.md) — Pipelines, GitOps e ArgoCD, 34%
+  - fullcycle4: [Argo CD Install](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a04-argo-cd-install.md) — Pipelines, GitOps e ArgoCD, 31%
+- [Fazendo RollBacks e visualizando Apps](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a12-fazendo-rollbacks-e-visualizando-apps.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 36%
+  - fullcycle4: [Argo CD Install](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a04-argo-cd-install.md) — Pipelines, GitOps e ArgoCD, 33%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 33%
+- [Últimas dicas](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a13-ultimas-dicas.md)
+  - fullcycle4: [Argo CD Install](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a04-argo-cd-install.md) — Pipelines, GitOps e ArgoCD, 42%
+  - fullcycle4: [Argo CD Interface](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a03-argo-cd-interface.md) — Pipelines, GitOps e ArgoCD, 42%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 29%
+
+## Deploy nas Cloud Providers - Codeflix
+
+- [Introdução](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m02-introducao-a-cloud/f314-m02-a01-introducao.md)
+  - fullcycle: [DevOps e SRE](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a01-devops-e-sre.md) — Bônus MBA, 44%
+  - unipds: [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a12-o-que-podemos-fazer-com-ia-em-devops-pt-1.md) — Ferramentas de IA para DevOps, 41%
+  - unipds: [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a14-o-que-podemos-fazer-com-ia-em-devops-pt-3.md) — Ferramentas de IA para DevOps, 31%
+- [Tipos de serviço](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m02-introducao-a-cloud/f314-m02-a03-tipos-de-servico.md)
+  - fullcycle4: [Resumo de todos topicos](../cursos/fullcycle4/f404-containers-deep-dive/m04-sistemas-de-arquivos/f404-m04-a05-resumo-de-todos-topicos.md) — Containers Deep Dive, 26%
+  - fullcycle4: [Containers vs Maquinas Virtuais](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a03-containers-vs-maquinas-virtuais.md) — Docker na prática, 26%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 26%
+- [Região](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a02-regiao.md)
+  - fullcycle4: [Demonstração Smart Routing](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a02-demonstracao-smart-routing.md) — Api Gateway, 31%
+  - unipds: [CUSTO AMBIENTAL - ANALISANDO DADOS](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m08/d10-m08-a01-custo-ambiental-analisando-dados.md) — Segurança e Governança em IA, 26%
+  - fullcycle4: [Deletando componentes](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a03-deletando-componentes.md) — Api Gateway, 25%
+- [Zona disponibilidade](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a03-zona-disponibilidade.md)
+  - fullcycle4: [Alta disponibilidade](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a03-alta-disponibilidade.md) — Api Gateway, 31%
+  - fullcycle: [Conferindo Saída da Zona de Dor](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a16-conferindo-saida-da-zona-de-dor.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Removendo Todos Os Itens da Zona de Perigo](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a19-removendo-todos-os-itens-da-zona-de-perigo.md) — Arquitetura na Era da IA, 24%
+- [Zona local](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a04-zona-local.md)
+  - fullcycle: [Removendo Todos Os Itens da Zona de Perigo](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a19-removendo-todos-os-itens-da-zona-de-perigo.md) — Arquitetura na Era da IA, 38%
+  - fullcycle: [Conferindo Saída da Zona de Dor](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a16-conferindo-saida-da-zona-de-dor.md) — Arquitetura na Era da IA, 38%
+  - fullcycle: [Refatoração Após Saída da Zona de Perigo](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a17-refatoracao-apos-saida-da-zona-de-perigo.md) — Arquitetura na Era da IA, 30%
+- [EC2 introdução](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a10-ec2-introducao.md)
+  - fullcycle4: [Containers vs Maquinas virtuais](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a04-containers-vs-maquinas-virtuais.md) — Containers Deep Dive, 28%
+  - fullcycle4: [Containers vs Maquinas Virtuais](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a03-containers-vs-maquinas-virtuais.md) — Docker na prática, 23%
+- [EC2 Windows](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a11-ec2-windows.md)
+  - fullcycle4: [Build com windows](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a07-build-com-windows.md) — Docker para produção, 29%
+  - unipds: [Aula Complementar para Windows](../cursos/unipds/d00-ambientacao/b02-aula-complementar-para-windows/d00-b02-a01-aula-complementar-para-windows.md) — Ambientação, 24%
+  - fullcycle4: [Instalando Docker no Windows com Luiz Carlos](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a08-instalando-docker-no-windows-com-luiz-carlos.md) — Docker na prática, 21%
+- [VPC introdução](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a12-vpc-introducao.md)
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 25%
+  - fullcycle4: [Demonstração](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a06-demonstracao.md) — Api Gateway, 22%
+- [Subnets](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a14-subnets.md)
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 36%
+  - fullcycle4: [Demonstração](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a06-demonstracao.md) — Api Gateway, 26%
+  - fullcycle4: [Criação de load balancers](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a05-criacao-de-load-balancers.md) — Api Gateway, 26%
+- [Ec2 subnet](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a15-ec2-subnet.md)
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 25%
+- [Internet gateway](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a16-internet-gateway.md)
+  - fullcycle4: [Demonstração](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a06-demonstracao.md) — Api Gateway, 22%
+- [Route table](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a17-route-table.md)
+  - fullcycle4: [Criando e Deletando Tabelas](../cursos/fullcycle4/f427-mysql/m03-ddl/f427-m03-a03-criando-e-deletando-tabelas.md) — MySQL, 22%
+- [Bastion host](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a18-bastion-host.md)
+  - fullcycle4: [Mount SSH](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a03-mount-ssh.md) — Docker para produção, 27%
+- [NAT gateway](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a19-nat-gateway.md)
+  - fullcycle4: [Demonstração](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a06-demonstracao.md) — Api Gateway, 28%
+- [Overview sobre EKS](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a02-overview-sobre-eks.md)
+  - fullcycle4: [Hands on - Simulação AWS e EKS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a05-hands-on-simulacao-aws-e-eks.md) — Api Gateway, 38%
+  - fullcycle4: [Control Plane e Workers](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a04-control-plane-e-workers.md) — Kubernetes, 25%
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 23%
+- [Custos do EKS](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a03-custos-do-eks.md)
+  - fullcycle4: [Hands on - Simulação AWS e EKS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a05-hands-on-simulacao-aws-e-eks.md) — Api Gateway, 33%
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 21%
+- [Instalando as Ferramentas](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a04-instalando-as-ferramentas.md)
+  - fullcycle4: [Hands on - Simulação AWS e EKS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a05-hands-on-simulacao-aws-e-eks.md) — Api Gateway, 27%
+- [Criando o primeiro Cluster no EKS](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a06-criando-o-primeiro-cluster-no-eks.md)
+  - fullcycle4: [Hands on - Simulação AWS e EKS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a05-hands-on-simulacao-aws-e-eks.md) — Api Gateway, 27%
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 25%
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 20%
+- [Atualizando o Cluster](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a07-atualizando-o-cluster.md)
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 33%
+  - fullcycle4: [Criando Clusters K8S](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a03-criando-clusters-k8s.md) — Kubernetes, 26%
+  - fullcycle4: [Control Plane e Workers](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a04-control-plane-e-workers.md) — Kubernetes, 25%
+- [Excluindo o Cluster](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a08-excluindo-o-cluster.md)
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 45%
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 43%
+  - fullcycle4: [Rodando um cluster com RabbitMQ](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a06-rodando-um-cluster-com-rabbitmq.md) — RabbitMQ, 31%
+- [Primeiro Deployment](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a09-primeiro-deployment.md)
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 39%
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 29%
+  - fullcycle4: [Manifest](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a07-manifest.md) — Pipelines, GitOps e ArgoCD, 27%
+- [Estratégias de Load Balancing](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a10-estrategias-de-load-balancing.md)
+  - fullcycle4: [Hands on - Load balancer DNS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a07-hands-on-load-balancer-dns.md) — Api Gateway, 48%
+  - fullcycle4: [Desprovisionamento](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a10-desprovisionamento.md) — Api Gateway, 38%
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 32%
+- [AWS Load Balancer Controller](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a11-aws-load-balancer-controller.md)
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 34%
+  - fullcycle4: [Hands on - Load balancer DNS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a07-hands-on-load-balancer-dns.md) — Api Gateway, 34%
+  - fullcycle4: [Desprovisionamento](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a10-desprovisionamento.md) — Api Gateway, 31%
+- [Criando o service Load Balancer](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md)
+  - fullcycle4: [Hands on - Load balancer DNS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a07-hands-on-load-balancer-dns.md) — Api Gateway, 68%
+  - fullcycle4: [Desprovisionamento](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a10-desprovisionamento.md) — Api Gateway, 50%
+  - fullcycle4: [Hands on - Simulação Kong loadbalancer](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a06-hands-on-simulacao-kong-loadbalancer.md) — Api Gateway, 39%
+- [Criando o ingress ALB](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a13-criando-o-ingress-alb.md)
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 41%
+  - fullcycle4: [Hands on - Load balancer DNS](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a07-hands-on-load-balancer-dns.md) — Api Gateway, 26%
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 25%
+- [Criando deployment do mysql](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a15-criando-deployment-do-mysql.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 23%
+- [Criando o deployment do RabbitMQ](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a16-criando-o-deployment-do-rabbitmq.md)
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 26%
+  - fullcycle4: [Rodando um cluster com RabbitMQ](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a06-rodando-um-cluster-com-rabbitmq.md) — RabbitMQ, 22%
+- [Criando o deployment do Keycloak](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a17-criando-o-deployment-do-keycloak.md)
+  - fullcycle4: [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md) — Kubernetes, 24%
+  - fullcycle4: [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md) — Kubernetes, 21%
+- [Criando os objetos do RabbitMQ](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a19-criando-os-objetos-do-rabbitmq.md)
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 29%
+  - fullcycle4: [Método sendToQueue e exchange default](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a05-metodo-sendtoqueue-e-exchange-default.md) — RabbitMQ, 28%
+  - fullcycle4: [Introdução as exchanges](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a01-introducao-as-exchanges.md) — RabbitMQ, 23%
+- [Deployment do Admin do Catálogo](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a20-deployment-do-admin-do-catalogo.md)
+  - fullcycle4: [Acessando o pod com port-forward](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a07-acessando-o-pod-com-port-forward.md) — Kubernetes, 21%
+  - fullcycle4: [Introdução hands on](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a02-introducao-hands-on.md) — Api Gateway, 21%
+  - fullcycle4: [Criando um service](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a08-criando-um-service.md) — Kubernetes, 21%
+- [Ajustando o Ingress ALB](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a22-ajustando-o-ingress-alb.md)
+  - fullcycle4: [Introdução hands on](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a02-introducao-hands-on.md) — Api Gateway, 25%
+  - fullcycle4: [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md) — Kubernetes, 23%
+  - fullcycle4: [Criando um service](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a08-criando-um-service.md) — Kubernetes, 22%
+- [Deploymento do Front-end](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a23-deploymento-do-front-end.md)
+  - fullcycle4: [Introdução hands on](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a02-introducao-hands-on.md) — Api Gateway, 21%
+- [Terraform - Parte 1](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a24-terraform-parte-1.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 24%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 22%
+  - fullcycle4: [Helm Kustomize](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a05-helm-kustomize.md) — Helm, 22%
+- [Terraform - Parte 2](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a25-terraform-parte-2.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 29%
+  - fullcycle4: [Helm Kustomize](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a05-helm-kustomize.md) — Helm, 25%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 25%
+- [Terraform - Parte 3](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a26-terraform-parte-3.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 26%
+- [Remote Backend](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a27-remote-backend.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 23%
+- [Criando o Workflow de CI/CD](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a28-criando-o-workflow-de-ci-cd.md)
+  - fullcycle4: [Conceitos Workflow](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md) — Pipelines, GitOps e ArgoCD, 32%
+  - fullcycle4: [Criação do workflow](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a02-criacao-do-workflow.md) — Testes avançados: Padrões, tipos e ferramentas, 30%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 25%
+- [Regiões do Azure](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m05-azure/f314-m05-a02-regioes-do-azure.md)
+  - unipds: [CUSTO AMBIENTAL - ANALISANDO DADOS](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m08/d10-m08-a01-custo-ambiental-analisando-dados.md) — Segurança e Governança em IA, 21%
+- [Criação da VM](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m05-azure/f314-m05-a03-criacao-da-vm.md)
+  - fullcycle4: [Containers vs Maquinas virtuais](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a04-containers-vs-maquinas-virtuais.md) — Containers Deep Dive, 24%
+  - fullcycle: [O que é esse tal de Networking](../cursos/fullcycle/fc12-marketing-pessoal/m07-se-faca-ser-lembrado-networking/fc12-m07-a01-o-que-e-esse-tal-de-networking.md) — Marketing Pessoal, 22%
+  - fullcycle4: [Containers vs Maquinas Virtuais](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a03-containers-vs-maquinas-virtuais.md) — Docker na prática, 21%
+- [Network Security Groups](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m05-azure/f314-m05-a06-network-security-groups.md)
+  - fullcycle4: [Network mode](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a07-network-mode.md) — Docker para produção, 24%
+  - fullcycle4: [Introdução a Network](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a01-introducao-a-network.md) — Docker na prática, 20%
+- [Introdução](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a01-introducao.md)
+  - unipds: [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a09-interface-do-agente-dashboards-com-streamlit-no.md) — Ferramentas de IA para DevOps, 22%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 22%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 21%
+- [Overview sobre o AKS](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a02-overview-sobre-o-aks.md)
+  - fullcycle4: [Control Plane e Workers](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a04-control-plane-e-workers.md) — Kubernetes, 32%
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 27%
+- [Criando o primeiro cluster](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a03-criando-o-primeiro-cluster.md)
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 34%
+  - fullcycle4: [O Famoso KUBECTL](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a02-o-famoso-kubectl.md) — Kubernetes, 26%
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 23%
+- [Persistent Volumes no Azure](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a04-persistent-volumes-no-azure.md)
+  - fullcycle4: [Volumes e Persistência](../cursos/fullcycle4/f423-kubernetes/m06-volumes-e-persistencia/f423-m06-a01-volumes-e-persistencia.md) — Kubernetes, 27%
+  - fullcycle4: [Criando PV e PVC](../cursos/fullcycle4/f423-kubernetes/m06-volumes-e-persistencia/f423-m06-a03-criando-pv-e-pvc.md) — Kubernetes, 23%
+- [Deploy dos manifestos](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a05-deploy-dos-manifestos.md)
+  - fullcycle4: [Inspecionando manifestos de imagens](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a09-inspecionando-manifestos-de-imagens.md) — Docker para produção, 21%
+- [Projeto Terraform](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a06-projeto-terraform.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 28%
+  - fullcycle4: [Helm Kustomize](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a05-helm-kustomize.md) — Helm, 22%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 21%
+- [Criando o workflow no Github Actions](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a07-criando-o-workflow-no-github-actions.md)
+  - fullcycle4: [Conceitos Workflow](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md) — Pipelines, GitOps e ArgoCD, 24%
+  - fullcycle4: [Criação do workflow](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a02-criacao-do-workflow.md) — Testes avançados: Padrões, tipos e ferramentas, 22%
+  - fullcycle4: [Lab: Primeiros Passos no Vault](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m04-gestao-de-credenciais-e-segredos/f429-m04-a05-lab-primeiros-passos-no-vault.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 21%
+- [Introdução](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m07-gcp/f314-m07-a01-introducao.md)
+  - unipds: [FUNDAÇÃO GCP](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a06-fundacao-gcp.md) — Projeto Integrador – Capstone Project, 23%
+- [Regiões do GCP](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m07-gcp/f314-m07-a02-regioes-do-gcp.md)
+  - unipds: [CUSTO AMBIENTAL - ANALISANDO DADOS](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m08/d10-m08-a01-custo-ambiental-analisando-dados.md) — Segurança e Governança em IA, 24%
+  - unipds: [FUNDAÇÃO GCP](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a06-fundacao-gcp.md) — Projeto Integrador – Capstone Project, 21%
+  - fullcycle4: [Demonstração Smart Routing](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a02-demonstracao-smart-routing.md) — Api Gateway, 21%
+- [Criação da VM](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m07-gcp/f314-m07-a03-criacao-da-vm.md)
+  - unipds: [GESTÃO FINANCEIRA CLOUD COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m09/d06-m09-a01-gestao-financeira-cloud-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 20%
+- [Introdução](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a01-introducao.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 26%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 24%
+  - fullcycle4: [Conceitos Helm Papel Kubernetes](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a03-conceitos-helm-papel-kubernetes.md) — Helm, 24%
+- [Criando o primeiro Cluster](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a03-criando-o-primeiro-cluster.md)
+  - fullcycle4: [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md) — Pipelines, GitOps e ArgoCD, 28%
+  - fullcycle4: [O Famoso KUBECTL](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a02-o-famoso-kubectl.md) — Kubernetes, 25%
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 23%
+- [Criando o Storage Class](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a04-criando-o-storage-class.md)
+  - fullcycle4: [Local storage - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a05-local-storage-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 20%
+- [Projeto Terraform](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a06-projeto-terraform.md)
+  - unipds: [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 28%
+  - fullcycle4: [Helm Kustomize](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a05-helm-kustomize.md) — Helm, 26%
+  - unipds: [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 24%
+- [Workflow no Github Actions](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a07-workflow-no-github-actions.md)
+  - fullcycle4: [Criação do workflow](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a02-criacao-do-workflow.md) — Testes avançados: Padrões, tipos e ferramentas, 34%
+  - fullcycle4: [Conceitos Workflow](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md) — Pipelines, GitOps e ArgoCD, 31%
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 29%
+
+## Fundamentos da arquitetura de software
+
+- [Introdução](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a01-introducao.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 24%
+- [Arquitetura tecnológica e corporativa](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a02-arquitetura-tecnologica-e-corporativa.md)
+  - fullcycle: [Arquitetura Corporativa e Tecnológica](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a02-arquitetura-corporativa-e-tecnologica.md) — Arquitetura na Era da IA, 58%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 41%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 31%
+- [Arquitetura de solução](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a03-arquitetura-de-solucao.md)
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 47%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 42%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 38%
+- [O que e arquitetura de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a04-o-que-e-arquitetura-de-software.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 58%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 47%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 47%
+- [O papel do arquiteto de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a05-o-papel-do-arquiteto-de-software.md)
+  - fullcycle: [Arquitetura de Software e solução](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m01-introducao/fc08-m01-a05-arquitetura-de-software-e-solucao.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 23%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 22%
+- [Vantagens de aprender arquitetura de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a06-vantagens-de-aprender-arquitetura-de-software.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 41%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 38%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 34%
+- [Arquitetura vs Design de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a07-arquitetura-vs-design-de-software.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 47%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 41%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 37%
+- [Sustentabilidade no dia zero](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a08-sustentabilidade-no-dia-zero.md)
+  - unipds: [INDÚSTRIA CRIATIVA, SUSTENTABILIDADE E IMPACTOS SOCIAIS](../cursos/unipds/d13-4a-revolucao-industrial-e-tecnologias/m04/d13-m04-a02-industria-criativa-sustentabilidade-e-impactos.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 25%
+  - unipds: [INDÚSTRIA CRIATIVA, SUSTENTABILIDADE E IMPACTOS SOCIAIS - CONSOLIDANDO O APRENDIZADO](../cursos/unipds/d13-4a-revolucao-industrial-e-tecnologias/m04/d13-m04-a05-industria-criativa-sustentabilidade-e-impactos.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 21%
+- [Pilares da arquitetura de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a09-pilares-da-arquitetura-de-software.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 40%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 31%
+  - unipds: [GOVERNANÇA DE IA](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m01/d10-m01-a01-governanca-de-ia.md) — Segurança e Governança em IA, 29%
+- [Requisitos arquiteturais](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a10-requisitos-arquiteturais.md)
+  - fullcycle4: [Introdução aos problemas arquiteturais](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m02-problemas-arquiteturais-no-projeto/f417-m02-a01-introducao-aos-problemas-arquiteturais.md) — Arquitetura Hexagonal e Clean Architecture, 21%
+  - fullcycle: [System design e requisitos de engenharia](../cursos/fullcycle/fc02-bonus-mba/m01-system-design-e-requisitos-de-engenharia/fc02-m01-a01-system-design-e-requisitos-de-engenharia.md) — Bônus MBA, 20%
+- [Características Arquiteturais](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m02-caracteristicas-arquiteturais/f315-m02-a01-caracteristicas-arquiteturais.md)
+  - fullcycle4: [Introdução aos problemas arquiteturais](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m02-problemas-arquiteturais-no-projeto/f417-m02-a01-introducao-aos-problemas-arquiteturais.md) — Arquitetura Hexagonal e Clean Architecture, 24%
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 20%
+- [Perspectivas para arquitetar um software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m03-performance/f315-m03-a01-perspectivas-para-arquitetar-um-software.md)
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 23%
+- [Caching](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m03-performance/f315-m03-a05-caching.md)
+  - fullcycle: [Prompt Caching](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a08-prompt-caching.md) — Prompt Engineering, 28%
+  - fullcycle4: [Introdução ao cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a01-introducao-ao-cache.md) — REST e Níveis de Maturidade na prática, 28%
+  - fullcycle4: [Complementação de Cache](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a11-complementacao-de-cache.md) — Api Gateway, 27%
+- [Escalabilidade](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m04-escalabilidade/f315-m04-a01-escalabilidade.md)
+  - fullcycle4: [Visão geral dos modelos](../cursos/fullcycle4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a01-visao-geral-dos-modelos.md) — Arquitetura Multitenant, 22%
+  - fullcycle4: [Vantagens e desvantagens](../cursos/fullcycle4/f416-arquitetura-multitenant/m02-introducao-a-arquitetura-multitenant/f416-m02-a05-vantagens-e-desvantagens.md) — Arquitetura Multitenant, 21%
+  - fullcycle4: [Desenho de solução](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m02-estruturando-um-monolito-modular/f421-m02-a04-desenho-de-solucao.md) — Criação de monolitos modulares, 20%
+- [Escalando aplicações](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m04-escalabilidade/f315-m04-a02-escalando-aplicacoes.md)
+  - fullcycle4: [Complementação de Cache](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a11-complementacao-de-cache.md) — Api Gateway, 21%
+  - fullcycle4: [Tipos de cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a03-tipos-de-cache.md) — REST e Níveis de Maturidade na prática, 21%
+  - fullcycle4: [Trabalhando com cache de forma explicita](../cursos/fullcycle4/f402-docker-na-pratica/m07-builds-avancados-com-buildx/f402-m07-a04-trabalhando-com-cache-de-forma-explicita.md) — Docker na prática, 21%
+- [Proxy reverso](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m04-escalabilidade/f315-m04-a04-proxy-reverso.md)
+  - fullcycle4: [Criando configuração do Nginx como proxy reverso e proxy cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a05-criando-configuracao-do-nginx-como-proxy-reverso.md) — REST e Níveis de Maturidade na prática, 38%
+  - fullcycle: [LiteLLM Proxy na prática - parte 2](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a15-litellm-proxy-na-pratica-parte-2.md) — Arquitetura na Era da IA, 30%
+  - fullcycle: [LiteLLM Proxy - Fluxo da requisição](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a09-litellm-proxy-fluxo-da-requisicao.md) — Arquitetura na Era da IA, 24%
+- [Introdução a resiliência](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a01-introducao-a-resiliencia.md)
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 58%
+  - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 41%
+  - unipds: [CIRCUIT BREAKER, RETRY E DEGRADAÇÃO GRACIOSA](../cursos/unipds/d11-projeto-integrador-capstone-project/m03/d11-m03-a02-circuit-breaker-retry-e-degradacao-graciosa.md) — Projeto Integrador – Capstone Project, 22%
+- [Rate limit](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a04-rate-limit.md)
+  - fullcycle4: [Rate Limit](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a08-rate-limit.md) — Api Gateway, 54%
+  - fullcycle4: [Rate Limit distribuído](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a09-rate-limit-distribuido.md) — Api Gateway, 42%
+  - fullcycle4: [Rate Limit na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a02-rate-limit-na-pratica.md) — Design de API's, 33%
+- [Circuit breaker](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a05-circuit-breaker.md)
+  - fullcycle4: [Circuit Breaker na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a05-circuit-breaker-na-pratica.md) — Design de API's, 61%
+  - fullcycle4: [Introdução aos testes de estresse](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m06-teste-de-carga-e-estresse/f411-m06-a02-introducao-aos-testes-de-estresse.md) — Testes avançados: Padrões, tipos e ferramentas, 40%
+- [Service mesh](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a07-service-mesh.md)
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 41%
+  - fullcycle4: [Circuit Breaker na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a05-circuit-breaker-na-pratica.md) — Design de API's, 28%
+- [Comunicação assíncrona](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a08-comunicacao-assincrona.md)
+  - fullcycle: [Comunicação síncrona VS Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a02-comunicacao-sincrona-vs-comunicacao-assincrona.md) — Bônus MBA, 32%
+  - fullcycle: [Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a03-comunicacao-assincrona.md) — Bônus MBA, 26%
+  - fullcycle: [Comunicação síncrona VS Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m07-encontros-no-zoom-instagram/fc02-m07-a02-comunicacao-sincrona-vs-comunicacao-assincrona.md) — Bônus MBA, 23%
+- [Garantias de entrega com Retry](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a09-garantias-de-entrega-com-retry.md)
+  - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 28%
+  - fullcycle4: [Politica de Retry](../cursos/fullcycle4/f407-grpc/m06-retries/f407-m06-a03-politica-de-retry.md) — gRPC, 28%
+  - fullcycle4: [Transparent Retry](../cursos/fullcycle4/f407-grpc/m06-retries/f407-m06-a02-transparent-retry.md) — gRPC, 24%
+- [Garantias de entrega com Kafka](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a10-garantias-de-entrega-com-kafka.md)
+  - fullcycle4: [Acks](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a01-acks.md) — Apache Kafka, 27%
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 26%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 25%
+- [Situações complexas e decisões de alto nível](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a11-situacoes-complexas-e-decisoes-de-alto-nivel.md)
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 28%
+  - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 21%
+
+## Comunicação entre sistemas
+
+- [Introdução](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m01-introducao/f316-m01-a01-introducao.md)
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 27%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 26%
+  - fullcycle: [Comunicação síncrona VS Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a02-comunicacao-sincrona-vs-comunicacao-assincrona.md) — Bônus MBA, 26%
+- [REST e Níveis de Maturidade](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m03-rest/f316-m03-a01-rest-e-niveis-de-maturidade.md)
+  - fullcycle4: [Level 2 - HTTP Verbs](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m04-niveis-de-maturidade-de-richardson/f406-m04-a04-level-2-http-verbs.md) — REST e Níveis de Maturidade na prática, 42%
+  - fullcycle4: [Introdução aos verbos HTTP](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a01-introducao-aos-verbos-http.md) — REST e Níveis de Maturidade na prática, 29%
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 28%
+- [Method e Content Negotiation](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m03-rest/f316-m03-a02-method-e-content-negotiation.md)
+  - fullcycle4: [Combinação dos headers Content-Type e Accept](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a15-combinacao-dos-headers-content-type-e-accept.md) — REST e Níveis de Maturidade na prática, 30%
+  - fullcycle4: [Content negotiation - Content-Type](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a13-content-negotiation-content-type.md) — REST e Níveis de Maturidade na prática, 27%
+  - fullcycle4: [Content negotiation - Accept](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a14-content-negotiation-accept.md) — REST e Níveis de Maturidade na prática, 26%
+- [Instalando Laminas API Tools](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m03-rest/f316-m03-a04-instalando-laminas-api-tools.md)
+  - fullcycle4: [Dev container](../cursos/fullcycle4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a03-dev-container.md) — Testcontainers, 23%
+  - fullcycle4: [Integração com Visual Studio](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a03-integracao-com-visual-studio.md) — Docker para desenvolvimento, 23%
+  - fullcycle4: [Exemplos com imagem pré-definidas](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a02-exemplos-com-imagem-pre-definidas.md) — Docker para desenvolvimento, 23%
+- [Content Negotiation na Pratica](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m03-rest/f316-m03-a06-content-negotiation-na-pratica.md)
+  - fullcycle4: [Combinação dos headers Content-Type e Accept](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a15-combinacao-dos-headers-content-type-e-accept.md) — REST e Níveis de Maturidade na prática, 43%
+  - fullcycle4: [Content negotiation - Content-Type](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a13-content-negotiation-content-type.md) — REST e Níveis de Maturidade na prática, 33%
+  - fullcycle4: [Content negotiation - Accept](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a14-content-negotiation-accept.md) — REST e Níveis de Maturidade na prática, 31%
+- [Introdução ao GraphQL](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a02-introducao-ao-graphql.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 65%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 52%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 47%
+- [Gerando esqueleto do servidor GraphQL](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a03-gerando-esqueleto-do-servidor-graphql.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 61%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 44%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 43%
+- [Criando Schema GraphQL](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a04-criando-schema-graphql.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 64%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 45%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 44%
+- [Gerando esqueleto de nossa aplicação](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a05-gerando-esqueleto-de-nossa-aplicacao.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 45%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 32%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 31%
+- [Criando resolver para Category](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a06-criando-resolver-para-category.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 24%
+- [Fazendo queries de Category](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a08-fazendo-queries-de-category.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 29%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 22%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 21%
+- [Implementando QueryCourses](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a11-implementando-querycourses.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 40%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 28%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 27%
+- [Dados encadeados](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a12-dados-encadeados.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 24%
+- [Finalizando encadeamento de categorias](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a13-finalizando-encadeamento-de-categorias.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 21%
+- [Iniciando com gRPC](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a01-iniciando-com-grpc.md)
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 84%
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 77%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a01-introducao.md) — gRPC, 64%
+- [Conceitos iniciais](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a03-conceitos-iniciais.md)
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 63%
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 59%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 46%
+- [gRPC HTTP2 e Protocol Buffers](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a04-grpc-http2-e-protocol-buffers.md)
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 55%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 47%
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 44%
+- [Formatos de comunicação](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a05-formatos-de-comunicacao.md)
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 51%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a01-introducao.md) — gRPC, 49%
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 45%
+- [REST vs gRPC](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a06-rest-vs-grpc.md)
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 70%
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 67%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a01-introducao.md) — gRPC, 63%
+- [gRPC vs Protocol Buffers](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a07-grpc-vs-protocol-buffers.md)
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 65%
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 64%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 53%
+- [Instalando compilador e plugins](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a08-instalando-compilador-e-plugins.md)
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a01-introducao.md) — gRPC, 40%
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 32%
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 30%
+- [Fazendo setup do projeto](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a09-fazendo-setup-do-projeto.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 42%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 29%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 29%
+- [Criando nosso protofile](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a10-criando-nosso-protofile.md)
+  - fullcycle4: [Implementando o Server](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a03-implementando-o-server.md) — gRPC, 23%
+  - fullcycle4: [Criando o primeiro arquivo .proto](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a02-criando-o-primeiro-arquivo-proto.md) — gRPC, 20%
+- [Fazendo geração de código com protoc](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a11-fazendo-geracao-de-codigo-com-protoc.md)
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 58%
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 57%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a01-introducao.md) — gRPC, 51%
+- [Criando servidor gRPC](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a13-criando-servidor-grpc.md)
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 75%
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 72%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a01-introducao.md) — gRPC, 60%
+- [Interagindo com evans](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a14-interagindo-com-evans.md)
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 29%
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 28%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a01-introducao.md) — gRPC, 23%
+- [Trabalhando com stream](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a18-trabalhando-com-stream.md)
+  - fullcycle4: [Declaração do Stream](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a09-declaracao-do-stream.md) — RabbitMQ, 38%
+  - fullcycle4: [Bidirectional Streaming - Parte 1](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a09-bidirectional-streaming-parte-1.md) — gRPC, 21%
+  - fullcycle4: [Compatibilidade com linguagens de programação](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a05-compatibilidade-com-linguagens-de-programacao.md) — RabbitMQ, 20%
+- [Trabalhando com streams bidirecionais](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a19-trabalhando-com-streams-bidirecionais.md)
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a01-introducao.md) — gRPC, 29%
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 29%
+  - fullcycle4: [Bidirectional Streaming - Parte 2](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a10-bidirectional-streaming-parte-2.md) — gRPC, 27%
+- [Service registry](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m06-service-discovery-e-consul/f316-m06-a05-service-registry.md)
+  - fullcycle4: [Registry](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a03-registry.md) — Pipelines, GitOps e ArgoCD, 44%
+  - fullcycle: [Registry e estrutura de pastas](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a06-registry-e-estrutura-de-pastas.md) — Prompt Engineering, 36%
+  - fullcycle4: [O que é o Schema Registry](../cursos/fullcycle4/f419-apache-kafka/m06-schema-registry/f419-m06-a02-o-que-e-o-schema-registry.md) — Apache Kafka, 33%
+- [Agent, Client e Server](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m06-service-discovery-e-consul/f316-m06-a07-agent-client-e-server.md)
+  - fullcycle4: [Client Streaming - Parte 2](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a08-client-streaming-parte-2.md) — gRPC, 20%
+- [Criando nosso cluster](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m06-service-discovery-e-consul/f316-m06-a09-criando-nosso-cluster.md)
+  - fullcycle4: [Rodando um cluster com RabbitMQ](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a06-rodando-um-cluster-com-rabbitmq.md) — RabbitMQ, 24%
+  - fullcycle4: [Criando cluster do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a10-criando-cluster-do-docker-swarm.md) — Docker para produção, 24%
+  - fullcycle4: [Docker outside of Docker](../cursos/fullcycle4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a02-docker-outside-of-docker.md) — Testcontainers, 22%
+- [Criando primeiro client](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m06-service-discovery-e-consul/f316-m06-a10-criando-primeiro-client.md)
+  - fullcycle4: [Client Streaming - Parte 2](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a08-client-streaming-parte-2.md) — gRPC, 23%
+  - fullcycle4: [Docker compose config](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a06-docker-compose-config.md) — Docker para desenvolvimento, 22%
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 22%
+- [Registrando segundo serviço com retry join](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m06-service-discovery-e-consul/f316-m06-a12-registrando-segundo-servico-com-retry-join.md)
+  - fullcycle4: [Transparent Retry](../cursos/fullcycle4/f407-grpc/m06-retries/f407-m06-a02-transparent-retry.md) — gRPC, 25%
+- [Trabalhando com criptografia](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m06-service-discovery-e-consul/f316-m06-a15-trabalhando-com-criptografia.md)
+  - fullcycle4: [Criptografia](../cursos/fullcycle4/f426-postgresql-para-desenvolvedores/m02-avancando/f426-m02-a16-criptografia.md) — PostgreSQL para desenvolvedores, 52%
+
+## SOLID Express
+
+- [Introdução ao SOLID](../cursos/fullcycle3/f317-solid-express/m01-solid/f317-m01-a01-introducao-ao-solid.md)
+  - fullcycle4: [Origem do SOLID](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m02-fundamentos/f413-m02-a05-origem-do-solid.md) — SOLID na prática - Princípios e aplicações em design de software, 53%
+  - fullcycle4: [Um pouco de história](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m02-fundamentos/f413-m02-a02-um-pouco-de-historia.md) — SOLID na prática - Princípios e aplicações em design de software, 44%
+  - fullcycle4: [Acrônimo e o real criador](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m02-fundamentos/f413-m02-a06-acronimo-e-o-real-criador.md) — SOLID na prática - Princípios e aplicações em design de software, 36%
+- [SIngle Responsibility Principle](../cursos/fullcycle3/f317-solid-express/m01-solid/f317-m01-a02-single-responsibility-principle.md)
+  - fullcycle4: [Entendendo de verdade o SRP](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a01-entendendo-de-verdade-o-srp.md) — SOLID na prática - Princípios e aplicações em design de software, 48%
+  - fullcycle4: [Acrônimo e o real criador](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m02-fundamentos/f413-m02-a06-acronimo-e-o-real-criador.md) — SOLID na prática - Princípios e aplicações em design de software, 30%
+  - fullcycle4: [Exemplo de Booking](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a04-exemplo-de-booking.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+- [Liskov Substitution Principle](../cursos/fullcycle3/f317-solid-express/m01-solid/f317-m01-a04-liskov-substitution-principle.md)
+  - fullcycle4: [LSP e Barbara Liskov](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m05-lsp/f413-m05-a01-lsp-e-barbara-liskov.md) — SOLID na prática - Princípios e aplicações em design de software, 45%
+  - fullcycle4: [Acrônimo e o real criador](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m02-fundamentos/f413-m02-a06-acronimo-e-o-real-criador.md) — SOLID na prática - Princípios e aplicações em design de software, 26%
+  - fullcycle4: [Sistema de Log](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m05-lsp/f413-m05-a05-sistema-de-log.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+- [Interface Segregation Principle](../cursos/fullcycle3/f317-solid-express/m01-solid/f317-m01-a05-interface-segregation-principle.md)
+  - fullcycle4: [Introdução ao ISP](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m06-isp/f413-m06-a01-introducao-ao-isp.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+  - fullcycle4: [Segregação da segregação](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m06-isp/f413-m06-a05-segregacao-da-segregacao.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+- [Dependency Inversion Principle](../cursos/fullcycle3/f317-solid-express/m01-solid/f317-m01-a06-dependency-inversion-principle.md)
+  - fullcycle4: [Introdução e consequências](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m07-dip/f413-m07-a01-introducao-e-consequencias.md) — SOLID na prática - Princípios e aplicações em design de software, 22%
+
+## Domain Driven Design
+
+- [Ponto de partida do DDD](../cursos/fullcycle3/f318-domain-driven-design/m01-introducao/f318-m01-a02-ponto-de-partida-do-ddd.md)
+  - fullcycle4: [Recapitulando DDD](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a01-recapitulando-ddd.md) — DDD e Arquitetura baseda em eventos, 31%
+  - fullcycle4: [Domain-Driven Design (DDD) em APIs](../cursos/fullcycle4/f409-design-de-api-s/m05-topicos-sobre-design-de-api/f409-m05-a03-domain-driven-design-ddd-em-apis.md) — Design de API's, 25%
+  - fullcycle4: [Design orientado a domínio multi-tenant (DDD + Multi-Tenancy)](../cursos/fullcycle4/f416-arquitetura-multitenant/m07-escalabilidade-microsservicos-e-design/f416-m07-a04-design-orientado-a-dominio-multi-tenant-ddd-multi.md) — Arquitetura Multitenant, 20%
+- [Como DDD pode ajudar](../cursos/fullcycle3/f318-domain-driven-design/m01-introducao/f318-m01-a04-como-ddd-pode-ajudar.md)
+  - fullcycle4: [Recapitulando DDD](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a01-recapitulando-ddd.md) — DDD e Arquitetura baseda em eventos, 30%
+  - fullcycle4: [Domain-Driven Design (DDD) em APIs](../cursos/fullcycle4/f409-design-de-api-s/m05-topicos-sobre-design-de-api/f409-m05-a03-domain-driven-design-ddd-em-apis.md) — Design de API's, 22%
+- [Domínio vs subdomínio](../cursos/fullcycle3/f318-domain-driven-design/m02-dominios-subdominios-e-contextos/f318-m02-a01-dominio-vs-subdominio.md)
+  - fullcycle4: [Recapitulando DDD](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a01-recapitulando-ddd.md) — DDD e Arquitetura baseda em eventos, 26%
+  - fullcycle4: [Apresentação dos Contextos](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m03-delimitando-contextos/f422-m03-a01-apresentacao-dos-contextos.md) — Decomposição de monolíticos para microsserviços, 24%
+- [Espaço do problema vs espaço da solução](../cursos/fullcycle3/f318-domain-driven-design/m02-dominios-subdominios-e-contextos/f318-m02-a02-espaco-do-problema-vs-espaco-da-solucao.md)
+  - fullcycle4: [Recapitulando DDD](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a01-recapitulando-ddd.md) — DDD e Arquitetura baseda em eventos, 25%
+  - fullcycle4: [Apresentação dos Contextos](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m03-delimitando-contextos/f422-m03-a01-apresentacao-dos-contextos.md) — Decomposição de monolíticos para microsserviços, 24%
+- [Visão estratégica](../cursos/fullcycle3/f318-domain-driven-design/m03-visao-estrategica/f318-m03-a01-visao-estrategica.md)
+  - fullcycle: [Visão](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m03-lider-de-si-habilidades/fc13-m03-a05-visao.md) — Liderança e Trabalho em Equipe, 22%
+
+## DDD: Modelagem Tática e Patterns
+
+- [Entidades](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m03-entidades/f319-m03-a01-entidades.md)
+  - fullcycle: [Entidades Core](../cursos/fullcycle/fc02-bonus-mba/m01-system-design-e-requisitos-de-engenharia/fc02-m01-a03-entidades-core.md) — Bônus MBA, 31%
+- [Configurando projeto typescript](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m03-entidades/f319-m03-a02-configurando-projeto-typescript.md)
+  - fullcycle4: [Configurando ambiente](../cursos/fullcycle4/f410-tdd-test-driven-development/m03-implementando-o-sistema-de-reserva/f410-m03-a02-configurando-ambiente.md) — TDD - Test Driven Development, 35%
+  - fullcycle4: [Instalação do amqplib](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a05-instalacao-do-amqplib.md) — RabbitMQ, 27%
+  - fullcycle: [TypeScript SDK (McpServer) - part I](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m04-desenvolvimento-mcp/fc16-m04-a01-typescript-sdk-mcpserver-part-i.md) — Protocolos de Comunicação, 22%
+- [Criando entidade anêmica](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m03-entidades/f319-m03-a03-criando-entidade-anemica.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 22%
+- [Entidade vs ORM](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m03-entidades/f319-m03-a07-entidade-vs-orm.md)
+  - fullcycle4: [Implementando UserRepository](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a02-implementando-userrepository.md) — TDD - Test Driven Development, 23%
+- [Agregados na prática](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m05-agregados/f319-m05-a03-agregados-na-pratica.md)
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+- [Introdução aos testes automatizados](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a01-introducao-aos-testes-automatizados.md)
+  - fullcycle4: [Testes automatizados e motivações](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a02-testes-automatizados-e-motivacoes.md) — TDD - Test Driven Development, 79%
+  - unipds: [USANDO IA PARA: GERAR TESTES AUTOMATIZADOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m08/d01-m08-a02-usando-ia-para-gerar-testes-automatizados.md) — Fundamentos de IA e LLMs para Programadores, 52%
+  - fullcycle4: [Testes automatizados de isolamento](../cursos/fullcycle4/f416-arquitetura-multitenant/m05-seguranca-e-isolamento/f416-m05-a05-testes-automatizados-de-isolamento.md) — Arquitetura Multitenant, 46%
+- [Preparando ambiente com testes](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a02-preparando-ambiente-com-testes.md)
+  - fullcycle4: [Configurando ambiente](../cursos/fullcycle4/f410-tdd-test-driven-development/m03-implementando-o-sistema-de-reserva/f410-m03-a02-configurando-ambiente.md) — TDD - Test Driven Development, 43%
+- [Criando testes de Order](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a04-criando-testes-de-order.md)
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 37%
+  - fullcycle4: [Não ter padrão no retorno dos dados](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a09-nao-ter-padrao-no-retorno-dos-dados.md) — REST e Níveis de Maturidade na prática, 23%
+  - fullcycle4: [Finalizando checkout e considerações](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a14-finalizando-checkout-e-consideracoes.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+- [Criando classe Product](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a05-criando-classe-product.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 21%
+- [Relacionando Item com Product](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a07-relacionando-item-com-product.md)
+  - fullcycle4: [Refatorando validação de estoque](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a11-refatorando-validacao-de-estoque.md) — SOLID na prática - Princípios e aplicações em design de software, 28%
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+  - fullcycle4: [Melhorando os Builders - Parte 2](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m03-test-data-builder/f411-m03-a05-melhorando-os-builders-parte-2.md) — Testes avançados: Padrões, tipos e ferramentas, 20%
+- [Jest vs SWC](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a08-jest-vs-swc.md)
+  - fullcycle4: [Configurando ambiente](../cursos/fullcycle4/f410-tdd-test-driven-development/m03-implementando-o-sistema-de-reserva/f410-m03-a02-configurando-ambiente.md) — TDD - Test Driven Development, 38%
+- [Definindo nosso ProductService](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m07-domain-services/f319-m07-a02-definindo-nosso-productservice.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+- [Implementando ProductService](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m07-domain-services/f319-m07-a03-implementando-productservice.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+- [Definindo OrderService](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m07-domain-services/f319-m07-a04-definindo-orderservice.md)
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 21%
+- [Implementando programa de rewards](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m07-domain-services/f319-m07-a07-implementando-programa-de-rewards.md)
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 20%
+  - fullcycle4: [Melhorando os Builders - Parte 1](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m03-test-data-builder/f411-m03-a04-melhorando-os-builders-parte-1.md) — Testes avançados: Padrões, tipos e ferramentas, 20%
+- [Introdução aos Repositórios](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a01-introducao-aos-repositorios.md)
+  - fullcycle4: [Separando os Repositórios](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a14-separando-os-repositorios.md) — Decomposição de monolíticos para microsserviços, 22%
+  - fullcycle4: [Recapitulando DDD](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a01-recapitulando-ddd.md) — DDD e Arquitetura baseda em eventos, 21%
+  - fullcycle4: [Definição](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a01-definicao.md) — DDD e Arquitetura baseda em eventos, 20%
+- [Definindo Interface](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a02-definindo-interface.md)
+  - fullcycle4: [Desacoplando repositórios com interface](../cursos/fullcycle4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a03-desacoplando-repositorios-com-interface.md) — TDD - Test Driven Development, 34%
+- [Entendendo camada de Infra](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a03-entendendo-camada-de-infra.md)
+  - fullcycle4: [O que é a Camada de Persistência no MVC](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m05-camada-de-persistencia-gerenciamento-de/f415-m05-a01-o-que-e-a-camada-de-persistencia-no-mvc.md) — Arquitetura em camadas e MVC, 27%
+  - fullcycle4: [Camada de dados](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m02-introducao-ao-mvc-e-arquitetura-em/f415-m02-a06-camada-de-dados.md) — Arquitetura em camadas e MVC, 21%
+- [Configurando sequelize](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a04-configurando-sequelize.md)
+  - fullcycle4: [Pk Primary Key](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a05-pk-primary-key.md) — MySQL, 24%
+- [Modelando Order e Items](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a08-modelando-order-e-items.md)
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 39%
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+  - fullcycle4: [Order By](../cursos/fullcycle4/f427-mysql/m04-dml/f427-m04-a08-order-by.md) — MySQL, 25%
+- [Criando teste para OrderRepository](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a09-criando-teste-para-orderrepository.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 29%
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 26%
+  - fullcycle4: [Aplicando conceito de resources na API](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m05-level-1-resources/f406-m05-a03-aplicando-conceito-de-resources-na-api.md) — REST e Níveis de Maturidade na prática, 21%
+- [Implementando OrderRepository](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a10-implementando-orderrepository.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 30%
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 29%
+  - fullcycle4: [Melhorando os Builders - Parte 1](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m03-test-data-builder/f411-m03-a04-melhorando-os-builders-parte-1.md) — Testes avançados: Padrões, tipos e ferramentas, 25%
+- [Introdução aos Domain Events](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m09-domain-events/f319-m09-a01-introducao-aos-domain-events.md)
+  - fullcycle4: [Eventos de Domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a02-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 27%
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 23%
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 21%
+- [Definindo interfaces](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m09-domain-events/f319-m09-a02-definindo-interfaces.md)
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 24%
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 21%
+  - fullcycle4: [Camada de Aplicação - Reservas - Event Handlers](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a10-camada-de-aplicacao-reservas-event-handlers.md) — Decomposição de monolíticos para microsserviços, 21%
+- [Definindo teste para registrar evento](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m09-domain-events/f319-m09-a03-definindo-teste-para-registrar-evento.md)
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 29%
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 27%
+  - fullcycle4: [Camada de Aplicação - Reservas - Event Handlers](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a10-camada-de-aplicacao-reservas-event-handlers.md) — Decomposição de monolíticos para microsserviços, 24%
+- [Criando evento e event handler](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m09-domain-events/f319-m09-a04-criando-evento-e-event-handler.md)
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 33%
+  - fullcycle4: [Camada de Aplicação - Reservas - Event Handlers](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a10-camada-de-aplicacao-reservas-event-handlers.md) — Decomposição de monolíticos para microsserviços, 30%
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 29%
+- [Registrando nosso primeiro evento](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m09-domain-events/f319-m09-a05-registrando-nosso-primeiro-evento.md)
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 34%
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 25%
+  - fullcycle4: [Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a03-handlers.md) — DDD e Arquitetura baseda em eventos, 25%
+- [Disparando eventos](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m09-domain-events/f319-m09-a07-disparando-eventos.md)
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 24%
+- [Modularizando a camada de domínio](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m10-modulos/f319-m10-a02-modularizando-a-camada-de-dominio.md)
+  - fullcycle4: [Eventos de Domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a02-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 26%
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 22%
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 22%
+- [Conceituando Factories](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m11-factories/f319-m11-a01-conceituando-factories.md)
+  - fullcycle4: [Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a05-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 27%
+  - fullcycle4: [OCP com Strategy e Factory Method](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m04-ocp/f413-m04-a04-ocp-com-strategy-e-factory-method.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+  - fullcycle4: [Abstract Factory e conceitos](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a12-abstract-factory-e-conceitos.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 21%
+- [Dinâmica](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m11-factories/f319-m11-a02-dinamica.md)
+  - fullcycle4: [Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a05-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 32%
+  - fullcycle4: [LSP e Barbara Liskov](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m05-lsp/f413-m05-a01-lsp-e-barbara-liskov.md) — SOLID na prática - Princípios e aplicações em design de software, 27%
+  - fullcycle4: [Abstract Factory e conceitos](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a12-abstract-factory-e-conceitos.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 22%
+- [Implementando Factory de Product](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m11-factories/f319-m11-a03-implementando-factory-de-product.md)
+  - fullcycle4: [Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a05-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 38%
+  - fullcycle4: [Abstract Factory na prática](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a13-abstract-factory-na-pratica.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 25%
+  - fullcycle4: [Implementação sem Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a06-implementacao-sem-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 23%
+- [Criando Factory de Customer](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m11-factories/f319-m11-a04-criando-factory-de-customer.md)
+  - fullcycle4: [Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a05-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 32%
+  - fullcycle4: [Abstract Factory na prática](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a13-abstract-factory-na-pratica.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 26%
+  - fullcycle4: [Implementação sem Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a06-implementacao-sem-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 23%
+- [Fabricando o agregado de Order](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m11-factories/f319-m11-a05-fabricando-o-agregado-de-order.md)
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 36%
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+  - fullcycle4: [Não ter padrão no retorno dos dados](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a09-nao-ter-padrao-no-retorno-dos-dados.md) — REST e Níveis de Maturidade na prática, 22%
+
+## Event Storming na Prática
+
+- [Introdução ao event storming](../cursos/fullcycle3/f320-event-storming-na-pratica/m01-event-storming/f320-m01-a01-introducao-ao-event-storming.md)
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 21%
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 20%
+- [Eventos e comandos](../cursos/fullcycle3/f320-event-storming-na-pratica/m01-event-storming/f320-m01-a03-eventos-e-comandos.md)
+  - fullcycle4: [Eventos de Domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a02-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 23%
+- [Entendendo eventos e comandos na prática](../cursos/fullcycle3/f320-event-storming-na-pratica/m01-event-storming/f320-m01-a04-entendendo-eventos-e-comandos-na-pratica.md)
+  - fullcycle4: [Atores e razoes para mudança](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a02-atores-e-razoes-para-mudanca.md) — SOLID na prática - Princípios e aplicações em design de software, 20%
+- [Pontos de decisão e policies](../cursos/fullcycle3/f320-event-storming-na-pratica/m01-event-storming/f320-m01-a05-pontos-de-decisao-e-policies.md)
+  - fullcycle4: [Policies e health scores](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a13-policies-e-health-scores.md) — Docker para produção, 37%
+  - fullcycle4: [Dead Letter Exchange - Argumentos vs Policies](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a10-dead-letter-exchange-argumentos-vs-policies.md) — RabbitMQ, 28%
+- [Exemplo de Policy no projeto](../cursos/fullcycle3/f320-event-storming-na-pratica/m01-event-storming/f320-m01-a06-exemplo-de-policy-no-projeto.md)
+  - fullcycle4: [Policies e health scores](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a13-policies-e-health-scores.md) — Docker para produção, 20%
+- [Origem dos eventos](../cursos/fullcycle3/f320-event-storming-na-pratica/m01-event-storming/f320-m01-a08-origem-dos-eventos.md)
+  - fullcycle4: [Eventos de Domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a02-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 23%
+  - fullcycle4: [Emitindo os eventos de domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a08-emitindo-os-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 22%
+- [Entendendo o surgimento de Agregados](../cursos/fullcycle3/f320-event-storming-na-pratica/m01-event-storming/f320-m01-a09-entendendo-o-surgimento-de-agregados.md)
+  - fullcycle4: [Eventos de Domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a02-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 26%
+  - fullcycle4: [Restaurando agregados a partir dos eventos](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a07-restaurando-agregados-a-partir-dos-eventos.md) — DDD e Arquitetura baseda em eventos, 23%
+  - fullcycle4: [Recapitulando DDD](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a01-recapitulando-ddd.md) — DDD e Arquitetura baseda em eventos, 22%
+- [Agregados fluxos e bounded contexts](../cursos/fullcycle3/f320-event-storming-na-pratica/m01-event-storming/f320-m01-a12-agregados-fluxos-e-bounded-contexts.md)
+  - fullcycle4: [Eventos de Domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a02-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 24%
+
+## Arquitetura hexagonal
+
+- [Ciclo de um projeto](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a02-ciclo-de-um-projeto.md)
+  - fullcycle: [Comunicação síncrona VS Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m07-encontros-no-zoom-instagram/fc02-m07-a02-comunicacao-sincrona-vs-comunicacao-assincrona.md) — Bônus MBA, 21%
+  - fullcycle: [Entendendo sobre comunicações entre sistemas](../cursos/fullcycle/fc02-bonus-mba/m06-encontros-no-zoom-uber/fc02-m06-a02-entendendo-sobre-comunicacoes-entre-sistemas.md) — Bônus MBA, 21%
+  - fullcycle: [Arquitetura e Desenvolvimento com IA na Prática: Seu Ponto de Partida](../cursos/fullcycle/fc02-bonus-mba/m20-imersao-ia-for-devs-1/fc02-m20-a01-arquitetura-e-desenvolvimento-com-ia-na-pratica.md) — Bônus MBA, 20%
+- [Arquitetura vs Design de software](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a04-arquitetura-vs-design-de-software.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 44%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 40%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 34%
+- [Apresentando arquitetura Hexagonal](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a05-apresentando-arquitetura-hexagonal.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 31%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 28%
+- [Dinâmica da arquitetura](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a06-dinamica-da-arquitetura.md)
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 24%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 24%
+- [Hexagonal vs Clean vs Onion](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a07-hexagonal-vs-clean-vs-onion.md)
+  - fullcycle4: [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md) — Arquitetura Hexagonal e Clean Architecture, 41%
+  - fullcycle4: [Introdução aos fundamentos da Clean Architecture](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a01-introducao-aos-fundamentos-da-clean-architecture.md) — Arquitetura Hexagonal e Clean Architecture, 30%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m01-introducao/f417-m01-a01-introducao.md) — Arquitetura Hexagonal e Clean Architecture, 28%
+- [Setando ambiente](../cursos/fullcycle3/f321-arquitetura-hexagonal/m02-arquitetura-hexagonal-na-pratica/f321-m02-a03-setando-ambiente.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 37%
+  - fullcycle4: [Escolha do nome de arquivo Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a01-escolha-do-nome-de-arquivo-docker-compose.md) — Docker para desenvolvimento, 33%
+  - fullcycle4: [Introdução à cenários avançados](../cursos/fullcycle4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a01-introducao-a-cenarios-avancados.md) — Testcontainers, 32%
+- [Criando service e método Get](../cursos/fullcycle3/f321-arquitetura-hexagonal/m02-arquitetura-hexagonal-na-pratica/f321-m02-a08-criando-service-e-metodo-get.md)
+  - fullcycle4: [Criando um service](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a08-criando-um-service.md) — Kubernetes, 28%
+- [Testando Service com DbAdapter](../cursos/fullcycle3/f321-arquitetura-hexagonal/m02-arquitetura-hexagonal-na-pratica/f321-m02-a16-testando-service-com-dbadapter.md)
+  - fullcycle4: [Adapter](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m02-estruturando-um-monolito-modular/f421-m02-a18-adapter.md) — Criação de monolitos modulares, 21%
+- [Criando servidor web](../cursos/fullcycle3/f321-arquitetura-hexagonal/m02-arquitetura-hexagonal-na-pratica/f321-m02-a22-criando-servidor-web.md)
+  - fullcycle: [Primeiro contato com aplicação web agêntica](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a05-primeiro-contato-com-aplicacao-web-agentica.md) — Desenvolvimento de Agentes com IA, 22%
+  - fullcycle4: [Tipos de clientes WEB](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a01-tipos-de-clientes-web.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 21%
+  - fullcycle4: [Autenticação na Web](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a06-autenticacao-na-web.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 20%
+- [Iniciando implementação dos handlers](../cursos/fullcycle3/f321-arquitetura-hexagonal/m02-arquitetura-hexagonal-na-pratica/f321-m02-a23-iniciando-implementacao-dos-handlers.md)
+  - fullcycle4: [Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a03-handlers.md) — DDD e Arquitetura baseda em eventos, 40%
+- [Trabalhando com DTO](../cursos/fullcycle3/f321-arquitetura-hexagonal/m02-arquitetura-hexagonal-na-pratica/f321-m02-a26-trabalhando-com-dto.md)
+  - fullcycle4: [Checkout Service componentizado](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a10-checkout-service-componentizado.md) — SOLID na prática - Princípios e aplicações em design de software, 22%
+  - fullcycle4: [Quebrando SRP em pequenas nuances](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a08-quebrando-srp-em-pequenas-nuances.md) — SOLID na prática - Princípios e aplicações em design de software, 21%
+- [Criando Handler Create](../cursos/fullcycle3/f321-arquitetura-hexagonal/m02-arquitetura-hexagonal-na-pratica/f321-m02-a27-criando-handler-create.md)
+  - fullcycle4: [Tratando Exceções com Elegância Centralizando Erros no Controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a05-tratando-excecoes-com-elegancia-centralizando.md) — Arquitetura em camadas e MVC, 21%
+  - fullcycle: [Identificando bugs na prática com ReAct](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a15-identificando-bugs-na-pratica-com-react.md) — Prompt Engineering, 20%
+
+## Clean Architecture
+
+- [Introdução](../cursos/fullcycle3/f322-clean-architecture/m01-conceitos-basicos/f322-m01-a01-introducao.md)
+  - fullcycle4: [Introdução aos fundamentos da Clean Architecture](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a01-introducao-aos-fundamentos-da-clean-architecture.md) — Arquitetura Hexagonal e Clean Architecture, 36%
+  - fullcycle4: [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md) — Arquitetura Hexagonal e Clean Architecture, 27%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m01-introducao/f417-m01-a01-introducao.md) — Arquitetura Hexagonal e Clean Architecture, 26%
+- [Origem da Clean Architecture](../cursos/fullcycle3/f322-clean-architecture/m01-conceitos-basicos/f322-m01-a02-origem-da-clean-architecture.md)
+  - fullcycle4: [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md) — Arquitetura Hexagonal e Clean Architecture, 50%
+  - fullcycle4: [Introdução aos fundamentos da Clean Architecture](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a01-introducao-aos-fundamentos-da-clean-architecture.md) — Arquitetura Hexagonal e Clean Architecture, 49%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m01-introducao/f417-m01-a01-introducao.md) — Arquitetura Hexagonal e Clean Architecture, 34%
+- [Pontos importantes sobre arquitetura](../cursos/fullcycle3/f322-clean-architecture/m01-conceitos-basicos/f322-m01-a03-pontos-importantes-sobre-arquitetura.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 43%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 38%
+  - fullcycle: [A Entrada da IA no Mundo da Arquitetura](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a05-a-entrada-da-ia-no-mundo-da-arquitetura.md) — Arquitetura na Era da IA, 36%
+- [Use Cases](../cursos/fullcycle3/f322-clean-architecture/m01-conceitos-basicos/f322-m01-a05-use-cases.md)
+  - fullcycle4: [Revisando os demais use cases](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a06-revisando-os-demais-use-cases.md) — DDD e Arquitetura baseda em eventos, 24%
+  - fullcycle4: [Entendendo de verdade o SRP](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a01-entendendo-de-verdade-o-srp.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+- [O fluxo dos Use Cases](../cursos/fullcycle3/f322-clean-architecture/m01-conceitos-basicos/f322-m01-a06-o-fluxo-dos-use-cases.md)
+  - fullcycle4: [Revisando os demais use cases](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a06-revisando-os-demais-use-cases.md) — DDD e Arquitetura baseda em eventos, 27%
+- [Limites arquiteturais](../cursos/fullcycle3/f322-clean-architecture/m01-conceitos-basicos/f322-m01-a07-limites-arquiteturais.md)
+  - fullcycle4: [Introdução aos problemas arquiteturais](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m02-problemas-arquiteturais-no-projeto/f417-m02-a01-introducao-aos-problemas-arquiteturais.md) — Arquitetura Hexagonal e Clean Architecture, 24%
+  - fullcycle4: [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md) — Arquitetura Hexagonal e Clean Architecture, 23%
+  - fullcycle4: [Aplicando princípios do Clean Architecture para multi-tenancy](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a06-aplicando-principios-do-clean-architecture-para.md) — Arquitetura Multitenant, 20%
+- [Input vs Output](../cursos/fullcycle3/f322-clean-architecture/m01-conceitos-basicos/f322-m01-a08-input-vs-output.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 28%
+  - fullcycle4: [Aplicando princípios do Clean Architecture para multi-tenancy](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a06-aplicando-principios-do-clean-architecture-para.md) — Arquitetura Multitenant, 24%
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 22%
+- [Entities vs DDD](../cursos/fullcycle3/f322-clean-architecture/m01-conceitos-basicos/f322-m01-a11-entities-vs-ddd.md)
+  - fullcycle4: [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md) — Arquitetura Hexagonal e Clean Architecture, 23%
+  - fullcycle4: [A regra de dependência](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a04-a-regra-de-dependencia.md) — Arquitetura Hexagonal e Clean Architecture, 22%
+- [Relembrando projeto](../cursos/fullcycle3/f322-clean-architecture/m03-iniciando-com-use-cases/f322-m03-a01-relembrando-projeto.md)
+  - fullcycle4: [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md) — Arquitetura Hexagonal e Clean Architecture, 27%
+  - fullcycle4: [Introdução aos fundamentos da Clean Architecture](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a01-introducao-aos-fundamentos-da-clean-architecture.md) — Arquitetura Hexagonal e Clean Architecture, 25%
+- [Criando nosso primeiro DTO](../cursos/fullcycle3/f322-clean-architecture/m03-iniciando-com-use-cases/f322-m03-a02-criando-nosso-primeiro-dto.md)
+  - fullcycle4: [Do Caos à Organização Reescrevendo o controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a03-do-caos-a-organizacao-reescrevendo-o-controller.md) — Arquitetura em camadas e MVC, 23%
+- [Testando criação para o primeiro usecase](../cursos/fullcycle3/f322-clean-architecture/m03-iniciando-com-use-cases/f322-m03-a03-testando-criacao-para-o-primeiro-usecase.md)
+  - fullcycle4: [Apresentando o projeto](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m06-teste-de-carga-e-estresse/f411-m06-a03-apresentando-o-projeto.md) — Testes avançados: Padrões, tipos e ferramentas, 24%
+  - fullcycle4: [Do Caos à Organização Reescrevendo o controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a03-do-caos-a-organizacao-reescrevendo-o-controller.md) — Arquitetura em camadas e MVC, 24%
+  - fullcycle4: [Iniciando com repositórios com banco de dados](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a01-iniciando-com-repositorios-com-banco-de-dados.md) — TDD - Test Driven Development, 21%
+- [Criando primeiro teste de Unidade](../cursos/fullcycle3/f322-clean-architecture/m03-iniciando-com-use-cases/f322-m03-a05-criando-primeiro-teste-de-unidade.md)
+  - fullcycle4: [Preparando estrutura de mocks](../cursos/fullcycle4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a08-preparando-estrutura-de-mocks.md) — TDD - Test Driven Development, 21%
+- [Preparando teste de criação de Customer](../cursos/fullcycle3/f322-clean-architecture/m03-iniciando-com-use-cases/f322-m03-a07-preparando-teste-de-criacao-de-customer.md)
+  - fullcycle4: [Apresentando o projeto](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m06-teste-de-carga-e-estresse/f411-m06-a03-apresentando-o-projeto.md) — Testes avançados: Padrões, tipos e ferramentas, 25%
+  - fullcycle4: [Do Caos à Organização Reescrevendo o controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a03-do-caos-a-organizacao-reescrevendo-o-controller.md) — Arquitetura em camadas e MVC, 20%
+- [Criando UseCase para alterar Customer](../cursos/fullcycle3/f322-clean-architecture/m03-iniciando-com-use-cases/f322-m03-a10-criando-usecase-para-alterar-customer.md)
+  - fullcycle4: [Apresentando o projeto](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m06-teste-de-carga-e-estresse/f411-m06-a03-apresentando-o-projeto.md) — Testes avançados: Padrões, tipos e ferramentas, 20%
+- [Testando usecase para listagem de Customer](../cursos/fullcycle3/f322-clean-architecture/m03-iniciando-com-use-cases/f322-m03-a12-testando-usecase-para-listagem-de-customer.md)
+  - fullcycle4: [Apresentando o projeto](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m06-teste-de-carga-e-estresse/f411-m06-a03-apresentando-o-projeto.md) — Testes avançados: Padrões, tipos e ferramentas, 23%
+- [Trabalhando com APIs](../cursos/fullcycle3/f322-clean-architecture/m04-camada-de-api/f322-m04-a01-trabalhando-com-apis.md)
+  - fullcycle4: [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 30%
+  - fullcycle4: [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 29%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a01-introducao.md) — gRPC, 23%
+- [Configurando Express](../cursos/fullcycle3/f322-clean-architecture/m04-camada-de-api/f322-m04-a02-configurando-express.md)
+  - fullcycle4: [Configuração de ambiente e projeto do curso](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a01-configuracao-de-ambiente-e-projeto-do-curso.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 21%
+- [Criando primeiro teste E2E](../cursos/fullcycle3/f322-clean-architecture/m04-camada-de-api/f322-m04-a03-criando-primeiro-teste-e2e.md)
+  - fullcycle4: [Preparando testes E2E](../cursos/fullcycle4/f410-tdd-test-driven-development/m06-testes-end-to-end/f410-m06-a01-preparando-testes-e2e.md) — TDD - Test Driven Development, 23%
+  - fullcycle4: [Criando BookingController](../cursos/fullcycle4/f410-tdd-test-driven-development/m06-testes-end-to-end/f410-m06-a02-criando-bookingcontroller.md) — TDD - Test Driven Development, 22%
+- [Criando primeiro endpoint](../cursos/fullcycle3/f322-clean-architecture/m04-camada-de-api/f322-m04-a04-criando-primeiro-endpoint.md)
+  - fullcycle4: [Criando BookingController](../cursos/fullcycle4/f410-tdd-test-driven-development/m06-testes-end-to-end/f410-m06-a02-criando-bookingcontroller.md) — TDD - Test Driven Development, 26%
+- [Testando listagem de Customers](../cursos/fullcycle3/f322-clean-architecture/m04-camada-de-api/f322-m04-a06-testando-listagem-de-customers.md)
+  - fullcycle4: [Distinct](../cursos/fullcycle4/f427-mysql/m04-dml/f427-m04-a10-distinct.md) — MySQL, 22%
+  - fullcycle4: [DML (inserts)](../cursos/fullcycle4/f427-mysql/m04-dml/f427-m04-a01-dml-inserts.md) — MySQL, 20%
+- [Implementando validação](../cursos/fullcycle3/f322-clean-architecture/m06-validacoes-vs-acoplamento/f322-m06-a02-implementando-validacao.md)
+  - fullcycle4: [Repositorio de Strategies](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m04-ocp/f413-m04-a03-repositorio-de-strategies.md) — SOLID na prática - Princípios e aplicações em design de software, 20%
+- [Criando factory para validação](../cursos/fullcycle3/f322-clean-architecture/m06-validacoes-vs-acoplamento/f322-m06-a03-criando-factory-para-validacao.md)
+  - fullcycle4: [Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a05-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 30%
+  - fullcycle4: [OCP com Strategy e Factory Method](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m04-ocp/f413-m04-a04-ocp-com-strategy-e-factory-method.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+  - fullcycle4: [Abstract Factory na prática](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a13-abstract-factory-na-pratica.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 23%
+- [Finalizando](../cursos/fullcycle3/f322-clean-architecture/m07-presenters/f322-m07-a04-finalizando.md)
+  - fullcycle4: [Introdução aos fundamentos da Clean Architecture](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a01-introducao-aos-fundamentos-da-clean-architecture.md) — Arquitetura Hexagonal e Clean Architecture, 38%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m01-introducao/f417-m01-a01-introducao.md) — Arquitetura Hexagonal e Clean Architecture, 27%
+  - fullcycle4: [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md) — Arquitetura Hexagonal e Clean Architecture, 25%
+
+## Sistemas monolíticos
+
+- [Introdução](../cursos/fullcycle3/f323-sistemas-monoliticos/m01-conceitos-basicos/f323-m01-a01-introducao.md)
+  - fullcycle4: [Definção de um sistema monolitico](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a02-defincao-de-um-sistema-monolitico.md) — Decomposição de monolíticos para microsserviços, 41%
+  - fullcycle4: [Problemas de um Sistema Monolítico](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a03-problemas-de-um-sistema-monolitico.md) — Decomposição de monolíticos para microsserviços, 35%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 26%
+- [As polêmicas por trás dos monolitos](../cursos/fullcycle3/f323-sistemas-monoliticos/m01-conceitos-basicos/f323-m01-a02-as-polemicas-por-tras-dos-monolitos.md)
+  - fullcycle4: [Definção de um sistema monolitico](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a02-defincao-de-um-sistema-monolitico.md) — Decomposição de monolíticos para microsserviços, 20%
+- [Monolito em primeiro](../cursos/fullcycle3/f323-sistemas-monoliticos/m01-conceitos-basicos/f323-m01-a03-monolito-em-primeiro.md)
+  - fullcycle4: [O que é Monolito](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m01-conceitos-essenciais/f421-m01-a02-o-que-e-monolito.md) — Criação de monolitos modulares, 32%
+  - fullcycle4: [Monólito Modular](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a01-monolito-modular.md) — Decomposição de monolíticos para microsserviços, 31%
+  - fullcycle4: [Problemas de um Sistema Monolítico](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a03-problemas-de-um-sistema-monolitico.md) — Decomposição de monolíticos para microsserviços, 21%
+- [Tipos de monolitos](../cursos/fullcycle3/f323-sistemas-monoliticos/m01-conceitos-basicos/f323-m01-a04-tipos-de-monolitos.md)
+  - fullcycle4: [Conhecendo Monolitos](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m01-conceitos-essenciais/f421-m01-a03-conhecendo-monolitos.md) — Criação de monolitos modulares, 23%
+- [Sistemas monolíticos modulares](../cursos/fullcycle3/f323-sistemas-monoliticos/m01-conceitos-basicos/f323-m01-a06-sistemas-monoliticos-modulares.md)
+  - fullcycle4: [Acoplamento](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m01-conceitos-essenciais/f421-m01-a08-acoplamento.md) — Criação de monolitos modulares, 23%
+  - fullcycle4: [Problemas de um Sistema Monolítico](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a03-problemas-de-um-sistema-monolitico.md) — Decomposição de monolíticos para microsserviços, 22%
+- [Segregação de banco de dados](../cursos/fullcycle3/f323-sistemas-monoliticos/m01-conceitos-basicos/f323-m01-a07-segregacao-de-banco-de-dados.md)
+  - fullcycle4: [Por que adotar Event Sourcing_](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a02-por-que-adotar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 23%
+- [E os Microsserviços](../cursos/fullcycle3/f323-sistemas-monoliticos/m01-conceitos-basicos/f323-m01-a08-e-os-microsservicos.md)
+  - fullcycle: [Checklist de produção para observabilidade com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a16-checklist-de-producao-para-observabilidade-com-ia.md) — Arquitetura na Era da IA, 39%
+  - fullcycle: [Custos, budgets e governança operacional](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a13-custos-budgets-e-governanca-operacional.md) — Arquitetura na Era da IA, 38%
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 35%
+- [Shared Kernel](../cursos/fullcycle3/f323-sistemas-monoliticos/m01-conceitos-basicos/f323-m01-a09-shared-kernel.md)
+  - fullcycle4: [Relação de containers com o kernel do Linux](../cursos/fullcycle4/f405-docker-para-producao/m06-base-de-seguranca-em-containers-e/f405-m06-a03-relacao-de-containers-com-o-kernel-do-linux.md) — Docker para produção, 24%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a01-introducao.md) — Arquitetura Multitenant, 22%
+- [Relembrando DDD](../cursos/fullcycle3/f323-sistemas-monoliticos/m03-estrutura-do-projeto/f323-m03-a02-relembrando-ddd.md)
+  - fullcycle4: [Definição dos dominios](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m01-conceitos-essenciais/f421-m01-a07-definicao-dos-dominios.md) — Criação de monolitos modulares, 21%
+- [Comunicação entre módulos](../cursos/fullcycle3/f323-sistemas-monoliticos/m03-estrutura-do-projeto/f323-m03-a04-comunicacao-entre-modulos.md)
+  - fullcycle4: [Acoplamento](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m01-conceitos-essenciais/f421-m01-a08-acoplamento.md) — Criação de monolitos modulares, 24%
+  - fullcycle4: [Tipos de comunicação](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m02-estruturando-um-monolito-modular/f421-m02-a07-tipos-de-comunicacao.md) — Criação de monolitos modulares, 22%
+- [Comunicação interna vs externa](../cursos/fullcycle3/f323-sistemas-monoliticos/m03-estrutura-do-projeto/f323-m03-a05-comunicacao-interna-vs-externa.md)
+  - fullcycle4: [Camada de apresentação](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m02-introducao-ao-mvc-e-arquitetura-em/f415-m02-a04-camada-de-apresentacao.md) — Arquitetura em camadas e MVC, 21%
+- [Entendendo processo de codificação](../cursos/fullcycle3/f323-sistemas-monoliticos/m04-iniciando-projeto-exemplo/f323-m04-a01-entendendo-processo-de-codificacao.md)
+  - fullcycle4: [Introdução aos fundamentos da Clean Architecture](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a01-introducao-aos-fundamentos-da-clean-architecture.md) — Arquitetura Hexagonal e Clean Architecture, 29%
+  - fullcycle4: [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md) — Arquitetura Hexagonal e Clean Architecture, 22%
+  - fullcycle4: [Aplicando princípios do Clean Architecture para multi-tenancy](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a06-aplicando-principios-do-clean-architecture-para.md) — Arquitetura Multitenant, 21%
+- [Criando pacote shared](../cursos/fullcycle3/f323-sistemas-monoliticos/m04-iniciando-projeto-exemplo/f323-m04-a02-criando-pacote-shared.md)
+  - fullcycle4: [Implementando UserRepository](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a02-implementando-userrepository.md) — TDD - Test Driven Development, 20%
+- [Implementando create product](../cursos/fullcycle3/f323-sistemas-monoliticos/m04-iniciando-projeto-exemplo/f323-m04-a07-implementando-create-product.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 26%
+  - fullcycle4: [Refatorando validação de estoque](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a11-refatorando-validacao-de-estoque.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+  - fullcycle4: [Checkout Service componentizado](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a10-checkout-service-componentizado.md) — SOLID na prática - Princípios e aplicações em design de software, 20%
+- [Implementando find a product](../cursos/fullcycle3/f323-sistemas-monoliticos/m04-iniciando-projeto-exemplo/f323-m04-a08-implementando-find-a-product.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+  - fullcycle4: [Finalizando implementação de PropertyRepository](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a06-finalizando-implementacao-de-propertyrepository.md) — TDD - Test Driven Development, 22%
+- [Criando interface da nossa Facade](../cursos/fullcycle3/f323-sistemas-monoliticos/m04-iniciando-projeto-exemplo/f323-m04-a09-criando-interface-da-nossa-facade.md)
+  - fullcycle4: [Checkout Service componentizado](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a10-checkout-service-componentizado.md) — SOLID na prática - Princípios e aplicações em design de software, 21%
+  - fullcycle4: [Refatorando validação de estoque](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a11-refatorando-validacao-de-estoque.md) — SOLID na prática - Princípios e aplicações em design de software, 21%
+- [Implementando Factory para nossa Facade](../cursos/fullcycle3/f323-sistemas-monoliticos/m04-iniciando-projeto-exemplo/f323-m04-a12-implementando-factory-para-nossa-facade.md)
+  - fullcycle4: [Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a05-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 28%
+  - fullcycle4: [Abstract Factory na prática](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a13-abstract-factory-na-pratica.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 21%
+- [Criando teste para checar estoque](../cursos/fullcycle3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a01-criando-teste-para-checar-estoque.md)
+  - fullcycle4: [Refatorando validação de estoque](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a11-refatorando-validacao-de-estoque.md) — SOLID na prática - Princípios e aplicações em design de software, 50%
+  - fullcycle4: [Checkout Service componentizado](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a10-checkout-service-componentizado.md) — SOLID na prática - Princípios e aplicações em design de software, 30%
+- [Implementando CheckStockUseCase](../cursos/fullcycle3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a02-implementando-checkstockusecase.md)
+  - fullcycle4: [Refatorando validação de estoque](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a11-refatorando-validacao-de-estoque.md) — SOLID na prática - Princípios e aplicações em design de software, 26%
+- [Testando facade para verificação de stock](../cursos/fullcycle3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a03-testando-facade-para-verificacao-de-stock.md)
+  - fullcycle4: [Refatorando validação de estoque](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a11-refatorando-validacao-de-estoque.md) — SOLID na prática - Princípios e aplicações em design de software, 36%
+  - fullcycle4: [Checkout Service componentizado](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a10-checkout-service-componentizado.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+- [Criando entidade Product](../cursos/fullcycle3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a04-criando-entidade-product.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+- [Implementando teste do FindAllProducts Usecase](../cursos/fullcycle3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a05-implementando-teste-do-findallproducts-usecase.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+  - fullcycle4: [Cobrindo teste com as exceções](../cursos/fullcycle4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a11-cobrindo-teste-com-as-excecoes.md) — TDD - Test Driven Development, 21%
+- [Implementando FindAllProducts UseCase](../cursos/fullcycle3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a06-implementando-findallproducts-usecase.md)
+  - fullcycle4: [Desacoplando repositórios com interface](../cursos/fullcycle4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a03-desacoplando-repositorios-com-interface.md) — TDD - Test Driven Development, 22%
+- [Criando Model de Product](../cursos/fullcycle3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a07-criando-model-de-product.md)
+  - fullcycle4: [Standard Error Model vs Rich Error Model](../cursos/fullcycle4/f407-grpc/m05-tratativas-de-erros/f407-m05-a02-standard-error-model-vs-rich-error-model.md) — gRPC, 22%
+- [Criando testes para ProductRepository](../cursos/fullcycle3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a08-criando-testes-para-productrepository.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 34%
+- [Testando UseCase FindProduct](../cursos/fullcycle3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a10-testando-usecase-findproduct.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+- [Criando Interface da StoreCatalogFacade](../cursos/fullcycle3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a13-criando-interface-da-storecatalogfacade.md)
+  - fullcycle4: [Desacoplando repositórios com interface](../cursos/fullcycle4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a03-desacoplando-repositorios-com-interface.md) — TDD - Test Driven Development, 21%
+- [Implementando caso de uso AddClient](../cursos/fullcycle3/f323-sistemas-monoliticos/m06-modulo-clientadm/f323-m06-a02-implementando-caso-de-uso-addclient.md)
+  - fullcycle4: [Implementando UserRepository](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a02-implementando-userrepository.md) — TDD - Test Driven Development, 20%
+  - fullcycle4: [Finalizando testes de User](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a04-finalizando-testes-de-user.md) — TDD - Test Driven Development, 20%
+- [Criando ClientModel](../cursos/fullcycle3/f323-sistemas-monoliticos/m06-modulo-clientadm/f323-m06-a04-criando-clientmodel.md)
+  - fullcycle4: [Implementando UserRepository](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a02-implementando-userrepository.md) — TDD - Test Driven Development, 22%
+- [Implementando método find no ClientRepository](../cursos/fullcycle3/f323-sistemas-monoliticos/m06-modulo-clientadm/f323-m06-a05-implementando-metodo-find-no-clientrepository.md)
+  - fullcycle4: [Finalizando implementação de PropertyRepository](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a06-finalizando-implementacao-de-propertyrepository.md) — TDD - Test Driven Development, 30%
+  - fullcycle4: [Triangulando teste salvando novo registro](../cursos/fullcycle4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a04-triangulando-teste-salvando-novo-registro.md) — TDD - Test Driven Development, 25%
+  - fullcycle4: [Finalizando testes de User](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a04-finalizando-testes-de-user.md) — TDD - Test Driven Development, 24%
+- [Finalizando Facade e Factory](../cursos/fullcycle3/f323-sistemas-monoliticos/m06-modulo-clientadm/f323-m06-a09-finalizando-facade-e-factory.md)
+  - fullcycle4: [Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a05-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 27%
+- [Iniciando com Payment](../cursos/fullcycle3/f323-sistemas-monoliticos/m07-pagamento/f323-m07-a01-iniciando-com-payment.md)
+  - fullcycle4: [Finalizando checkout e considerações](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a14-finalizando-checkout-e-consideracoes.md) — SOLID na prática - Princípios e aplicações em design de software, 33%
+  - fullcycle4: [Não ter padrão no retorno dos dados](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a09-nao-ter-padrao-no-retorno-dos-dados.md) — REST e Níveis de Maturidade na prática, 29%
+  - fullcycle: [Refatorando e Verificando Mudança no Gráfico](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a13-refatorando-e-verificando-mudanca-no-grafico.md) — Arquitetura na Era da IA, 28%
+- [Finalizando criação da entidade](../cursos/fullcycle3/f323-sistemas-monoliticos/m07-pagamento/f323-m07-a02-finalizando-criacao-da-entidade.md)
+  - fullcycle4: [Processador de pagamento](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m05-lsp/f413-m05-a04-processador-de-pagamento.md) — SOLID na prática - Princípios e aplicações em design de software, 26%
+  - fullcycle4: [Finalizando checkout e considerações](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a14-finalizando-checkout-e-consideracoes.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+  - fullcycle4: [Implementação e design de interfaces](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m06-isp/f413-m06-a04-implementacao-e-design-de-interfaces.md) — SOLID na prática - Princípios e aplicações em design de software, 21%
+- [Desenvolvendo UseCase de ProcessPayment](../cursos/fullcycle3/f323-sistemas-monoliticos/m07-pagamento/f323-m07-a03-desenvolvendo-usecase-de-processpayment.md)
+  - fullcycle4: [Finalizando checkout e considerações](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a14-finalizando-checkout-e-consideracoes.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+- [Implementando PaymentFacade](../cursos/fullcycle3/f323-sistemas-monoliticos/m07-pagamento/f323-m07-a06-implementando-paymentfacade.md)
+  - fullcycle4: [Finalizando checkout e considerações](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a14-finalizando-checkout-e-consideracoes.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+- [Finalizando Factory](../cursos/fullcycle3/f323-sistemas-monoliticos/m07-pagamento/f323-m07-a07-finalizando-factory.md)
+  - fullcycle4: [Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a05-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 43%
+  - fullcycle4: [Implementação sem Factory Method](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a06-implementacao-sem-factory-method.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 35%
+  - fullcycle4: [Abstract Factory na prática](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a13-abstract-factory-na-pratica.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 31%
+- [Implementando product e order](../cursos/fullcycle3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a02-implementando-product-e-order.md)
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 38%
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 29%
+  - fullcycle4: [Não ter padrão no retorno dos dados](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a09-nao-ter-padrao-no-retorno-dos-dados.md) — REST e Níveis de Maturidade na prática, 20%
+- [Preparando UseCase](../cursos/fullcycle3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a03-preparando-usecase.md)
+  - fullcycle4: [Finalizando checkout e considerações](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a14-finalizando-checkout-e-consideracoes.md) — SOLID na prática - Princípios e aplicações em design de software, 26%
+  - fullcycle4: [Checkout Service componentizado](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a10-checkout-service-componentizado.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+- [Testando método de verificação do produto](../cursos/fullcycle3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a07-testando-metodo-de-verificacao-do-produto.md)
+  - fullcycle4: [Refatorando validação de estoque](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a11-refatorando-validacao-de-estoque.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+- [Implementando verificação de stock](../cursos/fullcycle3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a08-implementando-verificacao-de-stock.md)
+  - fullcycle4: [Refatorando validação de estoque](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a11-refatorando-validacao-de-estoque.md) — SOLID na prática - Princípios e aplicações em design de software, 40%
+  - fullcycle4: [Checkout Service componentizado](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a10-checkout-service-componentizado.md) — SOLID na prática - Princípios e aplicações em design de software, 22%
+- [Preparando transação para ser processada](../cursos/fullcycle3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a12-preparando-transacao-para-ser-processada.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+- [Preparando testes para place order](../cursos/fullcycle3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a13-preparando-testes-para-place-order.md)
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+  - fullcycle4: [Finalizando checkout e considerações](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a14-finalizando-checkout-e-consideracoes.md) — SOLID na prática - Princípios e aplicações em design de software, 21%
+- [Criando test para place order não aprovado](../cursos/fullcycle3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a14-criando-test-para-place-order-nao-aprovado.md)
+  - fullcycle4: [Order com regras de negócio](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+- [Implementando processamento de pagamento](../cursos/fullcycle3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a15-implementando-processamento-de-pagamento.md)
+  - fullcycle4: [Finalizando checkout e considerações](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a14-finalizando-checkout-e-consideracoes.md) — SOLID na prática - Princípios e aplicações em design de software, 31%
+  - fullcycle4: [Processador de pagamento](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m05-lsp/f413-m05-a04-processador-de-pagamento.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+  - fullcycle4: [Checkout Service componentizado](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a10-checkout-service-componentizado.md) — SOLID na prática - Princípios e aplicações em design de software, 21%
+
+## Arquitetura baseada em microsserviços
+
+- [Microsserviços vs Monolíticos](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m01-introducao/f324-m01-a03-microsservicos-vs-monoliticos.md)
+  - fullcycle4: [Problemas de um Sistema Monolítico](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a03-problemas-de-um-sistema-monolitico.md) — Decomposição de monolíticos para microsserviços, 24%
+  - fullcycle4: [Definção de um sistema monolitico](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a02-defincao-de-um-sistema-monolitico.md) — Decomposição de monolíticos para microsserviços, 22%
+- [Quando utilizar sistemas monolíticos](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m01-introducao/f324-m01-a05-quando-utilizar-sistemas-monoliticos.md)
+  - unipds: [GOVERNANÇA DE IA](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m01/d10-m01-a01-governanca-de-ia.md) — Segurança e Governança em IA, 25%
+  - fullcycle: [Custos, budgets e governança operacional](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a13-custos-budgets-e-governanca-operacional.md) — Arquitetura na Era da IA, 21%
+  - fullcycle: [Governança mínima - acesso, custo e limites](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a12-governanca-minima-acesso-custo-e-limites.md) — Arquitetura na Era da IA, 21%
+- [Migração de monolitos para microsserviços](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m01-introducao/f324-m01-a06-migracao-de-monolitos-para-microsservicos.md)
+  - fullcycle4: [Monólito Modular](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a01-monolito-modular.md) — Decomposição de monolíticos para microsserviços, 23%
+  - fullcycle4: [O que é Monolito](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m01-conceitos-essenciais/f421-m01-a02-o-que-e-monolito.md) — Criação de monolitos modulares, 21%
+- [Capacidades de negocio](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m03-caracteristicas/f324-m03-a02-capacidades-de-negocio.md)
+  - fullcycle: [Expondo capacidades, não modelos físicos](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a11-expondo-capacidades-nao-modelos-fisicos.md) — Arquitetura na Era da IA, 21%
+- [Produtos e não projetos](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m03-caracteristicas/f324-m03-a03-produtos-e-nao-projetos.md)
+  - fullcycle4: [Isolando produtos](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a12-isolando-produtos.md) — SOLID na prática - Princípios e aplicações em design de software, 26%
+- [Smart endpoints e dumb pipes](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m03-caracteristicas/f324-m03-a04-smart-endpoints-e-dumb-pipes.md)
+  - fullcycle: [Smart actions](../cursos/fullcycle/fc20-nivelamento-github-copilot/m02-chats/fc20-m02-a06-smart-actions.md) — Nivelamento: Github Copilot, 32%
+  - fullcycle4: [Smart Routing](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a01-smart-routing.md) — Api Gateway, 30%
+- [Governança descentralizada](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m03-caracteristicas/f324-m03-a05-governanca-descentralizada.md)
+  - unipds: [GOVERNANÇA DE IA](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m01/d10-m01-a01-governanca-de-ia.md) — Segurança e Governança em IA, 48%
+  - fullcycle: [Governança mínima - acesso, custo e limites](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a12-governanca-minima-acesso-custo-e-limites.md) — Arquitetura na Era da IA, 45%
+  - fullcycle: [Custos, budgets e governança operacional](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a13-custos-budgets-e-governanca-operacional.md) — Arquitetura na Era da IA, 45%
+- [Dados descentralizados](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m03-caracteristicas/f324-m03-a06-dados-descentralizados.md)
+  - fullcycle4: [Definção de um sistema monolitico](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a02-defincao-de-um-sistema-monolitico.md) — Decomposição de monolíticos para microsserviços, 21%
+- [Automação de infraestrutura](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m03-caracteristicas/f324-m03-a07-automacao-de-infraestrutura.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 27%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 24%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 22%
+- [Desenhado para falhar](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m03-caracteristicas/f324-m03-a08-desenhado-para-falhar.md)
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 33%
+  - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 24%
+- [Introdução a Resiliência](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a01-introducao-a-resiliencia.md)
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 68%
+  - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 47%
+  - unipds: [CIRCUIT BREAKER, RETRY E DEGRADAÇÃO GRACIOSA](../cursos/unipds/d11-projeto-integrador-capstone-project/m03/d11-m03-a02-circuit-breaker-retry-e-degradacao-graciosa.md) — Projeto Integrador – Capstone Project, 23%
+- [O que é resiliência?](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a02-o-que-e-resiliencia.md)
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 67%
+  - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 48%
+  - unipds: [VALIDANDO DISPONIBILIDADE DE PROVEDORES EXTERNOS](../cursos/unipds/d04-criacao-de-agentes-autonomos/m03/d04-m03-a03-validando-disponibilidade-de-provedores-externos.md) — Criação de Agentes Autônomos, 23%
+- [Health check](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a04-health-check.md)
+  - fullcycle4: [Modules com PostgreSQL](../cursos/fullcycle4/f412-testcontainers/m04-testcontainers-module/f412-m04-a02-modules-com-postgresql.md) — Testcontainers, 21%
+- [Rate limiting](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a05-rate-limiting.md)
+  - fullcycle: [C1-System Context](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a03-c1-system-context.md) — Design Docs com IA, 32%
+  - fullcycle: [Exemplo de um High Level Design Document](../cursos/fullcycle/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a04-exemplo-de-um-high-level-design-document.md) — Design Docs com IA, 27%
+  - fullcycle: [Realizando Deep Research](../cursos/fullcycle/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a09-realizando-deep-research.md) — Design Docs com IA, 24%
+- [Circuit breaker](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a06-circuit-breaker.md)
+  - fullcycle4: [Circuit Breaker na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a05-circuit-breaker-na-pratica.md) — Design de API's, 67%
+  - fullcycle4: [Introdução aos testes de estresse](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m06-teste-de-carga-e-estresse/f411-m06-a02-introducao-aos-testes-de-estresse.md) — Testes avançados: Padrões, tipos e ferramentas, 38%
+- [Service Mesh](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a08-service-mesh.md)
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 54%
+  - fullcycle4: [Circuit Breaker na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a05-circuit-breaker-na-pratica.md) — Design de API's, 23%
+- [Trabalhe de forma assíncrona](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a09-trabalhe-de-forma-assincrona.md)
+  - fullcycle4: [Comunicação assíncrona](../cursos/fullcycle4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a05-comunicacao-assincrona.md) — RabbitMQ, 33%
+  - fullcycle: [Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a03-comunicacao-assincrona.md) — Bônus MBA, 27%
+  - fullcycle4: [Padrão Queue](../cursos/fullcycle4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a06-padrao-queue.md) — RabbitMQ, 25%
+- [Retry](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a10-retry.md)
+  - fullcycle4: [Politica de Retry](../cursos/fullcycle4/f407-grpc/m06-retries/f407-m06-a03-politica-de-retry.md) — gRPC, 34%
+  - fullcycle4: [Transparent Retry](../cursos/fullcycle4/f407-grpc/m06-retries/f407-m06-a02-transparent-retry.md) — gRPC, 29%
+  - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 28%
+- [Garantias de entrega](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a11-garantias-de-entrega.md)
+  - fullcycle4: [Acks](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a01-acks.md) — Apache Kafka, 35%
+  - fullcycle4: [Replicação](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a07-replicacao.md) — Apache Kafka, 33%
+  - fullcycle4: [Anatomia das classic queues](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a03-anatomia-das-classic-queues.md) — RabbitMQ, 25%
+- [Situações complexas](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a12-situacoes-complexas.md)
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 31%
+- [Transactional outbox](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a13-transactional-outbox.md)
+  - fullcycle4: [Implementando o padrão Outbox](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a16-implementando-o-padrao-outbox.md) — DDD e Arquitetura baseda em eventos, 47%
+  - fullcycle4: [Entendendo o padrão Outbox](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a15-entendendo-o-padrao-outbox.md) — DDD e Arquitetura baseda em eventos, 40%
+- [Garantias de recebimento](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a14-garantias-de-recebimento.md)
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 23%
+  - fullcycle4: [Confirmação de entrega das mensagens](../cursos/fullcycle4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a04-confirmacao-de-entrega-das-mensagens.md) — RabbitMQ, 21%
+  - fullcycle4: [Introdução a confirmação de publicação e leitura de mensagens](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a01-introducao-a-confirmacao-de-publicacao-e-leitura.md) — RabbitMQ, 21%
+- [Idempotência e políticas de fallback](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a15-idempotencia-e-politicas-de-fallback.md)
+  - fullcycle: [Idempotência](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a06-idempotencia.md) — Desenvolvimento de Agentes com IA, 36%
+  - fullcycle4: [Teoria da idempotência](../cursos/fullcycle4/f418-rabbitmq/m10-boas-praticas-e-dicas/f418-m10-a02-teoria-da-idempotencia.md) — RabbitMQ, 25%
+  - unipds: [DEFININDO NODE DE FALLBACK, IMPLEMENTANDO CASOS DE TESTE RESTANTES](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m02/d02-m02-a05-definindo-node-de-fallback-implementando-casos-de.md) — APIs de IA Generativa e Prompt Engineering, 21%
+- [Observabilidade](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a16-observabilidade.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 67%
+  - fullcycle: [Ferramentas de mercado e categorias de observabilidade](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a12-ferramentas-de-mercado-e-categorias-de.md) — Arquitetura na Era da IA, 53%
+  - fullcycle4: [Observabilidade Multi-Tenant com OpenTelemetry](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a04-observabilidade-multi-tenant-com-opentelemetry.md) — Arquitetura Multitenant, 47%
+- [Últimas palavras](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a17-ultimas-palavras.md)
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 58%
+  - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 41%
+  - unipds: [CIRCUIT BREAKER, RETRY E DEGRADAÇÃO GRACIOSA](../cursos/unipds/d11-projeto-integrador-capstone-project/m03/d11-m03-a02-circuit-breaker-retry-e-degradacao-graciosa.md) — Projeto Integrador – Capstone Project, 20%
+- [Dinâmica de Orquestração](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m05-coreografia-vs-orquestracao/f324-m05-a03-dinamica-de-orquestracao.md)
+  - fullcycle: [LAB Orquestração Direta part 1](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m06-google-a2a/fc16-m06-a12-lab-orquestracao-direta-part-1.md) — Protocolos de Comunicação, 25%
+  - fullcycle4: [Implementação e design de interfaces](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m06-isp/f413-m06-a04-implementacao-e-design-de-interfaces.md) — SOLID na prática - Princípios e aplicações em design de software, 23%
+  - fullcycle4: [Checkout Service componentizado](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a10-checkout-service-componentizado.md) — SOLID na prática - Princípios e aplicações em design de software, 20%
+- [Estratégias de APIs](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m05-coreografia-vs-orquestracao/f324-m05-a04-estrategias-de-apis.md)
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 22%
+- [API Composition parte-1](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a01-api-composition-parte-1.md)
+  - fullcycle: [Abstrações e Composition](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a18-abstracoes-e-composition.md) — Arquitetura na Era da IA, 62%
+  - fullcycle: [Resultado Final](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a20-resultado-final.md) — Arquitetura na Era da IA, 28%
+- [API Composition parte-2](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a02-api-composition-parte-2.md)
+  - fullcycle: [Abstrações e Composition](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a18-abstracoes-e-composition.md) — Arquitetura na Era da IA, 63%
+  - fullcycle: [Resultado Final](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a20-resultado-final.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 24%
+- [Strangler application](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a04-strangler-application.md)
+  - fullcycle4: [Monólito Modular](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a01-monolito-modular.md) — Decomposição de monolíticos para microsserviços, 22%
+- [ACL](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a05-acl.md)
+  - fullcycle4: [O que é ACL](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m07-introducao-aos-modelos-de-autorizacao/f428-m07-a03-o-que-e-acl.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 46%
+- [API-Gateway](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a06-api-gateway.md)
+  - fullcycle4: [Instalando e conhecendo o Kong](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a01-instalando-e-conhecendo-o-kong.md) — Api Gateway, 24%
+  - fullcycle4: [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md) — Api Gateway, 23%
+- [BFF](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a07-bff.md)
+  - fullcycle4: [Diferenças arquiteturais](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a02-diferencas-arquiteturais.md) — Api Gateway, 28%
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 28%
+  - fullcycle4: [Estratégias de API Federation](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a05-estrategias-de-api-federation.md) — Api Gateway, 28%
+- [Transactional Outbox](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a10-transactional-outbox.md)
+  - fullcycle4: [Implementando o padrão Outbox](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a16-implementando-o-padrao-outbox.md) — DDD e Arquitetura baseda em eventos, 35%
+  - fullcycle4: [Entendendo o padrão Outbox](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a15-entendendo-o-padrao-outbox.md) — DDD e Arquitetura baseda em eventos, 34%
+- [Secret Manager](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a11-secret-manager.md)
+  - fullcycle4: [Armazenamento Seguro de Credenciais](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m04-gestao-de-credenciais-e-segredos/f429-m04-a03-armazenamento-seguro-de-credenciais.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 27%
+  - fullcycle4: [Distribuição, Uso e Rotação](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m04-gestao-de-credenciais-e-segredos/f429-m04-a02-distribuicao-uso-e-rotacao.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 25%
+  - fullcycle4: [Ciclo de Vida de Credenciais](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m04-gestao-de-credenciais-e-segredos/f429-m04-a01-ciclo-de-vida-de-credenciais.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 25%
+- [Padronização de Logs](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a12-padronizacao-de-logs.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 25%
+  - fullcycle4: [Handling de erros e status codes](../cursos/fullcycle4/f409-design-de-api-s/m04-design-patterns-e-otimizacoes-em-apis/f409-m04-a01-handling-de-erros-e-status-codes.md) — Design de API's, 23%
+- [Open Telemetry](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a13-open-telemetry.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 73%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 68%
+  - fullcycle4: [Observabilidade Multi-Tenant com OpenTelemetry](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a04-observabilidade-multi-tenant-com-opentelemetry.md) — Arquitetura Multitenant, 59%
+- [Service template](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m06-patterns/f324-m06-a14-service-template.md)
+  - unipds: [TEMPLATE INICIAL E ARQUITETURA + BOAS PRÁTICAS DE ORGANIZAÇÃO DE CÓDIGO E ESTRUTURA DE PROJETO](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a01-template-inicial-e-arquitetura-boas-praticas-de.md) — Model Context Protocol (MCP), 24%
+  - fullcycle: [Custos, budgets e governança operacional](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a13-custos-budgets-e-governanca-operacional.md) — Arquitetura na Era da IA, 22%
+  - unipds: [GOVERNANÇA DE IA](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m01/d10-m01-a01-governanca-de-ia.md) — Segurança e Governança em IA, 21%
+- [Introducão ao C4 Model](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m07-c4-model/f324-m07-a01-introducao-ao-c4-model.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 33%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 33%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 30%
+- [Instalando PlantUML no VSCode](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m07-c4-model/f324-m07-a03-instalando-plantuml-no-vscode.md)
+  - fullcycle: [Gerando diagrama C4](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a08-gerando-diagrama-c4.md) — Design Docs com IA, 21%
+- [Criando diagrama de Contexto](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m07-c4-model/f324-m07-a05-criando-diagrama-de-contexto.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 21%
+- [Criando principais relacionamentos](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m07-c4-model/f324-m07-a08-criando-principais-relacionamentos.md)
+  - fullcycle4: [O que é ACL](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m07-introducao-aos-modelos-de-autorizacao/f428-m07-a03-o-que-e-acl.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+- [Preparando suite de testes](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m08-microsservico-walletcore/f324-m08-a14-preparando-suite-de-testes.md)
+  - fullcycle4: [Criando e Deletando Tabelas](../cursos/fullcycle4/f427-mysql/m03-ddl/f427-m03-a03-criando-e-deletando-tabelas.md) — MySQL, 28%
+  - fullcycle: [Kill Switch + Governance Cycle pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m06-encerramento/fc15-m06-a08-kill-switch-governance-cycle-pt2.md) — DevOps e SRE com IA, 24%
+- [Criando AccountTestSuite](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m08-microsservico-walletcore/f324-m08-a17-criando-accounttestsuite.md)
+  - fullcycle4: [Criando e Deletando Tabelas](../cursos/fullcycle4/f427-mysql/m03-ddl/f427-m03-a03-criando-e-deletando-tabelas.md) — MySQL, 41%
+- [Arquitetura baseada em eventos](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m08-microsservico-walletcore/f324-m08-a20-arquitetura-baseada-em-eventos.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 48%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 46%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 42%
+
+## EDA - Event Driven Architecture
+
+- [Introdução](../cursos/fullcycle3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a01-introducao.md)
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 33%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 33%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 30%
+- [Iniciando com eventos](../cursos/fullcycle3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a02-iniciando-com-eventos.md)
+  - fullcycle4: [Emitindo os eventos de domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a08-emitindo-os-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 33%
+  - fullcycle4: [Eventos de Domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a02-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 31%
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 23%
+- [Event notification](../cursos/fullcycle3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a03-event-notification.md)
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 31%
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 29%
+  - fullcycle4: [Por que adotar Event Sourcing_](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a02-por-que-adotar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 28%
+- [Event Carried State Transfer](../cursos/fullcycle3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a04-event-carried-state-transfer.md)
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 23%
+  - fullcycle: [Trabalhando com state temporários](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a05-trabalhando-com-state-temporarios.md) — Desenvolvimento de Agentes com IA, 23%
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 23%
+- [Event sourcing](../cursos/fullcycle3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a05-event-sourcing.md)
+  - fullcycle4: [Por que adotar Event Sourcing_](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a02-por-que-adotar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 61%
+  - fullcycle4: [Agenda](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m01-introducao/f420-m01-a01-agenda.md) — DDD e Arquitetura baseda em eventos, 30%
+  - fullcycle4: [Definição](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a01-definicao.md) — DDD e Arquitetura baseda em eventos, 30%
+- [Event colaboration](../cursos/fullcycle3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a06-event-colaboration.md)
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 30%
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 28%
+  - fullcycle4: [Por que adotar Event Sourcing_](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a02-por-que-adotar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 27%
+- [Entendendo CQRS](../cursos/fullcycle3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a07-entendendo-cqrs.md)
+  - fullcycle4: [Definição de CQS e CQRS](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a01-definicao-de-cqs-e-cqrs.md) — DDD e Arquitetura baseda em eventos, 54%
+  - fullcycle4: [Por que adotar CQRS](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a02-por-que-adotar-cqrs.md) — DDD e Arquitetura baseda em eventos, 49%
+  - fullcycle4: [Agenda](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m01-introducao/f420-m01-a01-agenda.md) — DDD e Arquitetura baseda em eventos, 29%
+- [CQRS e separação física de dados](../cursos/fullcycle3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a08-cqrs-e-separacao-fisica-de-dados.md)
+  - fullcycle4: [Por que adotar CQRS](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a02-por-que-adotar-cqrs.md) — DDD e Arquitetura baseda em eventos, 47%
+  - fullcycle4: [Definição de CQS e CQRS](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a01-definicao-de-cqs-e-cqrs.md) — DDD e Arquitetura baseda em eventos, 37%
+  - fullcycle4: [Patterns Avançados (CQRS, Idempotency e Contract First)](../cursos/fullcycle4/f409-design-de-api-s/m04-design-patterns-e-otimizacoes-em-apis/f409-m04-a02-patterns-avancados-cqrs-idempotency-e-contract.md) — Design de API's, 26%
+- [Event sourcing vs Command sourcing](../cursos/fullcycle3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a09-event-sourcing-vs-command-sourcing.md)
+  - fullcycle4: [Por que adotar Event Sourcing_](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a02-por-que-adotar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 61%
+  - fullcycle4: [Agenda](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m01-introducao/f420-m01-a01-agenda.md) — DDD e Arquitetura baseda em eventos, 38%
+  - fullcycle4: [Definição](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a01-definicao.md) — DDD e Arquitetura baseda em eventos, 32%
+- [Como implementar CQRS](../cursos/fullcycle3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a10-como-implementar-cqrs.md)
+  - fullcycle4: [Por que adotar CQRS](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a02-por-que-adotar-cqrs.md) — DDD e Arquitetura baseda em eventos, 48%
+  - fullcycle4: [Definição de CQS e CQRS](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a01-definicao-de-cqs-e-cqrs.md) — DDD e Arquitetura baseda em eventos, 42%
+  - fullcycle4: [Agenda](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m01-introducao/f420-m01-a01-agenda.md) — DDD e Arquitetura baseda em eventos, 27%
+- [Elementos táticos de um contexto de eventos](../cursos/fullcycle3/f325-eda-event-driven-architecture/m03-manipulando-evento/f325-m03-a01-elementos-taticos-de-um-contexto-de-eventos.md)
+  - fullcycle4: [Emitindo os eventos de domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a08-emitindo-os-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 28%
+  - fullcycle4: [Eventos de Domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a02-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 21%
+- [Criando Interfaces da solução](../cursos/fullcycle3/f325-eda-event-driven-architecture/m03-manipulando-evento/f325-m03-a02-criando-interfaces-da-solucao.md)
+  - fullcycle4: [Dispatch de eventos no Unit of Work](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a03-dispatch-de-eventos-no-unit-of-work.md) — DDD e Arquitetura baseda em eventos, 26%
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 22%
+- [Registrando eventos](../cursos/fullcycle3/f325-eda-event-driven-architecture/m03-manipulando-evento/f325-m03-a03-registrando-eventos.md)
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 36%
+  - fullcycle4: [Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a03-handlers.md) — DDD e Arquitetura baseda em eventos, 30%
+  - fullcycle4: [Emitindo os eventos de domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a08-emitindo-os-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 24%
+- [Testando Register](../cursos/fullcycle3/f325-eda-event-driven-architecture/m03-manipulando-evento/f325-m03-a05-testando-register.md)
+  - fullcycle4: [Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a03-handlers.md) — DDD e Arquitetura baseda em eventos, 24%
+  - fullcycle: [Kill Switch + Governance Cycle pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m06-encerramento/fc15-m06-a09-kill-switch-governance-cycle-pt3.md) — DevOps e SRE com IA, 20%
+- [Implementando e testando metodo Has](../cursos/fullcycle3/f325-eda-event-driven-architecture/m03-manipulando-evento/f325-m03-a08-implementando-e-testando-metodo-has.md)
+  - fullcycle4: [Dispatch de eventos no Unit of Work](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a03-dispatch-de-eventos-no-unit-of-work.md) — DDD e Arquitetura baseda em eventos, 23%
+  - fullcycle4: [Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a03-handlers.md) — DDD e Arquitetura baseda em eventos, 20%
+- [Implementando método Dispatch](../cursos/fullcycle3/f325-eda-event-driven-architecture/m03-manipulando-evento/f325-m03-a09-implementando-metodo-dispatch.md)
+  - fullcycle4: [Dispatch de eventos no Unit of Work](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a03-dispatch-de-eventos-no-unit-of-work.md) — DDD e Arquitetura baseda em eventos, 45%
+- [Adicionando go routine no event dispatcher](../cursos/fullcycle3/f325-eda-event-driven-architecture/m03-manipulando-evento/f325-m03-a12-adicionando-go-routine-no-event-dispatcher.md)
+  - fullcycle4: [Dispatch de eventos no Unit of Work](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a03-dispatch-de-eventos-no-unit-of-work.md) — DDD e Arquitetura baseda em eventos, 36%
+- [O que vamos fazer](../cursos/fullcycle3/f325-eda-event-driven-architecture/m04-ajustando-arquitetura/f325-m04-a01-o-que-vamos-fazer.md)
+  - fullcycle4: [Emitindo os eventos de domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a08-emitindo-os-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 29%
+  - fullcycle4: [Definição](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a01-definicao.md) — DDD e Arquitetura baseda em eventos, 26%
+  - fullcycle4: [Dispatch de eventos no Unit of Work](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a03-dispatch-de-eventos-no-unit-of-work.md) — DDD e Arquitetura baseda em eventos, 24%
+- [Implementando eventos no create transaction](../cursos/fullcycle3/f325-eda-event-driven-architecture/m04-ajustando-arquitetura/f325-m04-a02-implementando-eventos-no-create-transaction.md)
+  - fullcycle4: [Emitindo os eventos de domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a08-emitindo-os-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 21%
+- [Ajustando teste de create transaction](../cursos/fullcycle3/f325-eda-event-driven-architecture/m04-ajustando-arquitetura/f325-m04-a03-ajustando-teste-de-create-transaction.md)
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 26%
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 25%
+  - fullcycle4: [Por que adotar Event Sourcing_](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a02-por-que-adotar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 22%
+- [Subindo mysql](../cursos/fullcycle3/f325-eda-event-driven-architecture/m04-ajustando-arquitetura/f325-m04-a04-subindo-mysql.md)
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 65%
+  - fullcycle4: [Instalando o Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a01-instalando-o-mysql.md) — MySQL, 53%
+  - fullcycle4: [Boas Vindas ao Curso de Mysql](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a01-boas-vindas-ao-curso-de-mysql.md) — MySQL, 45%
+- [Criando CreatClient Handler](../cursos/fullcycle3/f325-eda-event-driven-architecture/m04-ajustando-arquitetura/f325-m04-a06-criando-creatclient-handler.md)
+  - fullcycle4: [Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a03-handlers.md) — DDD e Arquitetura baseda em eventos, 31%
+  - fullcycle4: [Tratando Exceções com Elegância Centralizando Erros no Controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a05-tratando-excecoes-com-elegancia-centralizando.md) — Arquitetura em camadas e MVC, 28%
+- [Criando registros iniciais](../cursos/fullcycle3/f325-eda-event-driven-architecture/m04-ajustando-arquitetura/f325-m04-a10-criando-registros-iniciais.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 22%
+  - fullcycle4: [Entendendo o host.docker.internal](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a06-entendendo-o-host-docker-internal.md) — Docker na prática, 21%
+  - fullcycle4: [Escolha do nome de arquivo Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a01-escolha-do-nome-de-arquivo-docker-compose.md) — Docker para desenvolvimento, 20%
+- [Ajustando o saldo](../cursos/fullcycle3/f325-eda-event-driven-architecture/m05-unity-of-work/f325-m05-a02-ajustando-o-saldo.md)
+  - fullcycle4: [Definição](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a01-definicao.md) — DDD e Arquitetura baseda em eventos, 31%
+  - fullcycle4: [Dispatch de eventos no Unit of Work](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a03-dispatch-de-eventos-no-unit-of-work.md) — DDD e Arquitetura baseda em eventos, 27%
+- [Adicionando UnityOfWork na transação](../cursos/fullcycle3/f325-eda-event-driven-architecture/m05-unity-of-work/f325-m05-a03-adicionando-unityofwork-na-transacao.md)
+  - fullcycle4: [Definição](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a01-definicao.md) — DDD e Arquitetura baseda em eventos, 28%
+  - fullcycle4: [Dispatch de eventos no Unit of Work](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a03-dispatch-de-eventos-no-unit-of-work.md) — DDD e Arquitetura baseda em eventos, 27%
+  - fullcycle4: [Apresentando as modificações do projeto](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m05-mutation-test/f411-m05-a04-apresentando-as-modificacoes-do-projeto.md) — Testes avançados: Padrões, tipos e ferramentas, 21%
+- [Redefinindo testes](../cursos/fullcycle3/f325-eda-event-driven-architecture/m05-unity-of-work/f325-m05-a04-redefinindo-testes.md)
+  - fullcycle4: [Dispatch de eventos no Unit of Work](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a03-dispatch-de-eventos-no-unit-of-work.md) — DDD e Arquitetura baseda em eventos, 23%
+  - fullcycle4: [Implementação](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a02-implementacao.md) — DDD e Arquitetura baseda em eventos, 22%
+  - fullcycle4: [Definição](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a01-definicao.md) — DDD e Arquitetura baseda em eventos, 20%
+- [Aplicando Uow nas dependências](../cursos/fullcycle3/f325-eda-event-driven-architecture/m05-unity-of-work/f325-m05-a05-aplicando-uow-nas-dependencias.md)
+  - fullcycle4: [Dispatch de eventos no Unit of Work](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a03-dispatch-de-eventos-no-unit-of-work.md) — DDD e Arquitetura baseda em eventos, 27%
+  - fullcycle4: [Definição](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a01-definicao.md) — DDD e Arquitetura baseda em eventos, 20%
+- [Configurando ambiente com Kafka](../cursos/fullcycle3/f325-eda-event-driven-architecture/m06-eventos-via-kafka/f325-m06-a01-configurando-ambiente-com-kafka.md)
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 56%
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 40%
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 29%
+- [Apresentando o pacote do Kafka](../cursos/fullcycle3/f325-eda-event-driven-architecture/m06-eventos-via-kafka/f325-m06-a02-apresentando-o-pacote-do-kafka.md)
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 47%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 45%
+  - fullcycle4: [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 36%
+- [Criando TransactionHandler](../cursos/fullcycle3/f325-eda-event-driven-architecture/m06-eventos-via-kafka/f325-m06-a03-criando-transactionhandler.md)
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 27%
+  - fullcycle4: [Produtor Idempotente](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a05-produtor-idempotente.md) — Apache Kafka, 24%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 21%
+- [Disparando eventos](../cursos/fullcycle3/f325-eda-event-driven-architecture/m06-eventos-via-kafka/f325-m06-a05-disparando-eventos.md)
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 22%
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 21%
+
+## RabbitMQ
+
+- [Introdução](../cursos/fullcycle3/f326-rabbitmq/m01-rabbitmq/f326-m01-a01-introducao.md)
+  - fullcycle4: [Topic Exchange - Teoria](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a07-topic-exchange-teoria.md) — RabbitMQ, 28%
+  - fullcycle4: [Bindings e routing keys automatizados](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a04-bindings-e-routing-keys-automatizados.md) — RabbitMQ, 27%
+  - fullcycle4: [Fanout exchange](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a06-fanout-exchange.md) — RabbitMQ, 26%
+- [Simulador de Comportamento](../cursos/fullcycle3/f326-rabbitmq/m01-rabbitmq/f326-m01-a02-simulador-de-comportamento.md)
+  - fullcycle4: [Topic Exchange - Prática](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a08-topic-exchange-pratica.md) — RabbitMQ, 32%
+  - fullcycle4: [Fanout exchange](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a06-fanout-exchange.md) — RabbitMQ, 32%
+  - fullcycle4: [Topic Exchange - Teoria](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a07-topic-exchange-teoria.md) — RabbitMQ, 30%
+- [Confiabilidade](../cursos/fullcycle3/f326-rabbitmq/m01-rabbitmq/f326-m01-a03-confiabilidade.md)
+  - fullcycle4: [Publisher Confirms - Prática](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a14-publisher-confirms-pratica.md) — RabbitMQ, 27%
+  - fullcycle4: [Introdução a confirmação de publicação e leitura de mensagens](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a01-introducao-a-confirmacao-de-publicacao-e-leitura.md) — RabbitMQ, 26%
+  - fullcycle4: [Consumer Manual Acknowledgment - Prática](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a04-consumer-manual-acknowledgment-pratica.md) — RabbitMQ, 24%
+- [Rabbitmq Ui](../cursos/fullcycle3/f326-rabbitmq/m01-rabbitmq/f326-m01-a04-rabbitmq-ui.md)
+  - fullcycle4: [Direct Exchange](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a02-direct-exchange.md) — RabbitMQ, 27%
+  - fullcycle4: [Arquitetura do RabbitMQtscproj](../cursos/fullcycle4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a06-arquitetura-do-rabbitmqtscproj.md) — RabbitMQ, 27%
+  - fullcycle4: [Dead Letter Exchange - Primeiro exemplo](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a06-dead-letter-exchange-primeiro-exemplo.md) — RabbitMQ, 26%
+
+## Apache Kafka
+
+- [Apresentação](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a01-apresentacao.md)
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 31%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 30%
+  - fullcycle4: [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 27%
+- [O mundo dos eventos](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a02-o-mundo-dos-eventos.md)
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 32%
+  - fullcycle4: [Emitindo os eventos de domínio](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a08-emitindo-os-eventos-de-dominio.md) — DDD e Arquitetura baseda em eventos, 25%
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 25%
+- [Os super poderes do Kafka](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a03-os-super-poderes-do-kafka.md)
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 50%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 42%
+  - fullcycle4: [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 39%
+- [Dinâmica de funcionamento](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a04-dinamica-de-funcionamento.md)
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 36%
+  - fullcycle4: [Kafka vs Brokers tradicionais](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a04-kafka-vs-brokers-tradicionais.md) — Apache Kafka, 32%
+  - fullcycle4: [Principais conceitos](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a01-principais-conceitos.md) — Apache Kafka, 31%
+- [Tópicos](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a05-topicos.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 35%
+  - fullcycle4: [Principais conceitos](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a01-principais-conceitos.md) — Apache Kafka, 29%
+  - fullcycle4: [Offset Tracking - Teoria](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a14-offset-tracking-teoria.md) — RabbitMQ, 28%
+- [Partições](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a06-particoes.md)
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 58%
+  - fullcycle4: [Exemplo prático - Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a06-exemplo-pratico-particoes.md) — Apache Kafka, 41%
+  - fullcycle4: [Replicação](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a07-replicacao.md) — Apache Kafka, 36%
+- [Garantido ordem de entrega](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a07-garantido-ordem-de-entrega.md)
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 39%
+  - fullcycle4: [Garantindo a ordem de consumo](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a05-garantindo-a-ordem-de-consumo.md) — Apache Kafka, 34%
+  - fullcycle4: [Exemplo prático - Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a06-exemplo-pratico-particoes.md) — Apache Kafka, 33%
+- [Partições distribuídas](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a08-particoes-distribuidas.md)
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 51%
+  - fullcycle4: [Exemplo prático - Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a06-exemplo-pratico-particoes.md) — Apache Kafka, 35%
+  - fullcycle4: [Replicação](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a07-replicacao.md) — Apache Kafka, 34%
+- [Partition leadership](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a09-partition-leadership.md)
+  - fullcycle4: [Replicação](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a07-replicacao.md) — Apache Kafka, 54%
+  - fullcycle4: [Acks](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a01-acks.md) — Apache Kafka, 47%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 36%
+- [Garantia de entrega de mensagens](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a10-garantia-de-entrega-de-mensagens.md)
+  - fullcycle4: [Acks](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a01-acks.md) — Apache Kafka, 45%
+  - fullcycle4: [Replicação](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a07-replicacao.md) — Apache Kafka, 39%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 25%
+- [Produtor indepotente](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a12-produtor-indepotente.md)
+  - fullcycle4: [Produtor Idempotente](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a05-produtor-idempotente.md) — Apache Kafka, 39%
+  - fullcycle4: [Padrão Queue](../cursos/fullcycle4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a06-padrao-queue.md) — RabbitMQ, 23%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f419-apache-kafka/m06-schema-registry/f419-m06-a01-introducao.md) — Apache Kafka, 22%
+- [Consumers e Consumer groups](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a13-consumers-e-consumer-groups.md)
+  - fullcycle4: [Criando o primeiro Consumer](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a03-criando-o-primeiro-consumer.md) — Apache Kafka, 40%
+  - fullcycle4: [Single Active Consumer](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a18-single-active-consumer.md) — RabbitMQ, 38%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 31%
+- [Criando primeiro tópico](../cursos/fullcycle3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a02-criando-primeiro-topico.md)
+  - fullcycle4: [Criando um tópico com réplicas](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a08-criando-um-topico-com-replicas.md) — Apache Kafka, 29%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 29%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 23%
+- [Detalhando nosso tópico](../cursos/fullcycle3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a03-detalhando-nosso-topico.md)
+  - fullcycle4: [Criando um tópico com réplicas](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a08-criando-um-topico-com-replicas.md) — Apache Kafka, 44%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 28%
+  - fullcycle4: [Exemplo prático - Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a06-exemplo-pratico-particoes.md) — Apache Kafka, 23%
+- [Consumindo e produzindo mensagens](../cursos/fullcycle3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a04-consumindo-e-produzindo-mensagens.md)
+  - fullcycle4: [Criando o primeiro Producer](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a02-criando-o-primeiro-producer.md) — Apache Kafka, 33%
+  - fullcycle4: [Consumindo mensagens](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a13-consumindo-mensagens.md) — RabbitMQ, 31%
+  - fullcycle4: [Criando o primeiro Consumer](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a03-criando-o-primeiro-consumer.md) — Apache Kafka, 31%
+- [Introdução aos consumer groups](../cursos/fullcycle3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a05-introducao-aos-consumer-groups.md)
+  - fullcycle4: [Criando o primeiro Consumer](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a03-criando-o-primeiro-consumer.md) — Apache Kafka, 37%
+  - fullcycle4: [Single Active Consumer](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a18-single-active-consumer.md) — RabbitMQ, 36%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 33%
+- [Por dentro de um consumer group](../cursos/fullcycle3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a06-por-dentro-de-um-consumer-group.md)
+  - fullcycle4: [Criando o primeiro Consumer](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a03-criando-o-primeiro-consumer.md) — Apache Kafka, 47%
+  - fullcycle4: [Single Active Consumer](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a18-single-active-consumer.md) — RabbitMQ, 39%
+  - fullcycle4: [Poll Loop](../cursos/fullcycle4/f419-apache-kafka/m05-consumindo-mensagens/f419-m05-a01-poll-loop.md) — Apache Kafka, 33%
+- [Navegando pelo Confluent control center](../cursos/fullcycle3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a07-navegando-pelo-confluent-control-center.md)
+  - fullcycle4: [Principais conceitos](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a01-principais-conceitos.md) — Apache Kafka, 26%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 25%
+  - fullcycle4: [Consumindo mensagens Avro + Schema Registry](../cursos/fullcycle4/f419-apache-kafka/m06-schema-registry/f419-m06-a06-consumindo-mensagens-avro-schema-registry.md) — Apache Kafka, 24%
+- [Preparando ambiente para implementação](../cursos/fullcycle3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a02-preparando-ambiente-para-implementacao.md)
+  - fullcycle4: [Entendendo o host.docker.internal](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a06-entendendo-o-host-docker-internal.md) — Docker na prática, 39%
+  - fullcycle4: [Networks e host.docker.internal - parte 2](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a09-networks-e-host-docker-internal-parte-2.md) — Docker para desenvolvimento, 38%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a01-introducao.md) — Containers Deep Dive, 35%
+- [Setando ambiente Go](../cursos/fullcycle3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a03-setando-ambiente-go.md)
+  - fullcycle4: [Integração com Visual Studio](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a03-integracao-com-visual-studio.md) — Docker para desenvolvimento, 27%
+- [Criando e configurando producer](../cursos/fullcycle3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a04-criando-e-configurando-producer.md)
+  - fullcycle4: [Primeiro exemplo de producer e consumer](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a07-primeiro-exemplo-de-producer-e-consumer.md) — RabbitMQ, 45%
+  - fullcycle4: [Criando o primeiro Producer](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a02-criando-o-primeiro-producer.md) — Apache Kafka, 45%
+  - fullcycle4: [MaxInFlight](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a04-maxinflight.md) — Apache Kafka, 24%
+- [Publicando primeira mensagem](../cursos/fullcycle3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a05-publicando-primeira-mensagem.md)
+  - fullcycle4: [Criando o primeiro Producer](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a02-criando-o-primeiro-producer.md) — Apache Kafka, 42%
+  - fullcycle4: [Primeiro exemplo de producer e consumer](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a07-primeiro-exemplo-de-producer-e-consumer.md) — RabbitMQ, 32%
+  - fullcycle4: [Exemplo prático - Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a06-exemplo-pratico-particoes.md) — Apache Kafka, 29%
+- [Delivery report](../cursos/fullcycle3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a06-delivery-report.md)
+  - fullcycle4: [Mensagens persistentes](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a12-mensagens-persistentes.md) — RabbitMQ, 28%
+  - fullcycle4: [Criando o primeiro Producer](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a02-criando-o-primeiro-producer.md) — Apache Kafka, 22%
+  - fullcycle4: [Auto Offset Reset](../cursos/fullcycle4/f419-apache-kafka/m05-consumindo-mensagens/f419-m05-a05-auto-offset-reset.md) — Apache Kafka, 21%
+- [Recebendo report de forma assíncrona](../cursos/fullcycle3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a07-recebendo-report-de-forma-assincrona.md)
+  - fullcycle4: [Report generator](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a09-report-generator.md) — SOLID na prática - Princípios e aplicações em design de software, 22%
+- [Parâmetros importantes](../cursos/fullcycle3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a08-parametros-importantes.md)
+  - fullcycle4: [Acks](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a01-acks.md) — Apache Kafka, 30%
+  - fullcycle4: [Replicação](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a07-replicacao.md) — Apache Kafka, 29%
+  - fullcycle4: [MaxInFlight](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a04-maxinflight.md) — Apache Kafka, 26%
+- [Trabalhando com keys](../cursos/fullcycle3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a09-trabalhando-com-keys.md)
+  - fullcycle4: [Exemplo prático - Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a06-exemplo-pratico-particoes.md) — Apache Kafka, 27%
+  - fullcycle4: [Heartbeats, Session Timeout e Max Poll Interval](../cursos/fullcycle4/f419-apache-kafka/m05-consumindo-mensagens/f419-m05-a02-heartbeats-session-timeout-e-max-poll-interval.md) — Apache Kafka, 24%
+  - fullcycle4: [Replicação](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a07-replicacao.md) — Apache Kafka, 22%
+- [Consumindo mensagens](../cursos/fullcycle3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a10-consumindo-mensagens.md)
+  - fullcycle4: [Poll Loop](../cursos/fullcycle4/f419-apache-kafka/m05-consumindo-mensagens/f419-m05-a01-poll-loop.md) — Apache Kafka, 50%
+  - fullcycle4: [Criando o primeiro Consumer](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a03-criando-o-primeiro-consumer.md) — Apache Kafka, 42%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 40%
+- [Consumer groups na pratica](../cursos/fullcycle3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a11-consumer-groups-na-pratica.md)
+  - fullcycle4: [Criando o primeiro Consumer](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a03-criando-o-primeiro-consumer.md) — Apache Kafka, 47%
+  - fullcycle4: [Poll Loop](../cursos/fullcycle4/f419-apache-kafka/m05-consumindo-mensagens/f419-m05-a01-poll-loop.md) — Apache Kafka, 41%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 39%
+- [Introdução ao Kafka Connect](../cursos/fullcycle3/f327-apache-kafka/m04-kafka-connect/f327-m04-a02-introducao-ao-kafka-connect.md)
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 44%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 41%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a01-introducao.md) — Apache Kafka, 37%
+- [Entendendo a dinâmica do Kafka Connect](../cursos/fullcycle3/f327-apache-kafka/m04-kafka-connect/f327-m04-a03-entendendo-a-dinamica-do-kafka-connect.md)
+  - fullcycle4: [Tipos de Conectores](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a02-tipos-de-conectores.md) — Apache Kafka, 39%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a01-introducao.md) — Apache Kafka, 37%
+  - fullcycle4: [Preparando o ambiente de desenvolvimento](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a03-preparando-o-ambiente-de-desenvolvimento.md) — Apache Kafka, 37%
+- [Workers](../cursos/fullcycle3/f327-apache-kafka/m04-kafka-connect/f327-m04-a04-workers.md)
+  - fullcycle4: [Control Plane e Workers](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a04-control-plane-e-workers.md) — Kubernetes, 36%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a01-introducao.md) — Apache Kafka, 32%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 29%
+- [Converters e Dead Letter Queue](../cursos/fullcycle3/f327-apache-kafka/m04-kafka-connect/f327-m04-a05-converters-e-dead-letter-queue.md)
+  - fullcycle4: [Expiration e Dead Letter Exchange](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a08-expiration-e-dead-letter-exchange.md) — RabbitMQ, 43%
+  - fullcycle4: [Dead Letter Exchange - Primeiro exemplo](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a06-dead-letter-exchange-primeiro-exemplo.md) — RabbitMQ, 39%
+  - fullcycle4: [Dead Letter Exchange - Teoria](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a05-dead-letter-exchange-teoria.md) — RabbitMQ, 38%
+- [Fazendo tour no Confluent Hub](../cursos/fullcycle3/f327-apache-kafka/m04-kafka-connect/f327-m04-a06-fazendo-tour-no-confluent-hub.md)
+  - fullcycle4: [Preparando o ambiente de desenvolvimento](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a03-preparando-o-ambiente-de-desenvolvimento.md) — Apache Kafka, 38%
+  - fullcycle4: [Criando um sink connector](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a05-criando-um-sink-connector.md) — Apache Kafka, 37%
+  - fullcycle4: [Tipos de Conectores](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a02-tipos-de-conectores.md) — Apache Kafka, 32%
+- [Inicializando serviços](../cursos/fullcycle3/f327-apache-kafka/m04-kafka-connect/f327-m04-a07-inicializando-servicos.md)
+  - fullcycle4: [Preparando o ambiente de desenvolvimento](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a03-preparando-o-ambiente-de-desenvolvimento.md) — Apache Kafka, 34%
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 31%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 30%
+- [Verificando Kafka Connect no Control Center](../cursos/fullcycle3/f327-apache-kafka/m04-kafka-connect/f327-m04-a08-verificando-kafka-connect-no-control-center.md)
+  - fullcycle4: [Preparando o ambiente de desenvolvimento](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a03-preparando-o-ambiente-de-desenvolvimento.md) — Apache Kafka, 35%
+  - fullcycle4: [Tipos de Conectores](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a02-tipos-de-conectores.md) — Apache Kafka, 31%
+  - fullcycle4: [Criando um sink connector](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a05-criando-um-sink-connector.md) — Apache Kafka, 26%
+- [Configurando MySQL](../cursos/fullcycle3/f327-apache-kafka/m04-kafka-connect/f327-m04-a09-configurando-mysql.md)
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 49%
+  - fullcycle4: [Instalando o Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a01-instalando-o-mysql.md) — MySQL, 42%
+  - fullcycle4: [Boas Vindas ao Curso de Mysql](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a01-boas-vindas-ao-curso-de-mysql.md) — MySQL, 38%
+- [Configurando conector do MySQL](../cursos/fullcycle3/f327-apache-kafka/m04-kafka-connect/f327-m04-a10-configurando-conector-do-mysql.md)
+  - fullcycle4: [Criando um source connector](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a04-criando-um-source-connector.md) — Apache Kafka, 32%
+  - fullcycle4: [Criando um sink connector](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a05-criando-um-sink-connector.md) — Apache Kafka, 28%
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 27%
+- [Persistindo dados no MongoDb](../cursos/fullcycle3/f327-apache-kafka/m04-kafka-connect/f327-m04-a11-persistindo-dados-no-mongodb.md)
+  - fullcycle4: [Multi-tenancy com MongoDB](../cursos/fullcycle4/f416-arquitetura-multitenant/m04-design-e-modelagem-de-dados-multitenant/f416-m04-a03-multi-tenancy-com-mongodb.md) — Arquitetura Multitenant, 32%
+  - fullcycle4: [Transforms no sink connector](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a07-transforms-no-sink-connector.md) — Apache Kafka, 29%
+  - fullcycle4: [Transforms no source connector](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a06-transforms-no-source-connector.md) — Apache Kafka, 29%
+- [Kafka gerenciado na AWS](../cursos/fullcycle3/f327-apache-kafka/m05-servicos-gerenciados/f327-m05-a02-kafka-gerenciado-na-aws.md)
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 37%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 33%
+  - fullcycle4: [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 29%
+- [Encerramento](../cursos/fullcycle3/f327-apache-kafka/m05-servicos-gerenciados/f327-m05-a03-encerramento.md)
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 32%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 28%
+  - fullcycle4: [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 22%
+
+## Autenticação e Keycloak
+
+- [O que é Open ID Connect](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m01-introducao/f328-m01-a03-o-que-e-open-id-connect.md)
+  - fullcycle4: [Autenticação de APIs](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m03-arquiteturas-de-protecao-de-apis/f429-m03-a01-autenticacao-de-apis.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 29%
+  - fullcycle4: [Autorização de APIs](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m03-arquiteturas-de-protecao-de-apis/f429-m03-a02-autorizacao-de-apis.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 21%
+- [Rodando Keycloak com Docker Compose](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m01-introducao/f328-m01-a07-rodando-keycloak-com-docker-compose.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 50%
+  - fullcycle4: [CMD e Entrypoint no Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a03-cmd-e-entrypoint-no-docker-compose.md) — Docker para desenvolvimento, 46%
+  - fullcycle4: [Escolha do nome de arquivo Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a01-escolha-do-nome-de-arquivo-docker-compose.md) — Docker para desenvolvimento, 46%
+- [Integrando MySQL com Keycloak](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m01-introducao/f328-m01-a08-integrando-mysql-com-keycloak.md)
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 47%
+  - fullcycle4: [Instalando o Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a01-instalando-o-mysql.md) — MySQL, 36%
+  - fullcycle4: [Boas Vindas ao Curso de Mysql](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a01-boas-vindas-ao-curso-de-mysql.md) — MySQL, 33%
+- [Usuários e senhas](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m03-conceitos-basicos/f328-m03-a01-usuarios-e-senhas.md)
+  - fullcycle4: [Historia da autenticação](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a03-historia-da-autenticacao.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 26%
+- [Habilitando acesso super user aos usuários](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m03-conceitos-basicos/f328-m03-a03-habilitando-acesso-super-user-aos-usuarios.md)
+  - fullcycle4: [Criando mapeamento das roles e permissões usando RBAC](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a08-criando-mapeamento-das-roles-e-permissoes-usando.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 28%
+  - fullcycle4: [Autorização orientado a permissões](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a04-autorizacao-orientado-a-permissoes.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 26%
+- [Realms](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m03-conceitos-basicos/f328-m03-a04-realms.md)
+  - fullcycle4: [Criando mapeamento das roles e permissões usando RBAC](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a08-criando-mapeamento-das-roles-e-permissoes-usando.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 21%
+- [Roles e grupos](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m03-conceitos-basicos/f328-m03-a05-roles-e-grupos.md)
+  - fullcycle4: [Criando mapeamento das roles e permissões usando RBAC](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a08-criando-mapeamento-das-roles-e-permissoes-usando.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 37%
+  - fullcycle4: [Autorização orientado a permissões](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a04-autorizacao-orientado-a-permissoes.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 31%
+  - fullcycle4: [Autorização baseada em contexto](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a08-autorizacao-baseada-em-contexto.md) — Api Gateway, 25%
+- [A importância do JWT no Open ID Connect](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a01-a-importancia-do-jwt-no-open-id-connect.md)
+  - fullcycle4: [Historia do JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a01-historia-do-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 48%
+  - fullcycle4: [Geração de tokens JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a02-geracao-de-tokens-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 47%
+  - fullcycle4: [Geração do JWT através de bibliotecas](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a08-geracao-do-jwt-atraves-de-bibliotecas.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 45%
+- [Gerando um access_token](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a02-gerando-um-access-token.md)
+  - fullcycle4: [Expiração do token JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a05-expiracao-do-token-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 34%
+  - fullcycle4: [Separação do erro de expiração do token](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a07-separacao-do-erro-de-expiracao-do-token.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 32%
+  - fullcycle4: [Cookie http only - aceitando access token via cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a09-cookie-http-only-aceitando-access-token-via-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 30%
+- [Gerando um-id_token](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a03-gerando-um-id-token.md)
+  - fullcycle4: [Separação do erro de expiração do token](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a07-separacao-do-erro-de-expiracao-do-token.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 40%
+  - fullcycle4: [Expiração do token JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a05-expiracao-do-token-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 39%
+  - fullcycle4: [Cookie http only - aceitando access token via cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a09-cookie-http-only-aceitando-access-token-via-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 31%
+- [Como vamos estudar os fluxos de autenticação](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m05-fluxos-de-autenticacao/f328-m05-a01-como-vamos-estudar-os-fluxos-de-autenticacao.md)
+  - fullcycle4: [O que e autenticação](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a02-o-que-e-autenticacao.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 28%
+  - fullcycle4: [Historia da autenticação](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a03-historia-da-autenticacao.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 25%
+- [Criando base do projeto Node para montar os fluxos](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m05-fluxos-de-autenticacao/f328-m05-a02-criando-base-do-projeto-node-para-montar-os-fluxos.md)
+  - fullcycle4: [Organizando primeiros passos do projeto com Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a04-organizando-primeiros-passos-do-projeto-com.md) — Docker para desenvolvimento, 30%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 29%
+  - fullcycle4: [Docker compose config](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a06-docker-compose-config.md) — Docker para desenvolvimento, 27%
+- [Teoria do Authorization Code](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m06-fluxo-de-auth-authorization-code/f328-m06-a01-teoria-do-authorization-code.md)
+  - fullcycle4: [Cookie http only - aceitando access token via cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a09-cookie-http-only-aceitando-access-token-via-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+  - fullcycle4: [Overview de aplicação sessão e cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a02-overview-de-aplicacao-sessao-e-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+  - fullcycle4: [Autenticação na Web](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a06-autenticacao-na-web.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 22%
+- [Criando redirecionamento para o Keycloak](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m06-fluxo-de-auth-authorization-code/f328-m06-a02-criando-redirecionamento-para-o-keycloak.md)
+  - fullcycle4: [Introdução hands on](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a02-introducao-hands-on.md) — Api Gateway, 22%
+- [Trocando um authorization code pelos tokens](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m06-fluxo-de-auth-authorization-code/f328-m06-a03-trocando-um-authorization-code-pelos-tokens.md)
+  - fullcycle4: [Networks e host.docker.internal - parte 2](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a09-networks-e-host-docker-internal-parte-2.md) — Docker para desenvolvimento, 33%
+  - fullcycle4: [Entendendo o host.docker.internal](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a06-entendendo-o-host-docker-internal.md) — Docker na prática, 29%
+  - fullcycle4: [Gerenciamento de rede entre containers](../cursos/fullcycle4/f412-testcontainers/m05-gerenciamento-avancado-de-containers/f412-m05-a02-gerenciamento-de-rede-entre-containers.md) — Testcontainers, 27%
+- [Sobre riscos de seguranca e a importância de ter fundamentos](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m07-ataques-no-authorization-code/f328-m07-a01-sobre-riscos-de-seguranca-e-a-importancia-de-ter.md)
+  - fullcycle4: [Overview de aplicação front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a01-overview-de-aplicacao-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 21%
+- [Replay attack](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m07-ataques-no-authorization-code/f328-m07-a02-replay-attack.md)
+  - fullcycle4: [JWT ID, Replay Attack e bloqueio de tokens](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a11-jwt-id-replay-attack-e-bloqueio-de-tokens.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 32%
+- [CSRF Attack](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m07-ataques-no-authorization-code/f328-m07-a05-csrf-attack.md)
+  - fullcycle4: [Teoria do CSRF Attack](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a06-teoria-do-csrf-attack.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 56%
+  - fullcycle4: [Gerando CSRF Token](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a08-gerando-csrf-token.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 56%
+  - fullcycle4: [Implementação proteção anti CSRF no front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a10-implementacao-protecao-anti-csrf-no-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 51%
+- [Implementando protecao CSRF com state param](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m07-ataques-no-authorization-code/f328-m07-a06-implementando-protecao-csrf-com-state-param.md)
+  - fullcycle: [Trabalhando com state temporários](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a05-trabalhando-com-state-temporarios.md) — Desenvolvimento de Agentes com IA, 33%
+- [Criando projeto React SPA com Vite](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a02-criando-projeto-react-spa-com-vite.md)
+  - fullcycle: [Conceitos básicos do ReAct](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a14-conceitos-basicos-do-react.md) — Prompt Engineering, 20%
+- [Criando páginas necessárias para a autenticação](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a03-criando-paginas-necessarias-para-a-autenticacao.md)
+  - fullcycle4: [Local storage - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a05-local-storage-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 27%
+  - fullcycle4: [Overview da aplicação Single Page Application](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a02-overview-da-aplicacao-single-page-application.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 22%
+  - fullcycle4: [Cookie http only - logout no back-end e front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a13-cookie-http-only-logout-no-back-end-e-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 21%
+- [Criando redirecionamento para o login do Keycloak](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a04-criando-redirecionamento-para-o-login-do-keycloak.md)
+  - fullcycle4: [Cookie http only - login no front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a11-cookie-http-only-login-no-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+  - fullcycle4: [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 22%
+  - fullcycle4: [Cookie http only - aceitando access token via cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a09-cookie-http-only-aceitando-access-token-via-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 20%
+- [Testando autenticação e retorno do callback](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a05-testando-autenticacao-e-retorno-do-callback.md)
+  - fullcycle4: [Cookie http only - proteção das rotas e refresh token no front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a12-cookie-http-only-protecao-das-rotas-e-refresh.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 26%
+  - fullcycle4: [Overview de aplicação sessão e cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a02-overview-de-aplicacao-sessao-e-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 25%
+  - fullcycle4: [Cookie http only - aceitando access token via cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a09-cookie-http-only-aceitando-access-token-via-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+- [Implementando callback da autenticação](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a06-implementando-callback-da-autenticacao.md)
+  - fullcycle4: [Cookie http only - aceitando access token via cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a09-cookie-http-only-aceitando-access-token-via-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+  - fullcycle4: [Overview de aplicação sessão e cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a02-overview-de-aplicacao-sessao-e-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+  - fullcycle4: [Cookie http only - login no front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a11-cookie-http-only-login-no-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 23%
+- [Implementação do Context API de Auth - parte 1](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a07-implementacao-do-context-api-de-auth-parte-1.md)
+  - fullcycle4: [Sessão e cookie - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a06-sessao-e-cookie-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 26%
+  - fullcycle4: [Cookie http only - logout no back-end e front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a13-cookie-http-only-logout-no-back-end-e-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 26%
+  - fullcycle4: [Cookie http only - aceitando access token via cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a09-cookie-http-only-aceitando-access-token-via-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 22%
+- [Implementando logout](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a10-implementando-logout.md)
+  - fullcycle4: [Cookie http only - logout no back-end e front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a13-cookie-http-only-logout-no-back-end-e-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 45%
+  - fullcycle4: [Local storage - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a05-local-storage-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 44%
+  - fullcycle4: [Sessão e cookie - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a06-sessao-e-cookie-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 34%
+- [Testando o endereço de login e o retorno do code](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m09-fluxo-de-auth-hybrid-flow/f328-m09-a02-testando-o-endereco-de-login-e-o-retorno-do-code.md)
+  - fullcycle4: [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 27%
+  - fullcycle4: [Sessão e cookie - processo de login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a04-sessao-e-cookie-processo-de-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 23%
+  - fullcycle4: [Cookie http only - logout no back-end e front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a13-cookie-http-only-logout-no-back-end-e-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 21%
+- [Trocando code pelo access e refresh token](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m09-fluxo-de-auth-hybrid-flow/f328-m09-a03-trocando-code-pelo-access-e-refresh-token.md)
+  - fullcycle4: [Cookie http only - proteção das rotas e refresh token no front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a12-cookie-http-only-protecao-das-rotas-e-refresh.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 40%
+  - fullcycle4: [Cookie http only - aceitando access token via cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a09-cookie-http-only-aceitando-access-token-via-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 35%
+  - fullcycle4: [Separação do erro de expiração do token](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a07-separacao-do-erro-de-expiracao-do-token.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 33%
+- [Implementação do logout](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m09-fluxo-de-auth-hybrid-flow/f328-m09-a04-implementacao-do-logout.md)
+  - fullcycle4: [Cookie http only - logout no back-end e front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a13-cookie-http-only-logout-no-back-end-e-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 52%
+  - fullcycle4: [Local storage - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a05-local-storage-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 46%
+  - fullcycle4: [Sessão e cookie - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a06-sessao-e-cookie-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 36%
+- [Teoria do Resource Owner Password Credentials](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m10-fluxo-de-auth-resource-owner-password/f328-m10-a01-teoria-do-resource-owner-password-credentials.md)
+  - fullcycle4: [Overview de aplicação sessão e cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a02-overview-de-aplicacao-sessao-e-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 26%
+  - fullcycle4: [Autenticação na Web](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a06-autenticacao-na-web.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 25%
+  - fullcycle4: [Testando aplicação session e cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a03-testando-aplicacao-session-e-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 22%
+- [Implementação do login](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m10-fluxo-de-auth-resource-owner-password/f328-m10-a02-implementacao-do-login.md)
+  - fullcycle4: [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 29%
+  - fullcycle: [Login](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a05-login.md) — Nivelamento: Claude Code, 24%
+  - fullcycle4: [Sessão e cookie - processo de login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a04-sessao-e-cookie-processo-de-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 23%
+- [Implementando logout](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m10-fluxo-de-auth-resource-owner-password/f328-m10-a03-implementando-logout.md)
+  - fullcycle4: [Cookie http only - logout no back-end e front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a13-cookie-http-only-logout-no-back-end-e-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 47%
+  - fullcycle4: [Local storage - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a05-local-storage-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 42%
+  - fullcycle4: [Sessão e cookie - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a06-sessao-e-cookie-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 39%
+
+## Arquitetura do projeto prático - Codeflix
+
+- [Introdução](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a01-introducao.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 46%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 45%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 40%
+- [Decisões para os microsserviços](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a03-decisoes-para-os-microsservicos.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 20%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 20%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 20%
+- [Escalabilidade](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a04-escalabilidade.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 27%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 24%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a05-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 23%
+- [Service discovery](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a05-service-discovery.md)
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 34%
+  - fullcycle4: [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md) — Kubernetes, 29%
+  - fullcycle4: [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md) — Kubernetes, 28%
+- [Mensageria](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a07-mensageria.md)
+  - fullcycle4: [Boas vindas e apresentação do curso](../cursos/fullcycle4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a01-boas-vindas-e-apresentacao-do-curso.md) — RabbitMQ, 27%
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 26%
+  - fullcycle4: [Casos de uso comuns do RabbitMQ](../cursos/fullcycle4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a05-casos-de-uso-comuns-do-rabbitmq.md) — RabbitMQ, 24%
+- [Resiliência e self healing](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a08-resiliencia-e-self-healing.md)
+  - fullcycle: [Introdução a comunicação e resiliência](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a01-introducao-a-comunicacao-e-resiliencia.md) — Bônus MBA, 49%
+  - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 35%
+  - fullcycle: [Desafio do system design do Uber](../cursos/fullcycle/fc02-bonus-mba/m03-estudo-de-caso-uber/fc02-m03-a01-desafio-do-system-design-do-uber.md) — Bônus MBA, 21%
+- [Autenticação](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a09-autenticacao.md)
+  - fullcycle4: [O que e autenticação](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a02-o-que-e-autenticacao.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 34%
+  - fullcycle4: [Historia da autenticação](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a03-historia-da-autenticacao.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 31%
+  - fullcycle4: [Autenticação de APIs](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m03-arquiteturas-de-protecao-de-apis/f429-m03-a01-autenticacao-de-apis.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 24%
+- [Autenticação](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a12-autenticacao.md)
+  - fullcycle4: [JWT com RSA](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a10-jwt-com-rsa.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 32%
+  - fullcycle4: [Historia da autenticação](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a03-historia-da-autenticacao.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 29%
+  - fullcycle4: [Historia do JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a01-historia-do-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 28%
+- [Desenvolvimento e deploy](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a13-desenvolvimento-e-deploy.md)
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 38%
+  - fullcycle: [Pipeline de Deploy pt5](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a06-pipeline-de-deploy-pt5.md) — DevOps e SRE com IA, 37%
+  - fullcycle4: [Registry](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a03-registry.md) — Pipelines, GitOps e ArgoCD, 37%
+
+## Admin catalogo de vídeo - Codeflix - Java (Back-end)
+
+- [Boas vindas ao módulo](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m01-apresentacao-e-configuracao-de-ambiente/f330-m01-a01-boas-vindas-ao-modulo.md)
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 30%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 25%
+- [Configurando a IDE VScode](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m01-apresentacao-e-configuracao-de-ambiente/f330-m01-a06-configurando-a-ide-vscode.md)
+  - fullcycle4: [Preparando ambiente para Streams](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a07-preparando-ambiente-para-streams.md) — RabbitMQ, 27%
+  - fullcycle4: [Configuração no Gradle para facilitar a execução dos arquivos](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a08-configuracao-no-gradle-para-facilitar-a-execucao.md) — RabbitMQ, 26%
+  - fullcycle4: [Instalando RabbitMQ Stream Java Client](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a10-instalando-rabbitmq-stream-java-client.md) — RabbitMQ, 20%
+- [Instalando o docker](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m01-apresentacao-e-configuracao-de-ambiente/f330-m01-a07-instalando-o-docker.md)
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 53%
+  - fullcycle4: [Instalação do Docker e Docker Desktop](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a07-instalacao-do-docker-e-docker-desktop.md) — Docker na prática, 51%
+  - fullcycle4: [Docker init](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a01-docker-init.md) — Docker na prática, 50%
+- [Apresentação das features e introdução ao DDD com clean architecture](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m01-apresentacao-e-configuracao-de-ambiente/f330-m01-a08-apresentacao-das-features-e-introducao-ao-ddd-com.md)
+  - fullcycle4: [Introdução aos fundamentos da Clean Architecture](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a01-introducao-aos-fundamentos-da-clean-architecture.md) — Arquitetura Hexagonal e Clean Architecture, 28%
+  - fullcycle4: [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md) — Arquitetura Hexagonal e Clean Architecture, 26%
+  - fullcycle4: [Recapitulando DDD](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a01-recapitulando-ddd.md) — DDD e Arquitetura baseda em eventos, 24%
+- [O conceito da pirâmide de testes](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m03-entidade-categorias/f330-m03-a01-o-conceito-da-piramide-de-testes.md)
+  - fullcycle4: [Tipos de testes](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a04-tipos-de-testes.md) — TDD - Test Driven Development, 32%
+  - fullcycle4: [Pirâmide de testes e sistemas legados](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a05-piramide-de-testes-e-sistemas-legados.md) — TDD - Test Driven Development, 29%
+  - fullcycle: [Report dos testes que poderiam ser removidos](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a07-report-dos-testes-que-poderiam-ser-removidos.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Criando o projeto base com Gradle](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m03-entidade-categorias/f330-m03-a02-criando-o-projeto-base-com-gradle.md)
+  - fullcycle4: [Configuração no Gradle para facilitar a execução dos arquivos](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a08-configuracao-no-gradle-para-facilitar-a-execucao.md) — RabbitMQ, 58%
+  - fullcycle4: [Instalando RabbitMQ Stream Java Client](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a10-instalando-rabbitmq-stream-java-client.md) — RabbitMQ, 27%
+  - fullcycle4: [Preparando ambiente para Streams](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a07-preparando-ambiente-para-streams.md) — RabbitMQ, 20%
+- [Configurando os submódulos do projeto base](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m03-entidade-categorias/f330-m03-a03-configurando-os-submodulos-do-projeto-base.md)
+  - fullcycle4: [Configuração no Gradle para facilitar a execução dos arquivos](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a08-configuracao-no-gradle-para-facilitar-a-execucao.md) — RabbitMQ, 22%
+- [Implementando as classes do DDD](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m03-entidade-categorias/f330-m03-a05-implementando-as-classes-do-ddd.md)
+  - fullcycle4: [Domain-Driven Design (DDD) em APIs](../cursos/fullcycle4/f409-design-de-api-s/m05-topicos-sobre-design-de-api/f409-m05-a03-domain-driven-design-ddd-em-apis.md) — Design de API's, 24%
+  - fullcycle4: [Recapitulando DDD](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a01-recapitulando-ddd.md) — DDD e Arquitetura baseda em eventos, 22%
+- [Implementando o category validator](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m03-entidade-categorias/f330-m03-a08-implementando-o-category-validator.md)
+  - fullcycle4: [Repositorio de Strategies](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m04-ocp/f413-m04-a03-repositorio-de-strategies.md) — SOLID na prática - Princípios e aplicações em design de software, 26%
+- [A camada de aplicação na arquitetura limpa](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m04-usecases-categoria/f330-m04-a01-a-camada-de-aplicacao-na-arquitetura-limpa.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 41%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 39%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 36%
+- [Importando o mockito para mockar comportamento](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m04-usecases-categoria/f330-m04-a03-importando-o-mockito-para-mockar-comportamento.md)
+  - fullcycle4: [Configuração no Gradle para facilitar a execução dos arquivos](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a08-configuracao-no-gradle-para-facilitar-a-execucao.md) — RabbitMQ, 28%
+- [Dica rápida hooks do junit usando o beforeeach](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m04-usecases-categoria/f330-m04-a14-dica-rapida-hooks-do-junit-usando-o-beforeeach.md)
+  - fullcycle: [ADK Hooks](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a08-adk-hooks.md) — Desenvolvimento de Agentes com IA, 26%
+- [Implementando o caso de uso de delete de categoria](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m04-usecases-categoria/f330-m04-a16-implementando-o-caso-de-uso-de-delete-de-categoria.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 28%
+- [Encerramento do módulo](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m04-usecases-categoria/f330-m04-a21-encerramento-do-modulo.md)
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 33%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 30%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a01-introducao.md) — Arquitetura Multitenant, 27%
+- [A camada de aplicação na arquitetura limpa](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m05-springboot-e-configuracoes/f330-m05-a01-a-camada-de-aplicacao-na-arquitetura-limpa.md)
+  - fullcycle4: [Camada de dados](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m02-introducao-ao-mvc-e-arquitetura-em/f415-m02-a06-camada-de-dados.md) — Arquitetura em camadas e MVC, 27%
+  - fullcycle4: [O que é a Camada de Persistência no MVC](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m05-camada-de-persistencia-gerenciamento-de/f415-m05-a01-o-que-e-a-camada-de-persistencia-no-mvc.md) — Arquitetura em camadas e MVC, 24%
+  - fullcycle4: [Camada de negócios](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m02-introducao-ao-mvc-e-arquitetura-em/f415-m02-a05-camada-de-negocios.md) — Arquitetura em camadas e MVC, 20%
+- [Adicionando o springboot na camada de infrastructure](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m05-springboot-e-configuracoes/f330-m05-a02-adicionando-o-springboot-na-camada-de.md)
+  - fullcycle4: [Configuração no Gradle para facilitar a execução dos arquivos](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a08-configuracao-no-gradle-para-facilitar-a-execucao.md) — RabbitMQ, 29%
+- [Configurando os profiles do springboot](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m05-springboot-e-configuracoes/f330-m05-a03-configurando-os-profiles-do-springboot.md)
+  - fullcycle4: [Profiles](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a13-profiles.md) — Docker para desenvolvimento, 31%
+  - fullcycle4: [Docker Compose Profiles](../cursos/fullcycle4/f412-testcontainers/m06-docker-compose/f412-m06-a02-docker-compose-profiles.md) — Testcontainers, 28%
+  - fullcycle4: [Guia de boas práticas do Testcontainers](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a02-guia-de-boas-praticas-do-testcontainers.md) — Testcontainers, 23%
+- [Rodando mysql local com docker](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m05-springboot-e-configuracoes/f330-m05-a04-rodando-mysql-local-com-docker.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 55%
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 54%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 54%
+- [Configurando o datasource de produção a aplicação](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m05-springboot-e-configuracoes/f330-m05-a07-configurando-o-datasource-de-producao-a-aplicacao.md)
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 23%
+- [Criando a entidade jpa da categoria](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m06-infraestrutura-e-categoria/f330-m06-a01-criando-a-entidade-jpa-da-categoria.md)
+  - fullcycle4: [Implementando UserRepository](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a02-implementando-userrepository.md) — TDD - Test Driven Development, 23%
+- [Criando as migrations da entidade categoria](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m06-infraestrutura-e-categoria/f330-m06-a02-criando-as-migrations-da-entidade-categoria.md)
+  - fullcycle4: [Pk Primary Key](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a05-pk-primary-key.md) — MySQL, 25%
+- [Criando a implementação do gateway de categoria](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m06-infraestrutura-e-categoria/f330-m06-a04-criando-a-implementacao-do-gateway-de-categoria.md)
+  - fullcycle4: [Gateway como componente do Service Mesh](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a04-gateway-como-componente-do-service-mesh.md) — Api Gateway, 21%
+- [Testes integrados do category repository para cenários not nullable](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m06-infraestrutura-e-categoria/f330-m06-a08-testes-integrados-do-category-repository-para.md)
+  - fullcycle4: [Realizando mesmas operações para property](../cursos/fullcycle4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a05-realizando-mesmas-operacoes-para-property.md) — TDD - Test Driven Development, 21%
+- [Testes integrados do método findbyid do gateway de categoria](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m06-infraestrutura-e-categoria/f330-m06-a13-testes-integrados-do-metodo-findbyid-do-gateway.md)
+  - fullcycle4: [Adicionando autorização em mais métodos da camada de serviço](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a15-adicionando-autorizacao-em-mais-metodos-da-camada.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 23%
+- [Testes integrados do caso de uso de delete de categoria](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m07-testes-integracao-usecases-categorias/f330-m07-a04-testes-integrados-do-caso-de-uso-de-delete-de.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 26%
+- [Criando controller de categoria](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m08-api-de-categoria/f330-m08-a02-criando-controller-de-categoria.md)
+  - fullcycle4: [O controller que faz demais](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a02-o-controller-que-faz-demais.md) — Arquitetura em camadas e MVC, 30%
+  - fullcycle4: [Tratando Exceções com Elegância Centralizando Erros no Controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a05-tratando-excecoes-com-elegancia-centralizando.md) — Arquitetura em camadas e MVC, 26%
+  - fullcycle4: [Do Caos à Organização Reescrevendo o controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a03-do-caos-a-organizacao-reescrevendo-o-controller.md) — Arquitetura em camadas e MVC, 21%
+- [Incluindo a biblioteca springdocs openapi](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m08-api-de-categoria/f330-m08-a03-incluindo-a-biblioteca-springdocs-openapi.md)
+  - fullcycle: [Criando OpenAPI do projeto - implementação](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a07-criando-openapi-do-projeto-implementacao.md) — Desenvolvimento de Software e Aplicações com IA, 29%
+  - fullcycle: [Criando openapi do projeto - planejamento](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a06-criando-openapi-do-projeto-planejamento.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+  - fullcycle: [Desenvolvendo config, openapi e msw do Next.js - parte 1](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a13-desenvolvendo-config-openapi-e-msw-do-next-js.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+- [Criando a estrategia para testes integrados de controller](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m08-api-de-categoria/f330-m08-a04-criando-a-estrategia-para-testes-integrados-de.md)
+  - fullcycle4: [O controller que faz demais](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a02-o-controller-que-faz-demais.md) — Arquitetura em camadas e MVC, 27%
+  - fullcycle4: [Tratando Exceções com Elegância Centralizando Erros no Controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a05-tratando-excecoes-com-elegancia-centralizando.md) — Arquitetura em camadas e MVC, 24%
+  - fullcycle4: [Introducao ao MVC](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m02-introducao-ao-mvc-e-arquitetura-em/f415-m02-a03-introducao-ao-mvc.md) — Arquitetura em camadas e MVC, 20%
+- [Implementando o error handler para not found exception](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m08-api-de-categoria/f330-m08-a10-implementando-o-error-handler-para-not-found.md)
+  - fullcycle4: [Organizando melhor os erros da aplicação](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m04-camada-de-negocios-implementando-a/f415-m04-a03-organizando-melhor-os-erros-da-aplicacao.md) — Arquitetura em camadas e MVC, 26%
+- [Testes integrados do endpoint de atualização de categoria](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m08-api-de-categoria/f330-m08-a11-testes-integrados-do-endpoint-de-atualizacao-de.md)
+  - fullcycle4: [Criação do endpoint DeleteTask](../cursos/fullcycle4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a11-criacao-do-endpoint-deletetask.md) — Arquitetura Multitenant, 22%
+- [Testes integrados do endpoint de delete de categoria por id](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m08-api-de-categoria/f330-m08-a13-testes-integrados-do-endpoint-de-delete-de.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 31%
+- [Implementando o endpoint de delete de categoria por id](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m08-api-de-categoria/f330-m08-a14-implementando-o-endpoint-de-delete-de-categoria.md)
+  - fullcycle4: [Criação do endpoint DeleteTask](../cursos/fullcycle4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a11-criacao-do-endpoint-deletetask.md) — Arquitetura Multitenant, 31%
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 30%
+- [Configurando o object mapper e corrigindo os testes](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m08-api-de-categoria/f330-m08-a17-configurando-o-object-mapper-e-corrigindo-os.md)
+  - fullcycle4: [Preparando Entidade e Mapper](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a08-preparando-entidade-e-mapper.md) — TDD - Test Driven Development, 28%
+- [Boas-vindas ao módulo](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m09-testes-e2e-de-categoria/f330-m09-a01-boas-vindas-ao-modulo.md)
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 31%
+  - fullcycle4: [Boas Vindas ao Curso de Mysql](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a01-boas-vindas-ao-curso-de-mysql.md) — MySQL, 26%
+  - fullcycle4: [Instalando o Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a01-instalando-o-mysql.md) — MySQL, 24%
+- [Testes e2e de delete de categoria por id](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m09-testes-e2e-de-categoria/f330-m09-a07-testes-e2e-de-delete-de-categoria-por-id.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 32%
+  - fullcycle4: [Deletar Um Registro](../cursos/fullcycle4/f427-mysql/m04-dml/f427-m04-a04-deletar-um-registro.md) — MySQL, 28%
+  - unipds: [CRIANDO TOOLS DE UPDATE E DELETE DE CLIENTES + USANDO NO VSCODE](../cursos/unipds/d03-model-context-protocol-mcp/m05/d03-m05-a04-criando-tools-de-update-e-delete-de-clientes.md) — Model Context Protocol (MCP), 20%
+- [Implementando o genre validator](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m10-entidade-genre/f330-m10-a04-implementando-o-genre-validator.md)
+  - fullcycle4: [Repositorio de Strategies](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m04-ocp/f413-m04-a03-repositorio-de-strategies.md) — SOLID na prática - Princípios e aplicações em design de software, 31%
+- [Testes unitários do caso de uso de delete de genre por id](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m11-usecases-de-genre/f330-m11-a09-testes-unitarios-do-caso-de-uso-de-delete-de.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 22%
+- [Criando as migrations do agregado genre](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m12-infrastructure-genres/f330-m12-a04-criando-as-migrations-do-agregado-genre.md)
+  - fullcycle4: [Fk Foreign Key](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a06-fk-foreign-key.md) — MySQL, 26%
+- [Implementando o método findbyid do gateway de genre](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m12-infrastructure-genres/f330-m12-a14-implementando-o-metodo-findbyid-do-gateway-de.md)
+  - fullcycle4: [Implementado método Unary](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a02-implementado-metodo-unary.md) — gRPC, 22%
+  - fullcycle4: [Método sendToQueue e exchange default](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a05-metodo-sendtoqueue-e-exchange-default.md) — RabbitMQ, 21%
+- [Testes integrados do endpoint de delete de gênero por id](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m14-api-de-genre/f330-m14-a08-testes-integrados-do-endpoint-de-delete-de-genero.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 31%
+  - unipds: [CRIANDO TOOLS DE UPDATE E DELETE DE CLIENTES + USANDO NO VSCODE](../cursos/unipds/d03-model-context-protocol-mcp/m05/d03-m05-a04-criando-tools-de-update-e-delete-de-clientes.md) — Model Context Protocol (MCP), 21%
+- [Testes e2e de delete de genero por id](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m15-testes-e2e-de-genre/f330-m15-a07-testes-e2e-de-delete-de-genero-por-id.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 23%
+- [Implementando o castmember validator](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m16-entidade-cast-member/f330-m16-a05-implementando-o-castmember-validator.md)
+  - fullcycle4: [BETWEEN, IN, NOT IN LIKE](../cursos/fullcycle4/f427-mysql/m04-dml/f427-m04-a06-between-in-not-in-like.md) — MySQL, 22%
+- [Implementando o comportamento de update do castmember](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m16-entidade-cast-member/f330-m16-a07-implementando-o-comportamento-de-update-do.md)
+  - unipds: [CRIANDO TOOLS DE UPDATE E DELETE DE CLIENTES + USANDO NO VSCODE](../cursos/unipds/d03-model-context-protocol-mcp/m05/d03-m05-a04-criando-tools-de-update-e-delete-de-clientes.md) — Model Context Protocol (MCP), 21%
+- [Implementando o caso de uso de listagem de castmembers](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m17-use-cases-cast-members/f330-m17-a12-implementando-o-caso-de-uso-de-listagem-de.md)
+  - fullcycle4: [Apresentando as modificações do projeto](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m05-mutation-test/f411-m05-a04-apresentando-as-modificacoes-do-projeto.md) — Testes avançados: Padrões, tipos e ferramentas, 21%
+- [Criando o jpa repository de castmember](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m18-infrastructure-cast-member/f330-m18-a04-criando-o-jpa-repository-de-castmember.md)
+  - fullcycle4: [Desacoplando repositórios com interface](../cursos/fullcycle4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a03-desacoplando-repositorios-com-interface.md) — TDD - Test Driven Development, 22%
+- [Testes integrados do caso de uso de delete de castmember](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m19-teste-de-integracao-usecase-castmember/f330-m19-a03-testes-integrados-do-caso-de-uso-de-delete-de.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 23%
+- [Criando controller de castmember](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m20-api-de-castmember/f330-m20-a01-criando-controller-de-castmember.md)
+  - fullcycle4: [Tratando Exceções com Elegância Centralizando Erros no Controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a05-tratando-excecoes-com-elegancia-centralizando.md) — Arquitetura em camadas e MVC, 33%
+  - fullcycle4: [O controller que faz demais](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a02-o-controller-que-faz-demais.md) — Arquitetura em camadas e MVC, 30%
+  - fullcycle4: [Do Caos à Organização Reescrevendo o controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a03-do-caos-a-organizacao-reescrevendo-o-controller.md) — Arquitetura em camadas e MVC, 24%
+- [Testes integrados do endpoint de delete de castmember por id](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m20-api-de-castmember/f330-m20-a08-testes-integrados-do-endpoint-de-delete-de.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 22%
+- [Implementando o endpoint de delete de castmember por id](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m20-api-de-castmember/f330-m20-a09-implementando-o-endpoint-de-delete-de-castmember.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 27%
+- [Implementando o video validator](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m22-entidade-video/f330-m22-a06-implementando-o-video-validator.md)
+  - fullcycle4: [Repositorio de Strategies](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m04-ocp/f413-m04-a03-repositorio-de-strategies.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+- [Boas-vindas ao módulo de infrastructure de video](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m24-infrastructure-de-video/f330-m24-a01-boas-vindas-ao-modulo-de-infrastructure-de-video.md)
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 24%
+- [Criando a entidade jpa de video](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m24-infrastructure-de-video/f330-m24-a02-criando-a-entidade-jpa-de-video.md)
+  - fullcycle4: [Implementando UserRepository](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a02-implementando-userrepository.md) — TDD - Test Driven Development, 22%
+- [Criando a entidade jpa de audio video media](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m24-infrastructure-de-video/f330-m24-a03-criando-a-entidade-jpa-de-audio-video-media.md)
+  - unipds: [MODELOS MULTIMODAIS (TEXTO, IMAGEM, ÁUDIO, VÍDEO)](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m07/d02-m07-a01-modelos-multimodais-texto-imagem-audio-video.md) — APIs de IA Generativa e Prompt Engineering, 22%
+- [Criando as undo migrations das entidades de video](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m24-infrastructure-de-video/f330-m24-a11-criando-as-undo-migrations-das-entidades-de-video.md)
+  - fullcycle4: [Criando e Deletando Tabelas](../cursos/fullcycle4/f427-mysql/m03-ddl/f427-m03-a03-criando-e-deletando-tabelas.md) — MySQL, 25%
+- [Implementando o método update do gateway de video](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m24-infrastructure-de-video/f330-m24-a15-implementando-o-metodo-update-do-gateway-de-video.md)
+  - fullcycle: [LiteLLM Proxy na prática - parte 2](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a15-litellm-proxy-na-pratica-parte-2.md) — Arquitetura na Era da IA, 22%
+- [Corrigindo problemas de refactors](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m24-infrastructure-de-video/f330-m24-a26-corrigindo-problemas-de-refactors.md)
+  - fullcycle4: [Integracao básica com Docker](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a01-integracao-basica-com-docker.md) — Docker para desenvolvimento, 21%
+- [Configurando a integração com google cloud storage](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m25-infrastructure-video-media-storage/f330-m25-a04-configurando-a-integracao-com-google-cloud-storage.md)
+  - fullcycle4: [Vantagens e desvantagens ao usar localstorage](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a06-vantagens-e-desvantagens-ao-usar-localstorage.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 26%
+  - fullcycle4: [Local storage - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a05-local-storage-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 22%
+- [Criando a facade storage service](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m25-infrastructure-video-media-storage/f330-m25-a05-criando-a-facade-storage-service.md)
+  - fullcycle4: [Local storage - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a05-local-storage-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+- [Implementando o caso de uso de upload media by type](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m26-use-cases-video-media/f330-m26-a05-implementando-o-caso-de-uso-de-upload-media-by.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 28%
+  - fullcycle4: [Mal uso de media types](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a05-mal-uso-de-media-types.md) — REST e Níveis de Maturidade na prática, 21%
+- [Introdução ao módulo](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a01-introducao-ao-modulo.md)
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 22%
+  - fullcycle4: [Encerramento](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a08-encerramento.md) — Pipelines, GitOps e ArgoCD, 22%
+  - fullcycle4: [Docker init](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a01-docker-init.md) — Docker na prática, 21%
+- [Rodando rabbitmq com docker](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a02-rodando-rabbitmq-com-docker.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 40%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 37%
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 37%
+- [Configuracao manunal dos recursos do rabbitmq](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a03-configuracao-manunal-dos-recursos-do-rabbitmq.md)
+  - fullcycle4: [Direct Exchange](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a02-direct-exchange.md) — RabbitMQ, 42%
+  - fullcycle4: [Bindings e routing keys automatizados](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a04-bindings-e-routing-keys-automatizados.md) — RabbitMQ, 36%
+  - fullcycle4: [Método sendToQueue e exchange default](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a05-metodo-sendtoqueue-e-exchange-default.md) — RabbitMQ, 33%
+- [Incluindo a biblioteca do rabbitmq ao projeto](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a04-incluindo-a-biblioteca-do-rabbitmq-ao-projeto.md)
+  - fullcycle4: [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md) — RabbitMQ, 23%
+  - fullcycle4: [Instalação do amqplib](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a05-instalacao-do-amqplib.md) — RabbitMQ, 22%
+  - fullcycle4: [Primeiro exemplo de conexão com RabbitMQ](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a06-primeiro-exemplo-de-conexao-com-rabbitmq.md) — RabbitMQ, 21%
+- [Adicionando a configuração de beans](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a05-adicionando-a-configuracao-de-beans.md)
+  - fullcycle4: [Método sendToQueue e exchange default](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a05-metodo-sendtoqueue-e-exchange-default.md) — RabbitMQ, 21%
+- [Automatizando setup do rabbitmq com amqp admin](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a07-automatizando-setup-do-rabbitmq-com-amqp-admin.md)
+  - fullcycle4: [Direct Exchange](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a02-direct-exchange.md) — RabbitMQ, 34%
+  - fullcycle4: [Método sendToQueue e exchange default](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a05-metodo-sendtoqueue-e-exchange-default.md) — RabbitMQ, 27%
+  - fullcycle4: [Bindings e routing keys automatizados](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a04-bindings-e-routing-keys-automatizados.md) — RabbitMQ, 27%
+- [Adicionando domain events no domínio de video](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a08-adicionando-domain-events-no-dominio-de-video.md)
+  - fullcycle4: [Preparando o domínio para aplicar event sourcing](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a04-preparando-o-dominio-para-aplicar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 25%
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 23%
+  - fullcycle4: [Repositório genérico para o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a08-repositorio-generico-para-o-event-store.md) — DDD e Arquitetura baseda em eventos, 21%
+- [Testes unitários de domain events na classe entity](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a09-testes-unitarios-de-domain-events-na-classe-entity.md)
+  - fullcycle4: [Preparando o domínio para aplicar event sourcing](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a04-preparando-o-dominio-para-aplicar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 22%
+- [Despachando domain events no videogateway com a facade eventservice](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a11-despachando-domain-events-no-videogateway-com-a.md)
+  - fullcycle4: [Método sendToQueue e exchange default](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a05-metodo-sendtoqueue-e-exchange-default.md) — RabbitMQ, 26%
+- [Criando setup de testes de amqp](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a12-criando-setup-de-testes-de-amqp.md)
+  - fullcycle4: [O protocolo AMQP](../cursos/fullcycle4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a03-o-protocolo-amqp.md) — RabbitMQ, 39%
+  - fullcycle4: [Instalação do amqplib](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a05-instalacao-do-amqplib.md) — RabbitMQ, 28%
+- [Criandos as models do listener de encoder result](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m28-listener-do-encoder-de-video/f330-m28-a02-criandos-as-models-do-listener-de-encoder-result.md)
+  - fullcycle: [Encoder-only](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a06-encoder-only.md) — Fundamentos de IA Generativa, 24%
+- [Criando o amqp listener de encoder de video](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m28-listener-do-encoder-de-video/f330-m28-a04-criando-o-amqp-listener-de-encoder-de-video.md)
+  - fullcycle4: [O protocolo AMQP](../cursos/fullcycle4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a03-o-protocolo-amqp.md) — RabbitMQ, 34%
+  - fullcycle4: [Instalação do amqplib](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a05-instalacao-do-amqplib.md) — RabbitMQ, 26%
+- [Criando controller de video](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m29-api-de-video/f330-m29-a01-criando-controller-de-video.md)
+  - fullcycle4: [O controller que faz demais](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a02-o-controller-que-faz-demais.md) — Arquitetura em camadas e MVC, 46%
+  - fullcycle4: [Tratando Exceções com Elegância Centralizando Erros no Controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a05-tratando-excecoes-com-elegancia-centralizando.md) — Arquitetura em camadas e MVC, 42%
+  - fullcycle4: [Do Caos à Organização Reescrevendo o controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a03-do-caos-a-organizacao-reescrevendo-o-controller.md) — Arquitetura em camadas e MVC, 33%
+- [Testes integrados do endpoint de get de media por tipo](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m29-api-de-video/f330-m29-a14-testes-integrados-do-endpoint-de-get-de-media-por.md)
+  - fullcycle4: [Content negotiation - Content-Type](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a13-content-negotiation-content-type.md) — REST e Níveis de Maturidade na prática, 20%
+- [Implementando o endpoint de get de media por tipo](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m29-api-de-video/f330-m29-a15-implementando-o-endpoint-de-get-de-media-por-tipo.md)
+  - fullcycle4: [Mal uso de media types](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a05-mal-uso-de-media-types.md) — REST e Níveis de Maturidade na prática, 22%
+- [Implementando o endpoint de store media por tipo](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m29-api-de-video/f330-m29-a17-implementando-o-endpoint-de-store-media-por-tipo.md)
+  - fullcycle4: [Content negotiation - Content-Type](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a13-content-negotiation-content-type.md) — REST e Níveis de Maturidade na prática, 36%
+  - fullcycle4: [Combinação dos headers Content-Type e Accept](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a15-combinacao-dos-headers-content-type-e-accept.md) — REST e Níveis de Maturidade na prática, 28%
+  - fullcycle4: [Content negotiation - Accept](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a14-content-negotiation-accept.md) — REST e Níveis de Maturidade na prática, 21%
+- [Testes manuais de regressão](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m29-api-de-video/f330-m29-a20-testes-manuais-de-regressao.md)
+  - fullcycle4: [O que são testes de regressão](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) — Testes avançados: Padrões, tipos e ferramentas, 23%
+- [Boas vindas ao módulo](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m30-application-packing/f330-m30-a01-boas-vindas-ao-modulo.md)
+  - fullcycle: [Cobertura de código pode ser um vilão](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a04-cobertura-de-codigo-pode-ser-um-vilao.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+  - fullcycle4: [Configuração no Gradle para facilitar a execução dos arquivos](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a08-configuracao-no-gradle-para-facilitar-a-execucao.md) — RabbitMQ, 26%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 24%
+- [Boas práticas do gradle com buildSrc](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m30-application-packing/f330-m30-a02-boas-praticas-do-gradle-com-buildsrc.md)
+  - fullcycle4: [Configuração no Gradle para facilitar a execução dos arquivos](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a08-configuracao-no-gradle-para-facilitar-a-execucao.md) — RabbitMQ, 68%
+  - fullcycle4: [Instalando RabbitMQ Stream Java Client](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a10-instalando-rabbitmq-stream-java-client.md) — RabbitMQ, 26%
+  - fullcycle4: [Preparando ambiente para Streams](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a07-preparando-ambiente-para-streams.md) — RabbitMQ, 20%
+- [Criando script nosso Java Conventions](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m30-application-packing/f330-m30-a03-criando-script-nosso-java-conventions.md)
+  - fullcycle4: [Configuração no Gradle para facilitar a execução dos arquivos](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a08-configuracao-no-gradle-para-facilitar-a-execucao.md) — RabbitMQ, 22%
+  - fullcycle4: [Instalando RabbitMQ Stream Java Client](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a10-instalando-rabbitmq-stream-java-client.md) — RabbitMQ, 21%
+- [Medindo a cobertura de código com jacoco](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m30-application-packing/f330-m30-a04-medindo-a-cobertura-de-codigo-com-jacoco.md)
+  - fullcycle: [Cobertura de código pode ser um vilão](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a04-cobertura-de-codigo-pode-ser-um-vilao.md) — Desenvolvimento de Software e Aplicações com IA, 33%
+- [Criando o dockerfile da aplicação](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m30-application-packing/f330-m30-a07-criando-o-dockerfile-da-aplicacao.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 34%
+  - fullcycle4: [Dockerfile](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a02-dockerfile.md) — Pipelines, GitOps e ArgoCD, 29%
+  - fullcycle4: [Escolha do nome de arquivo Dockerfile](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m03-dockerfile-para-desenvolvimento/f403-m03-a01-escolha-do-nome-de-arquivo-dockerfile.md) — Docker para desenvolvimento, 26%
+- [Primeiros passos com github actions](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a02-primeiros-passos-com-github-actions.md)
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 73%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 49%
+  - fullcycle4: [Conceitos Workflow](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md) — Pipelines, GitOps e ArgoCD, 36%
+- [Criando o workflow de CI](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a03-criando-o-workflow-de-ci.md)
+  - fullcycle4: [Conceitos Workflow](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md) — Pipelines, GitOps e ArgoCD, 33%
+  - fullcycle: [Pipeline de Deploy pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a03-pipeline-de-deploy-pt2.md) — DevOps e SRE com IA, 27%
+  - fullcycle4: [Benefícios](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a02-beneficios.md) — Pipelines, GitOps e ArgoCD, 25%
+- [Criando um repositório do dockerhub e secrets no github actions](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a04-criando-um-repositorio-do-dockerhub-e-secrets-no.md)
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 58%
+  - fullcycle4: [Secrets](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a01-secrets.md) — Pipelines, GitOps e ArgoCD, 44%
+  - fullcycle4: [Integração contínua](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a07-integracao-continua.md) — Testcontainers, 33%
+- [Criando o workflow de CI CD](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a05-criando-o-workflow-de-ci-cd.md)
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 31%
+  - fullcycle4: [Demo CI Docker](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md) — Pipelines, GitOps e ArgoCD, 30%
+  - unipds: [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a02-eficiencia-extrema-no-ciclo-de-entrega-pt-2.md) — Ferramentas de IA para DevOps, 30%
+- [Executando a imagem final da aplicação](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a06-executando-a-imagem-final-da-aplicacao.md)
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 39%
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 37%
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 35%
+- [Subindo o docker container](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m32-autenticacao-com-keycloak/f330-m32-a02-subindo-o-docker-container.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 42%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 39%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a01-introducao.md) — Containers Deep Dive, 39%
+- [Configurando os recursos do keycloak](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m32-autenticacao-com-keycloak/f330-m32-a03-configurando-os-recursos-do-keycloak.md)
+  - fullcycle4: [Criando mapeamento das roles e permissões usando RBAC](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a08-criando-mapeamento-das-roles-e-permissoes-usando.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 21%
+- [Adicionando as dependências do spring security](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m32-autenticacao-com-keycloak/f330-m32-a04-adicionando-as-dependencias-do-spring-security.md)
+  - fullcycle4: [Configuração no Gradle para facilitar a execução dos arquivos](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a08-configuracao-no-gradle-para-facilitar-a-execucao.md) — RabbitMQ, 23%
+- [Configurando o keycloak no microservico](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m32-autenticacao-com-keycloak/f330-m32-a05-configurando-o-keycloak-no-microservico.md)
+  - fullcycle4: [Gerando CSRF Token](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a08-gerando-csrf-token.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 25%
+  - fullcycle4: [Teoria do CSRF Attack](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a06-teoria-do-csrf-attack.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+  - fullcycle4: [Implementação proteção anti CSRF no front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a10-implementacao-protecao-anti-csrf-no-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 23%
+- [Configurando o keycloak jwt converter](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m32-autenticacao-com-keycloak/f330-m32-a06-configurando-o-keycloak-jwt-converter.md)
+  - fullcycle4: [Historia do JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a01-historia-do-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+  - fullcycle4: [Geração do JWT através de bibliotecas](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a08-geracao-do-jwt-atraves-de-bibliotecas.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 23%
+  - fullcycle4: [JWT com claims multi-tenant e separação de escopo](../cursos/fullcycle4/f416-arquitetura-multitenant/m05-seguranca-e-isolamento/f416-m05-a07-jwt-com-claims-multi-tenant-e-separacao-de-escopo.md) — Arquitetura Multitenant, 21%
+- [Introdução ao módulo](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m33-ambiente-sandbox/f330-m33-a01-introducao-ao-modulo.md)
+  - fullcycle4: [Guia de boas práticas do Testcontainers](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a02-guia-de-boas-praticas-do-testcontainers.md) — Testcontainers, 21%
+  - fullcycle4: [Docker compose config](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a06-docker-compose-config.md) — Docker para desenvolvimento, 21%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 21%
+- [Configurando o profile sandbox para da aplicação](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m33-ambiente-sandbox/f330-m33-a02-configurando-o-profile-sandbox-para-da-aplicacao.md)
+  - fullcycle4: [Guia de boas práticas do Testcontainers](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a02-guia-de-boas-praticas-do-testcontainers.md) — Testcontainers, 21%
+  - fullcycle4: [Docker compose config](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a06-docker-compose-config.md) — Docker para desenvolvimento, 21%
+- [Criando a estrutura de sandbox com docker](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m33-ambiente-sandbox/f330-m33-a04-criando-a-estrutura-de-sandbox-com-docker.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 40%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 39%
+  - fullcycle4: [Docker](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a06-docker.md) — Containers Deep Dive, 38%
+- [Build e execução da aplicação junto do docker compose](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m33-ambiente-sandbox/f330-m33-a05-build-e-execucao-da-aplicacao-junto-do-docker.md)
+  - fullcycle4: [Docker compose build](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a04-docker-compose-build.md) — Docker para desenvolvimento, 53%
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 48%
+  - fullcycle4: [Escolha do nome de arquivo Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a01-escolha-do-nome-de-arquivo-docker-compose.md) — Docker para desenvolvimento, 45%
+- [Configurando o hostname do keycloak](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m33-ambiente-sandbox/f330-m33-a06-configurando-o-hostname-do-keycloak.md)
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 21%
+- [Boas-vindas ao módulo de observabilidade com elastic stack](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m34-observabilidade/f330-m34-a01-boas-vindas-ao-modulo-de-observabilidade-com.md)
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 36%
+  - fullcycle: [Checklist de produção para observabilidade com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a16-checklist-de-producao-para-observabilidade-com-ia.md) — Arquitetura na Era da IA, 24%
+  - fullcycle4: [Observabilidade Multi-Tenant com OpenTelemetry](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a04-observabilidade-multi-tenant-com-opentelemetry.md) — Arquitetura Multitenant, 24%
+- [Adicionando o elasticsearch e a docker network elastic](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m34-observabilidade/f330-m34-a02-adicionando-o-elasticsearch-e-a-docker-network.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 28%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 28%
+  - fullcycle4: [Network mode](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a07-network-mode.md) — Docker para produção, 27%
+- [Adicionando o filebeat](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m34-observabilidade/f330-m34-a05-adicionando-o-filebeat.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 29%
+  - fullcycle4: [Docker compose run](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a03-docker-compose-run.md) — Docker para desenvolvimento, 27%
+  - fullcycle4: [Introdução à cenários avançados](../cursos/fullcycle4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a01-introducao-a-cenarios-avancados.md) — Testcontainers, 27%
+
+## Portal do usuário - Codeflix - React.js (Front-end)
+
+- [Tecnologia do Projeto](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m01-introducao/f331-m01-a01-tecnologia-do-projeto.md)
+  - fullcycle: [Criando projeto Next.js](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a11-criando-projeto-next-js.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Banner Gradient](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m01-introducao/f331-m01-a08-banner-gradient.md)
+  - fullcycle: [Teste piloto no Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a03-teste-piloto-no-figma.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+  - fullcycle: [Visão sobre a sincronização dos tokens do Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a14-visao-sobre-a-sincronizacao-dos-tokens-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+  - fullcycle: [Configuração remota do Figma MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a12-configuracao-remota-do-figma-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+- [Header Component](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m01-introducao/f331-m01-a09-header-component.md)
+  - fullcycle: [Teste piloto no Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a03-teste-piloto-no-figma.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Header Profile](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m01-introducao/f331-m01-a11-header-profile.md)
+  - fullcycle: [Teste piloto no Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a03-teste-piloto-no-figma.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+  - fullcycle: [Usando os servidores MCP do Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a06-usando-os-servidores-mcp-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+  - fullcycle: [Configuração remota do Figma MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a12-configuracao-remota-do-figma-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Setup De Testes](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m01-introducao/f331-m01-a15-setup-de-testes.md)
+  - fullcycle4: [Configurando ambiente](../cursos/fullcycle4/f410-tdd-test-driven-development/m03-implementando-o-sistema-de-reserva/f410-m03-a02-configurando-ambiente.md) — TDD - Test Driven Development, 25%
+  - fullcycle4: [Setup e Teardown](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m06-teste-de-carga-e-estresse/f411-m06-a07-setup-e-teardown.md) — Testes avançados: Padrões, tipos e ferramentas, 20%
+- [Imagens 1](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m01-introducao/f331-m01-a18-imagens-1.md)
+  - fullcycle4: [Introdução a análise de imagens e debugging](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a04-introducao-a-analise-de-imagens-e-debugging.md) — Docker para produção, 23%
+  - fullcycle: [Teste falho de puxar tokens do figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a13-teste-falho-de-puxar-tokens-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+  - fullcycle: [Teste piloto no Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a03-teste-piloto-no-figma.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+- [Imagens 2](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m01-introducao/f331-m01-a19-imagens-2.md)
+  - fullcycle4: [Imagens customizadas](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a01-imagens-customizadas.md) — Docker na prática, 21%
+  - fullcycle4: [Introdução a segurança de containers e imagens](../cursos/fullcycle4/f405-docker-para-producao/m06-base-de-seguranca-em-containers-e/f405-m06-a01-introducao-a-seguranca-de-containers-e-imagens.md) — Docker para produção, 20%
+- [Page Login 1](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m02-componentes-fundamentais/f331-m02-a06-page-login-1.md)
+  - fullcycle4: [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 30%
+  - fullcycle: [Login](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a05-login.md) — Nivelamento: Claude Code, 26%
+  - fullcycle4: [Overview da aplicação Single Page Application](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a02-overview-da-aplicacao-single-page-application.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 21%
+- [Page Login 2](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m02-componentes-fundamentais/f331-m02-a07-page-login-2.md)
+  - fullcycle4: [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 23%
+  - fullcycle: [Login](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a05-login.md) — Nivelamento: Claude Code, 22%
+- [Page Login 4](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m02-componentes-fundamentais/f331-m02-a09-page-login-4.md)
+  - fullcycle4: [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 21%
+- [Page Login 5](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m02-componentes-fundamentais/f331-m02-a10-page-login-5.md)
+  - fullcycle4: [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 31%
+  - fullcycle: [Login](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a05-login.md) — Nivelamento: Claude Code, 21%
+- [Auth Form](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m02-componentes-fundamentais/f331-m02-a11-auth-form.md)
+  - fullcycle4: [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 21%
+- [Login Form](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m02-componentes-fundamentais/f331-m02-a12-login-form.md)
+  - fullcycle4: [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+- [Env Deploy](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m03-integrando-api-e-components/f331-m03-a15-env-deploy.md)
+  - fullcycle: [Pipeline de Deploy pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a05-pipeline-de-deploy-pt4.md) — DevOps e SRE com IA, 21%
+- [Montando servidor GraphQL](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m04-graphql/f331-m04-a01-montando-servidor-graphql.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 57%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 44%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 40%
+- [Utilizando client GraphQL](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m04-graphql/f331-m04-a02-utilizando-client-graphql.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 57%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 42%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 39%
+
+## Admin catalogo de vídeo - Codeflix - React.js (Front-end)
+
+- [Preparando ambiente Node](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m01-introducao/f332-m01-a04-preparando-ambiente-node.md)
+  - fullcycle4: [Preparando o ambiente de desenvolvimento](../cursos/fullcycle4/f412-testcontainers/m02-introducao/f412-m02-a03-preparando-o-ambiente-de-desenvolvimento.md) — Testcontainers, 25%
+  - fullcycle4: [Iniciando um projeto Node](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a04-iniciando-um-projeto-node.md) — Docker na prática, 23%
+  - fullcycle4: [Preparando ambiente de desenvolvimento](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m01-introducao/f417-m01-a04-preparando-ambiente-de-desenvolvimento.md) — Arquitetura Hexagonal e Clean Architecture, 21%
+- [Preparando ambiente VSCode](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m01-introducao/f332-m01-a05-preparando-ambiente-vscode.md)
+  - unipds: [USANDO SERVICES COMO TOOLS - GOOGLE TRENDS API COM LANGCHAIN.JS](../cursos/unipds/d03-model-context-protocol-mcp/m02/d03-m02-a06-usando-services-como-tools-google-trends-api-com.md) — Model Context Protocol (MCP), 23%
+- [Refatorando Categories Table Funções](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m03-estruturando-a-aplicacao/f332-m03-a16-refatorando-categories-table-funcoes.md)
+  - fullcycle4: [Tabelas Colunas e Linhas](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a04-tabelas-colunas-e-linhas.md) — MySQL, 23%
+- [Atualizando state query com servidor](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m03-estruturando-a-aplicacao/f332-m03-a20-atualizando-state-query-com-servidor.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 20%
+- [Snapshot castMembers table pt1](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m04-cast-members/f332-m04-a15-snapshot-castmembers-table-pt1.md)
+  - fullcycle4: [Criando e Deletando Tabelas](../cursos/fullcycle4/f427-mysql/m03-ddl/f427-m03-a03-criando-e-deletando-tabelas.md) — MySQL, 20%
+- [Atualizando steup store](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m04-cast-members/f332-m04-a22-atualizando-steup-store.md)
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 22%
+- [Testes-category delete](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m04-cast-members/f332-m04-a28-testes-category-delete.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 21%
+- [Video Table](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m06-videos/f332-m06-a02-video-table.md)
+  - fullcycle4: [Criando e Deletando Tabelas](../cursos/fullcycle4/f427-mysql/m03-ddl/f427-m03-a03-criando-e-deletando-tabelas.md) — MySQL, 20%
+- [Video Create Form](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m06-videos/f332-m06-a18-video-create-form.md)
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 20%
+- [Video CSS BASELINE](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m06-videos/f332-m06-a19-video-css-baseline.md)
+  - fullcycle: [Experiments baseline e regression testing](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a17-experiments-baseline-e-regression-testing.md) — Arquitetura na Era da IA, 22%
+- [Video FileInput 3](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m06-videos/f332-m06-a32-video-fileinput-3.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 21%
+- [Video File Upload Name](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m06-videos/f332-m06-a34-video-file-upload-name.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 36%
+- [Upload Accordion](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a01-upload-accordion.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 35%
+- [Upload List](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a02-upload-list.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 37%
+- [Upload LinearProgress](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a03-upload-linearprogress.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 27%
+- [Upload Slice](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a04-upload-slice.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 25%
+- [Upload Slice Add Upload](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a05-upload-slice-add-upload.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 31%
+- [Upload Slice Remove Upload](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a06-upload-slice-remove-upload.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 26%
+- [Upload Slice Update Progress](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a07-upload-slice-update-progress.md)
+  - fullcycle4: [Debugging com progress plain](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a06-debugging-com-progress-plain.md) — Docker para produção, 31%
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 27%
+  - fullcycle: [Erros, Logs e Progress](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m04-desenvolvimento-mcp/fc16-m04-a06-erros-logs-e-progress.md) — Protocolos de Comunicação, 24%
+- [Upload Slice Handle Uploads](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a08-upload-slice-handle-uploads.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 28%
+- [Upload Slice AsyncThunk](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a09-upload-slice-asyncthunk.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 27%
+- [Upload Slice Axios Service](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a10-upload-slice-axios-service.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 22%
+- [Upload Slice Extra Reduces](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a11-upload-slice-extra-reduces.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 27%
+- [Upload Middleware](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a12-upload-middleware.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 24%
+- [Upload listen midleware](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a13-upload-listen-midleware.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 22%
+- [refreshToken](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m08-keycloak-auth/f332-m08-a05-refreshtoken.md)
+  - fullcycle4: [Cookie http only - proteção das rotas e refresh token no front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a12-cookie-http-only-protecao-das-rotas-e-refresh.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 23%
+- [ProtectedRoutes](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m08-keycloak-auth/f332-m08-a06-protectedroutes.md)
+  - fullcycle4: [Cookie http only - logout no back-end e front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a13-cookie-http-only-logout-no-back-end-e-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 24%
+  - fullcycle4: [Local storage - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a05-local-storage-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 23%
+
+## Encoder de Vídeo com Go Lang - Codeflix
+
+- [Trabalhando Com Workers](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m01-conceitos-basicos/f333-m01-a04-trabalhando-com-workers.md)
+  - fullcycle4: [Control Plane e Workers](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a04-control-plane-e-workers.md) — Kubernetes, 28%
+- [Apresentação do projeto](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m03-apresentacao-do-microsservico/f333-m03-a01-apresentacao-do-projeto.md)
+  - fullcycle4: [Dead Letter Exchange - Primeiro exemplo](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a06-dead-letter-exchange-primeiro-exemplo.md) — RabbitMQ, 24%
+  - fullcycle4: [Dead Letter Exchange - Fila de retry vs fila de error](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a07-dead-letter-exchange-fila-de-retry-vs-fila-de.md) — RabbitMQ, 23%
+  - fullcycle4: [Dead Letter Exchange - Teoria](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a05-dead-letter-exchange-teoria.md) — RabbitMQ, 23%
+- [Criando Ambiente Com Docker](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a01-criando-ambiente-com-docker.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 63%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 60%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 59%
+- [Entendendo Go Mod](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a03-entendendo-go-mod.md)
+  - fullcycle4: [Criando primeiro projeto](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a02-criando-primeiro-projeto.md) — Docker na prática, 24%
+- [Criando entidades](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a04-criando-entidades.md)
+  - fullcycle: [Entidades Core](../cursos/fullcycle/fc02-bonus-mba/m01-system-design-e-requisitos-de-engenharia/fc02-m01-a03-entidades-core.md) — Bônus MBA, 21%
+- [Validando e testando Job](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a06-validando-e-testando-job.md)
+  - fullcycle: [Quando transformar IA em processamento assíncrono](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a04-quando-transformar-ia-em-processamento-assincrono.md) — Arquitetura na Era da IA, 24%
+  - fullcycle: [Trabalhando de forma assíncrona](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a07-trabalhando-de-forma-assincrona.md) — Arquitetura na Era da IA, 23%
+- [Introdução a camada de aplicação](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m05-banco-de-dados-e-repositories/f333-m05-a01-introducao-a-camada-de-aplicacao.md)
+  - fullcycle4: [O que é a Camada de Persistência no MVC](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m05-camada-de-persistencia-gerenciamento-de/f415-m05-a01-o-que-e-a-camada-de-persistencia-no-mvc.md) — Arquitetura em camadas e MVC, 24%
+  - fullcycle4: [O que é a Camada de Negócios no MVC](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m04-camada-de-negocios-implementando-a/f415-m04-a01-o-que-e-a-camada-de-negocios-no-mvc.md) — Arquitetura em camadas e MVC, 22%
+- [Configurando entidades](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m05-banco-de-dados-e-repositories/f333-m05-a03-configurando-entidades.md)
+  - fullcycle4: [Fk Foreign Key](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a06-fk-foreign-key.md) — MySQL, 25%
+  - fullcycle4: [Pk Primary Key](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a05-pk-primary-key.md) — MySQL, 25%
+- [Implementando vídeo repository](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m05-banco-de-dados-e-repositories/f333-m05-a04-implementando-video-repository.md)
+  - fullcycle4: [Desacoplando repositórios com interface](../cursos/fullcycle4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a03-desacoplando-repositorios-com-interface.md) — TDD - Test Driven Development, 29%
+- [Criando e testando jobepository](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m05-banco-de-dados-e-repositories/f333-m05-a06-criando-e-testando-jobepository.md)
+  - fullcycle: [Trabalhando de forma assíncrona](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a07-trabalhando-de-forma-assincrona.md) — Arquitetura na Era da IA, 24%
+- [Introdução ao upload manager](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m07-upload-manager/f333-m07-a01-introducao-ao-upload-manager.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 45%
+- [Fazendo upload de 1 objeto](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m07-upload-manager/f333-m07-a02-fazendo-upload-de-1-objeto.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 33%
+- [Implementando gerenciador de workers](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m07-upload-manager/f333-m07-a04-implementando-gerenciador-de-workers.md)
+  - fullcycle4: [Control Plane e Workers](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a04-control-plane-e-workers.md) — Kubernetes, 23%
+- [Implementando worker de upload](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m07-upload-manager/f333-m07-a05-implementando-worker-de-upload.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 32%
+- [Testando upload](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m07-upload-manager/f333-m07-a06-testando-upload.md)
+  - fullcycle4: [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md) — SOLID na prática - Princípios e aplicações em design de software, 43%
+- [Introduzindo RabbitMQ no projeto](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m08-job-management/f333-m08-a02-introduzindo-rabbitmq-no-projeto.md)
+  - fullcycle4: [Dead Letter Exchange - Primeiro exemplo](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a06-dead-letter-exchange-primeiro-exemplo.md) — RabbitMQ, 37%
+  - fullcycle4: [Dead Letter Exchange - Fila de retry vs fila de error](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a07-dead-letter-exchange-fila-de-retry-vs-fila-de.md) — RabbitMQ, 36%
+  - fullcycle4: [Dead Letter Exchange - Teoria](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a05-dead-letter-exchange-teoria.md) — RabbitMQ, 36%
+- [Finalizando a notificação do jobmanager](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m08-job-management/f333-m08-a07-finalizando-a-notificacao-do-jobmanager.md)
+  - fullcycle4: [Dead Letter Exchange - Primeiro exemplo](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a06-dead-letter-exchange-primeiro-exemplo.md) — RabbitMQ, 28%
+  - fullcycle4: [Dead Letter Exchange - Fila de retry vs fila de error](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a07-dead-letter-exchange-fila-de-retry-vs-fila-de.md) — RabbitMQ, 24%
+  - fullcycle4: [Dead Letter Exchange - Teoria](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a05-dead-letter-exchange-teoria.md) — RabbitMQ, 23%
+- [Criando inicialização do sistema](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m08-job-management/f333-m08-a08-criando-inicializacao-do-sistema.md)
+  - fullcycle4: [Primeiro exemplo de conexão com RabbitMQ](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a06-primeiro-exemplo-de-conexao-com-rabbitmq.md) — RabbitMQ, 24%
+- [Sistema em funcionamento](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m09-sistema-em-execucao/f333-m09-a01-sistema-em-funcionamento.md)
+  - fullcycle4: [Dead Letter Exchange - Primeiro exemplo](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a06-dead-letter-exchange-primeiro-exemplo.md) — RabbitMQ, 46%
+  - fullcycle4: [Dead Letter Exchange - Fila de retry vs fila de error](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a07-dead-letter-exchange-fila-de-retry-vs-fila-de.md) — RabbitMQ, 39%
+  - fullcycle4: [Expiration e Dead Letter Exchange](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a08-expiration-e-dead-letter-exchange.md) — RabbitMQ, 34%
+- [Verificando dead letter exchange](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m09-sistema-em-execucao/f333-m09-a02-verificando-dead-letter-exchange.md)
+  - fullcycle4: [Dead Letter Exchange - Primeiro exemplo](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a06-dead-letter-exchange-primeiro-exemplo.md) — RabbitMQ, 63%
+  - fullcycle4: [Dead Letter Exchange - Teoria](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a05-dead-letter-exchange-teoria.md) — RabbitMQ, 59%
+  - fullcycle4: [Expiration e Dead Letter Exchange](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a08-expiration-e-dead-letter-exchange.md) — RabbitMQ, 55%
+- [Resolvendo race conditions](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m09-sistema-em-execucao/f333-m09-a03-resolvendo-race-conditions.md)
+  - fullcycle4: [Identificando race conditions](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m04-lock-pessimista-e-otimista/f420-m04-a02-identificando-race-conditions.md) — DDD e Arquitetura baseda em eventos, 32%
+  - fullcycle4: [Lock pessimista vs lock otimista](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m04-lock-pessimista-e-otimista/f420-m04-a04-lock-pessimista-vs-lock-otimista.md) — DDD e Arquitetura baseda em eventos, 20%
+
+## Microsserviço: API do Catálogo com Java ( Back-end )
+
+- [Mais detalhes do microservice catalogo de videos](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m01-apresencao-e-configuracao-do-ambiente/f334-m01-a03-mais-detalhes-do-microservice-catalogo-de-videos.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 31%
+  - fullcycle4: [Subdomínio do Catálogo](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a02-subdominio-do-catalogo.md) — Decomposição de monolíticos para microsserviços, 25%
+  - fullcycle4: [Camada de Aplicação - Catálogo](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a06-camada-de-aplicacao-catalogo.md) — Decomposição de monolíticos para microsserviços, 24%
+- [O ambiente de desenvolvimento](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m01-apresencao-e-configuracao-do-ambiente/f334-m01-a04-o-ambiente-de-desenvolvimento.md)
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 27%
+  - fullcycle4: [Instalando Docker no Linux](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a11-instalando-docker-no-linux.md) — Docker na prática, 27%
+  - fullcycle4: [Instalação do Docker e Docker Desktop](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a07-instalacao-do-docker-e-docker-desktop.md) — Docker na prática, 26%
+- [Boas-vindas ao módulo de api graphql de categoria](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a01-boas-vindas-ao-modulo-de-api-graphql-de-categoria.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 70%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 49%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 48%
+- [Conceitos básicos do graphql](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a02-conceitos-basicos-do-graphql.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 53%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 40%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 38%
+- [Incluindo a biblioteca do graphql no projeto](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a03-incluindo-a-biblioteca-do-graphql-no-projeto.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 73%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 50%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 50%
+- [Criando o schema do graphql e o category gateway em memória](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a04-criando-o-schema-do-graphql-e-o-category-gateway.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 60%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 41%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 40%
+- [Configuração de testes integrados do graphql](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a05-configuracao-de-testes-integrados-do-graphql.md)
+  - fullcycle4: [Configuração de ambiente do capítulo para manipular os plugins](../cursos/fullcycle4/f418-rabbitmq/m09-plugins/f418-m09-a04-configuracao-de-ambiente-do-capitulo-para.md) — RabbitMQ, 24%
+- [Testes integrados da query de categoria](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a06-testes-integrados-da-query-de-categoria.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 44%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 35%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 31%
+- [Implementando a query de categoria](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a07-implementando-a-query-de-categoria.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 33%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 22%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 22%
+- [Polimento dos testes e das configurações](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a08-polimento-dos-testes-e-das-configuracoes.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 27%
+- [Rodando elasticsearch com docker](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a02-rodando-elasticsearch-com-docker.md)
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 43%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 43%
+  - fullcycle4: [Docker](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a06-docker.md) — Containers Deep Dive, 41%
+- [Atualizando para spring boot 3.1.1 e adicionando testcontainers](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a07-atualizando-para-spring-boot-3-1-1-e-adicionando.md)
+  - fullcycle4: [Testcontainers Desktop com Dood](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a05-testcontainers-desktop-com-dood.md) — Testcontainers, 39%
+  - fullcycle4: [Testcontainers Cloud](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a06-testcontainers-cloud.md) — Testcontainers, 34%
+  - fullcycle4: [Fundamentos do Testcontainers](../cursos/fullcycle4/f412-testcontainers/m02-introducao/f412-m02-a02-fundamentos-do-testcontainers.md) — Testcontainers, 31%
+- [Configuração de testes integrados do elasticsearch com testcontainers](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a08-configuracao-de-testes-integrados-do.md)
+  - fullcycle4: [Testcontainers Desktop com Dood](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a05-testcontainers-desktop-com-dood.md) — Testcontainers, 39%
+  - fullcycle4: [Testcontainers Cloud](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a06-testcontainers-cloud.md) — Testcontainers, 33%
+  - fullcycle4: [Bem-vindo ao curso de Testcontainers](../cursos/fullcycle4/f412-testcontainers/m02-introducao/f412-m02-a01-bem-vindo-ao-curso-de-testcontainers.md) — Testcontainers, 30%
+- [Testes integrados do método delete do gateway de categoria](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m07-gateway-de-categoria/f334-m07-a06-testes-integrados-do-metodo-delete-do-gateway-de.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 26%
+- [Recapitulando os detalhes de implementação do gateway](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m07-gateway-de-categoria/f334-m07-a12-recapitulando-os-detalhes-de-implementacao-do.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 26%
+- [Boas-vindas ao módulo de change data capture com kafka connect](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m08-cdc-com-kakfa-connect/f334-m08-a01-boas-vindas-ao-modulo-de-change-data-capture-com.md)
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 35%
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 31%
+  - fullcycle4: [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 22%
+- [Conceitos básicos do kafka](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m08-cdc-com-kakfa-connect/f334-m08-a02-conceitos-basicos-do-kafka.md)
+  - fullcycle4: [Principais conceitos](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a01-principais-conceitos.md) — Apache Kafka, 44%
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 42%
+  - fullcycle4: [Replicação](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a07-replicacao.md) — Apache Kafka, 39%
+- [Rodando kafka com docker](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m08-cdc-com-kakfa-connect/f334-m08-a03-rodando-kafka-com-docker.md)
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 58%
+  - fullcycle4: [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md) — Docker na prática, 35%
+  - fullcycle4: [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md) — Docker para produção, 34%
+- [Conceitos básicos do kafka connect](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m08-cdc-com-kakfa-connect/f334-m08-a04-conceitos-basicos-do-kafka-connect.md)
+  - fullcycle4: [Tipos de Conectores](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a02-tipos-de-conectores.md) — Apache Kafka, 41%
+  - fullcycle4: [Preparando o ambiente de desenvolvimento](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a03-preparando-o-ambiente-de-desenvolvimento.md) — Apache Kafka, 36%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a01-introducao.md) — Apache Kafka, 34%
+- [Rodando kafka connect com docker](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m08-cdc-com-kakfa-connect/f334-m08-a05-rodando-kafka-connect-com-docker.md)
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 41%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a01-introducao.md) — Apache Kafka, 32%
+  - fullcycle4: [Preparando o ambiente de desenvolvimento](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a03-preparando-o-ambiente-de-desenvolvimento.md) — Apache Kafka, 30%
+- [Configuração manual do debezium com kafka connect](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m08-cdc-com-kakfa-connect/f334-m08-a06-configuracao-manual-do-debezium-com-kafka-connect.md)
+  - fullcycle4: [Preparando o ambiente de desenvolvimento](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a03-preparando-o-ambiente-de-desenvolvimento.md) — Apache Kafka, 37%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 33%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a01-introducao.md) — Apache Kafka, 26%
+- [Incluindo a biblioteca do kafka no projeto](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m09-kafka-listener-do-cdc-de-categoria/f334-m09-a02-incluindo-a-biblioteca-do-kafka-no-projeto.md)
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 42%
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 42%
+  - fullcycle4: [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 29%
+- [Conectando a aplicação para consumir do kafka](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m09-kafka-listener-do-cdc-de-categoria/f334-m09-a03-conectando-a-aplicacao-para-consumir-do-kafka.md)
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 36%
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 28%
+  - fullcycle4: [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 23%
+- [Configuração de testes integrados com embedded kafka](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m09-kafka-listener-do-cdc-de-categoria/f334-m09-a04-configuracao-de-testes-integrados-com-embedded.md)
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 32%
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 26%
+  - fullcycle4: [JSON Hal](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m07-level-3-hypermedia-controls/f406-m07-a03-json-hal.md) — REST e Níveis de Maturidade na prática, 23%
+- [Subindo os containers do kafka connect](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m09-kafka-listener-do-cdc-de-categoria/f334-m09-a05-subindo-os-containers-do-kafka-connect.md)
+  - fullcycle4: [Preparando o ambiente de desenvolvimento](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a03-preparando-o-ambiente-de-desenvolvimento.md) — Apache Kafka, 29%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 27%
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 23%
+- [Compreendendo a biblioteca spring kafka](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m09-kafka-listener-do-cdc-de-categoria/f334-m09-a06-compreendendo-a-biblioteca-spring-kafka.md)
+  - fullcycle4: [Partições](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a04-particoes.md) — Apache Kafka, 32%
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 29%
+  - fullcycle4: [Principais conceitos](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a01-principais-conceitos.md) — Apache Kafka, 28%
+- [TDD e implementação do caso de uso de delete de cast member](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m11-agregado-cast-member/f334-m11-a06-tdd-e-implementacao-do-caso-de-uso-de-delete-de.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 21%
+- [Implementando a mutation de salvar genre](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m16-api-graphql-de-genre/f334-m16-a05-implementando-a-mutation-de-salvar-genre.md)
+  - fullcycle4: [ARG vs ENV](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a03-arg-vs-env.md) — Docker na prática, 24%
+- [Testes de regressão manuais](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m17-gateway-de-genre/f334-m17-a10-testes-de-regressao-manuais.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 46%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 32%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 31%
+- [Configurando os beans dos usecases de video](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m19-agregado-video/f334-m19-a08-configurando-os-beans-dos-usecases-de-video.md)
+  - fullcycle4: [Revisando os demais use cases](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a06-revisando-os-demais-use-cases.md) — DDD e Arquitetura baseda em eventos, 29%
+- [Criando o schema do graphql e o video gateway em memória](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m20-api-graphql-de-video/f334-m20-a01-criando-o-schema-do-graphql-e-o-video-gateway-em.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 52%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 36%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 35%
+- [TDD e implementação do método delete do gateway de video](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m21-gateway-de-video/f334-m21-a05-tdd-e-implementacao-do-metodo-delete-do-gateway.md)
+  - fullcycle4: [Verbo DELETE](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md) — REST e Níveis de Maturidade na prática, 22%
+- [Aplicando padrão builder para construção de query dinâmica](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m21-gateway-de-video/f334-m21-a09-aplicando-padrao-builder-para-construcao-de-query.md)
+  - fullcycle4: [Builder](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a08-builder.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 37%
+  - fullcycle4: [Builder sem director na prática](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a10-builder-sem-director-na-pratica.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 26%
+  - fullcycle4: [Builder na prática](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a05-builder-na-pratica.md) — Docker para produção, 23%
+- [Implementando o getbyid do rest client de video](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m22-rest-client-de-video/f334-m22-a01-implementando-o-getbyid-do-rest-client-de-video.md)
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 25%
+  - fullcycle4: [O que é REST e quais são seus princípios](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a03-o-que-e-rest-e-quais-sao-seus-principios.md) — REST e Níveis de Maturidade na prática, 23%
+  - fullcycle4: [Primeiro exemplo com Cache-Control](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a04-primeiro-exemplo-com-cache-control.md) — REST e Níveis de Maturidade na prática, 21%
+- [Testes integrados do getbyid do rest client de video](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m22-rest-client-de-video/f334-m22-a02-testes-integrados-do-getbyid-do-rest-client-de.md)
+  - fullcycle4: [Circuit Breaker na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a05-circuit-breaker-na-pratica.md) — Design de API's, 22%
+- [Revisando o workflow de CI/CD](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a01-revisando-o-workflow-de-ci-cd.md)
+  - unipds: [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a02-eficiencia-extrema-no-ciclo-de-entrega-pt-2.md) — Ferramentas de IA para DevOps, 35%
+  - fullcycle4: [Benefícios](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a02-beneficios.md) — Pipelines, GitOps e ArgoCD, 27%
+  - fullcycle: [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a01-introducao.md) — DevOps e SRE com IA, 25%
+- [Criando um repositório do dockerhub e secrets no github actions](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a02-criando-um-repositorio-do-dockerhub-e-secrets-no.md)
+  - fullcycle4: [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 45%
+  - fullcycle4: [Secrets](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a01-secrets.md) — Pipelines, GitOps e ArgoCD, 34%
+  - fullcycle4: [Integração contínua](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a07-integracao-continua.md) — Testcontainers, 28%
+- [Habilitando a camada de segurança no microserviço](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m25-keycloack-auth/f334-m25-a01-habilitando-a-camada-de-seguranca-no-microservico.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 30%
+  - fullcycle4: [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 23%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 20%
+- [Suporte ao security nos testes](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m25-keycloack-auth/f334-m25-a02-suporte-ao-security-nos-testes.md)
+  - fullcycle4: [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 28%
+
+## Microsserviço: Assinaturas com Java (Back-end)
+
+- [Boas vindas ao módulo](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m01-apresentacao-e-configuracao-de-ambiente/f335-m01-a01-boas-vindas-ao-modulo.md)
+  - fullcycle4: [Introdução aos fundamentos da Clean Architecture](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a01-introducao-aos-fundamentos-da-clean-architecture.md) — Arquitetura Hexagonal e Clean Architecture, 29%
+  - fullcycle4: [Introdução e pré-requisitos](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a01-introducao-e-pre-requisitos.md) — Decomposição de monolíticos para microsserviços, 25%
+  - fullcycle4: [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md) — Arquitetura Hexagonal e Clean Architecture, 21%
+- [Configurando o workflow de CI/CD](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m02-scaffolding-do-projeto/f335-m02-a02-configurando-o-workflow-de-ci-cd.md)
+  - fullcycle4: [Demo CI Docker](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md) — Pipelines, GitOps e ArgoCD, 30%
+  - fullcycle4: [Primeira definição do Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a04-primeira-definicao-do-github-actions.md) — Docker para produção, 27%
+  - fullcycle4: [Dockerhub](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a04-dockerhub.md) — Pipelines, GitOps e ArgoCD, 25%
+- [Revisitando conceitos do DDD](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m03-agregado-account/f335-m03-a01-revisitando-conceitos-do-ddd.md)
+  - fullcycle4: [Domain-Driven Design (DDD) em APIs](../cursos/fullcycle4/f409-design-de-api-s/m05-topicos-sobre-design-de-api/f409-m05-a03-domain-driven-design-ddd-em-apis.md) — Design de API's, 24%
+  - fullcycle4: [Recapitulando DDD](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m02-eventos-de-dominio/f420-m02-a01-recapitulando-ddd.md) — DDD e Arquitetura baseda em eventos, 22%
+  - fullcycle4: [Preparando o domínio para aplicar event sourcing](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a04-preparando-o-dominio-para-aplicar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 21%
+- [Criando a entidade account e seus value objects](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m03-agregado-account/f335-m03-a03-criando-a-entidade-account-e-seus-value-objects.md)
+  - fullcycle4: [Do Caos à Organização Reescrevendo o controller](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a03-do-caos-a-organizacao-reescrevendo-o-controller.md) — Arquitetura em camadas e MVC, 20%
+- [Criando eventos de domínio](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m03-agregado-account/f335-m03-a06-criando-eventos-de-dominio.md)
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 28%
+  - fullcycle4: [Restaurando agregados a partir dos eventos](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a07-restaurando-agregados-a-partir-dos-eventos.md) — DDD e Arquitetura baseda em eventos, 24%
+  - fullcycle4: [Preparando o domínio para aplicar event sourcing](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a04-preparando-o-dominio-para-aplicar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 24%
+- [Testes e implementação do comando cancel](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m05-agregado-subscription/f335-m05-a07-testes-e-implementacao-do-comando-cancel.md)
+  - fullcycle4: [Finalizando teste de cancelamento de reserva](../cursos/fullcycle4/f410-tdd-test-driven-development/m06-testes-end-to-end/f410-m06-a04-finalizando-teste-de-cancelamento-de-reserva.md) — TDD - Test Driven Development, 21%
+- [Criando a entidade payment e seus value objects](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m06-agregado-payment/f335-m06-a01-criando-a-entidade-payment-e-seus-value-objects.md)
+  - fullcycle4: [Refatorando formas de pagamento](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m06-isp/f413-m06-a03-refatorando-formas-de-pagamento.md) — SOLID na prática - Princípios e aplicações em design de software, 35%
+  - fullcycle4: [Finalizando checkout e considerações](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a14-finalizando-checkout-e-consideracoes.md) — SOLID na prática - Princípios e aplicações em design de software, 27%
+  - fullcycle4: [Builder sem director na prática](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a10-builder-sem-director-na-pratica.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 26%
+- [Criando a entidade user](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m07-agregado-user-idp/f335-m07-a01-criando-a-entidade-user.md)
+  - fullcycle4: [Cobrindo entidade User](../cursos/fullcycle4/f410-tdd-test-driven-development/m03-implementando-o-sistema-de-reserva/f410-m03-a07-cobrindo-entidade-user.md) — TDD - Test Driven Development, 27%
+  - fullcycle4: [Finalizando testes de User](../cursos/fullcycle4/f410-tdd-test-driven-development/m05-testando-repositorio/f410-m05-a04-finalizando-testes-de-user.md) — TDD - Test Driven Development, 22%
+- [Implementação e testes do caso de uso de criar plan](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m09-usecases-plan/f335-m09-a01-implementacao-e-testes-do-caso-de-uso-de-criar.md)
+  - unipds: [DEFININDO O PADRÃO PLAN-AND-EXECUTE PARA O AGENTE](../cursos/unipds/d04-criacao-de-agentes-autonomos/m02/d04-m02-a05-definindo-o-padrao-plan-and-execute-para-o-agente.md) — Criação de Agentes Autônomos, 20%
+- [TDD e implementação do endpoint de criar plan](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m12-rest-api-plan/f335-m12-a01-tdd-e-implementacao-do-endpoint-de-criar-plan.md)
+  - unipds: [DEFININDO O PADRÃO PLAN-AND-EXECUTE PARA O AGENTE](../cursos/unipds/d04-criacao-de-agentes-autonomos/m02/d04-m02-a05-definindo-o-padrao-plan-and-execute-para-o-agente.md) — Criação de Agentes Autônomos, 20%
+- [TDD e implementação do endpoint de modificar plan](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m12-rest-api-plan/f335-m12-a02-tdd-e-implementacao-do-endpoint-de-modificar-plan.md)
+  - unipds: [DEFININDO O PADRÃO PLAN-AND-EXECUTE PARA O AGENTE](../cursos/unipds/d04-criacao-de-agentes-autonomos/m02/d04-m02-a05-definindo-o-padrao-plan-and-execute-para-o-agente.md) — Criação de Agentes Autônomos, 21%
+- [TDD e implementação do endpoint de criar subscription](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m13-rest-api-subscription/f335-m13-a01-tdd-e-implementacao-do-endpoint-de-criar.md)
+  - fullcycle: [Login](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a05-login.md) — Nivelamento: Claude Code, 25%
+- [TDD e implementação do endpoint de cancelar subscription](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m13-rest-api-subscription/f335-m13-a03-tdd-e-implementacao-do-endpoint-de-cancelar.md)
+  - fullcycle: [Login](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a05-login.md) — Nivelamento: Claude Code, 22%
+- [Persistindo os eventos de account](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m14-gateway-account/f335-m14-a05-persistindo-os-eventos-de-account.md)
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 23%
+- [Explicando o transaction outbox pattern implementado](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m14-gateway-account/f335-m14-a06-explicando-o-transaction-outbox-pattern.md)
+  - fullcycle4: [Implementando o padrão Outbox](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a16-implementando-o-padrao-outbox.md) — DDD e Arquitetura baseda em eventos, 40%
+  - fullcycle4: [Entendendo o padrão Outbox](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a15-entendendo-o-padrao-outbox.md) — DDD e Arquitetura baseda em eventos, 38%
+  - fullcycle4: [Caixa de saida transacional](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m02-estruturando-um-monolito-modular/f421-m02-a13-caixa-de-saida-transacional.md) — Criação de monolitos modulares, 22%
+- [Corrigindo problema de coluna json no mysql e h2](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m17-ajustes-gerais/f335-m17-a02-corrigindo-problema-de-coluna-json-no-mysql-e-h2.md)
+  - fullcycle4: [Boas Vindas ao Curso de Mysql](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a01-boas-vindas-ao-curso-de-mysql.md) — MySQL, 36%
+  - fullcycle4: [Instalando o Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a01-instalando-o-mysql.md) — MySQL, 34%
+  - fullcycle4: [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md) — MySQL, 33%
+- [Job de refresh client authentication](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m19-client-authentication-job/f335-m19-a01-job-de-refresh-client-authentication.md)
+  - fullcycle: [Quando transformar IA em processamento assíncrono](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a04-quando-transformar-ia-em-processamento-assincrono.md) — Arquitetura na Era da IA, 32%
+  - fullcycle: [Trabalhando de forma assíncrona](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a07-trabalhando-de-forma-assincrona.md) — Arquitetura na Era da IA, 29%
+- [Configurando o kafka connect](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m20-cdc-event-processor/f335-m20-a01-configurando-o-kafka-connect.md)
+  - fullcycle4: [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md) — Apache Kafka, 27%
+  - fullcycle4: [Introdução](../cursos/fullcycle4/f419-apache-kafka/m07-kafka-connect/f419-m07-a01-introducao.md) — Apache Kafka, 27%
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 23%
+- [Implementando kafka listener](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m20-cdc-event-processor/f335-m20-a02-implementando-kafka-listener.md)
+  - fullcycle4: [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md) — Apache Kafka, 21%
+- [Testes e implementação do event mediator](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m20-cdc-event-processor/f335-m20-a03-testes-e-implementacao-do-event-mediator.md)
+  - fullcycle4: [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md) — DDD e Arquitetura baseda em eventos, 28%
+  - fullcycle4: [Preparando o domínio para aplicar event sourcing](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a04-preparando-o-dominio-para-aplicar-event-sourcing.md) — DDD e Arquitetura baseda em eventos, 28%
+  - fullcycle4: [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md) — DDD e Arquitetura baseda em eventos, 27%
+- [Testes e implementação do observer de domainevents](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m20-cdc-event-processor/f335-m20-a04-testes-e-implementacao-do-observer-de-domainevents.md)
+  - fullcycle4: [Observer](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m02-estruturando-um-monolito-modular/f421-m02-a15-observer.md) — Criação de monolitos modulares, 43%

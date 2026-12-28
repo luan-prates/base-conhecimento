@@ -1,0 +1,558 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.740
+Olá, sejam bem-vindos a mais uma aula e na aula de hoje eu vou ensinar pra vocês a como
+
+2
+00:00:04.740 --> 00:00:09.900
+configurar o Hikari, que é o gerenciador do pool de conexões do nosso
+
+3
+00:00:09.900 --> 00:00:14.300
+banco de dados, conexões para com o nosso banco de dados e como
+
+4
+00:00:14.300 --> 00:00:20.940
+configurar o Hibernate junto do Hikari para que eles operem em alta
+
+5
+00:00:20.940 --> 00:00:25.020
+performance, em um ambiente de microserviço muito concorrido.
+
+6
+00:00:25.020 --> 00:00:30.100
+Então, vamos lá, a gente vai mexer só na application.yml, que é o arquivo de
+
+7
+00:00:30.100 --> 00:00:34.460
+configurações, como eu falei pra vocês, vou até colar o salmão no lateral para a gente
+
+8
+00:00:34.460 --> 00:00:44.660
+focar aqui no arquivo. Eu vou colar aqui uns caras que eu já tenho aqui, salvo
+
+9
+00:00:44.660 --> 00:00:50.260
+para facilitar, que são esses aqui, a gente vai colar embaixo aqui do password,
+
+10
+00:00:50.260 --> 00:00:59.060
+tá dentro de DataSearch mesmo. Colei e o JPA tem que voltar 1. O JPA fica fora, ele
+
+11
+00:00:59.060 --> 00:01:05.940
+fica em paralelo ao DataSearch aqui. Ok, então o que é isso que eu colei aqui?
+
+12
+00:01:05.940 --> 00:01:11.100
+Vamos explicar um por um, começando aqui. Então, lembra que eu falei pra vocês que
+
+13
+00:01:11.100 --> 00:01:16.180
+o cara responsável por gerenciar o pool de conexões é o Hikari, que ele é o
+
+14
+00:01:16.180 --> 00:01:21.740
+cara mais eficiente, o gerenciador de pool mais eficiente que temos hoje, e por
+
+15
+00:01:21.740 --> 00:01:25.180
+padrão o Spring já vem com ele, antigamente não vinha, agora por padrão
+
+16
+00:01:25.180 --> 00:01:30.300
+sempre vem depois do Spring Boot 2.0, se eu não me engano, e a gente vai configurar
+
+17
+00:01:30.300 --> 00:01:33.660
+algumas coisinhas nele, para que ele opere na máxima performance, com a
+
+18
+00:01:33.660 --> 00:01:37.020
+configuração correta. Então, a primeira configuração é
+
+19
+00:01:37.020 --> 00:01:44.140
+auto-commit. A gente está falando para o Hikari que ele não vai, na conexão que
+
+20
+00:01:44.140 --> 00:01:48.980
+ele for criar com o banco de dados, não vai vir com o auto-commit true, a gente vai
+
+21
+00:01:48.980 --> 00:01:54.780
+gerenciar o commit e o rollback manualmente, e na verdade não somos nós,
+
+22
+00:01:54.780 --> 00:01:59.940
+o Spring junto do Hybrid que vão gerenciá-los, ok? Então, a gente tem que
+
+23
+00:01:59.940 --> 00:02:04.820
+deixar ele como falso. ConnectionTimeout, esse cara é muito
+
+24
+00:02:04.820 --> 00:02:10.980
+importante, tá? Esse cara é o tempo, e quando você tem uma thread que quer
+
+25
+00:02:10.980 --> 00:02:15.540
+utilizar uma conexão para se comunicar com o banco, esse timeout é o tempo que
+
+26
+00:02:15.540 --> 00:02:20.260
+essa thread vai esperar até que o pool te dê uma conexão. Por quê?
+
+27
+00:02:20.260 --> 00:02:23.460
+Porque se você está em um ambiente muito concorrido, com milhares de
+
+28
+00:02:23.460 --> 00:02:26.460
+requisições em paralelo, pode ser que naquele momento que você
+
+29
+00:02:26.460 --> 00:02:30.460
+quis uma conexão, não tenha uma no pool disponível para você usar. Então, a sua
+
+30
+00:02:30.460 --> 00:02:34.500
+thread vai ter que esperar até que alguém devolva, uma outra thread devolva essa
+
+31
+00:02:34.500 --> 00:02:38.740
+conexão para o pool, para que o gerenciador te dê essa conexão. E esse
+
+32
+00:02:38.740 --> 00:02:42.540
+tempo é o tempo que configura o tempo que você vai ficar esperando, e ele é em
+
+33
+00:02:42.540 --> 00:02:48.900
+milissegundos. Então, o ideal é deixar ele baixo, por quê? Porque é melhor você
+
+34
+00:02:48.900 --> 00:02:53.140
+falhar rápido do que você ficar esperando uma falha que vai acontecer
+
+35
+00:02:53.140 --> 00:02:58.940
+eventualmente, tardia. Então, o ideal, quando trabalhamos com microserviço, é sempre
+
+36
+00:02:58.940 --> 00:03:04.180
+falhar rápido. Então, a gente espera 250 milissegundos, que é um tempo muito ok, se não
+
+37
+00:03:04.180 --> 00:03:08.500
+tiver, retorna um erro de requisição, falando que não conseguiu uma conexão
+
+38
+00:03:08.500 --> 00:03:13.420
+com o banco de dados. É claro, o ideal é a gente tratar esse erro, mas o erro vai ser esse.
+
+39
+00:03:13.420 --> 00:03:17.580
+Então, eu até deixei um comentário aqui, que o ideal é manter baixo, para que as
+
+40
+00:03:17.580 --> 00:03:20.140
+threads não fiquem presas esperando uma conexão.
+
+41
+00:03:20.140 --> 00:03:26.220
+Ok? Beleza, max lifetime, esse cara também é muito importante, por dois
+
+42
+00:03:26.220 --> 00:03:32.940
+fatores. Primeiro, que é a manutenção de uma conexão. Então, uma conexão ser
+
+43
+00:03:32.940 --> 00:03:37.540
+caída e reestabelecida, e por segurança, porque senão a conexão fica
+
+44
+00:03:37.540 --> 00:03:41.860
+aberta, e se eventualmente o servidor muda a senha, porque, sei lá, aconteceu
+
+45
+00:03:41.860 --> 00:03:47.980
+algum evento de hack, algum hack e descobriu a sua senha, então você muda a senha do servidor, você precisa também
+
+46
+00:03:47.980 --> 00:03:51.380
+modificar as conexões que estão abertas, porque elas não fecham, por padrão, elas
+
+47
+00:03:51.380 --> 00:03:56.020
+continuam abertas. Então, esse cara é importante também por isso. Então, depois de
+
+48
+00:03:56.020 --> 00:04:01.500
+10 minutos, aqui a gente setou, todas as conexões, elas não vão passar 10 minutos.
+
+49
+00:04:01.500 --> 00:04:05.940
+Quando chegar em 10 minutos, o tempo de vida dela, o pool vai dropar e recriar uma nova
+
+50
+00:04:05.940 --> 00:04:11.700
+conexão. Muito importante. Maximum pool size, tá? Essa aqui também é uma
+
+51
+00:04:11.700 --> 00:04:17.060
+configuração importantíssima e o pessoal costuma errar. Por quê? Porque isso
+
+52
+00:04:17.060 --> 00:04:23.380
+aqui é o número máximo de conexões que a gente vai ter no pool, tá? Como eu falei,
+
+53
+00:04:23.380 --> 00:04:27.020
+a gente cria um pool logo de começo para que a gente fique reutilizando durante a
+
+54
+00:04:27.020 --> 00:04:31.860
+vida da aplicação. E tem gente que erra aqui porque coloca um valor muito grande,
+
+55
+00:04:31.860 --> 00:04:40.260
+põe tipo, sei lá, 50, 100. Isso é muita coisa por aplicação, é demasiado. O ideal é ter 20 no
+
+56
+00:04:40.260 --> 00:04:46.140
+máximo, que é a quantidade de threads em paralelo que a gente vai ter utilizando as
+
+57
+00:04:46.140 --> 00:04:51.700
+conexões, tá? Por quê? Porque o quanto mais a gente colocar aqui, mais difícil vai ser
+
+58
+00:04:51.700 --> 00:04:55.300
+para o banco de dados gerenciar essas conexões e muito provavelmente a gente
+
+59
+00:04:55.300 --> 00:04:58.580
+não vai conseguir ter um throughput suficiente para utilizar todas as
+
+60
+00:04:58.580 --> 00:05:03.780
+conexões, tá? Então, é importante que você saiba que do ponto de vista do banco de
+
+61
+00:05:03.780 --> 00:05:09.100
+dados, né, do RDBMS, é difícil ele ficar mantendo, gerenciando uma conexão
+
+62
+00:05:09.100 --> 00:05:12.660
+aberta com ele mesmo. Então, o ideal é que a gente mantenha
+
+63
+00:05:12.660 --> 00:05:17.100
+abaixo e tem um post muito legal aqui, que eu deixei também o link, né, do próprio
+
+64
+00:05:17.100 --> 00:05:24.460
+Hikari falando sobre como achar o número ideal de conexões do pool, mas, pô, 20 é um
+
+65
+00:05:24.460 --> 00:05:28.260
+tamanho muito bom, tá? Inclusive, eu estou aqui no MercadoLibre para a
+
+66
+00:05:28.260 --> 00:05:34.260
+grande maioria das aplicações que recebem mais de 120 mil RPM.
+
+67
+00:05:34.260 --> 00:05:37.900
+Beleza, indo para o próximo, né, então, da mesma forma como a gente tem o máximo, a gente tem o mínimo.
+
+68
+00:05:37.900 --> 00:05:42.260
+Então, aqui é quando, por exemplo, você tem poucas requisições sendo...
+
+69
+00:05:42.260 --> 00:05:46.260
+sua aplicação não está sendo muito requisitada, então, ele pode dropar as conexões até o
+
+70
+00:05:46.260 --> 00:05:49.260
+mínimo de 10. Então, ele sai de 20 para 10 e fica
+
+71
+00:05:49.260 --> 00:05:54.260
+segurando 10. Eventualmente, quando vai chegando requisições novas, ele recria até 20.
+
+72
+00:05:54.260 --> 00:05:57.980
+E por último, mas não menos importante, o pool name, né? Esse cara aqui a gente só
+
+73
+00:05:57.980 --> 00:06:01.860
+está colocando um nome para esse pool, a gente chama ele de master, porque ele se conecta com o
+
+74
+00:06:01.860 --> 00:06:05.980
+banco master, mas poderia se conectar com o slave e a gente mudaria o nome para slave, né?
+
+75
+00:06:05.980 --> 00:06:11.980
+Isso aqui não faz tanta diferença na prática, é mais por nome de métricas, por exemplo, que vai utilizar.
+
+76
+00:06:11.980 --> 00:06:16.580
+Beleza, então, essas aqui são as configurações base do Hikari, né, do
+
+77
+00:06:16.580 --> 00:06:22.580
+gerenciador de pool de conexões com o MySQL. Agora, o que são essas outras que eu
+
+78
+00:06:22.580 --> 00:06:28.180
+coloquei aqui? Primeiro, a gente está configurando o JPA, né? Como eu falei, o Spring
+
+79
+00:06:28.180 --> 00:06:33.180
+utiliza esse cara, né, o JPA é a especificação de persistência do Java por
+
+80
+00:06:33.180 --> 00:06:36.680
+baixo dos panos, e aí aqui a gente tem algumas propriedades, como, por exemplo, o
+
+81
+00:06:36.680 --> 00:06:42.180
+open-in-view. O que é esse open-in-view? É importantíssimo que você tenha esse conhecimento.
+
+82
+00:06:42.180 --> 00:06:47.180
+Open-in-view, se eu não me engano, seria depois do Spring 2.0, que é basicamente abrir uma
+
+83
+00:06:47.180 --> 00:06:52.780
+conexão com o banco de dados, né, um escopo transacional com o banco de dados
+
+84
+00:06:52.780 --> 00:06:58.780
+desde o controller. Então, quando chega uma requisição, né, no controller, que é o que
+
+85
+00:06:58.780 --> 00:07:04.780
+antigamente o MVC, né, de view, ele já abre uma transação e tudo que você faz
+
+86
+00:07:04.780 --> 00:07:08.780
+dentro do controller é dentro da transação, da mesma transação. E por que
+
+87
+00:07:08.780 --> 00:07:14.780
+que a gente desabilita esse cara? Porque abrir uma conexão dentro do
+
+88
+00:07:14.780 --> 00:07:18.380
+controller, segurar uma conexão, principalmente para uma transação, às vezes é muito
+
+89
+00:07:18.380 --> 00:07:22.180
+custoso, né, um servidor de alta performance, a gente não quer muito isso, principalmente
+
+90
+00:07:22.180 --> 00:07:25.780
+quando envolve chamadas HTTP para outros servidores, né, para outros
+
+91
+00:07:25.780 --> 00:07:30.780
+microserviços. Então, a gente sempre desabilita esse cara por padrão.
+
+92
+00:07:30.780 --> 00:07:35.780
+Show SQL, tá? O que que é esse cara? Como o próprio nome já diz, ele vai
+
+93
+00:07:35.780 --> 00:07:40.580
+printar todas as queries feitas aqui da camada de persistência, isso aqui é
+
+94
+00:07:40.580 --> 00:07:44.580
+importante para troubleshooting, no ambiente produtivo, né, de production, a
+
+95
+00:07:44.580 --> 00:07:49.580
+gente deixa esse cara desabilitado, tá? Então, é bom apenas para isso.
+
+96
+00:07:49.580 --> 00:07:55.180
+Hibernate DDL Auto, tá? O que que é isso aqui? Esse cara é basicamente dizer para o
+
+97
+00:07:55.180 --> 00:08:01.580
+Hibernate se a gente quer que ele crie e atualize o esquema do banco de dados
+
+98
+00:08:01.580 --> 00:08:06.580
+automaticamente. Então, sim, o Hibernate tem essa feature e se a gente colocar
+
+99
+00:08:06.580 --> 00:08:11.580
+None, ele não fará nada e a gente está deixando None aqui justamente para que a
+
+100
+00:08:11.580 --> 00:08:17.580
+gente possa utilizar o Flyway para fazer isso, mas a gente poderia deixar
+
+101
+00:08:17.580 --> 00:08:23.580
+Create, daí o Hibernate vai criar uma única vez o esquema lá no banco de dados,
+
+102
+00:08:23.580 --> 00:08:27.580
+a gente pode deixar o Update para que o Hibernate, toda vez que suba a aplicação,
+
+103
+00:08:27.580 --> 00:08:32.580
+ele verifica as entidades do JPA e, se necessário, ele atualiza o esquema do
+
+104
+00:08:32.580 --> 00:08:36.580
+banco de dados e a gente até pode usar Create e Drop, mas é muito perigoso,
+
+105
+00:08:36.580 --> 00:08:40.580
+que é basicamente toda vez que a aplicação sobe, ele cria, toda vez que a
+
+106
+00:08:40.580 --> 00:08:44.580
+gente para a aplicação, ele dropa o esquema todo, tá? Então, aqui no
+
+107
+00:08:44.580 --> 00:08:50.580
+Application, a gente vai deixar como None. Outras propriedades. Essa daqui é
+
+108
+00:08:50.580 --> 00:08:53.580
+basicamente para a gente falar o dialeto do Hibernate, tá? Então, a gente está
+
+109
+00:08:53.580 --> 00:08:58.580
+falando que a gente está utilizando MySQL 5 e no DB. Esse cara, ele vai
+
+110
+00:08:58.580 --> 00:09:03.580
+printar estatísticas do Hibernate, tá? Então, a gente vai deixar como falso aqui
+
+111
+00:09:03.580 --> 00:09:07.580
+por hora, porque ele faz um log bem poluído, mas é bom para fazer
+
+112
+00:09:07.580 --> 00:09:11.580
+troubleshooting, né? Então, por isso eu quis deixar aqui para vocês saberem.
+
+113
+00:09:11.580 --> 00:09:17.580
+E esse cara aqui, Provides Disable Autocommit True, que é basicamente
+
+114
+00:09:17.580 --> 00:09:22.580
+informar para ele que o autocommit, que a gente desabilitou o autocommit
+
+115
+00:09:22.580 --> 00:09:26.580
+aqui em cima, tá? E por que isso é importante? Porque quando a gente não
+
+116
+00:09:26.580 --> 00:09:31.580
+informa para ele, toda vez que a gente tenta abrir uma nova transação, ele
+
+117
+00:09:31.580 --> 00:09:36.580
+precisa obter uma conexão do pool para saber se a conexão foi criada com o
+
+118
+00:09:36.580 --> 00:09:41.580
+autocommit falso. Dessa forma aqui, com essa propriedade, a gente está já
+
+119
+00:09:41.580 --> 00:09:46.580
+dizendo para ele, ó, assim, a gente começou todas as conexões do banco de
+
+120
+00:09:46.580 --> 00:09:50.580
+dados com o autocommit falso, né? E ele não vai precisar consumir uma
+
+121
+00:09:50.580 --> 00:09:53.580
+conexão do pool toda vez que abrir uma transação. Então, para um ambiente de
+
+122
+00:09:53.580 --> 00:09:57.580
+alta performance, isso aqui também é muito importante. Eu deixei aqui um post
+
+123
+00:09:57.580 --> 00:10:02.580
+do Vlad Mihalcea, que é um Java Champion Core Committer do Hibernate, ele
+
+124
+00:10:02.580 --> 00:10:06.580
+explica justamente o porquê que você tem que fazer essa configuração aqui, para
+
+125
+00:10:06.580 --> 00:10:11.580
+que o seu serviço performe de alta performance, ok? Então, eu vou aqui
+
+126
+00:10:11.580 --> 00:10:17.580
+executar a nossa aplicaçãozinha, beleza? Ele funcionou muito bem, até colocou o nome
+
+127
+00:10:17.580 --> 00:10:22.580
+aqui do master do pool, tá vendo? Ok, tá funcionando muito bem. E o que eu vou
+
+128
+00:10:22.580 --> 00:10:28.580
+fazer aqui é o seguinte, eu vou copiar isso aqui, só para passar para o
+
+129
+00:10:28.580 --> 00:10:34.580
+production. Por quê? Porque aqui eu quero sobrescrever esses caras aqui, ó.
+
+130
+00:10:34.580 --> 00:10:45.580
+Que é o... aqui, ó. Vamos sobrescrever esses aqui, falso. E isso aqui é sempre
+
+131
+00:10:45.580 --> 00:10:50.580
+importante sobrescrever, porque caso alguém eventualmente coloque, modifica
+
+132
+00:10:50.580 --> 00:10:53.580
+esse cara sem saber, né? Então, isso aqui é importante a gente colocar sempre
+
+133
+00:10:53.580 --> 00:10:57.580
+como DLL auto-none aqui também, né? Então, por quê? Porque no ambiente
+
+134
+00:10:57.580 --> 00:11:01.580
+produtivo eu não quero o log-query, eu também não quero o Hibernate mexendo
+
+135
+00:11:01.580 --> 00:11:04.580
+no meu esquema, tá? Então, é super importante a gente deixar aqui
+
+136
+00:11:04.580 --> 00:11:11.580
+explicitamente essa sobrescrita, combinado? Aqui no teste a gente não precisa
+
+137
+00:11:11.580 --> 00:11:14.580
+mexer em nada, e no development a gente também não precisa mexer em nada, né?
+
+138
+00:11:14.580 --> 00:11:19.580
+Eles vão herdar tudo aqui do nosso application padrão. Combinado? Espero
+
+139
+00:11:19.580 --> 00:11:23.580
+que vocês tenham gostado e vejo vocês na próxima aula.
+

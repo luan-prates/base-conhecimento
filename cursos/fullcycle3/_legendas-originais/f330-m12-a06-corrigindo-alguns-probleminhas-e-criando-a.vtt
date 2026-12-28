@@ -1,0 +1,322 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.440
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai
+
+2
+00:00:05.440 --> 00:00:11.000
+corrigir alguns pequenos problemas que a gente pega com os testes, que a
+
+3
+00:00:11.000 --> 00:00:14.560
+gente começou a subir muita coisa de persistência ali, não executamos nenhum
+
+4
+00:00:14.560 --> 00:00:18.720
+teste, não subimos a aplicação para ver se estava tudo ok, então acabou passando
+
+5
+00:00:18.720 --> 00:00:24.160
+despercebido e vamos corrigi-los agora. Então, o primeiro ajuste é o seguinte, a gente
+
+6
+00:00:24.160 --> 00:00:29.040
+tem que entrar aqui no General Category ID, e esse cara por ser um ID composto
+
+7
+00:00:29.040 --> 00:00:34.720
+com Embedable, ele precisa implementar Serializable, que é uma interface
+
+8
+00:00:34.720 --> 00:00:40.920
+aqui do Java, muito comum para a gente indicar que uma classe ela pode ser
+
+9
+00:00:40.920 --> 00:00:45.600
+serializada e deserializada, que é basicamente converter essa classe para
+
+10
+00:00:45.600 --> 00:00:51.320
+algum formato que pode ser transferido pela rede e retornado. Então, quando a
+
+11
+00:00:51.320 --> 00:00:57.520
+gente trabalha com ID composto e Embedable, essa entidade, esse ID, ele
+
+12
+00:00:57.520 --> 00:01:02.800
+precisa implementar Serializable, tá? Importante. Uma outra coisa que passou
+
+13
+00:01:02.800 --> 00:01:09.280
+despercebido é que no nosso General JPA Entity faltou o ID aqui, né? A gente precisa
+
+14
+00:01:09.280 --> 00:01:14.320
+o arroba ID para indicar para o JPA que este atributo é o ID principal da minha
+
+15
+00:01:14.320 --> 00:01:17.680
+entidade. Uma outra coisa que a gente tem que
+
+16
+00:01:17.680 --> 00:01:22.160
+consertar aqui, que é, na verdade não é impertinente as coisas que a gente já fez,
+
+17
+00:01:22.160 --> 00:01:28.160
+mas sim ao esquema que a gente criou aqui de interface para rodar os testes, é
+
+18
+00:01:28.160 --> 00:01:33.160
+que esse teste, a forma como ele está hoje, o ComponentScan, ele só
+
+19
+00:01:33.160 --> 00:01:39.320
+escaneia com base no package da classe teste que a gente está executando. Para
+
+20
+00:01:39.320 --> 00:01:44.800
+ele escanear toda a aplicação, para a gente encontrar de fato, né, todos os MySQL
+
+21
+00:01:44.800 --> 00:01:50.480
+Gates e injetar, eu preciso colocar o path correto, que é o path raiz, né? Então,
+
+22
+00:01:50.480 --> 00:01:55.760
+aqui no BasePackages, eu vou colocar esse path raiz aqui e agora sim ele vai
+
+23
+00:01:55.760 --> 00:02:02.920
+escanear esse path raiz e todos os packages subsequentes para, com o que
+
+24
+00:02:02.920 --> 00:02:08.280
+tiver o prefixo MySQLGate no nome da classe, injetar na nossa classe e marcar
+
+25
+00:02:08.280 --> 00:02:14.040
+como um bin do Spring. E por último, a última correção é o seguinte, a gente vai
+
+26
+00:02:14.040 --> 00:02:19.880
+mexer aqui no MySQLCleanup, tá? Como a gente agora adicionou relacionamento
+
+27
+00:02:19.880 --> 00:02:24.560
+entre mais de uma entidade, a gente não vai conseguir fazer o cleanup dos
+
+28
+00:02:24.560 --> 00:02:30.640
+repositórios genérico assim, tá? A gente vai precisar fazer na ordem correta, que é
+
+29
+00:02:30.640 --> 00:02:36.120
+basicamente na ordem que temos os relacionamentos. Então, o que que eu vou
+
+30
+00:02:36.120 --> 00:02:40.760
+fazer primeiro? Ao invés de a gente pegar todo o contexto e pegar todos os
+
+31
+00:02:40.760 --> 00:02:46.280
+crudes repositórios de maneira genérica, eu vou colocar esse cara por uma variável,
+
+32
+00:02:47.280 --> 00:02:58.280
+ApplicationContext, FinalVarContext, AContext, ou AppContext, né? Também é mais simples,
+
+33
+00:02:58.280 --> 00:03:03.360
+AppContext. Do AppContext, a gente vai começar a pegar os outros
+
+34
+00:03:03.360 --> 00:03:10.520
+repositórios para fazer, para aí sim, fazer o cleanup, né? Então, basicamente, a gente
+
+35
+00:03:10.520 --> 00:03:17.600
+vai passar para esse cara uma ListOf, e a gente vai passar, em ordem, os
+
+36
+00:03:17.600 --> 00:03:25.520
+repositórios, né? Então, quais são eles? Primeiro é o CategoryRepository.Class
+
+37
+00:03:25.520 --> 00:03:35.520
+e depois a gente vai passar o GenreRepository.Class. Perfeito.
+
+38
+00:03:35.520 --> 00:03:43.520
+Mentira, primeiro é o Genre, né? Depois é o Category. Show de bola. E depois disso a gente
+
+39
+00:03:43.520 --> 00:03:50.520
+ainda vai fazer o seguinte, a gente vai pegar um outro Bean, que é o TestEntityManager.Class
+
+40
+00:03:50.520 --> 00:03:58.520
+FinalVarEM, e a gente vai usar o EM para fazer o flush e depois fazer um
+
+41
+00:03:58.520 --> 00:04:04.520
+clear, né? Para garantir que... é basicamente o seguinte, né? Todas as queries que a
+
+42
+00:04:04.520 --> 00:04:09.520
+gente faz, né? Através do repository, vai para o Hibernate e o Hibernate, ele meio que
+
+43
+00:04:09.520 --> 00:04:14.520
+acumula esses caras para depois executar junto, como se fosse uma operação em batch,
+
+44
+00:04:14.520 --> 00:04:18.520
+né? Por conta de performance. E o que a gente está fazendo aqui é basicamente a gente
+
+45
+00:04:18.520 --> 00:04:23.520
+está chamando o cleanup para todos os repositórios, né? Nessa ordem. Então, primeiro
+
+46
+00:04:23.520 --> 00:04:28.520
+vai fazer o cleanup no Genre, depois vai fazer o cleanup no Category, e aí isso aqui vai
+
+47
+00:04:28.520 --> 00:04:33.520
+gerar as queries e statements. A gente vai executar o flush, ou seja, a gente vai falar
+
+48
+00:04:33.520 --> 00:04:38.520
+para o EntityManager, que é o cara mais raiz que tem, executar todas as queries que ele tem
+
+49
+00:04:38.520 --> 00:04:42.520
+pendente e depois limpar o EntityManager para que a gente possa ir para o próximo teste com
+
+50
+00:04:42.520 --> 00:04:50.520
+tudo limpo. Bacana? Show de bola. Então, daqui é isso. Agora é o seguinte, né?
+
+51
+00:04:50.520 --> 00:04:54.520
+Agora vamos criar o nosso classe de teste para ver se está tudo funcionando mesmo.
+
+52
+00:04:54.520 --> 00:05:00.520
+Então, vamos criar aqui dentro de... com o CycleAdminCategoryInfrastructure, o package
+
+53
+00:05:00.520 --> 00:05:12.520
+de novo de Genre, e aqui a gente vai criar o nosso GatewayTest, né? Então, GenreMySQLGatewayTest.
+
+54
+00:05:12.520 --> 00:05:19.520
+Esse cara, ele estende de MySQLGatewayTest, ele tem aqui algumas dependências, né?
+
+55
+00:05:19.520 --> 00:05:24.520
+Então, a primeira delas é o CategoryMySQLGateway, tá? Por que que tem essa dependência?
+
+56
+00:05:24.520 --> 00:05:30.520
+Porque para a gente testar o relacionamento entre gênero e category, a gente precisa criar
+
+57
+00:05:30.520 --> 00:05:34.520
+a categoria no banco de fato. Então, é para isso que a gente vai usar o Gateway para criar
+
+58
+00:05:34.520 --> 00:05:41.520
+de fato a categoria. Depois a gente tem o nosso GenreMySQLGateway, né?
+
+59
+00:05:41.520 --> 00:05:47.520
+Então, vamos também precisar desse cara. E por último, o GenreRepository.
+
+60
+00:05:47.520 --> 00:05:52.520
+Tá? Então, a GenreRepository aqui. Show de bola!
+
+61
+00:05:53.520 --> 00:06:02.520
+Vamos gerar um testezinho super dummy aqui, né? Então, public void testDependenciesInjected,
+
+62
+00:06:02.520 --> 00:06:10.520
+que é só para garantir que todas as dependências estão sendo injetadas e o nosso teste está
+
+63
+00:06:10.520 --> 00:06:17.520
+passando corretamente, né? Então, GatewayCategory, GenreCategory e GenreRepository.
+
+64
+00:06:17.520 --> 00:06:22.520
+GenreCategory, GenreGateway, CategoryGateway e GenreRepository.
+
+65
+00:06:22.520 --> 00:06:27.520
+Vamos executar esse nosso teste. Agora a gente já tem o cleanup corrigido, o ID.
+
+66
+00:06:27.520 --> 00:06:34.520
+Colocamos também o Serializable e, opa, vamos ver o que que quebrou aqui.
+
+67
+00:06:35.520 --> 00:06:41.520
+NoQualifyingBin... Ah, claro! É porque a gente não finalizou a implementação do nosso Gateway, né?
+
+68
+00:06:41.520 --> 00:06:47.520
+O Category tá funcionando, mas ele tá como ArrobaService, mas eu vou mudar ele para ArrobaComponent.
+
+69
+00:06:47.520 --> 00:06:55.520
+O Component é um pouco mais agnóstico, né? O Service normalmente contém uma regra de negócio,
+
+70
+00:06:55.520 --> 00:06:59.520
+a gente quer o Component e vamos falar que ele já implementa o GeneralGateway, né?
+
+71
+00:06:59.520 --> 00:07:07.520
+Já vamos colocar aqui todos os métodos padrões. Utilizei a própria IDE para já gerar os métodos padrões aqui,
+
+72
+00:07:07.520 --> 00:07:13.520
+bem dummy mesmo. Vamos executar o nosso teste, né? Tá faltando o ArrobaComponent lá.
+
+73
+00:07:13.520 --> 00:07:20.520
+E agora ele, em tese, vai passar corretamente. Eu vou aproveitar e já vou executar todos os testes
+
+74
+00:07:20.520 --> 00:07:25.520
+que estão aqui no meu Packaging de Infrastructure, tá? Vou executar esses caras.
+
+75
+00:07:28.520 --> 00:07:35.520
+Para garantir que todos ainda estão funcionando corretamente. Legal! Todos estão passando, né?
+
+76
+00:07:35.520 --> 00:07:43.520
+E agora sim a gente já tem os nossos testes bonitos e bem feitos aqui.
+
+77
+00:07:43.520 --> 00:07:53.520
+Então para cada teste que vai, é feito os deletes, né? Então a gente deleta individualmente aqui.
+
+78
+00:07:53.520 --> 00:07:57.520
+Show de bola! Tá tudo funcionando como esperado.
+
+79
+00:07:57.520 --> 00:08:03.520
+Espero que vocês tenham gostado. Nas próximas aulas vamos começar a fazer o TDD e a implementação do método
+
+80
+00:08:03.520 --> 00:08:09.520
+do nosso MySQL Gateway de gênero. E vejo vocês então nas próximas aulas.
+

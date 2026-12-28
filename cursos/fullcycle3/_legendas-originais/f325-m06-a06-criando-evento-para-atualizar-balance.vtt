@@ -1,0 +1,278 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.500
+Bom pessoal, e agora pra gente finalizar totalmente o nosso raciocínio, pra gente criar uma transação
+
+2
+00:00:08.500 --> 00:00:16.720
+e essa transação conseguir mandar os dados, tanto para um Kafka, com as informações da
+
+3
+00:00:16.720 --> 00:00:23.300
+transação, mas também conseguir transmitir qual é o balance final, o que a gente vai
+
+4
+00:00:23.300 --> 00:00:24.300
+fazer?
+
+5
+00:00:24.300 --> 00:00:26.820
+A gente precisa de mais um evento aqui.
+
+6
+00:00:26.820 --> 00:00:29.960
+Deixa eu até aumentar um pouco aqui a minha tela.
+
+7
+00:00:29.960 --> 00:00:30.960
+O que acontece?
+
+8
+00:00:30.960 --> 00:00:38.600
+Hoje, quando a gente executa uma transação, a gente tem esse handle aqui que manda os
+
+9
+00:00:38.600 --> 00:00:42.800
+dados para as nossas transactions, para o nosso tópico de transaction.
+
+10
+00:00:42.800 --> 00:00:46.000
+O que eu quero fazer agora é um pouco diferente.
+
+11
+00:00:46.000 --> 00:00:52.360
+Eu quero pegar os dados dos balances, da conta que enviou e da conta que recebeu, e a gente
+
+12
+00:00:52.360 --> 00:00:55.240
+consiga também publicar essa informação.
+
+13
+00:00:55.240 --> 00:00:56.240
+Bacana?
+
+14
+00:00:56.660 --> 00:00:58.880
+Então, vamos fazer isso, galera.
+
+15
+00:00:58.880 --> 00:01:03.320
+Primeiro ponto que a gente precisa fazer, isso sem dúvidas, é o seguinte.
+
+16
+00:01:03.320 --> 00:01:13.480
+A gente precisa criar um evento aqui, vou chamar de balanceUpdated.go, legal?
+
+17
+00:01:13.480 --> 00:01:17.460
+Esse nosso balanceUpdated.go, como é que vai ser?
+
+18
+00:01:17.460 --> 00:01:20.920
+Ele vai ser um evento normal, como qualquer outro.
+
+19
+00:01:20.920 --> 00:01:28.160
+Então, vou criar assim, tipo balanceUpdated, vou colocar o nome do balance, que é uma
+
+20
+00:01:28.160 --> 00:01:38.960
+string, vou colocar aqui o payload desse cara, que é uma interface vazia, e vou deixar
+
+21
+00:01:38.960 --> 00:01:39.960
+esse cara aqui.
+
+22
+00:01:39.960 --> 00:01:42.680
+E agora, o que eu vou fazer?
+
+23
+00:01:42.680 --> 00:01:49.120
+Eu vou pegar o nome do evento que a gente precisa, eu preciso dar um setPayload, getPayload
+
+24
+00:01:49.120 --> 00:01:51.800
+aqui também, que a gente precisa.
+
+25
+00:01:51.800 --> 00:02:16.840
+Eu preciso dar um setPayload func e balanceUpdated getDateTime, que ele vai retornar para mim
+
+26
+00:02:16.840 --> 00:02:23.640
+um time.time aqui para mim, e ele vai retornar um time.now aqui para a gente.
+
+27
+00:02:23.640 --> 00:02:29.240
+Então, eu tenho o getName, o getPayload, o setPayload e o getDateTime.
+
+28
+00:02:29.240 --> 00:02:39.640
+E agora, eu vou criar aqui a função construtora, que é o func new balanceUpdated, onde eu
+
+29
+00:02:39.640 --> 00:02:45.160
+tenho o nome do evento, que eu vou chamar ele de balanceUpdated.
+
+30
+00:02:45.160 --> 00:02:48.080
+Não é tão diferente do que a gente já fez.
+
+31
+00:02:48.080 --> 00:02:50.280
+Agora, o que eu preciso fazer?
+
+32
+00:02:50.280 --> 00:02:58.920
+Eu preciso criar o handler desse cara aqui, de quando nós fizermos a atualização, a
+
+33
+00:02:58.920 --> 00:03:06.200
+gente envia o nosso handler aqui, que vai mandar os dados para o Kafka.
+
+34
+00:03:06.200 --> 00:03:11.680
+Então, eu vou colocar balanceUpdated Kafka.
+
+35
+00:03:11.680 --> 00:03:12.680
+Legal?
+
+36
+00:03:12.680 --> 00:03:16.680
+E esse balanceUpdated Kafka, como é que ele vai funcionar?
+
+37
+00:03:16.680 --> 00:03:18.600
+Ele vai funcionar da seguinte forma.
+
+38
+00:03:18.600 --> 00:03:26.600
+Eu vou ter um type chamado balanceUpdated Kafka handler, tá bom o nome desse cara,
+
+39
+00:03:26.600 --> 00:03:32.440
+e ele vai precisar de um Kafka, Kafka producer, aqui para a gente.
+
+40
+00:03:32.440 --> 00:03:33.440
+Legal?
+
+41
+00:03:33.440 --> 00:03:34.760
+Então, até agora, estamos bem.
+
+42
+00:03:34.760 --> 00:03:41.080
+E agora, eu vou precisar também daquele método de new, para ele criar um novo Kafka aqui
+
+43
+00:03:41.080 --> 00:03:42.080
+para a gente.
+
+44
+00:03:42.480 --> 00:03:48.720
+Nada mudou aqui para a gente até agora, então isso aí que é um ponto importante que a
+
+45
+00:03:48.720 --> 00:03:55.520
+gente tem que saber, então a gente tem update balance, eu vou chamar, na realidade, não
+
+46
+00:03:55.520 --> 00:04:02.720
+vou chamar esse nome não, vou chamar update balance Kafka handler, só para ficar melhor
+
+47
+00:04:02.720 --> 00:04:03.720
+aqui.
+
+48
+00:04:03.720 --> 00:04:12.840
+Então, vou ter esse cara aqui, new, esse cara aqui, e esse cara aqui, para ficar melhor
+
+49
+00:04:12.840 --> 00:04:13.840
+o nome.
+
+50
+00:04:13.840 --> 00:04:19.000
+E agora que a gente tem o new, a gente vai ter aquela nossa função de handle, né?
+
+51
+00:04:19.000 --> 00:04:30.120
+Então eu vou colocar fh update balance Kafka handler, o método handle, e aqui eu tenho
+
+52
+00:04:30.120 --> 00:04:42.280
+que ter a minha mensagem, aqui events.event interface, e o meu waitgroup, que é sync.waitgroup,
+
+53
+00:04:42.280 --> 00:04:43.280
+aqui para a gente.
+
+54
+00:04:43.280 --> 00:04:44.280
+Beleza?
+
+55
+00:04:44.280 --> 00:04:48.400
+E agora, o que eu vou fazer?
+
+56
+00:04:48.400 --> 00:04:55.320
+Eu vou dar um defer, wg.done, e agora que vem o lance para a gente publicar os dados
+
+57
+00:04:55.320 --> 00:04:56.320
+no Kafka.
+
+58
+00:04:56.320 --> 00:04:57.320
+Como é que eu vou fazer?
+
+59
+00:04:57.320 --> 00:05:08.840
+Fh.kafka.publish, message, e aqui, o nome da minha fila, eu vou chamar de balances.
+
+60
+00:05:08.840 --> 00:05:09.840
+Beleza?
+
+61
+00:05:09.840 --> 00:05:18.760
+E somente para a gente saber que esse cara foi chamado, eu vou colocar aqui um fmt.println
+
+62
+00:05:18.760 --> 00:05:24.320
+aqui mesmo, não vou nem trabalhar com o log, aqui para a gente, e eu não preciso
+
+63
+00:05:24.320 --> 00:05:30.080
+call, só para a gente saber que esse cara foi chamado.
+
+64
+00:05:30.080 --> 00:05:36.000
+Então agora eu tenho o meu evento e o handler desse evento agora aqui.
+
+65
+00:05:36.000 --> 00:05:38.840
+Então o que eu vou precisar fazer com isso?
+
+66
+00:05:38.840 --> 00:05:45.320
+Eu vou precisar, agora, mudar o meu caso de uso, legal?
+
+67
+00:05:45.360 --> 00:05:51.360
+Vou mudar os testes do meu caso de uso, e depois a gente vai ter que registrar esse
+
+68
+00:05:51.360 --> 00:05:54.400
+evento também no event dispatcher, legal?
+
+69
+00:05:54.400 --> 00:05:56.360
+Então vamos lá, até o nosso próximo vídeo.
+

@@ -139,3 +139,53 @@ Mais 34 aulas: use a busca.
 - [Conceitos](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a01-conceitos.md) — Pipelines, GitOps e ArgoCD, 09:23, 5 menções
 - [Integração contínua](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a07-integracao-continua.md) — Testcontainers, 23:31, 7 menções
 - [Versionamento de configurações](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a06-versionamento-de-configuracoes.md) — Api Gateway, 15:19, 5 menções
+
+## Full Cycle 3.0 — 61 aulas
+
+**Comece por estas:**
+
+- [Sobre o Terraform](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a02-sobre-o-terraform.md) — Terraform, 05:58, 19 menções
+- [Instalando o Terraform](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a02-instalando-o-terraform.md) — Terraform, 03:25, 11 menções
+- [Executando o Terraform pela primeira vez](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a03-executando-o-terraform-pela-primeira-vez.md) — Terraform, 14:54, 36 menções
+- [Primeiros passos com github actions](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a02-primeiros-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 06:23, 13 menções
+- [Tour pelo Terraform.io](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a01-tour-pelo-terraform-io.md) — Terraform, 07:31, 15 menções
+- [Criando o Workflow de CI/CD](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a28-criando-o-workflow-de-ci-cd.md) — Deploy nas Cloud Providers - Codeflix, 19:58, 32 menções
+- [Ansible vs Terraform](../cursos/fullcycle3/f312-ansible/m01-iniciando-com-ansible/f312-m01-a02-ansible-vs-terraform.md) — Ansible, 07:45, 10 menções
+- [Terraform vs Ansible](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a04-terraform-vs-ansible.md) — Terraform, 04:24, 5 menções
+
+**Também falam do tema:**
+
+- [Vendo resultado final](../cursos/fullcycle3/f311-terraform/m04-modulos/f311-m04-a06-vendo-resultado-final.md) — Terraform, 03:28, 10 menções
+- [Projeto Terraform](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a06-projeto-terraform.md) — Deploy nas Cloud Providers - Codeflix, 25:13, 26 menções
+- [Remote Backend](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a27-remote-backend.md) — Deploy nas Cloud Providers - Codeflix, 07:04, 26 menções
+- [Terraform - Parte 2](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a25-terraform-parte-2.md) — Deploy nas Cloud Providers - Codeflix, 25:02, 24 menções
+- [Projeto Terraform](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a06-projeto-terraform.md) — Deploy nas Cloud Providers - Codeflix, 28:52, 27 menções
+- [Gerenciamento de estado](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a05-gerenciamento-de-estado.md) — Terraform, 04:41, 16 menções
+- [Palavras finais](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a03-palavras-finais.md) — Terraform, 01:50, 6 menções
+- [Revisando o workflow de CI/CD](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a01-revisando-o-workflow-de-ci-cd.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 04:07, 3 menções
+- [Criando o workflow no Github Actions](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a07-criando-o-workflow-no-github-actions.md) — Deploy nas Cloud Providers - Codeflix, 16:51, 12 menções
+- [Configurando o workflow de CI/CD](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m02-scaffolding-do-projeto/f335-m02-a02-configurando-o-workflow-de-ci-cd.md) — Microsserviço: Assinaturas com Java (Back-end), 11:50, 6 menções
+- [Criando um repositório do dockerhub e secrets no github actions](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a04-criando-um-repositorio-do-dockerhub-e-secrets-no.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 04:09, 2 menções
+- [Terraform - Parte 1](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a24-terraform-parte-1.md) — Deploy nas Cloud Providers - Codeflix, 26:56, 17 menções
+- [Criando o workflow de CI CD](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a05-criando-o-workflow-de-ci-cd.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 24:37, 10 menções
+- [Criando um repositório do dockerhub e secrets no github actions](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a02-criando-um-repositorio-do-dockerhub-e-secrets-no.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 15:28, 6 menções
+- [Rodando pipeline](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a07-rodando-pipeline.md) — API Gateway com Kong e Kubernetes, 14:25, 7 menções
+- [Workflow no Github Actions](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a07-workflow-no-github-actions.md) — Deploy nas Cloud Providers - Codeflix, 17:42, 9 menções
+- [Fazendo github actions não passar](../cursos/fullcycle3/f304-integracao-continua/m03-iniciando-com-ci/f304-m03-a03-fazendo-github-actions-nao-passar.md) — Integração contínua, 05:46, 2 menções
+- [Introdução aos módulos](../cursos/fullcycle3/f311-terraform/m04-modulos/f311-m04-a01-introducao-aos-modulos.md) — Terraform, 02:24, 6 menções
+- [Criando deployment e destruindo cluster](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a16-criando-deployment-e-destruindo-cluster.md) — Terraform, 04:17, 10 menções
+- [Terraform - Parte 3](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a26-terraform-parte-3.md) — Deploy nas Cloud Providers - Codeflix, 14:21, 4 menções
+- [Executando a imagem final da aplicação](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a03-executando-a-imagem-final-da-aplicacao.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 09:38, 1 menções
+- [Falando sobre o tfstate](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a01-falando-sobre-o-tfstate.md) — Terraform, 03:33, 8 menções
+- [Criando nosso cluster com Modules](../cursos/fullcycle3/f311-terraform/m04-modulos/f311-m04-a05-criando-nosso-cluster-com-modules.md) — Terraform, 08:35, 15 menções
+- [Trabalhando com variáveis](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a04-trabalhando-com-variaveis.md) — Terraform, 09:20, 18 menções
+- [Jogando tfstate no S3](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a02-jogando-tfstate-no-s3.md) — Terraform, 05:07, 9 menções
+- [Introdução](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a01-introducao.md) — Terraform, 04:45, 8 menções
+- [Criando VPC](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a06-criando-vpc.md) — Terraform, 09:20, 17 menções
+- [Ferramentas necessárias](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a03-ferramentas-necessarias.md) — API Gateway com Kong e Kubernetes, 05:38, 8 menções
+- [Desenvolvimento e deploy](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a13-desenvolvimento-e-deploy.md) — Arquitetura do projeto prático - Codeflix, 05:37, 7 menções
+- [Iniciando com Integração contínua](../cursos/fullcycle3/f304-integracao-continua/m01-introducao/f304-m01-a01-iniciando-com-integracao-continua.md) — Integração contínua, 22:21, 26 menções
+- [Outputs](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a05-outputs.md) — Terraform, 08:09, 9 menções
+- [Considerações finais](../cursos/fullcycle3/f312-ansible/m04-outras-funcionalidades/f312-m04-a06-consideracoes-finais.md) — Ansible, 08:25, 8 menções
+
+Mais 21 aulas: use a busca.

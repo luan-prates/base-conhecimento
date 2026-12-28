@@ -1,0 +1,386 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.740
+Bom, pessoal, eu não sei se você está lembrado, mas a gente falou que o gRPC é uma ferramenta
+
+2
+00:00:08.740 --> 00:00:16.660
+muito importante, principalmente quando nós estamos querendo mandar dados e receber essas
+
+3
+00:00:16.660 --> 00:00:22.240
+informações, mas às vezes a gente quer abrir um canal de comunicação, ficar enviando
+
+4
+00:00:22.240 --> 00:00:28.060
+vários dados para depois receber tudo de uma vez, ou vice-versa, legal?
+
+5
+00:00:28.060 --> 00:00:30.060
+Então o que eu quero fazer agora aqui para a gente?
+
+6
+00:00:30.060 --> 00:00:35.620
+Eu quero dar uma outra possibilidade para que nós possamos, por exemplo, criar uma
+
+7
+00:00:35.620 --> 00:00:41.580
+nova categoria, mas eu quero trabalhar com stream de dados, então eu quero mandar para
+
+8
+00:00:41.580 --> 00:00:47.740
+ele um monte de categoria, o canal de comunicação fica aberto, quando ele terminar de receber
+
+9
+00:00:47.740 --> 00:00:49.900
+todas, o que a gente vai fazer?
+
+10
+00:00:49.900 --> 00:00:54.980
+Ele cria ali para a gente, é basicamente isso que nós vamos fazer agora, e para a
+
+11
+00:00:54.980 --> 00:01:00.980
+gente fazer isso, nós vamos ter que mudar um pouco esse padrão que nós estamos acostumados.
+
+12
+00:01:00.980 --> 00:01:12.300
+Eu vou criar um outro serviço aqui para a gente, rpc.createCategoryStream, o que isso
+
+13
+00:01:12.300 --> 00:01:16.620
+significa aqui para a gente nesse momento?
+
+14
+00:01:16.620 --> 00:01:24.780
+Significa que eu vou enviar um stream de dados de categoria Request, e nós vamos ter
+
+15
+00:01:24.780 --> 00:01:32.060
+no final das contas a nossa categoria Response aqui para a gente.
+
+16
+00:01:32.060 --> 00:01:36.940
+Então isso aqui para a gente é importante, já que isso é importante, eu vou, não é
+
+17
+00:01:36.940 --> 00:01:43.500
+uma category list, eu quero retornar apenas, ah não, é uma listagem de categorias mesmo,
+
+18
+00:01:43.500 --> 00:01:47.980
+porque eu vou mandar várias e eu tenho que receber a lista das categorias que foram.
+
+19
+00:01:47.980 --> 00:01:54.100
+Então acabei de colocar aqui, perceba, a principal diferença aqui é essa palavra
+
+20
+00:01:54.100 --> 00:02:01.260
+stream, isso vai dizer que quem vai enviar os dados, vai enviar os dados em stream, e
+
+21
+00:02:01.260 --> 00:02:05.580
+quem vai retornar os dados, vai retornar os dados tudo de uma vez.
+
+22
+00:02:05.580 --> 00:02:11.940
+Então vamos lá, eu vou voltar aqui, rodar o meu proto.
+
+23
+00:02:11.940 --> 00:02:18.040
+Ele vai criar um meu arquivo, um outro arquivo ali para mim, e se nós olharmos agora na
+
+24
+00:02:18.040 --> 00:02:27.740
+nossa interface, você vai ver que eu tenho um createCategoryStream, e a assinatura dele
+
+25
+00:02:27.740 --> 00:02:34.860
+agora está completamente diferente, olha só, a categoria, ele é receber um category
+
+26
+00:02:34.860 --> 00:02:40.820
+server, service createCategoryStreamServer, olha que muito louco, como que a gente vai
+
+27
+00:02:40.820 --> 00:02:41.820
+implementar isso?
+
+28
+00:02:41.820 --> 00:02:46.620
+Se o nosso copilot não ajudar, a gente implementa na mão mesmo, e não tem problema nenhum,
+
+29
+00:02:46.620 --> 00:02:47.620
+vamos que vamos.
+
+30
+00:02:47.620 --> 00:02:58.020
+Vamos fazer o seguinte, então eu vou chegar aqui, vou colocar funk, olha só, ele está
+
+31
+00:02:58.020 --> 00:03:03.060
+tentando já colocar aqui para a gente, mas não é essa assinatura, então vamos lá,
+
+32
+00:03:03.060 --> 00:03:15.820
+eu vou colocar C, de category, service, e aqui vai ser createCategoryStream, e eu tenho
+
+33
+00:03:15.820 --> 00:03:21.940
+que seguir aquela assinatura que a gente estava trabalhando, então eu vou colocar
+
+34
+00:03:21.940 --> 00:03:29.580
+aqui um stream de dados, e agora o copilot já mudou, vamos ver se é isso aqui que ele
+
+35
+00:03:29.580 --> 00:03:32.780
+está colocando, mas essa eu vou implementar na mão para garantir que não vai ter erro,
+
+36
+00:03:32.780 --> 00:03:41.420
+então eu vou colocar aqui, category, service, server, stream, e vai retornar um erro aqui
+
+37
+00:03:41.420 --> 00:03:43.860
+para a gente, legal?
+
+38
+00:03:43.860 --> 00:03:46.540
+Como que isso vai funcionar pessoal?
+
+39
+00:03:46.540 --> 00:03:52.740
+Se você perceber, eu vou querer ficar enviando várias informações, quando eu terminar
+
+40
+00:03:52.740 --> 00:03:59.620
+de enviar tudo, ou seja, quando eu encerrar, o outro sistema vai receber e vai mandar o
+
+41
+00:03:59.620 --> 00:04:01.340
+resultado para a gente.
+
+42
+00:04:01.340 --> 00:04:02.740
+Como que eu consigo fazer?
+
+43
+00:04:02.740 --> 00:04:08.780
+Primeira coisa que eu preciso, eu preciso criar uma lista das minhas categorias, então
+
+44
+00:04:08.780 --> 00:04:16.900
+vou colocar categories, dois pontos igual a pbCategoryList, legal?
+
+45
+00:04:16.900 --> 00:04:21.380
+E agora eu vou criar um loop infinito, por que que eu vou criar um loop infinito?
+
+46
+00:04:21.380 --> 00:04:28.100
+Porque esse loop vai ficar responsável por mandar esse stream de dados para a gente o
+
+47
+00:04:28.100 --> 00:04:29.100
+tempo inteiro.
+
+48
+00:04:29.100 --> 00:04:34.820
+Então eu vou fazer o seguinte, olha só, for, e nesse meu for aqui, o que que eu vou
+
+49
+00:04:34.820 --> 00:04:35.820
+fazer?
+
+50
+00:04:35.820 --> 00:04:45.060
+Eu vou criar um category, error dois pontos igual, e eu vou colocar assim, stream.receive,
+
+51
+00:04:45.060 --> 00:04:51.020
+então nesse momento a gente vai começar a receber os dados que a gente vai pegar para
+
+52
+00:04:51.180 --> 00:04:55.380
+criar uma categoria, então a gente vai receber o stream de dados, legal?
+
+53
+00:04:55.380 --> 00:05:07.380
+E eu vou fazer uma verificação, primeira verificação é, se o erro for igual a io.iof,
+
+54
+00:05:07.380 --> 00:05:15.580
+ou seja, se chegou no final, e não tem mais nada para mandar, o que que a gente vai fazer?
+
+55
+00:05:15.580 --> 00:05:23.100
+Nós vamos mandar todas essas informações, dando um send and close às nossas categorias,
+
+56
+00:05:23.100 --> 00:05:24.580
+legal?
+
+57
+00:05:24.580 --> 00:05:30.500
+Outra opção, se tiver algum erro, retorna a erro também aqui para a gente.
+
+58
+00:05:30.500 --> 00:05:34.740
+Agora que nós já temos tudo isso, o que que eu preciso fazer?
+
+59
+00:05:34.740 --> 00:05:40.580
+Aqui dentro eu preciso criar a minha categoria, legal?
+
+60
+00:05:40.580 --> 00:05:44.180
+Então vamos lá, ele vai receber os dados, ele vai verificar se chegou no final, se não
+
+61
+00:05:44.180 --> 00:05:51.140
+chegou ele sai, se não saiu, ele vai criar a categoria, então eu vou colocar category
+
+62
+00:05:51.140 --> 00:06:01.700
+results, dois pontos igual, opa, vírgula error, dois pontos igual, c.category, e eu
+
+63
+00:06:01.700 --> 00:06:05.060
+vou dar um create aqui para mim, legal?
+
+64
+00:06:05.060 --> 00:06:09.860
+Se encontrar erro, ele sai, e agora o que que eu vou fazer?
+
+65
+00:06:09.860 --> 00:06:15.860
+Eu vou dar um append nessa categoria que a gente acabou de criar, para encher essa
+
+66
+00:06:15.860 --> 00:06:18.340
+nossa lista, legal?
+
+67
+00:06:18.340 --> 00:06:19.340
+Como que eu faço isso?
+
+68
+00:06:19.340 --> 00:06:30.740
+Vai ser o seguinte, eu vou dar um categories, ponto categories, append, legal?
+
+69
+00:06:30.740 --> 00:06:39.700
+E eu vou precisar dar o resultado da categoria, que vai ser o id, o name e o description.
+
+70
+00:06:39.700 --> 00:06:44.180
+Tudo isso baseado no quê?
+
+71
+00:06:44.180 --> 00:06:52.420
+No objeto, categoria que a gente vai retornar, então perceba aqui, então basicamente eu
+
+72
+00:06:52.420 --> 00:06:55.100
+estou pegando o result e preenchendo esse cara.
+
+73
+00:06:55.100 --> 00:07:00.180
+E agora que nós já temos isso appendado, acabou.
+
+74
+00:07:00.180 --> 00:07:01.420
+Então o que que vai acontecer?
+
+75
+00:07:01.420 --> 00:07:05.100
+Ele vai enviando, vai criando, vai enviando, vai criando.
+
+76
+00:07:05.100 --> 00:07:14.140
+Isso chega no fim, ele sai e envia finalmente todos os dados e fecha a conexão, legal?
+
+77
+00:07:14.140 --> 00:07:18.620
+Então é isso que vai acontecer com o stream aqui para a gente.
+
+78
+00:07:18.620 --> 00:07:22.540
+Vamos ver se vai funcionar e você vai entender a diferença do que eu estou falando agora,
+
+79
+00:07:22.540 --> 00:07:23.540
+tá?
+
+80
+00:07:23.540 --> 00:07:33.340
+Talvez você esteja um pouco curioso, curiosa, vamos lá, vou rodar, vou sair, entrar no
+
+81
+00:07:33.340 --> 00:07:41.980
+Evans novamente, call, olha só, create category stream, tá vendo?
+
+82
+00:07:41.980 --> 00:07:50.300
+Vou dar um enter e agora vai pedir o nome, eu vou colocar cat stream 1, descrição
+
+83
+00:07:50.300 --> 00:07:58.380
+desk 1, olha agora galera, presta atenção, olha o que ele vai perguntar, outro nome,
+
+84
+00:07:58.380 --> 00:08:06.060
+cat stream 2, desk 2, olha o que ele vai perguntar novamente, perceba que eu tenho
+
+85
+00:08:06.060 --> 00:08:08.860
+os dados, tá vendo?
+
+86
+00:08:08.860 --> 00:08:21.300
+São stream de informações, então vou colocar aqui, cat stream 3, desk 3 e agora como que
+
+87
+00:08:21.300 --> 00:08:22.300
+eu faço para sair?
+
+88
+00:08:22.300 --> 00:08:26.980
+Eu vou dar um ctrl d, quando eu der um ctrl d aqui para mim, ctrl d ou ctrl c, eu já
+
+89
+00:08:26.980 --> 00:08:33.700
+te falo, ele vai finalizar, ele vai chegar aqui nessa parte e daí ele vai mandar tudo,
+
+90
+00:08:33.700 --> 00:08:42.820
+então vamos lá, é ctrl d mesmo, mandou tudo e olha o resultado, foram essas categorias
+
+91
+00:08:42.820 --> 00:08:49.060
+aqui para a gente, essa que ficou vazia provavelmente é que eu dei um ctrl c e ele pulou o nome,
+
+92
+00:08:49.060 --> 00:08:56.200
+então ele deve ter criado com o nome vazio, mas tá aqui galera, começamos a trabalhar
+
+93
+00:08:56.200 --> 00:09:00.800
+nesse formato, já estamos trabalhando com o stream, mas no próximo vídeo a gente
+
+94
+00:09:00.800 --> 00:09:04.440
+vai fazer um passo a mais, tá?
+
+95
+00:09:04.440 --> 00:09:05.440
+Vamos nessa?
+
+96
+00:09:05.440 --> 00:09:06.040
+Então vamos lá galera!
+

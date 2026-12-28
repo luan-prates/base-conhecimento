@@ -1,0 +1,306 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.880
+Olá, sejam bem-vindos a mais uma aula. E nessa aula a gente vai implementar o último método do nosso
+
+2
+00:00:05.880 --> 00:00:13.320
+GatewayMySQL, o CategoryMySQLGateway, e é o método findAll. Então eu tô aqui na classe de testes,
+
+3
+00:00:13.320 --> 00:00:24.600
+vamos entrar lá no nosso queridinho MainCategoryMySQLGateway, e vou colapsar aqui pra gente poder focar no centro da tela,
+
+4
+00:00:24.600 --> 00:00:30.880
+vou colocar como findAll nesse último método. E basicamente, o que a gente precisa colocar aqui?
+
+5
+00:00:30.880 --> 00:00:47.080
+Então, paginação e busca dinâmica pelo critério terms, que é equivalente ao name ou description.
+
+6
+00:00:47.080 --> 00:00:52.600
+Se é o name ou a description tiver, a gente vai buscar esse cara. Então, como que a gente vai fazer isso?
+
+7
+00:00:52.600 --> 00:01:03.520
+A paginação, aqui no Spring, funciona através de um cara chamado Specification. O Specification, ele é uma
+
+8
+00:01:03.520 --> 00:01:15.800
+abstração em cima do Criterion API do JPA. Ele utiliza, por debaixo dos panos, a mesma estrutura que a gente
+
+9
+00:01:15.800 --> 00:01:24.640
+chamou de Criterion, Criteria do JPA. E aí a gente vai usar esse cara pra fazer uma busca dinâmica, e a paginação é com
+
+10
+00:01:24.640 --> 00:01:34.400
+base em Pageable, do Spring Data Domain, e PageRequest. Então vamos lá, o que a gente vai fazer aqui?
+
+11
+00:01:34.400 --> 00:01:43.760
+Vamos primeiro até o nosso repositório. Aqui a gente vai declarar um método novo, cujo retorno é Page, e é o
+
+12
+00:01:43.760 --> 00:01:53.640
+Page do Spring Framework Data Domain. Ele vai retornar um Category, JPA Entity, e vai se chamar FindAll.
+
+13
+00:01:53.640 --> 00:02:03.800
+Esse cara, ele vai receber dois parâmetros. O primeiro é o Specification, que é a parte do WHERE, então ele é um
+
+14
+00:02:03.800 --> 00:02:16.800
+Specification de JPA, então seria o WHERE clause. E o segundo parâmetro é o Pageable, que é o Pageable também do Data Domain,
+
+15
+00:02:16.800 --> 00:02:29.400
+Page, que é a página que o Spring Repository vai utilizar na hora de fazer a consulta e converter pra um SQL, beleza?
+
+16
+00:02:29.600 --> 00:02:41.400
+Então, a gente já tem aqui esse cara, e é ele que a gente vai usar. Então, diz.repository.findall, e a gente vai passar os dois caras aqui.
+
+17
+00:02:41.400 --> 00:02:50.400
+Como que a gente vai criar? Bom, vamos começar criando o Page, que é mais simplesinho. A gente vai utilizar aqui o PageRequest.off,
+
+18
+00:02:50.400 --> 00:03:02.400
+e a gente vai passar aQuery.page, o primeiro parâmetro é o parâmetro da página, e depois o tamanho do size. Então, page.aQuery.perPage,
+
+19
+00:03:02.400 --> 00:03:15.400
+é o size. Depois disso, a gente vai agora passar a parte da ordenação. Então, a gente vai passar primeiro aqui sort, e a gente vai utilizar o sort do
+
+20
+00:03:15.400 --> 00:03:27.400
+datadomain.by, e o primeiro parâmetro é o direction, que a gente vai utilizar o direction do datadomain também,
+
+21
+00:03:27.400 --> 00:03:51.400
+e depois, o último parâmetro é aQuery.sort. Beleza, esse cara é o nosso Page. Vamos colocar aqui final var.
+
+22
+00:03:51.400 --> 00:04:04.400
+Esse cara a gente vai passar como o segundo parâmetro aqui. Beleza. Agora, o where clause a gente precisa criá-lo. Então, vamos começar a criá-lo.
+
+23
+00:04:04.400 --> 00:04:12.400
+O paginação a gente já criou, vou deletar aqui. Agora a gente vai fazer a parte da busca dinâmica. Eu vou até deixar o comentário aqui,
+
+24
+00:04:12.400 --> 00:04:21.400
+a paginação e a busca dinâmica aqui embaixo, para vocês terem como referência depois do repositório. Como que a gente vai fazer a busca dinâmica?
+
+25
+00:04:21.400 --> 00:04:29.400
+A busca dinâmica a gente vai fazer com base no especification, como eu comentei, e a gente precisa ser uma busca esperta. Então, a gente precisa ver se existe
+
+26
+00:04:29.400 --> 00:04:40.400
+o parâmetro terms aqui, se ele existe, ele é diferente de nulo, diferente de vazio. Se for diferente de nulo, diferente de vazio, a gente vai aplicar a busca.
+
+27
+00:04:40.400 --> 00:04:49.400
+Se não, a gente não vai colocar nada como o where. Como é que a gente vai fazer então? Primeiro a gente vai utilizar o optional. O optional do Java 8.
+
+28
+00:04:49.400 --> 00:05:11.400
+Of nullable passando a query.terms. Ou seja, vamos pegar aqui o nosso querido terms. A gente vai aplicar um filtro nele, utilizando o string str.isblank.
+
+29
+00:05:11.400 --> 00:05:24.400
+A gente não quer os vazios. E aí, se for presente, a gente vai usar o map str. E aqui a gente vai criar o nosso specification.
+
+30
+00:05:24.400 --> 00:05:48.400
+Or else a gente vai utilizar get specification.where passando um nullable. Ou a gente pode devolver aqui direto or else null. Aí é indiferente, funciona do mesmo jeito.
+
+31
+00:05:48.400 --> 00:06:03.400
+Agora, o que a gente vai passar aqui? Aqui a gente precisa criar a nossa lógica de especificação. Então, vamos começar a criar aqui. A gente vai criar então, specification.
+
+32
+00:06:03.400 --> 00:06:29.400
+Ele é um specification do category jpa-entity. E esse cara vai se chamar name-like. E ele é basicamente um new specification de jpa-entity. Esta interface, specification, é uma interface que expõe este único método aqui, que é o que a gente vai implementar para criar a especificação.
+
+33
+00:06:30.400 --> 00:06:45.400
+Como que a gente vai fazer isso? Então, a gente dá uma instância aqui nele. A própria IDE já está falando que você pode converter esse cara para uma lambda. Vamos converter aqui para CB, criteria builder, query e root.
+
+34
+00:06:45.400 --> 00:07:06.400
+Quem são esses caras? O root é a primeira propriedade e é a propriedade que a gente vai utilizar para pegar uma propriedade dentro do nosso objeto. Então, por exemplo, a gente vai utilizar aqui, root.get e a propriedade que a gente quer utilizar na query. Então, a gente vai utilizar o name, porque esse aqui é o do nome.
+
+35
+00:07:07.400 --> 00:07:28.400
+Esse é o do name. A gente poderia colocar aqui para uma variável. Depois, o que a gente vai utilizar? O query a gente vai acabar nem utilizando. A gente vai utilizar o criteria builder direto. Então, a gente vai utilizar o criteria builder para fazer o nosso like. E o nosso like, como é que ele é?
+
+36
+00:07:28.400 --> 00:07:48.400
+Like. Aí ele vem uma expressão que a gente vai utilizar de novo o criteria builder para usar o upper e aí sim passar o nome aqui e a gente vai colocar um outro cara. Então, esse cara precisa ser de string para ele funcionar.
+
+37
+00:07:49.400 --> 00:08:05.400
+Mas normalmente a gente não assinala para uma variável, a gente passa direto aqui. Então, a gente está construindo um parâmetro like com o nosso atributo name e antes de fazer o like a gente está convertendo ele para uppercase.
+
+38
+00:08:05.400 --> 00:08:26.400
+E aqui a gente vai passar basicamente o nosso like é assim, aql.terms mais o like de novo e aql.terms não, porque a gente agora já tem ele. Então, é str.toUpperCase.
+
+39
+00:08:27.400 --> 00:08:53.400
+Beleza. E aí a gente devolve esse cara aqui. E é ele que a gente precisa retornar aqui, por exemplo. Então, aqui a gente já passa a ter final, var e specifications.
+
+40
+00:08:54.400 --> 00:09:07.400
+A gente tem os specifications e aqui a gente vai utilizar specification.where passando esse cara e a gente pode usar até um static import aqui, mas eu vou deixar para vocês verem ele direto aqui.
+
+41
+00:09:08.400 --> 00:09:21.400
+Beleza. Isso aqui é tudo? Ainda não. Isso aqui é apenas o começo para vocês começarem a entender o specification. Esse cara aqui, a própria ideia já está falando que ele é uma interface com um único método. Então, a gente pode converter ele com uma lambda.
+
+42
+00:09:22.400 --> 00:09:36.400
+Ele já começa a ficar bem mais claro aqui. Deixa eu quebrar uma linha. Ele já começa a ficar um pouco mais claro do que está acontecendo. Para melhorar e facilitar ainda mais, a gente vai extrair esse comportamento para uma classe útil.
+
+43
+00:09:37.400 --> 00:09:46.400
+Então, vamos vir aqui dentro de infrastructure.search.main.java no package infraestructure principal e vou criar um útils aqui.
+
+44
+00:09:47.400 --> 00:10:13.400
+Esse cara a gente vai criar um specification útils. Para tornar ele uma classe útil, a gente vai colocar como final aqui para que ninguém possa estender dessa nossa classe. Além disso, a gente vai criar um construtor privado para que se alguém force, ele não consiga instanciar a classe.
+
+45
+00:10:14.400 --> 00:10:29.400
+E agora sim, a gente coloca os nossos métodos. Então, public static specification de t, porque esse cara vai ser genérico e a gente vai poder reutilizar esse cara para mais de um lugar. E aí, a gente vai criar o método like aqui.
+
+46
+00:10:30.400 --> 00:10:45.400
+Quem que o like recebe? String prop e final string term. A propriedade que a gente quer filtrar e o termo que a gente quer filtrar. E aqui a gente vai basicamente copiar isso aqui.
+
+47
+00:10:45.400 --> 00:11:04.400
+Esse trecho aqui, vamos mover para cá. Beleza? A gente vai substituir aqui, o termo é isso aqui, ponto toUpperCase, a gente sempre vai dar um toUpperCase aqui e aqui a gente vai utilizar do prop.
+
+48
+00:11:05.400 --> 00:11:26.400
+E esse cara, a gente até também pode colocar dentro de um cara estático aqui, like. E esse cara aqui, final static, beleza? O toUpperCase a gente só vai deixar ali fora, porque a gente só quer isolar o like.
+
+49
+00:11:26.400 --> 00:11:37.400
+Tanto aqui quanto lá fora, tanto faz. Beleza? Então, aqui a gente passou aquele comportamento de lá para cá para facilitar. Basicamente, a propriedade que a gente quer filtrar e o termo que a gente quer filtrar.
+
+50
+00:11:38.400 --> 00:11:52.400
+A gente está utilizando root.get para pegar o past da propriedade. A gente vai passar esse cara para o criteria builder para ele fazer dessa propriedade, convertê-la para um uppercase e aí depois a gente vai fazer um like com esse outro termo aqui.
+
+51
+00:11:53.400 --> 00:12:15.400
+E aí aqui a gente pode usar esse cara direto, passando name e passando str. Vai começar a ficar muito mais fácil. Esse cara, como ele tem uma tipagem aqui, a gente tem que passar ele para cá para que a gente faça a inferência do tipo dele. Beleza?
+
+52
+00:12:16.400 --> 00:12:27.400
+Agora a gente pode começar a colocar os outros caras também. Esse aqui é só o do nome. A gente tem que fazer a mesma coisa para a descrição, concorda? Então vamos lá, como é que vai ser?
+
+53
+00:12:27.400 --> 00:12:50.400
+Vamos quebrar uma linha aqui só para deixar ele mais claro e esse return a gente pode tirar também. Então ele vai ficar tudo aqui junto. Vamos quebrar uma linha aqui e a gente vai criar agora and, or, like, description e str.
+
+54
+00:12:50.400 --> 00:13:07.400
+E esse like a gente vai fazer um import estático daqui do specification-utils também, mas como a gente já sabe que vem de cá, a gente vai fazer um import estático aqui. Então agora a gente já começa a ter e o ponto pode ficar aqui nessa linha.
+
+55
+00:13:07.400 --> 00:13:24.400
+Agora a gente já está filtrando pela propriedade name, like esse termo ou a propriedade description que deu match com esse termo aqui. Bacana? E aí a gente já tem o nosso specification e agora a gente já está fazendo a paginação.
+
+56
+00:13:24.400 --> 00:13:45.400
+Então vamos assinalar esse cara para uma variável, pageResult, igual a isso tudo aqui e a gente vai ter que retornar um new pagination, que é basicamente pageResult.getNumber, o número da página, o currentPage, perPage, totalViewItems.
+
+57
+00:13:46.400 --> 00:14:11.400
+Então, pageResult.getSize, pageResult.getTotalElements e agora pageResult.map, porque a gente tem que mapear o resultado, que é um CategoryJPAEntity para ToAggregate.
+
+58
+00:14:11.400 --> 00:14:25.400
+E aí chamar o toList aqui para ele converter para uma lista. Agora sim a gente tem a paginação com o resultado sendo o nosso agregado. Bacana? Vamos executar os nossos testes?
+
+59
+00:14:26.400 --> 00:14:44.400
+Category, MySQLGatedTest, para ver se todos eles estão passando corretamente. E em tese deveriam todos passar os testes do FindAll que a gente criou na última aula. Opa, só um que falhou aqui, vamos ver o que ele falhou.
+
+60
+00:14:44.400 --> 00:15:02.400
+Expected 1, mas deveria ser 0. Ah, claro, expected perPage 1, só que na verdade ele não retornou nada porque não tem a quantidade de itens aqui da nossa página.
+
+61
+00:15:03.400 --> 00:15:08.400
+PageResult.getSize, beleza. Então vamos executar os testes de novo.
+
+62
+00:15:12.400 --> 00:15:25.400
+TotalElements, vamos ver se ele passou aqui. Opa, expected 0, actual 1. Ah, acho que eu mudei o cara errado, deixa eu ver.
+
+63
+00:15:26.400 --> 00:15:35.400
+Ah tá, eu mudei o cara errado aqui. O perPage é 1, esse aqui de baixo é 0 porque não tem itens.
+
+64
+00:15:35.400 --> 00:15:50.400
+Beleza, vamos executar todos os testes. E excelente, todos os testes passaram e agora a gente já testou o comportamento da paginação também.
+
+65
+00:15:50.400 --> 00:16:03.400
+E é uma busca dinâmica, então se vier a gente vai utilizar, se não vier a gente não usa. Para deixar um pouco mais fácil de ler eu vou quebrar aqui e dar um return.
+
+66
+00:16:04.400 --> 00:16:12.400
+Então eu vou deixar assim, talvez vocês simpatizem um pouco mais com a maneira e fique um pouco mais claro.
+
+67
+00:16:12.400 --> 00:16:22.400
+Isso aqui a gente precisa ter porque a gente vai basicamente tipar. Deixa eu fazer um teste aqui, se é possível.
+
+68
+00:16:23.400 --> 00:16:40.400
+A gente faz o seguinte, especification, isso. Aqui a gente vai mapear para esse cara e aqui a gente remove, mas eu acho que não funciona.
+
+69
+00:16:41.400 --> 00:16:57.400
+Ele é um, especification, isso aqui, mas ele também não funciona. Eu preciso realmente forçar o diamond ali, então infelizmente essa legibilidade não vai ficar tão fácil assim.
+
+70
+00:16:58.400 --> 00:17:07.400
+Mas a gente está forçando aqui o cast para a categoria JPA. Uma outra maneira, se vocês acharem mais confortável, é fazer isso aqui.
+
+71
+00:17:08.400 --> 00:17:22.400
+Final specification de categoria JPA, igual name like, igual a isso aqui.
+
+72
+00:17:22.400 --> 00:17:44.400
+A gente vai fazer a mesma coisa para o description, description like, e aí a gente vai utilizar name.orDescription e assim também funciona do mesmo jeito.
+
+73
+00:17:44.400 --> 00:17:51.400
+Talvez assim fique até melhor, assinalando para uma variável aqui e aí a gente forçou o diamond aqui.
+
+74
+00:17:52.400 --> 00:17:56.400
+Vamos executar todos os testes de novo, mas eu acho que assim fica um pouco mais legível para vocês também.
+
+75
+00:17:57.400 --> 00:18:00.400
+Depois me digam lá o que vocês acham, mas funciona do mesmo jeito.
+
+76
+00:18:01.400 --> 00:18:06.400
+Então é isso, espero que vocês tenham gostado. Vejo vocês na próxima aula.
+

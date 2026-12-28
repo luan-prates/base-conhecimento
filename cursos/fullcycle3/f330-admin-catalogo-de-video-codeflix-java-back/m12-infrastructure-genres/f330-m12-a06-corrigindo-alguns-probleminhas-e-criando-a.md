@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - Java (Back-end)"
+modulo: "Infrastructure Genres"
+aula: 6
+titulo: "Corrigindo alguns probleminhas e criando a implementação do gateway de genre"
+duracao: "08:10"
+status: transcrita
+conteudo_id: 8793
+video_id: "6fceede7-93a8-46ea-af9a-3901cac33405"
+temas: []
+---
+
+# Corrigindo alguns probleminhas e criando a implementação do gateway de genre
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - Java (Back-end)](../f330-admin-catalogo-de-video-codeflix-java-back.md) › [Infrastructure Genres](f330-m12-infrastructure-genres.md)
+
+← [Executando as migrations do agregado genre](../m12-infrastructure-genres/f330-m12-a05-executando-as-migrations-do-agregado-genre.md) · [Testes integrados do método create do gateway de genre](../m12-infrastructure-genres/f330-m12-a07-testes-integrados-do-metodo-create-do-gateway-de.md) →
+
+## Transcrição
+
+**[00:00]** Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai corrigir alguns pequenos problemas que a gente pega com os testes, que a gente começou a subir muita coisa de persistência ali, não executamos nenhum teste, não subimos a aplicação para ver se estava tudo ok, então acabou passando despercebido e vamos corrigi-los agora. Então, o primeiro ajuste é o seguinte, a gente tem que entrar aqui no General Category ID, e esse cara por ser um ID composto com Embedable, ele precisa implementar Serializable, que é uma interface aqui do Java, muito comum para a gente indicar que uma classe ela pode ser serializada e deserializada, que é basicamente converter essa classe para algum formato que pode ser transferido pela rede e retornado. Então, quando a gente trabalha com ID composto e Embedable, essa entidade, esse ID, ele precisa implementar Serializable, tá? Importante. Uma outra coisa que passou despercebido é que no nosso General JPA Entity faltou o ID aqui, né? A gente precisa o arroba ID para indicar para o JPA que este atributo é o ID principal da minha entidade. Uma outra coisa que a gente tem que consertar aqui, que é, na verdade não é impertinente as coisas que a gente já fez, mas sim ao esquema que a gente criou aqui de interface para rodar os testes, é que esse teste, a forma como ele está hoje, o ComponentScan, ele só escaneia com base no package da classe teste que a gente está executando. Para ele escanear toda a aplicação, para a gente encontrar de fato, né, todos os MySQL
+
+**[01:44]** Gates e injetar, eu preciso colocar o path correto, que é o path raiz, né? Então, aqui no BasePackages, eu vou colocar esse path raiz aqui e agora sim ele vai escanear esse path raiz e todos os packages subsequentes para, com o que tiver o prefixo MySQLGate no nome da classe, injetar na nossa classe e marcar como um bin do Spring. E por último, a última correção é o seguinte, a gente vai mexer aqui no MySQLCleanup, tá? Como a gente agora adicionou relacionamento entre mais de uma entidade, a gente não vai conseguir fazer o cleanup dos repositórios genérico assim, tá? A gente vai precisar fazer na ordem correta, que é basicamente na ordem que temos os relacionamentos. Então, o que que eu vou fazer primeiro? Ao invés de a gente pegar todo o contexto e pegar todos os crudes repositórios de maneira genérica, eu vou colocar esse cara por uma variável, ApplicationContext, FinalVarContext, AContext, ou AppContext, né? Também é mais simples, AppContext. Do AppContext, a gente vai começar a pegar os outros repositórios para fazer, para aí sim, fazer o cleanup, né? Então, basicamente, a gente vai passar para esse cara uma ListOf, e a gente vai passar, em ordem, os repositórios, né? Então, quais são eles? Primeiro é o CategoryRepository.Class
+
+**[03:25]** e depois a gente vai passar o GenreRepository.Class. Perfeito. Mentira, primeiro é o Genre, né? Depois é o Category. Show de bola. E depois disso a gente ainda vai fazer o seguinte, a gente vai pegar um outro Bean, que é o TestEntityManager.Class FinalVarEM, e a gente vai usar o EM para fazer o flush e depois fazer um clear, né? Para garantir que... é basicamente o seguinte, né? Todas as queries que a gente faz, né? Através do repository, vai para o Hibernate e o Hibernate, ele meio que acumula esses caras para depois executar junto, como se fosse uma operação em batch, né? Por conta de performance. E o que a gente está fazendo aqui é basicamente a gente está chamando o cleanup para todos os repositórios, né? Nessa ordem. Então, primeiro vai fazer o cleanup no Genre, depois vai fazer o cleanup no Category, e aí isso aqui vai gerar as queries e statements. A gente vai executar o flush, ou seja, a gente vai falar para o EntityManager, que é o cara mais raiz que tem, executar todas as queries que ele tem pendente e depois limpar o EntityManager para que a gente possa ir para o próximo teste com tudo limpo. Bacana? Show de bola. Então, daqui é isso. Agora é o seguinte, né?
+
+**[04:50]** Agora vamos criar o nosso classe de teste para ver se está tudo funcionando mesmo. Então, vamos criar aqui dentro de... com o CycleAdminCategoryInfrastructure, o package de novo de Genre, e aqui a gente vai criar o nosso GatewayTest, né? Então, GenreMySQLGatewayTest. Esse cara, ele estende de MySQLGatewayTest, ele tem aqui algumas dependências, né? Então, a primeira delas é o CategoryMySQLGateway, tá? Por que que tem essa dependência? Porque para a gente testar o relacionamento entre gênero e category, a gente precisa criar a categoria no banco de fato. Então, é para isso que a gente vai usar o Gateway para criar de fato a categoria. Depois a gente tem o nosso GenreMySQLGateway, né?
+
+**[05:41]** Então, vamos também precisar desse cara. E por último, o GenreRepository. Tá? Então, a GenreRepository aqui. Show de bola! Vamos gerar um testezinho super dummy aqui, né? Então, public void testDependenciesInjected, que é só para garantir que todas as dependências estão sendo injetadas e o nosso teste está passando corretamente, né? Então, GatewayCategory, GenreCategory e GenreRepository. GenreCategory, GenreGateway, CategoryGateway e GenreRepository. Vamos executar esse nosso teste. Agora a gente já tem o cleanup corrigido, o ID.
+
+**[06:27]** Colocamos também o Serializable e, opa, vamos ver o que que quebrou aqui. NoQualifyingBin... Ah, claro! É porque a gente não finalizou a implementação do nosso Gateway, né? O Category tá funcionando, mas ele tá como ArrobaService, mas eu vou mudar ele para ArrobaComponent. O Component é um pouco mais agnóstico, né? O Service normalmente contém uma regra de negócio, a gente quer o Component e vamos falar que ele já implementa o GeneralGateway, né? Já vamos colocar aqui todos os métodos padrões. Utilizei a própria IDE para já gerar os métodos padrões aqui, bem dummy mesmo. Vamos executar o nosso teste, né? Tá faltando o ArrobaComponent lá.
+
+**[07:13]** E agora ele, em tese, vai passar corretamente. Eu vou aproveitar e já vou executar todos os testes que estão aqui no meu Packaging de Infrastructure, tá? Vou executar esses caras. Para garantir que todos ainda estão funcionando corretamente. Legal! Todos estão passando, né? E agora sim a gente já tem os nossos testes bonitos e bem feitos aqui. Então para cada teste que vai, é feito os deletes, né? Então a gente deleta individualmente aqui. Show de bola! Tá tudo funcionando como esperado. Espero que vocês tenham gostado. Nas próximas aulas vamos começar a fazer o TDD e a implementação do método do nosso MySQL Gateway de gênero. E vejo vocês então nas próximas aulas.
+
+---
+
+← [Executando as migrations do agregado genre](../m12-infrastructure-genres/f330-m12-a05-executando-as-migrations-do-agregado-genre.md) · [Testes integrados do método create do gateway de genre](../m12-infrastructure-genres/f330-m12-a07-testes-integrados-do-metodo-create-do-gateway-de.md) →

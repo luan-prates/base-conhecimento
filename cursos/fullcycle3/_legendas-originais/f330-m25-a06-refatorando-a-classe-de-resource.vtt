@@ -1,0 +1,494 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.880
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai
+
+2
+00:00:05.880 --> 00:00:13.280
+trabalhar na refaturação, no rework, no retrabalho da classe Resource, que foi
+
+3
+00:00:13.280 --> 00:00:19.040
+criada há um tempinho atrás e hoje a gente entende que ela já não está tão
+
+4
+00:00:19.040 --> 00:00:26.480
+coesa assim porque ela está atrelando duas coisas distintas numa mesma classe
+
+5
+00:00:26.480 --> 00:00:32.080
+gerando um acoplamento desnecessário, que é a representação de um conteúdo, de um
+
+6
+00:00:32.080 --> 00:00:39.840
+arquivo em memória, um resource, e misturando com um enum que é a tipificação do
+
+7
+00:00:39.840 --> 00:00:43.760
+qual tipo de resource é para o domém de vídeo.
+
+8
+00:00:43.760 --> 00:00:48.080
+Essa junção não está coesa, não está fazendo sentido e é isso que a gente vai
+
+9
+00:00:48.080 --> 00:00:52.080
+trabalhar nele. Então vamos abrir aqui a bia de project, vamos abrir o projeto,
+
+10
+00:00:52.080 --> 00:00:57.120
+infrastructure, na verdade ela está em um domém, então vamos abrir o domém,
+
+11
+00:00:57.120 --> 00:01:06.080
+src, mem, java, e aqui dentro de vídeo ela está aqui. Ela tem um type
+
+12
+00:01:06.080 --> 00:01:11.760
+aqui inclusive que é um enum dentro dela. Esse cara a gente vai refatorar.
+
+13
+00:01:11.760 --> 00:01:15.760
+Então o resource em si, ele não faz muito sentido ficar em vídeo, vamos mover ele
+
+14
+00:01:15.760 --> 00:01:21.440
+para um pacote de resource aqui, que no caso já tinha criado, mas cria um
+
+15
+00:01:21.440 --> 00:01:27.440
+pacote novo chamado resource, e ele vai ficar aqui dentro.
+
+16
+00:01:27.440 --> 00:01:35.840
+Este resource, ele não vai ter mais um tipo dentro dele.
+
+17
+00:01:35.840 --> 00:01:41.840
+Ele não vai ter mais esse tipo aqui. Vamos deletar este tipo aqui e esse
+
+18
+00:01:41.840 --> 00:01:47.440
+cara, ele também não vai ficar mais aqui dentro. Então, dentro do pacote de vídeo
+
+19
+00:01:47.440 --> 00:01:59.440
+vamos criar dois caras diferentes. O vídeo resource, que extends de value
+
+20
+00:01:59.440 --> 00:02:13.440
+object, e também vamos criar aqui dentro o media type, o vídeo media type, que é
+
+21
+00:02:13.440 --> 00:02:23.440
+o enum que vai representar estes carinhas aqui. E aí vamos colocar aqui dentro
+
+22
+00:02:23.440 --> 00:02:33.440
+mesmo. Estes carinhas aqui morrem. Vídeo media type, beleza. E aí o vídeo resource,
+
+23
+00:02:33.440 --> 00:02:45.440
+ele vai ser basicamente, ele vai ter private final video media type, e vai ter também
+
+24
+00:02:45.440 --> 00:02:55.440
+private final resource, resource aqui. Então resource vem antes de vídeo.
+
+25
+00:02:55.440 --> 00:03:01.440
+Dessa forma, o vídeo resource, ele é o cara acoplado que faz o vínculo entre um
+
+26
+00:03:01.440 --> 00:03:09.440
+tipo, daquele recurso, e o vínculo entre o resource em si. Vamos criar aqui o nosso
+
+27
+00:03:09.440 --> 00:03:19.440
+construtor com os dois parâmetros, parâmeters. Legal, né. Estes caras aqui,
+
+28
+00:03:19.440 --> 00:03:27.440
+objects.requiresNoneNull, objects.requiresNoneNull, e o value object aqui, o value object não
+
+29
+00:03:27.440 --> 00:03:35.440
+tem nada. Então, beleza. E aí agora a gente vai precisar aqui basicamente dos getters,
+
+30
+00:03:35.440 --> 00:03:44.440
+então vamos colocar aqui resource, e vamos colocar aqui type. E a gente pode, podemos
+
+31
+00:03:44.440 --> 00:03:56.440
+gerar também aqui, equals e o hashCode, só que vamos usar apenas o vídeo media type.
+
+32
+00:03:56.440 --> 00:04:04.440
+Beleza, ele só vai comparar o type. Ok. Bom, temos aqui o nosso vídeo resource,
+
+33
+00:04:04.440 --> 00:04:08.440
+temos aqui o nosso vídeo media, o resource agora a gente vai trabalhar nele.
+
+34
+00:04:08.440 --> 00:04:18.440
+O resource vai ter o conteúdo, o content type, e aí ele vai ter o checksum, que inclusive
+
+35
+00:04:18.440 --> 00:04:28.440
+no alfabeto vem antes ali. Então vamos colocar esse carinha, the type, vamos tirar então o type
+
+36
+00:04:28.440 --> 00:04:44.440
+daqui. E aí lá no comecinho a gente vai incluir o final string checksum. E aí a gente vai passar
+
+37
+00:04:44.440 --> 00:04:52.440
+o checksum aqui de começo e tirar o type do construtor, e aqui vamos setar o checksum.
+
+38
+00:04:52.440 --> 00:05:04.440
+E é isso, e aqui também a gente vai precisar do getter para o checksum. Beleza. Então já temos aqui
+
+39
+00:05:04.440 --> 00:05:13.440
+o nosso checksum, content type e name. Ok. Agora a gente precisa ver, vamos fazer o seguinte,
+
+40
+00:05:13.440 --> 00:05:19.440
+vamos rodar os testes aqui pra ver o que que quebrou de compilação, que com certeza deve ter quebrado
+
+41
+00:05:19.440 --> 00:05:29.440
+algumas classes aí. Dentre elas, por exemplo, exatamente aqui a parte de fixture. Ok.
+
+42
+00:05:29.440 --> 00:05:41.440
+Então aqui não é mais type direto, é vídeo media type. E aqui também, aqui é vídeo media type.
+
+43
+00:05:41.440 --> 00:06:01.440
+Aqui ele agora espera um checksum, checksum. E aí aqui é checksum, por ora vamos usar um idutils.uuid
+
+44
+00:06:02.440 --> 00:06:14.440
+E ele é uma string. Perfeito. E aqui também a mesma coisa, então aqui é vídeo media type. Beleza.
+
+45
+00:06:14.440 --> 00:06:22.440
+Ele não trabalha ali com checksum, aqui vídeo media type. Perfeito. Então aqui já alteramos.
+
+46
+00:06:23.440 --> 00:06:32.440
+Vamos executar de novo os testes pra ver onde mais quebrou. Ok. Então getVideoById useCase.
+
+47
+00:06:32.440 --> 00:06:38.440
+Bom, esses caras a gente já tem no fixture, a gente não precisa mais deles. Então vamos substituí-los aqui.
+
+48
+00:06:38.440 --> 00:06:50.440
+fixture.videos.audiovideo. E aí aqui esses caras a gente vai mudar para vídeo media type.
+
+49
+00:06:50.440 --> 00:07:05.440
+E aqui também a gente pode importar o fixture.videos.imageMedia e trazer o import estático aqui.
+
+50
+00:07:05.440 --> 00:07:12.440
+Beleza. Vou dar o teste de novo, pegar o próximo programa de compilação, que se não me engano é no caso de uso de criar, exatamente.
+
+51
+00:07:13.440 --> 00:07:25.440
+Tá. createTeste. Então vamos lá. o resourceType ele morre. Aonde a gente está trabalhando aqui.
+
+52
+00:07:25.440 --> 00:07:36.440
+Todos esses lugares que tiver type e ponta a gente vai selecionar e substituir para o vídeo media type.
+
+53
+00:07:37.440 --> 00:07:48.440
+Beleza. E aí já vamos aproveitar e ir até o nosso caso de uso que ele também está quebrado. Possivelmente...
+
+54
+00:07:48.440 --> 00:07:58.440
+Tá, não. Ele ainda não está quebrado. O MediaResourceGateway que precisa alterar. Ele vai recebendo um resource direto,
+
+55
+00:07:58.440 --> 00:08:08.440
+mas o MediaResourceGateway ele não vai trabalhar com o resource direto. Ele vai trabalhar com o VideoResource.
+
+56
+00:08:08.440 --> 00:08:21.440
+Então é isso aí que a gente vai alterar. Então esse cara ele sim trabalha com o VideoResource e esse aqui também.
+
+57
+00:08:21.440 --> 00:08:31.440
+E eles não trabalham mais diretamente com o... Ah tá, ele ainda não tem uma implementação. Mas aqui vai ter que ser alterado.
+
+58
+00:08:31.440 --> 00:08:46.440
+Então, vamos ver aqui. StoreAudioVideo. Esse cara recebe o VideoResource que vai ser o VideoResource.
+
+59
+00:08:47.440 --> 00:08:51.440
+Eu não criei nada? Vamos criar aqui então um FactoryMethod.
+
+60
+00:08:51.440 --> 00:09:15.440
+PublicAestheticVideoResourceWithFinalVideoMediaType aType. Então aqui é aResource e aqui é aType.
+
+61
+00:09:16.440 --> 00:09:33.440
+Return new VideoResource aResource aType. Beleza, então aqui a gente vai usar o if, que será it e o MediaType video.
+
+62
+00:09:33.440 --> 00:09:50.440
+VideoMediaType.video. Deixa eu fazer um importo estático nesse cara aqui. Beleza, vamos copiar isso aqui, trazer aqui pra baixo e esse aqui vai ser trailer.
+
+63
+00:09:51.440 --> 00:10:10.440
+Excelente, agora vamos fazer esse aqui. Esse aqui é banner, agora esse aqui thumbnail e agora esse aqui que é o thumbnail off.
+
+64
+00:10:11.440 --> 00:10:27.440
+Perfeito, então basicamente o nosso comando já cria um resource por variável e isso já diz o que esse resource faz o bind.
+
+65
+00:10:27.440 --> 00:10:34.440
+Então esse cara é o vídeo, então não precisa ter dentro do resource falando qual é o tipo dele. Eu já sei aqui fora que ele é o vídeo.
+
+66
+00:10:34.440 --> 00:10:42.440
+E aí a gente só vai passar pra MediaResourceGate e qual é o tipo, que daí aqui a gente sabe qual que é. Então esse aqui é o vídeo e eu vou passar como vídeo.
+
+67
+00:10:42.440 --> 00:10:50.440
+E assim a gente desvincula totalmente uma coisa da outra, tornando algo muito mais coeso.
+
+68
+00:10:50.440 --> 00:11:19.440
+Vamos continuar com os testes aqui pra ver o que mais quebrou e a parte do update também. Então vamos colar aqui o vídeo, vamos colar aqui o trailer, vamos colar aqui o banner, vamos colar aqui o thumbnail e vamos colar aqui o thumbnail off.
+
+69
+00:11:21.440 --> 00:11:23.440
+Vamos rolar os testes de novo.
+
+70
+00:11:26.440 --> 00:11:36.440
+Update vídeo, beleza. Então o update vídeo não recebe mais isso aqui, vamos selecionar tudo e vamos passar o vídeo media type.
+
+71
+00:11:37.440 --> 00:11:38.440
+Beleza.
+
+72
+00:11:40.440 --> 00:11:50.440
+Falando um pouquinho agora off topic, saindo um pouco aqui do IntelliJ, o Eclipse, e eu gostava muito do Eclipse porque ele mostrava todos os problemas de uma única vez.
+
+73
+00:11:50.440 --> 00:12:03.440
+Aqui a gente precisa ficar fazendo assim, vai, manda de novo rodar, volta, vai, manda rodar, volta, o que é um saquinho.
+
+74
+00:12:04.440 --> 00:12:14.440
+Bom, ele deu problema aqui no nosso teste, muito provavelmente é isso aqui, mock image e mock audio.
+
+75
+00:12:14.440 --> 00:12:43.440
+Esse cara, ele recebe agora o vídeo resource, então a gente vai passar aqui fixture.videos.image passando resource.type e a mesma coisa aqui pra baixo, só que aqui embaixo a gente vai passar audio.video.resource.type.
+
+76
+00:12:44.440 --> 00:12:50.440
+Vou copiar esse cara porque lá no update também tem algo muito parecido, então vamos trazer pra cá também.
+
+77
+00:12:51.440 --> 00:12:53.440
+Legal, vamos rodar todos os testes de novo.
+
+78
+00:12:53.440 --> 00:13:13.440
+Opa, create, papapá, however there was one interaction, wanted but not invoked.
+
+79
+00:13:14.440 --> 00:13:26.440
+Ok, então vamos ver aqui o que pode estar falhando de... será que é esse cara que pode estar...
+
+80
+00:13:28.440 --> 00:13:34.440
+Bom, vamos rodar um por um pra entender o que está dando de diferença aqui, vamos lá.
+
+81
+00:13:34.440 --> 00:13:48.440
+Ok, então muito provavelmente não devem ser esses primeiros caras, eles vão dar tudo true, vamos dar uma olhada aqui nesses daqui.
+
+82
+00:13:49.440 --> 00:14:06.440
+Tá, esse aqui deu false. Por que? expectedvideo.name é vídeo e o actualvideo.name é uma outra coisa totalmente nada a ver.
+
+83
+00:14:06.440 --> 00:14:12.440
+Tá, beleza, então vamos ver como é que está sendo instanciado aqui.
+
+84
+00:14:13.440 --> 00:14:34.440
+Resource.name.name.toLowerCase.concatenando.checkSum.content.type.name. Ok, esse resource tá certo.
+
+85
+00:14:35.440 --> 00:14:41.440
+Acho que eu já sei, na verdade é o seguinte, vamos entrar no useCase.
+
+86
+00:14:42.440 --> 00:14:52.440
+Aqui na parte do create, tá bom, beleza, na verdade é lá embaixo mesmo, na hora de mocar.
+
+87
+00:14:53.440 --> 00:15:08.440
+Esse cara, ele tá gerando um novo cara pra gente, o que não é interessante, porque ele não deve gerar um novo cara, ele deve aproveitar os valores antigos.
+
+88
+00:15:09.440 --> 00:15:14.440
+Então a gente não vai conseguir fazer dessa forma, a gente vai precisar fazer dessa maneira aqui mesmo.
+
+89
+00:15:14.440 --> 00:15:43.440
+E por isso, a gente vai ter que passar a resource.type.
+
+90
+00:15:44.440 --> 00:15:55.440
+A gente vai usar esse cara, porque esse carinha aqui vai ser basicamente o nome dele.
+
+91
+00:15:56.440 --> 00:16:01.440
+Na verdade esse aqui é o resource.name.location.
+
+92
+00:16:02.440 --> 00:16:06.440
+Então, resource.name.
+
+93
+00:16:11.440 --> 00:16:17.440
+E o id, o id vai ser idutils.uuid.
+
+94
+00:16:17.440 --> 00:16:31.440
+Esse cara a gente tem um construtor extra, ah não, ele não recebe id, ele recebe o checksum mesmo, então é resource.checksum.
+
+95
+00:16:31.440 --> 00:16:52.440
+Vamos colocar isso aqui pra uma variável, esse aqui é videoResource, esse cara aqui é o finalVarResource.
+
+96
+00:16:53.440 --> 00:17:03.440
+Beleza, então o primeiro cara é o checksum, o segundo é o name, o segundo é o location, o qual ele supostamente seria armazenado.
+
+97
+00:17:04.440 --> 00:17:13.440
+Ok, vamos copiar esse cara, fazer a mesma coisa aqui, só que aqui a gente vai instanciar o audioVideoMedia.
+
+98
+00:17:13.440 --> 00:17:19.440
+E aqui não é id, é resource.checksum, se não me engano.
+
+99
+00:17:20.440 --> 00:17:25.440
+Então é checksum.name.rawLocation.
+
+100
+00:17:26.440 --> 00:17:28.440
+Ok, vamos copiar esse cara, vamos trazer aqui pro update.
+
+101
+00:17:29.440 --> 00:17:36.440
+E aí vamos executar de novo o testezinho aqui, em tese agora deve bater, aí excelente.
+
+102
+00:17:37.440 --> 00:17:41.440
+Então vamos rolar todos os testes da aplicação aqui pra ver se nenhum outro lugar tá quebrando.
+
+103
+00:17:44.440 --> 00:17:50.440
+Excelente, então todos os testes de domain e use cases já passaram.
+
+104
+00:17:51.440 --> 00:17:54.440
+Perfeito, agora chegamos nesse cara que é onde a gente precisa mudar.
+
+105
+00:17:55.440 --> 00:18:08.440
+O resource mudou, o resource agora é checksum.content.type.name, então o primeiro cara aqui é blob.getcrc36fromString.
+
+106
+00:18:08.440 --> 00:18:14.440
+Esse cara é o nosso querido checksum.
+
+107
+00:18:15.440 --> 00:18:18.440
+E a mesma coisa aqui em cima né, cadê o checksum?
+
+108
+00:18:19.440 --> 00:18:30.440
+Aqui ó, resource.checksum, crc36checksum, esse aqui é o algoritmo.
+
+109
+00:18:31.440 --> 00:18:35.440
+Legal, vamos rodar todos os testes de novo.
+
+110
+00:18:38.440 --> 00:18:50.440
+Opa, aqui quebrou né, então aqui vamos selecionar todos esses caras.
+
+111
+00:18:51.440 --> 00:18:57.440
+A gente vai precisar passar o novo enum, videoMediaType.
+
+112
+00:18:58.440 --> 00:19:05.440
+Opa, tá duplicado né, então videoMediaType, beleza.
+
+113
+00:19:05.440 --> 00:19:13.440
+Rodando todos os testes de novo.
+
+114
+00:19:22.440 --> 00:19:26.440
+Bom, se tá lento assim é porque já não teve problema de compilação.
+
+115
+00:19:27.440 --> 00:19:33.440
+Então o nosso refactor já foi com sucesso, perfeito, já começou a passar os testes.
+
+116
+00:19:34.440 --> 00:19:50.440
+Então já não terá problema porque a gente já tá na camada de estrutura e a gente focou principalmente em mexer na parte de use case, que é onde mais tinha referências aos resources.
+
+117
+00:19:51.440 --> 00:19:58.440
+Bom, é isso, espero que vocês tenham gostado, eu sei que esses refactors às vezes são um pouco complicados de fazer,
+
+118
+00:19:58.440 --> 00:20:03.440
+mas assim, é fundamental que nós como desenvolvedores dominemos a arte de fazer um refactor.
+
+119
+00:20:04.440 --> 00:20:12.440
+E reparem como eu confio tanto nos testes que a gente andou criando, que eu nem me preocupo mais em revisitar pra ver se os testes estão cobrindo tudo,
+
+120
+00:20:13.440 --> 00:20:15.440
+pra depois refatorar, que normalmente é o correto.
+
+121
+00:20:16.440 --> 00:20:18.440
+Num projeto novo, por exemplo, você precisa garantir que os testes estão funcionando corretamente.
+
+122
+00:20:19.440 --> 00:20:25.440
+Aqui como a gente fez junto, como tem uma cobertura absurda, a gente sabe que tá funcionando, então a gente pode ir sem medo.
+
+123
+00:20:25.440 --> 00:20:30.440
+Bom, é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

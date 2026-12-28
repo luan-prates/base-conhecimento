@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.360
+Bom, pessoal, agora a gente vai chegar num momento bem interessante e começar a ter
+
+2
+00:00:06.360 --> 00:00:10.480
+vantagens do que a linguagem Go faz.
+
+3
+00:00:10.480 --> 00:00:19.040
+Bom, eu acredito que você entendeu quando nós damos um dispatch em um evento nosso
+
+4
+00:00:19.040 --> 00:00:20.040
+aqui.
+
+5
+00:00:20.040 --> 00:00:23.600
+No final das contas, o que o dispatch faz?
+
+6
+00:00:23.600 --> 00:00:34.560
+O dispatch percorre todos os nossos handlers de um evento registrado e executa handler
+
+7
+00:00:34.560 --> 00:00:35.560
+por handler.
+
+8
+00:00:35.560 --> 00:00:36.560
+Perfeito?
+
+9
+00:00:36.560 --> 00:00:41.520
+Isso aqui eu acho que você conseguiu pegar essa ideia principal.
+
+10
+00:00:41.520 --> 00:00:50.240
+Agora, uma coisa que talvez você não tenha se ligado é, vamos imaginar que esse handler
+
+11
+00:00:50.240 --> 00:00:55.200
+para ele ser executado é um handler de auditoria, tem que gravar no banco de dados, demora
+
+12
+00:00:55.200 --> 00:00:56.200
+um segundo.
+
+13
+00:00:56.200 --> 00:01:03.200
+Aí, tem o segundo handler que vai executar, demora mais dois segundos, o terceiro demora
+
+14
+00:01:03.200 --> 00:01:07.320
+mais três, o quarto demora mais um segundo.
+
+15
+00:01:07.320 --> 00:01:09.880
+O que vai acontecer?
+
+16
+00:01:09.880 --> 00:01:17.000
+Significa que esse nosso método dispatch vai demorar muito para ser executado, por quê?
+
+17
+00:01:17.000 --> 00:01:24.280
+Porque cada evento, cada vez que eu executo um método handler aqui pra gente, a gente
+
+18
+00:01:24.280 --> 00:01:30.080
+vai executar um método, daí ele vai terminar, aí vai executar o outro, vai executar o outro,
+
+19
+00:01:30.080 --> 00:01:31.080
+vai executar o outro.
+
+20
+00:01:31.080 --> 00:01:37.480
+Ou seja, ele vai enfileirar a execução dessas execuções.
+
+21
+00:01:37.480 --> 00:01:39.520
+Por que isso vai acontecer?
+
+22
+00:01:39.520 --> 00:01:49.760
+Porque isso aqui está rodando de forma síncrona, um após o outro, tudo exatamente na mesma
+
+23
+00:01:49.760 --> 00:01:50.760
+thread.
+
+24
+00:01:50.760 --> 00:01:51.760
+Legal?
+
+25
+00:01:51.760 --> 00:01:58.320
+Agora, uma coisa que seria muito interessante, já que nós estamos utilizando a linguagem
+
+26
+00:01:58.320 --> 00:02:05.280
+Go, seria o seguinte, já pensou se todos esses eventos fossem disparados ao mesmo tempo
+
+27
+00:02:05.280 --> 00:02:12.520
+e rodassem em paralelo, a gente ia ter um dano de performance enorme aqui nesse momento.
+
+28
+00:02:12.520 --> 00:02:17.400
+E essa que é a ideia que nós vamos fazer.
+
+29
+00:02:17.400 --> 00:02:22.520
+Eu acredito que você até já se ligou o que poderia acontecer, talvez eu coloque a
+
+30
+00:02:22.520 --> 00:02:28.480
+palavra Go aqui na frente, esses caras vão ser executados aqui.
+
+31
+00:02:28.480 --> 00:02:37.600
+Porém, o que acontece, olha só, coloquei aqui o Go para que ele pudesse rodar em uma
+
+32
+00:02:37.600 --> 00:02:41.960
+thread separada em cada um dos eventos registrados.
+
+33
+00:02:41.960 --> 00:02:46.440
+Vamos ver o que acontece se eu coloco o Go aqui na frente?
+
+34
+00:02:46.440 --> 00:02:53.560
+Vou chegar aqui, vamos procurar o nosso dispatch, vamos aqui, semi-handler, register, dispatch
+
+35
+00:02:53.560 --> 00:02:59.920
+está para baixo, está aqui, o nosso evento, o nosso event dispatch.
+
+36
+00:02:59.920 --> 00:03:05.760
+Eu vou dar um run aqui para a gente e ele já deu um falhar aqui.
+
+37
+00:03:05.760 --> 00:03:09.440
+Por que ele falhou aqui para a gente?
+
+38
+00:03:09.440 --> 00:03:18.240
+Porque logo de cara ele estava esperando um comportamento do nosso render e esse comportamento
+
+39
+00:03:18.240 --> 00:03:26.400
+já ficou estranho ali para ele, pelo fato de a gente estar utilizando uma função assíncrona,
+
+40
+00:03:26.400 --> 00:03:27.400
+vamos dizer assim.
+
+41
+00:03:27.400 --> 00:03:35.240
+A gente colocou o Go na frente, aí o processo mudou inteiro, porque aqui não tem mais nada
+
+42
+00:03:35.240 --> 00:03:40.840
+para segurar esse for, entende o que eu estou dizendo?
+
+43
+00:03:40.840 --> 00:03:43.600
+Não tem mais nada para segurar esse for.
+
+44
+00:03:43.600 --> 00:03:50.160
+Então a partir daí nós vamos ter uma mudança muito forte de comportamento, apenas tentando
+
+45
+00:03:50.160 --> 00:03:53.840
+deixar isso aqui muito mais rápido.
+
+46
+00:03:53.840 --> 00:03:55.880
+E como que a gente vai fazer isso?
+
+47
+00:03:55.880 --> 00:04:02.220
+No próximo vídeo eu vou te mostrar e você vai ver que a gente já utilizou recursos
+
+48
+00:04:02.220 --> 00:04:09.760
+para fazer isso, mas de uma forma ou de outra nós vamos começar a juntar as peças aqui
+
+49
+00:04:09.760 --> 00:04:10.760
+nesse momento.
+
+50
+00:04:10.760 --> 00:04:11.760
+Beleza?
+
+51
+00:04:11.760 --> 00:04:13.200
+Então até o nosso próximo vídeo.
+
+52
+00:04:13.600 --> 00:04:16.760
+Legendas pela comunidade Amara.org
+

@@ -1,0 +1,358 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.440
+Bom pessoal, no vídeo anterior a gente viu um pouco sobre os modelos de licenciamento
+
+2
+00:00:06.440 --> 00:00:07.440
+do Kong.
+
+3
+00:00:07.440 --> 00:00:12.760
+Agora a gente vai ver um pouco aqui das opções ou modelos de deployment que a gente pode
+
+4
+00:00:12.760 --> 00:00:15.160
+usar o Kong API GIF.
+
+5
+00:00:15.160 --> 00:00:21.000
+O primeiro fato importante que a gente tem que levar em consideração é que o Kong
+
+6
+00:00:21.000 --> 00:00:26.160
+você pode fazer a execução dele usando dois módulos.
+
+7
+00:00:26.160 --> 00:00:32.600
+O primeiro que é chamado DBless, ou Database Less, ou Stamped Data, em uma tradição literal
+
+8
+00:00:32.600 --> 00:00:33.600
+aí.
+
+9
+00:00:33.600 --> 00:00:43.240
+Você faz a declaração dele usando o YAML ou JSON e você monta esse arquivo e aponta
+
+10
+00:00:43.240 --> 00:00:47.960
+no momento da execução, da subida do Kong, falando que o arquivo de configuração está
+
+11
+00:00:47.960 --> 00:00:48.960
+aqui.
+
+12
+00:00:48.960 --> 00:00:55.520
+Então, esse arquivo de configuração vai ter ali coisas como serviços que a gente
+
+13
+00:00:55.520 --> 00:01:00.120
+vai ver daqui a pouco, como rotas, como configurações de plugins, todo o runtime
+
+14
+00:01:00.120 --> 00:01:01.120
+do Kong.
+
+15
+00:01:01.120 --> 00:01:09.800
+Então, a parte importante, o nó tem que ter um arquivo e esse arquivo tem a declaração
+
+16
+00:01:09.800 --> 00:01:12.000
+do Kong para ele subir.
+
+17
+00:01:12.000 --> 00:01:15.520
+Muito parecido com o que a gente fazia no Nginx, quem conhece o Nginx lembra de um arquivo
+
+18
+00:01:15.520 --> 00:01:19.920
+de configuração do Nginx, você aponta lá no momento que o Nginx vai subir e fala
+
+19
+00:01:19.920 --> 00:01:24.680
+meu arquivo de configuração está ali e o Nginx sobe as configurações.
+
+20
+00:01:24.680 --> 00:01:30.160
+Esse modelo não precisa de banco de dados, então você não tem uma dependência externa.
+
+21
+00:01:30.160 --> 00:01:36.280
+Uma vez que essa configuração é lida, ela fica na memória do Kong e o Kong usa isso
+
+22
+00:01:36.280 --> 00:01:40.320
+para executar o roteamento e tudo mais.
+
+23
+00:01:40.320 --> 00:01:45.200
+A parte importante é que isso, se você usar, por exemplo, de maneira distribuída, você
+
+24
+00:01:45.200 --> 00:01:49.080
+pode ganhar um pouco de resiliência, uma vez que ele não tem uma dependência externa,
+
+25
+00:01:49.080 --> 00:01:54.400
+ele não tem que acessar um banco de dados para fazer alguma tipo de configuração.
+
+26
+00:01:54.400 --> 00:01:59.280
+Esse modelo acaba sendo mais fácil de ser gerenciado, porém, você sempre vai ter que
+
+27
+00:01:59.280 --> 00:02:04.720
+rodar o Kong apontando para um arquivo de configuração.
+
+28
+00:02:04.720 --> 00:02:09.440
+O outro modelo, outra opção do deployment é com um banco de dados.
+
+29
+00:02:09.440 --> 00:02:20.600
+Os nós do Kong vão se conectar a um banco de dados e esse banco de dados tem as configurações
+
+30
+00:02:20.600 --> 00:02:21.600
+do Kong.
+
+31
+00:02:21.600 --> 00:02:31.960
+Então, você acaba usando um dos Kongs aqui como controle, ele vai receber as configurações
+
+32
+00:02:31.960 --> 00:02:38.400
+e mandar para o Postgres ou Cassandra, só um ponto importante, na documentação a gente
+
+33
+00:02:38.400 --> 00:02:44.540
+acha alguns pontos falando que o Cassandra é um banco de dados que não tem intenção
+
+34
+00:02:44.540 --> 00:02:49.400
+de dar muito suporte, então é só atenção nesse ponto, eu sugiro que você utilize
+
+35
+00:02:49.400 --> 00:02:53.920
+o Postgres, porque a documentação é mais abrangente e tudo mais.
+
+36
+00:02:53.920 --> 00:03:01.320
+Então nessa configuração com um banco de dados, o Kong se conecta a um banco de dados
+
+37
+00:03:01.320 --> 00:03:06.160
+para buscar as informações de rotas, plugins e serviços e quando você faz a configuração
+
+38
+00:03:06.160 --> 00:03:13.080
+em algum NOC, via API administrativa, ele faz a escrita dessa configuração no banco
+
+39
+00:03:13.080 --> 00:03:14.080
+de dados.
+
+40
+00:03:14.480 --> 00:03:19.440
+Lembrando que quando você usa um banco de dados, você potencialmente tem uma chance
+
+41
+00:03:19.440 --> 00:03:23.960
+de falha, porque existe uma dependência externa.
+
+42
+00:03:23.960 --> 00:03:24.960
+Isso é um problema?
+
+43
+00:03:24.960 --> 00:03:25.960
+Não.
+
+44
+00:03:25.960 --> 00:03:30.520
+Principalmente nos modelos mais novos de Kong, utilizando o modelo chamado Hybrid, que a
+
+45
+00:03:30.520 --> 00:03:34.760
+gente vai ver daqui a pouco, a escrita no banco de dados e a leitura no banco de dados
+
+46
+00:03:34.760 --> 00:03:42.600
+é um pouco reduzida, porque o modelo de deployment fica um pouco usando a arquitetura contra
+
+47
+00:03:42.600 --> 00:03:44.200
+o Plane e o Data Plane.
+
+48
+00:03:44.200 --> 00:03:49.320
+Então, duas primeiras opções, esse é o primeiro elemento que a gente vai depurar,
+
+49
+00:03:49.320 --> 00:03:55.440
+se você quer com banco de dados ou sem banco de dados, de acordo com as características
+
+50
+00:03:55.440 --> 00:03:58.920
+do equipo, você pode escolher.
+
+51
+00:03:58.920 --> 00:04:08.200
+O segundo ponto é você ter a ideia de deployment distribuído, o que é deployment distribuído?
+
+52
+00:04:08.200 --> 00:04:14.800
+Você tem um Kong API Gateway, uma instância chamada de Control Plane, aqui você tem a
+
+53
+00:04:14.800 --> 00:04:22.120
+API de administrativa exposta, ou seja, você vai realizar as configurações aqui, essas
+
+54
+00:04:22.120 --> 00:04:30.560
+configurações vão ser escritas dentro do banco de dados e os outros nós de runtime,
+
+55
+00:04:30.560 --> 00:04:36.440
+onde vai estar a disposição dos seus serviços, aqui vai estar as suas APIs, tanto aqui quanto
+
+56
+00:04:36.440 --> 00:04:41.720
+aqui, porque estão dois nós diferentes, chamados de Data Plane, eles vão ler essas
+
+57
+00:04:41.720 --> 00:04:44.040
+configurações do banco de dados.
+
+58
+00:04:44.040 --> 00:04:50.720
+Então, uma vez que esse Data Plane sobe, no momento de subir, ele vai conectar o banco
+
+59
+00:04:50.720 --> 00:04:59.520
+de dados, buscar as configurações, atualizar a memória do Kong lá e buscar e configurar
+
+60
+00:04:59.520 --> 00:05:00.520
+o Kong.
+
+61
+00:05:00.520 --> 00:05:05.760
+Aqui acontece a mesma coisa e de tempos em tempos a gente fez o refresh dessa informação.
+
+62
+00:05:06.080 --> 00:05:11.840
+Então, isso é uma parte importante, o Kong Manager deve pôr, eles fazem parte aqui da
+
+63
+00:05:11.840 --> 00:05:16.320
+subscrição Enterprise, então você teria que pagar para ter esses caras aqui.
+
+64
+00:05:16.320 --> 00:05:22.040
+Então, esse é o primeiro modelo que você tem com os nós diferentes, um responsável
+
+65
+00:05:22.040 --> 00:05:29.200
+por controlar as configurações e os outros por fazer o runtime das suas APIs, lembra
+
+66
+00:05:29.200 --> 00:05:35.280
+sempre em nós diferentes, esse é o modelo distribuído, eles acessam o banco de dados.
+
+67
+00:05:36.240 --> 00:05:42.520
+O outro modelo, que é o modelo recomendado, é o modelo de deployment híbrido, usando
+
+68
+00:05:42.520 --> 00:05:49.400
+a ideia principalmente de Control Plane e Data Plane, presentes ali no Istio, por exemplo.
+
+69
+00:05:49.400 --> 00:05:56.160
+A ideia dele é que você tenha um Control Plane que somente ele acesse o banco de dados,
+
+70
+00:05:56.160 --> 00:06:02.240
+isso diminui consideravelmente no hit do banco de dados, a batida do banco de dados, se você
+
+71
+00:06:02.240 --> 00:06:07.000
+perceber aqui, no modelo distribuído, todas as instâncias têm acesso direto ao banco
+
+72
+00:06:07.000 --> 00:06:12.960
+de dados, o que não acontece no modelo híbrido, se você olhar aqui o Kong, as instâncias
+
+73
+00:06:12.960 --> 00:06:19.960
+do Data Plane do Kong, elas acessam o Control Plane para receber as configurações.
+
+74
+00:06:19.960 --> 00:06:26.400
+Lógico, aqui tem todo o modelo de criptografia e segurança, usando os certificados para garantir
+
+75
+00:06:26.400 --> 00:06:31.680
+que é o Control Plane mesmo que está mandando, aliás o Kong é bastante rígido nas configurações
+
+76
+00:06:31.760 --> 00:06:38.480
+de segurança, você pode configurar uma rigidez bem alta sobre essas comunicações para garantir
+
+77
+00:06:38.480 --> 00:06:43.960
+que somente o Control Plane esteja mandando as configurações para os seus Data Planes.
+
+78
+00:06:43.960 --> 00:06:49.640
+A diferença majoritária, e aqui o Devport e o Manage, a diferença majoritária aqui
+
+79
+00:06:49.640 --> 00:06:55.000
+é, usando a arquitetura de Control Plane, onde só o Control Plane acessa o banco de
+
+80
+00:06:55.000 --> 00:06:59.960
+dados, a gente tem um hit bem menor do banco de dados, o que permite com que a gente diminua
+
+81
+00:07:00.560 --> 00:07:06.560
+o tamanho das nossas instâncias do banco, uma vez que somente o Control Plane acesse
+
+82
+00:07:06.560 --> 00:07:11.920
+o banco de dados. É importante ressaltar que você não tem a figura única do Control
+
+83
+00:07:11.920 --> 00:07:17.200
+Plane, você não tem uma única instância de Control Plane, isso daqui tem que ser reaplicado
+
+84
+00:07:17.200 --> 00:07:29.200
+como o Data Plane do mesmo modelo, é a mesma ideia, serve a mesma ideia de manter a disponibilidade,
+
+85
+00:07:29.440 --> 00:07:34.440
+eu preciso de mais de um Control Plane e eu preciso de mais de um Data Plane, lembrando
+
+86
+00:07:34.440 --> 00:07:37.920
+que o Data Plane é onde faz a disposição das APIs.
+
+87
+00:07:37.920 --> 00:07:42.520
+Bom pessoal, é isso que a gente tinha para falar sobre o modelo de arquitetura do Kong,
+
+88
+00:07:42.520 --> 00:07:47.800
+no próximo vídeo a gente vai introduzir e explicar um pouco do Docker Compose para
+
+89
+00:07:47.800 --> 00:07:52.640
+a gente começar a subir a nossa infraestrutura. Então, até lá pessoal.
+

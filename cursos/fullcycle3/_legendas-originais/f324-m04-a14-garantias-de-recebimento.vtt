@@ -1,0 +1,246 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.120
+Bom pessoal, até agora a gente falou sobre garantia de entrega, então quando eu mando
+
+2
+00:00:06.120 --> 00:00:07.520
+a mensagem.
+
+3
+00:00:07.520 --> 00:00:12.760
+Mas como é que eu tenho a garantia de recebimento?
+
+4
+00:00:12.760 --> 00:00:13.760
+É isso aí.
+
+5
+00:00:13.760 --> 00:00:21.740
+A gente tem que garantir, e conseguir inclusive falar para o message broker, que esse cara
+
+6
+00:00:21.740 --> 00:00:23.600
+recebeu a mensagem.
+
+7
+00:00:23.600 --> 00:00:30.940
+Novamente galera, olha só que muito louco, eu sempre tenho que pensar em resiliência
+
+8
+00:00:30.940 --> 00:00:33.220
+de forma intencional.
+
+9
+00:00:33.220 --> 00:00:40.060
+Muita gente deixa essas coisas para depois, e novamente, é aquele um parâmetro extremamente
+
+10
+00:00:40.060 --> 00:00:45.740
+simples que vai fazer toda a diferença aí no seu dia a dia, e que você tem que estudar
+
+11
+00:00:45.740 --> 00:00:51.100
+mais a fundo o seu message broker, legal?
+
+12
+00:00:51.100 --> 00:00:59.540
+Eu vou dar um exemplo aqui para vocês, aqui no caso do RabbitMQ, o que acontece é o seguinte,
+
+13
+00:00:59.540 --> 00:01:06.540
+imagina que você é um consumidor, e você está consumindo diversas mensagens ali de
+
+14
+00:01:06.540 --> 00:01:16.300
+um RabbitMQ da vida, e aí você recebe essa mensagem, aí naquele momento que você recebeu,
+
+15
+00:01:16.300 --> 00:01:24.540
+o seu software deu um erro, ou aquele pod caiu, aconteceu qualquer coisa, o que vai
+
+16
+00:01:24.540 --> 00:01:28.020
+acontecer com essa mensagem?
+
+17
+00:01:28.020 --> 00:01:36.780
+Você não conseguiu processar, mas você já tirou essa mensagem do message broker.
+
+18
+00:01:36.780 --> 00:01:39.180
+Consegue perceber o problema?
+
+19
+00:01:39.180 --> 00:01:46.820
+Então essa mensagem vai ser perdida, principalmente se você estiver trabalhando com algo que
+
+20
+00:01:46.820 --> 00:01:57.060
+a gente chama de auto-ack, auto-acknowledgement, ou seja, esse auto-ack faz com que o sistema
+
+21
+00:01:57.060 --> 00:02:07.620
+de mensageria já dê um purge, já descarte aquela mensagem que você recebeu.
+
+22
+00:02:08.620 --> 00:02:18.340
+Um único parâmetro, agora a gente tem uma outra situação, se a gente mudar esse auto-ack
+
+23
+00:02:18.340 --> 00:02:21.940
+para falso, o que vai acontecer?
+
+24
+00:02:21.940 --> 00:02:29.020
+Você vai receber essa mensagem, você vai sair do ar, mas quando você voltar para o
+
+25
+00:02:29.020 --> 00:02:32.660
+ar, você vai receber a mensagem ainda, por quê?
+
+26
+00:02:32.700 --> 00:02:40.220
+Porque você não confirmou que você recebeu essa mensagem para o message broker, olha
+
+27
+00:02:40.220 --> 00:02:43.220
+só que muito louco, entendeu?
+
+28
+00:02:43.220 --> 00:02:51.180
+Porque o auto-ack estava falso, então na prática, no dia a dia, o que vai acontecer?
+
+29
+00:02:51.180 --> 00:02:56.760
+Você vai receber a mensagem, vai fazer o processamento que você precisa, se você
+
+30
+00:02:56.760 --> 00:03:01.820
+cair do ar, você recebe de novo a mesma mensagem, assim que você terminar o processamento que
+
+31
+00:03:01.980 --> 00:03:08.580
+você quer, você vai fazer um commit e aí sim o message broker vai saber que você recebeu
+
+32
+00:03:08.580 --> 00:03:12.580
+e que ele pode jogar fora aquela mensagem.
+
+33
+00:03:12.580 --> 00:03:20.300
+Então nunca trabalhem com auto-ack, porque você vai ter um grande problema aí e isso
+
+34
+00:03:20.300 --> 00:03:29.460
+aí é também algo a se pensar quando a gente está falando em resiliência.
+
+35
+00:03:29.460 --> 00:03:33.980
+Então a parte de garantia de recebimento quando você é um consumidor, você também
+
+36
+00:03:33.980 --> 00:03:37.980
+que tem que ter esses macetes, legal?
+
+37
+00:03:37.980 --> 00:03:45.300
+Um outro caso que pode acontecer aqui também é referente ao pre-fetch, o que é isso no
+
+38
+00:03:45.300 --> 00:03:46.900
+final das contas?
+
+39
+00:03:46.900 --> 00:03:51.140
+Quando você está recebendo uma mensagem, você não vai ficar recebendo essa mensagem
+
+40
+00:03:51.140 --> 00:03:56.620
+de um em um, porque você tem que ficar abrindo a comunicação o tempo inteiro, vai recebendo
+
+41
+00:03:56.620 --> 00:03:58.780
+de um em um, é muito ruim.
+
+42
+00:03:58.780 --> 00:04:03.620
+Então normalmente você vai receber essas mensagens em um batch de mensagens, vamos
+
+43
+00:04:03.620 --> 00:04:07.700
+imaginar de 100 em 100, mas o que vai acontecer?
+
+44
+00:04:07.700 --> 00:04:12.700
+Você vai receber essa mensagem de 100 em 100 e o seu consumidor vai processando essas
+
+45
+00:04:12.700 --> 00:04:21.900
+mensagens, aí vamos imaginar que o seu consumidor, o hardware dele ou a forma como você desenvolveu
+
+46
+00:04:21.900 --> 00:04:27.140
+o software não está conseguindo processar muito bem, ele está muito lento, aí o que
+
+47
+00:04:27.260 --> 00:04:29.060
+vai acontecer?
+
+48
+00:04:29.060 --> 00:04:37.500
+O sistema de mensageria vai falar, puxa vida hein, o Wesley ainda não confirmou que ele
+
+49
+00:04:37.500 --> 00:04:42.780
+recebeu essa mensagem, ele não deu aquele commit, sabe o que eu vou fazer?
+
+50
+00:04:42.780 --> 00:04:50.100
+Eu vou reenviar essas 100 mensagens, e aí ao invés de te ajudar, porque você já está
+
+51
+00:04:50.100 --> 00:04:56.900
+afogado nas mensagens, você vai ficar mais afogado e ainda vai receber mensagens repetidas.
+
+52
+00:04:56.940 --> 00:05:02.420
+E aí você obviamente não vai conseguir dar commit, o que vai acontecer?
+
+53
+00:05:02.420 --> 00:05:07.180
+Ele vai mandando mais e mais mensagens até o seu consumidor cair.
+
+54
+00:05:07.180 --> 00:05:14.820
+Então você vai ter que saber quantas mensagens o seu consumidor consegue consumir por vez,
+
+55
+00:05:14.820 --> 00:05:20.580
+faça teste de estresse, verifique quanto você tem de hardware, etc, etc, por que?
+
+56
+00:05:20.580 --> 00:05:25.100
+Porque você vai ter que ter e saber qual é o número ideal de prefetch para você
+
+57
+00:05:25.300 --> 00:05:33.180
+ter a melhor performance e ter o menor risco de você ficar fora do ar por conta de mensagens
+
+58
+00:05:33.180 --> 00:05:40.620
+que vão sendo encavaladas e mandando ali em batch para você, legal?
+
+59
+00:05:40.620 --> 00:05:48.700
+Então tome cuidado com isso em relação a essas garantias de recebimento, porque também
+
+60
+00:05:48.700 --> 00:05:54.100
+é uma pegadinha muito forte e às vezes a gente deixa passar, beleza?
+
+61
+00:05:54.100 --> 00:05:56.140
+Um grande abraço e é isso aí!
+

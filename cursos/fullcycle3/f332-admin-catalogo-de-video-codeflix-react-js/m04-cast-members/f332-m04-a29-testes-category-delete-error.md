@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - React.js (Front-end)"
+modulo: "Cast members"
+aula: 29
+titulo: "Testes-category delete error"
+duracao: "09:02"
+status: transcrita
+conteudo_id: 9635
+video_id: "18512b0d-f6ba-49cb-a3b7-a463b60e8367"
+temas: []
+---
+
+# Testes-category delete error
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - React.js (Front-end)](../f332-admin-catalogo-de-video-codeflix-react-js.md) › [Cast members](f332-m04-cast-members.md)
+
+← [Testes-category delete](../m04-cast-members/f332-m04-a28-testes-category-delete.md) · [Testes-category create](../m04-cast-members/f332-m04-a30-testes-category-create.md) →
+
+## Transcrição
+
+**[00:00]** Fala pessoal, como é que vocês estão? Eu espero que você esteja muito bem, eu estou muito bem, seja muito bem-vindo, seja muito bem-vinda a mais uma das nossas aulas. Para você que me conhece e para você que não me conhece, meu nome é Victor Alencar, eu sou engenheiro de software com mais de 10 anos de experiência, atualmente trabal já tá atacando cada caso de teste ali na nossa lista, aí no item por item e tratando ele de forma única, né? Porque eu acho que o mais importante é a gente entender a filosofia de teste que a gente já tá implantando e segundo, o que de fato a gente precisa testar. Então, como a gente vem falando aqui várias vezes o a ideia que a gente cria ali o nosso budget de teste a gente consiga né tem uma cor de muito legal de cobertura de teste e para isso a gente não tá testando as cegas a gente tá abrindo ali a nossa ferramenta de coach coverage e a gente está analisando ali o que que ele tá mais reclamando e tá atacando item por item Beleza Então, na última aula, a gente conseguiu ali fazer a parte de teste de deleção e eu queria que a gente desse continuidade, né?
+
+**[01:10]** Deixa eu mudar aqui a minha tela. Olha só. Eu queria muito que a gente testasse esse caso aqui específico, né? Pra que não fique mais nada aqui dentro desse user effect, porque, de fato, esse é o caso que eu julgo ser mais importante. Lembrando que nessa tela de lógica mesmo, o que a gente está precisando mais importante para testar é só essa parte da filtragem que a gente já deixou basicamente testada. E também a gente testou ali a parte da deleção, que eu acho que é outro ponto muito importante dentro da aplicação, para que a gente faça aqui o nosso teste. Então, dito isso, uma das coisas que a gente pode fazer agora é tratar esse caso. E para tratar esse caso, uma das coisas que a gente tem que imaginar, deixa eu vir aqui. A gente conseguiu testar no caso de sucesso e agora eu quero testar no caso de erro. E qual é a diferença?
+
+**[01:56]** A diferença é que aqui a gente conseguiu já de forma generalizada fazer com que a nossa API aqui, REST, retornasse o status 204 para requisição desse ID, não é isso? Então quando esse ID for requisitado pela minha API, eu vou estar retornando o status code correto e eu vou retornar essa resposta de forma correta. Mas no caso aqui, a gente quer testar o caso de erro. Uma das coisas que a gente pode fazer para isso é vir aqui e tentar simular um caso de erro, forçar ali um erro. E para isso, a gente vai ter que sobrescrever esse delete. A gente já fez uma coisa parecida aqui no erro state, que a gente consegue vir aqui e chamar o server.user.
+
+**[02:42]** E dentro dele a gente consegue sobrescrever, ou seja esse server vai ser verdadeiro dentro do escopo do meu teste com isso o que a gente consegue fazer é dessa mesma forma a gente vai ter essa chamada sendo aqui meio que hardcoded ou seja, escrita ali na mão manualmente dentro do meu caso de teste Então eu vou vir aqui agora Eu vou criar um novo it E dentro desse it A gente vai ter o nosso should E aqui ele já O Copilot já me ajudou inclusive A gente vai ter It should handle delete category erro A gente fez o caso de sucesso E agora a gente vai fazer o caso de erro E uma das coisas que a gente vai fazer o caso de erro. E uma das coisas que a gente vai fazer, vocês vão ver que todos os testes estão começando a ficar bem parecidos. Isso é bom porque já está dando bastante consistência para os nossos testes.
+
+**[03:32]** Lá na frente a gente vai continuar refatorando eles para que eles fiquem ainda mais simples. Então o objetivo é que a gente fique mais e mais e mais, cada vez mais simples tá bom e agora o que nós iremos fazer é igual como no outro teste eu vou esperar para que os elementos estejam na tela e depois eu vou buscar o botão de deleção que vai ser o primeiro botão na tela né então por isso a gente vai ter vários botões de delete, mas aí eu vou continuar aqui utilizando o getAllByTestId e agora eu vou dar um fire nesse evento, no meu evento de clique, e por último aqui eu vou escrever minha acessão. Qual vai ser minha acessão? No caso aqui eu não vou esperar catégoria de litros eu vim aqui na minha listagem de categoria e e eu vou esperar que catégoria note de litros esteja na tela a beleza agora que tá faltando a gente fazer é de fato sobrescrever a nossa chamada do server.
+
+**[04:47]** E isso a gente consegue fazer de uma forma bem simples. Aqui em cima, antes do render, eu vou trazer o meu server.use. E aí eu vou simplesmente aqui sobrescrever agora um dos métodos do meu server. E qual é o método que eu vou reescrever? É o método rest.delete é um método resto.de Elite então aqui vou ter resto.de Elite e dentro dele agora eu vou pegar uma chamada de deleção e eu vou refazer essa chamada é isso eu vou ter aqui o nosso Face URL e aqui é o mesmo é de que a gente está utilizando aqui em cima tá então esse é o mesmo é de que a gente tá utilizando aqui em cima tá então esse é o mesmo é de que a gente já tava trazendo do nosso teste e é importante depois que a gente até mude esse aí de canto para que nosso teste ele não fica dependendo dessas estrelas né que possam vim a ficar defasado depois se eu quiser mudar um ok por enquanto a gente não vai se preocupar com essa refatoração tá bom é só importante que você saiba que ela é precisa. Não é o objetivo do que a gente está cobrindo no momento.
+
+**[05:48]** A gente vem aqui agora. Eu vou ter o meu request, response e o contexto. E aqui dentro eu vou retornar como resposta o status 500. E aí a gente vai fazer o nosso teste Onde eu vou colocar o not aqui na frente Vamos dar uma olhadinha Se o nosso teste vai falhar A gente quer que ele fale no primeiro momento, tá bom? E de fato, olha só Eu quero que ele fale porque eu quero que ele retorne aqui Quais são os elementos que estão em tela E de fato a gente tem o nosso snack by item aqui. Trazendo o nosso category not deleted. Então aqui a gente conseguiu com sucesso fazer a renderização daquela nossa barrinha de alerta com o texto correto.
+
+**[06:40]** E agora eu vou vir aqui. Vou salvar. E eu vou esperar o meu teste passar perfeito com isso o nosso coverage já foi aumentado e agora se eu vier aqui atualizar nosso. Se eu voltar agora, olha só que legal. O nosso list category, olha só como é que ele ficou. A gente tem 90% dos nossos statements sendo testados. Basicamente, 85% dos nossos branches, né? Então, 7 de 8. As nossas funções, a gente está aqui com uma coverage muito boa. Então, o nosso list category categoria agora já tá num ponto que eu diria que eu tô até satisfeito, a gente vai depois voltar e testar esses dois itens que ficaram aqui, mas eu quero já partir pra outras coisas também, né?
+
+**[07:38]** E uma das coisas que a gente vai tá refatorando já, mais um pouquinho na frente, é esse category slice, porque ele contém muita coisa que a gente não tá utilizando, né? Então esses testes que não tão passando aqui, vocês vão ver que na verdade, 99% deles são todos itens que a gente vai acabar deletando. Então isso aqui tudo, por exemplo, a gente vai acabar deletando. Então não precisa me preocupar. Mas um dos itens, né, que eu queria vir aqui agora e testar, era por exemplo o meu create category, né? a gente tem três chamadas aqui que a gente pode estar testando e é pra lá que a gente vai agora, pra que o nosso elementos aqui do nosso da nossa feature, né? estejam todos ali com pelo menos uns 90% ali de teste, que é o meu budget pra esses itens, belezinha?
+
+**[08:24]** então galera, eu espero que você tenha curtido essa aula tá? se ficou alguma dúvida, não deixe de mandar a sua dúvida, a sua dúvida é extremamente importante pra mim e pra você me adicione em todas as redes sociais é VitorMLK tá? não tem errado, só tem eu com esse nickname, me adicione no Instagram LinkedIn, GitHub, todas elas lembrando que eu costumo responder mais rápido no Instagram, tá certo? Vou ficar muito feliz com a sua requisição no LinkedIn, com a sua requisição no GitHub, eu vou olhar todas elas, mas se você quiser uma resposta rápida, é no Instagram, me manda lá, que sempre que eu posso eu respondo, tá beleza? Eu vou ficando por aqui, mas eu vejo você no próximo. Até mais!
+
+---
+
+← [Testes-category delete](../m04-cast-members/f332-m04-a28-testes-category-delete.md) · [Testes-category create](../m04-cast-members/f332-m04-a30-testes-category-create.md) →

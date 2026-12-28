@@ -1,0 +1,490 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal tudo bem? Sejam todos muito bem vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:10.000
+Na última aula a gente fez a configuração do nosso Docker Registry.
+
+3
+00:00:10.000 --> 00:00:17.000
+Configuramos a nossa aplicação, a gente criou o repositório no Docker Hub,
+
+4
+00:00:17.000 --> 00:00:20.000
+configuramos o GitHub Actions para se conectar nele,
+
+5
+00:00:20.000 --> 00:00:24.000
+até teve o lance das configurações das variáveis de ambiente.
+
+6
+00:00:24.000 --> 00:00:28.080
+E agora está pronto para a gente executar a nossa aplicação local
+
+7
+00:00:28.080 --> 00:00:32.240
+mas antes disso, se a gente tentar executar a aplicação que a gente tinha buildado
+
+8
+00:00:32.240 --> 00:00:36.200
+ela não vai passar, não vai executar, porque eu precisei
+
+9
+00:00:36.200 --> 00:00:39.620
+fazer alguns ajustes em properties, tá bom?
+
+10
+00:00:41.280 --> 00:00:43.860
+Dentre elas, duas properties
+
+11
+00:00:43.860 --> 00:00:45.280
+em particular.
+
+12
+00:00:53.380 --> 00:00:56.860
+A primeira foi na do Kafka Bootstrap Servers e na do REST Client.Base URL. Então, eu vou mostrar no GitHub, porque acho que vai ficar mais fácil aqui, sabe?
+
+13
+00:00:57.880 --> 00:00:58.360
+Então, vamos lá.
+
+14
+00:00:58.420 --> 00:01:04.800
+A primeira alteração que a gente fez, que eu fiz, foi lá no profile de Production e de Sandbox,
+
+15
+00:01:09.100 --> 00:01:15.180
+fiz foi lá no profil de production e de sandbox colocar o bootstrap, o Kafka Bootstrap Servers apontando para uma variável de ambiente que é até uma variável de ambiente meio redundante, né, porque o próprio Spring
+
+16
+00:01:15.180 --> 00:01:20.940
+ele já faz o override quando o nome é exatamente igual, tá vendo, tipo Kafka e Bootstrap Servers, mas não tem
+
+17
+00:01:20.940 --> 00:01:27.920
+problema, tá tudo bem. E aqui no R resto cliente ou coloquei o base url
+
+18
+00:01:27.920 --> 00:01:35.840
+também é uma variável ambiente nova pra que no é pra que lá no na hora de
+
+19
+00:01:35.840 --> 00:01:55.060
+executar a nossa aplicação a gente consiga apontar para ela inclusive faltou até colocar isso de production então cadê o profile de production faltou ter esse cara aqui também o base url
+
+20
+00:01:55.060 --> 00:02:08.980
+então é vamos deixar aí beleza o e só, né? E uma outra coisa que eu fiz também, eu retirei o Bootstrap Servers aqui do Kafka.
+
+21
+00:02:09.660 --> 00:02:10.820
+Retirei completamente daqui.
+
+22
+00:02:11.300 --> 00:02:13.680
+Para deixar configurado em cada um dos ambientes.
+
+23
+00:02:13.980 --> 00:02:15.560
+E não ficar redundante ali na raiz.
+
+24
+00:02:15.640 --> 00:02:17.600
+Igual a gente está fazendo para outras propriedades.
+
+25
+00:02:17.600 --> 00:02:21.700
+Então, eu coloquei aqui no Development com um Default.
+
+26
+00:02:22.180 --> 00:02:24.360
+No de Production, coloquei aqui.
+
+27
+00:02:25.920 --> 00:02:27.940
+O Sandbox está igual ao do development com default, e nos testes
+
+28
+00:02:27.940 --> 00:02:29.500
+também coloquei
+
+29
+00:02:29.500 --> 00:02:31.980
+aqui esses caras.
+
+30
+00:02:33.340 --> 00:02:33.500
+E,
+
+31
+00:02:34.620 --> 00:02:35.980
+um outro ponto
+
+32
+00:02:35.980 --> 00:02:37.720
+foi adicionar aqui,
+
+33
+00:02:37.720 --> 00:02:39.740
+no Spring
+
+34
+00:02:39.740 --> 00:02:41.720
+Kafka Bootstrap
+
+35
+00:02:42.260 --> 00:02:43.640
+Servers, eu coloquei
+
+36
+00:02:43.640 --> 00:02:44.640
+esse cara aqui também.
+
+37
+00:02:47.100 --> 00:02:52.440
+Estava faltando, porando porque porque a biblioteca do spring cáfrica ele não configura o bootstrap
+
+38
+00:02:52.440 --> 00:02:58.460
+servers de maneira geral igual estava configurando aqui na mão tá vendo aqui
+
+39
+00:02:58.460 --> 00:03:03.200
+pra esse caso a lista contém o factor ele não utiliza só desse dessas
+
+40
+00:03:03.200 --> 00:03:07.500
+configurações ele configura também o adminmin Client e o Producer Client.
+
+41
+00:03:07.820 --> 00:03:11.720
+E tanto o Admin Client quanto o Producer Client precisam da configuração de Bootstrap Server.
+
+42
+00:03:12.340 --> 00:03:15.380
+E da forma como a gente estava fazendo aqui, estava configurando só para o Consumer.
+
+43
+00:03:16.020 --> 00:03:23.460
+E no fim a gente tem os fábricos de retry, a gente tem outras coisas que precisa configurar internamente o Admin e o Producer.
+
+44
+00:03:26.680 --> 00:03:30.240
+Então, o que eu fiz foi basicamente colocar aqui essa configuração para a nossa variável de ambiente, onde está o servidor do Kafka.
+
+45
+00:03:30.960 --> 00:03:34.120
+Aí você pode estar se perguntando, mas como é que estava funcionando antes então?
+
+46
+00:03:34.260 --> 00:03:38.860
+Estava funcionando porque o host era sempre o mesmo, localhost 9200, que é o que ele
+
+47
+00:03:38.860 --> 00:03:50.000
+tenta por padrão e como tinha, estava funcionando. E aí eu acabei nem me dando conta disso, mas colocando essa propriedade aqui ele já passa a funcionar certinho
+
+48
+00:03:50.000 --> 00:04:01.000
+base url aqui no sandbox, a gente já colocou base url, que na verdade aponta para o admin, depois até seria interessante modificar
+
+49
+00:04:01.000 --> 00:04:07.800
+esse aqui é o admin base url, deixar separado e tanto é o do que que eu tava usando
+
+50
+00:04:07.800 --> 00:04:17.640
+esse cara aqui na que clube rosto beleza então basicamente essas foram as alterações e tanto é
+
+51
+00:04:17.640 --> 00:04:20.980
+que eu tava olhando logo aqui eu não tava conseguindo entendeu porque que ele dava
+
+52
+00:04:20.980 --> 00:04:25.700
+eu e depois ele funcionava mas na verdade é porque quando a aplicação subia ele dava erro e depois ele funcionava. Mas na verdade é porque quando a aplicação subia, ele tentava
+
+53
+00:04:25.700 --> 00:04:27.720
+conectar primeiro o admin client
+
+54
+00:04:27.720 --> 00:04:29.700
+config com os valores
+
+55
+00:04:29.700 --> 00:04:31.380
+padrão, que é usando o localhost
+
+56
+00:04:31.380 --> 00:04:33.820
+992. E aí ele não conseguia conectar.
+
+57
+00:04:33.940 --> 00:04:35.460
+E aí eu ficava olhando e falei, ué, mas
+
+58
+00:04:35.460 --> 00:04:36.940
+eu coloquei agora o de ambiente.
+
+59
+00:04:38.060 --> 00:04:39.460
+E aí depois eu via que ele
+
+60
+00:04:39.460 --> 00:04:41.940
+ignorava que o admin client
+
+61
+00:04:41.940 --> 00:04:45.220
+não conseguia e aí ia configurar os outros, como o consumer,
+
+62
+00:04:45.320 --> 00:04:48.100
+o consumer config e o consumer estava pegando certinho.
+
+63
+00:04:48.920 --> 00:04:53.820
+Então, penei um pouquinho para me dar conta dessa falha de configuração que eu tinha deixado,
+
+64
+00:04:54.420 --> 00:05:00.600
+e aí o consumer consegue configurar corretamente, só o admin e o producer que estava com dificuldade lá.
+
+65
+00:05:11.880 --> 00:05:18.560
+vamos ver então se passou já o nosso querido, a nossa nova build tá temos o 32 aqui então eu também andei mexendo, dei uma atualizada aqui
+
+66
+00:05:18.560 --> 00:05:28.880
+nesse Codeflix Infrastructure, eu vou comitar, mas configurei o catálogo app aqui e renomei
+
+67
+00:05:28.880 --> 00:05:32.120
+o outro também, então já configurei, minha parabenidade está bom no number production,
+
+68
+00:05:32.120 --> 00:05:51.840
+mas eu vou colocar sandbox mesmo, e beleza, então vamos executar de novo as outras aplicações.
+
+69
+00:05:51.840 --> 00:05:59.680
+Ele vai... catálogo... ah, pera aí, eu tinha esquecido de deletar ela, né? Então deixa
+
+70
+00:05:59.680 --> 00:06:06.140
+eu deletar porque senão ele vai... é bom, ele subiu um novo container e acho que
+
+71
+00:06:06.140 --> 00:06:08.260
+deu certo, ele já fez isso por padrão.
+
+72
+00:06:09.260 --> 00:06:10.100
+Então, Elasticsearch,
+
+73
+00:06:11.900 --> 00:06:12.380
+Kafka,
+
+74
+00:06:12.500 --> 00:06:13.540
+agora está pegando a versão
+
+75
+00:06:13.540 --> 00:06:16.480
+no lugar correto, para o ConsumerConfig.
+
+76
+00:06:17.120 --> 00:06:18.360
+Kafka também.
+
+77
+00:06:20.140 --> 00:06:21.520
+Deixa eu ir até lá embaixo.
+
+78
+00:06:22.500 --> 00:06:24.520
+Agora sim, ela se conectou no Kafka.
+
+79
+00:06:24.520 --> 00:06:27.680
+Então, agora está funcionando perfeitamente, né?
+
+80
+00:06:27.720 --> 00:06:30.320
+Era só a questão ali do...
+
+81
+00:06:30.320 --> 00:06:32.820
+De ajustar as propriedades de ambiente.
+
+82
+00:06:33.720 --> 00:06:37.340
+Já tô rodando o admin, o catálogo, o LK, Kafka, Kikou, Kirebs.
+
+83
+00:06:37.500 --> 00:06:39.400
+Tamo rodando tudo, né?
+
+84
+00:06:39.480 --> 00:06:42.160
+Então, a gente até pode fazer um teste aqui, ó.
+
+85
+00:06:42.220 --> 00:06:44.400
+Deixa eu abrir o navegador.
+
+86
+00:06:44.720 --> 00:06:54.320
+a gente até pode fazer um teste aqui, deixa eu abrir o navegador se a gente for por exemplo lá no localhost 8081
+
+87
+00:06:54.320 --> 00:06:58.960
+a gente não vai encontrar porque ele está executando aqui dentro da aplicação
+
+88
+00:06:58.960 --> 00:07:06.880
+deixa eu ver se eu fiz o baixo da porta corretamente cadê papapá
+
+89
+00:07:06.880 --> 00:07:07.680
+papapá
+
+90
+00:07:07.680 --> 00:07:12.960
+8081
+
+91
+00:07:12.960 --> 00:07:16.060
+nossa aplicação está rodando
+
+92
+00:07:16.060 --> 00:07:17.780
+na porta certa
+
+93
+00:07:17.780 --> 00:07:20.880
+beleza, mas como ela está rodando dentro do container
+
+94
+00:07:20.880 --> 00:07:22.060
+do
+
+95
+00:07:22.060 --> 00:07:24.160
+do docker
+
+96
+00:07:24.160 --> 00:07:30.380
+falta utilizar o ip correto
+
+97
+00:07:30.380 --> 00:07:35.240
+na verdade eu fiz o banjo incorreto aqui porque a nossa aplicação está rodando
+
+98
+00:07:35.240 --> 00:07:40.400
+oi tem 81 e eu estou fazendo mais de 80 e 80
+
+99
+00:07:40.400 --> 00:07:48.800
+então vamos fazer o seguinte agora vamos rodar de novo deixa eu deletar essa
+
+100
+00:07:48.800 --> 00:07:55.760
+deletar a app e rodar de novo todas as apps aqui e agora a gente vai conseguir atingir ela
+
+101
+00:07:55.760 --> 00:08:09.900
+achei que era por conta da networking do docker mas na verdade não é eu só me confundi mesmo então se a gente for e acessar localhost 8081
+
+102
+00:08:09.900 --> 00:08:15.780
+GraphQL agora ele vai pegar porque agora de fato eu fiz o bind correto né
+
+103
+00:08:15.780 --> 00:08:23.100
+então fazer uma busca aqui beleza nossa aplicação tá rodando bonita é como
+
+104
+00:08:23.100 --> 00:08:28.760
+imaginado até como a gente está com todos os rodando full aqui a gente consegue
+
+105
+00:08:28.760 --> 00:08:35.840
+logar aqui podemos mandar criar por exemplo um gênero novo vamos criar um novo gênero aqui
+
+106
+00:08:35.840 --> 00:08:46.640
+chamado é chamado docker não sei se essa categoria existe mas, não, aparentemente existe
+
+107
+00:08:46.640 --> 00:08:47.880
+então se a gente voltar lá
+
+108
+00:08:47.880 --> 00:08:50.580
+pro navegador
+
+109
+00:08:50.580 --> 00:08:54.900
+e buscar aqui
+
+110
+00:08:54.900 --> 00:08:56.940
+cadê o nosso gênero novo
+
+111
+00:08:56.940 --> 00:08:58.080
+já tá refletido, então
+
+112
+00:08:58.080 --> 00:08:59.880
+a nossa aplicação já tá funcionando
+
+113
+00:08:59.880 --> 00:09:01.560
+de ponta a ponta
+
+114
+00:09:01.560 --> 00:09:04.120
+novamente, se restar alguma dúvida
+
+115
+00:09:04.120 --> 00:09:08.160
+já me avisem eu deixo deixa já
+
+116
+00:09:08.160 --> 00:09:15.880
+só aproveitar para subir lá no repositório o código fonte aqui do
+
+117
+00:09:15.880 --> 00:09:25.880
+codeflix infrastructure codeflix infra infrastructureructure Java já vou subir esse cara
+
+118
+00:09:25.880 --> 00:09:30.100
+e aí vocês já vão poder acessar
+
+119
+00:09:30.100 --> 00:09:31.200
+de maneira
+
+120
+00:09:31.200 --> 00:09:34.280
+mais fácil para gerenciar todos os containers
+
+121
+00:09:34.280 --> 00:09:36.140
+então espero que vocês tenham gostado
+
+122
+00:09:36.140 --> 00:09:37.940
+vejo vocês na próxima aula
+

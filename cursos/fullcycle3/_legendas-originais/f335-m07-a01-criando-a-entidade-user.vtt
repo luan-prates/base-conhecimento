@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:10.000
+E bom, fizemos quase todos os agregados, já estamos terminando.
+
+3
+00:00:10.000 --> 00:00:18.000
+Mas falta um, que é finalizar a parte de account, que na verdade não é nem o account em si, mas o IAM.
+
+4
+00:00:18.000 --> 00:00:23.000
+Que inclusive vamos renomear para IDP.
+
+5
+00:00:24.000 --> 00:00:31.000
+O IDP pode ser ambíguo em alguns casos, mas ele também é conhecido como Identity Provider.
+
+6
+00:00:31.000 --> 00:00:41.000
+E vamos verificar o IDP justamente pela abstração de Identity Provider que pode ser fornecido, que a gente pode ter.
+
+7
+00:00:41.000 --> 00:00:51.000
+Então vamos lá, como é que a gente vai fazer? Eu vou começar criando um user dentro de IDP.
+
+8
+00:00:51.000 --> 00:00:58.000
+O nosso user vai ter basicamente alguns atributos aqui.
+
+9
+00:00:58.000 --> 00:01:06.000
+Então, por exemplo, vamos ter o privateFinal, userId.
+
+10
+00:01:06.000 --> 00:01:15.000
+Depois a gente vai ter privateFinal, string, firstName, privateFinal.
+
+11
+00:01:16.000 --> 00:01:24.000
+Na verdade, esses caras aqui não são final, porque a gente poderia modificá-los.
+
+12
+00:01:24.000 --> 00:01:27.000
+O userId não pode modificar jamais.
+
+13
+00:01:28.000 --> 00:01:51.000
+LastName, private, string, email, private, boolean, enabled, private, email, verified, boolean, email, verified.
+
+14
+00:01:51.000 --> 00:01:59.000
+E por fim, a gente vai ter aqui, private, string, password.
+
+15
+00:01:59.000 --> 00:02:10.000
+E esse password, para o nosso exercício aqui, ele não vai existir sempre.
+
+16
+00:02:10.000 --> 00:02:18.000
+Ele vai ter no momento de criação de um usuário, mas depois disso ele basicamente não vai existir mais.
+
+17
+00:02:18.000 --> 00:02:20.000
+E aí o que a gente vai fazer aqui?
+
+18
+00:02:20.000 --> 00:02:31.000
+Esse nosso user, ele não vai seguir a implementação padrão, igual a gente tem pra count, que eles tem de aggregate root, etc.
+
+19
+00:02:31.000 --> 00:02:35.000
+Não vai ter, ele vai ser um cara diferente mesmo.
+
+20
+00:02:35.000 --> 00:02:41.000
+E, inclusive, a gente pode trabalhar aqui também com o conceito de objetos de valor.
+
+21
+00:02:41.000 --> 00:02:44.000
+Então, por exemplo, aqui no person a gente já tem o email.
+
+22
+00:02:44.000 --> 00:02:47.000
+Aqui a gente pode mapear o email.
+
+23
+00:02:47.000 --> 00:02:58.000
+FirstName e LastName, a gente tem o nosso name, então a gente pode modificar para name, que sai fora.
+
+24
+00:02:58.000 --> 00:03:04.000
+E o email verified e enabled não tem nada, e o password não tem nada.
+
+25
+00:03:04.000 --> 00:03:07.000
+Não vai fazer diferença aqui pra gente.
+
+26
+00:03:07.000 --> 00:03:13.000
+E então, dito isso, a gente pode começar construindo o nosso construtor.
+
+27
+00:03:13.000 --> 00:03:22.000
+Então, eu vou até, Alt, Insert, Constructor, com todos os nossos integrantes aqui.
+
+28
+00:03:22.000 --> 00:03:29.000
+Vou colocar getters e agora vou colocar os setters.
+
+29
+00:03:29.000 --> 00:03:35.000
+Porque, como vocês já sabem bem, os nossos setters, por não ser anêmicos,
+
+30
+00:03:36.000 --> 00:03:45.000
+por a nossa entidade não ser anêmica, a gente quer encapsular o comportamento e as propriedades,
+
+31
+00:03:45.000 --> 00:03:50.000
+a gente vai colocar isso como privado e colocar validações em cima.
+
+32
+00:03:50.000 --> 00:03:52.000
+Então, aqui, por exemplo, diz...
+
+33
+00:03:52.000 --> 00:03:59.000
+Opa, vamos trazer aqui o nosso user implementa de AssessionConcerns.
+
+34
+00:03:59.000 --> 00:04:13.000
+Então, aqui, diz.notNull, name, userName should not be null.
+
+35
+00:04:15.000 --> 00:04:23.000
+Email também, final, email, userEmail should not be null.
+
+36
+00:04:23.000 --> 00:04:32.000
+O enabled, boolean, diferente de nulo.
+
+37
+00:04:32.000 --> 00:04:39.000
+Então, enabled, dois pontos, que vai ser o padrão.
+
+38
+00:04:39.000 --> 00:04:47.000
+EmailVerified, diferente de nulo.
+
+39
+00:04:47.000 --> 00:04:51.000
+EmailVerified, dois pontos, false.
+
+40
+00:04:53.000 --> 00:05:00.000
+E aqui ele, opa, diferente de nulo.
+
+41
+00:05:00.000 --> 00:05:10.000
+EmailVerified, e aqui em segundo dá para boolean, beleza.
+
+42
+00:05:14.000 --> 00:05:21.000
+Password, o password, aqui que tem um segredinho.
+
+43
+00:05:21.000 --> 00:05:26.000
+O password vai ser validado na hora de criar, mas depois ele pode ser nulo.
+
+44
+00:05:26.000 --> 00:05:30.000
+Então, por isso, eu não vou colocar a validação aqui nele.
+
+45
+00:05:32.000 --> 00:05:41.000
+Beleza, o nosso construtor, ele vai ser privado, a gente vai criar um hookzinho, né,
+
+46
+00:05:41.000 --> 00:05:46.000
+para facilitar o acesso, facilitar a construção dele.
+
+47
+00:05:46.000 --> 00:05:55.000
+Aqui a gente vai basicamente chamar, diz.set, opa, userID, cadê?
+
+48
+00:05:55.000 --> 00:06:02.000
+Ah tá, não temos um set userID.
+
+49
+00:06:02.000 --> 00:06:28.000
+Diz.set, beleza, userID, diz.setname, diz.setemail, diz.setenabled,
+
+50
+00:06:29.000 --> 00:06:45.000
+diz.setemailverified, diz.setpassword, password, e aqui a gente vai mudar para boolean também.
+
+51
+00:06:45.000 --> 00:06:55.000
+O userID é o seguinte, a gente não vai ter o userID na criação,
+
+52
+00:06:55.000 --> 00:07:01.000
+porque esse userID vai ser derivado do identityProvider, né,
+
+53
+00:07:01.000 --> 00:07:08.000
+então aqui a gente pode construir aqui a implementação igual fizemos para qual deles,
+
+54
+00:07:08.000 --> 00:07:13.000
+para o plano, agora não lembro qual, mas chamada de empty.
+
+55
+00:07:13.000 --> 00:07:25.000
+Empty, new userID, beleza, e aí a gente vai expor dois factors, métodos aqui,
+
+56
+00:07:25.000 --> 00:07:40.000
+que é basicamente user, new user, então return new user passando userID.empty,
+
+57
+00:07:40.000 --> 00:07:57.000
+a gente vai passar aqui basicamente o name, email, if, name, email e password, password, password,
+
+58
+00:07:59.000 --> 00:08:07.000
+string, password, isso aqui é o básico que a gente precisa para criar um usuário,
+
+59
+00:08:07.000 --> 00:08:20.000
+nome, email e senha, então vamos passar aqui, name, email, enabled, true, emailverified, false, password.
+
+60
+00:08:20.000 --> 00:08:27.000
+Beleza, e aqui a gente pode colocar a validação, então por exemplo, not empty,
+
+61
+00:08:27.000 --> 00:08:31.000
+tudo bem que a gente não vai conseguir fazer a validação aqui,
+
+62
+00:08:31.000 --> 00:08:41.000
+porque justamente a gente não está dentro do objeto ainda,
+
+63
+00:08:41.000 --> 00:08:52.000
+mas a gente pode utilizar, por exemplo, de construtores mais avançados,
+
+64
+00:08:52.000 --> 00:08:57.000
+então vamos fazer o seguinte, userID, name, email, boolean, verified, password,
+
+65
+00:08:57.000 --> 00:09:07.000
+esse cara recebe tudo, e aí a gente vai construir um intermediário que não recebe password,
+
+66
+00:09:09.000 --> 00:09:17.000
+esse que não recebe password, consequentemente não valida password,
+
+67
+00:09:18.000 --> 00:09:25.000
+ou seja, vamos tirar esse cara daqui, ele não seta password, porque ele não trabalha com password,
+
+68
+00:09:25.000 --> 00:09:35.000
+e esse que trabalha com password, na verdade, ele vai chamar this, passando user, name, email, enabled, emailverified,
+
+69
+00:09:36.000 --> 00:09:48.000
+e vai chamar o setPassword, mas aqui sim, this, not empty, if, have, password,
+
+70
+00:09:48.000 --> 00:10:02.000
+ou seja, user, password, cannot be empty, for new users, por exemplo.
+
+71
+00:10:03.000 --> 00:10:13.000
+Agora sim, estamos validando, e aí poderia ter o if, e o if não vai ter o password,
+
+72
+00:10:14.000 --> 00:10:25.000
+mas em contrapartida vai ter o boolean enabled e o final boolean emailverified,
+
+73
+00:10:26.000 --> 00:10:35.000
+enabled, emailverified, e vai ter também o userID, vai receber o finalID,
+
+74
+00:10:37.000 --> 00:10:44.000
+ID, só não recebe o password, ou seja, o password a gente está validando quando cria,
+
+75
+00:10:44.000 --> 00:10:49.000
+e na hora de restaurar, de um usuário já existente, a gente não recebe o password mais,
+
+76
+00:10:49.000 --> 00:10:57.000
+porque o password fica lá no identity provider, a gente não fica transitando a senha do usuário para lá e para cá.
+
+77
+00:10:58.000 --> 00:11:09.000
+Bacana? Então, é isso, esse é o básico do básico do user, e aí a gente vai criar aqui também uns outros helpers,
+
+78
+00:11:09.000 --> 00:11:14.000
+que a gente vai acabar usando lá na frente, e um deles é basicamente o groupID,
+
+79
+00:11:14.000 --> 00:11:26.000
+tá bom? Então, o groupID, ele é uma string, porque ele vai ser um identificador, não deveria ser vazio,
+
+80
+00:11:26.000 --> 00:11:29.000
+e esse cara nunca pode ser vazio.
+
+81
+00:11:30.000 --> 00:11:38.000
+O groupID vai ser para a gente utilizar na próxima aula, quando a gente for criar o gateway de user,
+
+82
+00:11:38.000 --> 00:11:46.000
+vai ficar um pouco mais claro para que ele é usado, mas ele é basicamente um value object para encapsular,
+
+83
+00:11:46.000 --> 00:11:49.000
+um identificador de um grupo, apenas isso, não tem muito segredo.
+
+84
+00:11:50.000 --> 00:11:56.000
+Bacana? Então, é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

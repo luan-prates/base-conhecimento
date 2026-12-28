@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.200
+Bom pessoal, agora nós já criamos o nosso handler e agora a gente precisa juntar as
+
+2
+00:00:07.200 --> 00:00:08.200
+pontas.
+
+3
+00:00:08.200 --> 00:00:09.840
+Como é que eu vou juntar as pontas?
+
+4
+00:00:09.840 --> 00:00:19.040
+Eu vou aqui no meu cmd, vou aqui em main e olha só que interessante, aqui eu vou estabelecer
+
+5
+00:00:19.040 --> 00:00:23.000
+a minha conexão com o Kafka.
+
+6
+00:00:23.000 --> 00:00:25.680
+Como que eu faço isso aqui galera?
+
+7
+00:00:25.680 --> 00:00:35.360
+Eu vou fazer o seguinte, eu vou criar aqui config-map ckafka.config-map, o que é ckafka
+
+8
+00:00:35.360 --> 00:00:36.360
+Wesley?
+
+9
+00:00:36.360 --> 00:00:37.960
+O que significa isso?
+
+10
+00:00:37.960 --> 00:00:44.600
+Na realidade, aqui eu vou usar o Kafka da Confluent, mas eu vou criar um apelido para
+
+11
+00:00:44.600 --> 00:00:49.840
+ele chamado ckafka, porque para a gente saber que é o Confluent Kafka, que não é a minha
+
+12
+00:00:49.840 --> 00:00:52.320
+biblioteca que a gente criou, legal?
+
+13
+00:00:52.320 --> 00:01:02.120
+E aqui eu vou colocar assim então, bootstrap-servers localhost 2.9092, não pode ser mais localhost
+
+14
+00:01:02.120 --> 00:01:08.120
+porque nós estamos rodando dentro do container, né?
+
+15
+00:01:08.120 --> 00:01:14.200
+Então eu vou colocar aqui, ckafka 2.9092, eu acho que é 9094, daqui a pouco a gente
+
+16
+00:01:14.200 --> 00:01:15.200
+checa isso.
+
+17
+00:01:15.200 --> 00:01:19.720
+Groupid eu vou chamar de wallet aqui para mim.
+
+18
+00:01:19.720 --> 00:01:31.040
+E agora com isso, eu vou chamar o meu producer ckafka-producer, dois pontos, igual a ckafka.new
+
+19
+00:01:31.040 --> 00:01:37.160
+ckafka-producer, e aqui eu tenho que passar o nosso config-map, legal?
+
+20
+00:01:37.160 --> 00:01:42.120
+Agora que eu já tenho o meu ckafka-producer, o que que eu vou fazer?
+
+21
+00:01:42.120 --> 00:01:47.520
+Eu preciso passar esse produtor no meu handler, lembra?
+
+22
+00:01:47.520 --> 00:01:53.240
+Então o lance é o seguinte, olha só que interessante, eu tenho o event-dispatcher,
+
+23
+00:01:53.240 --> 00:02:00.080
+eu tenho o meu evento, que a gente criou, e agora o que que eu quero fazer?
+
+24
+00:02:00.080 --> 00:02:04.760
+Eu quero simplesmente registrar esse meu evento.
+
+25
+00:02:04.760 --> 00:02:08.360
+Como é que eu registro esse meu evento, simplesmente?
+
+26
+00:02:08.360 --> 00:02:14.400
+Vou registrar assim, event-dispatcher.register, aqui eu vou colocar o nome da minha transação
+
+27
+00:02:14.400 --> 00:02:22.720
+que é transaction-created, é o nome do meu evento, e aqui eu vou passar o handler
+
+28
+00:02:22.720 --> 00:02:33.200
+do meu ckafka, que é handler.transaction, e aqui eu vou passar o meu producer do ckafka
+
+29
+00:02:33.200 --> 00:02:36.360
+que eu acabei de colocar, legal?
+
+30
+00:02:36.360 --> 00:02:47.200
+Ou eu poderia fazer handler.new-transaction e passasse o ckafka-producer, também daria
+
+31
+00:02:47.200 --> 00:02:49.480
+na mesma aqui, beleza?
+
+32
+00:02:49.480 --> 00:02:52.560
+Então com isso agora, o que que acontece?
+
+33
+00:02:52.560 --> 00:03:02.440
+Toda vez que a gente chamar o nosso evento transaction-created, legal, se a gente olhar
+
+34
+00:03:02.440 --> 00:03:08.960
+aqui, transaction-created, o que que vai acontecer?
+
+35
+00:03:08.960 --> 00:03:13.640
+Esse nosso handler agora aqui, ele vai ser executado, legal?
+
+36
+00:03:13.640 --> 00:03:17.400
+É basicamente isso que tá acontecendo agora.
+
+37
+00:03:17.400 --> 00:03:23.560
+E agora eu tô feliz, porque em tese, quando eu rodar nossa aplicação, tudo em tese deve
+
+38
+00:03:23.560 --> 00:03:24.560
+funcionar.
+
+39
+00:03:24.560 --> 00:03:33.400
+A única coisa que eu não criei ainda aqui, foi o nosso tópico do Apache Kafka, tá?
+
+40
+00:03:33.400 --> 00:03:34.800
+Então o que que eu vou fazer?
+
+41
+00:03:34.800 --> 00:03:42.400
+No nosso próximo vídeo, eu vou executar, fazer os testes que a gente tem que fazer,
+
+42
+00:03:42.400 --> 00:03:48.520
+mas eu vou, nesse momento, acessar esse meu container do Kafka e eu vou criar manualmente
+
+43
+00:03:48.520 --> 00:03:49.960
+esse tópico, tá?
+
+44
+00:03:49.960 --> 00:03:55.960
+Eu poderia até utilizar o Confluent Control Center pra fazer isso aqui, eu poderia até
+
+45
+00:03:55.960 --> 00:04:00.200
+subir ele no Docker Compose, deixa eu ver se a gente consegue subir, às vezes fica
+
+46
+00:04:00.200 --> 00:04:04.000
+até mais fácil, deixa eu ver se o Copilot ajuda.
+
+47
+00:04:04.000 --> 00:04:17.600
+Confluent Control Center, vamos ver se o meu Copilot ajuda aqui.
+
+48
+00:04:17.600 --> 00:04:25.920
+Deixa eu ver, se não eu pego um Control Center pronto aqui pra gente.
+
+49
+00:04:25.920 --> 00:04:35.560
+Control Center, e aqui eu tenho a imagem do Control Center, deixa eu ver se eu pego aqui.
+
+50
+00:04:35.560 --> 00:04:40.520
+Deixa eu ver se eu tenho, galera, um Control Center prontinho aqui pra gente utilizar,
+
+51
+00:04:40.520 --> 00:04:41.960
+se não eu pego no próximo vídeo.
+
+52
+00:04:41.960 --> 00:04:48.440
+Pô, seguinte, eu vou pegar no próximo, ah não, aqui ó, ele achou, Enterprise Control
+
+53
+00:04:48.440 --> 00:04:49.440
+Center.
+
+54
+00:04:49.440 --> 00:04:53.480
+Vamos ver se esse cara vai funcionar, eu só vou tirar algumas dependências que a gente
+
+55
+00:04:53.480 --> 00:05:04.420
+não precisa ter aqui, né, que é o Kafka, etc, vamos ver se ele vai conseguir rodar
+
+56
+00:05:04.420 --> 00:05:05.420
+dessa forma.
+
+57
+00:05:05.420 --> 00:05:10.720
+Se ele não conseguir rodar, apesar que ele tá chamando aqui ksqlDB, etc, eu vou fazer
+
+58
+00:05:10.720 --> 00:05:14.920
+o seguinte, galera, no próximo vídeo eu já venho com isso pronto pra gente não ficar
+
+59
+00:05:14.920 --> 00:05:18.080
+perdendo tempo na hora de a gente trazer, beleza?
+
+60
+00:05:18.080 --> 00:05:18.600
+Então vamos nessa.
+

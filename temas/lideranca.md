@@ -79,3 +79,15 @@ Mais 42 aulas: use a busca.
 - [Anatomia das quorum queues](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a04-anatomia-das-quorum-queues.md) — RabbitMQ, 16:42, 13 menções
 - [Criando um tópico com réplicas](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a08-criando-um-topico-com-replicas.md) — Apache Kafka, 14:17, 10 menções
 - [Anatomia dos streams](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a03-anatomia-dos-streams.md) — RabbitMQ, 09:33, 5 menções
+
+## Full Cycle 3.0 — 7 aulas
+
+**Comece por estas:**
+
+- [Garantias de entrega](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a11-garantias-de-entrega.md) — Arquitetura baseada em microsserviços, 09:23, 13 menções
+- [Partition leadership](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a09-partition-leadership.md) — Apache Kafka, 04:29, 5 menções
+- [Garantia de entrega de mensagens](../cursos/fullcycle3/f327-apache-kafka/m01-introducao/f327-m01-a10-garantia-de-entrega-de-mensagens.md) — Apache Kafka, 08:59, 6 menções
+- [Teste Gênero Lista 1](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m05-trabalhando-com-genre/f332-m05-a14-teste-genero-lista-1.md) — Admin catalogo de vídeo - Codeflix - React.js (Front-end), 11:19, 5 menções
+- [Teste Gênero Tabela](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m05-trabalhando-com-genre/f332-m05-a10-teste-genero-tabela.md) — Admin catalogo de vídeo - Codeflix - React.js (Front-end), 15:18, 6 menções
+- [Iniciando um agente consul](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m06-service-discovery-e-consul/f316-m06-a08-iniciando-um-agente-consul.md) — Comunicação entre sistemas, 14:30, 5 menções
+- [Garantias de entrega com Kafka](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a10-garantias-de-entrega-com-kafka.md) — Fundamentos da arquitetura de software, 10:15, 6 menções

@@ -1,0 +1,670 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.800
+Bom pessoal, no nosso vídeo anterior, a gente deu uma passeada para o nosso código
+
+2
+00:00:06.800 --> 00:00:12.840
+Go, que vai fazer uma chamada para o nosso código Node, ok?
+
+3
+00:00:12.840 --> 00:00:14.440
+Agora, o que eu vou fazer?
+
+4
+00:00:14.440 --> 00:00:21.360
+Eu quero passear contigo no código Node, que eu tenho aqui uma pasta Node.js, courses.js.
+
+5
+00:00:21.360 --> 00:00:24.800
+O que nós temos aqui nesse código, tá?
+
+6
+00:00:24.800 --> 00:00:33.040
+Muita parte desse código, pessoal, é referente à importação das bibliotecas da OpenTelemetry.
+
+7
+00:00:33.040 --> 00:00:39.880
+Então a gente pega aqui o TracerProvider do OpenTelemetry, a gente precisa do OpenTelemetry
+
+8
+00:00:39.880 --> 00:00:48.040
+Tracing, e nós precisamos também aqui, ó, Console.SpanExporter e Simple.SpanExporter.
+
+9
+00:00:48.040 --> 00:00:49.040
+O que que...
+
+10
+00:00:49.040 --> 00:00:50.040
+Processor.
+
+11
+00:00:50.040 --> 00:00:51.040
+O que isso significa?
+
+12
+00:00:51.040 --> 00:00:56.480
+Um cara processa os dados que vão ser, podem ser enviados para algum lugar, e nesse caso
+
+13
+00:00:56.480 --> 00:00:59.760
+vai ser o Zipkin, tá?
+
+14
+00:00:59.760 --> 00:01:05.000
+E o outro cara, a gente consegue até pegar essas informações no console, tá?
+
+15
+00:01:05.000 --> 00:01:08.440
+Então a gente está registrando esses dois caras aqui.
+
+16
+00:01:08.440 --> 00:01:15.960
+Então a gente inicializou o exporter do Zipkin, a gente criou um provider, e nesse provider
+
+17
+00:01:15.960 --> 00:01:20.760
+é onde a gente vai registrar os caras que a gente vai falar.
+
+18
+00:01:20.760 --> 00:01:27.880
+Então nesse caso, o SpanExporter, então eu vou registrar esse cara aqui, legal?
+
+19
+00:01:27.880 --> 00:01:31.440
+E adicionar ele ao meu provider, legal?
+
+20
+00:01:31.440 --> 00:01:37.960
+E o nosso outro ponto é que nós vamos fazer isso da mesma forma que a gente fez aqui em
+
+21
+00:01:37.960 --> 00:01:40.400
+cima, a gente vai fazer com o Zipkin, tá?
+
+22
+00:01:40.400 --> 00:01:46.480
+O Zipkin é a ferramenta de tracing distribuído para a gente conseguir ver os tracings, tá?
+
+23
+00:01:46.480 --> 00:01:47.680
+Então o que que eu fiz?
+
+24
+00:01:47.680 --> 00:01:54.080
+Eu chamei esse serviço de CourseService, passei a URL do Zipkin e estou registrando
+
+25
+00:01:54.080 --> 00:01:56.920
+o Zipkin aqui como um provider.
+
+26
+00:01:56.920 --> 00:02:01.760
+Então ó, esse SpanProcessor que a gente colocou aqui, que a gente está utilizando,
+
+27
+00:02:01.760 --> 00:02:09.080
+a gente utiliza, né, a gente passa por parâmetro qual é o provider que a gente vai trabalhar.
+
+28
+00:02:09.080 --> 00:02:16.280
+Um é o nosso SpanProcessor e o outro é o nosso Zipkin aqui pra gente.
+
+29
+00:02:16.280 --> 00:02:23.000
+E agora a coisa fica fácil de entender, mesmo que você não seja um programador JavaScript,
+
+30
+00:02:23.000 --> 00:02:24.000
+tá?
+
+31
+00:02:24.000 --> 00:02:28.200
+A gente vai subir um web server aqui que é o Express, e aqui vai ser o seguinte, quando
+
+32
+00:02:28.200 --> 00:02:34.440
+alguém acessar a nossa URL barra, vão acontecer algumas coisas aqui.
+
+33
+00:02:34.440 --> 00:02:38.760
+Primeira coisa, nós vamos esperar um pouquinho.
+
+34
+00:02:39.000 --> 00:02:44.960
+Nós vamos fazer a conexão com o nosso banco de dados SQLite, que já está pronto.
+
+35
+00:02:44.960 --> 00:02:54.400
+Eu tenho um banco de dados SQLite aqui ó, db.sqlite3, e eu vou fazer um SELECT asterisco
+
+36
+00:02:54.400 --> 00:02:56.040
+aqui pra gente.
+
+37
+00:02:56.040 --> 00:03:02.520
+E o resultado desse SELECT asterisco eu vou retornar como JSON, beleza?
+
+38
+00:03:02.520 --> 00:03:06.480
+E vou colocar aqui pra gente na porta 3000.
+
+39
+00:03:06.800 --> 00:03:10.360
+Essa que é a minha ideia principal aqui nesse momento, tá?
+
+40
+00:03:10.360 --> 00:03:16.680
+Então deixa eu até colocar aqui bonitinho pra gente, só pra não ficar um código peioso,
+
+41
+00:03:16.680 --> 00:03:19.880
+que daí fica melhor aqui pra gente inclusive entender.
+
+42
+00:03:19.880 --> 00:03:23.720
+Então basicamente, a grande pegada aqui que a gente vai fazer é o seguinte, a gente vai
+
+43
+00:03:23.720 --> 00:03:28.360
+selecionar tudo que tem no banco de dados e retornar aqui no formato JSON.
+
+44
+00:03:28.360 --> 00:03:33.080
+Aqui a gente abriu a conexão com o banco, eu sei que, galera, isso aqui é um código
+
+45
+00:03:33.080 --> 00:03:34.080
+exemplo, né?
+
+46
+00:03:34.080 --> 00:03:38.160
+Eu sei que você não vai abrir a conexão com o banco dentro do próprio Handler, mas
+
+47
+00:03:38.160 --> 00:03:40.560
+eu tô colocando isso aqui como exemplo pra você.
+
+48
+00:03:40.560 --> 00:03:45.360
+Então a gente vai abrir a conexão aqui com esse cara, a gente vai demorar um pouquinho
+
+49
+00:03:45.360 --> 00:03:53.000
+aqui pra gente, e depois disso nós vamos deixar a porta aberta, legal?
+
+50
+00:03:53.000 --> 00:03:56.300
+Então essa é a pegada que a gente vai fazer.
+
+51
+00:03:56.300 --> 00:04:04.180
+Se você perceber, o nosso ponto principal aqui é a gente conseguir pegar essas informações
+
+52
+00:04:04.180 --> 00:04:09.860
+que estão rodando aqui e jogar pro nosso Zipkin, legal?
+
+53
+00:04:09.860 --> 00:04:14.720
+Galera, o que nós vamos fazer agora aqui, somente pra você saber, tá?
+
+54
+00:04:14.720 --> 00:04:24.580
+Eu vou entrar aqui, vou dar um node courses.js pra subir essa minha aplicação, legal?
+
+55
+00:04:24.580 --> 00:04:31.340
+Outra coisa que eu vou fazer é subir a minha aplicação em Go ali pra gente.
+
+56
+00:04:31.340 --> 00:04:38.140
+Então eu vou dar um go run main.go e a minha aplicação também tá no ar.
+
+57
+00:04:38.140 --> 00:04:45.600
+A minha aplicação Go tá rodando na minha porta 8888 e a minha aplicação Node tá rodando
+
+58
+00:04:45.600 --> 00:04:47.260
+na porta 3000.
+
+59
+00:04:47.260 --> 00:04:53.580
+A minha ideia é que a minha aplicação Go acesse a minha aplicação Node, pegue aquele
+
+60
+00:04:53.580 --> 00:04:58.300
+JSON e retorne esse JSON nessa aplicação aqui.
+
+61
+00:04:58.300 --> 00:05:02.860
+Então a gente tem uma aplicação que consulta um JSON, recebe o JSON de volta e imprime
+
+62
+00:05:02.860 --> 00:05:05.260
+o JSON na aplicação número 1.
+
+63
+00:05:05.260 --> 00:05:07.520
+Vamos ver o que acontece agora aqui?
+
+64
+00:05:07.520 --> 00:05:10.260
+Então nós vamos fazer o seguinte, pessoal.
+
+65
+00:05:10.260 --> 00:05:19.860
+Eu vou rodar localhost 2.8888, vou dar um enter e tenho aqui o meu resultado.
+
+66
+00:05:19.860 --> 00:05:25.020
+Dá até pra ver o rows ali que a gente colocou no Node.js.
+
+67
+00:05:25.020 --> 00:05:31.940
+E agora Wesley, o que tem isso a ver com o que a gente falou de OpenTelemetry?
+
+68
+00:05:31.940 --> 00:05:34.780
+Aparentemente tá tudo normal, concordam comigo?
+
+69
+00:05:34.780 --> 00:05:36.260
+Só que não.
+
+70
+00:05:36.260 --> 00:05:42.820
+Tanto essa aplicação em Go quanto a aplicação em Node, elas são capazes de jogar essas
+
+71
+00:05:42.820 --> 00:05:45.620
+informações de telemetria no Zipkin.
+
+72
+00:05:45.620 --> 00:05:51.940
+Então se eu for agora no Zipkin aqui, deixa eu dar uma atualizadinha nesse cara, o que
+
+73
+00:05:51.940 --> 00:05:54.660
+que vai acontecer?
+
+74
+00:05:54.660 --> 00:05:56.940
+Olha só que interessante, pessoal.
+
+75
+00:05:56.940 --> 00:06:06.380
+A gente vai ver que quando eu chamei full cycle platform, que é o nome que eu dei pro
+
+76
+00:06:06.380 --> 00:06:11.860
+root aqui da nossa aplicação, lá na aplicação Go, você vai perceber o que?
+
+77
+00:06:11.860 --> 00:06:14.060
+Que existem 9 spans.
+
+78
+00:06:14.060 --> 00:06:20.340
+O course service aqui é quando a gente chamou individualmente a nossa aplicação em Node.js,
+
+79
+00:06:20.340 --> 00:06:21.940
+só pra você saber.
+
+80
+00:06:21.940 --> 00:06:28.460
+Nós vamos olhar aqui, o tempo de duração dessa minha chamada que eu fiz da minha aplicação
+
+81
+00:06:28.460 --> 00:06:35.780
+em Go foi de 750 milissegundos, quase um segundo, com 9 spans aqui pra gente.
+
+82
+00:06:35.780 --> 00:06:37.860
+O que que isso significa?
+
+83
+00:06:37.860 --> 00:06:43.260
+Significa que quando eu der um show aqui, olha só que espetáculo, galera.
+
+84
+00:06:43.260 --> 00:06:46.420
+Deixa eu esconder um pouquinho isso aqui.
+
+85
+00:06:46.420 --> 00:06:53.300
+Olha aqui, a minha aplicação em Go, que eu chamei de full cycle platform, ela gastou
+
+86
+00:06:53.300 --> 00:07:02.580
+aqui, aparentemente, 101 milissegundos para processar o file.
+
+87
+00:07:02.580 --> 00:07:11.860
+Depois disso, ela demorou aproximadamente, nesse span aqui, pra chamar o nosso JSON.
+
+88
+00:07:11.860 --> 00:07:15.020
+Wesley, por que que ela demorou tanto pra esse JSON?
+
+89
+00:07:15.340 --> 00:07:17.420
+Porque a gente botou um sleep lá.
+
+90
+00:07:17.420 --> 00:07:18.420
+Legal?
+
+91
+00:07:18.420 --> 00:07:29.100
+E, quando isso aconteceu, a gente finalmente chamou o método get pra chamar a nossa aplicação
+
+92
+00:07:29.100 --> 00:07:30.100
+Node.
+
+93
+00:07:30.100 --> 00:07:35.620
+A aplicação Node, a gente usou o midor lá do Node, pra ele pegar tudo que está sendo
+
+94
+00:07:35.620 --> 00:07:37.580
+chamado e jogar no zipkin.
+
+95
+00:07:37.580 --> 00:07:39.140
+Então, o que que aconteceu?
+
+96
+00:07:39.140 --> 00:07:50.940
+A gente fez uma query, executou o nosso handler aqui pra gente, retornou os dados e depois
+
+97
+00:07:50.940 --> 00:07:57.660
+a gente teve, no outro microserviço em Go novamente, o nosso render content.
+
+98
+00:07:57.660 --> 00:08:00.180
+Olha só que espetáculo, galera.
+
+99
+00:08:00.180 --> 00:08:07.460
+Agora, a gente consegue ver passo a passo de tudo que aconteceu com a nossa requisição.
+
+100
+00:08:07.820 --> 00:08:13.300
+Esse tipo de informação, galera, de telemetria, isso aqui a gente chama de tracing distribuído.
+
+101
+00:08:13.300 --> 00:08:19.500
+Ou seja, eu poderia ter um monte de microserviços, chamando um monte, eu conseguiria ver todo
+
+102
+00:08:19.500 --> 00:08:21.260
+o caminho desses caras.
+
+103
+00:08:21.260 --> 00:08:24.180
+Wesley, por que 100 milissegundos aqui?
+
+104
+00:08:24.180 --> 00:08:32.260
+Vamos voltar aqui no VS Code, no meu main.go, eu criei aqui, process file 100 milissegundos.
+
+105
+00:08:32.260 --> 00:08:36.540
+Então, eu criei o nome desse span de process file.
+
+106
+00:08:36.620 --> 00:08:41.020
+Agora, request remote json, 448 milissegundos.
+
+107
+00:08:41.020 --> 00:08:42.020
+Vamos aqui.
+
+108
+00:08:42.020 --> 00:08:45.620
+Request remote json.
+
+109
+00:08:45.620 --> 00:08:52.060
+Eu faço toda chamada e aqui no final eu ainda espero 300 milissegundos.
+
+110
+00:08:52.060 --> 00:08:53.060
+Legal?
+
+111
+00:08:53.060 --> 00:09:00.260
+Porém, quando eu estou esperando 300 milissegundos, tem o tempo da chamada aqui e o Node também
+
+112
+00:09:00.260 --> 00:09:01.780
+está dando uma dormidinha.
+
+113
+00:09:02.020 --> 00:09:09.020
+Então, por isso, que essa chamada inteira aqui está demorando 448 milissegundos.
+
+114
+00:09:09.020 --> 00:09:17.060
+Quando a gente chamou o Node, a gente ainda esperou 126 milissegundos, por quê?
+
+115
+00:09:17.060 --> 00:09:23.940
+Porque quando a gente foi no Node, a gente também deu uma esperadinha aqui para a gente.
+
+116
+00:09:23.940 --> 00:09:30.340
+Então galera, se você olhar isso aqui, para quem vai trabalhar com aplicações distribuídas,
+
+117
+00:09:30.340 --> 00:09:32.260
+muda o jogo.
+
+118
+00:09:32.260 --> 00:09:39.140
+Normalmente a gente utiliza sistemas de APM, Application Performance Monitoring, e normalmente
+
+119
+00:09:39.140 --> 00:09:41.820
+os APMs a gente tem esses tracings.
+
+120
+00:09:41.820 --> 00:09:45.620
+Qual que é a grande vantagem dos nossos tracings agora?
+
+121
+00:09:45.620 --> 00:09:52.340
+Eu consigo fazer que no meu único método aqui, na minha única função, eu consiga
+
+122
+00:09:52.340 --> 00:10:00.940
+separar o processamento delas para eu saber qual está demorando mais.
+
+123
+00:10:00.940 --> 00:10:02.900
+E aí eu consigo otimizar.
+
+124
+00:10:02.900 --> 00:10:08.100
+Eu sei que essa é 100 milissegundos, eu sei que essa é 300 mais o tempo que ele vai chamar
+
+125
+00:10:08.100 --> 00:10:13.900
+no outro sistema, e eu sei que essa aqui vai demorar mais 200 milissegundos.
+
+126
+00:10:14.260 --> 00:10:23.340
+Então com isso, eu consigo ver o sistema batendo no outro sistema, retornando a requisição
+
+127
+00:10:23.340 --> 00:10:30.020
+e o tempo ainda que ele vai demorar para terminar o restante aqui para a gente, legal?
+
+128
+00:10:30.020 --> 00:10:34.460
+Então pense bem, aqui está 200 milissegundos, se eu chegar agora aqui, por exemplo, na minha
+
+129
+00:10:34.460 --> 00:10:44.620
+aplicação Go, e mudar isso aqui para 100 milissegundos, vou rodar aqui novamente, vou
+
+130
+00:10:44.620 --> 00:10:56.420
+chamar minha aplicação, e agora eu vou buscar no Zipkin de novo aqui, Find a Trace, legal?
+
+131
+00:10:56.420 --> 00:11:01.580
+Olha só aqui esse camarada.
+
+132
+00:11:01.580 --> 00:11:09.260
+Aqui agora eu estou batendo 100 milissegundos ao invés daqueles 200 milissegundos.
+
+133
+00:11:09.260 --> 00:11:12.420
+Por que é 101 milissegundos, Wesley?
+
+134
+00:11:12.420 --> 00:11:19.420
+Porque obviamente eu esperei 100 milissegundos, mas tenho tempo de Write to Header, imprimir
+
+135
+00:11:19.420 --> 00:11:22.180
+isso na tela aqui para a gente.
+
+136
+00:11:22.180 --> 00:11:28.340
+Então demorou aqui um milissegundo, meio milissegundo, que é o tempo que a gente teve.
+
+137
+00:11:28.340 --> 00:11:34.380
+Mas de uma forma ou de outra, se você perceber, agora a gente está num outro nível de comunicação
+
+138
+00:11:34.380 --> 00:11:35.740
+entre sistemas.
+
+139
+00:11:35.740 --> 00:11:41.340
+E é isso que eu quero te provocar nesse módulo de OpenTelemetry.
+
+140
+00:11:41.340 --> 00:11:48.600
+Você é totalmente capaz de utilizar esses tipos de resultado para você conseguir trabalhar
+
+141
+00:11:48.600 --> 00:11:53.280
+na sua empresa nos processos que estão trabalhando com o microserviço.
+
+142
+00:11:53.280 --> 00:12:01.200
+Pessoal, OpenTelemetry é um sistema que tem muito a crescer ainda.
+
+143
+00:12:01.200 --> 00:12:06.080
+Dá para perceber que muitas linguagens de programação, que são muito utilizadas, ainda
+
+144
+00:12:06.080 --> 00:12:08.720
+não tem todo o suporte.
+
+145
+00:12:08.720 --> 00:12:13.680
+Se você olhar de forma geral, no mínimo todas as linguagens têm a parte de Tracing.
+
+146
+00:12:13.680 --> 00:12:18.360
+Por isso que eu estou mostrando apenas Tracing hoje aqui para vocês, legal?
+
+147
+00:12:18.360 --> 00:12:26.720
+Conforme o tempo for passando, daqui meses e tudo mais, se a gente for tendo mais mudanças
+
+148
+00:12:26.720 --> 00:12:31.640
+fortes na OpenTelemetry, eu vou ter um prazer de mostrar esses outros pontos para vocês.
+
+149
+00:12:31.640 --> 00:12:34.760
+Mas de forma geral, eu queria dar essa palhinha.
+
+150
+00:12:34.760 --> 00:12:39.440
+Não queria ficar apenas num PowerPoint ou mostrando uma tela para você.
+
+151
+00:12:39.440 --> 00:12:46.160
+Eu queria poder realmente mostrar como que o OpenTelemetry é capaz de fazer com que
+
+152
+00:12:46.160 --> 00:12:48.120
+você consiga trabalhar.
+
+153
+00:12:48.120 --> 00:12:52.760
+Uma coisa interessante aqui é que da forma como a gente está trabalhando, a gente está
+
+154
+00:12:52.760 --> 00:12:55.840
+trabalhando mandando os dados direto para o Zipkin.
+
+155
+00:12:55.840 --> 00:13:00.520
+Mas eu poderia pegar e mudar o padrão para o Jaeger, eu poderia pegar o padrão e botar
+
+156
+00:13:00.520 --> 00:13:02.320
+um padrão para o Elastic.
+
+157
+00:13:02.320 --> 00:13:06.560
+Então dá para a gente fazer essas brincadeiras aqui também.
+
+158
+00:13:06.560 --> 00:13:12.400
+O nosso principal ponto que eu quero que você entenda é que todas essas bibliotecas que
+
+159
+00:13:12.400 --> 00:13:19.800
+a gente está utilizando nesse momento são bibliotecas open source, bibliotecas num projeto
+
+160
+00:13:19.800 --> 00:13:25.960
+que está em uma alta popularidade pela CNCF e que eu não tenho dúvidas que vai ser questão
+
+161
+00:13:25.960 --> 00:13:28.920
+de tempo para ele se consolidar.
+
+162
+00:13:28.920 --> 00:13:29.920
+Maravilha?
+
+163
+00:13:29.920 --> 00:13:35.240
+Pessoal, no nosso último vídeo, que eu vou gravar em seguida agora, eu quero mostrar
+
+164
+00:13:35.240 --> 00:13:41.480
+para vocês as iniciativas e as bibliotecas prontas que a gente tem em relação à parte
+
+165
+00:13:41.560 --> 00:13:42.560
+do OpenTelemetry.
+
+166
+00:13:42.560 --> 00:13:43.560
+Beleza?
+
+167
+00:13:43.560 --> 00:13:46.800
+Então um grande abraço e até o nosso próximo vídeo.
+

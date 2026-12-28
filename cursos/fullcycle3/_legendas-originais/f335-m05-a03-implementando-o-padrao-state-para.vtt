@@ -1,0 +1,846 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:09.000
+E bom, na aula de hoje a gente vai implementar o padrão state.
+
+3
+00:00:09.000 --> 00:00:15.000
+Ou seja, a máquina de estados para a transição de status do nosso subscription.
+
+4
+00:00:15.000 --> 00:00:26.000
+E eu desenhei aqui no Mermaid Live o exemplo de estados da nossa subscription para que a gente tenha claro na hora de implementar.
+
+5
+00:00:26.000 --> 00:00:35.000
+Então basicamente vem o use case, o create subscription, ele vai criar uma nova subscrição e ela vai começar no status trial.
+
+6
+00:00:35.000 --> 00:00:43.000
+Depois disso, a gente vai ter basicamente alguns comandos, como por exemplo, charge subscription,
+
+7
+00:00:43.000 --> 00:00:53.000
+lá na hora que estiver perto do due date, a gente vai tentar cobrar, e aí se cobrar com sucesso ele vai para active,
+
+8
+00:00:53.000 --> 00:00:58.000
+se cobrar com falha ele vai para incomplete, onde tem o processo de retentativa de cobrança.
+
+9
+00:00:58.000 --> 00:01:08.000
+E no trial também é possível do cara dar um comando de cancelar a subscrição, cancelar a sua assinatura.
+
+10
+00:01:08.000 --> 00:01:15.000
+E aí ele vai para o comando de cancel, e na verdade o retry ele não vai para o trial propriamente dito,
+
+11
+00:01:15.000 --> 00:01:22.000
+aqui foi só para ilustrar, mas ele vai ficar em incomplete até retentar e conseguir cobrar ou então cancelar.
+
+12
+00:01:22.000 --> 00:01:28.000
+Então bora lá, o que a gente já fez e o que a gente vai fazer?
+
+13
+00:01:28.000 --> 00:01:36.000
+A gente já criou a interface sealed, subscription status, ou seja, a gente não quer uma interface aberta,
+
+14
+00:01:36.000 --> 00:01:44.000
+então a gente pode implementar a torta e a direita, qualquer status, não, vão ser status controlados, fixos.
+
+15
+00:01:44.000 --> 00:01:53.000
+E fizemos a primeira implementação, fizemos em parte na primeira implementação, que é o trialing, ok?
+
+16
+00:01:53.000 --> 00:01:57.000
+Então a gente tem que terminar e implementar os outros status.
+
+17
+00:01:57.000 --> 00:02:01.000
+Mas para isso, o que a gente vai precisar fazer aqui?
+
+18
+00:02:01.000 --> 00:02:07.000
+A gente vai precisar implementar dentro da subscription o execute,
+
+19
+00:02:07.000 --> 00:02:23.000
+e passando um comando que é new change status para o nosso status, subscription status,
+
+20
+00:02:23.000 --> 00:02:35.000
+ou melhor, ele vai receber o status mesmo, então ele vai passar para new incomplete subscription status,
+
+21
+00:02:35.000 --> 00:02:40.000
+e passando a própria subscrição.
+
+22
+00:02:40.000 --> 00:02:50.000
+Ou seja, no padrão, a máquina de status manipula a transição do status do objeto e também valida,
+
+23
+00:02:50.000 --> 00:02:53.000
+então, por exemplo, se eu não pudesse ir do trialing para o incomplete,
+
+24
+00:02:53.000 --> 00:02:57.000
+eu lançaríamos uma exception aqui que é o que a gente vai fazer em alguns cenários.
+
+25
+00:02:57.000 --> 00:03:02.000
+Mas como pode, a gente vai trigar essa mudança de status.
+
+26
+00:03:02.000 --> 00:03:05.000
+Então, beleza, o que a gente pode começar fazendo aqui?
+
+27
+00:03:05.000 --> 00:03:11.000
+Vamos começar, na verdade, ao invés de sair já fazendo assim, vamos criar todas as implementações,
+
+28
+00:03:12.000 --> 00:03:17.000
+todas as possíveis implementações de status aqui, só para ter a classe,
+
+29
+00:03:17.000 --> 00:03:24.000
+incomplete subscription status, implement subscription status,
+
+30
+00:03:24.000 --> 00:03:32.000
+e ele é um record class que tem aqui a subscription.
+
+31
+00:03:32.000 --> 00:03:39.000
+Aqui vai começar a ter bastante permit, então eu vou quebrar uma linha aqui para colocar os demais.
+
+32
+00:03:39.000 --> 00:03:46.000
+Então, incomplete subscription status, e ele precisa implementar aqui os métodos.
+
+33
+00:03:47.000 --> 00:03:52.000
+E aqui é basicamente o incomplete.
+
+34
+00:03:52.000 --> 00:03:59.000
+Vou copiar, vou colar, que a gente vai ter agora o cancel,
+
+35
+00:03:59.000 --> 00:04:03.000
+é o comando de cancelar, apontando para cancel it.
+
+36
+00:04:03.000 --> 00:04:15.000
+Tem que permitir aqui, e na verdade não é cancel, é cancel it.
+
+37
+00:04:15.000 --> 00:04:26.000
+E por fim a gente vai ter o active, que é basicamente active aqui,
+
+38
+00:04:27.000 --> 00:04:32.000
+e a gente tem que falar que ele permite o active aqui.
+
+39
+00:04:38.000 --> 00:04:43.000
+Beleza, então temos aqui as nossas possíveis implementações.
+
+40
+00:04:44.000 --> 00:04:56.000
+Beleza, então a gente vai colocar aqui case active, active subscription,
+
+41
+00:04:56.000 --> 00:05:05.000
+a gente vai ter active com mais cancel it,
+
+42
+00:05:05.000 --> 00:05:10.000
+então new cancel it subscription, a gente vai ter o trailing,
+
+43
+00:05:10.000 --> 00:05:19.000
+e antes do trailing tem o incomplete, que é o new incomplete subscription aqui.
+
+44
+00:05:20.000 --> 00:05:33.000
+Bacana, esse value aqui, ele poderia ser um método default aqui dentro com um switch.
+
+45
+00:05:35.000 --> 00:05:40.000
+Poderia ser também, diminuir um pouco do boilerplate dos feeds,
+
+46
+00:05:40.000 --> 00:05:44.000
+então por exemplo, como seria ele com um switch aqui.
+
+47
+00:05:45.000 --> 00:05:47.000
+Vamos fazer juntos.
+
+48
+00:05:48.000 --> 00:06:06.000
+Basicamente, default, return, switch this, e aí case active, retorna a string,
+
+49
+00:06:07.000 --> 00:06:17.000
+deixa eu verificar, case active, retorna a string, e aí tem as outras.
+
+50
+00:06:17.000 --> 00:06:26.000
+Incomplete, cancel it trailing.
+
+51
+00:06:26.000 --> 00:06:34.000
+E aí cada um deles vai retornar esse status aqui, que até poderia ser private,
+
+52
+00:06:34.000 --> 00:06:41.000
+ele não vai deixar, mas que poderia ser não acessado externamente,
+
+53
+00:06:41.000 --> 00:06:50.000
+e a gente tem aqui o active, o cancel it, o incomplete, e o trailing.
+
+54
+00:06:51.000 --> 00:06:56.000
+E aí cada um dos feeds já não precisa mais sobrescrever essa propriedade.
+
+55
+00:06:59.000 --> 00:07:01.000
+Acho que ficou bom, acho que fica bom assim também.
+
+56
+00:07:02.000 --> 00:07:09.000
+E aí toda vez que adicionam um novo cara, é só aqui que a gente acaba mexendo,
+
+57
+00:07:09.000 --> 00:07:14.000
+adicionam aqui, adicionam aqui, e permitem aqui.
+
+58
+00:07:14.000 --> 00:07:16.000
+E aí só cria a implementação nova.
+
+59
+00:07:16.000 --> 00:07:18.000
+É, assim também tá bom, tá bacana.
+
+60
+00:07:18.000 --> 00:07:23.000
+E aí deixa só os métodos desses novos status que forem precisar aqui implementar.
+
+61
+00:07:24.000 --> 00:07:28.000
+Show de bola, então já fizemos aqui todas as implementações,
+
+62
+00:07:28.000 --> 00:07:36.000
+agora vamos lá pra subscription, só pra fazer o padrão de aceitar o execute.
+
+63
+00:07:36.000 --> 00:07:40.000
+Então aqui a gente tava no trailing, então execute é o padrão que a gente já conhece,
+
+64
+00:07:40.000 --> 00:07:46.000
+basicamente a gente vai ter que implementar os comandos aqui,
+
+65
+00:07:46.000 --> 00:07:48.000
+então vou adicionar uma interface nova,
+
+66
+00:07:48.000 --> 00:08:00.000
+subscription-command, ele também é sealed, subscription-command,
+
+67
+00:08:00.000 --> 00:08:04.000
+e aí a gente vai adicionar o primeiro aqui que é change-status,
+
+68
+00:08:04.000 --> 00:08:10.000
+e vai receber um subscription-status aqui.
+
+69
+00:08:10.000 --> 00:08:27.000
+E aí por fim, aqui dentro do subscription, a gente vai ter o método execute,
+
+70
+00:08:27.000 --> 00:08:30.000
+então vamos lá fazer o método execute,
+
+71
+00:08:30.000 --> 00:08:41.000
+public void execute final-subscription-command
+
+72
+00:08:42.000 --> 00:09:04.000
+if commands.="null", ou commands.="0", simplesmente retorna.
+
+73
+00:09:04.000 --> 00:09:14.000
+se não for, subscription-command, ou melhor, var cmd2.cmd,
+
+74
+00:09:14.000 --> 00:09:36.000
+apply cmd, dentro de um switch, então switch case change-status c, apply c.
+
+75
+00:09:36.000 --> 00:09:50.000
+E aí a gente vai ter aqui o nosso private void apply final-change-status cmd,
+
+76
+00:09:50.000 --> 00:09:59.000
+e vamos chamar o disco.set-status cmd.status.
+
+77
+00:09:59.000 --> 00:10:12.000
+E assim a gente consegue fazer uma alteração dentro da nossa querida subscription,
+
+78
+00:10:12.000 --> 00:10:15.000
+sem expor seus membros direto.
+
+79
+00:10:15.000 --> 00:10:19.000
+E novamente, aquilo que eu falei, por isso aqui ser uma linha,
+
+80
+00:10:19.000 --> 00:10:27.000
+não precisava necessariamente ser um método apply, poderia estar aqui.
+
+81
+00:10:27.000 --> 00:10:34.000
+E aí a gente vai encapsular também já o disco.set-private-add-instance-utils.null
+
+82
+00:10:34.000 --> 00:10:45.000
+e set-version, que é basicamente version mais um,
+
+83
+00:10:45.000 --> 00:10:48.000
+é, na verdade o version a gente não muda aqui,
+
+84
+00:10:48.000 --> 00:10:54.000
+a gente só muda o private-add-add, o version muda na hora de persistir.
+
+85
+00:10:55.000 --> 00:11:04.000
+Beleza, então, fizemos isso, bacana, deixa eu ver lá o, cadê, vamos lá no trailing,
+
+86
+00:11:04.000 --> 00:11:08.000
+agora ele já não tá quebrando, então, show de bola.
+
+87
+00:11:08.000 --> 00:11:12.000
+Incomplete vai pra incomplete, active vai pra active, cancel vai pra cancel.
+
+88
+00:11:12.000 --> 00:11:20.000
+Então, active-subscription-status e canceled-subscription-status.
+
+89
+00:11:20.000 --> 00:11:21.000
+Show de bola.
+
+90
+00:11:21.000 --> 00:11:23.000
+E vamos para os demais, ó, active.
+
+91
+00:11:23.000 --> 00:11:27.000
+O active, ele não pode ir pra trading, certo?
+
+92
+00:11:27.000 --> 00:11:29.000
+Então, a gente vai basicamente,
+
+93
+00:11:29.000 --> 00:11:41.000
+show-domain-exception.with
+
+94
+00:11:41.000 --> 00:11:49.000
+basicamente, é, subscription, na verdade,
+
+95
+00:11:50.000 --> 00:11:59.000
+subscription-with-status-active
+
+96
+00:11:59.000 --> 00:12:08.000
+can't transit to trialing.
+
+97
+00:12:08.000 --> 00:12:12.000
+Mas o active pode ir sim pro incomplete,
+
+98
+00:12:12.000 --> 00:12:16.000
+esse cara aqui é basicamente do nothing,
+
+99
+00:12:16.000 --> 00:12:22.000
+e o cancel, ele pode sim ir pro canceled também,
+
+100
+00:12:22.000 --> 00:12:29.000
+a partir do active.
+
+101
+00:12:29.000 --> 00:12:30.000
+Beleza.
+
+102
+00:12:30.000 --> 00:12:38.000
+Ah, e esses do nothing aqui também tem uma forma de não precisar tê-los,
+
+103
+00:12:38.000 --> 00:12:43.000
+que é basicamente criar uma implementação, sei lá,
+
+104
+00:12:43.000 --> 00:12:46.000
+template-subscription-status,
+
+105
+00:12:46.000 --> 00:12:49.000
+que pra todos é basicamente do nothing,
+
+106
+00:12:49.000 --> 00:12:52.000
+e aí todos estendem de subscription-status,
+
+107
+00:12:52.000 --> 00:12:57.000
+e só sobrescrevem o método que interessa.
+
+108
+00:12:57.000 --> 00:13:00.000
+Então, eu vou mostrar aqui pra vocês como fazer.
+
+109
+00:13:00.000 --> 00:13:04.000
+Basicamente, poderíamos ter aqui o, sei lá,
+
+110
+00:13:04.000 --> 00:13:10.000
+ou empty, ou template,
+
+111
+00:13:10.000 --> 00:13:13.000
+como que o Spring normalmente dá o nome pra esse tipo de coisa?
+
+112
+00:13:13.000 --> 00:13:16.000
+Normalmente o Spring tem bastante dessas coisas aqui,
+
+113
+00:13:16.000 --> 00:13:18.000
+por exemplo, na camada de segurança,
+
+114
+00:13:18.000 --> 00:13:27.000
+security-filter-chain, default-filter-chain,
+
+115
+00:13:27.000 --> 00:13:29.000
+vamos vasculhar aqui,
+
+116
+00:13:29.000 --> 00:13:31.000
+essa é uma forma bem bacana de aprender também
+
+117
+00:13:31.000 --> 00:13:35.000
+sobre como outros programadores implementam esse tipo de coisa.
+
+118
+00:13:35.000 --> 00:13:38.000
+Vamos ver o AND, se ele tem algum...
+
+119
+00:13:40.000 --> 00:13:41.000
+não tem N...
+
+120
+00:13:44.000 --> 00:13:49.000
+bitter-token-request-to-measure...
+
+121
+00:13:49.000 --> 00:13:52.000
+ele não estende de nada...
+
+122
+00:13:53.000 --> 00:13:55.000
+filter, filter eu sei que tem, ó.
+
+123
+00:13:55.000 --> 00:13:56.000
+Abstract?
+
+124
+00:13:56.000 --> 00:13:59.000
+É, na verdade um nome comum é Abstract.
+
+125
+00:13:59.000 --> 00:14:08.000
+O Abstract normalmente contém também esses caras.
+
+126
+00:14:08.000 --> 00:14:11.000
+Então, vamos chamar de Abstract.
+
+127
+00:14:12.000 --> 00:14:14.000
+Por exemplo, aqui eu inseri uma nova classe,
+
+128
+00:14:14.000 --> 00:14:26.000
+Abstract-subscription-status.
+
+129
+00:14:26.000 --> 00:14:28.000
+O único problema só disso também, na verdade,
+
+130
+00:14:28.000 --> 00:14:31.000
+é o seguinte, ele...
+
+131
+00:14:35.000 --> 00:14:39.000
+como a gente vai fazer ele implementar o Subscription-status,
+
+132
+00:14:39.000 --> 00:14:48.000
+e o Subscription-status ele é basicamente...
+
+133
+00:14:53.000 --> 00:14:54.000
+como é que chama? Sealed?
+
+134
+00:14:54.000 --> 00:14:58.000
+A gente precisa tornar todo aquele cara também Sealed.
+
+135
+00:15:02.000 --> 00:15:06.000
+Vou colocar aqui, Abstract-subscription-status,
+
+136
+00:15:09.000 --> 00:15:16.000
+ele vai ser Sealed, e aí ele permite os outros.
+
+137
+00:15:19.000 --> 00:15:21.000
+Acho que a gente até pode fazer assim, pra facilitar.
+
+138
+00:15:22.000 --> 00:15:27.000
+Permite Abstract, que permite esses.
+
+139
+00:15:30.000 --> 00:15:31.000
+Deixa eu ver se...
+
+140
+00:15:35.000 --> 00:15:42.000
+E aí ele, o RecordClass não pode estender.
+
+141
+00:15:43.000 --> 00:15:51.000
+Então precisaria mudar para Class-Extends-Abstract.
+
+142
+00:15:52.000 --> 00:15:53.000
+Beleza.
+
+143
+00:15:53.000 --> 00:15:57.000
+E aí a gente só implementa aquilo que realmente é interessante pra gente.
+
+144
+00:15:57.000 --> 00:15:59.000
+Então, por exemplo, o Active não é interessante pra gente.
+
+145
+00:16:00.000 --> 00:16:04.000
+E aí isso aqui, precisa ter um construtor,
+
+146
+00:16:08.000 --> 00:16:09.000
+Tem que ter algumas modificações,
+
+147
+00:16:09.000 --> 00:16:11.000
+que como a gente tá usando Sealed Classes,
+
+148
+00:16:11.000 --> 00:16:16.000
+eu não vejo que vai fazer tanta diferença a gente ter esse Abstract aqui.
+
+149
+00:16:17.000 --> 00:16:18.000
+Beleza.
+
+150
+00:16:19.000 --> 00:16:22.000
+Eu vou até deixar, na verdade, vou até deixar pro Active, tá bom?
+
+151
+00:16:22.000 --> 00:16:25.000
+Então vamos fazer o seguinte, converte o RecordClass,
+
+152
+00:16:26.000 --> 00:16:30.000
+ele recebe aqui como parâmetro uma Subscription,
+
+153
+00:16:32.000 --> 00:16:34.000
+a gente avalia esse cara,
+
+154
+00:16:35.000 --> 00:16:39.000
+ele Extends de Abstract,
+
+155
+00:16:41.000 --> 00:16:43.000
+vou tirar o Active aqui,
+
+156
+00:16:44.000 --> 00:16:48.000
+ele tá fazendo o equals e o hashCode, blá blá blá, beleza.
+
+157
+00:16:49.000 --> 00:16:54.000
+Eu vou tirar os outros aqui, não vou fazer pros outros, vou deixar só de exemplo esse.
+
+158
+00:16:57.000 --> 00:17:03.000
+E aqui eu vou trazer os outros.
+
+159
+00:17:03.000 --> 00:17:11.000
+Então, eu vou trazer o Incomplete, o Trailing e o Concealed.
+
+160
+00:17:13.000 --> 00:17:14.000
+Beleza.
+
+161
+00:17:15.000 --> 00:17:23.000
+E aqui o Dis, eu também preciso trazer o Sealed Abstract,
+
+162
+00:17:24.000 --> 00:17:28.000
+ele pode ser Sealed Abstract, ele até pode ser Sealed Abstract, beleza.
+
+163
+00:17:29.000 --> 00:17:33.000
+E aqui o Status, show de bola, então ele parou de quebrar,
+
+164
+00:17:33.000 --> 00:17:37.000
+porque ele sabe que obrigatoriamente tem que ser uma dessas implementações,
+
+165
+00:17:37.000 --> 00:17:42.000
+porque o Abstract em si, ele é Abstract, então ele não pode ser instanciado.
+
+166
+00:17:43.000 --> 00:17:48.000
+E é isso, acabei enrolando um pouco aqui pra ensinar vocês a criar o Abstract,
+
+167
+00:17:48.000 --> 00:17:50.000
+mas beleza, estamos caminhando.
+
+168
+00:17:50.000 --> 00:17:53.000
+Então, o que falta fazer? Falta só passar os demais.
+
+169
+00:17:54.000 --> 00:18:00.000
+Aqui no AtiveSubscriptionStatus, a gente mudou ele pra utilizar o Abstract,
+
+170
+00:18:00.000 --> 00:18:06.000
+então ele, em prol de, não precisa ter esse getter,
+
+171
+00:18:06.000 --> 00:18:17.000
+em prol de, basicamente, de diminuir um método desnecessário,
+
+172
+00:18:17.000 --> 00:18:22.000
+a gente acabou incluindo mais métodos desnecessários.
+
+173
+00:18:23.000 --> 00:18:28.000
+E isso aqui, na verdade, a gente não precisa comparar o Subscription,
+
+174
+00:18:29.000 --> 00:18:34.000
+a gente está querendo só comparar o Status, se eles são os mesmos Status,
+
+175
+00:18:34.000 --> 00:18:37.000
+então é basicamente comparação de classes.
+
+176
+00:18:39.000 --> 00:18:42.000
+Return false, por padrão.
+
+177
+00:18:43.000 --> 00:18:48.000
+A gente pode retornar isso aqui, não, return isso aqui.
+
+178
+00:18:54.000 --> 00:18:57.000
+Beleza.
+
+179
+00:19:01.000 --> 00:19:04.000
+Show de bola.
+
+180
+00:19:05.000 --> 00:19:12.000
+É, na verdade, ao invés de comparar isso, a gente pode comparar só o Value.
+
+181
+00:19:14.000 --> 00:19:19.000
+Value e Value, e não precisa ser...
+
+182
+00:19:20.000 --> 00:19:25.000
+Bom, como a gente tem implementação por classe, não vai fazer diferença realmente,
+
+183
+00:19:25.000 --> 00:19:31.000
+porque vão ser classes diferentes, a não ser que a gente colocasse isso aqui lá pra cima,
+
+184
+00:19:31.000 --> 00:19:34.000
+então é só comparar isso aqui e já está bom.
+
+185
+00:19:34.000 --> 00:19:39.000
+Beleza. E aqui a mesma coisa, HashCode, aqui não tem problema,
+
+186
+00:19:39.000 --> 00:19:44.000
+HashCode ser Subscription não vai fazer diferença.
+
+187
+00:19:45.000 --> 00:19:50.000
+Ok, então, é isso, implementamos esse cara.
+
+188
+00:19:51.000 --> 00:19:53.000
+Beleza.
+
+189
+00:19:53.000 --> 00:20:00.000
+Esses caras aqui também, na verdade, equals, papapá, também não precisava ter aqui, mas enfim.
+
+190
+00:20:02.000 --> 00:20:04.000
+O que mais que a gente pode fazer aqui então?
+
+191
+00:20:04.000 --> 00:20:09.000
+Vamos fazer os demais, já fizemos o Active, agora a gente vai pro Concealed.
+
+192
+00:20:09.000 --> 00:20:17.000
+O Concealed, ele não pode ir pra Trailer, ele não pode ir pra Incomplete, nem pra Active, nem pra Cancel.
+
+193
+00:20:17.000 --> 00:20:19.000
+Pra Cancel é basicamente um do nothing.
+
+194
+00:20:19.000 --> 00:20:21.000
+Então vamos fazer essas validações.
+
+195
+00:20:21.000 --> 00:20:28.000
+Deixa eu abrir o Active e pegar esse cara aqui, pra utilizar aqui.
+
+196
+00:20:28.000 --> 00:20:32.000
+Então, throw Subscription with Status.
+
+197
+00:20:32.000 --> 00:20:36.000
+Concealed can't transit to Trailer.
+
+198
+00:20:36.000 --> 00:20:37.000
+Beleza.
+
+199
+00:20:37.000 --> 00:20:42.000
+Colocar aqui, colocar aqui, e o Cancel é basicamente do nothing.
+
+200
+00:20:42.000 --> 00:20:49.000
+Então Subscription with Status Canceled can go to Active and can't go to Incomplete.
+
+201
+00:20:50.000 --> 00:20:57.000
+E pro Incomplete, ele não pode ir pra Trailer, ele tá ok, não faz nada no Incomplete,
+
+202
+00:20:57.000 --> 00:21:00.000
+pra Active ele pode, e Cancelar ele também pode.
+
+203
+00:21:00.000 --> 00:21:04.000
+Então deixa eu trazer as mudanças de Status pra cá.
+
+204
+00:21:04.000 --> 00:21:13.000
+Então, Active aqui, Change Status, Active, Change Status, Concealed.
+
+205
+00:21:13.000 --> 00:21:18.000
+E a gente pode ativar o Import aqui, ficou bem chuto.
+
+206
+00:21:18.000 --> 00:21:25.000
+Aqui Bacana, Bacana, Bacana e Bacana aqui também.
+
+207
+00:21:26.000 --> 00:21:28.000
+Show de bola.
+
+208
+00:21:28.000 --> 00:21:29.000
+É...
+
+209
+00:21:32.000 --> 00:21:34.000
+Bacana, bacana.
+
+210
+00:21:37.000 --> 00:21:47.000
+Agora, a gente basicamente fizemos aqui a implementação do nosso Stage.
+
+211
+00:21:48.000 --> 00:21:52.000
+Espero que vocês tenham gostado, vejo vocês na próxima aula.
+

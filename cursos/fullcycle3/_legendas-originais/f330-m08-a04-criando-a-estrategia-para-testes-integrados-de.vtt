@@ -1,0 +1,406 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.000
+Olá, sejam bem-vindos a mais uma aula. E na aula de hoje a gente vai começar com os testes, fazendo um TDD do nosso controller.
+
+2
+00:00:10.000 --> 00:00:16.000
+A gente vai testar apenas a API, então não é um teste completo, integrado, end-to-end.
+
+3
+00:00:16.000 --> 00:00:25.000
+A gente vai testar primeiro só a API. E esse teste é importante porque a gente consegue verificar se o nosso controller recebeu devidamente os parâmetros
+
+4
+00:00:25.000 --> 00:00:36.000
+e se o que o controller devolveu está devidamente feito o parse, o marshal correto da formação do dado.
+
+5
+00:00:36.000 --> 00:00:43.000
+Então a gente vai começar aqui dentro de Search, Infrastructure, Search, Testes, Java.
+
+6
+00:00:43.000 --> 00:00:51.000
+Aqui a gente tem duas estratégias. Então a gente tem o Integration Test, que sobe o contexto inteiro do Spring.
+
+7
+00:00:51.000 --> 00:00:58.000
+E a gente tem o MySQL Test, que sobe apenas o contexto pertinente à persistência.
+
+8
+00:00:58.000 --> 00:01:07.000
+Então, além desses dois, a gente vai criar o terceiro agora. O terceiro cara, que é uma annotation também, que ele chama Controller Test.
+
+9
+00:01:07.000 --> 00:01:15.000
+Então vai ser um cara focado em testar apenas o controller. Então o que a gente vai colocar aqui?
+
+10
+00:01:15.000 --> 00:01:20.000
+O mesmo que os outros. Então vamos até copiar aqui o Target Retention Inherit.
+
+11
+00:01:20.000 --> 00:01:26.000
+A gente vai colocar, esses caras são padrão para uma anotação, principalmente aqui do Spring.
+
+12
+00:01:26.000 --> 00:01:33.000
+E o que a gente vai colocar de diferente aqui? Até o Active também, ele pode vir. Acabei deixando ele de fora aqui, coitado.
+
+13
+00:01:33.000 --> 00:01:40.000
+Beleza. E agora o que a gente vai colocar de diferente? A gente vai colocar o Web MVC Test.
+
+14
+00:01:41.000 --> 00:01:50.000
+Então, esse cara, essa anotação, ela é semanticamente equivalente a essa daqui, Data JPA Test.
+
+15
+00:01:50.000 --> 00:02:00.000
+Semanticamente, mas ela não tem o mesmo comportamento. Assim como essa está para configuração apenas do que é pertinente à persistência.
+
+16
+00:02:00.000 --> 00:02:07.000
+Então, inclusive, já deixa eu até arrumar aqui, galera, prestem atenção. Está vendo aqui no Pattern do Component aqui?
+
+17
+00:02:07.000 --> 00:02:13.000
+Tira esse asterisco aqui, por favor. Deixa só ponto e aí depois o MySQL Gate.
+
+18
+00:02:13.000 --> 00:02:18.000
+Isso aqui é importante para não conflitar os bins depois.
+
+19
+00:02:18.000 --> 00:02:31.000
+Mas voltando ao raciocínio, o Data JPA Test está para configurações de camada de persistência, para só configurar isso e deixar o teste mais rápido.
+
+20
+00:02:31.000 --> 00:02:43.000
+Assim como o Web MVC Test aqui, ele está para apenas configurar o que é controller e caras relacionados à serialização e deserialização de objeto.
+
+21
+00:02:43.000 --> 00:02:49.000
+Então, é um teste integrado, mas um teste mais rápido. Por isso que a gente vai colocar ele aqui.
+
+22
+00:02:49.000 --> 00:02:55.000
+E o que a gente vai fazer, então, é o seguinte. Aqui dentro, a gente vai definir uma propriedade dentro da nossa interface.
+
+23
+00:02:55.000 --> 00:02:59.000
+É uma propriedade que a gente até pode pegá-la aqui de dentro.
+
+24
+00:02:59.000 --> 00:03:01.000
+Essa aqui.
+
+25
+00:03:03.000 --> 00:03:06.000
+Vamos copiá-la aqui e colá-la aqui.
+
+26
+00:03:06.000 --> 00:03:20.000
+Então, esse cara, a gente vai colocar aqui, Annotation igual a WebMVCTest.class e Attribute igual a Value ou Controllers mesmo.
+
+27
+00:03:20.000 --> 00:03:22.000
+Então, o que eu estou fazendo aqui?
+
+28
+00:03:22.000 --> 00:03:33.000
+Esse nosso ArrobaControllerTest vai receber nele, como parâmetro, um Controller, que é o que a gente está focado em configurar e testar.
+
+29
+00:03:34.000 --> 00:03:45.000
+E aí, esse nosso parâmetro vai passar, o Spring vai fazer o bind dessa anotação e passar para essa propriedade chamada Controllers aqui dessa anotação.
+
+30
+00:03:45.000 --> 00:03:47.000
+Então, ele vai fazer um merge da informação.
+
+31
+00:03:47.000 --> 00:03:48.000
+Bacana?
+
+32
+00:03:48.000 --> 00:03:49.000
+Bom, vamos lá.
+
+33
+00:03:49.000 --> 00:03:51.000
+Então, agora a gente pode partir aqui.
+
+34
+00:03:51.000 --> 00:03:56.000
+Vamos criar o pacotezinho API para ficar compliance com o outro.
+
+35
+00:03:56.000 --> 00:03:58.000
+E aí, aqui a gente vai fazer o seguinte.
+
+36
+00:03:58.000 --> 00:04:06.000
+A gente vai criar o CategoryApiTest.
+
+37
+00:04:06.000 --> 00:04:19.000
+E aqui a gente vai colocar, obviamente, a nossa anotação que a gente acabou de criar, ControllersTest, passando os Controllers como o CategoryApi.class.
+
+38
+00:04:19.000 --> 00:04:20.000
+Bacana?
+
+39
+00:04:20.000 --> 00:04:28.000
+Então, o que é importante você saber desse nosso método, dessa anotação ControllersTest, e deste cara principalmente?
+
+40
+00:04:28.000 --> 00:04:34.000
+Ele só faz o scan do que está configurado como Controller ou REST Controller.
+
+41
+00:04:34.000 --> 00:04:40.000
+Então, ele não vai fazer um scan dos queridos components e services.
+
+42
+00:04:40.000 --> 00:04:49.000
+Então, esses caras, a gente vai precisar fazer um mock deles, porque senão ele vai dar um problema de que não encontrou o certo bin.
+
+43
+00:04:49.000 --> 00:04:52.000
+Então, eu vou demonstrar aqui para vocês.
+
+44
+00:04:52.000 --> 00:04:53.000
+Vamos lá.
+
+45
+00:04:53.000 --> 00:04:59.000
+Aqui a gente vai injetar o MockMvc.
+
+46
+00:04:59.000 --> 00:05:03.000
+Então, todo o nosso teste de Controllers a gente vai utilizar o MockMvc.
+
+47
+00:05:03.000 --> 00:05:04.000
+Então, vamos lá.
+
+48
+00:05:04.000 --> 00:05:08.000
+Private MockMvc.
+
+49
+00:05:08.000 --> 00:05:10.000
+A gente pode até chamar ele só de Mvc mesmo.
+
+50
+00:05:10.000 --> 00:05:12.000
+E a gente vai fazer um autoirig dele.
+
+51
+00:05:12.000 --> 00:05:15.000
+Esse cara, deixa eu colapsar aqui para vocês enxergarem melhor.
+
+52
+00:05:15.000 --> 00:05:24.000
+Esse cara é um cara helper que vai nos ajudar a configurar, a fazer chamadas REST para os Controllers que a gente está passando aqui.
+
+53
+00:05:24.000 --> 00:05:26.000
+Então, é através desse cara que a gente vai fazer isso.
+
+54
+00:05:26.000 --> 00:05:30.000
+E quem faz a configuração dele é essa anotação aqui.
+
+55
+00:05:30.000 --> 00:05:32.000
+Vamos entrar nela para vocês verem.
+
+56
+00:05:32.000 --> 00:05:40.000
+Ele tem um autoconfigureWebMvc e o autoconfigureMockMvc é justamente esse cara que a gente está usando aqui.
+
+57
+00:05:41.000 --> 00:05:43.000
+E aí a gente poderia... vamos fazer um teste aqui.
+
+58
+00:05:43.000 --> 00:05:45.000
+Vamos colocar um métodozinho teste.
+
+59
+00:05:47.000 --> 00:05:51.000
+Com arroba teste para vocês verem, dando um problema se eu não mocar o Bean.
+
+60
+00:05:57.000 --> 00:05:59.000
+Então, para vocês entenderem o que eu estou falando.
+
+61
+00:05:59.000 --> 00:06:03.000
+Eu vou tentar rodar o teste assim por ele estar.
+
+62
+00:06:03.000 --> 00:06:05.000
+Então, vamos simular esse erro.
+
+63
+00:06:05.000 --> 00:06:08.000
+Porque é importante vocês verem para vocês não se assustarem.
+
+64
+00:06:08.000 --> 00:06:14.000
+Porque é comum esquecer de mocar algum tipo de Bean na hora que você está apenas fazendo um teste de um Controller.
+
+65
+00:06:14.000 --> 00:06:16.000
+Então, para você não se assustar.
+
+66
+00:06:16.000 --> 00:06:20.000
+E beleza, ele acabou passando porque a gente não injetou.
+
+67
+00:06:20.000 --> 00:06:25.000
+Vamos lá, vamos no nosso Controller e vamos injetar aqui um Beanzinho.
+
+68
+00:06:25.000 --> 00:06:29.000
+Vamos injetar o nosso querido CreateUseCase.
+
+69
+00:06:30.000 --> 00:06:32.000
+CreateCategoryUseCase
+
+70
+00:06:32.000 --> 00:06:35.000
+E aí, como uma boa prática, a injeção via Controller.
+
+71
+00:06:35.000 --> 00:06:40.000
+Então, vamos criar aqui o nosso Constructor.
+
+72
+00:06:40.000 --> 00:06:45.000
+ObjectsRequiresNonNull.
+
+73
+00:06:45.000 --> 00:06:48.000
+Ok, então beleza, agora a gente tem uma dependência.
+
+74
+00:06:48.000 --> 00:06:51.000
+Então, agora vamos executar novamente o teste.
+
+75
+00:06:51.000 --> 00:06:53.000
+Porque agora tem uma dependência.
+
+76
+00:06:53.000 --> 00:06:55.000
+E agora sim, ele vai falhar.
+
+77
+00:06:55.000 --> 00:06:58.000
+Porque ele não vai escanear automaticamente aquela dependência.
+
+78
+00:06:58.000 --> 00:07:01.000
+Então, por isso a gente precisa criar um mockBean.
+
+79
+00:07:01.000 --> 00:07:04.000
+Perfeito, como eu falei, então falhou, tá vendo?
+
+80
+00:07:04.000 --> 00:07:06.000
+E o que ele falou aqui de erro?
+
+81
+00:07:06.000 --> 00:07:09.000
+Deixa eu colapsar aqui para vocês enxergarem melhor.
+
+82
+00:07:09.000 --> 00:07:13.000
+Vamos até o final, que é normalmente a parte mais rica da STACK3.
+
+83
+00:07:13.000 --> 00:07:16.000
+Então, noSuchBeanDefinition.
+
+84
+00:07:16.000 --> 00:07:20.000
+Ou seja, não encontrou tal definição de Bean.
+
+85
+00:07:20.000 --> 00:07:23.000
+Ele fala, noQualifyingBeanOfType.
+
+86
+00:07:23.000 --> 00:07:28.000
+Então, não encontrou um Bean qualificado do tipo CategoryUseCase.
+
+87
+00:07:28.000 --> 00:07:31.000
+E ele espera um e ele não encontrou.
+
+88
+00:07:31.000 --> 00:07:36.000
+Por quê? Porque esse ArrobaControllerTest e esse ArrobaWebMvctest
+
+89
+00:07:36.000 --> 00:07:40.000
+só injeta Controllers e REST Controllers.
+
+90
+00:07:40.000 --> 00:07:42.000
+Então, o que a gente tem que fazer aqui?
+
+91
+00:07:42.000 --> 00:07:49.000
+private createCategoryUseCase ArrobaMockBean
+
+92
+00:07:50.000 --> 00:07:53.000
+Com o ArrobaMockBean, a gente está falando para o Spring
+
+93
+00:07:53.000 --> 00:08:00.000
+que eu quero que ele crie uma versão deste Bean totalmente mockada, totalmente dummy.
+
+94
+00:08:00.000 --> 00:08:03.000
+E agora sim, se eu rodar de novo o meu teste,
+
+95
+00:08:03.000 --> 00:08:07.000
+ele vai passar, porque agora sim tem um Bean totalmente mockado,
+
+96
+00:08:07.000 --> 00:08:09.000
+para o Spring injetar, tá vendo?
+
+97
+00:08:09.000 --> 00:08:12.000
+Passou para o Spring injetar no meu Controller.
+
+98
+00:08:12.000 --> 00:08:14.000
+Então, é isso.
+
+99
+00:08:14.000 --> 00:08:17.000
+Estamos preparados para começar a fazer o nosso primeiro teste,
+
+100
+00:08:17.000 --> 00:08:20.000
+de criação de categoria.
+
+101
+00:08:20.000 --> 00:08:22.000
+Vejo vocês na próxima aula.
+

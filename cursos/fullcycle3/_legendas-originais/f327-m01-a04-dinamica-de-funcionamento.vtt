@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.640
+Olá pessoal, tudo bem? No nosso vídeo anterior a gente falou um pouco dos
+
+2
+00:00:04.640 --> 00:00:09.040
+superpoderes do Kafka e também entendeu um pouco melhor quais são as
+
+3
+00:00:09.040 --> 00:00:15.280
+empresas que estão utilizando essa solução. E agora eu quero falar com
+
+4
+00:00:15.280 --> 00:00:19.880
+você sobre a dinâmica básica de funcionamento que o Kafka tem aqui pra
+
+5
+00:00:19.880 --> 00:00:26.800
+gente. Então vamos entender porque de forma geral a ideia é simples.
+
+6
+00:00:26.800 --> 00:00:32.440
+O grande ponto é que tem muitos detalhes durante todo esse ciclo e é
+
+7
+00:00:32.440 --> 00:00:35.800
+isso que você tem que começar a entender como que isso funciona.
+
+8
+00:00:35.800 --> 00:00:43.160
+Como que a ideia funciona do Kafka? Eu tenho um produtor. O produtor é o que?
+
+9
+00:00:43.160 --> 00:00:46.800
+É o cara que está produzindo o evento. Então vamos partir do princípio que a
+
+10
+00:00:46.800 --> 00:00:52.760
+gente tem o exemplo claro de um e-commerce. Então o cara faz o
+
+11
+00:00:52.760 --> 00:00:57.240
+processo de checkout, faz o pagamento e eu tenho que emitir a nota fiscal.
+
+12
+00:00:57.240 --> 00:01:02.840
+Então vamos imaginar que saiu o evento do pagamento e esse evento vai ter que ser
+
+13
+00:01:02.840 --> 00:01:09.120
+guardado no local. E o sistema da nota fiscal vai ficar acessando esse
+
+14
+00:01:09.120 --> 00:01:14.360
+local para ver todas as compras e quando tiver uma nova compra ele emite a nota
+
+15
+00:01:14.360 --> 00:01:18.800
+fiscal. Esse que é o grande ponto. Tem dois sistemas completamente diferentes.
+
+16
+00:01:18.840 --> 00:01:25.160
+Então o que o Kafka consegue fazer? Ele consegue ser o sistema intermediário, ele
+
+17
+00:01:25.160 --> 00:01:29.560
+consegue pegar os eventos e disponibilizar esses eventos para
+
+18
+00:01:29.560 --> 00:01:34.320
+pessoas que queiram ler esse evento. Então por conta disso a gente tem um
+
+19
+00:01:34.320 --> 00:01:39.200
+camarada que é o produtor, que é o cara que está produzindo o evento ou seja
+
+20
+00:01:39.200 --> 00:01:44.440
+nesse caso o checkout, o sistema que faz o pagamento. E eu tenho um
+
+21
+00:01:44.440 --> 00:01:49.000
+consumer que é o cara que quer estar interessado naquela mensagem ou seja o
+
+22
+00:01:49.000 --> 00:01:53.920
+consumidor da mensagem. Então eu tenho o produtor de um lado, o consumidor do outro
+
+23
+00:01:53.920 --> 00:01:58.400
+e ao invés desses caras falarem diretamente eles falam para o
+
+24
+00:01:58.400 --> 00:02:03.960
+intermediário que é o Kafka. O que você tem que entender é que o Kafka não é
+
+25
+00:02:03.960 --> 00:02:11.560
+simplesmente o Kafka. O Kafka é um conjunto de máquinas.
+
+26
+00:02:11.560 --> 00:02:18.160
+Ele é um cluster. E esse cluster é formado de nós. Esses nós do cluster a gente chama
+
+27
+00:02:18.160 --> 00:02:22.480
+de broker. Então quando eu estou falando em Kafka, eu estou falando nos Kafkas
+
+28
+00:02:22.480 --> 00:02:27.800
+brokers, ou seja, eu tenho essas máquinas e essas máquinas são as máquinas que
+
+29
+00:02:27.800 --> 00:02:31.520
+processam e conseguem armazenar e conseguem fazer tudo aí com os nossos
+
+30
+00:02:31.520 --> 00:02:37.520
+eventos. Então o que acontece? O produtor pega a mensagem, manda a mensagem para o
+
+31
+00:02:37.520 --> 00:02:43.760
+Kafka e obviamente essa mensagem ela vai cair em um broker e vai ficar
+
+32
+00:02:43.760 --> 00:02:48.680
+guardado em um banco de dados. O mais louco de tudo é que cada broker desse
+
+33
+00:02:48.680 --> 00:02:52.960
+também tem o seu banco de dados. Então eventualmente quando eu mando uma
+
+34
+00:02:52.960 --> 00:02:57.600
+mensagem, essa mensagem pode ficar no broker A, às vezes pode ficar no broker B, às vezes fica no
+
+35
+00:02:57.600 --> 00:03:02.520
+broker C, mas o grande ponto é que cada broker é uma máquina.
+
+36
+00:03:02.520 --> 00:03:11.000
+Aí o que acontece? O consumidor ele vai lá e acessa esse broker. Então olha só, a gente
+
+37
+00:03:11.000 --> 00:03:15.080
+tem que tomar cuidado e entender alguns aspectos. Tem algumas pessoas que ficam
+
+38
+00:03:15.080 --> 00:03:21.680
+com dúvida em relação a isso. O Kafka não envia nenhuma mensagem para
+
+39
+00:03:21.680 --> 00:03:27.840
+ninguém. Às vezes a gente fica ali naquela pegada tipo pub-sub, alguém ficar
+
+40
+00:03:27.840 --> 00:03:32.320
+notificando, qualquer coisa desse tipo. Não. O que acontece é o seguinte, o producer
+
+41
+00:03:32.320 --> 00:03:36.440
+manda a mensagem e a mensagem fica guardada no banco de dados. O consumer
+
+42
+00:03:36.440 --> 00:03:41.960
+acessa o Kafka e lê esse banco de dados e pega essa informação.
+
+43
+00:03:41.960 --> 00:03:45.960
+Então o Kafka não fica distribuindo mensagem, nada disso.
+
+44
+00:03:45.960 --> 00:03:51.040
+Ele guarda a mensagem e o consumidor vai ler essa mensagem.
+
+45
+00:03:51.040 --> 00:03:57.040
+Então essa que é a ideia básica dos conceitos quando a gente está falando
+
+46
+00:03:57.360 --> 00:04:01.960
+aí do Kafka. Se você entendeu bem o que é producer, o que é consumer, que o
+
+47
+00:04:01.960 --> 00:04:07.200
+producer manda a mensagem, o consumer lê essa mensagem, não é que o Kafka envia
+
+48
+00:04:07.200 --> 00:04:10.520
+mensagem, mas o consumer vai lá e lê essa mensagem.
+
+49
+00:04:10.520 --> 00:04:14.680
+Eu acho que esse vídeo já caiu muito bem aqui pra gente.
+
+50
+00:04:14.680 --> 00:04:20.520
+Agora um aspecto que eu tenho que deixar bem claro aqui pra você é o seguinte,
+
+51
+00:04:20.520 --> 00:04:25.240
+normalmente quando você for colocar um cluster em produção no Kafka, a
+
+52
+00:04:25.240 --> 00:04:31.240
+recomendação mínima pra você botar em produção são três máquinas, três brokers.
+
+53
+00:04:31.240 --> 00:04:36.760
+Então isso aí é extremamente importante a gente colocar. Um outro ponto
+
+54
+00:04:36.760 --> 00:04:40.920
+importante também, só pra que você consiga ter um contexto.
+
+55
+00:04:40.920 --> 00:04:47.520
+Esses brokers se comunicam o tempo inteiro.
+
+56
+00:04:47.520 --> 00:04:52.080
+Como que eu vou saber em qual broker a mensagem vai parar?
+
+57
+00:04:52.080 --> 00:04:57.040
+Qual broker que fica armazenando isso aqui? Como que esses caras se comunicam?
+
+58
+00:04:57.040 --> 00:05:01.240
+Como é que funciona toda essa história? Como tem o endereçamento? Se eu colocar
+
+59
+00:05:01.240 --> 00:05:04.520
+mais uma máquina, como que sabe que essa máquina entrou no cluster?
+
+60
+00:05:04.520 --> 00:05:09.600
+Então o que acontece? O Kafka ele precisa de um sistema que ajude a
+
+61
+00:05:09.600 --> 00:05:13.840
+gerenciar todo esse processo. Como que esses brokers se comunicam, como que é
+
+62
+00:05:13.840 --> 00:05:17.520
+feita as prioridades, como ele sabe se uma máquina está online ou não.
+
+63
+00:05:17.520 --> 00:05:20.920
+Se não está, ele já tem que tirar essa máquina pra ninguém tentar mandar a
+
+64
+00:05:20.920 --> 00:05:25.600
+mensagem pra ela. E o que que a gente tem? A gente tem um cara que é um outro
+
+65
+00:05:25.600 --> 00:05:30.800
+projeto da PAH chamada de Zookeeper. O Zookeeper é um sistema de service
+
+66
+00:05:30.800 --> 00:05:35.800
+discovery, ele faz uma porrada de coisa e ele auxilia o Kafka nessa história.
+
+67
+00:05:35.800 --> 00:05:40.200
+Wesley, mas por que você não colocou o Zookeeper aqui nessa imagem? Por quê?
+
+68
+00:05:40.200 --> 00:05:45.800
+Porque o Zookeeper ele está, vamos dizer, de saída.
+
+69
+00:05:45.800 --> 00:05:50.880
+O Kafka está querendo a sua independência e fazer todo esse processo por ele mesmo.
+
+70
+00:05:50.880 --> 00:05:56.320
+Então não estou colocando o Zookeeper aqui, mas é muito comum que você vá
+
+71
+00:05:56.320 --> 00:06:02.880
+pegar sistemas com Kafka que vai ter o Zookeeper rodando, vai ser
+
+72
+00:06:02.880 --> 00:06:07.040
+muito comum você pegar, por exemplo, docker-compose, por exemplo, a gente vai
+
+73
+00:06:07.040 --> 00:06:11.360
+subir, vai ter ali instâncias do Zookeeper, mas você saiba que esse cara
+
+74
+00:06:11.360 --> 00:06:16.200
+ele está ali para fazer um meio de campo ali para os brokers se comunicarem e
+
+75
+00:06:16.200 --> 00:06:21.880
+tudo mais, mas esse cara aí, conforme o tempo vai passando, vai ficar mais comum
+
+76
+00:06:21.880 --> 00:06:28.040
+esse cara aí desaparecer. Então se você vê um tal Zookeeper, saiba aí do que eu
+
+77
+00:06:28.040 --> 00:06:34.480
+estou falando. Show de bola? Então essa foi a dinâmica básica de como o Kafka
+
+78
+00:06:34.480 --> 00:06:39.440
+funciona e agora a gente vai começar a dar um zoom em toda essa situação para
+
+79
+00:06:39.440 --> 00:06:43.880
+começar a entender esses pormenores. E são nesses detalhes que realmente vão
+
+80
+00:06:43.880 --> 00:06:48.240
+fazer a diferença para você usar o Kafka com mais ou com menos eficiência.
+
+81
+00:06:48.240 --> 00:06:53.440
+Maravilha? Um grande abraço, então vamos lá para o nosso próximo vídeo.
+

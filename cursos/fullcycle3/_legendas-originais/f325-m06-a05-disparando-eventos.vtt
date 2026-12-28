@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.680
+Bom pessoal, agora chegou a hora então de a gente colocar e ver tudo isso funcionando.
+
+2
+00:00:06.680 --> 00:00:14.740
+Como eu falei para vocês, eu trouxe aqui um control center mais enxuto, somente para
+
+3
+00:00:14.740 --> 00:00:17.840
+a gente conseguir utilizar, legal?
+
+4
+00:00:17.840 --> 00:00:23.160
+E agora tem algumas coisinhas apenas que eu mudei, não é nem algumas coisinhas, uma
+
+5
+00:00:23.160 --> 00:00:29.920
+coisa que é o seguinte, na hora de subir esse serviço, eu aqui, eu estou utilizando
+
+6
+00:00:29.920 --> 00:00:38.400
+o chip M1 Ultra da Apple, e todos os chips da série M são plataforma ARM, que é diferente
+
+7
+00:00:38.400 --> 00:00:44.520
+do que a gente está utilizando, normalmente AMD 64, x86, 64 e etc.
+
+8
+00:00:44.520 --> 00:00:46.020
+Então o que eu fiz aqui?
+
+9
+00:00:46.020 --> 00:00:51.320
+Aqui no meu Docker Compose eu coloquei Platform Linux AMD 64, legal?
+
+10
+00:00:51.320 --> 00:00:57.280
+Com isso aqui, aí você não vai ter problemas na hora de subir, você não vai ter problema
+
+11
+00:00:57.280 --> 00:01:02.120
+com aquela librdk que não suporta a plataforma ARM.
+
+12
+00:01:02.120 --> 00:01:06.560
+Uma coisa importante também, é que na hora que você vai subir novamente, você dá um
+
+13
+00:01:06.560 --> 00:01:13.360
+Docker Compose app-d, menos menos build, para ele recriar a sua imagem, tá?
+
+14
+00:01:13.360 --> 00:01:17.200
+Eu já fiz isso aqui para a gente não precisar ficar perdendo tempo, estou com a minha imagem
+
+15
+00:01:17.200 --> 00:01:22.400
+normalmente aqui, que eu já subi no meu Docker, o meu container rodando, mas com essa opção
+
+16
+00:01:22.400 --> 00:01:26.520
+do Platform AMD 64 aqui para mim, legal?
+
+17
+00:01:26.960 --> 00:01:34.840
+Seguinte, não sei se você percebeu, aqui eu tinha colocado 8080, e aqui na nossa aplicação
+
+18
+00:01:34.840 --> 00:01:36.760
+estava 3000, tá?
+
+19
+00:01:36.760 --> 00:01:37.760
+Então o que eu fiz?
+
+20
+00:01:37.760 --> 00:01:44.360
+Eu coloquei 8080, eu mudei de 8080 e adicionei essa linha aqui, apenas para a gente saber
+
+21
+00:01:44.360 --> 00:01:50.920
+que o nosso servidor está rodando, que ele chegou nesse ponto aqui para a gente.
+
+22
+00:01:50.920 --> 00:02:01.080
+Outra informação importante, Bootstrap Servers do Kafka está 2.90.92, porque é
+
+23
+00:02:01.080 --> 00:02:08.720
+a porta que ele está rodando quando ele se comunica internamente entre as redes dos containers,
+
+24
+00:02:08.720 --> 00:02:09.720
+legal?
+
+25
+00:02:09.720 --> 00:02:10.720
+E o que mais?
+
+26
+00:02:10.720 --> 00:02:18.720
+O MySQL, o host dele é MySQL, não é MyLocalhost, senão vai dar problema, legal?
+
+27
+00:02:18.720 --> 00:02:20.280
+Então o que a gente vai fazer?
+
+28
+00:02:20.280 --> 00:02:26.520
+A gente vai acessar o Control Center, que é na porta 9021, tá?
+
+29
+00:02:26.520 --> 00:02:31.640
+Então se você entrar aqui, Control Center 9021, ele vai cair aqui em Clusters, você
+
+30
+00:02:31.640 --> 00:02:38.600
+vai acessar, vai chegar aqui em Tópicos e a gente vai criar um tópico chamado de Transactions,
+
+31
+00:02:38.600 --> 00:02:39.600
+é isso aí.
+
+32
+00:02:39.600 --> 00:02:47.040
+Quando eu criar esse tópico aqui meu, todas as mensagens que eu enviar, quando eu criar
+
+33
+00:02:47.040 --> 00:02:50.440
+uma nova transação, tem que cair aqui nesse tópico, tá?
+
+34
+00:02:50.440 --> 00:02:54.360
+Como que isso vai funcionar no final das contas?
+
+35
+00:02:54.360 --> 00:02:58.880
+Basicamente é o seguinte, a nossa dinâmica é quando eu crio uma nova transação, ele
+
+36
+00:02:58.880 --> 00:03:05.360
+dispara um evento, o evento vai disparar o nosso Handler e o nosso Handler tem a conexão
+
+37
+00:03:05.360 --> 00:03:10.520
+com o Kafka e vai mandar a mensagem ali para a gente.
+
+38
+00:03:10.520 --> 00:03:12.600
+Então vamos ver esse negócio funcionando.
+
+39
+00:03:12.600 --> 00:03:18.320
+Eu vou pegar aqui uma transação de, sei lá, 110, vou dar um Request aqui para a gente,
+
+40
+00:03:18.320 --> 00:03:25.720
+antes disso eu tenho que subir, né, go run cmd main.go, então eu vou esperar aparecer
+
+41
+00:03:25.720 --> 00:03:32.640
+a mensagem server is running, então beleza, e agora eu vou dar um Send aqui para a gente.
+
+42
+00:03:32.640 --> 00:03:40.360
+Então vamos lá, Send, olha só, ele deu 200, ok, apareceu a minha transação, mas
+
+43
+00:03:40.360 --> 00:03:44.280
+olha só aqui embaixo o que apareceu aqui.
+
+44
+00:03:44.280 --> 00:03:50.240
+Ele deu um warning, beleza, não tem problema aqui, mas olha só que interessante, ele apareceu
+
+45
+00:03:50.240 --> 00:03:57.280
+o seguinte, olha só, a transação foi criada e aqui ele tá mostrando em bytes, né, aquele
+
+46
+00:03:57.280 --> 00:03:58.280
+nosso cara.
+
+47
+00:03:58.280 --> 00:04:04.320
+Então a gente conseguiu mandar essa nossa informação para o Kafka.
+
+48
+00:04:04.320 --> 00:04:14.240
+Se você queira ver o JSON aqui, o que a gente pode fazer, a gente vai em Event, Handler,
+
+49
+00:04:14.240 --> 00:04:23.200
+e aqui ao invés de colocar mensagem, eu posso colocar mensagem .getPayload, eu acho, somente
+
+50
+00:04:23.200 --> 00:04:25.720
+para ver como é que fica aqui.
+
+51
+00:04:25.720 --> 00:04:31.840
+Deixa eu rodar novamente, vamos ver se a gente consegue fazer aparecer a mensagem inteira
+
+52
+00:04:31.840 --> 00:04:32.840
+ali.
+
+53
+00:04:33.360 --> 00:04:43.040
+Vou mandar mais uma transação, pum, agora sim, olha só a mensagem, tá trazendo aqui
+
+54
+00:04:43.040 --> 00:04:48.120
+o nosso ID, basicamente é esse cara aqui, a gente não tá só apenas trazendo o JSON,
+
+55
+00:04:48.120 --> 00:04:50.640
+a gente tá trazendo no formato serializado.
+
+56
+00:04:50.640 --> 00:04:57.520
+O mais importante de tudo é aqui no Kafka, olha só, as duas mensagens que a gente enviou,
+
+57
+00:04:57.520 --> 00:05:03.520
+elas estão aqui, ó, legal, e se a gente olhar o payload da mensagem, né, você vai
+
+58
+00:05:03.520 --> 00:05:11.520
+perceber que a gente tem o ID, Account ID From, Account ID To e o Amount, ou seja, todas
+
+59
+00:05:11.520 --> 00:05:17.520
+as máquinas, né, todas as máquinas, não, todos os consumidores que pegarem todas as
+
+60
+00:05:17.520 --> 00:05:24.400
+nossas transações vão conseguir ler essa mensagem aqui do Kafka e conseguir atualizar
+
+61
+00:05:24.400 --> 00:05:26.760
+os seus próprios microserviços.
+
+62
+00:05:27.000 --> 00:05:33.040
+Então, esse aqui, vamos dizer, a gente chegou no ápice da nossa aplicação, porque agora
+
+63
+00:05:33.040 --> 00:05:39.600
+a gente já tem esse mecanismo pronto de comunicação para o Kafka e agora basta a gente implementar
+
+64
+00:05:39.600 --> 00:05:44.880
+para criar uma conta, criar um novo cliente, esses tipos de coisa, basta mandar mensagem.
+
+65
+00:05:44.880 --> 00:05:51.160
+Então agora a coisa, ela ficou muito mais simples, uma vez que nós já temos esse dispositivo
+
+66
+00:05:51.160 --> 00:05:55.120
+fácil de ser utilizado aqui na nossa aplicação.
+
+67
+00:05:55.120 --> 00:05:56.120
+Show de bola?
+
+68
+00:05:56.120 --> 00:06:02.680
+Então, esse é o momento que a gente encerra um marco aqui nessa parte desse Event Driven
+
+69
+00:06:02.680 --> 00:06:07.080
+Architecture, porque agora tudo que a gente vai trabalhar, a gente consegue trabalhar
+
+70
+00:06:07.080 --> 00:06:08.240
+baseado em eventos.
+
+71
+00:06:08.240 --> 00:06:09.240
+Beleza?
+
+72
+00:06:09.240 --> 00:06:12.800
+Um grande abraço para você, tudo de bom e até o nosso próximo vídeo.
+

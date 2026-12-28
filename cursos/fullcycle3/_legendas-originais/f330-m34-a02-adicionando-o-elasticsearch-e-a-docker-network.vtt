@@ -1,0 +1,238 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá, seja muito bem-vindo a mais uma aula, e na aula de hoje a gente vai configurar o Elasticsearch
+
+2
+00:00:07.000 --> 00:00:13.000
+pra rodar dentro do nosso sandbox. Lembra que a gente andou falando aí
+
+3
+00:00:13.000 --> 00:00:19.000
+sobre Elastic Stack no vídeo anterior de introdução ao módulo, comentei que
+
+4
+00:00:19.000 --> 00:00:24.000
+Elastic Stack é composta pelo Elasticsearch, que é o nosso banco de dados, né,
+
+5
+00:00:25.000 --> 00:00:31.000
+super performático, do Logstash, que é o cara que recebe os logs do Filebit,
+
+6
+00:00:31.000 --> 00:00:36.000
+que também consegue ler log, arquivo de log, né, e dentro dele ele aplica
+
+7
+00:00:36.000 --> 00:00:41.000
+filtros e transformações, e manda pro Elasticsearch, e a gente tem o nosso
+
+8
+00:00:41.000 --> 00:00:46.000
+Filebit, que é o cara que vai ler os arquivos de maneira mais eficiente, e vai ler
+
+9
+00:00:46.000 --> 00:00:52.000
+também os logs do Docker, e por último o Kibana, né, então temos esses
+
+10
+00:00:52.000 --> 00:00:56.000
+caras, pra cada um deles a gente vai ter um videozinho simples configurando,
+
+11
+00:00:56.000 --> 00:01:01.000
+e vamos começar com o nosso querido Elasticsearch.
+
+12
+00:01:01.000 --> 00:01:07.000
+Então, dentro do nosso sandbox aqui, a gente vai criar uma nova pastinha
+
+13
+00:01:07.000 --> 00:01:18.000
+chamada ELK, né, ou melhor, Elastic, porque não é mais ELK, né, agora é
+
+14
+00:01:18.000 --> 00:01:27.000
+Elastic, quer dizer, mentira, vamos deixar ELK mesmo, porque na real aqui vai ser só
+
+15
+00:01:27.000 --> 00:01:34.000
+o ELK mesmo, vai ser só o Elasticsearch, o Kibana e o Logstash, porque o Filebit
+
+16
+00:01:34.000 --> 00:01:38.000
+em si ele vai rodar dentro aqui do nosso app, tá, então por isso a gente vai deixar
+
+17
+00:01:38.000 --> 00:01:43.000
+só ELK mesmo. E aqui a gente vai criar o nosso arquivinho de ler, né, o nosso
+
+18
+00:01:43.000 --> 00:01:55.000
+docker-compose.yml. Bom, vamos lá, version 3, né, e aí dentro aqui de services
+
+19
+00:01:55.000 --> 00:02:01.000
+a gente vai trazer o Elasticsearch, eu vou copiar, obviamente, pra não ter nenhuma
+
+20
+00:02:01.000 --> 00:02:08.000
+margem de erro, e recomendo que vocês façam a mesma coisa, tá.
+
+21
+00:02:08.000 --> 00:02:11.000
+O que eu estou fazendo aqui? Então, bom, primeiro de tudo, a gente está definindo
+
+22
+00:02:11.000 --> 00:02:17.000
+esse, fazendo, o identificador desse container pra dentro do docker é
+
+23
+00:02:17.000 --> 00:02:24.000
+Elasticsearch, a imagem, né, é a imagem aqui mais recente da versão 7, né, que é uma versão
+
+24
+00:02:24.000 --> 00:02:29.000
+que eu tenho mais costume de usar, tô mais habituado, você pode usar a versão 8, tá.
+
+25
+00:02:30.000 --> 00:02:39.000
+Definir que o container name é ELKES01, esse tipo ES01 é Elasticsearch, na abreviação,
+
+26
+00:02:39.000 --> 00:02:45.000
+e 01 que significa, porque o Elasticsearch normalmente roda clusterizado, né, você
+
+27
+00:02:45.000 --> 00:02:49.000
+tem mais de uma instância do Elasticsearch compartilhando os dados ali entre si,
+
+28
+00:02:49.000 --> 00:02:55.000
+Node 1, Node 2, Node 3, etc. Só que a gente só vai ter o 1 e a gente vai rodar como
+
+29
+00:02:55.000 --> 00:03:00.000
+single node aqui, tá, porque não é um ambiente produtivo, é só um ambiente de teste.
+
+30
+00:03:01.000 --> 00:03:06.000
+Volumes, né, a mesma coisa, a gente vai fazer um volume aqui ES01, então vai ficar dentro
+
+31
+00:03:06.000 --> 00:03:10.000
+dessa pastinha docker aqui, né, então, o volume que a gente já sabe, a gente vai
+
+32
+00:03:10.000 --> 00:03:15.000
+trazer isso pras nossas portas, e ele vai estar dentro da network Elastic, né, a network
+
+33
+00:03:15.000 --> 00:03:19.000
+que não vai ser ADM Videos, né, vai ser Elastic, porque outras pessoas podem até
+
+34
+00:03:19.000 --> 00:03:27.000
+inclusive usar, é outros containers. Ok, dito isso, vamos editar o arquivo run aqui,
+
+35
+00:03:27.000 --> 00:03:34.000
+porque agora a gente precisa criar essa network Elastic aqui também, né, vamos até
+
+36
+00:03:34.000 --> 00:03:39.000
+mudar ela pra baixo aqui, a ordem dos fatores não altera o produto, e a gente precisa
+
+37
+00:03:39.000 --> 00:03:47.000
+aqui também adicionar um novo cara aqui que é o ES01, né, esse cara, e aqui a gente
+
+38
+00:03:47.000 --> 00:03:55.000
+além de ter o service, agora a gente também tem o LK, legal, e temos a app aqui também
+
+39
+00:03:55.000 --> 00:04:02.000
+que a gente pode adicionar, né, vou colocar aqui ó, app, mas vou deixar comentado, porque
+
+40
+00:04:02.000 --> 00:04:09.000
+normalmente a gente poderia rodar ele a parte. Então, beleza, dentro do LK a gente tem
+
+41
+00:04:09.000 --> 00:04:19.000
+aqui, fazendo tudo, show de bola. Vamos então lá para o nosso terminal, cd sendbox, e vamos
+
+42
+00:04:19.000 --> 00:04:25.000
+executar o run aqui, network with name Elastic já existe, network, é porque eu já tinha
+
+43
+00:04:25.000 --> 00:04:31.000
+aqui, tá gente, um de vocês ele vai criar, não tem problema. O state container já está
+
+44
+00:04:31.000 --> 00:04:37.000
+executado, e service, I think it has to define network Elastic, pera aí, ah tá, esqueci
+
+45
+00:04:37.000 --> 00:04:47.000
+de definir aqui então, networks, deixa eu só copiar aqui do app, pra não dar margem
+
+46
+00:04:47.000 --> 00:04:58.000
+pra erro, a gente só, na verdade, vai precisar aqui do Elastic, tá aí, e aí run de novo,
+
+47
+00:04:58.000 --> 00:05:04.000
+beleza, agora ele sim está criando o nosso container de Elasticsearch, vamos olhar aqui
+
+48
+00:05:04.000 --> 00:05:16.000
+no dockerzinho, services, app, elk, es01, vamos ver aqui se ele gera algum log pra gente,
+
+49
+00:05:16.000 --> 00:05:20.000
+não lembro se gera log, acho que já deve gerar sim, mas a gente até pode ver se já
+
+50
+00:05:20.000 --> 00:05:28.000
+tem o volume aqui ó, funcionando, es01, ainda nada, então ainda está inicializando aqui,
+
+51
+00:05:28.000 --> 00:05:46.000
+vamos ver, continuar observando aqui o nosso container, vamos container, vamos, deixa eu
+
+52
+00:05:46.000 --> 00:06:00.000
+ver aqui ó, travou, travou o bito é isso? WSR será que travou? Por isso que está demorando,
+
+53
+00:06:00.000 --> 00:06:10.000
+normalmente é mais rapidinho mesmo, ah não, docker, compose, logs, no configuration,
+
+54
+00:06:10.000 --> 00:06:24.000
+ah tá, logo, beleza, então acho que ele já fez o bind, então nosso Elasticsearch já está funcionando
+
+55
+00:06:24.000 --> 00:06:33.000
+aqui devidamente, bonitamente, vamos ver se ele não dá nenhum tipo de erro, mas acho que não vai dar não,
+
+56
+00:06:33.000 --> 00:06:43.000
+acho que ele já está funcionando ok aqui, ficou de bola, então é isso, rodamos o Elasticsearch,
+
+57
+00:06:43.000 --> 00:06:53.000
+na próxima aula a gente vai configurar o Kibana, o Kibana ele lê os dados do Elasticsearch
+
+58
+00:06:53.000 --> 00:06:59.000
+e depois o Logstash, depois o Filebit e assim por diante, então espero que vocês tenham gostado,
+
+59
+00:06:59.000 --> 00:07:01.000
+vejo vocês na próxima aula.
+

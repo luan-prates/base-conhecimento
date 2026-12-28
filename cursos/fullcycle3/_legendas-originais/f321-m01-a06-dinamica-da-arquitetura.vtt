@@ -1,0 +1,674 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.480
+Bom pessoal, então baseado no vídeo anterior, o que a gente pode resumir
+
+2
+00:00:04.480 --> 00:00:11.200
+aqui, alguns atributos importantes da arquitetura hexagonal ou ports and
+
+3
+00:00:11.200 --> 00:00:16.800
+adapter, portas e adaptadores. Ponto aqui importante, a arquitetura
+
+4
+00:00:16.800 --> 00:00:23.560
+hexagonal ela faz a definição ou a delimitação, ou definição de limite e
+
+5
+00:00:23.560 --> 00:00:29.920
+proteção nas regras da aplicação. Ou seja, eu falo o que é a minha aplicação,
+
+6
+00:00:29.920 --> 00:00:36.400
+ou seja, a minha complexidade de negócio e eu separo disso da minha
+
+7
+00:00:36.400 --> 00:00:43.360
+complexidade técnica. Então eu exponho um limite muito claro ali e a partir desse
+
+8
+00:00:43.360 --> 00:00:50.040
+limite eu sei aonde que eu estou mexendo. Um outro ponto claro aqui,
+
+9
+00:00:50.040 --> 00:00:55.920
+componentização e desacoplamento, ou seja, eu consigo trabalhar claramente por
+
+10
+00:00:55.920 --> 00:01:00.840
+componentes e a minha aplicação ela fica desacoplada desses componentes.
+
+11
+00:01:00.840 --> 00:01:07.440
+Eu quero fazer o upload usando o S3, uso o componente do S3.
+
+12
+00:01:07.440 --> 00:01:12.680
+Eu quero fazer o upload usando o Google Cloud Storage, troco o
+
+13
+00:01:12.680 --> 00:01:17.000
+componente, não preciso mudar nenhuma linha de comando. Então isso aí é um
+
+14
+00:01:17.000 --> 00:01:22.040
+ponto super importante. O que eu posso componentizar ou
+
+15
+00:01:22.040 --> 00:01:30.240
+desacoplar em uma aplicação? Sistema de logs, cache, upload, banco de dados, comandos
+
+16
+00:01:30.240 --> 00:01:36.760
+que você pode colocar, sistemas de filas, protocolos de comunicação, HTTP,
+
+17
+00:01:36.760 --> 00:01:42.800
+APIs, GraphQL, gRPC, tem um monte de coisa que a gente pode trabalhar.
+
+18
+00:01:42.800 --> 00:01:47.440
+Então a arquitetura hexagonal ela define limites para a gente separar a
+
+19
+00:01:47.440 --> 00:01:52.360
+aplicação de componentes externos.
+
+20
+00:01:52.360 --> 00:01:56.080
+Coloquei aqui, facilidade na quebra para microserviços.
+
+21
+00:01:56.080 --> 00:02:00.960
+Isso é interessante porque uma vez que você tem um sistema monolítico, mas com
+
+22
+00:02:00.960 --> 00:02:05.400
+essa separação muito clara, é muito mais fácil você quebrar esse sistema em
+
+23
+00:02:05.400 --> 00:02:09.880
+outros sistemas, porque tudo está muito desacoplado, então fica mais fácil você
+
+24
+00:02:09.880 --> 00:02:13.880
+criar outros sistemas. Agora se tiver tudo misturado, muitas
+
+25
+00:02:13.880 --> 00:02:17.840
+vezes você tem que reescrever muito código para fazer outros microserviços,
+
+26
+00:02:17.840 --> 00:02:19.960
+isso é um ponto importante também para falar.
+
+27
+00:02:19.960 --> 00:02:26.440
+Então vamos entender a lógica básica agora, para ficar mais claro e menos
+
+28
+00:02:26.440 --> 00:02:30.800
+abstrato tudo isso que eu estou falando. Vamos lá, a gente tem um
+
+29
+00:02:30.800 --> 00:02:34.760
+hexágono, eu estou colocando ele em preto mesmo, porque eu não quero dar
+
+30
+00:02:34.760 --> 00:02:40.880
+tanta ênfase ao hexágono. Por que? Porque ele criou um hexágono somente para
+
+31
+00:02:40.920 --> 00:02:48.240
+ficar algo bacana. O hexágono poderia ser a arquitetura octagonal, poderia ser a
+
+32
+00:02:48.240 --> 00:02:52.560
+arquitetura qualquer coisa, o hexágono é que cada ponta do hexágono pode ser um
+
+33
+00:02:52.560 --> 00:02:56.800
+espaço para adaptadores. Então essa história de arquitetura
+
+34
+00:02:56.800 --> 00:03:01.880
+hexagonal eu acho um nome meio estranho, eu prefiro o nome ports and adapters, mas
+
+35
+00:03:01.880 --> 00:03:06.200
+vamos utilizar obviamente para explicar tudo isso com o hexágono para
+
+36
+00:03:06.200 --> 00:03:11.080
+a gente. Então vamos lá entender essa lógica básica, eu tenho a aplicação que
+
+37
+00:03:11.080 --> 00:03:16.320
+fica no centro, então pensa, escuta bem, centro, tem a aplicação que fica no
+
+38
+00:03:16.320 --> 00:03:24.880
+centro, eu tenho o cliente que fica no lado esquerdo e eu tenho o servidor que
+
+39
+00:03:24.880 --> 00:03:29.600
+fica no lado direito. Então o que significa isso? A aplicação, a
+
+40
+00:03:29.600 --> 00:03:36.080
+complexidade de negócio fica no centro, dentro do hexágono. O cliente, o que eu
+
+41
+00:03:36.080 --> 00:03:42.600
+cliente? É qualquer coisa que vai querer acessar a aplicação, ou seja, pode ser um
+
+42
+00:03:42.600 --> 00:03:49.120
+command-line interface, pode ser um web server, pode ser gRPC, pode ser um casca,
+
+43
+00:03:49.120 --> 00:03:53.320
+pode ser um RabbitMQ, qualquer coisa que vá fazer uma conexão com a minha
+
+44
+00:03:53.320 --> 00:04:00.280
+aplicação para acessar a minha aplicação, é cliente, lado esquerdo, somente para
+
+45
+00:04:00.280 --> 00:04:06.800
+ficar mais claro. E tudo que a minha aplicação precisa acessar, para utilizar
+
+46
+00:04:06.800 --> 00:04:11.760
+como infraestrutura para ela funcionar, fica do lado direito, por exemplo, um banco
+
+47
+00:04:11.760 --> 00:04:16.200
+de dados da vida. Então a gente tem a aplicação que é no
+
+48
+00:04:16.200 --> 00:04:22.360
+centro e ela fica no lado de dentro, então esquerdo, dentro, com centro e o lado
+
+49
+00:04:22.360 --> 00:04:28.600
+direito. E a gente tem o lado de fora geral, que fica tanto o cliente com o
+
+50
+00:04:28.600 --> 00:04:32.000
+servidor. Então o que acontece? Vamos pensar em
+
+51
+00:04:32.000 --> 00:04:35.560
+alguma coisa que daria pra gente fazer aqui no lado do cliente.
+
+52
+00:04:35.560 --> 00:04:43.120
+Então posso colocar aqui, REST, um command-line interface, um RPC, um GraphQL, a UI,
+
+53
+00:04:43.120 --> 00:04:47.360
+a parte com views, com telas e etc, que pode querer acessar a minha aplicação
+
+54
+00:04:47.360 --> 00:04:52.400
+aqui pra mim. Já no servidor, aqui no lado direito, eu posso ter um banco de dados,
+
+55
+00:04:52.400 --> 00:04:57.600
+eu posso ter um Redis, eu posso ter um file system, ler um arquivo externo, por
+
+56
+00:04:57.600 --> 00:05:01.560
+exemplo, eu posso chamar uma Lambda Function, por exemplo, então eu tenho
+
+57
+00:05:01.560 --> 00:05:07.720
+bastante coisa aqui que eu possa fazer. Então a aplicação vai usar as coisas do
+
+58
+00:05:07.720 --> 00:05:12.160
+lado direito, ela pode ter acesso e querer utilizar as
+
+59
+00:05:12.160 --> 00:05:16.360
+coisas do lado direito, e tudo que for acessar a aplicação fica aí do lado
+
+60
+00:05:16.360 --> 00:05:20.880
+esquerdo. Ou ela precisa acessar às vezes também uma IPA externa, como eu coloquei aqui.
+
+61
+00:05:20.880 --> 00:05:27.200
+Então olha que interessante aqui pra gente esse exemplo, eu tenho a minha
+
+62
+00:05:27.280 --> 00:05:33.080
+aplicação, e aqui na minha aplicação eu tenho duas interfaces.
+
+63
+00:05:33.080 --> 00:05:39.960
+Então se eu quero, por exemplo, que um HTTP, que é um adaptador, fale com a minha
+
+64
+00:05:39.960 --> 00:05:44.200
+aplicação, esse meu adaptador ele não vai falar
+
+65
+00:05:44.200 --> 00:05:48.960
+diretamente com a minha aplicação, ele vai falar com a minha porta, e a minha
+
+66
+00:05:48.960 --> 00:05:51.880
+porta normalmente é uma espécie de interface.
+
+67
+00:05:51.880 --> 00:06:01.880
+Então perceba que a aplicação e o HTTP não estão acoplados, existe alguém ali
+
+68
+00:06:01.880 --> 00:06:07.840
+para separar esse cara, e esse cara é a nossa interface, esse cara é a nossa
+
+69
+00:06:07.840 --> 00:06:12.100
+porta, legal? Mesma coisa ali, do lado esquerdo tem o
+
+70
+00:06:12.100 --> 00:06:16.280
+Command Line Interface, que vai querer acessar a minha aplicação, mas o que a gente
+
+71
+00:06:16.280 --> 00:06:21.160
+faz, ao invés de o Command Line Interface entrar na minha aplicação e estar
+
+72
+00:06:21.160 --> 00:06:26.840
+acoplado à minha aplicação, ele acessa uma interface, e essa interface fala com a
+
+73
+00:06:26.840 --> 00:06:31.000
+minha aplicação. Do outro lado, mesma coisa, a minha
+
+74
+00:06:31.000 --> 00:06:34.840
+aplicação precisa acessar um banco de dados, então o que eu faço no final das
+
+75
+00:06:34.840 --> 00:06:39.760
+contas, ao invés de a minha aplicação estar conectada fortemente com o meu
+
+76
+00:06:39.760 --> 00:06:43.040
+banco de dados, ela fala com uma interface, que é uma
+
+77
+00:06:43.040 --> 00:06:47.440
+porta, e o banco de dados é apenas um adaptador plugável ali pra mim.
+
+78
+00:06:47.440 --> 00:06:51.400
+Eu posso ter mais de um banco de dados, bancos de dados diferentes, ou qualquer
+
+79
+00:06:51.400 --> 00:06:59.080
+coisa desse tipo aí pra gente, legal? Então lembre-se, lado esquerdo e o
+
+80
+00:06:59.080 --> 00:07:05.480
+servidor do lado direito. Show? Agora é o seguinte, vamos pensar numa
+
+81
+00:07:05.480 --> 00:07:09.920
+coisa aqui pra gente, eu tenho o cliente do lado esquerdo, o
+
+82
+00:07:09.920 --> 00:07:14.280
+servidor do lado direito, e então pra ficar mais claro aqui pra gente, vamos
+
+83
+00:07:14.280 --> 00:07:19.360
+imaginar que eu tenho, o meu problema é um gerenciador de produtos, ou qualquer
+
+84
+00:07:19.360 --> 00:07:24.120
+coisa que tome conta de produtos. Então eu tenho aqui a minha aplicação que está
+
+85
+00:07:24.120 --> 00:07:28.680
+aqui dentro, que é o Product, e eu tenho um HTTP adapter, então o que eu estou
+
+86
+00:07:28.680 --> 00:07:34.880
+querendo dizer aqui pra mim? Eu quero que, através de um servidor web, eu consiga
+
+87
+00:07:34.880 --> 00:07:41.320
+acessar os produtos, legal? Então o que acontece, eu posso ter uma
+
+88
+00:07:41.320 --> 00:07:46.920
+porta, uma espécie de uma interface, que funcione da seguinte forma, o meu
+
+89
+00:07:46.920 --> 00:07:52.120
+HTTP adapter vai mandar uma requisição pra esse cara, e essa
+
+90
+00:07:52.120 --> 00:07:57.600
+requisição, o meu produto, ele vai acessar essa requisição pra conseguir rodar suas
+
+91
+00:07:57.600 --> 00:08:02.920
+regras de negócio e mandar o resultado de volta aqui pra ele, legal?
+
+92
+00:08:02.920 --> 00:08:07.680
+Agora, em algum momento, se eu quiser, por exemplo, pegar a lista de produtos que eu
+
+93
+00:08:07.680 --> 00:08:14.000
+quero, por exemplo, através de um command-line interface, ou digitar, sei lá,
+
+94
+00:08:14.000 --> 00:08:18.960
+ponto barra products, e ele retorna os meus produtos com as regras que a gente
+
+95
+00:08:18.960 --> 00:08:25.840
+tem, com os filtros e tudo mais, o que acontece? O meu adaptador manda o
+
+96
+00:08:25.840 --> 00:08:30.160
+acesso pra minha requisição e daí acessa os produtos, perceba que eles não
+
+97
+00:08:30.160 --> 00:08:34.600
+são colocados juntos. Agora, vamos imaginar que esse produto, ele vai estar
+
+98
+00:08:34.600 --> 00:08:40.280
+gravado em algum lugar, né? Então, o que acontece? Eu tenho um banco de dados e eu
+
+99
+00:08:40.280 --> 00:08:45.280
+tenho um data reader, então, quando, por exemplo, o meu produto vai precisar ler
+
+100
+00:08:45.280 --> 00:08:49.240
+alguns dados externos pra conseguir retornar os dados do cliente, o meu
+
+101
+00:08:49.240 --> 00:08:56.120
+produto vai ler desse cara, dessa interface, esse data reader, e esse data
+
+102
+00:08:56.120 --> 00:09:01.120
+reader vai pegar esses dados que são jogados do banco de dados ali pra ele,
+
+103
+00:09:01.120 --> 00:09:05.600
+então fica muito mais claro, e se os dados não estivessem no banco de dados,
+
+104
+00:09:05.600 --> 00:09:09.600
+os dados poderiam estar no file system, poderia ser um arquivo .txt que ele
+
+105
+00:09:09.600 --> 00:09:14.400
+está lendo, mesma coisa, o produto vai falar e vai ler sempre o mesmo cara, que
+
+106
+00:09:14.400 --> 00:09:20.120
+é o data reader, e o data reader que vai dar acesso a conseguir falar com o
+
+107
+00:09:20.120 --> 00:09:26.400
+adaptador, que é o nosso file system. Ficou claro isso aqui? Eu acredito que
+
+108
+00:09:26.400 --> 00:09:31.320
+não é tão complexo da gente entender a ideia principal, e eu sei também que
+
+109
+00:09:31.320 --> 00:09:35.120
+você já deve estar pensando, ah Wesley, você tem um exemplo mais prático pra
+
+110
+00:09:35.120 --> 00:09:39.120
+gente ver isso? Sim, a gente vai desenvolver um do zero pra ficar um pouco
+
+111
+00:09:39.120 --> 00:09:43.760
+mais claro isso que a gente está colocando aqui, beleza? Então, fica
+
+112
+00:09:43.760 --> 00:09:49.760
+tranquilo que a gente vai desenvolver uma parada aqui, mas do zero pra você.
+
+113
+00:09:49.760 --> 00:09:57.360
+Agora, como que isso é possível? Essa é a grande ponta, como que eu consigo
+
+114
+00:09:57.360 --> 00:10:03.480
+fazer essa separação, esse adaptador seja usado ou qualquer coisa desse tipo?
+
+115
+00:10:03.480 --> 00:10:08.360
+Então, o principal conceito, e aí normalmente a gente volta a falar da
+
+116
+00:10:08.360 --> 00:10:11.640
+arquitetura hexagonal, que é muito mais para design, que um dos principais
+
+117
+00:10:11.640 --> 00:10:16.040
+conceitos para fazer essa parada funcionar, é um dos princípios do SOLID,
+
+118
+00:10:16.520 --> 00:10:23.600
+que é o Dependency Inversion Principle. O que esse cara fala? Módulos de alto nível
+
+119
+00:10:23.600 --> 00:10:29.400
+não devem depender de módulos de baixo nível, e ambos devem depender de
+
+120
+00:10:29.400 --> 00:10:36.600
+abstrações, e abstrações não devem depender de detalhes, detalhes devem
+
+121
+00:10:36.600 --> 00:10:40.800
+depender de abstrações. Eu não sei até que ponto você já tem
+
+122
+00:10:40.800 --> 00:10:45.760
+conhecimento de SOLID, eu espero que você já tenha, mas de uma forma ou de
+
+123
+00:10:45.800 --> 00:10:52.040
+outra, se você pensar bem, o que ele está querendo dizer aqui é que o
+
+124
+00:10:52.040 --> 00:10:59.320
+acoplamento não deve existir de uma forma forte, ou seja, eu não posso
+
+125
+00:10:59.320 --> 00:11:10.680
+pegar uma aplicação, que em tese é algo de baixo nível, e fazer essa minha
+
+126
+00:11:10.680 --> 00:11:18.040
+aplicação depender do meu adaptador. Essa minha aplicação deve depender de
+
+127
+00:11:18.040 --> 00:11:26.600
+uma abstração, e essa abstração fala com o meu adaptador, legal? Da mesma forma
+
+128
+00:11:26.600 --> 00:11:29.960
+que eu não quero fazer com que o meu adaptador só funcione na minha
+
+129
+00:11:29.960 --> 00:11:34.560
+aplicação, então por isso que a gente está colocando ali que esses caras, eles
+
+130
+00:11:34.560 --> 00:11:40.600
+falam sempre através de abstrações, e aí a abstração se chama, como você
+
+131
+00:11:40.600 --> 00:11:43.560
+quiser, uma orientação a objetos, normalmente você está trabalhando com
+
+132
+00:11:43.560 --> 00:11:48.360
+interfaces, mas existem abstrações do jeito que você quiser criar.
+
+133
+00:11:48.360 --> 00:11:53.320
+O grande ponto é que você não quer misturar o código da sua aplicação, as
+
+134
+00:11:53.320 --> 00:11:59.440
+suas regras de negócio, com um protocolo HTTP, por exemplo, com regras de código
+
+135
+00:11:59.440 --> 00:12:06.360
+500, e como que os headers da aplicação devem chegar, a leitura do token JWT, já
+
+136
+00:12:06.360 --> 00:12:11.960
+pensou isso tudo misturado? E acontece muito essa mistura, então normalmente a
+
+137
+00:12:11.960 --> 00:12:16.360
+regra que normalmente eu falo assim pra vocês, uma regra clara de ouro aí pra
+
+138
+00:12:16.360 --> 00:12:20.840
+vocês, é o seguinte, toda vez que você estiver dentro de uma classe, por exemplo,
+
+139
+00:12:20.840 --> 00:12:28.040
+e você instancia uma classe dentro de outra classe, você gerou um acoplamento
+
+140
+00:12:28.040 --> 00:12:32.960
+forte, ferrou, você já está quebrando esse princípio, legal?
+
+141
+00:12:32.960 --> 00:12:37.760
+Você gerou um acoplamento forte, então normalmente você vai perceber que a
+
+142
+00:12:37.760 --> 00:12:43.040
+inversão que a gente faz, é uma inversão de controle da classe, ou seja, a classe
+
+143
+00:12:43.040 --> 00:12:48.400
+que vai utilizar aquele cara, recebe normalmente aquele cara num
+
+144
+00:12:48.400 --> 00:12:52.880
+construtor, e daí pelo fato de ela receber naquele
+
+145
+00:12:52.880 --> 00:13:00.120
+construtor, ela pode utilizar, mas se essa classe receber uma classe concreta no
+
+146
+00:13:00.120 --> 00:13:06.960
+construtor, o que vai acontecer? Novamente tem um alto acoplamento,
+
+147
+00:13:06.960 --> 00:13:12.200
+então normalmente o que vem no construtor? Uma interface, legal? Então
+
+148
+00:13:12.200 --> 00:13:16.240
+normalmente a interface ela está em todos os lugares,
+
+149
+00:13:16.240 --> 00:13:21.560
+agora tome muito cuidado com isso galera, você não precisa, e eu sou contra o
+
+150
+00:13:21.560 --> 00:13:28.720
+extremo purismo, use o bom senso, senão a sua aplicação vai ter mais interface
+
+151
+00:13:28.720 --> 00:13:34.720
+do que classe em si, então quando você está dentro da sua própria aplicação,
+
+152
+00:13:34.720 --> 00:13:38.880
+você até pode trabalhar com interfaces para ajudar, mas não precisa
+
+153
+00:13:38.880 --> 00:13:44.200
+eventualmente criar uma interface para tudo, mas com certeza para falar com
+
+154
+00:13:44.200 --> 00:13:49.640
+objetos externos na sua aplicação, você precisa, porque se você não tiver esse
+
+155
+00:13:49.640 --> 00:13:52.800
+purismo, você vai gerar esse alto acoplamento, que é o que a gente não quer,
+
+156
+00:13:52.800 --> 00:14:00.120
+legal? Então essa que é a nossa ideia aí. Galera, antes de a gente entrar então na
+
+157
+00:14:00.120 --> 00:14:05.240
+parte prática, eu gostaria muito mesmo que você tente
+
+158
+00:14:05.240 --> 00:14:09.760
+absorver um pouco tudo isso que eu falei, eu espero que você tenha gostado e eu
+
+159
+00:14:09.760 --> 00:14:15.080
+espero ter sido claro aqui, porque isso muda completamente a forma de como você
+
+160
+00:14:15.080 --> 00:14:20.720
+faz software, muda completamente, o seu olhar para desenvolver software fica
+
+161
+00:14:20.720 --> 00:14:25.120
+outro, e isso não quer dizer que vai ser ruim usar um framework ou qualquer coisa
+
+162
+00:14:25.120 --> 00:14:30.680
+desse tipo, não, não tem nada a ver com isso, mas muda completamente a forma de
+
+163
+00:14:30.680 --> 00:14:34.640
+você conseguir desenvolver software. Espero que você tenha gostado, espero que
+
+164
+00:14:34.640 --> 00:14:41.320
+você entenda esses dados, entenda essas informações, use com moderação, evite
+
+165
+00:14:41.320 --> 00:14:47.080
+ser o cara mais extremo do mundo, mas de uma certa forma siga essa direção do
+
+166
+00:14:47.080 --> 00:14:52.000
+problema da aplicação e do que você está colocando que vai dar bom pra você.
+
+167
+00:14:52.000 --> 00:14:56.520
+Maravilha? Um grande abraço e a gente se vê no próximo capítulo para a gente
+
+168
+00:14:56.520 --> 00:15:04.360
+colocar a mão na massa.
+

@@ -1,0 +1,162 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.440
+Bom, não sei se você pensou o que você pode fazer no vídeo anterior caso o seu
+
+2
+00:00:06.440 --> 00:00:12.120
+sistema de mensageiria caia, mas eu vou dar um exemplo aqui de um padrão
+
+3
+00:00:12.120 --> 00:00:17.520
+que você normalmente pode utilizar para resolver esses tipos de
+
+4
+00:00:17.520 --> 00:00:20.200
+problemas. Normalmente o nome desse padrão é
+
+5
+00:00:20.200 --> 00:00:26.320
+Transactional Outbox. É algo extremamente simples que você pode
+
+6
+00:00:26.320 --> 00:00:31.600
+implementar no seu software e que vai mitigar esse tipo de risco.
+
+7
+00:00:31.600 --> 00:00:37.200
+O que acontece? Vamos imaginar que você tem um serviço, você tem aqui o seu
+
+8
+00:00:37.200 --> 00:00:42.880
+banco de dados normal e você tem uma tabela de account onde você vai
+
+9
+00:00:42.880 --> 00:00:48.080
+poder dar um insert, um update, um delete. E aí você tem o Kafka.
+
+10
+00:00:48.080 --> 00:00:52.920
+Então o que vai acontecer? O serviço mandou uma mensagem, mandou uma
+
+11
+00:00:52.920 --> 00:00:58.800
+transação e você fez o que? Salvou no seu banco de dados para garantir
+
+12
+00:00:58.800 --> 00:01:03.600
+essa transação e mandou essa informação para o Kafka.
+
+13
+00:01:03.600 --> 00:01:07.320
+Legal? Aí o que acontece no meio da história?
+
+14
+00:01:07.320 --> 00:01:14.840
+Vamos imaginar que nessa história o Kafka cai. Como que você mandaria essa
+
+15
+00:01:14.840 --> 00:01:21.320
+mensagem? Você perderia essa mensagem? Você salvou no banco mas o Kafka caiu
+
+16
+00:01:21.360 --> 00:01:26.480
+então você perdeu essa mensagem porque você tentou mandar essa mensagem para o Kafka.
+
+17
+00:01:26.480 --> 00:01:31.440
+Então no caso do Transactional Outbox, o que você vai fazer?
+
+18
+00:01:31.440 --> 00:01:37.560
+Primeiro você manda a mensagem, salva no seu banco de dados e daí você vai salvar
+
+19
+00:01:37.560 --> 00:01:42.160
+a mensagem que você ia mandar para o Kafka em um banco de dados, uma outra
+
+20
+00:01:42.160 --> 00:01:48.440
+tabela, não interessa aonde, chamada Outbox por exemplo, onde você vai fazer um
+
+21
+00:01:48.520 --> 00:01:57.680
+insert. Este insert, quando o Kafka voltar, você manda a mensagem para o Kafka que
+
+22
+00:01:57.680 --> 00:02:01.200
+estava nessa tabela. Então o que acontece?
+
+23
+00:02:01.200 --> 00:02:06.240
+Esse Outbox basicamente você cria uma tabela temporária, tabela temporária
+
+24
+00:02:06.240 --> 00:02:10.800
+entre aspas, com os registros temporários e antes de você mandar a mensagem para
+
+25
+00:02:10.800 --> 00:02:16.040
+um Kafka da vida, você grava uma mensagem nesse banco de dados e
+
+26
+00:02:16.040 --> 00:02:22.960
+manda para o Kafka. Quando o Kafka garantir que ele recebeu, você pode
+
+27
+00:02:22.960 --> 00:02:28.760
+deletar esse registro. Quando o Kafka estiver fora do ar, você sabe que você
+
+28
+00:02:28.760 --> 00:02:33.320
+tem todas as mensagens que você vai ter que enviar depois. Essa tabela pode
+
+29
+00:02:33.320 --> 00:02:39.160
+seguir algo desse tipo, uma ID da mensagem, uma key da mensagem, o tópico
+
+30
+00:02:39.160 --> 00:02:44.480
+que vai ser enviado para o Kafka e o payload. Então você já tem a tabela
+
+31
+00:02:44.480 --> 00:02:49.800
+prontinha, guardada, para você mandar para o Kafka quando ele voltar para o ar.
+
+32
+00:02:49.800 --> 00:02:54.920
+Então esses dados eles vão ficar sendo gravados ali, conforme o Kafka, ele
+
+33
+00:02:54.920 --> 00:03:01.320
+percebe que quando o Kafka confirmar que ele recebeu, você apaga o seu registro.
+
+34
+00:03:01.320 --> 00:03:07.480
+Então você consegue mitigar esse risco mesmo que o Kafka saia do ar.
+
+35
+00:03:07.480 --> 00:03:14.440
+Algo bem simples, algo bem tranquilo de se fazer, mas que pode salvar a sua vida
+
+36
+00:03:14.440 --> 00:03:21.040
+porque se você não tivesse isso, você ia mandar mensagem para o Kafka e ia perder e ia
+
+37
+00:03:21.040 --> 00:03:25.520
+começar uma grande complicação no meio do seu sistema.
+
+38
+00:03:25.520 --> 00:03:31.320
+Beleza? Então é isso aí, somente um exemplo de uma situação que pode ocorrer e
+
+39
+00:03:31.320 --> 00:03:34.920
+como que você pode mitigar esse tipo de risco.
+
+40
+00:03:34.920 --> 00:03:37.440
+Vamos nessa!
+

@@ -1,0 +1,1190 @@
+WEBVTT
+
+1
+00:00:00.320 --> 00:00:04.180
+Pessoal, nessa aula nós iremos criar um workflow de CICD lá no GitHub Actions
+
+2
+00:00:04.180 --> 00:00:07.420
+pra agora nós automatizarmos todo o nosso processo de deploy
+
+3
+00:00:07.420 --> 00:00:09.480
+assim como nós fizemos para AWS.
+
+4
+00:00:09.680 --> 00:00:12.520
+Então nós já tínhamos ali um workflow e agora ficou mais simples
+
+5
+00:00:12.520 --> 00:00:13.980
+porque nós já temos um template.
+
+6
+00:00:14.520 --> 00:00:18.440
+Então o que eu fiz foi o seguinte, na pasta .github.workflows
+
+7
+00:00:18.440 --> 00:00:20.640
+nós tínhamos um arquivo terraform.eml
+
+8
+00:00:20.640 --> 00:00:25.520
+eu renomeei para aws.eml e depois criei uma cópia
+
+9
+00:00:25.520 --> 00:00:28.200
+e essa cópia eu coloquei o nome de azure.eml
+
+10
+00:00:28.200 --> 00:00:29.980
+e já fiz todos os ajustes
+
+11
+00:00:29.980 --> 00:00:32.100
+necessários pra agora nós realizarmos
+
+12
+00:00:32.100 --> 00:00:33.720
+o deploy lá no azure, tá bom?
+
+13
+00:00:33.780 --> 00:00:35.580
+Então vamos dar uma olhada aqui no que eu alterei
+
+14
+00:00:35.580 --> 00:00:37.880
+eu recomendo que você verifique
+
+15
+00:00:37.880 --> 00:00:40.020
+como eu criei
+
+16
+00:00:40.020 --> 00:00:45.100
+o workflow lá para aws porque ali eu vou dar um pouquinho mais de detalhes, tá bom?
+
+17
+00:00:49.980 --> 00:00:50.380
+Bom, primeiro eu especifico aqui o nome, esse nome é arbitrário, eu coloquei deploy Azure,
+
+18
+00:00:53.740 --> 00:00:53.960
+eu especifico as triggers, então sempre que houver um push na brand section,
+
+19
+00:00:57.260 --> 00:00:57.620
+barra 5 Azure AKS, ou sempre que nós abrirmos o Power Query,
+
+20
+00:01:01.600 --> 00:01:01.940
+ou então quando nós quisermos disparar esse workflow manualmente,
+
+21
+00:01:07.020 --> 00:01:12.900
+nós iremos de fato iniciar o nosso workflow tá bom através dessas três trilhas aqui nós temos as variáveis ambiente para WS nós temos as credenciais do nosso usuário lá
+
+22
+00:01:12.900 --> 00:01:18.900
+na WS aqui nós vamos ter também as credenciais porém as credenciais do nosso service principal
+
+23
+00:01:18.900 --> 00:01:23.880
+tá bom que nada mais é do que é parecido com o usuário tá é como se fosse a identidade de um
+
+24
+00:01:23.880 --> 00:01:27.100
+usuário porém ao invés de nós atribuirmos essa identidade a um usuário ou a um grupo,
+
+25
+00:01:27.560 --> 00:01:32.020
+nós estamos atribuindo essa identidade a uma aplicação, a um serviço.
+
+26
+00:01:32.280 --> 00:01:38.120
+E aqui nós temos todas as informações necessárias para que aconteça a autenticação.
+
+27
+00:01:38.720 --> 00:01:41.340
+Eu já vou mostrar como nós criamos esse Service Principle,
+
+28
+00:01:41.780 --> 00:01:45.140
+e você pode observar aqui também que nós estamos referenciando os segredos.
+
+29
+00:01:45.500 --> 00:01:50.060
+Então, nós precisamos de posse já dessas informações, tendo criado o nosso Service Principal,
+
+30
+00:01:50.060 --> 00:01:56.000
+e tendo todas essas informações, nós precisamos salvá-las em Secrets no nosso repositório.
+
+31
+00:01:56.620 --> 00:01:59.280
+Beleza? Já vou mostrar como nós fazemos isso daqui.
+
+32
+00:01:59.840 --> 00:02:05.840
+Claro que existem outras formas de autenticação, quando nós estamos trabalhando com Azure, com Terraform, mas
+
+33
+00:02:05.840 --> 00:02:07.960
+eu utilizei a autenticação via
+
+34
+00:02:07.960 --> 00:02:09.920
+Service Principle com Secrets.
+
+35
+00:02:10.680 --> 00:02:12.080
+Nós temos aqui também as variáveis
+
+36
+00:02:12.080 --> 00:02:13.920
+de ambiente, cluster name,
+
+37
+00:02:14.080 --> 00:02:16.060
+cluster resource group. Daqui a pouco você
+
+38
+00:02:16.060 --> 00:02:18.060
+vai ver onde nós utilizamos essas variáveis
+
+39
+00:02:18.060 --> 00:02:20.020
+de ambiente. Nós especificamos
+
+40
+00:02:20.020 --> 00:02:22.080
+aqui as permissões de leitura no repositório
+
+41
+00:02:22.080 --> 00:02:23.820
+e depois nós especificamos
+
+42
+00:02:23.820 --> 00:02:25.920
+os jobs. Eu expliquei
+
+43
+00:02:25.920 --> 00:02:27.920
+o porquê de nós utilizarmos
+
+44
+00:02:27.920 --> 00:02:30.000
+esse strategy, mas nada mais é do que
+
+45
+00:02:30.000 --> 00:02:31.400
+uma possibilidade que nós temos
+
+46
+00:02:31.400 --> 00:02:34.260
+para evitar código repetido,
+
+47
+00:02:34.380 --> 00:02:36.060
+para evitar ali a duplicidade
+
+48
+00:02:36.060 --> 00:02:38.160
+de steps aqui no nosso job,
+
+49
+00:02:38.460 --> 00:02:40.100
+porque nós temos três módulos,
+
+50
+00:02:40.540 --> 00:02:41.560
+esses três módulos
+
+51
+00:02:41.560 --> 00:02:43.920
+para nós fazermos o apply, nós
+
+52
+00:02:43.920 --> 00:02:48.420
+temos que executar exatamente a mesma sequência de ações, porém em diretórios diferentes.
+
+53
+00:02:48.820 --> 00:02:58.180
+Então, basta nós criarmos aqui uma estratégia do tipo matriz, nós criamos essa variável directory especificando cada um dos diretórios.
+
+54
+00:02:58.360 --> 00:03:07.060
+Então, o que vai acontecer é que três jobs serão criados automaticamente, esses jobs vão rodar exatamente a mesma sequência de steps,
+
+55
+00:03:07.060 --> 00:03:13.420
+porém, em cada um desses steps nós teremos disponível aqui a variável matrix.directory
+
+56
+00:03:13.420 --> 00:03:20.060
+para nós sabermos em qual diretório nós estamos, em qual diretório, melhor dizendo, nós queremos executar os comandos.
+
+57
+00:03:20.460 --> 00:03:34.160
+Então você pode observar aqui, por exemplo, que no comando terraform init, assim como os demais comandos terraform, nós sempre especificamos esse parâmetro, child directory, que é o diretório onde nós queremos executar aquele comando.
+
+58
+00:03:34.660 --> 00:03:45.260
+Então agora ficou bem simples, né? E aqui você pode observar que o valor deste parâmetro é matrix directory, nós não temos esse valor, hardcode.
+
+59
+00:03:46.900 --> 00:03:48.880
+Beleza? E nós especificamos max paralelo aqui porque nós queremos
+
+60
+00:03:48.880 --> 00:03:51.120
+que esses
+
+61
+00:03:51.120 --> 00:03:53.160
+jobs rodem de forma sequencial
+
+62
+00:03:53.160 --> 00:03:54.540
+e não de forma paralela.
+
+63
+00:03:54.740 --> 00:03:56.800
+Porque nós não conseguimos executar aqui
+
+64
+00:03:56.800 --> 00:03:58.460
+o apply
+
+65
+00:03:58.460 --> 00:04:00.820
+no CRD, no módulo CRD
+
+66
+00:04:00.820 --> 00:04:02.920
+sem antes ter criado o cluster. E nós não conseguimos
+
+67
+00:04:02.920 --> 00:04:04.960
+também aplicar os manifestos
+
+68
+00:04:04.960 --> 00:04:06.160
+sem antes ter criado os cluster e nós não conseguimos também aplicar os manifestos sem antes ter
+
+69
+00:04:06.160 --> 00:04:08.060
+criado os cluster resource definitions, beleza?
+
+70
+00:04:08.340 --> 00:04:10.300
+Então colocando o max paralelo igual a 1
+
+71
+00:04:10.300 --> 00:04:11.960
+nós garantimos que os jobs
+
+72
+00:04:11.960 --> 00:04:13.260
+rodarão de forma sequencial.
+
+73
+00:04:14.180 --> 00:04:16.000
+Nós especificamos aqui simplesmente que
+
+74
+00:04:16.000 --> 00:04:18.500
+nós vamos utilizar o bash para executar os comandos
+
+75
+00:04:18.500 --> 00:04:20.080
+nós fazemos o checkout
+
+76
+00:04:20.080 --> 00:04:22.000
+do nosso código, nós
+
+77
+00:04:22.000 --> 00:04:23.460
+instalamos o Azure
+
+78
+00:04:23.460 --> 00:04:25.940
+CLI, beleza?
+
+79
+00:04:26.200 --> 00:04:28.600
+Então, fazemos a instalação do Azure CLI aqui,
+
+80
+00:04:28.980 --> 00:04:33.240
+mas você pode observar que é só quando nós não estamos trabalhando
+
+81
+00:04:33.240 --> 00:04:37.840
+no diretório do cluster, porque quando nós estamos subindo
+
+82
+00:04:37.840 --> 00:04:40.520
+o nosso cluster, nós não precisamos do Azure CLI.
+
+83
+00:04:41.440 --> 00:04:44.900
+Nós precisamos do Azure CLI nos demais módulos,
+
+84
+00:04:50.360 --> 00:04:51.120
+nos demais diretórios, porque nós vamos obter as credenciais do nosso cluster.
+
+85
+00:05:00.080 --> 00:05:00.540
+Então, quando nós rodamos a primeira vez e subimos o nosso cluster, nós não vamos nem mesmo instalar o Azure CLI e nem atualizar o kubeconfig,
+
+86
+00:05:05.920 --> 00:05:05.980
+porque nós ainda não temos um cluster. Porém, para os demais módulos, para que eles funcionem,
+
+87
+00:05:08.760 --> 00:05:09.060
+nós precisamos nos conectar no cluster recém-criado,
+
+88
+00:05:14.180 --> 00:05:17.840
+e é por isso que nós utilizamos as variáveis de ambiente cluster resource group e cluster name para nós obtermos as credenciais de acesso a esse cluster.
+
+89
+00:05:18.360 --> 00:05:22.740
+E em todos os demais jobs, nós vamos rodar tanto a instalação do Azure CLI,
+
+90
+00:05:23.220 --> 00:05:24.140
+quanto o login.
+
+91
+00:05:24.400 --> 00:05:26.460
+Aqui nós estamos fazendo um login utilizando
+
+92
+00:05:26.460 --> 00:05:28.200
+o mesmo service principal
+
+93
+00:05:28.200 --> 00:05:30.440
+que nós vamos utilizar para os demais steps
+
+94
+00:05:30.440 --> 00:05:32.600
+e obtemos as credenciais
+
+95
+00:05:32.600 --> 00:05:33.720
+de acesso ao nosso cluster
+
+96
+00:05:33.720 --> 00:05:36.300
+a partir daqui nós já podemos executar
+
+97
+00:05:36.300 --> 00:05:37.940
+o Terraform sem nenhum problema
+
+98
+00:05:37.940 --> 00:05:39.640
+porque agora o nosso kubeconfig
+
+99
+00:05:39.640 --> 00:05:41.980
+está atualizado com as credenciais
+
+100
+00:05:41.980 --> 00:05:43.840
+do cluster recém criado
+
+101
+00:05:43.840 --> 00:05:45.140
+ou recém atualizado então esses credenciais do cluster recém-criado ou recém-atualizado.
+
+102
+00:05:45.640 --> 00:05:46.020
+Beleza?
+
+103
+00:05:46.400 --> 00:05:49.900
+Então, esses dois steps aqui podem ficar um pouquinho confusos,
+
+104
+00:05:50.000 --> 00:05:51.560
+mas eu acho que agora ficou claro.
+
+105
+00:05:51.680 --> 00:05:54.120
+Nós utilizamos esse conditional aqui, esse if,
+
+106
+00:05:54.120 --> 00:05:59.440
+para nós garantirmos que esses comandos devem ser executados especificamente
+
+107
+00:05:59.440 --> 00:06:03.220
+quando não for no diretório Azure Terraform Cluster.
+
+108
+00:06:03.880 --> 00:06:06.640
+Logo em seguida, nós fazemos o setup do Terraform,
+
+109
+00:06:06.640 --> 00:06:13.120
+nós já temos aqui uma action já pré-definida para realizar esse setup,
+
+110
+00:06:13.740 --> 00:06:19.620
+nós realizamos o init nesse diretório, realizamos o format também nesse diretório,
+
+111
+00:06:19.740 --> 00:06:24.780
+observe que nós estamos simplesmente checando se a formatação dos arquivos está correta,
+
+112
+00:06:24.760 --> 00:06:25.180
+que nós estamos simplesmente checando se a formatação dos arquivos está correta,
+
+113
+00:06:30.000 --> 00:06:30.480
+se não estiver correta, o nosso workflow é interrompido com status de erro.
+
+114
+00:06:34.380 --> 00:06:34.940
+Nós em seguida geramos aqui o plan do Terraform,
+
+115
+00:06:38.120 --> 00:06:38.640
+somente passando aqui um plan e passando input igual a falso,
+
+116
+00:06:41.160 --> 00:06:46.840
+e nós logo em seguida aplicamos, tá bom? Então nós fazemos o apply aqui nesse mesmo diretório e é basicamente isso
+
+117
+00:06:46.840 --> 00:06:53.920
+esse daqui é o nosso workflow de CI e CD antes que eu me esqueça nós faremos o seguinte tá para
+
+118
+00:06:53.920 --> 00:06:59.320
+nós não temos um erro aqui nessa checagem de formatação deixa eu diminuir aqui nós já vamos
+
+119
+00:06:59.320 --> 00:07:08.640
+aplicar o formato então vamos navegar até Azure Terra Terraform, vamos até Cluster primeiramente,
+
+120
+00:07:08.760 --> 00:07:13.000
+nós podemos executar aqui Terraform FMT, beleza?
+
+121
+00:07:13.140 --> 00:07:17.400
+Já formatou esses dois arquivos, o main.tf e o providers.tf,
+
+122
+00:07:17.460 --> 00:07:20.640
+agora nós vamos voltar, vamos até o diretório CRDs,
+
+123
+00:07:21.020 --> 00:07:25.420
+vamos aplicar a formatação neste diretório também e por fim no diretório
+
+124
+00:07:25.420 --> 00:07:26.840
+de manifestos.
+
+125
+00:07:28.780 --> 00:07:29.800
+Beleza, agora
+
+126
+00:07:29.800 --> 00:07:31.940
+todos os arquivos estão formatados.
+
+127
+00:07:32.560 --> 00:07:33.700
+E agora nós precisamos
+
+128
+00:07:33.700 --> 00:07:35.940
+criar esses segredos aqui, eu deixei
+
+129
+00:07:35.940 --> 00:07:38.120
+eles anotados aqui, nós precisamos criar segredos
+
+130
+00:07:38.120 --> 00:07:40.160
+com esses nomes, eu já tenho esses segredos
+
+131
+00:07:40.160 --> 00:07:42.140
+mas eu vou mostrar pra você como nós devemos criar.
+
+132
+00:07:42.800 --> 00:07:46.100
+Primeiro, nós precisamos criar o nosso Service Principal, tá?
+
+133
+00:07:46.560 --> 00:07:48.420
+Pra nós criarmos o nosso Service Principal,
+
+134
+00:07:48.860 --> 00:07:51.500
+nós precisamos saber qual é a nossa Subscription.
+
+135
+00:07:51.640 --> 00:07:54.500
+No momento que você loga, você tem acesso a essa informação.
+
+136
+00:07:55.100 --> 00:07:59.640
+Porém, caso você já tenha logado aí,
+
+137
+00:08:00.020 --> 00:08:06.160
+você pode executar aqui também a Azure, a Z Account List.
+
+138
+00:08:06.820 --> 00:08:08.600
+E você terá aqui a sua Subscription.
+
+139
+00:08:09.020 --> 00:08:11.580
+Então, o ID da sua Subscription é esse campo ID.
+
+140
+00:08:12.040 --> 00:08:14.160
+Nós já temos essa informação, então nós podemos, inclusive,
+
+141
+00:08:14.160 --> 00:08:20.120
+colocar aqui o ID da nossa Subscription e podemos colocar aqui também Scopes, tá?
+
+142
+00:08:20.440 --> 00:08:24.480
+Porque nós vamos criar um Service Principle com a role de Contributor,
+
+143
+00:08:24.620 --> 00:08:28.160
+ou seja, ele pode fazer tudo, exceto conceder acesso,
+
+144
+00:08:28.280 --> 00:08:30.400
+exceto fazer atribuição de roles e assim por diante,
+
+145
+00:08:31.060 --> 00:08:32.900
+nessa Subscription, na nossa Subscription.
+
+146
+00:08:33.360 --> 00:08:36.800
+Então, ele tem acesso em todos os recursos dentro dessa Subscription.
+
+147
+00:08:36.980 --> 00:08:40.400
+É importante entender essa questão de permissões.
+
+148
+00:08:41.960 --> 00:08:47.760
+Nós temos aqui também, aqui em Asset as account list nós vamos ter o nosso temente
+
+149
+00:08:47.760 --> 00:08:55.180
+ID nós também precisamos tá então copiei o tenente ID atribua a esse segredo e agora nós vamos criar
+
+150
+00:08:55.180 --> 00:09:01.600
+o nosso o nosso certo e acalma tá não tem segredo basta executar este comando aqui existem alguns
+
+151
+00:09:01.600 --> 00:09:09.320
+outros parâmetros como um nome que você pode dar para esse service principal, mas nós vamos deixar esse mesmo, vamos criar aqui com essa role,
+
+152
+00:09:09.400 --> 00:09:15.100
+vamos aguardar que ele nos retorne as informações do service principal que foi criado.
+
+153
+00:09:15.420 --> 00:09:18.020
+Beleza, temos aqui as demais informações que nós precisamos,
+
+154
+00:09:18.120 --> 00:09:21.020
+então é simples assim, não tem nenhum segredo,
+
+155
+00:09:21.260 --> 00:09:23.220
+ele já cria com o display name default,
+
+156
+00:09:23.800 --> 00:09:25.580
+então quando você for procurar você
+
+157
+00:09:25.580 --> 00:09:31.280
+pode utilizar esse display name aqui é já esse a lá e ou então utilizar o ID e daqui a pouco
+
+158
+00:09:31.280 --> 00:09:37.400
+mostrar como você pode obter o ID especificamente desse objeto tá que é diferente do app aí dia do
+
+159
+00:09:37.400 --> 00:09:48.040
+apliquei chão aí dia mas esse carinha que nós vamos precisar dele tá o application ID será o nosso cliente ID beleza e agora nós vamos também utilizar
+
+160
+00:09:48.040 --> 00:09:54.460
+o nosso password ele cria que essa senha que nós iremos utilizar como sendo o nosso cliente Secret
+
+161
+00:09:54.460 --> 00:10:06.140
+Beleza então temos todas as informações aqui nós podemos utilizar este comando azad SP de Service Principal Show ID, podemos passar o App ID, pra nós
+
+162
+00:10:06.140 --> 00:10:07.340
+obtermos informações
+
+163
+00:10:07.340 --> 00:10:10.000
+deste Service Principal. Então,
+
+164
+00:10:10.060 --> 00:10:12.160
+você pode usar, rodar
+
+165
+00:10:12.160 --> 00:10:14.160
+este comando aqui, onde você vai
+
+166
+00:10:14.160 --> 00:10:16.380
+obter várias informações,
+
+167
+00:10:16.760 --> 00:10:17.420
+inclusive
+
+168
+00:10:17.420 --> 00:10:19.480
+o ID do usuário, tá?
+
+169
+00:10:19.920 --> 00:10:21.860
+Então, nós temos aqui este ID,
+
+170
+00:10:21.860 --> 00:10:23.600
+que é diferente do
+
+171
+00:10:23.600 --> 00:10:29.800
+Application ID. Então, nós temos tanto App ID e o ID de fato, que são duas coisas diferentes.
+
+172
+00:10:29.800 --> 00:10:32.880
+Então, eu vou colocar aqui este ID.
+
+173
+00:10:32.980 --> 00:10:37.200
+Na verdade, eu já vou colar ele aqui onde nós precisamos dele.
+
+174
+00:10:37.580 --> 00:10:38.200
+Por quê?
+
+175
+00:10:38.540 --> 00:10:40.380
+Nós colocamos a Role Contributor.
+
+176
+00:10:40.640 --> 00:10:47.380
+Então, o nosso Service Principal já foi criado, já foi atribuído uma role de contributor dentro da nossa subscription.
+
+177
+00:10:47.940 --> 00:10:58.740
+Porém, nós aqui no nosso projeto, se nós observarmos aqui na criação do nosso cluster, aqui em main, nós fazemos um role assignment.
+
+178
+00:10:59.640 --> 00:11:02.600
+Isso aqui não é permitido para quem tem somente uma role de contributor.
+
+179
+00:11:03.000 --> 00:11:06.620
+Nós precisamos também de uma role de user access administrator.
+
+180
+00:11:07.120 --> 00:11:09.640
+Então, nós vamos rodar este comando para fazer este assignment.
+
+181
+00:11:10.160 --> 00:11:13.760
+E para isso, nós especificamos o ID do objeto que nós criamos,
+
+182
+00:11:13.840 --> 00:11:15.600
+do service principal, não o application ID.
+
+183
+00:11:15.600 --> 00:11:17.720
+O ID do service principal, que é diferente.
+
+184
+00:11:18.200 --> 00:11:18.780
+Então, vamos lá.
+
+185
+00:11:19.240 --> 00:11:21.080
+Vamos aqui passar também a nossa subscription.
+
+186
+00:11:21.500 --> 00:11:22.840
+E vamos executar este comando.
+
+187
+00:11:25.920 --> 00:11:28.060
+Vamos aguardar aqui que seja feito o assignment
+
+188
+00:11:28.060 --> 00:11:29.180
+corretamente.
+
+189
+00:11:32.900 --> 00:11:34.260
+Beleza, está demorando um pouquinho,
+
+190
+00:11:34.440 --> 00:11:36.280
+mas perfeito, foi feito aqui o assignment,
+
+191
+00:11:36.460 --> 00:11:38.140
+agora o nosso usuário tem todas as
+
+192
+00:11:38.140 --> 00:11:39.980
+permissões necessárias, não o nosso usuário,
+
+193
+00:11:40.100 --> 00:11:41.160
+nosso service principal,
+
+194
+00:11:41.820 --> 00:11:43.880
+acabei falando errado. E beleza,
+
+195
+00:11:43.880 --> 00:11:45.240
+na verdade o que nós precisamos
+
+196
+00:11:45.240 --> 00:11:47.660
+É somente disso daqui
+
+197
+00:11:47.660 --> 00:11:49.100
+Mas tem um passo também
+
+198
+00:11:49.100 --> 00:11:51.080
+Bem importante, que é o seguinte
+
+199
+00:11:51.080 --> 00:11:53.160
+Nós precisamos acessar o Key Vault
+
+200
+00:11:53.160 --> 00:11:56.300
+Então nós temos ali no nosso módulo de CRDs
+
+201
+00:11:56.300 --> 00:11:58.080
+A leitura de secrets no Key Vault
+
+202
+00:11:58.080 --> 00:12:00.020
+Para a criação de secrets dentro
+
+203
+00:12:00.020 --> 00:12:01.380
+Do nosso cluster
+
+204
+00:12:01.380 --> 00:12:03.720
+Então nós precisamos aqui no nosso Key Vault
+
+205
+00:12:03.720 --> 00:12:06.440
+Conceder acesso àquele Service
+
+206
+00:12:06.440 --> 00:12:08.400
+Principal. Nós vamos até Axis Control,
+
+207
+00:12:08.860 --> 00:12:10.220
+beleza? Eu vou adicionar aqui um
+
+208
+00:12:10.220 --> 00:12:10.940
+Role Assignment.
+
+209
+00:12:13.320 --> 00:12:14.180
+Nós vamos
+
+210
+00:12:14.180 --> 00:12:16.520
+colocar aqui como sendo Key Vault Administrator
+
+211
+00:12:16.520 --> 00:12:18.540
+mesmo. Vamos dar um Next
+
+212
+00:12:18.540 --> 00:12:20.380
+e nós vamos escolher aqui User Group
+
+213
+00:12:20.380 --> 00:12:22.660
+or Service Principal, no nosso caso Service Principal.
+
+214
+00:12:23.140 --> 00:12:24.480
+E aqui nós precisamos selecionar
+
+215
+00:12:24.480 --> 00:12:25.020
+o nosso Service Principal com esse ID. group, ourServicePrincipal, no nosso caso ServicePrincipal, e aqui nós precisamos selecionar
+
+216
+00:12:25.020 --> 00:12:28.100
+o nosso ServicePrincipal com esse
+
+217
+00:12:28.100 --> 00:12:29.960
+ID. Então nós vamos encontrar
+
+218
+00:12:29.960 --> 00:12:31.960
+aqui, usuário com, não
+
+219
+00:12:31.960 --> 00:12:33.940
+usuário, novamente o ServicePrincipal com esse
+
+220
+00:12:33.940 --> 00:12:35.740
+ID, você pode observar aqui que o nome
+
+221
+00:12:35.740 --> 00:12:37.480
+é aquele que apareceu pra nós mesmo,
+
+222
+00:12:37.580 --> 00:12:40.220
+Azure CLI, beleza, vamos selecionar
+
+223
+00:12:40.220 --> 00:12:41.900
+aqui, agora nós já podemos
+
+224
+00:12:41.900 --> 00:12:43.880
+dar um review e assign.
+
+225
+00:12:46.160 --> 00:12:48.320
+Be aqui, agora nós já podemos dar um review e assign beleza, está fazendo atribuição aqui, vamos voltar
+
+226
+00:12:48.320 --> 00:12:50.280
+aqui ao nosso projeto, que agora pra você
+
+227
+00:12:50.280 --> 00:12:52.300
+criar esses segredos, você tem
+
+228
+00:12:52.300 --> 00:12:54.060
+todos os valores, pra você criar os segredos
+
+229
+00:12:54.060 --> 00:12:55.840
+realmente não tem segredo, né
+
+230
+00:12:55.840 --> 00:12:58.260
+acesse aí o GitHub, deixa eu
+
+231
+00:12:58.260 --> 00:12:59.880
+deixa eu já pegar ele aqui
+
+232
+00:12:59.880 --> 00:13:01.680
+eu estou com a aba aberta
+
+233
+00:13:01.680 --> 00:13:04.380
+vá até o seu repositório, acesse
+
+234
+00:13:04.380 --> 00:13:05.900
+as configurações, settings,
+
+235
+00:13:06.540 --> 00:13:11.880
+e você então poderá criar os segredos aqui abaixo de Secrets and Variables dentro de Actions.
+
+236
+00:13:12.520 --> 00:13:16.740
+E aqui dentro de Actions você pode observar que eu tenho vários Secrets aqui, inclusive os da AWS,
+
+237
+00:13:17.380 --> 00:13:23.940
+mas você vai criar aqui um New Repository Secret passando o nome e passando o valor
+
+238
+00:13:23.940 --> 00:13:26.320
+que eu mostrei para você como obter, certo?
+
+239
+00:13:26.420 --> 00:13:28.360
+Então não tem nenhum segredo, realmente
+
+240
+00:13:28.360 --> 00:13:30.240
+é bem simples. Uma vez que você
+
+241
+00:13:30.240 --> 00:13:32.180
+tenha feito isso, você pode
+
+242
+00:13:32.180 --> 00:13:34.600
+subir aqui as suas alterações,
+
+243
+00:13:34.740 --> 00:13:36.220
+tá bom? Eu acho que como eu já criei um
+
+244
+00:13:36.220 --> 00:13:38.420
+workflow, ele já vai pegar
+
+245
+00:13:38.420 --> 00:13:40.820
+aqui o meu, a definição
+
+246
+00:13:40.820 --> 00:13:42.520
+do workflow de forma automática, tá bom?
+
+247
+00:13:43.040 --> 00:13:46.960
+Então deixa eu verificar aqui se somente com isso eu já tenho tudo que eu preciso.
+
+248
+00:13:47.060 --> 00:13:52.220
+Deixa eu fazer o commit, já vou colocar aqui o código da aula, tá?
+
+249
+00:13:52.340 --> 00:13:55.200
+Se eu não me engano, estamos na aula 7.
+
+250
+00:13:55.580 --> 00:13:58.080
+Deixa eu só confirmar aqui nos meus commits.
+
+251
+00:13:59.200 --> 00:14:00.260
+Aula 7, beleza.
+
+252
+00:14:02.180 --> 00:14:03.960
+Creating workflow.
+
+253
+00:14:05.660 --> 00:14:08.600
+Commit, e agora eu já vou subir todas as alterações.
+
+254
+00:14:09.060 --> 00:14:11.880
+Nós vamos aguardar e verificar se vai funcionar ou não.
+
+255
+00:14:12.020 --> 00:14:18.660
+Então, deixa eu dar um Deny aqui, deixa eu navegar até Actions e verificar aqui se o meu Action já foi iniciado, tá?
+
+256
+00:14:20.280 --> 00:14:23.460
+Beleza, ele já iniciou aqui, Creating Workflow.
+
+257
+00:14:24.800 --> 00:14:29.540
+Nós vamos esperar que seja iniciado eu vou pausar
+
+258
+00:14:29.540 --> 00:14:33.380
+a gravação da aula porque demora você pode observar aqui inclusive que ele já pulou os
+
+259
+00:14:33.380 --> 00:14:37.880
+dois steps de install é jorge alay e apede que o conflito porque nós estamos criando o
+
+260
+00:14:37.880 --> 00:14:43.740
+cluster então faz sentido atualizar o clube config agora já está fazendo o planejamento beleza eu vou
+
+261
+00:14:43.740 --> 00:14:49.200
+deixar rodar aqui quando parar seja por um erro ou seja deu certo, eu volto com a gravação da aula.
+
+262
+00:14:50.600 --> 00:14:53.140
+Bom, meu cluster subiu com sucesso, não tive nenhum problema.
+
+263
+00:14:53.340 --> 00:14:58.060
+Porém, na parte de CRDs eu tive um problema que foi na referência ao meu secret.
+
+264
+00:14:58.060 --> 00:15:01.640
+Eu havia excluído o meu key vault, eu havia excluído o secret.
+
+265
+00:15:02.020 --> 00:15:06.840
+E aí ele não encontrou evidentemente esse que volte portanto
+
+266
+00:15:06.840 --> 00:15:12.240
+eu vou precisar fazer esse ajuste tá mas é um ajuste aí que provavelmente não não vai acontecer
+
+267
+00:15:12.240 --> 00:15:18.620
+com você mas só para ir mostrar todo o passo a passo mesmo é o disse que se eu tivesse algum
+
+268
+00:15:18.620 --> 00:15:27.660
+problema eu mostraria e aqui eu vou colocar o nome do meu Secret, do meu key vault que eu criei há pouco tempo, que é o CodeFlix Secrets K8S.
+
+269
+00:15:27.660 --> 00:15:41.500
+Eu vou subir, então, fix key vault, name, vou subir essas alterações e agora vou verificar se este módulo vai subir com sucesso ou não.
+
+270
+00:15:41.460 --> 00:15:43.520
+subir com sucesso ou não.
+
+271
+00:15:43.980 --> 00:15:44.060
+Agora sim,
+
+272
+00:15:45.940 --> 00:15:47.520
+meu workflow rodou com sucesso, todos os jobs foram concluídos com sucesso,
+
+273
+00:15:47.920 --> 00:15:49.800
+e nós podemos agora acessar o nosso
+
+274
+00:15:49.800 --> 00:15:52.080
+cluster. Então, se nós voltarmos aqui no Visual Studio Code,
+
+275
+00:15:53.060 --> 00:15:53.980
+nós podemos
+
+276
+00:15:53.980 --> 00:15:55.540
+rodar aqui o comando
+
+277
+00:15:55.540 --> 00:15:57.800
+azks get credentials, passando as
+
+278
+00:15:57.800 --> 00:15:59.200
+informações do nosso cluster.
+
+279
+00:15:59.880 --> 00:16:01.540
+Nós vamos obter aqui a mensagem de
+
+280
+00:16:01.540 --> 00:16:03.480
+confirmação para fazer o merge das nossas
+
+281
+00:16:03.480 --> 00:16:07.280
+credenciais. Beleza, agora nós podemos rodar o QCTL,
+
+282
+00:16:08.120 --> 00:16:09.300
+GET ALL,
+
+283
+00:16:09.580 --> 00:16:10.360
+menos N,
+
+284
+00:16:12.080 --> 00:16:12.680
+CodeFlix,
+
+285
+00:16:12.720 --> 00:16:14.160
+e nós veremos aqui que nós temos
+
+286
+00:16:14.160 --> 00:16:17.680
+todos os nossos pods já em execução, tá bom?
+
+287
+00:16:17.760 --> 00:16:19.780
+Então, nós temos aqui tudo aquilo que nós precisamos,
+
+288
+00:16:20.340 --> 00:16:20.800
+ou seja,
+
+289
+00:16:21.400 --> 00:16:23.140
+tudo subiu,
+
+290
+00:16:23.480 --> 00:16:24.700
+aparentemente tudo está funcionando,
+
+291
+00:16:28.860 --> 00:16:28.980
+nós temos o nosso Q Clock aqui que uma das réplicas não está disponível,
+
+292
+00:16:33.100 --> 00:16:33.260
+provavelmente por questão da importação, ou então alguma conexão,
+
+293
+00:16:38.680 --> 00:16:38.860
+alguma coisa, algum processo de startup que ainda está acontecendo,
+
+294
+00:16:41.540 --> 00:16:42.240
+mas eventualmente o nosso Key Clock também estará disponível.
+
+295
+00:16:45.140 --> 00:16:45.500
+E dessa forma nós finalizamos o deploy da nossa solução no Azure.
+
+296
+00:16:48.160 --> 00:16:48.600
+Eu espero que você tenha aprendido bastante, que você tenha gostado.
+
+297
+00:16:50.320 --> 00:16:51.000
+Vejo você na nossa próxima sessão.
+

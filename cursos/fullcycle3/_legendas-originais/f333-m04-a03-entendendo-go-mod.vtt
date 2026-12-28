@@ -1,0 +1,450 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.300
+Olá pessoal, tudo bem? Agora que a gente já tem o Docker rodando, tudo funcionando bonitinho,
+
+2
+00:00:05.620 --> 00:00:08.660
+a gente vai começar a criar a estrutura do nosso projeto.
+
+3
+00:00:08.980 --> 00:00:13.520
+Mas pra isso, eu tenho que te ensinar uma paradinha que é extremamente simples,
+
+4
+00:00:13.680 --> 00:00:18.280
+mas extremamente útil aí pra você começar a trabalhar no seu projeto Go.
+
+5
+00:00:23.980 --> 00:00:25.920
+Então o que eu vou fazer aqui primeiramente?
+
+6
+00:00:26.040 --> 00:00:30.580
+Eu vou criar a pasta aqui do nosso projeto, que é o encoder aqui, legal?
+
+7
+00:00:31.600 --> 00:00:34.180
+Todos os arquivos do nosso projeto vão estar aqui,
+
+8
+00:00:34.260 --> 00:00:38.980
+eu só estou deixando esses camaradas de fora ou outras pastinhas que a gente vai criar eventualmente,
+
+9
+00:00:39.400 --> 00:00:42.280
+mas o grande ponto é que o nosso encoder está aqui.
+
+10
+00:00:42.400 --> 00:00:48.620
+O grande ponto também é que a gente vai utilizar dependências externas pro nosso projeto.
+
+11
+00:00:48.900 --> 00:00:52.680
+A gente vai ter que fazer o esquema de upload pro GCP,
+
+12
+00:00:53.160 --> 00:00:56.380
+a gente vai ter que fazer várias paradas, a gente vai ter que utilizar o RabbitMQ,
+
+13
+00:00:56.380 --> 00:00:59.940
+então a gente vai utilizar várias bibliotecas externas, legal?
+
+14
+00:01:00.200 --> 00:01:05.120
+Mas pra gente conseguir controlar as dependências, as versões dessas bibliotecas externas,
+
+15
+00:01:05.420 --> 00:01:10.160
+a gente vai utilizar uma ferramenta extremamente útil que é chamada de GoMod, legal?
+
+16
+00:01:10.420 --> 00:01:12.760
+O que o GoMod faz principalmente para a gente?
+
+17
+00:01:13.220 --> 00:01:19.820
+Ele consegue, na realidade, gerenciar todas as versões do que a gente está utilizando, legal?
+
+18
+00:01:20.160 --> 00:01:31.280
+Ele é muito fácil de ser utilizado e eu quero mostrar pra você agora aqui na prática pra que você não fique perdido e pra você ver também como que a gente vai trabalhar daqui pra frente também.
+
+19
+00:01:31.580 --> 00:01:31.960
+Beleza?
+
+20
+00:01:32.340 --> 00:01:34.480
+Então eu tô aqui dentro dessa pasta encoder.
+
+21
+00:01:34.740 --> 00:01:37.740
+Legal? Então eu vou entrar aqui...
+
+22
+00:01:37.740 --> 00:01:38.060
+Opa!
+
+23
+00:01:38.740 --> 00:01:40.540
+Pasta encoder aqui pra mim.
+
+24
+00:01:41.240 --> 00:01:45.000
+E dentro dessa minha pasta encoder, o que que eu vou fazer primeiramente?
+
+25
+00:01:45.120 --> 00:01:52.540
+Eu vou codar um comando aqui chamado de go mod init e o nome do meu módulo, que vai ser encoder, legal?
+
+26
+00:01:52.980 --> 00:01:57.240
+Lembrando, se você for compartilhar o seu projeto no GitHub, fazer qualquer coisa desse tipo,
+
+27
+00:01:57.240 --> 00:02:04.520
+o nome do seu módulo normalmente pode ser github.com, barra o seu repositório, etc, depende de como você vai trabalhar.
+
+28
+00:02:02.060 --> 00:02:02.780
+barra o seu repositório, etc.
+
+29
+00:02:04.520 --> 00:02:04.860
+Depende de como você vai trabalhar.
+
+30
+00:02:07.240 --> 00:02:07.540
+O nome do meu módulo aqui, eu estou chamando ele de encoder.
+
+31
+00:02:15.480 --> 00:02:15.840
+E nesse momento, ele vai criar aqui, criando um new, aqui, go.mod, aqui, module encoder.
+
+32
+00:02:20.300 --> 00:02:20.820
+Se você olhar aqui, deixa ele sincronizar aqui, na minha ideia, porque eu criei na linha de comando,
+
+33
+00:02:23.700 --> 00:02:27.580
+ele vai criar um arquivinho chamado go.mod. E esse arquivinho, no final das contas, ele é extremamente simples.
+
+34
+00:02:27.700 --> 00:02:29.380
+Olha só como é que ele fica.
+
+35
+00:02:29.920 --> 00:02:33.100
+Aqui ele vai colocar o nome do módulo que a gente criou,
+
+36
+00:02:33.600 --> 00:02:37.200
+e aqui, nesse nosso caso, a versão do Go que a gente está utilizando.
+
+37
+00:02:37.660 --> 00:02:41.660
+Daí você deve estar pensando, poxa Wesley, mas pra que serve isso no final das contas?
+
+38
+00:02:41.740 --> 00:02:43.920
+Não era pra gerenciar as dependências?
+
+39
+00:02:45.580 --> 00:02:45.920
+Sim, com certeza.
+
+40
+00:02:48.060 --> 00:02:48.400
+E eu vou mostrar isso agora para você.
+
+41
+00:02:50.640 --> 00:02:51.120
+Essa parada funcionando de uma forma mais prática.
+
+42
+00:02:52.040 --> 00:02:52.940
+Olha só que interessante.
+
+43
+00:02:56.740 --> 00:02:57.660
+Eu vou agora aqui criar um novo arquivo aqui.
+
+44
+00:02:59.340 --> 00:03:00.020
+O nome desse arquivo vai ser main.go.
+
+45
+00:03:02.060 --> 00:03:02.260
+Eu vou mudar o pacote dele para main.
+
+46
+00:03:03.620 --> 00:03:04.020
+Para eu ter a minha função main.
+
+47
+00:03:06.340 --> 00:03:07.920
+Eu vou colocar func main aqui para main.
+
+48
+00:03:08.400 --> 00:03:08.960
+Bonitinho.
+
+49
+00:03:11.080 --> 00:03:11.200
+Imagina que eu quero trabalhar com logs.
+
+50
+00:03:13.700 --> 00:03:14.260
+Eu já deixei até tudo no esquema aqui para vocês, galera.
+
+51
+00:03:18.440 --> 00:03:18.780
+Eu quero pegar um esquema de log e colocar aqui para esse sistema rodar,
+
+52
+00:03:20.640 --> 00:03:21.280
+para ele fazer os logs aqui do meu sistema.
+
+53
+00:03:25.560 --> 00:03:27.940
+Mas para que isso possa acontecer, eu quero utilizar esse pacote aqui pra mim. Legal?
+
+54
+00:03:28.440 --> 00:03:29.780
+Que é esse camarada aqui, ó.
+
+55
+00:03:33.920 --> 00:03:36.600
+Beleza? Esse Logros
+
+56
+00:03:36.600 --> 00:03:37.480
+aqui pra gente.
+
+57
+00:03:38.060 --> 00:03:40.200
+É um pacote super famoso pra você trabalhar
+
+58
+00:03:40.200 --> 00:03:41.960
+com logs aqui.
+
+59
+00:03:42.420 --> 00:03:43.840
+Então, o que eu vou fazer, simplesmente,
+
+60
+00:03:44.260 --> 00:03:45.340
+eu vou dar um import aqui
+
+61
+00:03:45.340 --> 00:03:52.540
+pra mim import e vou colocar esse camarada aqui legal e agora o que eu
+
+62
+00:03:52.540 --> 00:03:56.240
+posso fazer também posso colocar um logzinho aqui na frente para identificar
+
+63
+00:03:56.240 --> 00:03:59.320
+esse camarada agora você deve estar pensando aqui
+
+64
+00:03:59.320 --> 00:04:10.100
+poxa mas pra que que serve isso que eu acabei de fazer? Qual é a diferença disso aqui em relação pra eu utilizar o GoMod?
+
+65
+00:04:10.360 --> 00:04:18.540
+O que isso tem a ver? Olha só, galera. Se você olhar isso aqui pra mim, e eu até mesmo colocando aqui na minha IDE,
+
+66
+00:04:18.660 --> 00:04:24.640
+ele tá querendo dar um GoGet, que é a ferramenta padrão que a gente usa pra pegar as nossas dependências.
+
+67
+00:04:24.640 --> 00:04:25.140
+Legal? Deixa eu ver se eu consigo fazer uma configuraçãozinha aqui na minha IDE. que é a ferramenta padrão que a gente usa para pegar as nossas dependências.
+
+68
+00:04:25.180 --> 00:04:25.480
+Legal?
+
+69
+00:04:28.420 --> 00:04:34.080
+Deixa eu ver se eu consigo fazer uma configuraçãozinha aqui na minha IDE.
+
+70
+00:04:36.860 --> 00:04:39.980
+Eu vou dar aqui realmente um enable aqui para mim.
+
+71
+00:04:42.380 --> 00:04:42.520
+Deixa ele dar dessa forma mesmo, não tem problema.
+
+72
+00:04:43.900 --> 00:04:44.200
+Deixa eu ver se eu consigo dar um sync.
+
+73
+00:04:47.620 --> 00:04:48.060
+Se eu não conseguir dar um sync na minha IDE, olha só o que eu vou fazer aqui.
+
+74
+00:04:50.420 --> 00:04:50.660
+Eu vou dar um gorun main.go.
+
+75
+00:04:55.920 --> 00:04:56.300
+E quando eu rodar isso, você vai perceber que ele vai começar a baixar as dependências aqui pra mim.
+
+76
+00:05:00.000 --> 00:05:00.260
+E aí ele vai rodar o programa com essas dependências baixadas.
+
+77
+00:05:01.940 --> 00:05:08.020
+Legal? Então eu vou dar um enter aqui pra mim.
+
+78
+00:05:08.500 --> 00:05:08.960
+Prontinho.
+
+79
+00:05:13.600 --> 00:05:13.880
+Ele rodou aqui pra mim, provavelmente a minha máquina já devia ter essa dependência.
+
+80
+00:05:16.480 --> 00:05:18.060
+Mas se você olhar agora aqui o go.mod,
+
+81
+00:05:19.800 --> 00:05:20.160
+olha só o que apareceu aqui pra mim,
+
+82
+00:05:25.100 --> 00:05:30.260
+que eu já tinha, que eu tenho agora essa dependência indireta para eu conseguir trabalhar. Ou seja, todas as vezes que alguém for utilizar, aqui ele já sincronizou, tá?
+
+83
+00:05:30.720 --> 00:05:32.600
+Atualmente para você ver não está mais vermelhinho.
+
+84
+00:05:33.040 --> 00:05:36.860
+Todas as vezes que você baixar esse projeto, qualquer pessoa baixar e rodar,
+
+85
+00:05:37.340 --> 00:05:39.940
+automaticamente, se ele não tiver esse camarada aqui,
+
+86
+00:05:40.400 --> 00:05:48.600
+simplesmente o que ele vai fazer? Ele vai conseguir baixar automaticamente essa dependência
+
+87
+00:05:48.600 --> 00:05:52.340
+exatamente na versão que eu estava utilizando também.
+
+88
+00:05:52.700 --> 00:05:56.460
+Então a partir de agora, qualquer pacote que a gente for utilizar
+
+89
+00:05:56.460 --> 00:05:58.880
+simplesmente não vai ter mais problema.
+
+90
+00:05:59.040 --> 00:06:01.240
+A gente coloca aqui o pacote que a gente quer utilizar
+
+91
+00:06:01.240 --> 00:06:04.960
+e automaticamente o Go vai fazer o download para a gente
+
+92
+00:06:04.960 --> 00:06:06.000
+e a gente não mais se preocupa em dar Go Get, a gente não se e automaticamente o Go vai fazer o download pra gente e a gente não mais
+
+93
+00:06:06.000 --> 00:06:08.020
+se preocupa em dar Go Get, a gente não se
+
+94
+00:06:08.020 --> 00:06:09.920
+preocupa mais com as versões porque ele
+
+95
+00:06:09.920 --> 00:06:11.880
+trabalha com tudo isso aí pra gente.
+
+96
+00:06:12.180 --> 00:06:13.940
+Beleza? E aqui tá, né, o info,
+
+97
+00:06:14.060 --> 00:06:15.940
+né, something not worth happen,
+
+98
+00:06:16.200 --> 00:06:17.700
+né, que foi o exemplo que a gente
+
+99
+00:06:17.700 --> 00:06:19.980
+pegou aqui desse nosso pacote.
+
+100
+00:06:20.140 --> 00:06:21.640
+Então era isso que eu queria te passar,
+
+101
+00:06:47.140 --> 00:06:47.300
+tá? Agora a gente tem já o nosso main.go,.sum basicamente mostra todas as dependências,
+
+102
+00:06:49.300 --> 00:06:49.540
+as sub-dependências e etc.
+
+103
+00:06:53.160 --> 00:06:53.640
+que ele precisou para conseguir rodar esse pacote.
+
+104
+00:06:55.480 --> 00:06:55.900
+Então está aqui todas as dependências,
+
+105
+00:06:57.620 --> 00:06:59.460
+ele dá um lock ali no seu arquivo para garantir que todas as dependências
+
+106
+00:06:59.460 --> 00:07:03.320
+estão sendo cumpridas exatamente para aquela versão funcionar.
+
+107
+00:07:03.420 --> 00:07:05.860
+Agora eu acredito que a gente está pronto para
+
+108
+00:07:05.860 --> 00:07:08.040
+começar a criar os arquivos que a gente
+
+109
+00:07:08.040 --> 00:07:10.120
+precisa para trabalhar no nosso
+
+110
+00:07:10.120 --> 00:07:12.320
+projeto. Beleza? Um grande abraço
+
+111
+00:07:12.320 --> 00:07:14.140
+para você e até o nosso próximo
+
+112
+00:07:14.140 --> 00:07:14.500
+vídeo.
+

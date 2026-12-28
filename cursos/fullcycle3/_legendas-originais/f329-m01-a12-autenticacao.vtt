@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.080
+Bom pessoal, agora a gente vai falar sobre um outro cara importante, que eu quero deixar
+
+2
+00:00:07.080 --> 00:00:13.040
+mais claro possível aqui pra você, que é em relação à autenticação.
+
+3
+00:00:13.040 --> 00:00:17.640
+Como você sabe, a gente vai trabalhar com o Key Cloak, então o processo de autenticação
+
+4
+00:00:17.640 --> 00:00:19.720
+vai funcionar da seguinte forma.
+
+5
+00:00:19.720 --> 00:00:25.320
+Imagina que eu tenho um camarada, um microserviço de assinatura, eu tenho meu Key Cloak.
+
+6
+00:00:25.320 --> 00:00:27.140
+Então o que vai acontecer?
+
+7
+00:00:27.140 --> 00:00:31.820
+Toda vez que eu registrar uma nova assinatura, eu vou armazenar esses dados no Key Cloak,
+
+8
+00:00:31.820 --> 00:00:37.140
+o Key Cloak vai me retornar, opa, registrei, tá aqui no meu Key Cloak, legal?
+
+9
+00:00:37.140 --> 00:00:40.620
+Então esse aí é um processo quando a gente tá trabalhando com autenticação.
+
+10
+00:00:40.620 --> 00:00:46.940
+Agora, como que os microserviços, eles vão se autenticar?
+
+11
+00:00:46.940 --> 00:00:52.180
+Até agora eu falei que eles iam usar a OpenID Connect, etc, mas como que esses caras se
+
+12
+00:00:52.180 --> 00:00:53.540
+autenticam na realidade?
+
+13
+00:00:53.860 --> 00:00:58.940
+Vai funcionar da seguinte forma, eu tenho o Key Cloak, eu tenho um front-end e eu tenho
+
+14
+00:00:58.940 --> 00:00:59.940
+um back-end.
+
+15
+00:00:59.940 --> 00:01:05.060
+Então isso pode ser tanto ali na assinatura, pode ser ali na administração do catálogo
+
+16
+00:01:05.060 --> 00:01:08.740
+de vídeos, pode ser no próprio catálogo de vídeos ali pra gente.
+
+17
+00:01:08.740 --> 00:01:11.860
+Então o que vai acontecer aí nesse nosso caso?
+
+18
+00:01:11.860 --> 00:01:22.660
+O nosso front-end, ele vai fazer a autenticação no Key Cloak através do OpenID Connect, legal?
+
+19
+00:01:22.660 --> 00:01:23.660
+Então o que que acontece?
+
+20
+00:01:23.660 --> 00:01:28.540
+Ele vai entrar, ele vai clicar em login, vai ser redirecionado pro Key Cloak, vai entrar
+
+21
+00:01:28.540 --> 00:01:33.020
+com usuário e senha e vai ser redirecionado de novo ali pro front-end.
+
+22
+00:01:33.020 --> 00:01:34.700
+Aí o que que acontece?
+
+23
+00:01:34.700 --> 00:01:39.940
+Quando ele recebe esses dados, esse redirecionamento, ele vai ter um JWT, um token, tá?
+
+24
+00:01:39.940 --> 00:01:46.740
+E toda vez que o front-end precisar falar com o back-end, o que que vai acontecer?
+
+25
+00:01:46.740 --> 00:01:53.620
+Ele vai passar esse token pro back-end e nesse token tem os dados de quem é o cara
+
+26
+00:01:53.620 --> 00:01:57.260
+que tá autenticado ali naquele momento, legal?
+
+27
+00:01:57.260 --> 00:02:00.020
+Então isso aí é um ponto importante pra gente se ligar.
+
+28
+00:02:00.020 --> 00:02:08.140
+Aí, como que o back-end, ele sabe se o token que o front-end tá passando pra ele é válido?
+
+29
+00:02:08.140 --> 00:02:09.580
+Então o que que vai acontecer?
+
+30
+00:02:09.580 --> 00:02:15.780
+O back-end vai mandar esse token pro Key Cloak e vai falar, olha, recebi esse token aqui,
+
+31
+00:02:15.780 --> 00:02:19.580
+eu queria saber se foi você mesmo que gerou, é isso mesmo?
+
+32
+00:02:19.580 --> 00:02:23.420
+Ele fala, é, então eu dou acesso, legal?
+
+33
+00:02:23.420 --> 00:02:29.380
+Agora, eu não sei se você percebeu que tem um problema aí, será que pra cada então
+
+34
+00:02:29.380 --> 00:02:36.100
+requisição que o front-end fizer no back-end, o back-end vai ter que acessar o Key Cloak
+
+35
+00:02:36.100 --> 00:02:38.060
+pra perguntar se o token é válido?
+
+36
+00:02:38.060 --> 00:02:43.580
+Então isso aí é algo meio capcioso, é complicado, tá?
+
+37
+00:02:43.580 --> 00:02:47.140
+Então o que que acontece aqui nesse nosso caso?
+
+38
+00:02:47.140 --> 00:02:54.100
+Que vai ser o seguinte, a gente tem o problema dessa abordagem, a cada requisição o back-end
+
+39
+00:02:54.100 --> 00:02:58.740
+precisa validar o JWT no Key Cloak, tá?
+
+40
+00:02:58.740 --> 00:03:03.180
+Então como que a gente poderia melhorar esse processo e resolver um pouquinho isso aí?
+
+41
+00:03:03.180 --> 00:03:07.580
+A gente poderia fazer da seguinte forma, eu tenho o Key Cloak, eu tenho o meu front-end,
+
+42
+00:03:07.580 --> 00:03:09.700
+eu tenho o meu back-end.
+
+43
+00:03:09.700 --> 00:03:17.340
+Então o front-end se autentica no Key Cloak, o front-end recebe o JWT, o front-end manda
+
+44
+00:03:17.340 --> 00:03:23.940
+esse JWT pro back-end, mas agora aqui tá o pulo do gato, galera, por quê?
+
+45
+00:03:23.940 --> 00:03:29.140
+Porque o que que vai acontecer é o seguinte, o Key Cloak ele tem uma chave privada que
+
+46
+00:03:29.140 --> 00:03:37.900
+só fica dentro dele, e adivinha só, essa chave privada ele gera os tokens JWT usando
+
+47
+00:03:37.900 --> 00:03:44.940
+essa chave privada, mas o mais bacana é que em conjunto com essa chave privada o Key
+
+48
+00:03:44.940 --> 00:03:49.340
+Cloak ele tem também uma chave pública, e adivinha só o que ele faz?
+
+49
+00:03:49.340 --> 00:03:57.100
+Ele compartilha essa chave pública pro nosso querido back-end, então o que que acontece?
+
+50
+00:03:57.100 --> 00:04:05.780
+Como foi o próprio Key Cloak que gerou o token JWT através da chave privada, eu tendo
+
+51
+00:04:05.780 --> 00:04:13.540
+a chave pública, eu consigo validar o JWT que o front-end tá me mandando agora, e saber
+
+52
+00:04:13.540 --> 00:04:16.700
+se ele realmente foi do Key Cloak, por quê?
+
+53
+00:04:16.700 --> 00:04:22.260
+Porque eu vou passar a chave pública nele, e se essa chave pública não corresponder
+
+54
+00:04:22.260 --> 00:04:30.780
+à chave privada, significa que aquele token é forjado, agora se corresponder, eu sei
+
+55
+00:04:30.780 --> 00:04:36.340
+que tá tudo ok, porque o Key Cloak que gerou aquele JWT, então eu posso fazer a autenticação
+
+56
+00:04:36.340 --> 00:04:37.780
+daquele cara.
+
+57
+00:04:37.780 --> 00:04:48.060
+Então nesse momento eu não preciso mais fazer com que o Key Cloak, ele precise, o
+
+58
+00:04:48.060 --> 00:04:53.380
+Key Cloak não, o meu back-end precise acessar o meu Key Cloak o tempo inteiro, por quê?
+
+59
+00:04:53.380 --> 00:05:04.140
+Porque a gente conseguiu validar o JWT através da chave pública, lembrando que a chave pública
+
+60
+00:05:04.140 --> 00:05:11.660
+ela pode ficar distribuída em todos os microserviços, e se ela cair em mão de outras pessoas, também
+
+61
+00:05:11.660 --> 00:05:15.660
+entre astros não tem problema, porque ela só vai poder validar se um token é válido
+
+62
+00:05:15.660 --> 00:05:16.660
+ou não.
+
+63
+00:05:16.660 --> 00:05:22.140
+O mais importante de tudo é a chave privada que tem que ser guardada, sete chaves, dentro
+
+64
+00:05:22.140 --> 00:05:24.340
+do Key Cloak, por quê?
+
+65
+00:05:24.340 --> 00:05:30.980
+Porque é essa chave privada que vai gerar novos tokens, então isso aí é o nosso ponto
+
+66
+00:05:30.980 --> 00:05:31.980
+importante.
+
+67
+00:05:31.980 --> 00:05:36.700
+Então uma vez que a assinatura foi verificada através da chave pública, eu consigo retornar
+
+68
+00:05:36.700 --> 00:05:39.220
+a response para o nosso front-end.
+
+69
+00:05:39.220 --> 00:05:43.540
+Então olha só que interessante galera, a partir desse momento, o meu back-end ele não
+
+70
+00:05:43.540 --> 00:05:48.420
+precisa ficar acessando o Key Cloak o tempo inteiro, por quê?
+
+71
+00:05:48.420 --> 00:05:50.140
+Porque ele tem uma chave para validar.
+
+72
+00:05:50.140 --> 00:05:55.180
+Agora tem um ponto importante que você tem que levar em consideração aí, por quê?
+
+73
+00:05:55.180 --> 00:06:00.000
+Porque toda vez que você gerar uma chave com JWT, você vai ter que colocar uma expiração
+
+74
+00:06:00.000 --> 00:06:01.000
+nesse token.
+
+75
+00:06:01.000 --> 00:06:02.000
+Por quê?
+
+76
+00:06:02.000 --> 00:06:05.880
+Porque se esse token nunca expirar, ele sempre vai poder acessar no sistema.
+
+77
+00:06:05.880 --> 00:06:12.020
+Então toda vez que o Key Cloak for gerar uma nova chave, coloque um tempo de expiração
+
+78
+00:06:12.020 --> 00:06:19.380
+desse token, e tente colocar um tempo não muito grande, porque assim, toda hora ele
+
+79
+00:06:19.380 --> 00:06:24.700
+vai ter que gerar uma nova chave ali para o front-end, ele vai dar um refresh token
+
+80
+00:06:24.700 --> 00:06:29.820
+para garantir que aquela chave novinha em folha tem tempo para acessar, e se em algum
+
+81
+00:06:29.820 --> 00:06:34.420
+momento o Key Cloak revogar aquela credencial, o cara ainda não vai ter acesso por muito
+
+82
+00:06:34.420 --> 00:06:36.260
+tempo ali no sistema.
+
+83
+00:06:36.260 --> 00:06:37.260
+Maravilha?
+
+84
+00:06:37.260 --> 00:06:42.500
+Então é dessa forma que a gente vai trabalhar com autenticação de uma forma mais efetiva
+
+85
+00:06:42.500 --> 00:06:44.660
+ali na nossa aplicação.
+

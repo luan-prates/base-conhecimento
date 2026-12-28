@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - Java (Back-end)"
+modulo: "Usecases categoria"
+aula: 6
+titulo: "Cobrindo com demais cenários de teste o caso de uso de criação de categoria"
+duracao: "10:31"
+status: transcrita
+conteudo_id: 8340
+video_id: "4a2a5509-2256-44f7-a90e-481f8157e93d"
+temas: []
+---
+
+# Cobrindo com demais cenários de teste o caso de uso de criação de categoria
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - Java (Back-end)](../f330-admin-catalogo-de-video-codeflix-java-back.md) › [Usecases categoria](f330-m04-usecases-categoria.md)
+
+← [Implementando o caso de uso de criação de categoria](../m04-usecases-categoria/f330-m04-a05-implementando-o-caso-de-uso-de-criacao-de.md) · [Implementando notification pattern como um validation handler](../m04-usecases-categoria/f330-m04-a07-implementando-notification-pattern-como-um.md) →
+
+## Transcrição
+
+**[00:00]** Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai implementar os outros testes. Então a gente tem aqui, a gente fez só o primeiro teste para garantir que tudo está compilando, é o teste do caminho feliz, agora a gente vai implementar os outros testes que a gente ainda não fez. E bora lá então. O segundo teste, ele é o teste passando a propriedade inválida. Então vamos começar aqui embaixo. Public void given a invalid name when false create category then should return domain exception, ok? Então basicamente o nome do teste já nos diz, seguindo, given when then, dado o nome inválido, quando passa um create category, deveria retornar um erro de exceção. Então eu vou copiar aqui de cima, copiar esse básico e a gente vai começar a brincadeira. Então isso aqui é a estrutura básica. Uma coisa que eu preciso te ensinar agora, que é o seguinte, o moquito a gente não precisa ficar usando dessa forma, estanciando tudo na mão, fazendo tudo na mão. Esse cara a gente pode usar de uma maneira mais eficiente, que é aqui em cima. A gente pode declarar o nosso teste com extend with moquito extensions.
+
+**[01:35]** Esse cara vai iniciar tudo que a gente declarar de moquito e aqui a gente vai declarar então as nossas dependências. Então default create category use case, que é o nosso use case. Esse cara a gente vai utilizar uma anotação chamada inject mocks e aqui embaixo a gente vai utilizar o category gateway, que seria gateway. E com ele a gente vai utilizar o arroba mock. O que é isso? Isso aqui é basicamente o que a gente está fazendo na mão aqui. Está vendo? Criando o mock e criando a implementação aqui. Não precisamos fazer isso na mão. A gente pode declarar com annotations e aí fazer o moquito estanciar pra gente. Então acaba ficando ainda mais syntax juggler os nossos testes aqui. Está vendo? Então a mesma coisa aqui pra baixo. Deixo de criar na mão e só uso a propriedade aqui de cima. Fica muito melhor. Concorda? Então vamos lá. Voltando ao teste então. Esse aqui é um teste onde a gente vai passar um nome inválido. Que nome inválido é esse?
+
+**[02:42]** A gente vai passar NULL pro nome. E a gente vai esperar que ele tenha algum erro. Nome inválido, a descrição está correta, a gente está criando aqui o nosso comandinho. Eu vou até quebrar uma linha aqui. Deixa eu ver. Aqui ficou grande também. Vamos quebrar uma linha também. E aí agora a gente chama o caso de uso. Só que, lembra que a gente até falou aqui, a gente espera que ele retorne em um domain exception? Então aqui a gente também já pode declarar o que a gente espera. Expected error message. A gente já pode declarar o que a gente espera de uma mensagem. E o expected error count. Tipo, quantos erros a gente espera que ele retorne. Que no caso vai ser um só. Então, o que a gente quer aqui?
+
+**[03:33]** Aqui no nosso caso de uso, quando ele for ser chamado, ele vai retornar uma exception. Então a gente tem que usar um outro cara, que é o assertTrolls. Domain exception aqui. Por quê? Porque quando a gente executar aqui o nosso caso de uso passando um comando, a gente espera que ele retorne uma exceção, porque o validator handler que a gente colocou é o do trolls. Então, vamos voltar lá. E aí a gente depois retorna actual exception aqui. Então, ele vai retornar essa exception. E aqui embaixo a gente pode fazer os assertions. Assert equals expected error message igual ao message aqui. E o que a gente está esperando que seja aqui? Name should not be null. Beleza? E esse error count, a gente ainda não vai utilizá-lo. Vamos ver se o nosso teste está passando. E esse cara aqui, a gente nem precisa ter.
+
+**[04:46]** Concorda? Então a gente vai adicionar o seguinte. A gente vai adicionar um verify aqui embaixo. moquito.verify times 0. E esse aqui também não precisa mais nada, esse aqui também não precisa mais nada. Então, a gente está fazendo um assert aqui. Da mesma forma que em cima a gente verificou que ele foi chamado uma vez com um parâmetro específico, aqui a gente vai falar que a gente espera que ele não tenha chamado em nenhuma vez. E a gente vai utilizar o n aqui, porque eu não quero que eu faça alguma verificação. Eu quero ter certeza de que ele não foi chamado independente do parâmetro. Então, quando a gente quer ter certeza de que algo não foi chamado, sempre utilizar o n.
+
+**[05:33]** Beleza? Porque se você usar o equals aqui, ou argdet, pode acontecer de algum parâmetro que der falso e aí vai ser um falso assertion, porque falso falso daria true. Então, a gente quer não verificar. Esse aqui a gente não precisa mocar, porque não faz sentido, ele não vai chegar até o create, ele vai dar um erro de validação antes. E a gente vai executar pra ver se o nosso teste passa e passou bonitão. Beleza, então a gente já tem aqui um teste. Esse aqui a gente vai deixar por aqui por enquanto, que a gente vai usar mais tarde. Vamos criar agora um outro teste, que é o do passando uma categoria inativa. Então, eu vou copiar esse aqui de cima. Eu vou copiar esse cara e a gente vai começar a trabalhar nele. Então, given a valid command with inactive category, when call is created should return a category id.
+
+**[06:38]** Ok, então expected name, e aqui vai ser falso, então a gente vai passar um falso. A gente espera que ele seja criado e seja retornado o primeiro parâmetro, a gente vai fazer um assert aqui e o que vai mudar é aqui embaixo. Então, aqui a gente espera o nome, a descrição, o isActive, mas diferente do outro, esse cara aqui é um non-null. Então, vamos executar o nosso teste pra ver se ele vai passar e ele passou. Apenas pra exemplificar, eu vou deixar esse aqui como antes, pra vocês verem como é importante esses asserts aqui, porque deixando dessa maneira ele vai falhar. Por que ele vai falhar? Porque ele falou, você estava esperando um mock com isso aqui, a mensagem de erro não é muito clara, mas ele fala, você está esperando um mock com isso aqui, wanted but not invoked.
+
+**[07:33]** Você está esperando um mock com isso aqui, mas na verdade não veio. Por que não veio? Porque justamente o parâmetro aqui é diferente, tá vendo? Esse parâmetro mudou e isso muda tudo, faz o nosso teste quebrar. Então, esse é um assert muito importante. E agora, o último cara é simulando um erro genérico vindo do gateway. Ok, então vamos lá, vamos copiar o primeiro teste aqui. Vamos passar aqui pra baixo. So, given a valid command, when gateway throws random exception, should return a exception.
+
+**[08:19]** Então, é basicamente aqui, a gente vai mexer nisso aqui. Quando a gente receber a chamada pro create do nosso cara, em vez de ser um then answer, a gente vai retornar um then throws. Ele vai lançar pra gente um novo new illegal, aqui a exception poderia ser qualquer coisa, mas vamos usar o new illegal state exception. E aí o que ele vai ser de mensagem aqui? Gateway error. Aí é indiferente, vai ser um erro genérico. Então, quando isso acontecer, o que a gente espera que aconteça logo de cara? Bom, acredito que vira uma mensagem de erro. Assim como a gente fez um teste simulando o erro, aqui a gente vai fazer a mesma coisa. Vou copiar esse cara e a gente vai colocar aqui embaixo.
+
+**[09:16]** Então, vamos declarar aqui, final, da mesma forma lá, final, var e a mensagem de erro. A mensagem de erro vai ser essa daqui. Inclusive a gente até pode usar ela pra ser lançada, que é a mesma coisa. A gente vai chamar o caso de uso, vai capturar a exception, a gente espera que a exception tenha essa mensagem e que ela seja do tipo illegal state, ela não tá sendo mais um domain exception. E a diferença é que aqui a gente pode verificar que foi chamada uma única vez, usando o mesmo assert aqui do de cima, porque no fim ele acabou ser chamado, ele foi chamado corretamente. Então, a gente pode executar o nosso teste, vamos ver o que vai acontecer.
+
+**[10:05]** E o teste passou também, perfeito, porque ele lançou a seção como esperado, assim como a gente mocou aqui, a exception veio com a mensagem exata e a gente verificou que ele chamou uma única vez o gateway no método create. Bacana? Bom, espero que é isso, espero que vocês tenham gostado, a gente cobriu com mais cenários de teste todo o nosso caso de uso e vejo vocês na próxima aula.
+
+---
+
+← [Implementando o caso de uso de criação de categoria](../m04-usecases-categoria/f330-m04-a05-implementando-o-caso-de-uso-de-criacao-de.md) · [Implementando notification pattern como um validation handler](../m04-usecases-categoria/f330-m04-a07-implementando-notification-pattern-como-um.md) →

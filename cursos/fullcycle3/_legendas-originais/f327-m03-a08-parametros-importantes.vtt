@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.240
+Olá pessoal, tudo bem? Agora que a gente entendeu um pouco melhor essa
+
+2
+00:00:06.240 --> 00:00:09.520
+história de manda mensagem, recebe o retorno que a mensagem foi enviada e
+
+3
+00:00:09.520 --> 00:00:17.880
+coisas desse tipo, a gente vai começar a pensar, meu, será que é só isso no Kafka?
+
+4
+00:00:17.880 --> 00:00:23.840
+E aquela história, por exemplo, dos acknowledgments? Como que eu consigo saber
+
+5
+00:00:23.840 --> 00:00:28.280
+quem enviou a mensagem? Qual que é o client ID que está mandando essas
+
+6
+00:00:28.280 --> 00:00:33.080
+mensagens? E aquela, toda aquela história de produtor indepotente, né,
+
+7
+00:00:33.080 --> 00:00:40.160
+indepotência, né, e tudo mais. Então, se você perceber, né, o Kafka e algo que gera
+
+8
+00:00:40.160 --> 00:00:44.640
+muita diferença de, quando você sabe trabalhar com o Kafka ou não, são esses
+
+9
+00:00:44.640 --> 00:00:48.520
+pequenos detalhes que mudam completamente o nível de confiabilidade,
+
+10
+00:00:48.520 --> 00:00:54.680
+o nível de granularidade e certeza de entrega que você quer ou que, algumas
+
+11
+00:00:54.680 --> 00:01:00.440
+vezes, você também não quer. E por conta disso, o que acontece? Nós temos, deixa eu
+
+12
+00:01:00.440 --> 00:01:06.800
+pegar aqui pra você, nessa própria biblioteca, é uma série de
+
+13
+00:01:06.800 --> 00:01:11.200
+configurações. Está vendo tudo isso que eu estou passando aqui pra você?
+
+14
+00:01:11.200 --> 00:01:17.200
+Tudo isso aqui são configurações, realmente, que você pode passar na hora
+
+15
+00:01:17.200 --> 00:01:20.480
+que você vai criar, por exemplo, o seu produto. Então, somente para você
+
+16
+00:01:20.480 --> 00:01:25.720
+entender um pouco melhor. Aqui eu tenho a propriedade, aqui eu tenho se é consumer ou
+
+17
+00:01:25.720 --> 00:01:30.560
+se é producer e, se for um asterisco, serve tanto para o consumer quanto para o producer.
+
+18
+00:01:30.560 --> 00:01:38.280
+Por exemplo, eu quero saber a bootstrap service. Isso aqui serve tanto para o
+
+19
+00:01:38.280 --> 00:01:44.760
+producer quanto para o consumer, legal? E essa importância desse parâmetro é muito
+
+20
+00:01:44.760 --> 00:01:50.760
+importante. Então, o que acontece aqui? Se você voltar no nosso programa e,
+
+21
+00:01:50.760 --> 00:01:57.720
+quando a gente configurou o nosso producer, você vai ver que eu tenho aqui
+
+22
+00:01:57.720 --> 00:02:02.600
+bootstrap.servers, onde eu estou passando os caras aqui. Eu posso passar uma
+
+23
+00:02:02.600 --> 00:02:07.520
+vírgula e passar vários servers aqui pra mim, legal? O que mais que eu preciso
+
+24
+00:02:07.520 --> 00:02:12.320
+saber? Client ID. Eu posso criar uma identificação do cliente que está
+
+25
+00:02:12.320 --> 00:02:18.080
+criando essa mensagem. Serve tanto para o consumer quanto para o producer. Então, já deu para
+
+26
+00:02:18.080 --> 00:02:24.000
+perceber que aqui eu consigo setar o tamanho de bytes de uma mensagem, eu
+
+27
+00:02:24.000 --> 00:02:34.680
+consigo setar quantas mensagens, sem confirmação, eu posso enviar
+
+28
+00:02:34.680 --> 00:02:40.160
+antes de receber. Então, isso aqui é chamado de max inflight request per
+
+29
+00:02:40.160 --> 00:02:44.720
+connection. Então, eu tenho uma conexão mandando mensagem e eu tenho, se eu não me
+
+30
+00:02:44.720 --> 00:02:50.480
+engano, até cinco mensagens. Obviamente, eu consigo colocar, por exemplo,
+
+31
+00:02:50.480 --> 00:02:58.040
+olha, eu posso estar enviando mensagens, mas eu quero que a cada 100
+
+32
+00:02:58.040 --> 00:03:05.600
+mensagens, quando bater 100 mensagens, por exemplo, eu quero que você pare de
+
+33
+00:03:05.600 --> 00:03:09.600
+enviar, enquanto a gente não receber a confirmação dessas mensagens. Então,
+
+34
+00:03:09.600 --> 00:03:16.560
+tem muita, muito caras aqui. Então, tem muita opção.
+
+35
+00:03:16.560 --> 00:03:20.720
+Obviamente que eu não vou passar por todas elas, inclusive tem muitas aqui que
+
+36
+00:03:20.720 --> 00:03:25.440
+eu não sei, que eu nunca utilizei, mas eu quero passar por algumas aqui,
+
+37
+00:03:25.440 --> 00:03:30.560
+somente para você entender o quão importante essas coisas são quando você
+
+38
+00:03:30.560 --> 00:03:37.600
+está configurando o Kafka. Uma opção aqui, que é super importante, é
+
+39
+00:03:37.600 --> 00:03:48.440
+esse cara aqui, delivery.timeout.ms. O que isso significa? Significa
+
+40
+00:03:48.440 --> 00:03:53.200
+é o tempo máximo de entrega de uma mensagem.
+
+41
+00:03:53.200 --> 00:03:57.440
+Então, o que acontece? Na hora que eu vou mandar uma mensagem, eu tenho que aguardar
+
+42
+00:03:57.440 --> 00:04:02.680
+um certo tempo para receber o retorno que essa mensagem foi entregue. E eu
+
+43
+00:04:02.680 --> 00:04:07.920
+posso setar esse tempo aqui para mim. Qual é o tempo máximo? Depois disso, eu
+
+44
+00:04:07.920 --> 00:04:10.640
+recebo já um erro falando que a mensagem não foi entregue.
+
+45
+00:04:10.640 --> 00:04:14.320
+Se eu colocar esse valor como zero, esse tempo é infinito. Eu aguardo para sempre o
+
+46
+00:04:14.320 --> 00:04:19.760
+resultado. Mas, olha só como é importante você pensar. Vamos imaginar que tem
+
+47
+00:04:19.760 --> 00:04:26.720
+que ter alguma mensagem que eu envie, e se demorar muito para enviar, não faz nem
+
+48
+00:04:26.720 --> 00:04:31.480
+mais sentido essa mensagem ser entregue. Então, eu posso colocar um tempo máximo.
+
+49
+00:04:31.480 --> 00:04:36.440
+Se bater esse tempo máximo, eu nem vou tentar de novo. Ou tem uma mensagem que é
+
+50
+00:04:36.440 --> 00:04:40.480
+tão importante, e ela é tão importante, ela tem tanta prioridade de chegar logo no
+
+51
+00:04:40.480 --> 00:04:45.560
+lugar, que eu tento o seguinte. Olha, meu amigo, se em um segundo eu não receber a
+
+52
+00:04:45.560 --> 00:04:50.160
+confirmação dessa mensagem, eu vou fazer um ifzão aqui no meu programa e vou
+
+53
+00:04:50.160 --> 00:04:54.160
+reenviar ela, porque ela tem que chegar rápido quanto antes.
+
+54
+00:04:54.160 --> 00:05:00.280
+Então, isso aí é um ponto importantíssimo para a gente colocar. Um outro
+
+55
+00:05:00.280 --> 00:05:04.760
+parâmetro que a gente não pode esquecer, e que a gente falou disso na parte teórica,
+
+56
+00:05:04.760 --> 00:05:12.960
+é a parte do X, o Acknowledge. Lembra? A gente tem Acknowledge,
+
+57
+00:05:12.960 --> 00:05:23.000
+0, 1 ou All. O que é o 0? Eu mando a mensagem e eu não preciso receber o
+
+58
+00:05:23.000 --> 00:05:29.920
+retorno de que a mensagem foi entregue. O 1, eu aguardo pelo menos que o líder
+
+59
+00:05:30.280 --> 00:05:36.520
+retorne para mim falando que ele já persistiu a mensagem.
+
+60
+00:05:36.520 --> 00:05:43.720
+E se eu coloco All aqui, é que eu espero que o líder e todos os
+
+61
+00:05:43.720 --> 00:05:49.160
+in-sync brokers, ou seja, os brokers que estão sincronizados com aquele
+
+62
+00:05:49.160 --> 00:05:55.480
+líder, e que tenham uma cota dessa partição, também tenham
+
+63
+00:05:55.480 --> 00:05:59.880
+sincronizado essa mensagem que a gente está colocando.
+
+64
+00:05:59.880 --> 00:06:04.880
+Esse caso aqui, quando você coloca All, é o menos performático, porque você está
+
+65
+00:06:04.880 --> 00:06:11.240
+aguardando todos os in-sync brokers para receber a confirmação das mensagens.
+
+66
+00:06:11.240 --> 00:06:21.160
+Agora, se eu colocar 0, é a mais performático, porém, sem retorno.
+
+67
+00:06:21.160 --> 00:06:25.960
+E aí você vai medir. Se eu colocar 1, eu tenho algum retorno aqui pra mim.
+
+68
+00:06:25.960 --> 00:06:31.080
+Então, isso aí é super, mas super importante você levar em conta.
+
+69
+00:06:31.080 --> 00:06:35.760
+Perceba, galera, um parâmetro muda completamente o comportamento de como
+
+70
+00:06:35.760 --> 00:06:41.880
+que você vai trabalhar e a lógica de toda a sua aplicação.
+
+71
+00:06:41.880 --> 00:06:46.680
+E, por último, aqui um outro parâmetro que eu queria passar aqui pra você, é o
+
+72
+00:06:46.680 --> 00:06:56.200
+famoso enable.indepotence, que é a indepotência.
+
+73
+00:06:56.200 --> 00:07:04.200
+Por padrão, esse cara é falso. E o que isso significa? Que o produtor não é
+
+74
+00:07:04.200 --> 00:07:11.640
+indepotente. Então, muitas vezes, a mensagem pode chegar mais uma vez,
+
+75
+00:07:11.640 --> 00:07:17.400
+ou ela pode chegar, pular algumas mensagens e perder alguma mensagem no
+
+76
+00:07:17.400 --> 00:07:22.520
+meio do caminho. Então, a gente tem o at least, o once, a gente tem o at most e o once.
+
+77
+00:07:22.520 --> 00:07:27.880
+Mas, se você quiser ter certeza que a mensagem foi entregue na ordem que você
+
+78
+00:07:27.880 --> 00:07:35.560
+estava esperando e que, ao mesmo tempo, ela foi entregue apenas uma vez,
+
+79
+00:07:35.560 --> 00:07:42.560
+você vai colocar essa opção aqui como true. E, lembrando, se você utilizar essa
+
+80
+00:07:42.560 --> 00:07:47.680
+opção como true, o x aqui tem que ser all. Não tem outra opção.
+
+81
+00:07:47.680 --> 00:07:53.360
+Eu não posso colocar zero aqui e o meu produtor ser indepotente.
+
+82
+00:07:53.360 --> 00:07:59.280
+Então, a indepotência aqui do meu produtor, ela depende também do
+
+83
+00:07:59.280 --> 00:08:03.720
+acknowledge ser all. Vamos tentar mandar uma mensagem assim, somente para ver se
+
+84
+00:08:03.720 --> 00:08:10.520
+funciona. Mandar. Enviei a mensagem e está tudo ok aqui comigo. Mandei a
+
+85
+00:08:10.520 --> 00:08:16.680
+mensagem. Estou recebendo as mensagens. Ok. Mas, eu sei que, por trás disso, que não
+
+86
+00:08:16.680 --> 00:08:22.240
+foi a mensagem, não deu tempo ou acabou, a mensagem demorou mais que um segundo para
+
+87
+00:08:22.600 --> 00:08:32.400
+bater. Então, o que acontece aqui pra mim? Saiba que essas configurações, elas vão
+
+88
+00:08:32.400 --> 00:08:39.840
+mudar drasticamente a forma de como que você vai enviar as mensagens. E,
+
+89
+00:08:39.840 --> 00:08:45.760
+conforme você for tendo necessidades, o que eu recomendo que você faça?
+
+90
+00:08:45.840 --> 00:08:54.040
+Depois, dê uma olhada com calma aqui nessa documentação e veja, pelo menos, as
+
+91
+00:08:54.040 --> 00:09:00.120
+opções que tem a prioridade aqui, a importância como high ou
+
+92
+00:09:00.120 --> 00:09:05.920
+eventualmente como medium, aqui também, para que você tenha uma ideia do que é
+
+93
+00:09:05.920 --> 00:09:12.160
+possível fazer com Kafka em relação a leks de opções. Por exemplo, eu vou
+
+94
+00:09:12.160 --> 00:09:17.680
+utilizar a autenticação para o meu Kafka. Então, vou precisar utilizar o username,
+
+95
+00:09:17.680 --> 00:09:23.720
+vou precisar passar o password, o formato de autenticação e tudo mais.
+
+96
+00:09:23.720 --> 00:09:29.240
+Então, perceba, galera, que é super importante. O grupo de consumidores,
+
+97
+00:09:29.240 --> 00:09:33.680
+lembra? Então, pode ver que aqui é um C, porque esse C aqui indica que é um
+
+98
+00:09:33.680 --> 00:09:38.680
+consumidor e esse parâmetro é super importante, porque eu posso ter
+
+99
+00:09:38.680 --> 00:09:44.840
+diversos programas rodando, como consumidor, e cada um lendo uma
+
+100
+00:09:44.840 --> 00:09:50.920
+partição diferente. Então, assim, fica ligado, porque realmente tem muita coisa
+
+101
+00:09:50.920 --> 00:09:56.640
+aqui. É muita opção, galera. Eu já adianto para você que eu não sei
+
+102
+00:09:56.640 --> 00:10:00.160
+todas. Eu sei as principais que eu já precisei
+
+103
+00:10:00.160 --> 00:10:06.880
+trabalhar quando eu estava utilizando o Kafka, mas, aos poucos, você vai
+
+104
+00:10:06.880 --> 00:10:12.160
+pegando malícia e tudo mais, conforme você vai trabalhando com o Kafka.
+
+105
+00:10:12.160 --> 00:10:17.000
+Fechou? Maravilha, meu povo! Então, esses foram alguns parâmetros que você se ligou
+
+106
+00:10:17.000 --> 00:10:21.000
+aí, que você aprendeu quando estava trabalhando com produção de mensagens
+
+107
+00:10:21.000 --> 00:10:23.960
+utilizando o Kafka.
+

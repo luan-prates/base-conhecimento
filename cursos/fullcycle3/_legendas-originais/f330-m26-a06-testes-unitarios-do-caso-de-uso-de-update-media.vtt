@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.560
+Olá, sejam todos muito bem-vindos a mais uma aula e na aula de hoje a gente vai começar
+
+2
+00:00:07.560 --> 00:00:17.880
+os testes unitários, o TDD, do caso de uso de atualizar uma mídia com base num conteúdo
+
+3
+00:00:17.880 --> 00:00:25.760
+que viria supostamente do RabbitMQ, só que do ponto de vista do caso de uso não importa
+
+4
+00:00:25.760 --> 00:00:30.840
+da onde ele vem, ele vai receber umas informações e a gente vai atualizar o status da mídia
+
+5
+00:00:30.840 --> 00:00:35.240
+com base nas informações que a gente está aqui determinando com base no nosso negócio
+
+6
+00:00:35.240 --> 00:00:41.200
+por exemplo, então bora lá, vamos abrir aqui a aba de project, a gente tem aqui dentro
+
+7
+00:00:41.200 --> 00:00:49.840
+de mídia, a gente vai criar um novo pacotezinho aqui sem economia de pacotes que é o update,
+
+8
+00:00:49.840 --> 00:01:06.360
+e agora a gente vai criar um novo javaclass que é updateMidiaUseCaseTest, beleza, então
+
+9
+00:01:06.360 --> 00:01:18.440
+receitinha de bolo, extends UseCaseTest, e aí aqui a gente precisa, opa, vamos injetar
+
+10
+00:01:18.440 --> 00:01:27.920
+os caras pertinentes, então default, update, mídia, status, useCase, que é o caso de
+
+11
+00:01:27.920 --> 00:01:35.360
+uso que a gente vai trabalhar em cima, e vamos precisar do videoGateway, que é apenas isso
+
+12
+00:01:35.360 --> 00:01:43.040
+que a gente também vai trabalhar, não vai estar mexendo com resources nesse cara aqui,
+
+13
+00:01:43.040 --> 00:01:56.600
+então inject mocks, beleza, e aqui a gente vai retornar apenas listOfVideoGateway, beleza,
+
+14
+00:01:56.600 --> 00:02:03.760
+então vamos lá, vamos pensar juntos o que seria esse caso de uso, basicamente a gente
+
+15
+00:02:03.760 --> 00:02:14.160
+vai receber o ID do vídeo, o ID do resource, pra qual status ele foi, se foi pra completed,
+
+16
+00:02:14.160 --> 00:02:26.360
+qual o encoded location, e só, acho que é isso, e a gente pode atualizar o trailer e
+
+17
+00:02:26.360 --> 00:02:32.440
+podemos atualizar o vídeo, tirando esses dois que são imagens as quais a gente não
+
+18
+00:02:32.440 --> 00:02:38.360
+tem esse conceito de encodar em um outro formato, então a gente só tem que expropar
+
+19
+00:02:38.360 --> 00:02:44.120
+com esses dois, e um cenário para um outfound, por exemplo, então bora lá, public void
+
+20
+00:02:44.120 --> 00:02:59.480
+given a command for video when is valid, deixa eu colar essa ali pra gente focar aqui no
+
+21
+00:02:59.480 --> 00:03:28.600
+centro da tela, when is valid, should update status and encoded location, beleza, even when
+
+22
+00:03:28.720 --> 00:03:42.880
+and then, final var expected status igual a media status.completed, vamos já simular
+
+23
+00:03:42.880 --> 00:04:08.120
+que ele foi direto pro completed, final var expected folder igual a media, beleza, final
+
+24
+00:04:08.120 --> 00:04:23.800
+var expected filename, e aí filename.mp4, um exemplo, que é indiferente, e por último,
+
+25
+00:04:23.800 --> 00:04:33.960
+quer dizer, ainda não o último, mas expected type, então a gente vai utilizar video media
+
+26
+00:04:33.960 --> 00:04:47.400
+.type.video, e final var expected media igual a fixture.videos.audiovideo, e esse cara aqui,
+
+27
+00:04:47.400 --> 00:04:56.600
+beleza. Agora a gente vai precisar instanciar um vídeo, vamos usar o System Design, e já
+
+28
+00:04:56.760 --> 00:05:03.640
+vamos aproveitar e já setar uma mídia nele, que é a mídia que a gente quer atualizar,
+
+29
+00:05:03.640 --> 00:05:10.200
+então final var a video aqui, então essa mídia a gente quer atualizar, então ela precisa
+
+30
+00:05:10.200 --> 00:05:16.840
+estar presente no vídeo inicial, do contrário, a gente não poderia atualizar o status dela,
+
+31
+00:05:16.840 --> 00:05:27.880
+e aqui por padrão ele já vem com o status pending, tá vendo. Então, beleza, agora final
+
+32
+00:05:27.880 --> 00:05:38.280
+var expected id é igual a a video.getid, e aí por fim a gente vai chamar o nosso querido
+
+33
+00:05:38.280 --> 00:05:48.440
+moquito.when, então when videogatory.findById, vamos fazer o importe estático aqui para poder
+
+34
+00:05:48.440 --> 00:06:04.520
+importar estático lá também, então any, then, opa, then return, optional.off, e vídeo,
+
+35
+00:06:04.520 --> 00:06:11.640
+então sempre vai retornar esse nosso vídeo, e a gente pode também usar aqui o when, né,
+
+36
+00:06:11.640 --> 00:06:26.440
+para já mocar o update, né, videogatory.update any, then answer returns first arg, e aí importe
+
+37
+00:06:27.400 --> 00:06:35.080
+agora, beleza, show de bola. Agora vamos gerar o comando, né, então o comando qual a gente vai
+
+38
+00:06:35.080 --> 00:06:48.760
+usar, então updateMediaCommand.if, e a gente vai colocar aqui basicamente expected status,
+
+39
+00:06:49.160 --> 00:07:00.600
+qual status ele vai, expected id, o id do vídeo, expectedMedia.id, o id da mídia,
+
+40
+00:07:01.640 --> 00:07:11.640
+expected folder para qual ele foi, e expected filename do mesmo, show de bola.
+
+41
+00:07:12.600 --> 00:07:22.680
+Agora dis.useCase.execute, né, passando a command, e aí ele, esse cara retorna, né,
+
+42
+00:07:22.680 --> 00:07:31.800
+finalVar, actualOutput, a gente vai usar para verificar aqui algumas coisinhas,
+
+43
+00:07:33.400 --> 00:07:39.640
+e também vamos usar, vamos verificar as informações que vieram do nosso querido
+
+44
+00:07:39.640 --> 00:07:49.960
+update aqui, né, então, na verdade esse output aqui, ele não vai conter muita coisa,
+
+45
+00:07:49.960 --> 00:07:54.760
+então a gente nem precisa se preocupar muito com ele, a gente pode verificar direto o nosso
+
+46
+00:07:55.880 --> 00:08:02.840
+update aqui, né, ou seja, o que foi passado para ser persistido depois de atualizar o status da
+
+47
+00:08:02.840 --> 00:08:07.640
+mídia é o que a gente quer consultar. Então, como que a gente vai consultar isso, né, vou ensinar
+
+48
+00:08:07.640 --> 00:08:15.560
+isso de uma outra maneira agora, utilizando o ArgumentCaptor, né, e o ArgumentCaptor recebe
+
+49
+00:08:15.560 --> 00:08:30.040
+uma classe que será vídeo, né, então, finalVar, Captor, beleza. Agora, a gente vai utilizar do
+
+50
+00:08:30.600 --> 00:08:41.880
+modifyVideoGateway x 1, Update, e aí aqui, ao invés de usar N eq ArgDash, a gente vai usar o
+
+51
+00:08:41.880 --> 00:08:51.720
+Captor.Captor, aí ele vai capturar o valor que foi passado para esse método Update na última
+
+52
+00:08:51.720 --> 00:08:58.600
+execução mais recente que ele teve, e aí a gente vai poder chamar Captor.GetValue,
+
+53
+00:08:59.560 --> 00:09:07.480
+FinalVar, ActualVideo aqui, e a gente vai poder usar esse cara para comparar o que ele foi
+
+54
+00:09:07.480 --> 00:09:14.840
+persistido. Então, por exemplo, ao invés de só trabalhar com ActualVideo, a gente vai chamar
+
+55
+00:09:14.840 --> 00:09:21.880
+Get, melhor, vamos deixar assim mesmo, a gente pode usar aqui o GetVideo.Get, porque a gente tem
+
+56
+00:09:21.880 --> 00:09:29.480
+certeza de que ele precisa estar lá, então, FinalVar, ActualVideoMedia, que é o que a gente
+
+57
+00:09:29.480 --> 00:09:45.800
+quer usar aqui para fazer assertions, né, então, assertions, assert="expectedMedia.id="ActualVideoMedia.id".
+
+58
+00:09:46.680 --> 00:10:04.760
+A gente pode comparar expectedMedia.rawLocation="rawLocation de lá", expectedMedia.checksum="checksum que ainda continua lá".
+
+59
+00:10:04.760 --> 00:10:15.160
+E agora vem as novidades, né, que é, então, expectedStatus="status", a gente espera que ele tenha
+
+60
+00:10:15.160 --> 00:10:33.480
+sido editado para o Completed. E, por último, expectedFolder.concat=".concatExpectedFilename="EncodedLocation".
+
+61
+00:10:34.200 --> 00:10:45.320
+Command, opa, Ctrl-Alt-O, Ctrl-Alt-L para indentar, e nós temos o nosso primeiro teste aqui, bonitão.
+
+62
+00:10:45.320 --> 00:10:52.440
+Inclusive, a gente até pode fazer uma outra verificação, que é o seguinte, assertions, assert="true
+
+63
+00:10:52.760 --> 00:11:07.160
+ActualVideo.getTrailer.exempt", ou seja, o trailer não foi mexido em hipótese alguma, ele continua vazio, e o vídeo sim que foi alterado.
+
+64
+00:11:07.160 --> 00:11:15.480
+Vamos copiar e colar esse cara aqui, e a gente vai fazer a mesma coisa para o trailer, né, então,
+
+65
+00:11:15.480 --> 00:11:22.520
+assert="true ActualVideo.getTrailer.exempt", ou seja, o trailer não foi mexido em hipótese alguma, ele continua vazio, e a gente vai fazer a mesma coisa para o trailer, né, então,
+
+66
+00:11:22.520 --> 00:11:35.160
+aqui a gente vai usar trailer, e aqui trailer, e aqui setTrailer, beleza, beleza, ok, pá, pá,
+
+67
+00:11:35.160 --> 00:11:48.600
+agora aqui assert="true GetVideoExempt.getTrailer.get", e aí compara aqui as propriedades, excelente.
+
+68
+00:11:48.600 --> 00:11:59.480
+E aí, por último, a gente pode fazer um testezinho aqui com o do trailer mesmo, que é fazendo um teste de not found, né, então,
+
+69
+00:11:59.480 --> 00:12:15.640
+given a command for trailer when is invalid should do nothing, ou seja, se a gente passar aqui no comando,
+
+70
+00:12:15.640 --> 00:12:24.680
+a gente vai passar aqui no comando, ah tá, peraí, só faltou também uma paradinha que é o seguinte, ó,
+
+71
+00:12:24.680 --> 00:12:40.040
+faltou o verify para o findById eqExpectedId aqui, e aí o argument capture fica depois.
+
+72
+00:12:40.040 --> 00:12:52.360
+Beleza, aqui embaixo também precisa do verify, tudo de bola, agora voltando aqui para o cenário atual, então,
+
+73
+00:12:52.360 --> 00:13:04.440
+a gente vai, isso aqui, ok, update, não precisamos mocar porque não vai chegar a entrar no update, e aí o problema é que,
+
+74
+00:13:04.760 --> 00:13:21.080
+expectedMid, a gente vai passar um id randômico, um id simplesmente inválido, e aí com isso, essa mídia não vai dar match com o que
+
+75
+00:13:21.080 --> 00:13:33.560
+eu estou passando aqui, logo, expectedTimes zero para o update, e aqui a gente vai usar o n, né, ou seja, eu não espero que
+
+76
+00:13:33.560 --> 00:13:46.760
+esse cara seja chamado em hipótese alguma, e é isso, na verdade, a gente só vai verificar que esse cara não vai ser chamado
+
+77
+00:13:46.760 --> 00:13:55.240
+em hipótese alguma, porque a gente passou um id errado aqui, que não é o id da mídia de fato que está relacionada com o nosso
+
+78
+00:13:55.240 --> 00:14:05.000
+vídeo, ou seja, vamos supor que eu alterei, ou seja, chegou uma requisição, a gente persistiu esse trailer, aí chegou uma outra
+
+79
+00:14:05.000 --> 00:14:13.240
+requisição e eu coloquei um trailer novo, e aí esse trailer novo gerou também uma nova notificação para o encoding desse
+
+80
+00:14:13.240 --> 00:14:21.880
+novo vídeo, enquanto isso, o antigo ainda estava sendo encodado, então vamos supor que quando o antigo processou, a gente recebeu
+
+81
+00:14:21.880 --> 00:14:28.760
+o callback falando, ó, esse vídeo processou, e é o id tal, na hora que chegar aqui, ele não vai dar match, porque eu já troquei o vídeo,
+
+82
+00:14:28.760 --> 00:14:37.800
+coloquei um novo vídeo lá, um novo id, e aí com base nisso, não faz sentido ficar aquele cara lá, então faz sentido ele dar um
+
+83
+00:14:37.800 --> 00:14:48.840
+match found. Enfim, é isso, espero que vocês tenham gostado, vejo vocês na próxima aula.
+

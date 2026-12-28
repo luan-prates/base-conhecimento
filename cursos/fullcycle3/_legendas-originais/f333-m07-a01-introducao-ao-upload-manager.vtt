@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.520
+Olá pessoal, tudo bem?
+
+2
+00:00:01.980 --> 00:00:07.740
+Agora a gente deu mais um passo aqui na criação desse micro serviço
+
+3
+00:00:07.740 --> 00:00:13.460
+e a gente vai entrar num dos pontos que começam a ser, vamos dizer assim, um pouco mais desafiadores.
+
+4
+00:00:13.860 --> 00:00:19.100
+A gente vai fazer o nosso processo de upload do nosso vídeo, tá?
+
+5
+00:00:19.380 --> 00:00:23.840
+Mas lembre-se, o nosso vídeo foi picado em um monte de pedacinhos.
+
+6
+00:00:23.900 --> 00:00:24.340
+O nosso vídeo foi picado em um monte de pedacinhos.
+
+7
+00:00:32.320 --> 00:00:32.840
+Então, imagina que pra cada vídeo grande a gente pode ter mil, dois, três mil pedacinhos desse vídeo pra gente fazer o upload.
+
+8
+00:00:39.720 --> 00:00:40.020
+E, obviamente, você já deve ter sacado que a gente não vai querer fazer um upload de cada vez.
+
+9
+00:00:45.400 --> 00:00:52.920
+A gente vai querer subir vários arquivos ao mesmo tempo para facilitar o nosso processo. E é por conta disso que a gente vai utilizar algo que o Go faz muito, mas muito bem feito.
+
+10
+00:00:53.360 --> 00:00:54.960
+Que é trabalhar com threads.
+
+11
+00:00:55.380 --> 00:00:59.440
+O Go trabalha com threads, vamos dizer assim, em userland.
+
+12
+00:00:59.820 --> 00:01:03.660
+Ele gerencia isso no seu próprio runtime, ao invés de ficar fazendo office calls.
+
+13
+00:01:03.660 --> 00:01:07.000
+Eu acredito que você já deva ter assistido um vídeo
+
+14
+00:01:07.000 --> 00:01:08.280
+onde eu explico tudo isso,
+
+15
+00:01:08.680 --> 00:01:09.880
+mas de qualquer forma,
+
+16
+00:01:10.100 --> 00:01:11.980
+é muito importante você se ligar
+
+17
+00:01:11.980 --> 00:01:15.880
+que a gente vai pegar a lista
+
+18
+00:01:15.880 --> 00:01:18.100
+de todos os arquivos
+
+19
+00:01:18.100 --> 00:01:19.600
+que a gente tem que fazer o upload.
+
+20
+00:01:20.560 --> 00:01:24.080
+E depois, uma vez que a gente tem toda essa lista,
+
+21
+00:01:24.080 --> 00:01:34.280
+a gente vai jogar essa lista para um sistema, para um método ali no Go, falando, olha, é esses caras aqui que eu quero fazer o upload.
+
+22
+00:01:34.820 --> 00:01:47.380
+E esse cara aí, ele vai criar workers, ou seja, ele vai criar carinhas que vão fazer esse upload para ele e baseado em quantos workers você tem a quantidade
+
+23
+00:01:47.380 --> 00:01:55.180
+de uploads de forma concorrente que você consegue fazer então isso aí vai ser o nosso grande desafio
+
+24
+00:01:55.180 --> 00:02:00.340
+primeiro ponto que a gente tem que fazer conseguir fazer o upload de um arquivo então a gente tem que
+
+25
+00:02:00.340 --> 00:02:07.020
+conseguir basicamente fazer o upload legaler o upload de um objeto.
+
+26
+00:02:07.400 --> 00:02:07.620
+Legal?
+
+27
+00:02:07.920 --> 00:02:11.360
+Ou seja, a gente vai subir um objeto lá no Google Cloud Platform.
+
+28
+00:02:11.780 --> 00:02:13.280
+Uma vez que a gente consiga subir um,
+
+29
+00:02:13.580 --> 00:02:16.740
+a gente tem que fazer um processo, uma função,
+
+30
+00:02:16.740 --> 00:02:20.700
+que a gente consiga listar todos os arquivos que a gente quer subir.
+
+31
+00:02:21.060 --> 00:02:24.200
+Agora que a gente consegue subir pelo menos um arquivo
+
+32
+00:02:24.200 --> 00:02:26.080
+e ter toda a listagem dos camaradas que a gente quer subir. Agora que a gente consegue subir pelo menos um arquivo e ter toda a listagem
+
+33
+00:02:26.080 --> 00:02:27.980
+dos camaradas que a gente quer
+
+34
+00:02:27.980 --> 00:02:30.000
+subir, a gente vai ter que definir
+
+35
+00:02:30.760 --> 00:02:32.100
+como e
+
+36
+00:02:32.100 --> 00:02:33.840
+quantos caras a gente vai querer
+
+37
+00:02:33.840 --> 00:02:35.880
+subir ao mesmo tempo. E por causa disso
+
+38
+00:02:35.880 --> 00:02:37.480
+a gente pode trabalhar, por exemplo,
+
+39
+00:02:37.880 --> 00:02:39.920
+com variáveis de ambiente. Como assim?
+
+40
+00:02:40.400 --> 00:02:41.840
+Eu posso falar que eu quero ter
+
+41
+00:02:41.840 --> 00:02:44.120
+20 caras concorrentes.
+
+42
+00:02:44.500 --> 00:02:48.480
+Então, na hora que a gente começar a rodar essa lista para ele fazer o upload,
+
+43
+00:02:49.000 --> 00:02:53.260
+a gente vai fazer um loop e vai fazer a gente ter 20 workers,
+
+44
+00:02:53.620 --> 00:02:56.340
+20 caras que vão fazer o upload tudo de uma vez.
+
+45
+00:02:56.640 --> 00:03:02.820
+E por conta disso, a gente vai utilizar um conceito muito, mas muito interessante que a gente tem no Golang,
+
+46
+00:03:03.180 --> 00:03:06.300
+que são conceitos de channels ou canais.
+
+47
+00:03:06.620 --> 00:03:14.180
+A ideia do canal é que basicamente ele faz com que uma função consiga falar com a outra, tá?
+
+48
+00:03:14.520 --> 00:03:18.500
+Mas essas funções elas estão rodando de forma assíncrona,
+
+49
+00:03:18.500 --> 00:03:21.160
+porque elas são umas GoRoutings, tá?
+
+50
+00:03:21.260 --> 00:03:26.680
+Elas são aquelas funções, aquelas corrotinas que fazem a gente conseguir trabalhar em paralelo.
+
+51
+00:03:27.060 --> 00:03:31.640
+Então, basicamente, eles ficam lá assim, olha, tem arquivo pra subir? Tem. Então pega.
+
+52
+00:03:31.900 --> 00:03:34.420
+E tem uma outra função, tem arquivo pra subir? Então pega.
+
+53
+00:03:34.680 --> 00:03:48.140
+Então esses caras ali ficam que nem uns malucos esperando, né, o canal tá livre pra eles conseguirem pegar arquivos para ele subir. Enquanto alguns arquivos, algumas funções estão fazendo esses caras subirem,
+
+54
+00:03:48.380 --> 00:03:52.940
+o outro worker ali está esperando aparecer um arquivo novo ali para ele,
+
+55
+00:03:52.980 --> 00:03:53.880
+para ele conseguir subir.
+
+56
+00:03:54.020 --> 00:03:55.320
+Então isso é bem interessante.
+
+57
+00:03:55.720 --> 00:03:58.940
+Você vai ver, eu vou fazer com bem calma essa parte,
+
+58
+00:03:58.940 --> 00:04:03.100
+porque a gente vai utilizar isso também, esse mesmo conceito,
+
+59
+00:04:03.480 --> 00:04:05.800
+para fazer o processo de conversão dos vídeos,
+
+60
+00:04:05.900 --> 00:04:08.000
+quando a gente receber isso por fila, tá?
+
+61
+00:04:08.360 --> 00:04:13.780
+Então, vamos lá, eu vou fazer bem devagar, tentar ser o mais detalhista possível,
+
+62
+00:04:14.200 --> 00:04:18.300
+mas agora, logo em seguida, a gente vai fazer algumas coisas básicas, de cara.
+
+63
+00:04:18.680 --> 00:04:26.320
+Conseguir fazer o upload de um vídeo, fazer a listagem ali de um diretório, né, com todos os arquivos, aí a gente parte
+
+64
+00:04:26.320 --> 00:04:28.020
+pra essa parada de fazer os
+
+65
+00:04:28.020 --> 00:04:30.500
+múltiplos uploads e eu espero realmente
+
+66
+00:04:30.500 --> 00:04:32.380
+que você goste. Por outro
+
+67
+00:04:32.380 --> 00:04:34.180
+lado, vê se presta bem
+
+68
+00:04:34.180 --> 00:04:35.420
+atenção. Até a próxima.
+

@@ -1,0 +1,562 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.920
+Olá pessoal, tudo bem? Agora que nós já temos bonitinho aqui o nosso metric
+
+2
+00:00:04.920 --> 00:00:09.760
+server funcionando, o que a gente vai fazer é o seguinte, eu quero que você
+
+3
+00:00:09.760 --> 00:00:13.960
+entenda um conceito, mas muito importante, que vai fazer toda a
+
+4
+00:00:13.960 --> 00:00:19.160
+diferença e você sempre vai ter que usar essa parada para qualquer pod que
+
+5
+00:00:19.160 --> 00:00:24.360
+você for subir no Kubernetes, porque se você não usar isso, o que vai
+
+6
+00:00:24.360 --> 00:00:30.320
+acontecer? O seu pod pode começar a consumir todos os
+
+7
+00:00:30.320 --> 00:00:35.640
+recursos dos seus nodes, do seu cluster, e é por conta disso que é importante você
+
+8
+00:00:35.640 --> 00:00:42.840
+setar o quê? Os recursos do seu sistema, o quanto que esse cara precisa para
+
+9
+00:00:42.840 --> 00:00:48.680
+rodar e até onde é o limite que você deixa esse cara consumir recursos aqui
+
+10
+00:00:48.680 --> 00:00:52.920
+dos seus nodes, legal? Então como é que funciona isso? O que
+
+11
+00:00:52.920 --> 00:00:59.920
+acontece é o seguinte, aqui eu vou adicionar um camarada chamado
+
+12
+00:00:59.920 --> 00:01:05.520
+resources, são os recursos, e nesse caso de recursos eu tenho algo chamado de
+
+13
+00:01:05.520 --> 00:01:14.240
+request, o que significa request? É o quanto que o sistema que você está
+
+14
+00:01:14.240 --> 00:01:19.320
+usando, o container que você está trabalhando, exige como mínimo para ele
+
+15
+00:01:19.320 --> 00:01:22.200
+funcionar, ou seja, às vezes eu vou usar um
+
+16
+00:01:22.200 --> 00:01:25.880
+sistema e eu sei que ele ocupa tanto de memória, eu sei que esse cara vai
+
+17
+00:01:25.880 --> 00:01:30.080
+precisar tanto de CPU para rodar, então eu vou colocar o mínimo exigido para
+
+18
+00:01:30.080 --> 00:01:35.120
+esse cara funcionar, ou seja, se ele não tiver esse mínimo, esse
+
+19
+00:01:35.120 --> 00:01:40.040
+cara nem consegue rodar, então o que acontece? Esse mínimo eu posso falar de
+
+20
+00:01:40.040 --> 00:01:44.640
+CPU e esse mínimo eu também posso falar de memória,
+
+21
+00:01:44.640 --> 00:01:50.680
+então é sempre CPU e memória aqui nesse caso. Como que eu coloco de CPU Wesley?
+
+22
+00:01:50.680 --> 00:01:57.760
+Bom, vamos lá, hoje em dia a gente tem uma unidade de medida para a gente falar
+
+23
+00:01:57.760 --> 00:02:02.720
+de CPU, então não sei se você alguma vez já usou algum serviço gerenciado, por
+
+24
+00:02:02.720 --> 00:02:10.560
+exemplo da Amazon, da Azure, do GCP, até mesmo da DigitalOcean, Heroku e etc,
+
+25
+00:02:10.560 --> 00:02:16.320
+a gente tem algo que a gente chama de VCPU, não sei se você já viu, esse
+
+26
+00:02:16.320 --> 00:02:22.000
+VCPU, quanto mais você compra, quanto mais máquinas você tem com mais
+
+27
+00:02:22.000 --> 00:02:27.200
+VCPUs, mais a sua máquina é potente em relação ao poder de processamento.
+
+28
+00:02:27.200 --> 00:02:32.120
+Como que funciona essa VCPU? Essa VCPU aqui, eu não estou digitando aqui, é um
+
+29
+00:02:32.200 --> 00:02:39.600
+parâmetro, essa VCPU aqui, ela tem mil
+
+30
+00:02:39.600 --> 00:02:48.240
+milicores, milicores, basicamente, então o que acontece?
+
+31
+00:02:48.240 --> 00:02:54.360
+Esse milicore, normalmente a gente chama share de CPU, ou seja, quanto
+
+32
+00:02:54.360 --> 00:02:59.920
+eu consigo utilizar dessa CPU, então por exemplo, eu posso falar que a
+
+33
+00:02:59.920 --> 00:03:06.560
+minha aplicação, ela exige, por exemplo, 500 milicores, legal? E isso significa que
+
+34
+00:03:06.560 --> 00:03:13.440
+de uma VCPU inteira, eu vou utilizar metade dela, provavelmente, ok? Então essa
+
+35
+00:03:13.440 --> 00:03:17.880
+é a ideia de quando você está trabalhando com VCPU. A grande sacada é
+
+36
+00:03:17.880 --> 00:03:24.280
+que nesse caso, você pode utilizar ou essa unidade de medida, que é milicores, ou
+
+37
+00:03:24.280 --> 00:03:29.240
+você pode utilizar em relação a porcentagem, então se eu falar que a minha
+
+38
+00:03:29.240 --> 00:03:37.880
+VCPU também ocupa 0.5, significa que ela vai usar metade dos recursos da
+
+39
+00:03:37.880 --> 00:03:44.240
+minha VCPU, ou seja, se eu colocar 0.5, ela vai usar 0.5
+
+40
+00:03:45.080 --> 00:03:50.560
+milicores da sua aplicação, então isso significa que ela vai usar 500
+
+41
+00:03:50.560 --> 00:03:57.040
+milicores, porque cada VCPU tem mil milicores, legal? Então essa é a ideia
+
+42
+00:03:57.040 --> 00:04:01.040
+aí pra você se ligar como é que funciona toda essa história.
+
+43
+00:04:01.040 --> 00:04:06.200
+Nesse nosso caso aqui, então, o que eu posso fazer? Eu posso dizer que aqui de
+
+44
+00:04:06.200 --> 00:04:14.600
+CPU, por exemplo, eu vou utilizar 100 milicores, meu programa em Go, bom pra caramba,
+
+45
+00:04:14.600 --> 00:04:20.560
+ele precisa de pelo menos, sei lá, 100 milicores pra funcionar, legal?
+
+46
+00:04:20.560 --> 00:04:27.280
+Outra coisa aqui é a memória, a memória não tem muito segredo, você tem, você vai
+
+47
+00:04:27.280 --> 00:04:32.800
+falar quanto de memória que esse cara precisa, então vamos dizer aqui que nessa
+
+48
+00:04:32.800 --> 00:04:38.840
+minha aplicação eu estou precisando usar, sei lá, 20 megas de memória. Wesley, como
+
+49
+00:04:38.840 --> 00:04:44.440
+que eu chego nesses números? Não tem como você chegar nesses números sem testar,
+
+50
+00:04:44.440 --> 00:04:48.480
+você vai ter que fazer benchmarks, você vai ter que fazer testes de estresse e
+
+51
+00:04:48.480 --> 00:04:52.960
+etc, para ver como que a sua aplicação se comporta, para você chegar no melhor
+
+52
+00:04:52.960 --> 00:04:57.960
+número possível, aí a gente vai falar disso também, tá? Então esse que é o
+
+53
+00:04:57.960 --> 00:05:03.000
+grande ponto, então a gente tem CPU e memória aqui.
+
+54
+00:05:03.000 --> 00:05:10.240
+Agora lembrando galera, isso aqui é o mínimo que a sua aplicação precisa para
+
+55
+00:05:10.240 --> 00:05:16.680
+rodar, quando a gente faz isso, quando a gente seta esse valor, basicamente a gente
+
+56
+00:05:17.000 --> 00:05:30.680
+está sequestrando, nós estamos reservando esses recursos do nosso cluster para o
+
+57
+00:05:30.680 --> 00:05:37.600
+nosso pod, tá? Essa aqui é a grande sacada, então quando eu falo que o
+
+58
+00:05:37.600 --> 00:05:43.320
+meu recurso necessita de 100 milicores, ele vai pegar ali do meu cluster e vai
+
+59
+00:05:43.320 --> 00:05:47.480
+falar, olha, qual node que eu tenho disponível com 100 milicores? Esse aqui,
+
+60
+00:05:47.480 --> 00:05:53.080
+ok, olha, node, reserve-se 100 milicores para esse pod que vai subir aqui, e ele
+
+61
+00:05:53.080 --> 00:05:58.160
+vai falar, qual node, esse mesmo node tem pelo menos 20 megas disponível? Tem, então
+
+62
+00:05:58.160 --> 00:06:01.800
+o que vai acontecer? O scheduler do kubernetes vai falar o seguinte, olha,
+
+63
+00:06:01.800 --> 00:06:07.200
+você vai, quando você subir esse pod, você vai subir naquele node. Wesley, e se eu
+
+64
+00:06:07.200 --> 00:06:14.120
+colocar um valor absurdo aqui, e o meu pod, e eu não tiver máquina, eu não
+
+65
+00:06:14.120 --> 00:06:18.640
+tiver recurso suficiente nos meus servidores, no meu cluster, em cada node
+
+66
+00:06:18.640 --> 00:06:24.480
+para esse cara, o que vai acontecer? Esse pod, você vai pedir para ele ser criado
+
+67
+00:06:24.480 --> 00:06:30.160
+e ele vai ficar como pendente, e ele vai ficar como pendente porque ele vai ficar
+
+68
+00:06:30.160 --> 00:06:38.560
+esperando o tempo todo alguma máquina ser adicionada, ou alguma máquina ter
+
+69
+00:06:38.560 --> 00:06:41.960
+aquela capacidade para ele poder provisionar.
+
+70
+00:06:41.960 --> 00:06:46.960
+Então vamos imaginar que eu coloco esse valor, mas ele fica pendente, mas aí de
+
+71
+00:06:46.960 --> 00:06:51.320
+repente eu mato uma aplicação que eu estava rodando e não uso mais, o que vai
+
+72
+00:06:51.320 --> 00:06:55.720
+acontecer? Esse cara fala, opa, agora está disponível, então ele vai lá e
+
+73
+00:06:55.760 --> 00:07:00.760
+provisiona aquele pod. Então essa que é a grande sacada, pessoal, se você colocar
+
+74
+00:07:00.760 --> 00:07:07.120
+números absurdos, o pod vai ficar pendente para você trabalhar.
+
+75
+00:07:07.120 --> 00:07:12.960
+Então isso aqui é muito, mas muito importante mesmo você saber. Quando a
+
+76
+00:07:12.960 --> 00:07:17.120
+gente está falando de mínimo, ele vai reservar no sistema, então a partir daqui
+
+77
+00:07:17.120 --> 00:07:22.680
+ninguém tasca naquele pedacinho desse cara, então ele reserva no
+
+78
+00:07:22.680 --> 00:07:27.080
+sistema, legal? Acredito que eu tenha sido claro, né?
+
+79
+00:07:27.080 --> 00:07:35.240
+Espero que sim. Agora, o que acontece aqui? Uma outra coisa que acontece quando a
+
+80
+00:07:35.240 --> 00:07:39.760
+gente está trabalhando com recursos, é um outro parâmetro que nós temos aqui, que
+
+81
+00:07:39.760 --> 00:07:47.800
+é o limit, o que é o limit? É até onde esse pod pode utilizar de recursos no
+
+82
+00:07:47.920 --> 00:07:54.120
+nosso cluster? Por exemplo, nesse caso aqui eu estou falando que ele, para
+
+83
+00:07:54.120 --> 00:07:58.960
+funcionar, no mínimo ele precisa de 100 milicores, ok?
+
+84
+00:07:58.960 --> 00:08:05.800
+Essa que é a grande sacada, mas às vezes ele vai ter um pico de acesso, às vezes
+
+85
+00:08:05.800 --> 00:08:11.760
+vai cair muita aplicação acessando ele, esse cara, ele vai usar quanto? Eu reservei
+
+86
+00:08:11.760 --> 00:08:16.440
+100, mas até onde eu deixo esse cara consumir no servidor? Eu vou falar, eu
+
+87
+00:08:16.440 --> 00:08:22.320
+deixo até 500, então o que vai acontecer nesse caso? Quando ele pode começar a
+
+88
+00:08:22.320 --> 00:08:28.240
+receber a requisição, ele vai ter 100 milicores garantido ali pra ele, mas
+
+89
+00:08:28.240 --> 00:08:33.080
+quando muita gente começar a chegar e começar a utilizar, ele pode chegar até
+
+90
+00:08:33.080 --> 00:08:41.080
+500 milicores funcionando ali, mas que isso ele não vai usar, ele não vai ter
+
+91
+00:08:41.080 --> 00:08:45.120
+perigo de derrubar outros recursos que estão acontecendo.
+
+92
+00:08:45.120 --> 00:08:51.480
+Agora um disclaimer aqui, algo muito importante que você tem que entender, a
+
+93
+00:08:51.480 --> 00:08:56.560
+nossa máquina, o nosso cluster, ele é finito, ou seja, você tem um número de
+
+94
+00:08:56.560 --> 00:09:01.800
+recursos, então vamos imaginar que eu tenho um cluster, que eu tenho ali, sei
+
+95
+00:09:01.800 --> 00:09:07.920
+lá, 3 vCPUs, ou seja, eu tenho 3 mil milicores disponível.
+
+96
+00:09:07.920 --> 00:09:12.200
+Aí o que eu faço? Para essa minha aplicação funcionar, eu preciso de 100
+
+97
+00:09:12.200 --> 00:09:17.880
+milicores, então eu penso logo de cara, eu tenho 3.100 milicores, então posso
+
+98
+00:09:17.880 --> 00:09:26.320
+usar 3.000 pods que vai funcionar, 3.300 pods que vai funcionar aqui
+
+99
+00:09:26.320 --> 00:09:31.240
+tranquilo, porque eu tenho esse recurso, mas daí eu coloco o limite como
+
+100
+00:09:31.280 --> 00:09:40.560
+500, o que acontece? Se eu pegar esse 500 e multiplicar pela quantidade de
+
+101
+00:09:40.560 --> 00:09:45.880
+vCPU, multiplicar pela quantidade de vCPU que eu tenho, você vai
+
+102
+00:09:45.880 --> 00:09:52.080
+perceber que ele vai estourar abruptamente, porque o que eu reservei, eu
+
+103
+00:09:52.080 --> 00:09:57.160
+tenho de recurso para utilizar, mas o limite que eu chego, se todos tiverem
+
+104
+00:09:57.160 --> 00:10:01.600
+de trabalhar no limite, a minha máquina não vai ter recurso para segurar, então a
+
+105
+00:10:01.600 --> 00:10:08.160
+dica que eu dou aqui para você é sempre tente evitar que a soma de todos os
+
+106
+00:10:08.160 --> 00:10:15.880
+limites ultrapasse a quantidade disponível de recursos no seu cluster.
+
+107
+00:10:15.880 --> 00:10:23.520
+Ah, mas nem sempre todo o meu limite vai estar sendo utilizado ao mesmo tempo,
+
+108
+00:10:23.520 --> 00:10:27.360
+então eu vou estar gastando dinheiro, porque eu vou precisar de mais máquina e
+
+109
+00:10:27.360 --> 00:10:31.840
+essa minha máquina vai ficar ociosa, porque eu não estou sempre no limite.
+
+110
+00:10:31.840 --> 00:10:38.280
+Então nesse caso, você vai apostar mais ou menos que nem o povo faz com
+
+111
+00:10:38.280 --> 00:10:44.800
+companhia aérea, overbooking, você bota para vendas mais passagens do que
+
+112
+00:10:44.800 --> 00:10:49.320
+cabe no voo, porque você acredita que nem todo mundo vai comparecer, e se
+
+113
+00:10:49.320 --> 00:10:54.400
+comparecer, você faz algum sorteio, alguma coisa para alguém desistir, para você
+
+114
+00:10:54.400 --> 00:11:00.760
+conseguir resolver esse tipo de problema. Você pode usar essa tática aqui,
+
+115
+00:11:00.760 --> 00:11:05.040
+você pode tentar pegar uma média e ver que em momentos de pico, ele está
+
+116
+00:11:05.040 --> 00:11:09.640
+utilizando tanto no máximo, então você deixa os limites, que a soma de limites
+
+117
+00:11:09.640 --> 00:11:16.280
+vão no máximo em tanto, para você ter algo seguro e um equilíbrio entre
+
+118
+00:11:16.280 --> 00:11:26.120
+consumo de máquina, máquina que você vai deixar ociosa e também a utilização
+
+119
+00:11:26.120 --> 00:11:31.640
+desse camarada. Então eu posso ter o limite, mas o limite é de CPU, então a
+
+120
+00:11:31.640 --> 00:11:38.360
+CPU é o que pode subir e descer. Já no caso aqui da memória, não é tão parecido,
+
+121
+00:11:38.360 --> 00:11:45.000
+porque memória é algo bem fixo, não posso deixar de passar de tanto
+
+122
+00:11:45.000 --> 00:11:48.280
+limite, porque CPU às vezes consegue soar um pouco para mais, para menos, ele
+
+123
+00:11:48.280 --> 00:11:53.320
+consegue resolver a situação. Já na memória, eu não consigo resolver essa
+
+124
+00:11:53.320 --> 00:12:00.840
+situação tão facilmente, porque memória é algo que é muito limitada, ou seja,
+
+125
+00:12:00.840 --> 00:12:05.400
+você não consegue passar um pouco mais em relação àquela parte da memória.
+
+126
+00:12:05.400 --> 00:12:13.080
+Então posso colocar que ele vai usar 20 no máximo, 25 aqui de memória aqui na
+
+127
+00:12:13.080 --> 00:12:16.840
+minha máquina. Então essa é a ideia de como que a
+
+128
+00:12:16.840 --> 00:12:26.120
+gente consegue trabalhar e setar recursos aqui do nosso pod e coisa.
+
+129
+00:12:26.120 --> 00:12:34.840
+Lembrando que se você tiver 10 réplicas, eu vou ter 10 vezes 100
+
+130
+00:12:34.840 --> 00:12:39.480
+milicores, então se eu tiver 10 réplicas dessa aplicação, eu vou estar consumindo
+
+131
+00:12:39.720 --> 00:12:48.760
+aqui de shares, no mínimo um vCPU e no máximo 10 vezes 500, eu tenho 5 mil CPUs.
+
+132
+00:12:48.760 --> 00:12:53.480
+Então em tese, no máximo, eu precisaria ter, pelo menos sobrando na minha máquina,
+
+133
+00:12:53.480 --> 00:13:00.160
+para caso tudo estoure o limite, 5 vCPUs livres somente para essa
+
+134
+00:13:00.160 --> 00:13:04.800
+aplicação, fora o restante que vai ser consumido pelo sistema operacional do
+
+135
+00:13:04.800 --> 00:13:11.600
+Kubernetes, pelo master, pelo scheduler, pelos controllers kubeletes, DNS e etc, que o
+
+136
+00:13:11.600 --> 00:13:15.800
+Kubernetes utiliza. Então agora que você já sabe como é que essa parada funciona,
+
+137
+00:13:15.800 --> 00:13:21.960
+o que nós vamos fazer? No próximo vídeo nós vamos criar e ajustar esse
+
+138
+00:13:21.960 --> 00:13:26.120
+deployment, a gente vai colocar isso para rodar, ver como que a gente vê quanto de
+
+139
+00:13:26.120 --> 00:13:31.480
+consumo esse cara está fazendo aqui também. Maravilha? Então vamos lá, até o
+
+140
+00:13:31.480 --> 00:13:39.000
+nosso próximo vídeo.
+

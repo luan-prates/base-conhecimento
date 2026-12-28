@@ -1,0 +1,238 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.320
+Bom pessoal, no nosso vídeo anterior, a gente gerou esses nossos eventos aqui.
+
+2
+00:00:07.320 --> 00:00:14.280
+O que eu vou fazer? Eu vou agora no meu use case, no create transaction, e aqui
+
+3
+00:00:14.280 --> 00:00:19.880
+no meu create transaction, deixar aberto o teste, o create transaction, eu vou fazer
+
+4
+00:00:19.880 --> 00:00:24.760
+uma mudança, na realidade não é significativa, mas ele quebra o nosso
+
+5
+00:00:24.760 --> 00:00:31.720
+código. E qual que é essa mudança aqui? O lance é o seguinte, nós temos o
+
+6
+00:00:31.720 --> 00:00:37.080
+account id, dfrom, a gente tem o nosso output, tudo continua o mesmo.
+
+7
+00:00:37.080 --> 00:00:45.200
+Agora, a única diferença vai ser o seguinte, hoje como output, o que eu vou
+
+8
+00:00:45.200 --> 00:00:54.360
+precisar? Eu vou precisar retornar, perceba, eu vou precisar retornar
+
+9
+00:00:54.360 --> 00:01:00.280
+um output, eu vou ter que ter um DTO, para eu retornar os dados do meu balance.
+
+10
+00:01:00.280 --> 00:01:04.560
+Então, o que eu vou fazer? Eu vou criar um outro tipo aqui, só para ficar mais
+
+11
+00:01:04.560 --> 00:01:17.640
+claro, balance updated output DTO, e aqui eu vou ter account id from,
+
+12
+00:01:18.120 --> 00:01:26.520
+legal, que vai ser um string, aí eu tenho que ter um account id to, beleza, e agora
+
+13
+00:01:26.520 --> 00:01:35.480
+eu vou ter um balance account id from, e eu vou ter um balance account id to.
+
+14
+00:01:35.480 --> 00:01:40.640
+Sem isso aqui, deixa eu só arrumar aqui o meu autocomplete, aqui que eu não sei
+
+15
+00:01:40.640 --> 00:01:47.400
+porque ele não está completando, eu vou, mycli, vamos ver se vai agora, aí, beleza.
+
+16
+00:01:47.400 --> 00:01:54.440
+Então, o que acontece agora aqui para mim? Com esse DTO aqui, eu consigo mandar
+
+17
+00:01:54.440 --> 00:01:59.720
+esses dados de forma mais organizada para o meu Kafka, legal?
+
+18
+00:01:59.720 --> 00:02:05.040
+Então, agora que eu tenho o transaction created aqui, o que que eu posso ter?
+
+19
+00:02:05.040 --> 00:02:15.000
+Eu posso ter também o nosso balance updated, que vai ser events.eventinterface, legal?
+
+20
+00:02:15.000 --> 00:02:20.320
+E aqui, o que eu vou fazer na hora de a gente criar os dados? Eu vou ter também o
+
+21
+00:02:20.320 --> 00:02:30.440
+nosso balance updated. Então, vou colocar balance updated, que é events.eventinterface,
+
+22
+00:02:30.440 --> 00:02:38.520
+que ele recebe aqui, e aqui o balance updated. Então, agora, se você perceber, o meu teste
+
+23
+00:02:38.520 --> 00:02:42.400
+já quebrou porque está faltando um parâmetro aqui para a gente passar.
+
+24
+00:02:42.400 --> 00:02:49.120
+E agora que a gente tem isso, o que que eu vou precisar? Eu vou precisar, aqui no final
+
+25
+00:02:49.120 --> 00:02:57.480
+dos dados, preencher o meu evento, os dados do meu evento, do meu balance output.
+
+26
+00:02:57.480 --> 00:03:02.280
+Então, como que eu vou fazer isso aqui, galera? Então, isso aqui, que é um dos
+
+27
+00:03:02.280 --> 00:03:07.360
+pontos importantes que você tem que ter em mente. Eu vou fazer o seguinte, aqui
+
+28
+00:03:07.360 --> 00:03:15.040
+em cima, junto com o meu output, eu vou colocar o balance updated, balance
+
+29
+00:03:15.040 --> 00:03:26.600
+updated output, que vai ser igual a o balance updated output DTO, e aqui
+
+30
+00:03:26.600 --> 00:03:31.520
+embaixo, eu vou preenchê-lo com o resultado que eu estou querendo, legal?
+
+31
+00:03:31.520 --> 00:03:35.080
+Então, como que eu vou fazer isso? Eu vou chegar aqui, vou colocar o balance
+
+32
+00:03:35.080 --> 00:03:43.160
+updated ID from é esse, o balance updated ID account é esse, e agora, eu vou ter que
+
+33
+00:03:43.160 --> 00:03:49.080
+passar o balance que a gente tem, account from balance e o account to balance, ou
+
+34
+00:03:49.080 --> 00:03:56.040
+seja, eu tô pegando essas informações que eu preciso para o meu evento, ok, e
+
+35
+00:03:56.040 --> 00:04:04.040
+preenchendo aqui nesse meu DTO, tá? Então, é account from o ID, ou o input dele,
+
+36
+00:04:04.040 --> 00:04:11.960
+tanto faz aqui pra gente, e o account to o balance novo, porque a gente mudou os
+
+37
+00:04:11.960 --> 00:04:17.800
+balances quando a gente colocou. E agora que eu tenho essa informação, o que que
+
+38
+00:04:17.800 --> 00:04:23.400
+eu vou fazer? Aqui, a gente não tem o transaction created, e a gente mandou pro
+
+39
+00:04:23.400 --> 00:04:31.440
+event dispatcher, eu vou fazer o mesmo esquema, o c.balanceUpdated.setPayload
+
+40
+00:04:31.440 --> 00:04:37.920
+e eu vou passar o meu output, legal? E agora, eu vou chamar o event dispatcher
+
+41
+00:04:37.920 --> 00:04:44.240
+passando o meu balance updated, que é o meu evento que a gente acabou de criar. E
+
+42
+00:04:44.240 --> 00:04:50.240
+com isso, galera, a gente já está disparando um novo evento, adivinha pra
+
+43
+00:04:50.240 --> 00:04:58.360
+quem? Para uma outra, um outro tópico do Kafka. Então, quando a gente executa aqui, a
+
+44
+00:04:58.360 --> 00:05:04.160
+gente manda dois eventos, um com os dados do balance e o outro com os dados da
+
+45
+00:05:04.160 --> 00:05:09.880
+transação, legal? E agora, né, pra facilitar e a gente já terminar essa parte de uma
+
+46
+00:05:09.880 --> 00:05:17.440
+vez por todas, a gente tem que resolver os nossos testes, né? Os testes aqui, eles
+
+47
+00:05:17.440 --> 00:05:25.160
+estão clamando para um cara aqui, tá vendo? Tá faltando um parâmetro, se você
+
+48
+00:05:25.160 --> 00:05:32.080
+olhar aqui, né? Se você olhar, tá faltando o balance updated aqui. Então, o que que eu
+
+49
+00:05:32.080 --> 00:05:40.240
+vou fazer aqui no final das contas? Eu vou criar um event balance, dois pontos
+
+50
+00:05:40.240 --> 00:05:51.840
+igual é event.newBalanceUpdated, legal? E aqui, eu vou passar esse dado desse
+
+51
+00:05:51.840 --> 00:05:59.600
+evento aqui. Eu só não sei por que que ele não tá achando o nosso cara aqui, deixa
+
+52
+00:05:59.600 --> 00:06:02.160
+eu só ver.
+
+53
+00:06:03.160 --> 00:06:12.320
+newBalanceUpdated, por que que ele não tá achando o nosso cara aqui? Ah, é porque
+
+54
+00:06:12.320 --> 00:06:17.080
+ele tá usando o mesmo nome desse cara aqui. Então, eu vou chamar isso aqui de
+
+55
+00:06:17.080 --> 00:06:24.160
+eventTransaction, tá? Vou mudar esse cara aqui para eventTransaction e agora eu tô
+
+56
+00:06:24.160 --> 00:06:29.960
+certo aqui, beleza? Agora que eu tenho esse cara, vamos tentar rodar esse teste e ver
+
+57
+00:06:29.960 --> 00:06:35.640
+se ele vai funcionar. Passou o meu teste, então significa que eu tô ok, pelo menos
+
+58
+00:06:35.640 --> 00:06:41.880
+com essa parte, beleza? Próximo vídeo, a gente vai lá no nosso servidor, né? Lá
+
+59
+00:06:41.880 --> 00:06:49.240
+no nosso main, pra gente registrar mais esse evento. Então, vamos nessa, galera!
+

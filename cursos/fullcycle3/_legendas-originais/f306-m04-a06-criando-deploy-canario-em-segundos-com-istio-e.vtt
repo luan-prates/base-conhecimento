@@ -1,0 +1,546 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.600
+Olá pessoal, tudo bem? No nosso vídeo anterior, a gente fez aí um deploy meio
+
+2
+00:00:06.600 --> 00:00:12.360
+canário ali, utilizando o que a gente tinha do Kubernetes para conseguir fazer
+
+3
+00:00:12.360 --> 00:00:16.840
+ele balancear a carga de acordo com o que a gente queria.
+
+4
+00:00:16.840 --> 00:00:22.200
+Agora, a gente vai dar um passo à frente e vamos começar a trabalhar com o Istio
+
+5
+00:00:22.200 --> 00:00:26.000
+de forma geral, utilizando aqueles conceitos que eu falei pra você sobre
+
+6
+00:00:26.000 --> 00:00:31.640
+Virtual Service e também sobre Destination Rules, para que nós possamos ter mais
+
+7
+00:00:31.640 --> 00:00:39.400
+controle sobre tudo aquilo que o Istio nos oferece. Maravilha? Então, vamos lá
+
+8
+00:00:39.400 --> 00:00:45.240
+aqui na tela do meu computador pra gente mexer com essa parada. Maravilha?
+
+9
+00:00:45.240 --> 00:00:49.840
+Bom, a primeira coisa que eu quero fazer aqui, para deixar mais claro de tudo, eu vou
+
+10
+00:00:49.840 --> 00:00:57.120
+fazer o seguinte, eu vou colocar que eu quero uma réplica e uma réplica aqui.
+
+11
+00:00:57.120 --> 00:01:03.280
+Por quê? Porque eu não quero ter essa essa parada de ter mais pods, eu quero
+
+12
+00:01:03.280 --> 00:01:07.600
+usar os pods com a mesma quantidade de pods. Então, deixa eu dar um apply-f
+
+13
+00:01:07.600 --> 00:01:15.360
+Show de bola! Então, agora a gente vai
+
+14
+00:01:15.360 --> 00:01:19.920
+ver o Kubernetes matando a maioria dos nossos pods aqui, para a gente ter
+
+15
+00:01:19.920 --> 00:01:24.480
+apenas um pod da versão A e um outro pod da versão B. Legal?
+
+16
+00:01:24.480 --> 00:01:28.080
+Então, o que acontece agora que a gente vai fazer?
+
+17
+00:01:28.080 --> 00:01:37.920
+Nós vamos fazer o seguinte, meu povo. Ah, esqueci, claro! Eu vou dar um while true
+
+18
+00:01:37.920 --> 00:01:46.000
+aqui pra mim, e aqui basicamente o tráfego vai começar a voltar ao
+
+19
+00:01:46.000 --> 00:01:51.240
+normal, meio que 50 a 50 aqui pra gente, se a gente olhar. Então, ele vai
+
+20
+00:01:51.240 --> 00:01:57.600
+começar a voltar mais ou menos 50 e 50. Mas Wesley, como que você pode fazer no
+
+21
+00:01:57.600 --> 00:02:01.840
+final das contas, para que a gente consiga fazer todo aquele controle de
+
+22
+00:02:01.840 --> 00:02:08.720
+tráfego que a gente estava utilizando, utilizando o while true, tá? Bom, primeiramente eu vou
+
+23
+00:02:08.720 --> 00:02:13.000
+mostrar de uma forma, que é uma forma realmente bem simples e que você vai
+
+24
+00:02:13.000 --> 00:02:17.600
+ficar de boca aberta, e depois a gente vai fazer da forma com mais pé no chão, com
+
+25
+00:02:17.600 --> 00:02:22.040
+mais controle, para que você consiga entender. Legal? Aqui, se a gente olhar, a
+
+26
+00:02:22.040 --> 00:02:26.680
+gente já está mais ou menos começando a voltar para 50 e 50, né? É só uma
+
+27
+00:02:26.680 --> 00:02:31.880
+questão de tempo para ele começar a compensar as estatísticas, aqui ó, já está
+
+28
+00:02:31.880 --> 00:02:37.520
+meio 50 e 50, mas o que acontece? Eu vou chegar agora aqui no meu service, tá
+
+29
+00:02:37.520 --> 00:02:42.880
+vendo? Nesse triângulo, tá? E quando eu clicar nesse meu service, com o botão
+
+30
+00:02:42.880 --> 00:02:48.560
+direito, eu vou aqui em details, tá? Então, quando eu tô aqui nos detalhes, olha só
+
+31
+00:02:48.560 --> 00:02:53.840
+que maneiro, ele vai mostrar como é que está o gráfico desse serviço, vai mostrar
+
+32
+00:02:53.840 --> 00:02:58.200
+que o meu serviço, ele está healthy, né? Ou seja, que ele está ali, saudável, que está
+
+33
+00:02:58.200 --> 00:03:04.360
+tudo funcionando, aqui para mim. Uma outra coisa que ele vai mostrar, são os nossos
+
+34
+00:03:04.360 --> 00:03:10.320
+workloads, ou seja, o meu deployment, rolando aqui, né? Para o
+
+35
+00:03:10.320 --> 00:03:16.360
+Nginx e o para o Nginx B, aqui para a gente. Legal? Aqui tem outros pontos, né? De
+
+36
+00:03:16.360 --> 00:03:23.360
+tráfego, inbound methods, trace, etc, que não é o nosso objetivo aqui. Inclusive, eu
+
+37
+00:03:23.360 --> 00:03:28.400
+não sou um cara que gosta muito desses gráficos do Kiali, tá? Mas, se você olhar
+
+38
+00:03:28.400 --> 00:03:33.960
+aqui, você vai perceber que nós temos um tal de IstioConfig, tá zero. Por quê?
+
+39
+00:03:33.960 --> 00:03:38.760
+Porque a gente não tem nenhuma configuração específica do Istio. Então, olha só o que
+
+40
+00:03:38.760 --> 00:03:44.120
+nós vamos fazer. Eu vou clicar aqui em actions, e aqui já dá para perceber que
+
+41
+00:03:44.120 --> 00:03:49.920
+tem um monte de coisa maneira que eu consigo utilizar aqui, né? Através do
+
+42
+00:03:49.920 --> 00:03:56.240
+Kiali. Eu vou escolher essa opção aqui, Traffic Shifting, que é um
+
+43
+00:03:56.240 --> 00:04:01.440
+direcionamento de tráfego. E aqui eu vou escolher o peso do tráfego que eu quero
+
+44
+00:04:01.440 --> 00:04:12.920
+dar. Então, por exemplo, eu quero dar 75% de acesso, por exemplo, ao Nginx, ok? E
+
+45
+00:04:12.920 --> 00:04:21.840
+25% aqui para o nosso Nginx B, legal? Tem até opções mais avançadas, eu consigo
+
+46
+00:04:21.840 --> 00:04:27.480
+adicionar Circuit Breaker, eu consigo atribuir gateways, etc, mas não é o nosso
+
+47
+00:04:27.480 --> 00:04:33.920
+caso nesse momento. Então, eu vou dar um create agora aqui pra gente, legal? Então, a
+
+48
+00:04:33.920 --> 00:04:38.880
+partir de agora, se você olhar aqui nos nossos gráficos, o que vai
+
+49
+00:04:38.880 --> 00:04:46.680
+acontecer? Você vai ver que existe um carinha aqui, meio que diferente,
+
+50
+00:04:46.680 --> 00:04:53.800
+mostrando aqui que a gente tem configurações específicas de virtual
+
+51
+00:04:53.800 --> 00:04:59.480
+services, de tráfego, de mudança aqui no nosso Kiali. Uma outra coisa que eu vou
+
+52
+00:04:59.480 --> 00:05:04.360
+fazer aqui também, inclusive para ficar um pouquinho mais fácil de a gente
+
+53
+00:05:04.360 --> 00:05:11.440
+conseguir trabalhar, é mudar a nossa forma de como que a gente está
+
+54
+00:05:11.440 --> 00:05:15.400
+mandando o tráfego aqui para a nossa aplicação. A gente está mandando um
+
+55
+00:05:15.400 --> 00:05:20.320
+tráfego aqui para a nossa aplicação, dando um while igual a true, mas existem
+
+56
+00:05:20.320 --> 00:05:25.600
+outras ferramentas que nos ajudam mais com isso, para a gente conseguir mandar
+
+57
+00:05:25.600 --> 00:05:29.920
+tráfego para uma aplicação, quantidade de mensagens e tudo mais para a gente
+
+58
+00:05:30.080 --> 00:05:34.680
+começar a brincar com esses caras. Então, eu vou fazer o seguinte, vou
+
+59
+00:05:34.680 --> 00:05:40.400
+fechar esse cara e eu quero mostrar aqui pra você onde que você pode encontrar
+
+60
+00:05:40.400 --> 00:05:44.840
+esse cara aqui. Se você for na própria documentação do issue,
+
+61
+00:05:44.840 --> 00:05:52.240
+se eu não esqueço aqui, tá? Vamos lá, o security control,
+
+62
+00:05:52.240 --> 00:05:59.120
+aqui eu acho que é o learn more, aí a gente vai em gerenciamento de tráfego,
+
+63
+00:05:59.120 --> 00:06:05.080
+aí eu vou buscar aqui circuit breakers, onde ele dá exemplos de circuit breaking
+
+64
+00:06:05.080 --> 00:06:10.760
+aqui pra gente, tá? Se você clicar aqui em circuit breaking, ele dá um exemplo
+
+65
+00:06:10.760 --> 00:06:13.840
+inteirinho de como trabalhar com circuit breaking, mas por que eu tô falando de
+
+66
+00:06:13.840 --> 00:06:21.280
+circuit breaking? Por quê? Porque aqui, se eu digitar
+
+67
+00:06:21.800 --> 00:06:27.800
+fortune, ele tem um deployment do fortune, que é uma ferramenta para
+
+68
+00:06:27.800 --> 00:06:32.880
+fazer mandar tráfego pra gente, ele tem um deploy do fortune prontinho
+
+69
+00:06:32.880 --> 00:06:39.800
+aqui pra gente, olha só. Então, o que eu vou fazer? Eu vou copiar essa URL, vou
+
+70
+00:06:39.800 --> 00:06:48.040
+voltar pra cá e vou dar um copyctl, apply-f e vou colar nesse cara aqui,
+
+71
+00:06:48.040 --> 00:06:53.840
+e ele vai fazer um deploy aqui do fortune pra mim, vai criar um serviço do fortune,
+
+72
+00:06:53.840 --> 00:06:58.760
+vai criar um deployment do fortune aqui. Então, se eu chegar agora aqui, eu tenho o
+
+73
+00:06:58.760 --> 00:07:03.640
+fortune que está subindo agora aqui pra gente. Uma outra coisa que ele fala aqui
+
+74
+00:07:03.640 --> 00:07:08.720
+pra gente, pra ficar mais fácil na realidade de a gente selecionar o nosso
+
+75
+00:07:08.720 --> 00:07:15.560
+pod, é usar esse comando de export, tá? Esse comando, ele simplesmente faz ele
+
+76
+00:07:15.560 --> 00:07:20.000
+pegar o pod do fortune pra gente trabalhar, pra não ter que ficar digitando aqueles
+
+77
+00:07:20.000 --> 00:07:24.200
+nomes malucos ali pra gente. Então, ele guarda como uma variável de ambiente, tá?
+
+78
+00:07:24.200 --> 00:07:31.080
+Então, por exemplo, se eu der um echo e colocar fortune pod, ele vai trazer o
+
+79
+00:07:31.080 --> 00:07:36.160
+nome do pod aqui do fortune, somente pra facilitar um pouco a nossa vida.
+
+80
+00:07:36.400 --> 00:07:43.960
+Como eu, Wesley, sou um cara que eu gosto de fazer os meus alunos perderem tempo,
+
+81
+00:07:43.960 --> 00:07:48.560
+eu deixei um comando pronto aqui pra gente, tá? Que é o seguinte, a gente vai
+
+82
+00:07:48.560 --> 00:07:54.960
+executar um comando no nosso pod do fortune, tá? Então, esse "-c", é pra rodar o
+
+83
+00:07:54.960 --> 00:08:00.160
+container chamado fortune dentro desse pod. Por que eu tenho que passar esse "-c",
+
+84
+00:08:00.160 --> 00:08:05.680
+galera? Porque agora a gente tem dois containers rodando aí dentro, né?
+
+85
+00:08:05.680 --> 00:08:10.680
+A gente tem um container que é o proxy e o container normal, nesse caso é o container
+
+86
+00:08:10.680 --> 00:08:17.200
+do fortune. E aqui é o comando que a gente vai executar, fortune load, com duas
+
+87
+00:08:17.200 --> 00:08:22.000
+conexões concorrentes, pra ele fazer automaticamente a quantidade de queries
+
+88
+00:08:22.000 --> 00:08:26.880
+por segundo, pra ele rodar isso durante 200 segundos, tá?
+
+89
+00:08:26.880 --> 00:08:31.960
+E o log level warning, pra ele dar um warning se tiver algum problema, e pra ele
+
+90
+00:08:31.960 --> 00:08:38.840
+mandar em nginx-service 2.8000. Por que que eu tô mandando? Por que que se eu
+
+91
+00:08:38.840 --> 00:08:43.440
+colocar assim funciona? Porque eu tô rodando dentro do pod esse comando e
+
+92
+00:08:43.440 --> 00:08:48.640
+dentro do pod pra eu acessar o meu serviço do nginx, ele chama de nginx-service, tá?
+
+93
+00:08:48.640 --> 00:08:53.040
+Então, agora eu vou dar um enter aqui pra mim e agora vai ficar melhor pra eu
+
+94
+00:08:53.040 --> 00:08:57.920
+rodar aqui os meus comandos, né? Ao invés de ficar rodando aquele nosso
+
+95
+00:08:57.920 --> 00:09:03.440
+querido while true aqui pra gente. Então, durante 200 segundos ele vai ficar
+
+96
+00:09:03.440 --> 00:09:08.880
+mandando o tráfego pra aquela nossa... pra aquele nosso serviço. E agora que a
+
+97
+00:09:08.880 --> 00:09:14.560
+gente já tem isso, eu vou voltar aqui no meu kiali, né? Ele tinha até parado os
+
+98
+00:09:14.560 --> 00:09:19.520
+nodes aqui, né? Porque a gente ia parar de mandar tráfego e daqui a pouquinho ele
+
+99
+00:09:19.520 --> 00:09:23.360
+já vai começar a aparecer aqui pra gente. Olha só que maneiro, galera!
+
+100
+00:09:24.000 --> 00:09:30.920
+Olha só que interessante! O padrão aqui já está mostrando pra gente, ó. 74.9% do
+
+101
+00:09:30.920 --> 00:09:38.680
+tráfego indo pro A, 25% indo pro B. Olha só, 75% e 25%. Olha o nível de
+
+102
+00:09:38.680 --> 00:09:44.320
+precisão, como que ele consegue trabalhar, porque é o nosso proxy trabalhando em
+
+103
+00:09:44.320 --> 00:09:46.680
+cima disso. Lembra quando eu falei pra vocês de
+
+104
+00:09:46.680 --> 00:09:51.440
+virtual service e destination rule? Basicamente é isso que esse cara tá
+
+105
+00:09:51.440 --> 00:09:55.560
+usando por trás. Vamos ver se essa parada funciona mesmo. Agora eu vou mudar um
+
+106
+00:09:55.560 --> 00:10:00.200
+pouco esse camarada. Eu vou aqui em detalhes, vou aqui nas minhas ações,
+
+107
+00:10:00.200 --> 00:10:08.720
+traffic shifting e agora eu vou fazer com que o nginx, ele tenha 20% de
+
+108
+00:10:08.720 --> 00:10:14.040
+acesso e o outro 80. Então, olha só como é que eu vou mudar o meu comportamento.
+
+109
+00:10:14.040 --> 00:10:19.280
+Já mandei aqui pra ele mudar, vou voltar no meu gráfico aqui e agora a gente vai
+
+110
+00:10:19.400 --> 00:10:23.280
+ver se o comportamento começando a acontecer. Esse cara aqui tem que
+
+111
+00:10:23.280 --> 00:10:28.200
+começar a diminuir e esse tráfego aqui nesse cara tem que começar a aumentar.
+
+112
+00:10:28.200 --> 00:10:33.840
+Então, vamos ver até a hora que ele vai estabilizar. Inclusive, se der mais de 200
+
+113
+00:10:33.840 --> 00:10:38.040
+segundos, eu tenho que rodar o meu programa ali no Fortis novamente. Já está
+
+114
+00:10:38.040 --> 00:10:42.320
+50 e 50, basicamente, aqui, ó.
+
+115
+00:10:43.320 --> 00:10:48.640
+Vamos aguardar. Eu tô com medo de ele parar de executar esse cara aqui por 200
+
+116
+00:10:48.640 --> 00:10:54.560
+segundos. Eu vou dar um CTRL C e vou mandar rodar de novo, porque daí eu tenho
+
+117
+00:10:54.560 --> 00:11:02.960
+certeza que ele não vai parar. Aí, ó. Vou dar um atualizar. Aqui, ó. Já está 31%, 68.
+
+118
+00:11:02.960 --> 00:11:07.680
+Esse cara, eu acho, tem que bater a 20, né? Se eu não me engano. Então, se você olhar
+
+119
+00:11:07.680 --> 00:11:13.320
+agora aqui, ó. Já foi pra 19 e aqui 80. Então, provavelmente, ele vai parar por aí e
+
+120
+00:11:13.320 --> 00:11:18.800
+vai estabilizar agora. Então, perceba, galera, o nível de granularidade que eu
+
+121
+00:11:18.800 --> 00:11:25.040
+tenho, o nível de facilidade que eu tenho pra conseguir gerenciar e modificar a
+
+122
+00:11:25.040 --> 00:11:31.240
+carga de acordo com o que eu preciso, tá? Independente da quantidade de pods que eu
+
+123
+00:11:31.240 --> 00:11:36.800
+tenho pra cada uma das minhas versões. Ficou certinho aqui, ó. 80, 20 aqui pra mim.
+
+124
+00:11:36.800 --> 00:11:41.880
+Legal? Agora, uma coisa que você deve estar pensando. Wesley, mas qual é a mágica
+
+125
+00:11:41.880 --> 00:11:47.560
+que está por trás disso? Se eu chegar aqui em detalhes, tá? Você vai ver agora
+
+126
+00:11:47.560 --> 00:11:54.960
+aqui que eu tenho duas configurações do Istio. Uma é chamada de Virtual Service e
+
+127
+00:11:54.960 --> 00:11:59.960
+a outra chamada, aqui, o tipo dela é Destination Rule. Legal? E se eu clicar
+
+128
+00:11:59.960 --> 00:12:03.840
+nesse cara aqui, eu consigo ver as configurações de um Virtual Service e
+
+129
+00:12:03.840 --> 00:12:09.800
+se eu chegar... Opa, deixa eu dar um cancel aqui. Nesse cara aqui, eu consigo ver as
+
+130
+00:12:09.840 --> 00:12:14.900
+configurações de Destination Rule. Então, o que a gente vai fazer, galera? No nosso
+
+131
+00:12:14.900 --> 00:12:20.400
+próximo vídeo, o que nós vamos fazer? Nós vamos apagar tudo isso daí e nós
+
+132
+00:12:20.400 --> 00:12:25.040
+vamos criar isso na mão, que é a forma que eu recomendo, inclusive, pra você
+
+133
+00:12:25.040 --> 00:12:30.160
+fazer, pra que nós possamos testar mesmo essa parada e ver que deu tudo certinho e
+
+134
+00:12:30.160 --> 00:12:34.280
+entender um pouco melhor como é que funcionam aí os Virtual Services e
+
+135
+00:12:34.280 --> 00:12:39.440
+também as Destination Rules. Maravilha? Então, é isso aí e a gente se vê no
+
+136
+00:12:39.440 --> 00:12:42.800
+nosso próximo vídeo.
+

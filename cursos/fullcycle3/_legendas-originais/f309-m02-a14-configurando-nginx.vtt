@@ -1,0 +1,394 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.120
+Olá pessoal, tudo bem? Agora a gente tem algo bem especial para a gente conseguir
+
+2
+00:00:07.120 --> 00:00:13.760
+iniciar aqui, legal? Como eu disse para vocês no vídeo anterior, a gente mexeu
+
+3
+00:00:13.760 --> 00:00:18.880
+um pouco com a parte de log, mas não é exatamente o log que a gente queria
+
+4
+00:00:18.880 --> 00:00:25.520
+trabalhar. Nós vamos agora aqui, basicamente, falar do log realmente que
+
+5
+00:00:25.520 --> 00:00:31.760
+as nossas aplicações geram, ou seja, eu tenho um servidor web, eu tenho um MySQL,
+
+6
+00:00:31.760 --> 00:00:36.200
+eu tenho diversos tipos de log para eu trabalhar. Como que eu consigo pegar
+
+7
+00:00:36.200 --> 00:00:43.320
+esses arquivos que são gerados e jogar dentro do Elasticsearch, aqui para mim,
+
+8
+00:00:43.320 --> 00:00:47.720
+para a gente conseguir analisar isso na parte de observabilidade. E por conta
+
+9
+00:00:47.720 --> 00:00:53.120
+disso, a gente tem um camarada chamado de Filebit. O que o Filebit fica
+
+10
+00:00:53.120 --> 00:00:59.160
+fazendo? A gente passa para ele, basicamente, as URLs, os caminhos que a
+
+11
+00:00:59.160 --> 00:01:05.640
+gente quer que ele faça o monitoramento, ele fica olhando cada vez que adicionou
+
+12
+00:01:05.640 --> 00:01:10.560
+algum conteúdo naquele arquivo, por exemplo, ele pega aquele conteúdo e joga
+
+13
+00:01:10.560 --> 00:01:15.680
+para o Elasticsearch para a gente. Bacana? Então, basicamente, é isso que a gente vai
+
+14
+00:01:15.680 --> 00:01:21.320
+fazer aqui com o nosso querido Filebit. Mas para que a gente tenha um exemplo
+
+15
+00:01:21.320 --> 00:01:26.280
+mais palpável aqui, nós vamos fazer uma configuração inicialmente simples de um
+
+16
+00:01:26.280 --> 00:01:30.200
+servidor web, utilizando o Nginx, e fazer que todas as
+
+17
+00:01:30.200 --> 00:01:35.600
+vezes que a gente acesse o Nginx, a gente consiga fazer o que? Acessar a
+
+18
+00:01:35.600 --> 00:01:40.280
+nossa aplicação. Então, basicamente, a gente está colocando o próprio reverso na
+
+19
+00:01:40.280 --> 00:01:46.520
+frente da nossa aplicação ali com o Jam. Maravilha? Então, vamos nessa aí e daí a
+
+20
+00:01:46.520 --> 00:01:50.240
+gente vê como que a gente consegue fazer os logs em relação a tudo isso.
+
+21
+00:01:50.240 --> 00:01:57.560
+Bora lá então, meu povo! Seguinte, eu vou criar uma pasta aqui chamado de Nginx.
+
+22
+00:01:57.560 --> 00:02:05.720
+Nessa pasta do Nginx, o que eu vou fazer? Eu vou criar para mim aqui um Dockerfile.
+
+23
+00:02:05.720 --> 00:02:10.880
+Show de bola? Então, está aqui o Dockerfile, aqui que eu vou trabalhar.
+
+24
+00:02:10.880 --> 00:02:15.880
+Agora, o que eu vou fazer aqui no final das contas com o Dockerfile? Eu vou falar
+
+25
+00:02:15.880 --> 00:02:20.960
+que eu quero utilizar o Nginx. Última versão dele aqui mesmo.
+
+26
+00:02:20.960 --> 00:02:25.200
+Isso aqui é somente teste. E a primeira coisa que eu vou fazer aqui de
+
+27
+00:02:25.200 --> 00:02:30.680
+cara, galera, só para você saber, é que quando a gente usa o Nginx por padrão,
+
+28
+00:02:30.680 --> 00:02:36.200
+tanto o access log, quanto o error log, eles ficam mandando para scdalt, então a gente
+
+29
+00:02:36.200 --> 00:02:40.720
+perde esse conteúdo. Ele é um link simbólico. Então, eu vou apagar esses links
+
+30
+00:02:40.720 --> 00:02:45.360
+simbólicos para a gente conseguir pegar os logs reais do Nginx.
+
+31
+00:02:45.360 --> 00:02:52.280
+Então, para isso, eu vou dar um run rm-f barra var barra log barra Nginx barra
+
+32
+00:02:52.280 --> 00:02:59.640
+access.log aqui para mim. E eu vou fazer basicamente a mesma coisa, mas com
+
+33
+00:02:59.640 --> 00:03:07.520
+os errors log, né? Os logs de erro. Então, eu vou colocar access log e error log aqui
+
+34
+00:03:07.520 --> 00:03:11.840
+para mim. Maravilha? Então, esse é o nosso primeiro ponto para a gente ter o Nginx.
+
+35
+00:03:11.840 --> 00:03:16.880
+Agora, aqui dentro do Nginx também, eu quero fazer uma configuração.
+
+36
+00:03:16.880 --> 00:03:22.080
+Então, eu vou criar um arquivo chamado default.conf para substituir o
+
+37
+00:03:22.080 --> 00:03:26.720
+arquivo default deles, para que a gente consiga fazer o seguinte. Todas as vezes
+
+38
+00:03:26.720 --> 00:03:32.040
+que alguém acessar o nosso Nginx, ele vai chamar por baixo dos panos a
+
+39
+00:03:32.040 --> 00:03:38.640
+nossa aplicação com o Django. Legal? Então, a gente vai usar aqui, basicamente, a
+
+40
+00:03:38.720 --> 00:03:45.200
+configuração. Então, eu vou colocar aqui server, aí, listen, aqui para mim,
+
+41
+00:03:45.200 --> 00:03:50.280
+não é dois pontos, eu estou acostumado com dois pontos, mas não é, aí eu tenho
+
+42
+00:03:50.280 --> 00:03:57.280
+location, aí no location é barra, ou seja, quando eu acessar, no barra, ali, a nossa
+
+43
+00:03:57.280 --> 00:04:05.520
+página, basicamente, eu vou fazer um proxy pass, aqui para mim, http, dois pontos
+
+44
+00:04:05.520 --> 00:04:11.080
+barra, barra, app, dois pontos, oito mil, ou seja, toda vez que alguém acessar na
+
+45
+00:04:11.080 --> 00:04:16.800
+porta 80 do Nginx, no barra, ele vai regressionar essa chamada para o app
+
+46
+00:04:16.800 --> 00:04:21.280
+oito mil, e o app oito mil, a gente já sabe qual que é, é a nossa aplicação, ali,
+
+47
+00:04:21.280 --> 00:04:26.400
+utilizando o Django. Além disso, eu vou habilitar os errors logs, aqui. Então, eu vou
+
+48
+00:04:26.400 --> 00:04:33.840
+colocar error log, barra, barra, barra, log, barra, Nginx, barra, error, ponto, log, error.
+
+49
+00:04:34.160 --> 00:04:41.240
+Então, com isso, eu tenho o default.conf. Agora, o que eu vou fazer? Aqui, dentro do meu
+
+50
+00:04:41.240 --> 00:04:53.840
+Dockerfile, eu vou copiar esse meu arquivo, aqui, de log, de log, não, de erro,
+
+51
+00:04:53.840 --> 00:05:00.600
+de erro, não, de default. Então, o que eu vou fazer? Eu vou dar um copy, default.conf,
+
+52
+00:05:00.600 --> 00:05:08.400
+e eu vou mandar isso para etc, barra, Nginx, barra, conf.d, barra, default.conf, legal?
+
+53
+00:05:08.400 --> 00:05:14.560
+Então, com isso aqui, meu povo, a gente já começa a brincar, ou seja, todas as
+
+54
+00:05:14.560 --> 00:05:18.520
+vezes que eu chamar o Nginx aqui para a gente, a gente vai fazer o
+
+55
+00:05:18.520 --> 00:05:23.800
+build desse cara aí, e quando eu acessar o Nginx, ele vai me mandar para a
+
+56
+00:05:23.800 --> 00:05:28.600
+aplicação, ali, com o Django. Bacana? Então, como que eu vou fazer isso agora?
+
+57
+00:05:28.600 --> 00:05:36.080
+Eu vou chegar aqui na nossa app mesmo, na app não, né? Aqui dentro, eu tenho um
+
+58
+00:05:36.080 --> 00:05:42.400
+docker-compose, nesse docker-compose aqui, eu vou adicionar, então, para a gente aqui
+
+59
+00:05:42.400 --> 00:05:53.400
+o Nginx, tá? Então, vamos lá, Nginx, um novo service, legal?
+
+60
+00:05:53.400 --> 00:05:59.520
+Agora, um outro ponto que é importante, na hora que a gente vai trabalhar aqui
+
+61
+00:05:59.520 --> 00:06:05.320
+com o Nginx, eu tenho que dar um build, né? E a gente tem que falar aonde que ele vai
+
+62
+00:06:05.320 --> 00:06:11.520
+fazer o build aqui para a gente. Então, vamos colocar aqui, build, e aqui eu vou
+
+63
+00:06:11.520 --> 00:06:18.320
+colocar que é para ele fazer o build, ele está na pasta app, então ele vai fazer o build
+
+64
+00:06:18.320 --> 00:06:25.160
+descendo na pasta Nginx, aqui para a gente. Vou colocar aqui container name, eu vou
+
+65
+00:06:25.160 --> 00:06:30.480
+chamar esse cara de Nginx, eu vou falar, não preciso compartilhar
+
+66
+00:06:30.480 --> 00:06:38.160
+volume nesse momento, vou colocar aqui ports, e nas ports que a gente vai
+
+67
+00:06:38.160 --> 00:06:41.480
+trabalhar, a gente vai fazer o seguinte, quando acessar a porta 8080 do meu
+
+68
+00:06:41.520 --> 00:06:49.680
+computador, eu vou apontar para a gente na porta 80 do Nginx, legal? E a parte de
+
+69
+00:06:49.680 --> 00:06:56.920
+networks, eu vou colocar para eles estarem sempre na mesma rede, legal? Então, eu tenho
+
+70
+00:06:56.920 --> 00:07:04.760
+um Nginx, quando eu subir aqui, o meu docker-compose, ele vai buildar o Nginx
+
+71
+00:07:04.760 --> 00:07:12.280
+baseado naquela docker-image. Show? Eu acho que é isso, galera, vamos ver o que vai
+
+72
+00:07:12.280 --> 00:07:20.520
+rolar agora aqui. Então, eu vou na pasta app, vou dar um docker-compose app-d
+
+73
+00:07:20.520 --> 00:07:27.400
+menos menos build, para ele buildar essa imagem do Nginx para a gente. Vamos lá.
+
+74
+00:07:28.400 --> 00:07:42.960
+Buildou, prontinho, subiu o Nginx, vamos dar aqui um docker-log-nginx, e ele deu
+
+75
+00:07:42.960 --> 00:07:45.760
+erro. Provavelmente, eu errei aqui no default
+
+76
+00:07:45.760 --> 00:07:56.920
+alguma coisa aqui. O que eu errei? Ele está falando unexpected na linha 5, aqui
+
+77
+00:07:56.920 --> 00:08:05.520
+para a gente, deixa eu dar uma olhada aqui. Eu duro que está certo, vamos lá. Server, listen80,
+
+78
+00:08:05.520 --> 00:08:14.080
+location, ok, abre esse cara, pexe-express, aqui. Eu duro que isso aqui está certo, galera.
+
+79
+00:08:14.080 --> 00:08:23.560
+Eu tenho uma cópia aqui, deixa eu ver se a gente faz alguma mudança aqui, mas eu
+
+80
+00:08:23.560 --> 00:08:33.680
+duro que essa parada está certa. Deixa eu dar um menos-menos-build aqui para a gente, vamos lá.
+
+81
+00:08:39.320 --> 00:08:46.800
+Log-nginx, foi, eu acho que era inclusive esses dois espaços aqui, tá? Mas vamos que vamos.
+
+82
+00:08:47.120 --> 00:08:55.480
+Nossa, o Nginx está de pé. Agora o que eu vou fazer? Eu vou chegar aqui, e ao invés de acessar
+
+83
+00:08:55.480 --> 00:09:02.680
+a porta 8000, que é direto do app Django, eu vou acessar 8080, e olha só que maravilha, galera.
+
+84
+00:09:02.680 --> 00:09:09.040
+Funcionou exatamente a mesma coisa, mas a diferença agora é que eu estou chamando
+
+85
+00:09:09.040 --> 00:09:14.920
+pelo Nginx. Então, olha só que maneiro. Inclusive, meu povo, uma coisa que é
+
+86
+00:09:14.920 --> 00:09:21.960
+muito importante eu falar aqui para vocês é, eu poderia agora descompartilhar o volume do Django,
+
+87
+00:09:21.960 --> 00:09:29.560
+e a pessoa só acessa a nossa aplicação através do Nginx. Isso aí é bem maneiro, mas a gente não
+
+88
+00:09:29.560 --> 00:09:35.120
+precisa fazer isso, mas somente para a gente saber o que está rolando. Agora, uma outra coisa que a
+
+89
+00:09:35.120 --> 00:09:41.080
+gente quer fazer aqui, é dar uma olhada nos logs do Nginx, tá? Então eu vou fazer o seguinte, docker
+
+90
+00:09:41.080 --> 00:09:50.200
+tec-ip nginx bash aqui, e agora eu vou acessar barra var, barra log, barra nginx, e aqui eu tenho que ter o
+
+91
+00:09:50.200 --> 00:09:58.000
+access log e o error log. Se eu colocar aqui cat access log, ele está gerando aqui para a gente.
+
+92
+00:09:58.000 --> 00:10:04.440
+Se eu dar um cat error log, eu acho que vai estar vazio, a gente não teve nenhum erro. Deixa eu colocar uma
+
+93
+00:10:04.440 --> 00:10:11.720
+URL aqui, vamos ver se ele vai bater um 404 aqui pra gente. Ah, mesmo assim ele não vai bater o erro aqui
+
+94
+00:10:11.720 --> 00:10:18.120
+pra gente, porque ele está caindo ainda pelo Django. Mas não tem problema, estamos aqui no nosso, os nossos
+
+95
+00:10:18.120 --> 00:10:28.200
+logs aqui estão sendo gerados, e isso que é o importante aqui pra gente. Show de bola? Agora, pessoal, o negócio
+
+96
+00:10:28.200 --> 00:10:36.000
+é o seguinte, tá? O que a gente precisa fazer agora? A gente precisa fazer um jeito que todos esses logs que
+
+97
+00:10:36.000 --> 00:10:45.240
+estão sendo gerados, nós possamos jogar esse cara pro Elasticsearch, legal? E a gente vai fazer isso no nosso
+
+98
+00:10:45.240 --> 00:10:48.240
+próximo vídeo. Então, bora lá!
+

@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.200
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e bom, para fechar
+
+2
+00:00:07.200 --> 00:00:12.600
+esse modo do agregado de account, eu decidi fazer essa aula de considerações finais
+
+3
+00:00:12.600 --> 00:00:17.280
+para a gente repassar um pouquinho das novidades que a gente está trazendo aqui do ponto de
+
+4
+00:00:17.280 --> 00:00:23.600
+vista de um mapeamento de um domain model mais estratégico aqui para esse serviço
+
+5
+00:00:23.600 --> 00:00:30.920
+de subscription. Então, o que a gente fez de grande diferença? Trouxemos aqui o conceito
+
+6
+00:00:30.920 --> 00:00:38.440
+de Assertion Concern, que é uma interface onde ele encontra todos os métodos helpers
+
+7
+00:00:38.440 --> 00:00:45.640
+de valorização de input. Criamos o conceito aqui da interface de domain event, na verdade
+
+8
+00:00:45.640 --> 00:00:49.920
+ele já era uma interface com um atributo, agora a gente somou dois novos campos para
+
+9
+00:00:49.920 --> 00:00:57.640
+ajudar lá na frente na hora de identificar quem é esse agregado e qual é o adido agregado
+
+10
+00:00:57.640 --> 00:01:04.000
+e ela extende Assertion Concern também para ir dar os métodos de teste. A gente tem o
+
+11
+00:01:04.000 --> 00:01:12.240
+identifier estendendo de Value Object e o Value Object virou uma interface. Mas até
+
+12
+00:01:12.240 --> 00:01:16.560
+aqui está tudo bem, até aqui não tem grandes diferenças, não é muito onde eu gostaria
+
+13
+00:01:16.560 --> 00:01:20.040
+de chamar atenção, eu gostaria de chamar atenção aqui para a implementação do nosso
+
+14
+00:01:20.040 --> 00:01:27.280
+agregado mesmo. Aqui houveram mudanças significativas. Então, a primeira delas, a nova regra para
+
+15
+00:01:27.280 --> 00:01:33.840
+a criação de agregados. A gente utiliza o máximo que puder de Value Objects, dentro
+
+16
+00:01:33.840 --> 00:01:39.960
+de cada Value Object, a gente capsula algum comportamento, principalmente validações,
+
+17
+00:01:39.960 --> 00:01:46.520
+a gente passou a receber os Value Objects dentro de cada método de criação desse agregado,
+
+18
+00:01:46.520 --> 00:01:53.800
+então no New Account a gente já recebe esses Value Objects, e não mais tipos primitivos,
+
+19
+00:01:53.800 --> 00:01:59.960
+e aqui no If também. Como eu comentei nas aulas anteriores, a vantagem disso é que
+
+20
+00:01:59.960 --> 00:02:05.440
+a gente, para uma linguagem tipada como Java, a gente ganha em não precisar, a gente ganha
+
+21
+00:02:05.440 --> 00:02:13.200
+na verdade diminuindo a margem de erro ao alguém tentar instanciar ou chamar um método
+
+22
+00:02:13.200 --> 00:02:19.520
+aqui só passando tipos iguais como Strings, e aí o cara eventualmente colocou uma ordem
+
+23
+00:02:19.520 --> 00:02:24.480
+errada nos campos, não pegou corretamente nos testes. Com a linguagem tipada, a gente
+
+24
+00:02:24.480 --> 00:02:29.360
+evita que isso aconteça, porque se ele tentar passar a ordem inválida aqui, vai quebrar,
+
+25
+00:02:29.360 --> 00:02:34.240
+ele vai estar passando o nome no lugar de Mail. Então, é um plus que a gente ganha
+
+26
+00:02:34.240 --> 00:02:40.840
+com a tipagem, que é uma das vantagens da linguagem. E um outro fator bem importante
+
+27
+00:02:40.840 --> 00:02:49.680
+aqui, que a gente acabou mudando também, são as validações. As validações, elas
+
+28
+00:02:49.680 --> 00:02:59.480
+antes estavam concentradas principalmente aqui, lembra o SelfValidate, que nesse SelfValidate
+
+29
+00:02:59.480 --> 00:03:06.120
+a gente tinha basicamente, delegava as validações para uma outra classe, e agora a gente mudou
+
+30
+00:03:06.120 --> 00:03:14.080
+para cada um dos métodos Setters, eles validarem se aquele argumento está válido ou não,
+
+31
+00:03:14.080 --> 00:03:18.560
+se aquele argumento pode ser nulo ou não, e dentro de cada objeto de valor ele já valida
+
+32
+00:03:18.560 --> 00:03:24.520
+ele mesmo para ver se ele está válido ou não. E com isso a gente distribui um pouco
+
+33
+00:03:24.520 --> 00:03:31.240
+mais as validações, mas deixa também elas mais específicas. E para aqueles que estão
+
+34
+00:03:31.240 --> 00:03:34.640
+pensando já no Notification Pattern, igual a gente implementou, fique tranquilo que a
+
+35
+00:03:34.640 --> 00:03:38.600
+gente também vai implementar, mas agora de uma outra forma, que vocês vão ver mais
+
+36
+00:03:38.600 --> 00:03:43.920
+pra frente, que estou ansioso também para mostrar. Aí um outro ponto importante, que
+
+37
+00:03:43.920 --> 00:03:48.600
+foi bastante perguntado no primeiro módulo, está vendo que a gente mudou também no New
+
+38
+00:03:48.600 --> 00:03:53.720
+Account, que a gente está recebendo o Account ID como parâmetro? Justamente esse Account
+
+39
+00:03:53.720 --> 00:03:59.800
+ID como parâmetro é para os casos onde o Account ID é gerado externamente, por algum
+
+40
+00:03:59.800 --> 00:04:05.600
+serviço externo, pelo banco de dados, por alguma sequência. Então isso aqui possibilita
+
+41
+00:04:05.600 --> 00:04:11.800
+no caso de a gente receber como parâmetro o identificador dessa classe e antes de instanciar
+
+42
+00:04:11.800 --> 00:04:17.960
+esse cara a gente chamaria esse Método Helper que geraria esse identificador pra gente.
+
+43
+00:04:17.960 --> 00:04:22.560
+É algo que é bastante comum também nas empresas, então estou mostrando uma forma
+
+44
+00:04:22.560 --> 00:04:29.560
+de deixar mais maleável como é usado na literatura. E aí um outro ponto muito importante,
+
+45
+00:04:29.960 --> 00:04:35.840
+é o do Execute. Antes a gente estava construindo um método público chamado Update, você
+
+46
+00:04:35.840 --> 00:04:40.560
+passava todos os parâmetros lá, que também era meio bagunçado, ou então a gente também
+
+47
+00:04:40.560 --> 00:04:47.160
+pode ter a outra versão que não é ter um método Execute com comandos, mas sim ter
+
+48
+00:04:47.160 --> 00:04:54.160
+métodos específicos, então há Update Name, Update Profile, Update Mail. Tanto Update
+
+49
+00:04:54.240 --> 00:05:00.560
+Profile, Update Mail, métodos específicos quanto um Execute, assim, através de comandos,
+
+50
+00:05:00.560 --> 00:05:05.560
+são abordagens válidas. Eu particularmente tenho gostado dessa abordagem dos comandos
+
+51
+00:05:05.560 --> 00:05:12.400
+porque eu acho que fica mais syntax sugar e eu posso ter um comando como esse por exemplo
+
+52
+00:05:12.400 --> 00:05:18.560
+aqui, Change Profile, que ele já encapsula todos os parâmetros. Do contrário, eu teria
+
+53
+00:05:18.600 --> 00:05:23.640
+que ter um método chamado, por exemplo, Change Profile, que fosse receber uma lista
+
+54
+00:05:23.640 --> 00:05:29.520
+de parâmetros e quanto mais parâmetros cresce, mais fica ruim de ler. Então aqui
+
+55
+00:05:29.520 --> 00:05:34.120
+no caso a gente capsula esses parâmetros dentro de um objeto de valor aqui. Então
+
+56
+00:05:34.120 --> 00:05:39.240
+acaba que os nossos métodos sempre recebem um único cara e fica bem esroladinho. Então
+
+57
+00:05:39.240 --> 00:05:46.240
+eu tenho gostado um pouco mais dessa abordagem. Legal? Bom, show de bola, acho que a gente
+
+58
+00:05:48.640 --> 00:05:55.640
+fez umas considerações finais e antes de finalizar então, a gente pode incluir também
+
+59
+00:05:56.200 --> 00:06:03.200
+os cenários de testes que faltaram aqui no nosso account, que é, a gente testou aqui,
+
+60
+00:06:04.200 --> 00:06:11.200
+testamos a criação dos eventos, mas não testamos a alteração dos nossos métodos.
+
+61
+00:06:11.200 --> 00:06:18.200
+Então é uma das coisas que a gente vai testar aqui pra baixo.
+
+62
+00:06:42.200 --> 00:06:54.200
+Show de bola. Então, basicamente, a gente tem aqui o nosso new account, expectid, userid,
+
+63
+00:06:54.200 --> 00:07:03.200
+email name document, ele vai instanciar esse cara, e aí ele instancia com um address nulo.
+
+64
+00:07:03.200 --> 00:07:08.200
+Então a gente vai criar aqui, por exemplo, um novo address. Não vou nem fazer testes
+
+65
+00:07:08.200 --> 00:07:15.200
+desse cara, esse cara aqui pra gente não vai fazer diferença. Inclusive, a gente até
+
+66
+00:07:15.200 --> 00:07:22.200
+pode chamar o... a gente até pode verificar, por exemplo, que não foi gerado evento algum.
+
+67
+00:07:25.200 --> 00:07:32.200
+E a gente não usar o new, usar o if. O if ele recebe a diversion, então o version,
+
+68
+00:07:33.200 --> 00:07:41.200
+vou colocar um aqui, por exemplo, expected version, expected version, userid, email,
+
+69
+00:07:41.200 --> 00:07:52.200
+ah, por fim é o endereço. Então, expected address, igual a new address, passando zip code,
+
+70
+00:07:53.200 --> 00:08:09.200
+12312, número, complemento e country. E aqui eu vou passar nulo, e vou passar um outro nome aqui,
+
+71
+00:08:09.200 --> 00:08:24.200
+o name, chamado Valentim. Beleza, e aí agora aqui sim. Então, actual account.execute new change
+
+72
+00:08:24.200 --> 00:08:32.200
+profile command, e o profile command recebe um name e um expected address. E aí a gente vai verificar
+
+73
+00:08:32.200 --> 00:08:41.200
+aqui, basicamente, que o billing address, na verdade, ele não é nulo, ele é expected address.
+
+74
+00:08:44.200 --> 00:08:52.200
+E o nosso querido name mudou pra isso aqui, né, e não é mais isso aqui. Beleza, vou fazer pros outros
+
+75
+00:08:52.200 --> 00:09:04.200
+dois. Então, when calls with email command should update email. Então, o expected name a gente vai passar
+
+76
+00:09:04.200 --> 00:09:15.200
+aqui, o address posso deixar aqui, não tem problema, e agora o email, que é diferente, ele era Valentim,
+
+77
+00:09:16.200 --> 00:09:27.200
+e aí vai ser esse expected aqui de cima. Beleza, então change email, expected email.
+
+78
+00:09:29.200 --> 00:09:40.200
+E agora, por fim, o do, qual é o comando que sobrou, deixa eu ver, o do documento, documento, expected document.
+
+79
+00:09:40.200 --> 00:09:52.200
+Então, tá criando um documento aqui, e eu vou passar um outro aqui. Um, dois, três, quatro, um, dois, três, quatro.
+
+80
+00:09:53.200 --> 00:10:02.200
+Show de bola, with document should update document.
+
+81
+00:10:03.200 --> 00:10:12.200
+Bacana, então vamos rodar todos os testes, e beleza, todos os testes passaram justamente porque agora a gente
+
+82
+00:10:12.200 --> 00:10:21.200
+tá verificando que cada um desses caras tá mudando o que realmente faz sentido. Então é isso, espero que vocês tenham gostado,
+
+83
+00:10:21.200 --> 00:10:23.200
+vejo vocês na próxima aula.
+

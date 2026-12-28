@@ -1,0 +1,490 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.480
+Bom pessoal, o lance é o seguinte, quando nós, toda vez que a gente mudar a versão,
+
+2
+00:00:12.480 --> 00:00:20.200
+toda vez que a gente mudar a versão da nossa imagem docker, nós vamos ter que conseguir
+
+3
+00:00:20.200 --> 00:00:28.160
+reaplicar, o agente vai ter que conseguir reaplicar esse cara aqui, mas para ele reaplicar
+
+4
+00:00:28.160 --> 00:00:33.100
+esse cara, ele vai ter que estar com a versão correta.
+
+5
+00:00:33.100 --> 00:00:42.380
+Lembra que eu falei para você, que o nosso git, nesse nosso caso aqui, o que tiver aqui
+
+6
+00:00:42.380 --> 00:00:50.080
+é o que conta, é o que vai estar no ar, e para eu fazer isso, o meu manifesto também
+
+7
+00:00:50.080 --> 00:00:56.260
+tem que estar com a última versão toda bonitinha, se não, não vai dar certo.
+
+8
+00:00:56.260 --> 00:01:01.340
+Agora, como que eu poderia chegar aqui e mudar a versão, então vamos imaginar que
+
+9
+00:01:01.340 --> 00:01:06.260
+eu acabei de fazer um push, aí eu tenho aquele char, aí eu teria que colocar aquele
+
+10
+00:01:06.260 --> 00:01:09.980
+cara aqui, como que eu faria isso?
+
+11
+00:01:09.980 --> 00:01:18.700
+Então começa essas perguntas, e por conta dessas perguntas, nós temos uma resposta.
+
+12
+00:01:18.700 --> 00:01:23.220
+Primeira coisa é o seguinte, nós temos duas possibilidades, uma possibilidade obviamente
+
+13
+00:01:23.220 --> 00:01:28.620
+é trabalhar com o Helm, e daí toda vez a gente altera o pacote do Helm, ou a gente
+
+14
+00:01:28.620 --> 00:01:33.500
+tem que mudar os deployments mesmo, mas como que a gente consegue fazer essa mudança mais
+
+15
+00:01:33.500 --> 00:01:35.860
+automática do nosso deployment?
+
+16
+00:01:35.860 --> 00:01:42.220
+E é por conta disso, que nesse curso que a gente está fazendo, a gente vai utilizar
+
+17
+00:01:42.220 --> 00:01:47.260
+uma ferramenta também do Kubernetes, chamada de Customize, eu não sei se alguma vez você
+
+18
+00:01:47.260 --> 00:01:58.940
+já ouviu falar, chama Customize Kubernetes, deixa eu entrar aqui pra gente, pra você
+
+19
+00:01:58.940 --> 00:02:06.420
+conseguir ver esse camarada aqui, o Customize, ele nos ajuda a fazer o que?
+
+20
+00:02:06.420 --> 00:02:15.460
+A você passar algumas coisinhas no arquivo dele, e quando ele aplicar, ele gera o resultado
+
+21
+00:02:15.460 --> 00:02:26.340
+pra você, aplicado essa mudança nos seus arquivos do Kubernetes, nos seus manifestos.
+
+22
+00:02:26.340 --> 00:02:28.540
+Como assim Wesley?
+
+23
+00:02:28.540 --> 00:02:36.340
+É mais fácil eu mostrar pra você, do que necessariamente eu tentar ficar te explicando,
+
+24
+00:02:36.340 --> 00:02:38.060
+vai ser mais fácil.
+
+25
+00:02:38.060 --> 00:02:42.500
+Vamos aqui pra eu te mostrar, deixa eu só ver se eu estou com o Customize instalado
+
+26
+00:02:42.500 --> 00:02:43.500
+aqui.
+
+27
+00:02:43.540 --> 00:02:49.860
+Olha, o nosso cluster já está no ar, a única coisa que eu não posso esquecer, é de aplicar
+
+28
+00:02:49.860 --> 00:03:01.100
+o contexto nele, beleza, deixa eu ver se eu tenho o Customize, Customize, brew install,
+
+29
+00:03:01.100 --> 00:03:10.060
+estou com máquina nova galera, Customize, vamos ver se ele instala por aqui, mas o Customize
+
+30
+00:03:10.060 --> 00:03:17.860
+você consegue, é uma tool, Customize é um standalone tool, pra gente conseguir customizar
+
+31
+00:03:17.860 --> 00:03:24.620
+o nosso Kubernetes, legal, aí você tem que instalar esse cara aqui, pra você conseguir
+
+32
+00:03:24.620 --> 00:03:40.580
+aqui, install tools, e aqui ele mostra o nosso Customize, install Customize, aqui ó,
+
+33
+00:03:40.580 --> 00:03:43.060
+então essa ferramenta aqui como você instala.
+
+34
+00:03:43.060 --> 00:03:49.180
+Como eu estou rodando com o Mac, você tem o gerenciador de pacotes que é o brew, mas
+
+35
+00:03:49.500 --> 00:03:57.340
+se você quiser colocar acesso a customize.io, instala o Customize e ele vai trazer as opções
+
+36
+00:03:57.340 --> 00:04:00.100
+aqui pra você conseguir rodar, legal?
+
+37
+00:04:00.100 --> 00:04:04.540
+Então não tem muito segredo, tá?
+
+38
+00:04:04.540 --> 00:04:10.260
+Então o que o bendito do Customize ele vai fazer, tá?
+
+39
+00:04:10.260 --> 00:04:16.820
+O Customize basicamente, o que você vai ter é o seguinte, você vai ter os seus arquivos
+
+40
+00:04:16.940 --> 00:04:22.180
+deploy e um arquivo do Customize, então eu vou colocar assim, vou criar um arquivo chamado
+
+41
+00:04:22.180 --> 00:04:31.580
+de por exemplo customization.yaml e nesse arquivo aqui, o que eu vou falar, eu vou colocar
+
+42
+00:04:31.580 --> 00:04:45.060
+assim ó, presta bem atenção, api.version.customize.config.k8s.io.v1.beta1, kind,
+
+43
+00:04:45.060 --> 00:04:55.860
+customization, legal?
+
+44
+00:04:55.860 --> 00:04:59.700
+E agora a parada fica interessante, tá?
+
+45
+00:04:59.700 --> 00:05:01.340
+Por que que eu estou dizendo isso?
+
+46
+00:05:01.340 --> 00:05:03.140
+Olha só que legal.
+
+47
+00:05:03.140 --> 00:05:08.420
+Eu posso chegar aqui e colocar assim ó, resources e aqui eu vou colocar aqui, um resource eu
+
+48
+00:05:08.420 --> 00:05:16.460
+vou colocar deployment.yaml e outro resource eu vou colocar service.yaml, tá?
+
+49
+00:05:16.460 --> 00:05:19.580
+Não preciso dessas aspas aqui.
+
+50
+00:05:19.580 --> 00:05:21.300
+O que que significa?
+
+51
+00:05:21.300 --> 00:05:28.300
+Que quando ele for customizar alguma coisa, ele vai ler esses dois arquivos aqui pra gente
+
+52
+00:05:28.300 --> 00:05:29.940
+que nós já temos.
+
+53
+00:05:29.940 --> 00:05:35.500
+Agora olha só que interessante, vamos imaginar, eu vou falar o seguinte, o que que você quer
+
+54
+00:05:35.500 --> 00:05:37.300
+customizar?
+
+55
+00:05:37.300 --> 00:05:41.500
+Eu vou falar o seguinte, eu quero customizar o namespace, tá?
+
+56
+00:05:41.500 --> 00:05:52.940
+Eu vou colocar assim ó, namespace é igual a Wesley NS, por exemplo, tá?
+
+57
+00:05:52.940 --> 00:05:58.180
+E agora, olha só que interessantíssimo galera.
+
+58
+00:05:58.180 --> 00:06:00.860
+Só fiz isso, concordam comigo?
+
+59
+00:06:00.860 --> 00:06:03.580
+Não mudei mais nada aqui pra mim.
+
+60
+00:06:03.580 --> 00:06:13.980
+Agora, quando eu aplicar um comando do Customize aqui pra gente, ele vai pegar tanto o deployment
+
+61
+00:06:13.980 --> 00:06:17.220
+quanto o service e vai fazer o que?
+
+62
+00:06:17.220 --> 00:06:21.420
+Adicionar um namespace Wesley NS pra gente.
+
+63
+00:06:21.420 --> 00:06:26.140
+Essa que é a grande sacada que o Customize ele consegue fazer.
+
+64
+00:06:26.140 --> 00:06:29.220
+Wesley, como que a gente consegue fazer isso?
+
+65
+00:06:29.220 --> 00:06:30.540
+Como é que funciona?
+
+66
+00:06:30.540 --> 00:06:40.260
+Eu vou fazer o seguinte, basta você conseguir fazer a aplicação aqui do Customize.
+
+67
+00:06:40.260 --> 00:06:45.300
+Por exemplo, eu vou colocar em linha de comando aqui somente pra você, vou colocar assim
+
+68
+00:06:45.300 --> 00:06:49.100
+ó, Customize, tá aqui, tá rolando.
+
+69
+00:06:49.100 --> 00:06:59.260
+Eu vou colocar assim ó, Customize, legal, Edit, Set Namespace, ou posso fazer qualquer
+
+70
+00:06:59.260 --> 00:07:05.380
+coisa desse tipo, ou mudar até mesmo a minha imagem, tá?
+
+71
+00:07:05.380 --> 00:07:13.420
+E a minha imagem eu consigo mudar com as configurações do Customize aqui pra gente.
+
+72
+00:07:13.420 --> 00:07:17.340
+Então essa que é a grande sacada, entendeu?
+
+73
+00:07:17.340 --> 00:07:24.420
+Então ao invés de eu querer mudar um namespace, até poderia, eu quero mudar a minha imagem.
+
+74
+00:07:24.420 --> 00:07:30.300
+E eu quero mudar a minha imagem com a versão nova dela.
+
+75
+00:07:30.300 --> 00:07:36.820
+Então toda vez que a gente aplicar o Customize, ele vai mudar a imagem com a versão nova
+
+76
+00:07:36.820 --> 00:07:39.540
+de acordo com o que a gente colocar aqui.
+
+77
+00:07:39.540 --> 00:07:42.020
+Então como que nós vamos fazer?
+
+78
+00:07:42.020 --> 00:07:46.660
+Como que funciona isso aqui na prática quando a gente for trabalhar com o Customize?
+
+79
+00:07:46.660 --> 00:07:52.020
+Ao invés de eu trabalhar com o namespace aqui, eu vou colocar aqui Images, tá?
+
+80
+00:07:52.020 --> 00:07:55.820
+E aqui eu vou colocar assim, qual é a imagem que você quer mudar?
+
+81
+00:07:55.820 --> 00:08:04.620
+Aí eu vou colocar Name, o nome da minha imagem é GoServer, perfeito Wesley?
+
+82
+00:08:04.620 --> 00:08:10.780
+E agora, qual é o novo name, o new name que você quer mudar?
+
+83
+00:08:10.780 --> 00:08:20.380
+Eu vou colocar Wesley Williams barra git opsfc aqui pra mim.
+
+84
+00:08:20.380 --> 00:08:24.060
+E qual a tag da imagem que você quer colocar?
+
+85
+00:08:24.060 --> 00:08:29.420
+E aí eu vou colocar assim ó, qualquer coisa aqui somente pra você ver como é que isso
+
+86
+00:08:29.420 --> 00:08:30.620
+aqui funciona.
+
+87
+00:08:30.620 --> 00:08:38.860
+Então só de eu fazer isso aqui, ele vai pegar esse meu deployment e vai alterar a
+
+88
+00:08:38.860 --> 00:08:45.580
+minha imagem de acordo com essa minha customização.
+
+89
+00:08:45.580 --> 00:08:52.500
+É basicamente isso aqui, quando o Customize roda, ele faz exatamente isso galera, tá?
+
+90
+00:08:52.500 --> 00:09:00.580
+Ele faz exatamente isso, quando a gente aplica o Customize, ele muda essa alteração aqui
+
+91
+00:09:00.580 --> 00:09:01.580
+pra gente.
+
+92
+00:09:01.580 --> 00:09:07.260
+Mas, o que que acontece?
+
+93
+00:09:07.260 --> 00:09:14.740
+A nossa ideia então vai ser o seguinte, deixa eu tentar explicar bem essa parada aqui pra
+
+94
+00:09:14.900 --> 00:09:16.540
+você pra ficar claro.
+
+95
+00:09:16.540 --> 00:09:23.180
+Nós vamos ter aqui um arquivo com uma tag qualquer, tá?
+
+96
+00:09:23.180 --> 00:09:28.100
+E a nossa ideia no nosso CD vai ser o que?
+
+97
+00:09:28.100 --> 00:09:32.700
+Alterar essa tag pelo Shadow GitHub.
+
+98
+00:09:32.700 --> 00:09:36.700
+E depois que nós alterarmos, nós vamos fazer o que?
+
+99
+00:09:36.700 --> 00:09:43.620
+Dar um commit e mudar esse arquivo só, entendeu?
+
+100
+00:09:43.620 --> 00:09:52.260
+Lembra que quando nós estávamos aqui, a nossa ideia é alterar o repositório Git
+
+101
+00:09:52.260 --> 00:09:57.980
+e depois o agente vai perceber o que que o agente, como que o agente vai saber que mudou
+
+102
+00:09:57.980 --> 00:09:59.580
+alguma coisa.
+
+103
+00:09:59.580 --> 00:10:05.420
+O agente vai ficar olhando o nosso Customize e quando ele olhar o nosso Customize, ele
+
+104
+00:10:05.420 --> 00:10:10.380
+vai verificar se a versão da imagem que tá aqui foi alterada.
+
+105
+00:10:10.380 --> 00:10:13.660
+Então, toda vez, tá?
+
+106
+00:10:13.660 --> 00:10:15.100
+Então presta bem atenção.
+
+107
+00:10:15.100 --> 00:10:24.180
+Todas as vezes que nós fizemos uma alteração, nós vamos mudar o Shadow aqui e dar um commit.
+
+108
+00:10:24.180 --> 00:10:29.620
+E aí, toda vez que nós darmos esse commit, o que que vai acontecer?
+
+109
+00:10:29.620 --> 00:10:35.660
+Simplesmente, aquele agente vai perceber essa mudança e daí a gente vai querer sincronizar
+
+110
+00:10:35.660 --> 00:10:36.660
+as versões.
+
+111
+00:10:36.820 --> 00:10:48.420
+Por isso que o Customize aqui pra gente, ele é importante, porque vai ser a partir dele
+
+112
+00:10:48.420 --> 00:10:53.580
+que ele consegue fazer essas mudanças na imagem, tá?
+
+113
+00:10:53.580 --> 00:10:56.180
+Então essa que é a grande sacada aqui pra você.
+
+114
+00:10:56.180 --> 00:11:01.100
+Wesley, não sei se eu entendi direito, tá?
+
+115
+00:11:01.100 --> 00:11:03.300
+E o porquê que eu tô dizendo isso?
+
+116
+00:11:03.300 --> 00:11:08.820
+Porque a primeira vez que eu fui tentar entender isso, não entrou tão rapidamente assim na
+
+117
+00:11:08.820 --> 00:11:09.820
+minha cabeça.
+
+118
+00:11:09.820 --> 00:11:13.140
+E eu espero que isso pode estar acontecendo com você.
+
+119
+00:11:13.140 --> 00:11:17.700
+Então sabe aquela parada que ao invés de você tentar ficar explicando, se você fizer
+
+120
+00:11:17.700 --> 00:11:20.140
+faz mais sentido?
+
+121
+00:11:20.140 --> 00:11:26.060
+Então a gente vai implementar isso e daí vai fazer todo sentido aí pra você, beleza?
+
+122
+00:11:26.060 --> 00:11:28.140
+Então vamos nessa nos próximos vídeos.
+

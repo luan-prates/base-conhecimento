@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.960
+Olá pessoal, tudo bem? Agora nesse capítulo a gente vai tratar de alguns
+
+2
+00:00:03.960 --> 00:00:07.560
+assuntos extremamente importantes, principalmente quando você for fazer
+
+3
+00:00:07.560 --> 00:00:12.480
+deploy em produção da sua aplicação com o Kubernetes ou mesmo como que você
+
+4
+00:00:12.480 --> 00:00:17.760
+vai conseguir separar os seus projetos na hora que você for fazer a instalação.
+
+5
+00:00:17.760 --> 00:00:22.240
+Legal? Então, a primeira coisa que eu quero que você entenda muito bem agora é
+
+6
+00:00:22.240 --> 00:00:26.400
+um conceito que a gente chama de namespace. Para que serve um namespace?
+
+7
+00:00:26.400 --> 00:00:33.120
+O namespace basicamente é uma separação virtual, lógica, ali que a gente está
+
+8
+00:00:33.120 --> 00:00:36.960
+fazendo o nosso cluster Kubernetes, para onde que a gente faz a instalação de
+
+9
+00:00:36.960 --> 00:00:39.800
+cada coisa. Então, por exemplo, todas as vezes que
+
+10
+00:00:39.800 --> 00:00:43.880
+a gente estava instalando qualquer coisa agora aqui no Kubernetes, a gente estava
+
+11
+00:00:43.880 --> 00:00:49.400
+instalando esse camarada no namespace default. Olha só aqui na minha tela
+
+12
+00:00:49.400 --> 00:00:54.760
+kubectl get pods. Você vai ver que ele vai responder aqui pra mim, ó, nenhum
+
+13
+00:00:54.800 --> 00:01:00.280
+recurso foi encontrado no namespace default. Então, sempre quando a
+
+14
+00:01:00.280 --> 00:01:04.440
+gente vai acessar o Kubernetes, quando a gente faz uma instalação e quando a gente não
+
+15
+00:01:04.440 --> 00:01:10.280
+fala qual é o namespace, ele vai instalar tudo aquilo no nosso namespace padrão.
+
+16
+00:01:10.280 --> 00:01:14.160
+Wesley, mas afinal de contas, para que serve o namespace?
+
+17
+00:01:14.160 --> 00:01:18.200
+Vamos imaginar que eu tenho um projeto 1, então tudo que eu for instalar, eu vou
+
+18
+00:01:18.200 --> 00:01:23.160
+instalar esse projeto 1 no namespace 1. Se eu for instalar um projeto 2 no
+
+19
+00:01:23.160 --> 00:01:28.240
+namespace 2, eu consigo fazer essa separação. Mas o mais bacana de tudo é
+
+20
+00:01:28.240 --> 00:01:33.040
+que quando eu estou trabalhando com esses dois projetos, eventualmente, se eu setar
+
+21
+00:01:33.040 --> 00:01:37.800
+recursos do meu Kubernetes, eu posso falar que o namespace 1 tem tanto de
+
+22
+00:01:37.800 --> 00:01:43.440
+recurso, e o namespace 2 tem menos recurso. O namespace 2 só tem um vcpu e 500
+
+23
+00:01:43.440 --> 00:01:46.760
+megas de memória. Então, um namespace não consegue
+
+24
+00:01:46.760 --> 00:01:52.720
+extrapolar e prejudicar o outro ali no Kubernetes. Também em toda a parte de
+
+25
+00:01:52.720 --> 00:01:59.200
+segurança, de acesso, você consegue fazer essa separação também com os namespaces.
+
+26
+00:01:59.200 --> 00:02:03.160
+Então, o que eu sempre recomendo? Toda vez que você for criar um projeto
+
+27
+00:02:03.160 --> 00:02:07.360
+específico, fazer um deploy de forma geral dentro de um projeto como um todo,
+
+28
+00:02:07.360 --> 00:02:12.720
+crie um namespace específico para aquele projeto, porque vai ficar tudo muito mais
+
+29
+00:02:12.720 --> 00:02:19.920
+separado. Uma outra coisa importante também que muita gente faz, é separar os
+
+30
+00:02:19.920 --> 00:02:24.280
+namespaces com o ambiente de desenvolvimento e ambientes de
+
+31
+00:02:24.280 --> 00:02:28.240
+produção. Eu, de forma geral, não recomendo, é melhor ter um cluster para
+
+32
+00:02:28.240 --> 00:02:32.280
+cada coisa, mas se você só tem um orçamento para um cluster, você ainda
+
+33
+00:02:32.280 --> 00:02:36.600
+pode separar, porque você pode ter a mesma aplicação em modo de desenvolvimento e a
+
+34
+00:02:36.600 --> 00:02:41.320
+mesma aplicação em modo de produção. Então, você consegue fazer essas
+
+35
+00:02:41.320 --> 00:02:46.560
+separações, criando namespaces diferentes. Deixa eu mostrar um pouco mais pra você
+
+36
+00:02:46.560 --> 00:02:49.960
+aqui na prática. Olha só que interessante, se eu der um
+
+37
+00:02:49.960 --> 00:02:56.680
+kubectl get namespaces, ou ns, ou namespaces, se você escrever, ele vai
+
+38
+00:02:56.680 --> 00:03:01.560
+mostrar todos os namespaces que eu tenho aqui na minha máquina, na minha
+
+39
+00:03:01.560 --> 00:03:05.480
+máquina não, nesse meu cluster. Então, eu tenho o default, sempre quando você não
+
+40
+00:03:05.480 --> 00:03:10.160
+passa nada, você está utilizando o namespace default. Aí eu tenho aqui o kubenode
+
+41
+00:03:10.360 --> 00:03:17.120
+lisi, kubepublic, kubesystem, etc. Então, o que acontece? Por exemplo, se eu der um kubectl
+
+42
+00:03:17.120 --> 00:03:22.760
+get pods, e eu colocar "-n", ou seja, falando qual é o meu namespace, eu vou
+
+43
+00:03:22.760 --> 00:03:29.040
+colocar igual a kube, por exemplo, system, olha só o que ele vai trazer pra mim, ele
+
+44
+00:03:29.040 --> 00:03:34.040
+vai trazer todos os pods que estão rodando aqui pra mim, no meu kubesystem, e
+
+45
+00:03:34.040 --> 00:03:38.640
+até agora a gente não tinha visto, de forma geral, esses pods rodando, por quê?
+
+46
+00:03:38.640 --> 00:03:43.440
+Porque eles estão separados por namespaces, então fica muito melhor de
+
+47
+00:03:43.440 --> 00:03:49.800
+você conseguir trabalhar e separar aí, de forma geral, as suas aplicações.
+
+48
+00:03:49.800 --> 00:03:55.720
+Wesley, mas como que eu crio um namespace aqui utilizando o Kubernetes? Não é
+
+49
+00:03:55.720 --> 00:04:02.400
+difícil, basicamente um comandinho kubectl create namespace, e o nome do
+
+50
+00:04:02.400 --> 00:04:08.520
+meu namespace, eu vou chamar, por exemplo, de servidor, ou vou criar um namespace
+
+51
+00:04:08.520 --> 00:04:13.200
+chamado de dev, por exemplo, então eu vou criar aqui, e está aqui criado agora
+
+52
+00:04:13.200 --> 00:04:18.520
+o meu namespace, se eu der um kubectl get ns, você vai ver agora aqui que eu tenho
+
+53
+00:04:18.520 --> 00:04:23.200
+esse meu namespace dev, que eu consigo trabalhar. Agora, todas as vezes que eu
+
+54
+00:04:23.200 --> 00:04:29.640
+for fazer e subir um novo deployment, basta eu dar um kubectl apply "-f", o nome
+
+55
+00:04:29.640 --> 00:04:35.160
+do meu arquivo .yml, por exemplo, "-s", igual a dev, por exemplo, e daí o que vai
+
+56
+00:04:35.160 --> 00:04:40.120
+acontecer, ele vai fazer o provisionamento desse camarada aqui no
+
+57
+00:04:40.120 --> 00:04:45.480
+dev para mim, no meu namespace dev. Também o que você pode fazer é o
+
+58
+00:04:45.480 --> 00:04:49.840
+seguinte, quando você está num arquivo aqui de deployment, cadê meu arquivo de
+
+59
+00:04:49.840 --> 00:04:53.520
+deployment, a gente vai ver mais isso na prática, nesse meu arquivo de
+
+60
+00:04:53.520 --> 00:04:57.280
+deployment, por exemplo, o que a gente vai fazer? Quando chega aqui na
+
+61
+00:04:57.280 --> 00:05:02.640
+especificação, o que eu vou fazer? Eu vou colocar também o meu namespace, será que é
+
+62
+00:05:02.640 --> 00:05:10.080
+na especificação? Namespace, eu acho que não é na minha especificação, aqui eu
+
+63
+00:05:10.080 --> 00:05:16.160
+coloco namespace dev aqui pra gente. Então, de forma geral, o que acontece?
+
+64
+00:05:16.160 --> 00:05:21.840
+Nós precisamos sempre citar aí todo o processo do namespace para a gente
+
+65
+00:05:21.840 --> 00:05:25.840
+conseguir organizar. Tudo que a gente fez, todos os exemplos que a gente fez, ou se
+
+66
+00:05:25.840 --> 00:05:29.400
+você vai subir somente qualquer coisa muito simples no kubernetes, não tem
+
+67
+00:05:29.400 --> 00:05:34.160
+problema, bota no default. Mas, de forma geral, a via de regra, um namespace por
+
+68
+00:05:34.160 --> 00:05:40.240
+projeto é o que eu recomendo. Mas, de qualquer forma, a criatividade de
+
+69
+00:05:40.240 --> 00:05:45.400
+cada um é o limite. Então, você pode organizar o seu cluster da forma que
+
+70
+00:05:45.400 --> 00:05:50.520
+você melhor entender. Então, você pode organizar por namespaces, por projetos,
+
+71
+00:05:50.520 --> 00:05:56.240
+eu posso ter um namespace chamado dev-projeto-1, dev-projeto-2, dev-projeto-3
+
+72
+00:05:56.240 --> 00:06:02.800
+e prod-projeto-1, prod-projeto-2, prod-projeto-3, ou somente dev com tudo
+
+73
+00:06:02.800 --> 00:06:06.440
+que é rodado com dev e o prod com os namespaces que você quer.
+
+74
+00:06:06.440 --> 00:06:11.680
+Então, você consegue organizar da forma que você achar melhor, realmente, quando
+
+75
+00:06:11.680 --> 00:06:17.920
+você está falando aí em namespace. O que eu quero fazer agora aqui com
+
+76
+00:06:17.920 --> 00:06:22.000
+você? Eu vou querer criar um novo deployment, a gente vai brincar um pouco
+
+77
+00:06:22.000 --> 00:06:28.240
+com esse cara, pra gente falar, inclusive, um pouco mais sobre segurança, porque
+
+78
+00:06:28.240 --> 00:06:32.240
+quando a gente está trabalhando com o Kubernetes, a gente tem alguns riscos que
+
+79
+00:06:32.240 --> 00:06:36.240
+o Kubernetes ele traz as coisas bem abertas, de forma geral, para você. No
+
+80
+00:06:36.240 --> 00:06:40.520
+próximo vídeo, a gente vai falar sobre isso e, obviamente, a gente vai continuar
+
+81
+00:06:40.520 --> 00:06:46.280
+falando, consequentemente, sobre namespaces. Maravilha? Então, vamos lá para o nosso
+
+82
+00:06:46.280 --> 00:06:49.160
+próximo vídeo.
+
+83
+00:06:52.000 --> 00:06:55.000
+E aí
+

@@ -1,0 +1,478 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.000
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai fazer o listener do nosso querido vídeo encoder.
+
+2
+00:00:11.000 --> 00:00:16.000
+Então, bora lá. Vamos abrir aqui a parte de infrastructure.
+
+3
+00:00:16.000 --> 00:00:20.000
+Só que dentro do package src, mesmo já o package principal.
+
+4
+00:00:20.000 --> 00:00:27.000
+E a gente vai usar o outinsert para criar um novo pacote chamado amqp.
+
+5
+00:00:27.000 --> 00:00:38.000
+Então, da mesma forma como a gente tem o api aqui, o api, a gente vai ter agora o amqp outinsert video encoder listener.
+
+6
+00:00:38.000 --> 00:00:39.000
+Perfeito.
+
+7
+00:00:39.000 --> 00:00:58.000
+Esse cara, ele é um arroba component. E aí, ele vai ser, a gente vai declarar aqui o rabbit listener para a fila de vídeo encoded com sucesso e com erro, basicamente, a fila de vídeo encoded.
+
+8
+00:00:58.000 --> 00:00:59.000
+Então, bora lá.
+
+9
+00:00:59.000 --> 00:01:08.000
+public void onVideoEncodedMessage.
+
+10
+00:01:08.000 --> 00:01:16.000
+Aqui a gente vai receber arroba payload finalStringMessage.
+
+11
+00:01:16.000 --> 00:01:30.000
+Estou usando string para que a gente possa também tratar aqui, para que a gente possa fazer a conversão, o unmarshall dessa mensagem na mão e poder tratar algum tipo de erro de unmarshall.
+
+12
+00:01:30.000 --> 00:01:33.000
+Então, é super importante.
+
+13
+00:01:33.000 --> 00:01:43.000
+A gente vai precisar injetar aqui o updateMediaStatusUseCase.
+
+14
+00:01:43.000 --> 00:01:47.000
+Então, updateMediaStatusUseCase.
+
+15
+00:01:49.000 --> 00:01:51.000
+Final.
+
+16
+00:01:51.000 --> 00:01:52.000
+Beleza.
+
+17
+00:01:52.000 --> 00:02:06.000
+E aí, aqui, no nosso cara, ele tem um rabbit listener, cujo id é igual a listenerId.
+
+18
+00:02:06.000 --> 00:02:10.000
+É uma constante.
+
+19
+00:02:11.000 --> 00:02:24.000
+A gente pode colocar aqui qualquer coisa, não precisa de nada muito rebuscado. Então, vamos colocar vídeoEncodedListener.
+
+20
+00:02:24.000 --> 00:02:26.000
+Perfeito.
+
+21
+00:02:27.000 --> 00:02:33.000
+Vamos também incluir aqui já. A gente vai precisar do private static final logger.
+
+22
+00:02:33.000 --> 00:02:38.000
+Não é esse logger, é do sl4j.
+
+23
+00:02:38.000 --> 00:02:50.000
+log igual a loggerFactory.getLoggerVideoEncodedListener.class.
+
+24
+00:02:50.000 --> 00:02:52.000
+Ok.
+
+25
+00:02:53.000 --> 00:02:56.000
+E, aqui, claro, né.
+
+26
+00:02:56.000 --> 00:02:58.000
+Objects.requiresNonNull.
+
+27
+00:02:58.000 --> 00:03:00.000
+Garantir que esse cara não é nulo.
+
+28
+00:03:00.000 --> 00:03:02.000
+E agora, sim, a gente pode...
+
+29
+00:03:02.000 --> 00:03:04.000
+Ah, não. Na verdade, faltou definir aqui qual a fila.
+
+30
+00:03:04.000 --> 00:03:08.000
+A gente precisa definir qual é a fila que ele vai escutar.
+
+31
+00:03:08.000 --> 00:03:14.000
+E é a fila do nosso querido AMQP.
+
+32
+00:03:14.000 --> 00:03:22.000
+.queries.videoEncoder.query
+
+33
+00:03:22.000 --> 00:03:24.000
+Vamos ver se é isso mesmo.
+
+34
+00:03:24.000 --> 00:03:36.000
+Vamos lá no resource.application.amqp.queries.videoEncoded.query
+
+35
+00:03:36.000 --> 00:03:38.000
+Perfeito.
+
+36
+00:03:38.000 --> 00:03:40.000
+E essa é a fila que a gente vai consumir.
+
+37
+00:03:40.000 --> 00:03:42.000
+E agora a gente pode começar a implementar.
+
+38
+00:03:42.000 --> 00:03:44.000
+Então, basicamente, a gente vai fazer o que?
+
+39
+00:03:44.000 --> 00:03:54.000
+json.readValue.messageVideoEncoderResult.
+
+40
+00:03:54.000 --> 00:04:06.000
+finalVar aResult igual a isso aqui.
+
+41
+00:04:06.000 --> 00:04:08.000
+Agora a gente pode brincar.
+
+42
+00:04:08.000 --> 00:04:20.000
+Então, result.instanceOfVideoEncodedCompleted.
+
+43
+00:04:20.000 --> 00:04:24.000
+Vou colocar aqui o DTO.
+
+44
+00:04:24.000 --> 00:04:34.000
+Else if a result instanceOfVideoEncodedError.
+
+45
+00:04:34.000 --> 00:04:44.000
+Else faz alguma coisa aí, caso seja alguma estratégia desconhecida.
+
+46
+00:04:44.000 --> 00:04:46.000
+O que a gente vai fazer aqui?
+
+47
+00:04:46.000 --> 00:04:54.000
+.updateMedia.executeNewUpdateMediaStatusCommand.
+
+48
+00:04:54.000 --> 00:05:00.000
+Então, vamos instanciar a finalVar ACMD.
+
+49
+00:05:00.000 --> 00:05:02.000
+Igual aqui fora.
+
+50
+00:05:02.000 --> 00:05:04.000
+O que ele recebe aqui?
+
+51
+00:05:04.000 --> 00:05:08.000
+Status.ID.ResourceFolder.Name.
+
+52
+00:05:08.000 --> 00:05:14.000
+Então, vamos fazer um split lateral, pra gente poder só lembrar aqui.
+
+53
+00:05:14.000 --> 00:05:20.000
+Então, a gente vai precisar, basicamente, de DTO.
+
+54
+00:05:20.000 --> 00:05:22.000
+Na verdade, DTO não.
+
+55
+00:05:22.000 --> 00:05:26.000
+MediaStatus.Completed.
+
+56
+00:05:26.000 --> 00:05:28.000
+Opa!
+
+57
+00:05:32.000 --> 00:05:36.000
+Porque a gente recebeu uma instância de Completed.
+
+58
+00:05:36.000 --> 00:05:40.000
+Aí vamos precisar de DTO.ID.
+
+59
+00:05:40.000 --> 00:05:42.000
+DTO.Video.ResourceID.
+
+60
+00:05:42.000 --> 00:05:48.000
+DTO.Video.EncodedVideoFolder.
+
+61
+00:05:48.000 --> 00:05:50.000
+E, por último, o FileName.
+
+62
+00:05:50.000 --> 00:05:56.000
+Então, DTO.Video.FilePath.
+
+63
+00:05:58.000 --> 00:06:00.000
+Show de bola!
+
+64
+00:06:00.000 --> 00:06:02.000
+E a mesma coisa a gente vai fazer...
+
+65
+00:06:02.000 --> 00:06:10.000
+Na verdade, quando for erro, a gente não tem nenhuma estratégia pra isso.
+
+66
+00:06:10.000 --> 00:06:12.000
+Deixa eu ver aqui.
+
+67
+00:06:12.000 --> 00:06:14.000
+Ah, sim! Porque a gente recebe o status.
+
+68
+00:06:14.000 --> 00:06:18.000
+Então, quando for erro, a gente vai...
+
+69
+00:06:18.000 --> 00:06:22.000
+Vamos deixar como Processing ainda.
+
+70
+00:06:22.000 --> 00:06:24.000
+É, não tem nenhum status erro aqui, né?
+
+71
+00:06:24.000 --> 00:06:26.000
+Acho que a gente pode colocar, na verdade...
+
+72
+00:06:26.000 --> 00:06:30.000
+A gente pode criar aqui um erro.
+
+73
+00:06:30.000 --> 00:06:34.000
+Vamos criar um status erro aqui mesmo.
+
+74
+00:06:34.000 --> 00:06:36.000
+Error.
+
+75
+00:06:36.000 --> 00:06:44.000
+E aí, basicamente, a gente vai passar apenas o que veio aqui de VideoMessage,
+
+76
+00:06:44.000 --> 00:06:48.000
+que é o ResourceID e o FilePath.
+
+77
+00:06:48.000 --> 00:06:50.000
+ResourceID e o FilePath.
+
+78
+00:06:54.000 --> 00:06:56.000
+Aqui é nulo.
+
+79
+00:06:58.000 --> 00:07:00.000
+Message.
+
+80
+00:07:02.000 --> 00:07:04.000
+Message.
+
+81
+00:07:04.000 --> 00:07:06.000
+E aqui é nulo.
+
+82
+00:07:08.000 --> 00:07:10.000
+Deixa eu só ver se isso tá certo.
+
+83
+00:07:10.000 --> 00:07:12.000
+Se não vai dar...
+
+84
+00:07:14.000 --> 00:07:16.000
+Não vai dar nenhum tipo de problema.
+
+85
+00:07:16.000 --> 00:07:18.000
+Porque... Cadê?
+
+86
+00:07:18.000 --> 00:07:20.000
+Ecom.ResourceID.
+
+87
+00:07:20.000 --> 00:07:22.000
+Ecom.VideoID.
+
+88
+00:07:22.000 --> 00:07:24.000
+É, como aqui não tem...
+
+89
+00:07:24.000 --> 00:07:28.000
+A mensagem de erro não tem o VideoID.
+
+90
+00:07:30.000 --> 00:07:32.000
+De fato, não daria.
+
+91
+00:07:34.000 --> 00:07:38.000
+Então, vamos por hora só ignorar esse cara mesmo.
+
+92
+00:07:38.000 --> 00:07:40.000
+Não vai fazer muita diferença aqui pra gente.
+
+93
+00:07:40.000 --> 00:07:46.000
+Mas, depois a gente pode vir e corrigir a assinatura.
+
+94
+00:07:46.000 --> 00:07:48.000
+Então, vamos colocar aqui.
+
+95
+00:07:50.000 --> 00:07:52.000
+Error.
+
+96
+00:07:52.000 --> 00:07:54.000
+Vamos criar um log estruturado.
+
+97
+00:07:54.000 --> 00:07:56.000
+Então, Message.
+
+98
+00:07:56.000 --> 00:08:02.000
+Video.Listener.Ecom.
+
+99
+00:08:04.000 --> 00:08:08.000
+Status.Error.
+
+100
+00:08:08.000 --> 00:08:16.000
+E aí, a gente até pode passar o payload.
+
+101
+00:08:16.000 --> 00:08:20.000
+Que é basicamente o Message.
+
+102
+00:08:20.000 --> 00:08:22.000
+Aqui é a mesma coisa.
+
+103
+00:08:22.000 --> 00:08:28.000
+Ecom.Status.Unknown.
+
+104
+00:08:30.000 --> 00:08:32.000
+Ok, a gente já encheu desse cara então.
+
+105
+00:08:32.000 --> 00:08:38.000
+E aqui a gente vai colocar Status.Completed.
+
+106
+00:08:38.000 --> 00:08:40.000
+Perfeito.
+
+107
+00:08:42.000 --> 00:08:48.000
+Bom, simples assim que a gente faz a parte de...
+
+108
+00:08:48.000 --> 00:08:50.000
+Cadê? VerificationTest.
+
+109
+00:08:50.000 --> 00:08:54.000
+A parte de Listener do RabbitMQ.
+
+110
+00:08:54.000 --> 00:09:00.000
+E aí, na próxima aula, eu vou ensinar vocês a como fazer um teste deste Listener aqui do RabbitMQ.
+
+111
+00:09:00.000 --> 00:09:02.000
+Um teste bem bacana.
+
+112
+00:09:02.000 --> 00:09:14.000
+Um teste integrado pra garantir que a gente vai estar enviando corretamente e recebendo de maneira integrada.
+
+113
+00:09:14.000 --> 00:09:16.000
+NoSearchBeamDefinition.
+
+114
+00:09:16.000 --> 00:09:20.000
+UpdateMediaStatusUseCase.
+
+115
+00:09:20.000 --> 00:09:22.000
+Interessante.
+
+116
+00:09:22.000 --> 00:09:24.000
+Então, vamos aproveitar pra...
+
+117
+00:09:24.000 --> 00:09:26.000
+Na verdade, na próxima aula a gente faz isso.
+
+118
+00:09:26.000 --> 00:09:36.000
+A gente volta a fazer a configuração dos nossos queridos use cases de vídeo e de update.
+
+119
+00:09:36.000 --> 00:09:42.000
+Então, é isso. Vejo vocês na próxima aula.
+

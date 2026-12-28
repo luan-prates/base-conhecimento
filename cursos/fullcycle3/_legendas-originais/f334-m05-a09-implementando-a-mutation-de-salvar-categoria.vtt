@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:24.000
+Olá, sejam todos muito bem-vindos a mais uma aula. E na aula de hoje a gente vai fazer a Mutation, uma Mutation que na verdade acho que nem vai ser usada porque é uma Mutation manual e a gente vai fazer uma integração via Casca, mas de qualquer forma a gente vai fazer essa Mutation aqui agora.
+
+2
+00:00:24.000 --> 00:00:36.000
+Primeiro pra vocês aprenderem e segundo pra gente poder ver persistência e listagem via testes regressivos manuais lá na tela do GraphQL.
+
+3
+00:00:36.000 --> 00:00:42.000
+Acho que vai ser bem legal para o aprendizado e vai ser bem legal pra gente já ir testando manualmente partes do software.
+
+4
+00:00:42.000 --> 00:00:56.000
+E assim, no fim das contas esses tipos de Endpoints, esses tipos de Mutation, elas sempre também são muito válidas, principalmente pra você fazer o gerenciamento, a administração de um cara que às vezes replicou de forma errada.
+
+5
+00:00:56.000 --> 00:01:00.000
+Na vida real, em produção, sempre acontece. Esses Endpoints úteis assim são sempre bons.
+
+6
+00:01:00.000 --> 00:01:23.000
+Mas, chega de papo, vamos fazer aqui. Dessa vez a gente não vai começar fazendo os testes, porque eu quero criar com vocês a infraestrutura primeiro, pra vocês aprenderem e conseguirem visualizar melhor o que a gente está criando e depois como a gente vai cobrir esses caras com testes.
+
+7
+00:01:24.000 --> 00:01:31.000
+Então, vamos lá. O que a gente vai fazer? Primeiro de tudo a gente vai criar a Mutation.
+
+8
+00:01:31.000 --> 00:01:35.000
+Então tá vendo aqui que a gente definiu TypeQuery e definimos TypeMutation.
+
+9
+00:01:35.000 --> 00:01:40.000
+Agora a gente vai então estender a Mutation lá dentro de categoria.
+
+10
+00:01:40.000 --> 00:01:52.000
+Lembra que a gente estendeu TypeQuery? Agora a gente vai estender também ExtendTypeMutation.
+
+11
+00:01:52.000 --> 00:02:07.000
+Por que? Porque aqui dentro dessa Mutation a gente vai definir quais são os métodos que a gente quer expor pra mutar categorias.
+
+12
+00:02:07.000 --> 00:02:11.000
+E a gente vai expor o método SaveCategory.
+
+13
+00:02:11.000 --> 00:02:18.000
+Esse SaveCategory retorna um Category com exclamação, porque ele sempre vai retornar uma categoria.
+
+14
+00:02:18.000 --> 00:02:31.000
+E ele recebe um Input que é CategoryInput e esse Input é sempre presente.
+
+15
+00:02:31.000 --> 00:02:35.000
+É importante destacar isso.
+
+16
+00:02:36.000 --> 00:02:41.000
+E agora a gente vai definir um tipo, não é um Type, é um Input.
+
+17
+00:02:41.000 --> 00:02:47.000
+CategoryInput aqui pra gente. E a gente até pode colocar comentários.
+
+18
+00:02:47.000 --> 00:02:54.000
+Aqui a gente põe comentários com três aspas duplas.
+
+19
+00:02:55.000 --> 00:03:07.000
+Esse cara aqui, por exemplo, ele é a InputToPersist a Category.
+
+20
+00:03:07.000 --> 00:03:10.000
+E a gente até pode colocar comentário aqui também.
+
+21
+00:03:10.000 --> 00:03:24.000
+E a gente vai definir aqui dentro do nosso Input.
+
+22
+00:03:24.000 --> 00:03:28.000
+A gente vai definir basicamente tudo.
+
+23
+00:03:28.000 --> 00:03:32.000
+Então a gente vai definir um id.
+
+24
+00:03:32.000 --> 00:03:38.000
+A gente vai definir name como StringRequired com exclamação.
+
+25
+00:03:38.000 --> 00:03:45.000
+A gente vai definir description como String sem ser obrigatório.
+
+26
+00:03:45.000 --> 00:03:50.000
+A gente vai definir o createdAt como String.
+
+27
+00:03:50.000 --> 00:03:55.000
+A gente vai definir o updatedAt como String.
+
+28
+00:03:55.000 --> 00:03:59.000
+E a gente vai definir o deletedAt como String.
+
+29
+00:03:59.000 --> 00:04:04.000
+O createdAt e o updatedAt ele é obrigatório.
+
+30
+00:04:05.000 --> 00:04:10.000
+E a gente vai definir também o active que ele é um boolean.
+
+31
+00:04:10.000 --> 00:04:13.000
+E ele é obrigatório também.
+
+32
+00:04:13.000 --> 00:04:20.000
+Só o deletedAt que não é obrigatório e nem o description que também não são obrigatórios.
+
+33
+00:04:20.000 --> 00:04:25.000
+E reparem aqui uma coisa muito importante que eu não estou usando underline aqui.
+
+34
+00:04:25.000 --> 00:04:31.000
+Não estou usando o padrão snake, que é meu case.
+
+35
+00:04:31.000 --> 00:04:33.000
+Snake case, perdão.
+
+36
+00:04:33.000 --> 00:04:37.000
+A gente está usando camel case mesmo, que é minúscula seguido de maiúscula.
+
+37
+00:04:37.000 --> 00:04:41.000
+Porque isso aqui, esse cara precisa dar match.
+
+38
+00:04:41.000 --> 00:04:48.000
+Precisa ser igual ao atributo da classe, a propriedade da classe que a gente vai usar pra desserializar depois.
+
+39
+00:04:48.000 --> 00:04:50.000
+Vou mostrar pra vocês aqui agora.
+
+40
+00:04:50.000 --> 00:04:52.000
+Então o que a gente vai fazer?
+
+41
+00:04:52.000 --> 00:04:55.000
+A gente vai vir aqui dentro de Infrastructure, Category.
+
+42
+00:04:55.000 --> 00:04:58.000
+E por enquanto a gente tem um gateway em memória.
+
+43
+00:04:58.000 --> 00:05:04.000
+Então o que eu vou fazer aqui é dar um Alt Insert, Package e Models.
+
+44
+00:05:05.000 --> 00:05:10.000
+E a gente vai insertar aqui um CategoryDTO.
+
+45
+00:05:10.000 --> 00:05:20.000
+A gente vai usar esse conceito DTO mesmo pra depois a gente reaproveitar essa classe em outras ocasiões que mais pra frente vocês vão ver.
+
+46
+00:05:20.000 --> 00:05:21.000
+Então vamos lá.
+
+47
+00:05:21.000 --> 00:05:26.000
+JSON Proper ID, String ID.
+
+48
+00:05:27.000 --> 00:05:30.000
+Deixa eu duplicar isso aqui que a gente vai usar.
+
+49
+00:05:30.000 --> 00:05:38.000
+Name, String Name.
+
+50
+00:05:39.000 --> 00:05:44.000
+Description, String Description.
+
+51
+00:05:45.000 --> 00:05:53.000
+IsActive, Boolean, Active.
+
+52
+00:05:53.000 --> 00:06:00.000
+E reparem que pra declarar aqui o JSON Property, eu estou usando com Snake Case sim.
+
+53
+00:06:00.000 --> 00:06:02.000
+Aqui bem underline.
+
+54
+00:06:02.000 --> 00:06:12.000
+Porque quando eu for utilizar essa DTO como desserialização de JSON de uma API REST, ele vai ser Snake Case.
+
+55
+00:06:12.000 --> 00:06:19.000
+Para cá, pro GraphQL, ele não é.
+
+56
+00:06:19.000 --> 00:06:35.000
+CreatedAt, aí aqui a gente vai receber como Instant, CreatedAt, UpdatedAt, Instant, UpdatedAt.
+
+57
+00:06:35.000 --> 00:06:43.000
+E por último o DeletedAt, que também é um Instant, que ele é o DeletedAt.
+
+58
+00:06:43.000 --> 00:06:49.000
+E aí aqui a gente vai até construir uns métodos helpers.
+
+59
+00:06:50.000 --> 00:06:59.000
+Category, ToCategory, Return a New Category.
+
+60
+00:06:59.000 --> 00:07:17.000
+E a gente vai passar aqui, ID, Name, Description, Active, CreatedAt, UpdatedAt,
+
+61
+00:07:17.000 --> 00:07:21.000
+e o DeletedAt.
+
+62
+00:07:21.000 --> 00:07:23.000
+O que ele está reclamando aqui?
+
+63
+00:07:23.000 --> 00:07:29.000
+Ah tá, aqui ele tem o querido FactoryMethod.
+
+64
+00:07:29.000 --> 00:07:33.000
+.with, que foi de bola.
+
+65
+00:07:33.000 --> 00:07:36.000
+E a gente vai sobrescrever também o Active aqui.
+
+66
+00:07:36.000 --> 00:07:42.000
+Porque Active, diferente de Nulo, aí devolve o Active.
+
+67
+00:07:42.000 --> 00:07:45.000
+De dois pontos devolve True por padrão.
+
+68
+00:07:46.000 --> 00:07:53.000
+Beleza, já estamos aqui utilizando o Category.
+
+69
+00:07:53.000 --> 00:07:55.000
+Ok, então o que a gente vai fazer?
+
+70
+00:07:55.000 --> 00:07:59.000
+Agora a gente vai definir a nossa entrada.
+
+71
+00:07:59.000 --> 00:08:05.000
+Lá no, a nossa Mutation, aqui no Controller.
+
+72
+00:08:05.000 --> 00:08:14.000
+Aqui da última vez a gente declarou o QueryMapping, agora a gente vai declarar um MutationMapping.
+
+73
+00:08:14.000 --> 00:08:18.000
+Que devolve um Category, SaveCategory.
+
+74
+00:08:18.000 --> 00:08:24.000
+Lembrando que o nome do método precisa dar Match com o nome da Mutation.
+
+75
+00:08:24.000 --> 00:08:26.000
+Então, SaveCategory.
+
+76
+00:08:26.000 --> 00:08:34.000
+Se a gente for lá no esquema, ele estará como SaveCategory.
+
+77
+00:08:35.000 --> 00:08:46.000
+Aqui a gente vai receber um argument de FinalCategoryDTOInput.
+
+78
+00:08:46.000 --> 00:08:48.000
+Não tem problema, o nome seria diferente.
+
+79
+00:08:48.000 --> 00:08:53.000
+Aqui é CategoryDTO, aqui a gente declarou como CategoryInput.
+
+80
+00:08:53.000 --> 00:08:55.000
+Não tem problema.
+
+81
+00:08:55.000 --> 00:08:57.000
+E o que a gente vai fazer?
+
+82
+00:08:57.000 --> 00:09:02.000
+A gente vai precisar aqui do PrivateFinalSaveCategoryUseCase.
+
+83
+00:09:02.000 --> 00:09:07.000
+Vamos utilizar aqui o EdgeConstructorParameter.
+
+84
+00:09:07.000 --> 00:09:11.000
+A gente vai quebrar uma linha aqui, adicionar o Final.
+
+85
+00:09:11.000 --> 00:09:15.000
+E aqui embaixo, Objects.RequiresNoneNull.
+
+86
+00:09:15.000 --> 00:09:20.000
+E aqui basicamente é Input.ToCategory.
+
+87
+00:09:24.000 --> 00:09:30.000
+Home.FinalVar.Category.
+
+88
+00:09:30.000 --> 00:09:31.000
+Igual a esse cara.
+
+89
+00:09:31.000 --> 00:09:36.000
+A gente vai chamar de SaveUseCaseExecuteACategory.
+
+90
+00:09:36.000 --> 00:09:40.000
+E a gente vai retornar a nossa categoria.
+
+91
+00:09:42.000 --> 00:09:44.000
+Simples assim.
+
+92
+00:09:45.000 --> 00:09:46.000
+Fez sentido?
+
+93
+00:09:47.000 --> 00:09:48.000
+Simples assim.
+
+94
+00:09:52.000 --> 00:09:53.000
+Então é isso.
+
+95
+00:09:53.000 --> 00:09:55.000
+Vamos aqui revisar.
+
+96
+00:09:55.000 --> 00:09:57.000
+Declaramos o nosso ExtendedType.
+
+97
+00:09:57.000 --> 00:09:59.000
+E vamos fazer um teste.
+
+98
+00:09:59.000 --> 00:10:02.000
+A gente não vai construir o teste nessa aula, vamos construir na próxima.
+
+99
+00:10:02.000 --> 00:10:06.000
+Mas vamos só ver se a gente não quebrou nada.
+
+100
+00:10:06.000 --> 00:10:11.000
+Quer dizer, a gente quebrou porque agora tem uma dependência a mais que a gente precisa declarar aqui.
+
+101
+00:10:12.000 --> 00:10:14.000
+MockBean.
+
+102
+00:10:15.000 --> 00:10:18.000
+Mas vamos ver se essa classe continua executando.
+
+103
+00:10:18.000 --> 00:10:24.000
+Se a gente não esqueceu de nada aqui na declaração.
+
+104
+00:10:24.000 --> 00:10:28.000
+E não, declaramos tudo corretamente.
+
+105
+00:10:29.000 --> 00:10:31.000
+Então é isso.
+
+106
+00:10:31.000 --> 00:10:33.000
+Espero que vocês tenham gostado.
+
+107
+00:10:33.000 --> 00:10:35.000
+Vejo vocês na próxima aula.
+

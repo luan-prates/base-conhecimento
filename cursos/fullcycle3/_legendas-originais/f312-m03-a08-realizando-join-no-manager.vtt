@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.000
+Bom pessoal, no nosso vídeo anterior, o que a gente fez? A gente inicializou o modo SWARM aqui.
+
+2
+00:00:10.000 --> 00:00:19.000
+E outra coisa que a gente fez também, nós conseguimos pegar os dados do token do SWARM, token para o worker,
+
+3
+00:00:19.000 --> 00:00:23.000
+para que os nossos outros nodes consigam fazer o join.
+
+4
+00:00:23.000 --> 00:00:26.000
+Agora, o que a gente vai fazer no final das contas?
+
+5
+00:00:26.000 --> 00:00:34.000
+Vamos trabalhar da seguinte forma, nós vamos duplicar esse camarada e nós vamos criar um camarada aqui para o worker.
+
+6
+00:00:34.000 --> 00:00:42.000
+Então, esse comando foi realizado apenas no manager, esse comando aqui vai ser realizado apenas no worker.
+
+7
+00:00:42.000 --> 00:00:46.000
+Ou seja, esses workers a gente já sabe o que eles são.
+
+8
+00:00:46.000 --> 00:00:55.000
+No final das contas, a gente sabe que eles fazem parte do nosso grupo, do nosso inventário, que vai rodar nesses dois IPs.
+
+9
+00:00:55.000 --> 00:01:11.000
+Então, o que acontece? Nesse momento, eu vou ter que rodar mais um ansible-galax-docker-swarm-worker.
+
+10
+00:01:11.000 --> 00:01:14.000
+Aí eu tenho que dar um init, né?
+
+11
+00:01:14.000 --> 00:01:23.000
+Docker-swarm-worker, vou copiar aqui, vou chegar agora aqui e esse cara vai iniciar.
+
+12
+00:01:24.000 --> 00:01:31.000
+Tô feliz e contente e agora a gente vai para o cara mais tricky, o cara mais chatinho aqui que realmente a gente tem.
+
+13
+00:01:31.000 --> 00:01:35.000
+Opa, aí eu rodei ele fora da pasta. Maravilha, não tem erro.
+
+14
+00:01:35.000 --> 00:01:44.000
+Então, o que acontece? Esse cara aqui, ele tem as tasks dele e nessas tasks dele aqui,
+
+15
+00:01:46.000 --> 00:01:50.000
+pera um pouquinho, docker-swarm-manager, abriu errado, né?
+
+16
+00:01:50.000 --> 00:01:52.000
+Swarm-worker, esse cara aqui.
+
+17
+00:01:52.000 --> 00:02:01.000
+E nessas tasks aqui que a gente vai colocar, a gente vai fazer apenas uma task, que é fazer o cara dar o join no worker desse camarada, tá?
+
+18
+00:02:01.000 --> 00:02:02.000
+Essa que é a grande sacada.
+
+19
+00:02:02.000 --> 00:02:11.000
+O grande ponto é que pra gente fazer o docker dar o join, nós temos um pontinho muito importante mesmo.
+
+20
+00:02:11.000 --> 00:02:13.000
+E adivinha qual que é esse ponto?
+
+21
+00:02:13.000 --> 00:02:23.000
+A gente tem que saber conseguir pegar o token que esse cara aqui gerou, a gente tem que conseguir pegar o IP desse cara
+
+22
+00:02:23.000 --> 00:02:29.000
+e a gente tem que conseguir pegar o IP das nossas próprias máquinas para conseguir trabalhar.
+
+23
+00:02:29.000 --> 00:02:32.000
+Então, isso aqui que a gente tem que ficar ligado.
+
+24
+00:02:32.000 --> 00:02:42.000
+Então, vamos lá. Eu vou colocar name aqui, eu vou colocar join in a swarm cluster, legal?
+
+25
+00:02:42.000 --> 00:02:49.000
+Aqui eu vou colocar docker-swarm aqui pra mim e agora aqui eu vou dar um state e eu vou dar aqui um join.
+
+26
+00:02:49.000 --> 00:03:00.000
+E agora que ele vai ver, a gente tem o join, a gente precisa do advertiser-ddr, o que é o advertiser-ddr?
+
+27
+00:03:00.000 --> 00:03:06.000
+Na realidade, é a URL do nosso próprio node, tá?
+
+28
+00:03:06.000 --> 00:03:10.000
+É a nossa, a URL não, o IP do nosso próprio node.
+
+29
+00:03:10.000 --> 00:03:12.000
+Como que eu pego o IP do meu próprio node?
+
+30
+00:03:12.000 --> 00:03:25.000
+Na realidade, nesse caso, aqui é simples, que é o ansible-default-ip, aqui é o default-ip-address, ipv4-ip-address aqui, tá?
+
+31
+00:03:25.000 --> 00:03:32.000
+Então, esse aqui é o nosso primeiro cara, eu vou colocar isso aqui entre aspas e beleza.
+
+32
+00:03:32.000 --> 00:03:36.000
+Com isso, eu já tenho o IP, o meu IP.
+
+33
+00:03:36.000 --> 00:03:38.000
+Agora, o que que eu preciso também?
+
+34
+00:03:38.000 --> 00:03:40.000
+Eu preciso do token, tá?
+
+35
+00:03:40.000 --> 00:03:42.000
+Que eu vou precisar, que eu vou trabalhar.
+
+36
+00:03:42.000 --> 00:03:48.000
+Mas o token, eu peguei aqui, ó, join-token-worker.
+
+37
+00:03:48.000 --> 00:03:55.000
+Então, eu preciso acessar os dados dessa máquina, desse playbook, pra conseguir pegar as informações.
+
+38
+00:03:55.000 --> 00:03:57.000
+Como que eu consigo fazer isso?
+
+39
+00:03:57.000 --> 00:04:00.000
+Da seguinte forma, olha só que muito louco.
+
+40
+00:04:01.000 --> 00:04:03.000
+Existe um objeto aqui, tá?
+
+41
+00:04:03.000 --> 00:04:07.000
+Chamado host-vars, tá?
+
+42
+00:04:07.000 --> 00:04:09.000
+São as variáveis dos hosts.
+
+43
+00:04:09.000 --> 00:04:16.000
+E eu quero pegar esses host-vars, eu quero entrar aqui e pegar os meus grupos, legal?
+
+44
+00:04:16.000 --> 00:04:21.000
+Dentro dos meus grupos, eu sei que eu tenho máquina manager, né?
+
+45
+00:04:21.000 --> 00:04:23.000
+Ou seja, olha só que interessante.
+
+46
+00:04:23.000 --> 00:04:29.000
+Se eu chegar aqui, eu não tenho meu manager, então eu tô querendo chegar e chegar no IP desse cara.
+
+47
+00:04:29.000 --> 00:04:33.000
+Eu quero chegar nessa máquina aqui pra eu pegar a informação dela, tá?
+
+48
+00:04:33.000 --> 00:04:36.000
+Então, eu tenho o grupo manager.
+
+49
+00:04:36.000 --> 00:04:41.000
+Mas, eu quero pegar aqui, eu posso ter diversas máquinas manager, certo?
+
+50
+00:04:41.000 --> 00:04:46.000
+Então, eu vou falar que eu quero a primeira, ou seja, eu quero a máquina 0 aqui pra mim.
+
+51
+00:04:46.000 --> 00:04:49.000
+E agora que eu tenho a máquina 0 que eu quero pegar,
+
+52
+00:04:49.000 --> 00:04:56.000
+eu vou colocar aqui, dessa máquina 0, eu quero o join-token.
+
+53
+00:05:00.000 --> 00:05:02.000
+Worker, legal?
+
+54
+00:05:02.000 --> 00:05:04.000
+Da onde que vem esse join-token worker?
+
+55
+00:05:04.000 --> 00:05:06.000
+Daqui, ó. Foi da onde que eu gravei, ó.
+
+56
+00:05:06.000 --> 00:05:09.000
+Join-token worker, tá?
+
+57
+00:05:09.000 --> 00:05:12.000
+Join-token worker, que é esse aqui.
+
+58
+00:05:12.000 --> 00:05:18.000
+Então, eu acessei aquela máquina 0 e peguei o worker, o join-token que ela veio.
+
+59
+00:05:18.000 --> 00:05:24.000
+Mas fora isso, eu também preciso pegar o IP dessa máquina,
+
+60
+00:05:24.000 --> 00:05:28.000
+porque ele vai dar um join no IP, tá?
+
+61
+00:05:28.000 --> 00:05:30.000
+Passando aquele token.
+
+62
+00:05:30.000 --> 00:05:33.000
+Então, eu preciso também pegar o IP dessa máquina aqui.
+
+63
+00:05:33.000 --> 00:05:34.000
+Como é que eu pego?
+
+64
+00:05:34.000 --> 00:05:38.000
+Na realidade, é bem parecido com o que a gente acabou de fazer, tá?
+
+65
+00:05:38.000 --> 00:05:42.000
+Eu vou colocar aqui o meu remote, ADDR, tá?
+
+66
+00:05:42.000 --> 00:05:45.000
+E aqui, eu vou fazer o seguinte.
+
+67
+00:05:45.000 --> 00:05:49.000
+Eu vou, basicamente, copiar essa parte inteira primeira,
+
+68
+00:05:49.000 --> 00:05:53.000
+que são os meus hostivais, até eu chegar na máquina, legal?
+
+69
+00:05:53.000 --> 00:05:56.000
+E agora, eu vou pegar o quê?
+
+70
+00:05:56.000 --> 00:06:02.000
+O Ansible default IP v4, legal?
+
+71
+00:06:02.000 --> 00:06:04.000
+Que tava aqui, ó.
+
+72
+00:06:04.000 --> 00:06:10.000
+Ansible IP v4, address, legal?
+
+73
+00:06:10.000 --> 00:06:15.000
+Então, com isso aqui, eu consigo pegar o IP da máquina de destino,
+
+74
+00:06:15.000 --> 00:06:21.000
+o IP da minha máquina e o token da máquina que foi gerada pra mim, né?
+
+75
+00:06:21.000 --> 00:06:23.000
+Que é aquela máquina do cluster, legal?
+
+76
+00:06:23.000 --> 00:06:26.000
+Então, esse aqui é o nosso maior ponto
+
+77
+00:06:26.000 --> 00:06:29.000
+quando a gente está trabalhando aqui com Ansible, tá?
+
+78
+00:06:29.000 --> 00:06:33.000
+A gente consegue ter variáveis pra gente conseguir trabalhar.
+
+79
+00:06:33.000 --> 00:06:38.000
+Porém, a gente tem uma pegadinha aqui, galera.
+
+80
+00:06:38.000 --> 00:06:42.000
+Quando a gente vai dar join em um cluster, ele vai dar join,
+
+81
+00:06:42.000 --> 00:06:49.000
+e no caso do Ansible, ele dá um join usando a porta 2377, tá?
+
+82
+00:06:49.000 --> 00:06:53.000
+Mas, olha só que interessante.
+
+83
+00:06:53.000 --> 00:07:00.000
+Se eu chegar aqui e for em security, em qualquer uma das minhas máquinas,
+
+84
+00:07:00.000 --> 00:07:04.000
+você vai ver aqui que o meu security group que a gente gerou,
+
+85
+00:07:04.000 --> 00:07:11.000
+ele tá dando permissão de inbound somente na porta 22, na porta 22.
+
+86
+00:07:11.000 --> 00:07:17.000
+E se eu quiser rodar esse comando agora, a gente não vai conseguir se conectar, legal?
+
+87
+00:07:17.000 --> 00:07:22.000
+Então, o que eu vou fazer aqui nesse camarada, aqui nesse nosso caso?
+
+88
+00:07:22.000 --> 00:07:27.000
+Eu vou adicionar, tá? Essas nossas regras.
+
+89
+00:07:27.000 --> 00:07:31.000
+E eu vou fazer a regra mais linda do mundo aqui pra vocês, tá?
+
+90
+00:07:31.000 --> 00:07:37.000
+A regra mais básica do mundo é all aqui pra mim.
+
+91
+00:07:37.000 --> 00:07:39.000
+All traffic, legal?
+
+92
+00:07:39.000 --> 00:07:43.000
+Com a all traffic, o que eu estou dizendo no final das contas?
+
+93
+00:07:43.000 --> 00:07:48.000
+Qualquer máquina, em qualquer porta, pode bater nessa minha máquina, legal?
+
+94
+00:07:48.000 --> 00:07:55.000
+Então agora, as portas estão abertas e escancaradas pra que eu consiga trabalhar
+
+95
+00:07:55.000 --> 00:08:02.000
+e agora eu consigo chegar nessas máquinas e eu vou ter permissão pra bater nelas, legal?
+
+96
+00:08:02.000 --> 00:08:07.000
+Agora que eu tenho essa permissão, inclusive aqui, tá?
+
+97
+00:08:07.000 --> 00:08:09.000
+O que nós vamos fazer?
+
+98
+00:08:09.000 --> 00:08:11.000
+Nós vamos chegar aqui.
+
+99
+00:08:13.000 --> 00:08:16.000
+Nós vamos nesse nosso main.
+
+100
+00:08:16.000 --> 00:08:22.000
+Ele tá com o worker, ele tá com o docker swarm worker, docker swarm manager.
+
+101
+00:08:22.000 --> 00:08:24.000
+Então agora chegou a hora da verdade.
+
+102
+00:08:24.000 --> 00:08:29.000
+Eu vou dar um ansible playbook.
+
+103
+00:08:29.000 --> 00:08:33.000
+Bora rodar esse camarada, ele não achou o meu...
+
+104
+00:08:34.000 --> 00:08:37.000
+Ah, roles.
+
+105
+00:08:40.000 --> 00:08:42.000
+Agora vai.
+
+106
+00:08:42.000 --> 00:08:44.000
+Vamos botar esse camarada pra rodar.
+
+107
+00:08:44.000 --> 00:08:48.000
+Então ele vai passar primeiro na primeira máquina que a gente já tinha dado init.
+
+108
+00:08:48.000 --> 00:08:50.000
+Até então aí não é segredo.
+
+109
+00:08:50.000 --> 00:08:54.000
+E agora ele vai dar um join cluster aqui pra mim, tá?
+
+110
+00:08:54.000 --> 00:08:57.000
+O primeiro que ele funcionou um e não funcionou o outro.
+
+111
+00:08:57.000 --> 00:08:59.000
+E eu acho que eu sei o que que é, tá galera?
+
+112
+00:08:59.000 --> 00:09:01.000
+É falha minha.
+
+113
+00:09:01.000 --> 00:09:05.000
+Essa máquina aqui eu tinha testado antes de a gente tentar dar um join.
+
+114
+00:09:05.000 --> 00:09:07.000
+E daí eu lembrei do problema da port.
+
+115
+00:09:07.000 --> 00:09:08.000
+Então o que que eu vou ter que fazer?
+
+116
+00:09:08.000 --> 00:09:11.000
+Eu vou entrar nessa máquina aqui rapidamente.
+
+117
+00:09:11.000 --> 00:09:13.000
+SH.
+
+118
+00:09:14.000 --> 00:09:16.000
+E eu vou fazer...
+
+119
+00:09:16.000 --> 00:09:20.000
+Dar um cluster leave aqui pra gente, tá?
+
+120
+00:09:20.000 --> 00:09:22.000
+Bom que você já vai aprendendo.
+
+121
+00:09:22.000 --> 00:09:26.000
+Docker swarm leave.
+
+122
+00:09:26.000 --> 00:09:28.000
+Pronto, saiu do cluster.
+
+123
+00:09:28.000 --> 00:09:31.000
+Vamos rodar novamente que agora vai funcionar, tá?
+
+124
+00:09:33.000 --> 00:09:35.000
+Uma máquina já entrou no cluster, né?
+
+125
+00:09:35.000 --> 00:09:38.000
+A outra máquina agora vai poder entrar.
+
+126
+00:09:38.000 --> 00:09:39.000
+Vamos ver.
+
+127
+00:09:39.000 --> 00:09:40.000
+Ó, uma entrou agora.
+
+128
+00:09:40.000 --> 00:09:43.000
+Então aquela hora essa tinha entrado, agora essa aqui entrou.
+
+129
+00:09:43.000 --> 00:09:49.000
+Porque eu tinha esquecido de sair de um cluster que eu tinha entrado pra fazer testes antes de gravar esse vídeo.
+
+130
+00:09:49.000 --> 00:09:50.000
+Beleza?
+
+131
+00:09:50.000 --> 00:09:55.000
+Agora como que eu sei, tenho certeza que realmente eu dei um join?
+
+132
+00:09:55.000 --> 00:09:57.000
+Eu vou fazer o seguinte.
+
+133
+00:09:57.000 --> 00:10:01.000
+Eu vou nessa máquina aqui Ubuntu.
+
+134
+00:10:02.000 --> 00:10:03.000
+Legal?
+
+135
+00:10:03.000 --> 00:10:06.000
+Que é a minha máquina manager, se eu não me engano.
+
+136
+00:10:08.000 --> 00:10:12.000
+E eu vou dar um docker node ls.
+
+137
+00:10:13.000 --> 00:10:15.000
+Ah não, essa não é um manager.
+
+138
+00:10:15.000 --> 00:10:20.000
+Ó, eu não consigo dar um ls numa máquina que não seja um manager.
+
+139
+00:10:20.000 --> 00:10:25.000
+Somente o manager, ele tem a capacidade no docker swarm de listar os nodes.
+
+140
+00:10:25.000 --> 00:10:28.000
+Então eu vou fazer o seguinte, eu vou sair dessa máquina.
+
+141
+00:10:29.000 --> 00:10:32.000
+E vou entrar na minha máquina que é o meu manager.
+
+142
+00:10:32.000 --> 00:10:34.000
+Como que eu sei a máquina que é o meu manager?
+
+143
+00:10:34.000 --> 00:10:37.000
+Eu pego o ip daqui ó, manager, é o final 203.
+
+144
+00:10:38.000 --> 00:10:39.000
+Então eu vou entrar aqui.
+
+145
+00:10:41.000 --> 00:10:42.000
+Loguei na máquina.
+
+146
+00:10:43.000 --> 00:10:46.000
+Docker node ls.
+
+147
+00:10:47.000 --> 00:10:49.000
+Ah, sudo su.
+
+148
+00:10:50.000 --> 00:10:52.000
+Docker node ls.
+
+149
+00:10:53.000 --> 00:10:56.000
+E agora sim galera, olha só que maravilha.
+
+150
+00:10:58.000 --> 00:11:03.000
+Eu tenho as minhas três máquinas dentro do meu docker swarm.
+
+151
+00:11:04.000 --> 00:11:05.000
+Legal?
+
+152
+00:11:05.000 --> 00:11:07.000
+Estou muito feliz, estou muito contente.
+
+153
+00:11:07.000 --> 00:11:12.000
+Porque a gente acabou de criar um cluster swarm.
+
+154
+00:11:13.000 --> 00:11:20.000
+E a partir de agora a gente pode começar a fazer deploys de stacks.
+
+155
+00:11:20.000 --> 00:11:25.000
+Ou seja, de serviços que a gente pode colocar para rodar aqui nessas máquinas.
+
+156
+00:11:25.000 --> 00:11:26.000
+Maravilha?
+
+157
+00:11:26.000 --> 00:11:29.000
+Isso a gente vai vendo nos nossos próximos vídeos.
+

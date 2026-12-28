@@ -1,0 +1,394 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.760
+Olá pessoal, tudo bem? Nesse capítulo agora a gente vai começar a colocar a
+
+2
+00:00:05.760 --> 00:00:11.120
+mão na massa para que a gente possa entender esse processo que nós fizemos
+
+3
+00:00:11.120 --> 00:00:17.720
+aí, basicamente utilizando o terminal, mas conseguindo implementar com uma
+
+4
+00:00:17.720 --> 00:00:23.440
+linguagem de programação. Bacana? Então isso aqui, nesse momento, é importante para
+
+5
+00:00:23.440 --> 00:00:28.720
+que você consiga entender a dinâmica de envio de mensagens e a dinâmica também
+
+6
+00:00:28.720 --> 00:00:35.120
+de consumo de mensagens. Agora, uma das coisas que eu queria que
+
+7
+00:00:35.120 --> 00:00:40.400
+ficasse claro nesse momento é que eu acho que mais importante do que
+
+8
+00:00:40.400 --> 00:00:44.320
+necessariamente a gente conseguir publicar ou ler uma mensagem é a gente
+
+9
+00:00:44.320 --> 00:00:49.360
+entender alguns conceitos que estão por trás e também alguns pontos que eu já
+
+10
+00:00:49.360 --> 00:00:55.360
+falei para vocês durante a parte mais teórica aqui desse módulo, que no final
+
+11
+00:00:55.360 --> 00:01:01.560
+das contas vai fazer grande diferença quando a gente coloca em prática.
+
+12
+00:01:01.560 --> 00:01:07.080
+Eu acho que o grande diferencial de um desenvolvedor que está trabalhando com
+
+13
+00:01:07.080 --> 00:01:14.120
+Kafka e entende esses conceitos do Kafka é exatamente detalhes, como por
+
+14
+00:01:14.120 --> 00:01:21.960
+exemplo o formato de acknowledge das mensagens, nomeação de grupos e
+
+15
+00:01:21.960 --> 00:01:27.360
+entender alguns parâmetros que lá na ponta vai fazer bastante diferença.
+
+16
+00:01:27.360 --> 00:01:30.720
+Então acho que esse aqui é o grande ponto que eu quero levar em
+
+17
+00:01:30.720 --> 00:01:35.360
+consideração agora com você. Maravilha? Então o que eu quero fazer aqui, já nesse
+
+18
+00:01:35.360 --> 00:01:40.000
+primeiro vídeo, é te mostrar como que as coisas estão organizadas.
+
+19
+00:01:40.000 --> 00:01:45.600
+Então acontece o seguinte, eu tenho aqui um docker file e a gente vai fazer essa
+
+20
+00:01:45.600 --> 00:01:49.880
+implementação em Go. Você pode utilizar a linguagem de
+
+21
+00:01:49.880 --> 00:01:53.560
+programação que você quiser. Todos os anos isso aqui em Go, poderia ser
+
+22
+00:01:53.560 --> 00:01:58.240
+qualquer outra linguagem. Eu já vou te mostrar o porquê. Você vai ver que a
+
+23
+00:01:58.240 --> 00:02:05.160
+gente está trabalhando aqui com Go 1.16, a gente setou aqui caminhos internos, mas
+
+24
+00:02:05.160 --> 00:02:11.000
+eu acho que o mais importante aqui nesse momento é que a gente vai instalar
+
+25
+00:02:11.000 --> 00:02:19.480
+essa lib aqui, librd Kafka. Essa biblioteca é a que vai fazer toda a
+
+26
+00:02:19.480 --> 00:02:25.280
+diferença para que a gente possa fazer a comunicação com o Kafka de forma
+
+27
+00:02:25.280 --> 00:02:30.920
+geral. Então presta bem atenção no próximo vídeo, porque a gente vai
+
+28
+00:02:30.920 --> 00:02:36.080
+começar a subir esses sistemas e você vai perceber que essa lib é a que vai
+
+29
+00:02:36.080 --> 00:02:41.080
+fazer a diferença para a gente falar com o Kafka. Wesley, mas por que é essa lib que
+
+30
+00:02:41.080 --> 00:02:47.360
+faz a diferença? Por conta disso aqui. Aqui é um dos endereços aqui da librd
+
+31
+00:02:47.360 --> 00:02:56.480
+Kafka e você vai perceber que a implementação disso aqui foi em C e C++.
+
+32
+00:02:56.480 --> 00:03:02.520
+Agora, por que uma lib em C vai fazer diferença num programa em Go e etc?
+
+33
+00:03:02.520 --> 00:03:08.600
+Porque o que acontece? O Kafka foi feito em Java, mas como que eu faço para
+
+34
+00:03:08.600 --> 00:03:13.360
+fazer usar o Kafka em Go? Como que eu faço para mexer com o Kafka
+
+35
+00:03:13.360 --> 00:03:16.920
+utilizando Node.js ou qualquer coisa desse tipo?
+
+36
+00:03:16.920 --> 00:03:23.360
+Então os caras fizeram uma lib em C e C++ e você vai perceber que ele tem
+
+37
+00:03:23.360 --> 00:03:27.520
+aqui o binding de linguagens. Deixa eu voltar aqui para mostrar para vocês, vou
+
+38
+00:03:27.520 --> 00:03:31.200
+aumentar o zoom aqui para o que você consiga ver.
+
+39
+00:03:31.200 --> 00:03:36.720
+Então o que acontece? Uma vez que eu tenho essa lib em C e C++, você vai
+
+40
+00:03:36.720 --> 00:03:45.120
+perceber que essas linguagens de programação utilizam essa lib para que
+
+41
+00:03:45.120 --> 00:03:49.680
+você consiga utilizar o Kafka. Então, por exemplo, quando a gente vai
+
+42
+00:03:49.680 --> 00:03:55.200
+trabalhar com o Go, quando a gente vai trabalhar com PHP, com Node.js, você vai
+
+43
+00:03:55.200 --> 00:04:00.880
+perceber o seguinte, ele instala a librd Kafka no seu SO, no seu sistema
+
+44
+00:04:00.880 --> 00:04:06.160
+operacional e daí o que você tem? Você tem uma interface implementada nessa
+
+45
+00:04:06.160 --> 00:04:10.720
+linguagem que fala com essa biblioteca aí feita em C++.
+
+46
+00:04:10.720 --> 00:04:16.120
+Então, basicamente, você faz uma biblioteca e essa biblioteca consegue
+
+47
+00:04:16.120 --> 00:04:19.680
+atender diversas linguagens de uma forma bem rápida,
+
+48
+00:04:19.680 --> 00:04:23.400
+inclusive. Então eu acho que esse é o grande ponto.
+
+49
+00:04:23.400 --> 00:04:27.400
+Então se você for trabalhar em Go, você vai perceber que a gente vai utilizar, por
+
+50
+00:04:27.400 --> 00:04:32.120
+exemplo, o confluente Kafka Go, mas por baixo dos panos,
+
+51
+00:04:32.120 --> 00:04:39.680
+essa implementação apenas utiliza uma interface que vai falar com a librd
+
+52
+00:04:39.680 --> 00:04:45.560
+Kafka por baixo dos panos. Mesma coisa com PHP, com C Sharp, com Ruby, com Python,
+
+53
+00:04:45.560 --> 00:04:52.200
+com Node, com Erlang. Então tem diversas implementações aqui que você vai
+
+54
+00:04:52.200 --> 00:04:57.560
+perceber que ela trabalha. Então, somente para ficar claro, se você não tiver essa
+
+55
+00:04:57.600 --> 00:05:02.840
+librd Kafka instalada, não adianta você pegar a sua linguagem preferida,
+
+56
+00:05:02.840 --> 00:05:07.080
+instalar a biblioteca que vai trabalhar com Kafka, que não vai funcionar. Você
+
+57
+00:05:07.080 --> 00:05:12.640
+precisa ter por baixo dos panos a librd Kafka. E é por conta disso que a gente
+
+58
+00:05:12.640 --> 00:05:19.480
+está instalando ela aqui. Maravilha? Um outro ponto importante, agora aqui, é que
+
+59
+00:05:19.480 --> 00:05:28.120
+eu estou subindo uma app, que é essa utilizando Go. Então eu vou colocando
+
+60
+00:05:28.120 --> 00:05:32.480
+aqui o nome do meu container chamado de Go Kafka e o volume que eu estou
+
+61
+00:05:32.480 --> 00:05:36.520
+compartilhando. Wesley, o que é esse extra host?
+
+62
+00:05:36.520 --> 00:05:41.560
+Vamos lá, deixa eu te explicar rapidamente. Esse extra host, ele basicamente faz com
+
+63
+00:05:41.560 --> 00:05:47.080
+que você consiga se comunicar com qualquer container que esteja ali na
+
+64
+00:05:47.120 --> 00:05:51.400
+rede do Docker, desde que ele esteja aqui com o extra host. Então eu não preciso
+
+65
+00:05:51.400 --> 00:05:54.960
+ficar criando multi-network. É simplesmente isso aqui para simplificar.
+
+66
+00:05:54.960 --> 00:06:00.480
+Lembrando que você, para nesse caso, você tem que ter lá no seu extra host o
+
+67
+00:06:00.480 --> 00:06:06.040
+docker.internal.host. Deixa eu mostrar aqui pra você. Se eu der um cat
+
+68
+00:06:06.040 --> 00:06:13.360
+barra etc barra host, na minha máquina, você vai ver que em algum lugar aqui eu
+
+69
+00:06:13.360 --> 00:06:19.240
+tenho o kubernetes.docker.internal e docker.host.internal. Isso significa que
+
+70
+00:06:19.240 --> 00:06:24.680
+toda vez que eu acessar esse endereço, ele vai apontar para a minha própria
+
+71
+00:06:24.680 --> 00:06:28.920
+máquina. E isso aí que vai fazer o grande ponto. Se você está utilizando o
+
+72
+00:06:28.920 --> 00:06:36.840
+Windows, o extra host vai estar em Windows, a system32, drivers etc
+
+73
+00:06:36.840 --> 00:06:41.280
+barra host. De uma forma ou de outra, normalmente quando você instala o
+
+74
+00:06:41.280 --> 00:06:45.680
+docker, ele já faz essa configuração automática aí pra você.
+
+75
+00:06:45.680 --> 00:06:51.320
+Legal? Então com isso, nesse momento, o que me resta fazer é eu tenho o app, eu
+
+76
+00:06:51.320 --> 00:06:55.480
+tenho o zookeeper e eu tenho o Kafka aqui subindo já com as configurações que a
+
+77
+00:06:55.480 --> 00:07:02.000
+gente está precisando. Então eu vou dar um docker compose app-d, ele vai subir
+
+78
+00:07:02.000 --> 00:07:06.080
+aqui pra mim o Kafka.
+
+79
+00:07:06.080 --> 00:07:16.000
+Vamos aguentar, segurar um pouquinho e daqui a pouco esse cara já está no ar.
+
+80
+00:07:16.000 --> 00:07:21.560
+Outra coisa que você deve estar pensando é, Wesley, mas se o docker já cria rede
+
+81
+00:07:21.560 --> 00:07:24.880
+por padrão quando está com docker compose, porque que você está usando um
+
+82
+00:07:24.880 --> 00:07:30.000
+extra host aqui? Normalmente a gente utiliza esse cara também, imagina que eu
+
+83
+00:07:30.000 --> 00:07:34.960
+tenho uma outra aplicação que está com outro docker compose e que vai usar o
+
+84
+00:07:34.960 --> 00:07:39.640
+Kafka. Imagina que eu tenho uma outra aplicação que tem um docker compose e que também vai usar o Kafka.
+
+85
+00:07:39.640 --> 00:07:44.160
+Então com isso fica mais fácil a gente fazer, não é algo obrigatório, você pode
+
+86
+00:07:44.160 --> 00:07:48.840
+trabalhar ou tirar isso tanto dentro do mesmo docker compose, essa parada em tese
+
+87
+00:07:48.840 --> 00:07:53.200
+aqui tem que funcionar com você e você também já tem as configurações
+
+88
+00:07:53.200 --> 00:07:58.320
+do outro docker compose apenas com o Kafka que você também pode utilizar.
+
+89
+00:07:58.320 --> 00:08:03.000
+Maravilha? Então agora, o que eu vou fazer aqui?
+
+90
+00:08:03.000 --> 00:08:10.320
+Eu vou dar um docker compose ps, vou ver se está tudo de pé e aqui o mais
+
+91
+00:08:10.320 --> 00:08:15.000
+interessante é que eu vou dar um docker log para ver se o meu Kafka está tudo ok
+
+92
+00:08:15.000 --> 00:08:20.000
+também com ele. Vou dar um enter aqui e você vai ver aqui que
+
+93
+00:08:20.000 --> 00:08:24.760
+aparentemente está tudo em ordem, então ele conseguiu fazer a comunicação, falou
+
+94
+00:08:24.760 --> 00:08:30.280
+com o Confluent, aqui com o Control Center, então ok, está rodando a nossa parada,
+
+95
+00:08:30.280 --> 00:08:34.040
+o nosso Kafka está no ar e no nosso próximo vídeo a gente vai começar a
+
+96
+00:08:34.040 --> 00:08:38.280
+utilizar algumas implementações aí pra gente fazer todos os testes que a gente
+
+97
+00:08:38.280 --> 00:08:42.200
+estava querendo. Maravilha? Um grande abraço a você, tudo de bom e até o nosso
+
+98
+00:08:42.200 --> 00:08:44.880
+próximo vídeo.
+

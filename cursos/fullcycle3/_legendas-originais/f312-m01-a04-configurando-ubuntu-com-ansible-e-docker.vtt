@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.080
+Olá pessoal, tudo bem? No vídeo anterior eu falei pra você que a gente ia montar uma
+
+2
+00:00:06.080 --> 00:00:11.600
+máquina pra essa máquina poder rodar como um controller, um controlador, pra
+
+3
+00:00:11.600 --> 00:00:17.080
+fazer as chamadas pro Ansible fazer as chamadas todas pra fazer os nossos
+
+4
+00:00:17.080 --> 00:00:23.600
+processos de otimização, de configuração. O grande ponto é que eu não quero que
+
+5
+00:00:23.600 --> 00:00:30.040
+você gaste, nesse momento, o seu free tier ali da Amazon, do Google, da Azure, da
+
+6
+00:00:30.040 --> 00:00:34.440
+Digital Ocean. Então o que a gente vai fazer? A gente vai trabalhar com o Docker.
+
+7
+00:00:34.440 --> 00:00:38.560
+É isso mesmo, cada máquina nossa vai ser um container e a gente vai fazer o
+
+8
+00:00:38.560 --> 00:00:43.280
+Ansible trabalhar aí nesses pontos com a gente. Show de bola?
+
+9
+00:00:43.280 --> 00:00:47.400
+Então vamos nessa, porque a gente tem bastante coisa aqui pra configurar pra
+
+10
+00:00:47.400 --> 00:00:51.800
+deixar as nossas máquinas zeradinhas. Vamos lá então, meu povo.
+
+11
+00:00:51.800 --> 00:00:56.840
+Seguinte, estou aqui no meu Visual Studio Code, eu vou criar um arquivo chamado de
+
+12
+00:00:56.840 --> 00:01:01.600
+Dockerfile, porque a gente vai precisar fazer algumas configurações. E eu já
+
+13
+00:01:01.600 --> 00:01:05.960
+tenho esse Dockerfile pronto, galera, que eu não quero que vocês percam tempo, mas
+
+14
+00:01:05.960 --> 00:01:10.480
+eu vou explicar o que a gente tem nesse Dockerfile. Esse Dockerfile, eu tô
+
+15
+00:01:10.480 --> 00:01:15.200
+pedindo pra ele dar um apt-get update e eu tô pedindo pra ele instalar o Vim, o SSH,
+
+16
+00:01:15.200 --> 00:01:20.120
+que a gente vai precisar, o Ansible precisa logar o SSH, e o Ansible em si.
+
+17
+00:01:20.120 --> 00:01:26.680
+Legal? Outra coisa que eu tô fazendo é mudando o root password pra fullcycle.
+
+18
+00:01:26.680 --> 00:01:31.520
+E aqui eu tô fazendo a permissão, eu tô dando permissão pra ele de login.
+
+19
+00:01:31.520 --> 00:01:39.160
+Então existe um arquivo chamado etc, ssh, sshd config, que tem uma chavinha aqui
+
+20
+00:01:39.160 --> 00:01:44.040
+antes, um hashtag, um sustenido do PermitLogin. O que eu tô fazendo? Eu tô
+
+21
+00:01:44.040 --> 00:01:49.080
+removendo esse sustenido pra ele permitir eu fazer login remoto como root.
+
+22
+00:01:49.080 --> 00:01:54.440
+Tô habilitando a porta 22 e tô ativando também a autenticação
+
+23
+00:01:54.440 --> 00:02:00.120
+utilizando o public key e também utilizando o password authentication.
+
+24
+00:02:00.120 --> 00:02:04.640
+Então é pra isso que eu criei esse nosso Dockerfile, pra isso que esse cara existe.
+
+25
+00:02:04.640 --> 00:02:09.280
+Legal? Então vamos botar esses caras aqui pra rolar, galera.
+
+26
+00:02:09.280 --> 00:02:17.720
+Seguinte, eu vou criar um arquivo aqui chamado de docker-compose.yml.
+
+27
+00:02:18.200 --> 00:02:22.440
+Olha que maravilha. E nesse docker-compose.yml eu vou colocar aqui
+
+28
+00:02:22.440 --> 00:02:28.960
+version 3, vou colocar aqui services e no primeiro services o nosso nome do
+
+29
+00:02:28.960 --> 00:02:32.960
+nosso serviço, no final das contas, adivinha qual que vai ser?
+
+30
+00:02:32.960 --> 00:02:38.960
+Eu vou chamar ele de control, pra gente saber que esse cara aqui é o
+
+31
+00:02:38.960 --> 00:02:46.240
+responsável pra gente trabalhar. E aqui eu vou colocar build 2.0, pra ele
+
+32
+00:02:46.240 --> 00:02:51.000
+utilizar o nosso Dockerfile, eu vou colocar aqui container, underline, name,
+
+33
+00:02:51.000 --> 00:02:57.520
+eu vou chamar de control, vou falar também pra ele usar um command, que vai ser o
+
+34
+00:02:57.520 --> 00:03:08.360
+seguinte, tail-fdev-null, show de bola, vou pedir pro hostname se chamar
+
+35
+00:03:08.360 --> 00:03:16.200
+control também, vou pedir pra ele compartilhar o meu volume, volumes, e aí
+
+36
+00:03:16.200 --> 00:03:21.400
+eu vou pedir o seguinte, eu vou pedir pra ele pegar o ponto e
+
+37
+00:03:21.400 --> 00:03:27.160
+compartilhar pra mim, barra root, barra ansible. Então basicamente é isso
+
+38
+00:03:27.160 --> 00:03:31.240
+que a gente vai fazer, galera. Nós vamos botar tudo isso aqui pra rodar,
+
+39
+00:03:31.240 --> 00:03:35.760
+vamos ver se esse cara vai funcionar. Então vou dar um docker-compose, app-d,
+
+40
+00:03:35.760 --> 00:03:43.200
+e vamos ver se esse cara sobe, e tem algum erro aqui. Services, ah,
+
+41
+00:03:43.200 --> 00:03:49.200
+tô viajando, né? Dez anos com o docker, pô, e ainda fica cometendo esses erros?
+
+42
+00:03:49.200 --> 00:03:57.720
+Então vamos lá, docker-compose, app-d, deixa ele criar aqui o nosso camarada.
+
+43
+00:03:57.720 --> 00:04:00.520
+Vamos lá.
+
+44
+00:04:01.520 --> 00:04:09.640
+Show de bola. Criou aqui, e agora eu vou dar um docker exec-it,
+
+45
+00:04:09.640 --> 00:04:16.640
+control-bash, e agora aqui eu tenho o meu cara todo bonitão.
+
+46
+00:04:16.640 --> 00:04:21.560
+Então se eu digitar ansible-version, ele vai trazer o ansible aqui pra mim,
+
+47
+00:04:21.560 --> 00:04:28.160
+show de bola, e agora o que eu vou querer, no final das contas, vai ser o
+
+48
+00:04:28.160 --> 00:04:33.920
+seguinte, tudo que eu rodar aqui utilizando o ansible é pra funcionar.
+
+49
+00:04:33.920 --> 00:04:40.040
+Então se eu chegar aqui, barra-root, barra-ansible, a gente tem aquele hosts,
+
+50
+00:04:40.040 --> 00:04:46.560
+aquele local-host que a gente colocou, então se eu dar um ansible-i, hosts-all,
+
+51
+00:04:46.560 --> 00:04:51.000
+menos mping, ele tem que pingar ele mesmo aqui pra gente.
+
+52
+00:04:51.000 --> 00:04:56.800
+Legal? Então tá funcionando o ansible na nossa máquina, nesse momento, ou seja,
+
+53
+00:04:56.800 --> 00:05:02.160
+na máquina que a gente vai rodar como control. No nosso próximo vídeo, o que
+
+54
+00:05:02.160 --> 00:05:07.160
+que a gente vai ter que fazer? Nós vamos criar uma segunda máquina, que vai ser um
+
+55
+00:05:07.160 --> 00:05:12.040
+node, a gente vai chamar de node1, por exemplo, e aí a gente tem que fazer essa
+
+56
+00:05:12.040 --> 00:05:16.880
+máquina poder logar na outra via SSH, para que tudo funcione bonitinho.
+
+57
+00:05:16.880 --> 00:05:22.280
+Então vamos nessa, vamos lá configurar a nossa próxima máquina.
+

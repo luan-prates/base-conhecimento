@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:07.240
+Olá pessoal, tudo bem? Sejam todos muito bem-vindos a mais uma aula e bem-vindos a mais um módulo.
+
+2
+00:00:07.460 --> 00:00:13.980
+Então, vamos começar neste módulo a camada de persistência do nosso agregado de vídeo.
+
+3
+00:00:14.460 --> 00:00:20.120
+Então, até agora a gente usou a implementação em memória do nosso gateway,
+
+4
+00:00:20.380 --> 00:00:24.680
+então agora a gente vai implementar de fato a persistência no Elasticsearch.
+
+5
+00:00:24.720 --> 00:00:25.400
+Então agora a gente vai implementar de fato a persistência no Elasticsearch.
+
+6
+00:00:31.100 --> 00:00:31.420
+Então, bora lá. Vamos começar nessa aula, na verdade, criando o VideoDocument.
+
+7
+00:00:37.900 --> 00:00:39.440
+Então eu vou dar um Alt Insert aqui, vou criar um Package novo chamado Persistência.
+
+8
+00:00:51.680 --> 00:01:09.440
+E aqui eu vou criar o vídeo document. O vídeo document vai ser um document cujo index name é igual a vídeos e aí a gente vai ter então private string id que é o identificador, A gente vai ter um private string title.
+
+9
+00:01:09.720 --> 00:01:13.480
+E aí o título tem igual o nome das outras propriedades.
+
+10
+00:01:13.480 --> 00:01:15.480
+Deixa eu até trazer aqui só para...
+
+11
+00:01:16.240 --> 00:01:16.900
+Aqui, ó.
+
+12
+00:01:17.360 --> 00:01:17.740
+Boa.
+
+13
+00:01:17.940 --> 00:01:19.380
+Então a gente vai precisar disso aqui.
+
+14
+00:01:21.300 --> 00:01:22.860
+Ele é um multifield,
+
+15
+00:01:23.400 --> 00:01:29.900
+cujo campo principal é do tipo text e é title.
+
+16
+00:01:29.900 --> 00:01:39.860
+E o campo secundário é keyword para a gente fazer ordenação, paginação, etc.
+
+17
+00:01:41.200 --> 00:01:43.180
+Então, beleza. Temos o título aqui.
+
+18
+00:01:51.760 --> 00:02:01.400
+Então, beleza, temos o título aqui, vamos trazer então aqui, string description, deixa eu até trazer aqui os outros, campos de data, identificador, booleano, a gente vai ter tudo
+
+19
+00:02:01.400 --> 00:02:07.940
+isso aqui, né, pra trazer aqui. Então por exemplo, cadê, bom a gente
+
+20
+00:02:07.940 --> 00:02:17.160
+não tem aqui mas eu vou pegar esse daqui então. A descrição é o campo texto, description,
+
+21
+00:02:17.160 --> 00:02:51.320
+depois a gente vai ter um launched at, então deixa eu copiar aqui, que é do tipo integer, launchAt, a gente vai ter, ai aqui é assim, a gente tem que mudar é que ele é íntegro aqui é um
+
+22
+00:02:51.320 --> 00:02:59.680
+do gol é que ele também é um do gol e aqui é do rei chan repetitivo né
+
+23
+00:02:59.680 --> 00:03:31.880
+beleza do rei chan aí temos rating, deixa eu trazer esse aqui, colocar pra cá, só que o rating ele é uma keyword e vou deixar aqui como Published
+
+24
+00:03:31.880 --> 00:03:50.940
+aí temos datas, não temos o deleted aí a gente tem os cadê a parte de vídeo então o pedido de ato de vídeo é vídeo
+
+25
+00:03:50.940 --> 00:04:15.840
+trailer banner também também ralf então esse aqui é Trailer, esse aqui é Thumbnail, esse aqui é Thumbnail Hoth, esse aqui é
+
+26
+00:04:15.840 --> 00:04:16.840
+Banner.
+
+27
+00:04:16.840 --> 00:04:27.760
+Depois a gente vai ter categorias, Cast Members e gêneros. Então temos aqui já as categorias,
+
+28
+00:04:27.760 --> 00:04:34.500
+cast members, e aqui vou colocar com underline,
+
+29
+00:04:34.500 --> 00:04:54.800
+e aqui gêneros. bom é isso então vou alt insert getters e setters de tudo alt insert construtor com
+
+30
+00:04:54.800 --> 00:05:39.000
+todas as propriedades vou até aproveitar pra quebrar a linha aqui, final, até fazer isso que alguma coisa deu errado aqui, na verdade esse cara é pra cá, esse cara
+
+31
+00:05:39.000 --> 00:05:46.120
+é aqui e por fim final
+
+32
+00:05:46.120 --> 00:05:49.240
+aqui
+
+33
+00:05:49.240 --> 00:05:51.820
+beleza temos o nosso construtor
+
+34
+00:05:51.820 --> 00:05:53.580
+ai a gente vai ter os
+
+35
+00:05:53.580 --> 00:05:55.440
+nossos
+
+36
+00:05:55.440 --> 00:05:59.980
+dois queridos que é o public static
+
+37
+00:05:59.980 --> 00:06:02.700
+video document
+
+38
+00:06:02.700 --> 00:06:04.940
+from
+
+39
+00:06:04.940 --> 00:06:05.840
+final video video vídeo document from final
+
+40
+00:06:05.840 --> 00:06:07.060
+vídeo
+
+41
+00:06:07.060 --> 00:06:09.680
+vídeo
+
+42
+00:06:09.680 --> 00:06:13.180
+e também o public
+
+43
+00:06:13.180 --> 00:06:15.120
+vídeo
+
+44
+00:06:15.120 --> 00:06:19.620
+do vídeo
+
+45
+00:06:19.620 --> 00:06:24.280
+então aqui é basicamente com todos os
+
+46
+00:06:24.280 --> 00:06:27.720
+parâmetros aqui em return new video document.
+
+47
+00:06:28.720 --> 00:06:29.920
+Onde vai precisar?
+
+48
+00:06:30.900 --> 00:06:32.120
+Video.id
+
+49
+00:06:32.120 --> 00:06:35.840
+Video.title
+
+50
+00:06:35.840 --> 00:06:38.240
+Video.description
+
+51
+00:06:38.240 --> 00:06:41.380
+Video.launchedad
+
+52
+00:06:41.380 --> 00:06:43.800
+.getvalue
+
+53
+00:06:43.800 --> 00:06:45.000
+Video.duration Video.rating.name .launchedAt .getValue
+
+54
+00:06:45.000 --> 00:06:49.000
+.duration .rating.name
+
+55
+00:06:49.000 --> 00:06:53.000
+.opened .published
+
+56
+00:06:53.000 --> 00:06:57.000
+.createdAt
+
+57
+00:06:57.000 --> 00:07:01.000
+.throughString
+
+58
+00:07:01.000 --> 00:09:14.180
+.updatedAt string vídeo.update.tg at ele tá, vídeo.castmembers, categories, gêneros. esse cara então aí eu ae o descrito chão não seja é de som o rei chin o pênis Published, Created At, Updated At, se é que, thumbnail of, categories, cast members e genres. A diferença é que o vídeo está esperando fazer diferente, a gente pode armazenar
+
+59
+00:09:14.180 --> 00:09:26.320
+aqui ó, como toString, toString, aqui date, ele é do tipo date mas a gente já está passando o serializado e aqui
+
+60
+00:09:26.320 --> 00:09:31.320
+string string
+
+61
+00:09:31.320 --> 00:09:36.060
+string string string string
+
+62
+00:09:36.060 --> 00:09:40.180
+e aqui a gente tira essa chamada redundante
+
+63
+00:09:40.180 --> 00:09:42.680
+beleza
+
+64
+00:09:42.680 --> 00:09:44.180
+então
+
+65
+00:09:44.180 --> 00:09:46.520
+bom é isso.
+
+66
+00:09:47.620 --> 00:09:49.320
+Vídeo documento criado.
+
+67
+00:09:51.200 --> 00:09:53.980
+Agora é só fazer o resto.
+

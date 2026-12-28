@@ -1,0 +1,310 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.320
+Bom pessoal, seguinte, falando ainda nesse processo de comunicação síncrona e
+
+2
+00:00:05.320 --> 00:00:09.080
+assíncrona, você já deve ter pensado e já deve ter
+
+3
+00:00:09.080 --> 00:00:13.040
+ali ficado de orelha em pé, principalmente se você nunca trabalhou
+
+4
+00:00:13.040 --> 00:00:19.840
+com esse tipo de solução. Mas o grande ponto é que quando nós estamos
+
+5
+00:00:19.840 --> 00:00:24.240
+trabalhando ali com uma arquitetura baseada em micro serviços, você já deve
+
+6
+00:00:24.240 --> 00:00:28.640
+estar ligado que cada micro serviço tem o seu próprio banco de dados.
+
+7
+00:00:28.640 --> 00:00:32.840
+Isso aí faz com que ele consiga ficar independente, consegue fazer com que esse
+
+8
+00:00:32.840 --> 00:00:38.920
+cara fique autônomo. Mas muitas vezes isso pode gerar um
+
+9
+00:00:38.920 --> 00:00:43.760
+desconfiômetro na cabeça de muitos desenvolvedor e isso já aconteceu comigo.
+
+10
+00:00:43.760 --> 00:00:49.440
+Eu quero passar a seguinte situação aqui pra você.
+
+11
+00:00:49.440 --> 00:00:53.600
+Vamos lá, somente pra você ficar ligado. Vamos imaginar que eu tenho um micro
+
+12
+00:00:53.600 --> 00:00:59.120
+serviço e esse cara é responsável por gerenciamento de produtos.
+
+13
+00:00:59.120 --> 00:01:05.960
+Então tudo que é referente a produtos eu tenho nesse micro serviço.
+
+14
+00:01:05.960 --> 00:01:12.200
+Ou seja, eu tenho o meu produto, eu tenho o nome, eu tenho a descrição, eu tenho
+
+15
+00:01:12.200 --> 00:01:18.280
+ali o preço que esse produto foi comprado, eu tenho a data que ele foi
+
+16
+00:01:18.280 --> 00:01:24.360
+comprado, eu tenho o nome do fornecedor, eu tenho o peso, as dimensões, termos de
+
+17
+00:01:24.360 --> 00:01:29.680
+garantia. Eu tenho tanta informação desse produto porque esse micro
+
+18
+00:01:29.680 --> 00:01:35.080
+serviço gerencia produto. Ele tem que ter todas essas informações de produto.
+
+19
+00:01:35.080 --> 00:01:41.560
+Aí o que acontece? Acontece que o Wesley foi numa loja e ele fez uma compra de um
+
+20
+00:01:41.560 --> 00:01:46.920
+determinado produto em um micro serviço de compra e naquele micro
+
+21
+00:01:46.920 --> 00:01:51.720
+serviço que ele comprou, o que esse micro serviço precisou fazer? Em algum
+
+22
+00:01:51.720 --> 00:01:59.640
+momento ter acesso aos produtos do micro serviço de produto. Mas ao invés
+
+23
+00:01:59.640 --> 00:02:06.400
+desse micro serviço ficar fazendo o tempo todo uma requisição rest, sei lá,
+
+24
+00:02:06.400 --> 00:02:10.360
+para aquele micro serviço, o que esse micro serviço resolveu fazer?
+
+25
+00:02:10.360 --> 00:02:14.160
+Ele fez uma sincronia entre bancos de dados. Então ele pegou os dados do
+
+26
+00:02:14.160 --> 00:02:19.320
+produto e guardou e duplicou esse dado dentro do banco de dados ali daquele
+
+27
+00:02:19.320 --> 00:02:25.120
+produto. Ok? Maravilha! Mas como aquele micro serviço que está
+
+28
+00:02:25.120 --> 00:02:30.720
+fazendo um processo de compra, ele não tem a necessidade de ter garantia do
+
+29
+00:02:30.720 --> 00:02:36.160
+produto, nome do fabricante, peso, ele só precisa colocar o nome, o que ele fez?
+
+30
+00:02:36.160 --> 00:02:43.880
+Ele sincronizou apenas o ID e o nome desse produto. Até aí tudo maravilha.
+
+31
+00:02:43.880 --> 00:02:48.320
+E daí você deve estar pensando, Wesley, os dados estão ficando duplicados em dois
+
+32
+00:02:48.320 --> 00:02:55.880
+micro serviços? Sim, estão duplicados em micro serviços, mas perceba que esse
+
+33
+00:02:55.880 --> 00:03:00.600
+micro serviço de checkout, ele consegue funcionar agora mesmo que o
+
+34
+00:03:00.600 --> 00:03:05.240
+micro serviço de produto esteja fora do ar. Wesley, mas por que você está
+
+35
+00:03:05.240 --> 00:03:10.760
+contando essa história aqui pra mim? A história é exatamente pelo fato do
+
+36
+00:03:10.760 --> 00:03:16.440
+processo de comunicação. Vamos imaginar que eu lá no meu micro
+
+37
+00:03:16.440 --> 00:03:22.120
+serviço de produto escrevi, por exemplo, uma descrição com um errinho ali de
+
+38
+00:03:22.120 --> 00:03:29.200
+português. Coloquei exceção com dois S. E aí o que acontece? Quando eu mudei isso,
+
+39
+00:03:29.200 --> 00:03:34.800
+isso não significa que essa alteração está sendo refletida no outro micro
+
+40
+00:03:34.800 --> 00:03:41.200
+serviço em tempo real. Por que? Porque essa modificação está acontecendo no
+
+41
+00:03:41.200 --> 00:03:44.480
+meu banco de dados do micro serviço de produtos.
+
+42
+00:03:44.480 --> 00:03:52.600
+Então quer dizer que durante esse período há uma inconsistência, ou seja,
+
+43
+00:03:52.600 --> 00:03:58.120
+tem um dado de um micro serviço com um valor e o dado do micro serviço com
+
+44
+00:03:58.120 --> 00:04:01.440
+outro valor. Isso a gente chama de consistência
+
+45
+00:04:01.440 --> 00:04:06.520
+eventual. O que isso significa? Que eventualmente os dados estarão
+
+46
+00:04:06.520 --> 00:04:11.760
+inconsistentes, mas logo logo ele vai ser atualizado.
+
+47
+00:04:11.760 --> 00:04:16.720
+Então o que vai acontecer? Vamos imaginar que esse micro serviço que
+
+48
+00:04:16.720 --> 00:04:21.120
+fez a alteração do valor, ele mandou lá para um sistema que atualiza, que
+
+49
+00:04:21.120 --> 00:04:25.280
+notifica todos os micro serviços falando que ele mudou o valor.
+
+50
+00:04:25.280 --> 00:04:30.480
+Aí o que acontece? Esse nosso micro serviço que está fazendo o checkout pega
+
+51
+00:04:30.480 --> 00:04:36.880
+e atualiza o seu banco de dados com a descrição correta e corrigida daquele
+
+52
+00:04:36.880 --> 00:04:44.600
+produto. Então perceba galera, quando nós estamos trabalhando com a
+
+53
+00:04:44.600 --> 00:04:51.360
+sincronicidade, você pode ter eventualmente dados
+
+54
+00:04:51.360 --> 00:05:00.200
+inconsistentes. É o preço que você paga para que você consiga deixar os seus
+
+55
+00:05:00.240 --> 00:05:07.000
+micro serviços autônomos funcionando de forma distribuída e isso aí vai te
+
+56
+00:05:07.000 --> 00:05:10.520
+ajudar demais. Eu não sei se hoje em dia isso já
+
+57
+00:05:10.520 --> 00:05:14.880
+acontece, mas por exemplo, eu já vi isso acontecer.
+
+58
+00:05:14.880 --> 00:05:20.480
+Facebook, por exemplo, você está num grupo ali no Facebook e aí o seu nome está
+
+59
+00:05:20.480 --> 00:05:24.760
+lá, por exemplo, meu nome está lá Wesley Williams. E daí se eu for lá no meu
+
+60
+00:05:24.760 --> 00:05:30.560
+perfil, eu mudo meu nome para Wesley. Se eu volto imediatamente naquele
+
+61
+00:05:30.560 --> 00:05:38.040
+grupo, o meu nome ainda está como Wesley Williams. Por quê? Porque
+
+62
+00:05:38.040 --> 00:05:42.640
+provavelmente no micro serviço ali que gerencia grupos do Facebook, o meu nome
+
+63
+00:05:42.640 --> 00:05:49.040
+ainda não foi replicado, ok? E é por conta disso que a gente tem todo esse
+
+64
+00:05:49.040 --> 00:05:54.320
+papo de consistência eventual. Então galera, somente para deixar bem
+
+65
+00:05:54.320 --> 00:06:02.280
+claro esse nosso papo inicial, nós temos dois formatos de comunicação, síncrono e
+
+66
+00:06:02.280 --> 00:06:07.720
+assíncrono. No começo o método assíncrono dá um gelo na barriga de
+
+67
+00:06:07.720 --> 00:06:13.400
+todo desenvolvedor, mas quando ele pega a ideia principal de tudo isso e que nem
+
+68
+00:06:13.400 --> 00:06:24.320
+tudo precisa ser totalmente consistente, aí sim a parada fica de forma diferente.
+
+69
+00:06:24.320 --> 00:06:29.800
+Porque muitas possibilidades se abrem e eu quero que nesse momento você já
+
+70
+00:06:29.800 --> 00:06:34.520
+comece a explorar e pensar nessas possibilidades, beleza?
+
+71
+00:06:34.520 --> 00:06:39.800
+No nosso próximo vídeo a gente vai começar a falar sobre alguns formatos de
+
+72
+00:06:39.800 --> 00:06:43.040
+comunicação, inicialmente sobre um formato mais
+
+73
+00:06:43.040 --> 00:06:46.400
+síncrono e a gente vai embarcar no mundo REST.
+
+74
+00:06:46.400 --> 00:06:52.120
+Fica ligado porque esse material que eu criei ele tira várias dúvidas
+
+75
+00:06:52.120 --> 00:06:56.960
+referentes a REST que muitos desenvolvedores têm e talvez você pense
+
+76
+00:06:56.960 --> 00:07:03.880
+que REST é só lidar com métodos HTTP e códigos, mas está muito além disso, beleza?
+
+77
+00:07:03.880 --> 00:07:08.400
+Um grande abraço e vamos que vamos!
+

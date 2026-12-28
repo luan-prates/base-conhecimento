@@ -1,0 +1,1114 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.820
+Olá pessoal, tudo bem? Agora vamos terminar então esse nosso Job Worker,
+
+2
+00:00:07.140 --> 00:00:13.100
+esse camarada que é responsável por controlar todo esse processo
+
+3
+00:00:13.100 --> 00:00:19.060
+pra dar aquele start e fazer o nosso vídeo começar a ser processado.
+
+4
+00:00:19.320 --> 00:00:19.560
+Legal?
+
+5
+00:00:28.760 --> 00:00:29.080
+No vídeo anterior, o que a gente fez no final das contas?
+
+6
+00:00:34.620 --> 00:00:39.160
+A gente sabe que nesse nosso Message Channel é onde nós vamos receber as mensagens que vão ser enviadas para o nosso RabbitMQ, que a gente vai estar consumindo.
+
+7
+00:00:39.640 --> 00:00:42.420
+E agora a gente está fazendo um loop aqui.
+
+8
+00:00:43.000 --> 00:00:45.240
+Nesse nosso loop, o que acontece?
+
+9
+00:00:45.840 --> 00:00:51.560
+Nós já estamos verificando se essa mensagem, nesse formato, já é um JSON.
+
+10
+00:00:51.840 --> 00:01:01.700
+Se não for, a gente já manda embora esse camarada, fala que a gente vai retornar um job result e a gente vai para a próxima mensagem.
+
+11
+00:01:01.700 --> 00:01:05.700
+Agora o nosso próximo passo, aqui no final das contas,
+
+12
+00:01:06.080 --> 00:01:09.640
+é também fazer mais algumas validações na realidade.
+
+13
+00:01:10.340 --> 00:01:10.860
+Como assim?
+
+14
+00:01:11.660 --> 00:01:14.320
+Nós vamos tentar pegar essa mensagem,
+
+15
+00:01:14.680 --> 00:01:16.540
+que está sendo enviada, legal?
+
+16
+00:01:16.540 --> 00:01:20.720
+E fazer um unmarchal, basicamente, nessa mensagem.
+
+17
+00:01:20.840 --> 00:01:24.240
+Ou seja, pegar esse JSON e aplicar esse JSON
+
+18
+00:01:24.240 --> 00:01:27.040
+em um objeto nosso.
+
+19
+00:01:27.440 --> 00:01:30.880
+E nesse nosso objeto vai ser o nosso vídeo, tá?
+
+20
+00:01:31.060 --> 00:01:33.200
+Que vai estar dentro do nosso Job Service.
+
+21
+00:01:33.680 --> 00:01:38.560
+Vamos lá, que eu quero explicar um pouquinho melhor isso pra você, pra você não ficar boiando.
+
+22
+00:01:39.180 --> 00:01:42.240
+O padrão que nós... eu vou até colocar aqui em cima, tá?
+
+23
+00:01:42.800 --> 00:01:45.580
+Pra ficar um pouquinho melhor o padrão que a gente
+
+24
+00:01:45.580 --> 00:01:52.780
+vai trabalhar aqui no nosso de som que a gente vai receber tá da pessoa vai ser esse aqui tá
+
+25
+00:01:52.780 --> 00:02:09.900
+a gente vai ter um resource aí de legal e aqui vai ser o aid a do vídeo a da pessoa que enviou para a nossa fila.
+
+26
+00:02:10.140 --> 00:02:11.980
+Essa que é a ideia principal.
+
+27
+00:02:12.340 --> 00:02:17.160
+Ou seja, pessoal, todo mundo que nos enviar um vídeo para a gente converter,
+
+28
+00:02:17.400 --> 00:02:19.220
+esse cara vai ter o ID dele.
+
+29
+00:02:19.780 --> 00:02:21.720
+Isso aí vai ser para o controle dele.
+
+30
+00:02:22.100 --> 00:02:25.580
+Então vamos imaginar o seguinte por exemplo o
+
+31
+00:02:25.580 --> 00:02:33.260
+Wesley vai mandar um vídeo dele pra esse vídeo ser transformado o vídeo do Wesley
+
+32
+00:02:33.260 --> 00:02:39.860
+é um o ID do vídeo do Wesley no sistema do Wesley é um então no meu resource ID eu
+
+33
+00:02:39.860 --> 00:02:48.040
+vou colocar um logo quando o sistema que converte retornar esse vídeo eu vou procurar lá naquele
+
+34
+00:02:48.040 --> 00:02:55.300
+resource ID para ver qual é o ID para eu saber qual vídeo aquele sistema tá se referindo legal
+
+35
+00:02:55.300 --> 00:03:06.120
+então esse é o resource ID o outro ponto que a gente tem aqui também é o file path legal o que o file path faz ele é o
+
+36
+00:03:06.120 --> 00:03:11.460
+caminho do arquivo lá dentro do bucket que a gente vai converter então nesse
+
+37
+00:03:11.460 --> 00:03:17.340
+caso vou colocar aqui convite.mp4 ou seja o nosso sistema o que ele vai
+
+38
+00:03:17.340 --> 00:03:22.080
+fazer ele vai buscar pelo convite.mp4 vai converter e vai retornar que o
+
+39
+00:03:22.080 --> 00:03:27.620
+resultado com o id do camarada então esse aqui é o nosso formato
+
+40
+00:03:27.620 --> 00:03:34.340
+que a gente vai trabalhar aqui de Jason legal agora tem alguma coisa muito interessante aqui
+
+41
+00:03:34.340 --> 00:03:42.860
+eu quero pegar tanto esse resource id quanto esse file path e dá um bind né vamos dizer a gente vai
+
+42
+00:03:42.860 --> 00:03:45.620
+dar um anmarshal desse Jason na nossa struct de vídeo tá, a gente vai dar um on-march, eu dei esse JSON na nossa struct
+
+43
+00:03:45.620 --> 00:03:50.980
+de vídeo, tá? Mas a gente sabe que essa nossa struct de vídeo, ela está, vamos dizer
+
+44
+00:03:50.980 --> 00:03:56.980
+assim, amarradinha, tá? Com o nosso video service no final das contas, que é o camarada
+
+45
+00:03:56.980 --> 00:04:01.860
+aí no final das contas que vai dar o start e tudo mais. Então, o que que eu vou fazer?
+
+46
+00:04:02.320 --> 00:04:20.200
+A gente tem um camarada que a gente chama de Job Service, né? Então, vamos lá, a gente tem esse Job Service aqui. Lembra, esse nosso Job Service é o camarada responsável por dar aquele play, legal? Aquele play não, aquele start aqui no final das contas.
+
+47
+00:04:35.020 --> 00:04:35.320
+Então, o que eu vou fazer? Eu vou pegar um job service desse e eu sei que esse job service vai chegar aqui nessa parte de job, o job vai ter um vídeo e o job tem um vídeo service e o vídeo service tem um vídeo.
+
+48
+00:04:46.860 --> 00:04:47.220
+E eu quero preencher esse vídeo com aqueles dados do JSON. Eu acho que vai ficar mais claro na hora que eu codificar aqui. Você vai ver que não tem nenhum segredo aqui no final das contas.
+
+49
+00:04:52.900 --> 00:04:54.060
+Eu vou falar o seguinte, eu vou falar aqui, error é igual a json.unmartial,
+
+50
+00:04:58.920 --> 00:04:59.340
+e esse unmartial aqui pra mim vai ser basicamente o message.body, legal?
+
+51
+00:05:09.120 --> 00:05:12.220
+E aqui eu vou falar que vai ser um camarada que é o meu job service, tá? A gente vai ter esse nosso job service que vai nos... Como que eu posso dizer? Vai resolver a nossa vida.
+
+52
+00:05:12.560 --> 00:05:16.160
+A gente vai receber aonde o job service? Aqui, né?
+
+53
+00:05:16.560 --> 00:05:19.680
+Então vamos fazer o seguinte, eu vou preencher esse camarada,
+
+54
+00:05:19.780 --> 00:05:24.140
+então eu vou colocar o seguinte, job service, tá?
+
+55
+00:05:24.700 --> 00:05:28.580
+Ponto, video service ponto vídeo vídeo então o que eu estou dizendo
+
+56
+00:05:28.580 --> 00:05:36.560
+aqui que quando a eu receber essa minha mensagem que tem um resource id o file path ele vai preencher
+
+57
+00:05:36.560 --> 00:05:46.220
+vamos dizer assim o valor esses valores aqui nesse meu vídeo o que eu tenho dentro desse vídeo? Eu tenho o seguinte, ó. Eu tenho esse vídeo,
+
+58
+00:05:46.620 --> 00:05:47.840
+dentro desse vídeo eu tenho
+
+59
+00:05:47.840 --> 00:05:50.380
+o resource ID e eu tenho
+
+60
+00:05:50.380 --> 00:05:52.240
+o meu file path, se você
+
+61
+00:05:52.240 --> 00:05:54.420
+perceber. E o JSON deles é nesse
+
+62
+00:05:54.420 --> 00:05:56.380
+formato. Então é isso que eu tô querendo
+
+63
+00:05:56.380 --> 00:05:58.200
+fazer nesse momento, porque
+
+64
+00:05:58.200 --> 00:06:00.400
+eu vou precisar usar esses camaradas
+
+65
+00:06:00.400 --> 00:06:02.160
+pra eu iniciar o meu
+
+66
+00:06:02.160 --> 00:06:03.180
+worker, legal?
+
+67
+00:06:05.440 --> 00:06:09.160
+Agora que eu fiz isso, e em tese vai estar tudo certo,
+
+68
+00:06:09.360 --> 00:06:14.040
+eu preciso também, para esse vídeo aqui, eu setar o ID dele.
+
+69
+00:06:14.500 --> 00:06:16.080
+Eu tenho que gerar um ID para o meu vídeo.
+
+70
+00:06:16.200 --> 00:06:17.800
+Cada vídeo meu vai ter um ID.
+
+71
+00:06:18.240 --> 00:06:20.360
+Então o que eu vou fazer nesse meu caso?
+
+72
+00:06:20.720 --> 00:06:26.180
+Eu vou fazer o seguinte, job service ponto vídeo serve se ponto vídeo
+
+73
+00:06:26.180 --> 00:06:32.240
+ponto id é igual a uid ponto new v for ponto string
+
+74
+00:06:32.240 --> 00:06:37.100
+então o que eu estou fazendo agora aqui nesse meu momento esse meu vídeo aqui ó
+
+75
+00:06:37.100 --> 00:06:43.460
+agora ele tem o id ele tem o resource id e ele tem o file path aqui já preenchido
+
+76
+00:06:43.460 --> 00:06:47.880
+aqui pra gente legal então isso aqui é o que importa nesse momento.
+
+77
+00:06:48.320 --> 00:06:50.160
+E obviamente, tá?
+
+78
+00:06:50.400 --> 00:06:53.660
+Eu posso verificar o erro que esse camarada tem.
+
+79
+00:06:53.840 --> 00:06:56.140
+Deixa eu copiar aqui caso a gente tenha algum erro.
+
+80
+00:06:57.020 --> 00:07:02.360
+Eu posso simplesmente retornar o resultado com esse erro aqui pra gente.
+
+81
+00:07:02.360 --> 00:07:04.740
+Não tem nenhum problema aqui também.
+
+82
+00:07:07.280 --> 00:07:12.540
+Ok? Agora que nós temos esse cara já feito a gente vai continuar a nossa história porque a
+
+83
+00:07:12.540 --> 00:07:18.480
+gente precisa validar se esses dados aqui do nosso vídeo estão ok lembra o
+
+84
+00:07:18.480 --> 00:07:23.340
+nosso domínio ele tem que validar também ele tem que garantir que a gente é que o
+
+85
+00:07:23.340 --> 00:07:25.640
+estado que esteja, vamos dizer assim,
+
+86
+00:07:26.080 --> 00:07:30.540
+o nossa entidade, naquele momento, ela esteja sempre válido.
+
+87
+00:07:30.840 --> 00:07:32.800
+Então, o que que eu posso fazer também aqui?
+
+88
+00:07:33.140 --> 00:07:34.280
+Eu posso rodar um validate.
+
+89
+00:07:34.740 --> 00:07:50.360
+Então, eu posso rodar um simples assim, ó, error igual, como que eu posso validar? Ah, claro. job-service.videoservice.video.validate
+
+90
+00:07:50.360 --> 00:07:52.780
+Então eu consigo validar aqui esse camarada
+
+91
+00:07:52.780 --> 00:07:55.480
+se eu tiver algum problema nessa validação.
+
+92
+00:07:56.420 --> 00:07:59.800
+Eu tenho esse formato aqui pra resolver o problema.
+
+93
+00:08:00.580 --> 00:08:04.860
+Agora que eu tenho essas validações,
+
+94
+00:08:04.860 --> 00:08:08.780
+então eu garanto que eu tenho o file path, eu tenho o resource path
+
+95
+00:08:08.780 --> 00:08:11.940
+O meu vídeo tem ID e esses dados estão validados
+
+96
+00:08:11.940 --> 00:08:14.060
+Eu vou querer inserir isso no meu banco de dados
+
+97
+00:08:14.060 --> 00:08:17.620
+Não adianta a gente fazer qualquer coisa desse tipo
+
+98
+00:08:17.620 --> 00:08:20.240
+Sem inserir os dados no banco de dados
+
+99
+00:08:20.240 --> 00:08:22.720
+Para eu rodar um job eu tenho que ter um vídeo
+
+100
+00:08:22.720 --> 00:08:24.200
+E esse vídeo tem que estar no meu banco
+
+101
+00:08:24.200 --> 00:08:27.220
+Essa que é a nossa lógica que a gente está fazendo Então nesse meu caso eu rodar um job, eu tenho que ter um vídeo, e esse vídeo tem que estar no meu banco. Essa aqui é a nossa lógica que a gente está fazendo.
+
+102
+00:08:27.560 --> 00:08:29.800
+Então, nesse meu caso, eu vou colocar um error.
+
+103
+00:08:30.420 --> 00:08:35.400
+Aqui eu vou colocar jobservice.videoservice.insertvideo.
+
+104
+00:08:37.200 --> 00:08:39.400
+E eu não tenho um insert video.
+
+105
+00:08:41.040 --> 00:08:44.080
+Eu vou ter que criar um insert video dentro do meu video service.
+
+106
+00:08:44.760 --> 00:08:48.480
+Provavelmente eu vou ter que fazer isso aqui pra gente resolver esse meu problema.
+
+107
+00:08:49.220 --> 00:08:54.840
+Então vamos fazer o seguinte, eu vou colocar insert video aqui pra mim.
+
+108
+00:08:55.280 --> 00:08:55.540
+Legal?
+
+109
+00:08:55.960 --> 00:08:58.980
+E agora eu vou aqui no meu video service.
+
+110
+00:09:01.060 --> 00:09:02.460
+Eu tenho o download.
+
+111
+00:09:03.480 --> 00:09:10.140
+Eu tenho fragment finish, eu tenho o output, mas eu não tenho um camarada chamado insert video.
+
+112
+00:09:10.600 --> 00:09:17.000
+Então eu vou fazer o seguinte, eu vou colocar aqui dentro do meu video service, tá?
+
+113
+00:09:17.000 --> 00:09:24.360
+Um camarada chamado de insert video, que vai me retornar um erro caso eu não consiga inserir.
+
+114
+00:09:24.680 --> 00:09:27.280
+E essa parada é muito simples porque eu tenho um repositório,
+
+115
+00:09:27.340 --> 00:09:29.960
+e o repositório vai poder inserir essa parada para mim, né?
+
+116
+00:09:30.540 --> 00:09:31.620
+Então eu vou colocar assim,
+
+117
+00:09:32.360 --> 00:09:38.300
+error é igual a v.videorepository.insert,
+
+118
+00:09:38.800 --> 00:09:41.540
+e aqui eu vou colocar v.video, legal?
+
+119
+00:09:41.540 --> 00:09:45.860
+E agora eu vou fazer aquela coisinha linda, né?
+
+120
+00:09:46.560 --> 00:09:48.020
+Error, se ele
+
+121
+00:09:48.020 --> 00:09:49.980
+tiver um erro aqui pra mim, o que
+
+122
+00:09:49.980 --> 00:09:51.400
+que simplesmente eu vou fazer?
+
+123
+00:09:51.880 --> 00:09:52.980
+Eu vou retornar o meu erro,
+
+124
+00:09:53.840 --> 00:09:56.240
+return error, caso contrário
+
+125
+00:09:56.240 --> 00:09:57.920
+eu vou dar um return
+
+126
+00:09:57.920 --> 00:09:59.720
+new aqui pra mim. E agora
+
+127
+00:09:59.720 --> 00:10:01.940
+eu já tenho um processo aqui pra eu inserir
+
+128
+00:10:01.940 --> 00:10:03.660
+vídeo aqui no meu service,
+
+129
+00:10:04.000 --> 00:10:07.000
+legal? Eu poderia usar o repositório direto?
+
+130
+00:10:07.120 --> 00:10:09.400
+Poderia, mas eu quero manter uma camada antes,
+
+131
+00:10:09.520 --> 00:10:11.300
+porque se eu quiser adicionar algo,
+
+132
+00:10:11.840 --> 00:10:14.400
+além de inserir o vídeo nesse processo,
+
+133
+00:10:14.720 --> 00:10:15.580
+eu consigo fazer.
+
+134
+00:10:15.920 --> 00:10:16.120
+Legal?
+
+135
+00:10:16.660 --> 00:10:19.400
+Então agora que eu tenho aqui o meu insert vídeo,
+
+136
+00:10:21.700 --> 00:10:24.180
+insert vídeo, está aqui esse meu insert vídeo,
+
+137
+00:10:24.500 --> 00:10:27.720
+mas eu quero também dar uma testadinha nesse camarada, viu?
+
+138
+00:10:28.380 --> 00:10:30.840
+Será que vale a pena? Será que não vale a pena?
+
+139
+00:10:31.300 --> 00:10:34.480
+Então, vamos lá, eu tenho aqui o Video Service
+
+140
+00:10:34.480 --> 00:10:39.500
+Depois eu dou uma testada nesse cara
+
+141
+00:10:39.500 --> 00:10:43.280
+A gente cria um teste desse cara aqui, somente pra garantir que tá tudo em ordem, beleza?
+
+142
+00:10:43.800 --> 00:10:45.740
+Então vamos lá, a gente tem aqui o nosso
+
+143
+00:10:45.740 --> 00:10:47.560
+JobWorker e eu vou dar aqui o meu
+
+144
+00:10:47.560 --> 00:10:49.060
+InsertVideo, legal?
+
+145
+00:10:49.640 --> 00:10:52.200
+Esse meu InsertVideo, no final das contas
+
+146
+00:10:52.200 --> 00:10:53.980
+o que que ele vai fazer aqui?
+
+147
+00:10:54.120 --> 00:10:55.820
+Ele vai inserir um vídeo no banco de dados
+
+148
+00:10:55.820 --> 00:10:57.300
+e agora, obviamente,
+
+149
+00:10:57.800 --> 00:10:59.880
+eu vou fazer aquela mesma
+
+150
+00:10:59.880 --> 00:11:01.240
+paradinha aqui, né?
+
+151
+00:11:01.920 --> 00:11:06.020
+Eu vou fazer ifError, foi diferente de null, etc, etc.
+
+152
+00:11:06.260 --> 00:11:07.980
+Eu vou ter esse problema
+
+153
+00:11:07.980 --> 00:11:09.180
+aqui resolvido.
+
+154
+00:11:09.740 --> 00:11:12.440
+Agora que eu já tenho as minhas validações,
+
+155
+00:11:12.560 --> 00:11:14.060
+o vídeo no meu banco de dados,
+
+156
+00:11:14.380 --> 00:11:16.040
+eu vou querer fazer algumas outras
+
+157
+00:11:16.040 --> 00:11:18.160
+coisinhas aqui pra mim. E essa coisinha
+
+158
+00:11:18.160 --> 00:11:20.000
+vai ser o seguinte, eu vou preparar o
+
+159
+00:11:20.000 --> 00:11:21.980
+job pra ele poder rodar.
+
+160
+00:11:22.300 --> 00:11:24.040
+É isso que eu, tudo que eu
+
+161
+00:11:24.040 --> 00:11:25.720
+fiz até o momento foi pra chegar
+
+162
+00:11:25.720 --> 00:11:28.060
+até aqui, legal? Então eu vou
+
+163
+00:11:28.060 --> 00:11:30.080
+fazer aqui, job, ponto.
+
+164
+00:11:31.960 --> 00:11:34.180
+Na realidade, eu posso fazer
+
+165
+00:11:34.180 --> 00:11:36.080
+o seguinte, deixa eu só pensar uma forma
+
+166
+00:11:36.080 --> 00:11:38.100
+aqui pra ficar um pouquinho melhor.
+
+167
+00:11:43.220 --> 00:11:44.020
+Deixa eu olhar
+
+168
+00:11:44.020 --> 00:11:46.340
+aqui, ok, eu tenho o ok, eu tenho
+
+169
+00:11:46.340 --> 00:11:47.980
+erro, eu tenho isso
+
+170
+00:11:47.980 --> 00:11:52.940
+bom, deixa eu pensar
+
+171
+00:11:52.940 --> 00:11:54.500
+de uma forma que fique um pouquinho
+
+172
+00:11:54.500 --> 00:11:55.980
+melhor pra vocês aqui
+
+173
+00:11:55.980 --> 00:11:58.440
+pra vocês não, pra gente
+
+174
+00:11:58.440 --> 00:12:00.580
+obviamente, eu vou fazer o
+
+175
+00:12:00.580 --> 00:12:02.240
+seguinte, eu tenho
+
+176
+00:12:02.240 --> 00:12:04.600
+o meu vídeo, os dados do meu
+
+177
+00:12:04.600 --> 00:12:08.540
+vídeo, e eu tenho o job que eu quero criar.
+
+178
+00:12:10.100 --> 00:12:18.060
+E esse meu job, no final das contas, é um cara que eu acabei criando para a gente conseguir trabalhar.
+
+179
+00:12:19.500 --> 00:12:22.400
+Então isso aí é um ponto importante.
+
+180
+00:12:27.740 --> 00:12:28.700
+É isso aí é um ponto importante. É isso aí.
+
+181
+00:12:29.500 --> 00:12:33.900
+Na realidade, eu preciso de um job aqui para mim.
+
+182
+00:12:36.260 --> 00:12:40.580
+Para eu conseguir trabalhar, porque eu vou passar um job aqui no final das contas.
+
+183
+00:12:40.960 --> 00:12:42.160
+Então eu vou passar o seguinte.
+
+184
+00:12:43.160 --> 00:12:45.700
+Eu vou colocar aqui job., eu vou colocar aqui job
+
+185
+00:12:45.700 --> 00:12:47.740
+e eu vou colocar aqui, que é
+
+186
+00:12:47.740 --> 00:12:49.280
+domain.job aqui pra mim.
+
+187
+00:12:50.440 --> 00:12:52.040
+Porque daí eu tenho esse parâmetro
+
+188
+00:12:52.040 --> 00:12:53.420
+aqui que eu acabei de receber,
+
+189
+00:12:53.980 --> 00:12:55.620
+fica melhor pra eu conseguir trabalhar.
+
+190
+00:12:59.960 --> 00:13:00.880
+É isso mesmo.
+
+191
+00:13:01.720 --> 00:13:03.620
+Porque agora eu vou ter um job
+
+192
+00:13:03.620 --> 00:13:06.800
+que eu vou poder trabalhar, eu vou poder preencher,
+
+193
+00:13:07.220 --> 00:13:14.240
+e depois eu vou poder passar esse job pro meu service, e aí o meu service vai poder dar um start.
+
+194
+00:13:14.420 --> 00:13:14.860
+É isso aí.
+
+195
+00:13:15.240 --> 00:13:16.760
+Então vamos lá, olha só o que eu vou fazer.
+
+196
+00:13:17.260 --> 00:13:25.360
+Job.video, e eu vou falar que esse camarada tá no jobservice.videoservice.video.
+
+197
+00:13:25.940 --> 00:13:31.360
+Eu também vou falar que esse meu job.outputbucketpath
+
+198
+00:13:31.360 --> 00:13:37.080
+vai ser o s.getenv e eu vou falar aqui que é o outputbucketname.
+
+199
+00:13:38.500 --> 00:13:40.060
+O que mais que eu preciso?
+
+200
+00:13:40.620 --> 00:13:41.600
+O job.id.
+
+201
+00:13:41.960 --> 00:13:44.060
+Então, eu vou colocar job.id.
+
+202
+00:13:45.140 --> 00:13:47.440
+E aqui eu tenho que criar um id, não tem jeito, né?
+
+203
+00:13:47.940 --> 00:13:52.060
+E o id newv4.string aqui pra mim.
+
+204
+00:13:52.460 --> 00:13:53.500
+O que mais que eu preciso?
+
+205
+00:13:53.740 --> 00:13:56.480
+Vou falar o job.meu status do meu job.
+
+206
+00:13:56.880 --> 00:14:01.280
+Eu vou falar o seguinte, que o status inicial do meu job é starting, tá?
+
+207
+00:14:01.820 --> 00:14:09.060
+Então, todo job que vai iniciar, tá como está aqui para mim e eu vou também
+
+208
+00:14:09.060 --> 00:14:17.640
+dar um create a dieta né job.co e ter dieta eu vou colocar time.com show de bola agora que eu
+
+209
+00:14:17.640 --> 00:14:26.500
+tenho meu job configurado eu vou fazer o seguinte eu tenho que inserir esse job também no meu banco de dados e agora eu tenho o vídeo, eu tenho o job
+
+210
+00:14:26.500 --> 00:14:28.160
+e daí eu vou poder iniciar
+
+211
+00:14:28.160 --> 00:14:30.100
+esses meus camaradas. Então,
+
+212
+00:14:30.240 --> 00:14:32.020
+eu vou fazer o seguinte, eu vou
+
+213
+00:14:32.020 --> 00:14:34.060
+chamar aqui, eu vou colocar
+
+214
+00:14:34.060 --> 00:14:34.980
+opa
+
+215
+00:14:34.980 --> 00:14:38.140
+eu vou fazer o seguinte, eu vou
+
+216
+00:14:38.140 --> 00:14:43.080
+colocar aqui o jobservice.jobrepository.insert
+
+217
+00:14:43.080 --> 00:14:44.160
+e eu vou passar
+
+218
+00:14:44.160 --> 00:14:45.340
+aqui o meu job, legal? Eu e eu vou passar aqui o meu job.
+
+219
+00:14:45.720 --> 00:14:45.960
+Legal?
+
+220
+00:14:46.820 --> 00:14:48.040
+Eu vou passar meu job aqui
+
+221
+00:14:48.040 --> 00:14:51.480
+e agora eu tenho o job inserido no meu banco de dados.
+
+222
+00:14:52.100 --> 00:14:53.280
+E agora, obviamente,
+
+223
+00:14:53.960 --> 00:14:57.140
+eu vou fazer aquele tratamento de erro aqui para baixo.
+
+224
+00:14:57.980 --> 00:15:01.760
+Então, caso tenha tido algum erro em toda essa história,
+
+225
+00:15:02.220 --> 00:15:05.360
+ele falha e vai falar para a gente qual o motivo da falha.
+
+226
+00:15:06.120 --> 00:15:09.180
+E agora, pessoal, chegou o grande momento.
+
+227
+00:15:09.540 --> 00:15:13.140
+Eu vou pegar esse job e vou associar esse job no meu job service.
+
+228
+00:15:13.520 --> 00:15:15.120
+E daí eu vou dar meu start.
+
+229
+00:15:15.120 --> 00:15:20.120
+E aí quando eu der o meu start, toda aquela mágica vai começar aqui pra gente.
+
+230
+00:15:20.420 --> 00:15:23.100
+Então eu vou colocar aqui como jobservice.job
+
+231
+00:15:23.100 --> 00:15:28.820
+é igual a aquele meu jobzinho aqui que eu acabei de criar.
+
+232
+00:15:29.520 --> 00:15:29.800
+Legal?
+
+233
+00:15:30.300 --> 00:15:35.820
+Então tudo isso que eu fiz, eu poderia estar colocado jobserve.job.video igual a isso.
+
+234
+00:15:36.260 --> 00:15:45.660
+Eu poderia ter feito tudo isso, mas eu prefiro associar assim, fica mais fácil, o código fica mais limpo aqui pra gente. E agora, no final das contas, eu vou fazer
+
+235
+00:15:45.660 --> 00:15:54.320
+error é igual a jobService.start
+
+236
+00:15:54.320 --> 00:15:58.880
+E agora ele vai começar aquela mágica ali pra gente.
+
+237
+00:15:59.200 --> 00:16:01.180
+E essa mágica é uma das principais,
+
+238
+00:16:01.180 --> 00:16:03.560
+que é o momento que, no final das contas,
+
+239
+00:16:03.720 --> 00:16:06.940
+ele vai iniciar o nosso processo de conversão.
+
+240
+00:16:08.780 --> 00:16:10.840
+Esse J é minúsculo.
+
+241
+00:16:12.400 --> 00:16:13.040
+Perfeito.
+
+242
+00:16:13.880 --> 00:16:16.440
+Então agora ele vai começar aquela parada toda.
+
+243
+00:16:17.280 --> 00:16:22.600
+Se encontrar algum erro, a gente vai falar pra esse camarada aqui, deu erro, tá?
+
+244
+00:16:23.660 --> 00:16:25.960
+Agora, pessoal, a gente tem uma parada
+
+245
+00:16:25.960 --> 00:16:27.600
+aqui também. Quando
+
+246
+00:16:27.600 --> 00:16:29.940
+esse processo terminar
+
+247
+00:16:29.940 --> 00:16:32.180
+e se tudo ocorrer
+
+248
+00:16:32.180 --> 00:16:34.240
+bem, no final das contas,
+
+249
+00:16:34.620 --> 00:16:36.000
+eu vou retornar o resultado.
+
+250
+00:16:37.960 --> 00:16:39.900
+Ok? Esse return chain aqui,
+
+251
+00:16:40.060 --> 00:16:42.040
+eu vou retornar o resultado, falando
+
+252
+00:16:42.040 --> 00:16:43.000
+que tudo foi ok.
+
+253
+00:16:43.780 --> 00:16:44.900
+Então, eu vou colocar
+
+254
+00:16:44.900 --> 00:16:47.620
+a return chain.
+
+255
+00:16:48.800 --> 00:16:52.460
+Ele vai receber um resultado do return job result,
+
+256
+00:16:52.460 --> 00:16:57.240
+com o nosso job, com a nossa mensagem e com o erro em branco,
+
+257
+00:16:57.460 --> 00:17:01.340
+porque a gente finalmente conseguiu trabalhar com esse cara aqui.
+
+258
+00:17:02.120 --> 00:17:04.340
+Deixa eu limpar esses camaradas aqui.
+
+259
+00:17:06.400 --> 00:17:08.100
+E acredito que finalmente a gente terminou esse nosso mét cara aqui. Deixa eu limpar esses camaradas aqui. E eu acredito que finalmente a gente terminou
+
+260
+00:17:08.100 --> 00:17:09.700
+esse nosso método aqui.
+
+261
+00:17:09.880 --> 00:17:12.240
+Ele é meio grandão, mas eu quero
+
+262
+00:17:12.240 --> 00:17:14.300
+revisar esse camarada
+
+263
+00:17:14.300 --> 00:17:16.200
+com você. Então eu vou fazer o seguinte,
+
+264
+00:17:16.200 --> 00:17:18.200
+pessoal. Aqui
+
+265
+00:17:18.200 --> 00:17:19.940
+eu vou pecar pelo excesso.
+
+266
+00:17:20.340 --> 00:17:22.040
+Eu vou gravar em seguida um próximo
+
+267
+00:17:22.040 --> 00:17:23.320
+vídeo, legal?
+
+268
+00:17:23.940 --> 00:17:28.860
+E esse próximo vídeo vai ser apenas uma revisão do que a gente acabou de implementar.
+
+269
+00:17:29.480 --> 00:17:29.780
+Legal?
+
+270
+00:17:30.400 --> 00:17:38.520
+Eu acho que vale a pena você ver, porque pra muita gente talvez tenha sido um pouco overwhelming, né?
+
+271
+00:17:38.740 --> 00:17:42.740
+Um pouquinho, bastante informação, porque a gente digitou bastante.
+
+272
+00:17:42.740 --> 00:17:46.200
+E eu não quero que você fique perdido nesse momento, então
+
+273
+00:17:46.200 --> 00:17:48.300
+eu acho que vale a pena a gente fazer
+
+274
+00:17:48.300 --> 00:17:50.120
+essa parada, beleza? Eu vou fazer uma
+
+275
+00:17:50.120 --> 00:17:52.320
+revisãozinha básica, até
+
+276
+00:17:52.320 --> 00:17:54.240
+onde a gente chegou aqui, pra daí
+
+277
+00:17:54.240 --> 00:17:55.720
+a gente continuar, legal?
+
+278
+00:17:56.280 --> 00:17:56.900
+Tamo junto!
+

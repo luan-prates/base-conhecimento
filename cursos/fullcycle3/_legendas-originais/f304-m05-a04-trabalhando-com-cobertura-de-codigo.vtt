@@ -1,0 +1,418 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.280
+Bom pessoal, agora a parada é a seguinte, nós já importamos o nosso projeto e eu
+
+2
+00:00:07.280 --> 00:00:13.200
+quero dar o próximo passo e organizar uma das coisas principais aqui pra você
+
+3
+00:00:13.200 --> 00:00:18.720
+quando a gente fala em SonarQube, que é a parte de cobertura de código.
+
+4
+00:00:18.720 --> 00:00:24.560
+Afinal de contas, como que a gente faz pro SonarQube saber como que está a
+
+5
+00:00:24.560 --> 00:00:30.360
+nossa cobertura de testes em relação ao nosso código? E você vai perceber que o
+
+6
+00:00:30.360 --> 00:00:37.080
+SonarQube não roda, ele não executa os seus testes pra saber isso. O que ele faz
+
+7
+00:00:37.080 --> 00:00:43.280
+é, ele pega a output do seu teste e baseado nessa output, o que ele vai
+
+8
+00:00:43.280 --> 00:00:49.320
+fazer? Ele vai pegar essa informação, vai conseguir saber as porcentagens e
+
+9
+00:00:49.320 --> 00:00:53.920
+depois vai falar a parte de QualityGate e etc.
+
+10
+00:00:53.920 --> 00:00:59.320
+Então vamos fazer isso rapidamente aqui na nossa aplicação em Go mesmo, ela é
+
+11
+00:00:59.320 --> 00:01:03.840
+muito simples. O que eu vou fazer, eu vou criar um arquivo aqui chamado de
+
+12
+00:01:03.840 --> 00:01:10.120
+son__test.go
+
+13
+00:01:10.120 --> 00:01:15.800
+E agora o que eu vou fazer vai ser o seguinte, eu vou colocar aqui no
+
+14
+00:01:15.800 --> 00:01:23.800
+package main mesmo, aí eu vou colocar o seguinte, eu vou colocar func
+
+15
+00:01:23.800 --> 00:01:35.480
+test sum aqui pra mim, aqui eu vou colocar t testing.t
+
+16
+00:01:35.480 --> 00:01:41.080
+aqui pra mim, somente pra você saber quando a gente acaba fazendo isso, você
+
+17
+00:01:41.240 --> 00:01:47.200
+acaba trabalhando aqui com a parte de teste no Go, então é muito simples você
+
+18
+00:01:47.200 --> 00:01:51.960
+fazer isso. Eu vou fazer algo muito bobo aqui, eu vou colocar result
+
+19
+00:01:51.960 --> 00:02:00.520
+dois pontos igual a sum, eu vou colocar 2 e 2, 2 e 3 por exemplo, e aqui nessa
+
+20
+00:02:00.520 --> 00:02:09.120
+parte do result eu vou fazer o seguinte, if result for diferente de 5, eu
+
+21
+00:02:09.120 --> 00:02:20.520
+vou falar t.error the result must be 5, legal?
+
+22
+00:02:20.520 --> 00:02:28.040
+Essa que é a nossa ideia principal aqui, legal? Se você conseguir fazer isso
+
+23
+00:02:28.040 --> 00:02:35.800
+basicamente o que você vai ter é a parte do teste rodando dentro da sua
+
+24
+00:02:35.800 --> 00:02:41.680
+aplicação, legal? Então isso aí é um ponto super importante pra você conseguir
+
+25
+00:02:41.680 --> 00:02:45.880
+trabalhar. Como que eu rodo os testes no caso do Go?
+
+26
+00:02:45.880 --> 00:02:51.720
+Deixa eu pegar aqui, opa, cadê aqui o terminal, como que eu rodo os testes? Eu coloco
+
+27
+00:02:51.720 --> 00:02:57.560
+go test, e ele vai fazer e rodar os testes aqui pra mim, opa, ele falou que
+
+28
+00:02:57.560 --> 00:03:04.280
+não achou o meu test file, sum test, opa, tem alguma coisa estranha aqui, pera um
+
+29
+00:03:04.280 --> 00:03:15.640
+pouquinho, sum test, não está dentro da pasta go, pronto, vamos lá, go test e
+
+30
+00:03:15.640 --> 00:03:20.760
+prontinho, ele falou aqui que o meu teste passou, legal? Mas como que eu consigo
+
+31
+00:03:20.760 --> 00:03:27.400
+falar pra ele que esse meu teste passou lá pro SonarTube? Então no caso do Go eu
+
+32
+00:03:27.400 --> 00:03:35.680
+consigo gerar um arquivo de teste, do resultado desse camarada aqui, então eu
+
+33
+00:03:35.680 --> 00:03:42.800
+coloco assim, go test menos cover profile, dessa forma aqui, e eu consigo
+
+34
+00:03:42.800 --> 00:03:49.120
+colocar aqui, coverage.out, por exemplo, ele vai pegar o resultado
+
+35
+00:03:49.120 --> 00:03:54.100
+dessa parada de teste, vai jogar dentro desse arquivo aqui pra mim, vou dar um enter e
+
+36
+00:03:54.100 --> 00:04:00.220
+prontinho, perceba que ele gerou esse arquivo aqui pra mim, e esse arquivo ele
+
+37
+00:04:00.220 --> 00:04:05.460
+traz o que eu preciso para conseguir trabalhar com isso, legal? Agora que eu
+
+38
+00:04:05.460 --> 00:04:10.180
+tenho esse arquivo, o que eu vou fazer aqui, perceba que ele me deu 50% de
+
+39
+00:04:10.180 --> 00:04:16.460
+cobertura, o que eu vou fazer agora aqui vai ser o seguinte, eu vou gerar um
+
+40
+00:04:16.460 --> 00:04:24.620
+arquivo que é aquele famoso arquivinho sonar-project.properties,
+
+41
+00:04:24.620 --> 00:04:32.420
+deixa eu garantir que ele está dentro da pasta go mesmo, e eu tenho aqui pra
+
+42
+00:04:32.420 --> 00:04:43.220
+mim, alguns pontos importantes que a gente vai trabalhar, um dos pontos
+
+43
+00:04:43.220 --> 00:04:48.900
+aqui certinho que a gente vai utilizar, deixa eu colocar aqui, vou copiar e vou
+
+44
+00:04:48.900 --> 00:04:55.700
+colar, aqui vai ficar mais fácil, eu tenho que pegar o meu project information
+
+45
+00:04:55.700 --> 00:05:01.220
+aqui, e você vai ver que eu tenho meu go project, então copiei meu project aqui,
+
+46
+00:05:01.220 --> 00:05:06.260
+aqui eu estou falando onde está o meu código fonte, eu estou
+
+47
+00:05:06.260 --> 00:05:12.140
+falando que está em sonar-sources, é ponto, qual que eu quero excluir para ele
+
+48
+00:05:12.140 --> 00:05:17.500
+não fazer cobertura, todos que tiver underline-teste.go, onde estão meus
+
+49
+00:05:17.500 --> 00:05:22.060
+testes, também na mesma página, quais são os arquivos de testes, todos que tem
+
+50
+00:05:22.060 --> 00:05:27.900
+alguma coisa underline-teste.go, qual que é o host, qual que é o meu login e
+
+51
+00:05:27.900 --> 00:05:34.420
+qual que é o coverage, esse meu login aqui, o que vai acontecer, eu tenho que
+
+52
+00:05:34.420 --> 00:05:40.900
+pegar basicamente aquele token que a gente acabou utilizando aquela hora,
+
+53
+00:05:40.900 --> 00:05:45.980
+deixa eu ver se eu consigo pegar aqui, que vai ficar até mais fácil, aqui, que é
+
+54
+00:05:45.980 --> 00:05:53.780
+esse camarada aqui, deixa eu colocar aqui e prontinho,
+
+55
+00:05:53.780 --> 00:05:58.660
+então o que acontece galera, com essa informação e como eu tenho esse Sonar
+
+56
+00:05:58.660 --> 00:06:06.180
+Project, quando eu rodar o Sonar Scanner,
+
+57
+00:06:06.180 --> 00:06:11.740
+agora eu não preciso mais passar aquele monte de parâmetro, basta eu rodar aqui
+
+58
+00:06:11.740 --> 00:06:17.260
+o Sonar Scanner, ele vai ler esse meu Sonar Project, pronto, o properties e daí ele
+
+59
+00:06:17.260 --> 00:06:23.300
+já vai mandar a parada lá para o nosso Sonar Cube, então vou dar um enter aqui
+
+60
+00:06:25.140 --> 00:06:30.940
+e subiu, maravilha! Toda vez que a gente sobe, você vai ver que ele demora às
+
+61
+00:06:30.940 --> 00:06:38.020
+vezes um tempinho para receber essa informação, então é importante
+
+62
+00:06:38.020 --> 00:06:41.820
+você saber, às vezes demora um pouco, às vezes demora muito, às vezes demora pouco,
+
+63
+00:06:41.820 --> 00:06:45.940
+depende muito de como está a parada, e aqui você vai ver que eu já tenho
+
+64
+00:06:45.940 --> 00:06:53.180
+um new code aqui para mim, duplications e etc,
+
+65
+00:06:53.180 --> 00:06:58.060
+vamos aguardar o overall code, olha aqui que interessante, aqui ele já está
+
+66
+00:06:58.060 --> 00:07:04.500
+trazendo para mim aquele resultado de 50% de cobertura de código,
+
+67
+00:07:04.500 --> 00:07:08.900
+e eu vou dar um enter agora aqui, ele está falando que o meu arquivo sun.go
+
+68
+00:07:08.900 --> 00:07:14.220
+é 50% de cobertura, se eu clicar aqui, olha só que maneiro,
+
+69
+00:07:14.220 --> 00:07:20.460
+ele sabe que aqui está coberto de testes, mas essa minha função mem não está com
+
+70
+00:07:20.460 --> 00:07:24.900
+cobertura de teste, eu não vou deixar ela por enquanto, mas uma coisa que você
+
+71
+00:07:25.020 --> 00:07:31.220
+deve ter percebido, mesmo com isso, ele passou, e lembra que aqui no meu
+
+72
+00:07:31.220 --> 00:07:36.580
+quality gate, eu tinha falado que eu precisava de pelo menos aqui 85%,
+
+73
+00:07:36.580 --> 00:07:42.660
+por que ele passou? Porque eu tenho pouquíssimas linhas aqui no meu projeto,
+
+74
+00:07:42.660 --> 00:07:47.460
+então quando eu tenho poucas linhas aqui, o que vai acontecer simplesmente,
+
+75
+00:07:47.460 --> 00:07:54.020
+ele não vai necessariamente bloquear, mas vamos adicionar mais algumas linhas no
+
+76
+00:07:54.020 --> 00:07:58.260
+nosso projeto, somente para a gente ter essa certeza, vamos ver se o nosso
+
+77
+00:07:58.260 --> 00:08:02.500
+projeto, se a gente consegue fazer o nosso projeto colocar, eu vou fazer o
+
+78
+00:08:02.500 --> 00:08:09.900
+seguinte, somente para ficar fácil, eu vou colocar de subtração,
+
+79
+00:08:10.700 --> 00:08:19.300
+eu vou colocar aqui, é times, que é de multiplicação,
+
+80
+00:08:19.300 --> 00:08:31.580
+eu vou colocar um sum x, que ele vai somar mais vezes o a, e vamos ver se ele vai
+
+81
+00:08:31.580 --> 00:08:35.940
+fazer alguma modificação com isso, para isso eu tenho que rodar o teste primeiro
+
+82
+00:08:35.940 --> 00:08:42.300
+novamente, e ele falou que a minha cobertura agora está apenas com 20%,
+
+83
+00:08:42.300 --> 00:08:50.900
+vou rodar aqui o soner scanner, ele vai mandar aqui para mim, e daqui a pouco
+
+84
+00:08:50.900 --> 00:08:56.540
+quando eu atualizar, ele vai trazer aqui para mim o resultado, e ele já trouxe,
+
+85
+00:08:56.540 --> 00:09:02.820
+olha só que maneiro, o meu quality gate falhou agora, e falou que o meu novo
+
+86
+00:09:02.820 --> 00:09:10.060
+código aqui, ele está com menos de 85% de cobertura aqui para mim,
+
+87
+00:09:10.060 --> 00:09:14.780
+então isso aqui é um ponto importante, deixa eu só ver uma coisinha aqui,
+
+88
+00:09:14.780 --> 00:09:19.780
+legal, olha só que interessante, ele falou que essa parte está com cobertura de
+
+89
+00:09:19.780 --> 00:09:26.980
+código, mas essas partes aqui, não estão com cobertura, então eu preciso cobrir
+
+90
+00:09:26.980 --> 00:09:32.900
+isso, para que eu tenha essa opção aqui, para eu conseguir trabalhar,
+
+91
+00:09:32.900 --> 00:09:38.980
+então isso aqui galera, é extremamente importante para eu conseguir olhar, ele
+
+92
+00:09:38.980 --> 00:09:45.060
+falou pra mim que eu só tenho 20% de cobertura de código, então já deu pra
+
+93
+00:09:45.060 --> 00:09:51.380
+você perceber, como que o sonar cube ele funciona, e como que você consegue
+
+94
+00:09:51.380 --> 00:09:56.820
+trabalhar com a parte de cobertura de código especificamente, para que nós
+
+95
+00:09:56.900 --> 00:10:01.820
+possamos ter esse resultado. Agora, o que você deve estar perguntando pra mim é o
+
+96
+00:10:01.820 --> 00:10:08.500
+seguinte, ah Wesley, eu entendi, mas eu não sei, como é que eu faço isso com
+
+97
+00:10:08.500 --> 00:10:12.340
+Node, por exemplo, como é que eu faço isso com PHP, como é que isso funciona?
+
+98
+00:10:12.340 --> 00:10:18.060
+Para todas as linguagens de programação, existe uma forma que você consegue
+
+99
+00:10:18.060 --> 00:10:24.420
+exportar o relatório de cobertura, e baseado nesse relatório, você vai
+
+100
+00:10:24.420 --> 00:10:29.860
+passar lá naquele seu arquivinho, sonar.properties, e daí ele vai conseguir ter
+
+101
+00:10:29.860 --> 00:10:35.900
+esse resultado. E pra eu não passar como mentiroso aqui pra você, o que eu vou
+
+102
+00:10:35.900 --> 00:10:39.620
+fazer agora é o seguinte, vamos repetir e fazer um exemplo muito
+
+103
+00:10:39.620 --> 00:10:45.340
+simples como esse, utilizando o javascript com o Node.js, então até o
+
+104
+00:10:45.340 --> 00:10:54.620
+nosso próximo vídeo.
+

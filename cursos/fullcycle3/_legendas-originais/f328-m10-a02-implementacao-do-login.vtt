@@ -1,0 +1,722 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.500
+Salve, Dez, beleza? Continua a nossa saga aqui no Kikloke.
+
+2
+00:00:03.640 --> 00:00:09.400
+Agora, vamos implementar o login do Resource Order,
+
+3
+00:00:09.540 --> 00:00:12.200
+Password Credentials ou Direct Grant.
+
+4
+00:00:13.340 --> 00:00:16.300
+Eu vou utilizar o Express.
+
+5
+00:00:17.100 --> 00:00:20.900
+Lembrando que a gente poderia trabalhar também com o React.
+
+6
+00:00:23.000 --> 00:00:28.100
+Vou pegar lá o meu arquivo index.ts.
+
+7
+00:00:29.100 --> 00:00:32.400
+Vamos criar aqui uma pastinha source com esse arquivo
+
+8
+00:00:32.540 --> 00:00:36.200
+e nós vamos reaproveitar algumas coisas.
+
+9
+00:00:38.460 --> 00:00:39.500
+Beleza.
+
+10
+00:00:41.860 --> 00:00:43.760
+A gente vai trabalhar com a sessão da mesma forma,
+
+11
+00:00:43.900 --> 00:00:46.460
+porque nós vamos armazenar os tokens na nossa sessão,
+
+12
+00:00:46.600 --> 00:00:48.000
+uma vez que a gente tem a aplicação back-end
+
+13
+00:00:48.140 --> 00:00:51.200
+para poder fazer a reutilização.
+
+14
+00:00:53.200 --> 00:00:55.600
+Vamos começar aqui pelo login.
+
+15
+00:00:56.400 --> 00:01:00.860
+Na verdade, o login vai devolver uma página de login.
+
+16
+00:01:01.540 --> 00:01:08.200
+Então, posso fazer um resendfile,
+
+17
+00:01:12.100 --> 00:01:14.400
+passando um HTML qualquer.
+
+18
+00:01:16.340 --> 00:01:18.460
+Eu já tenho esse HTML pronto aqui.
+
+19
+00:01:18.600 --> 00:01:21.800
+Na verdade, acho que nem precisa digitar do zero.
+
+20
+00:01:22.540 --> 00:01:24.440
+Vou colocar um login HTML.
+
+21
+00:01:26.600 --> 00:01:31.900
+Então, aqui uma página de login muito simples.
+
+22
+00:01:32.460 --> 00:01:35.000
+Ao clicar no botão de login,
+
+23
+00:01:35.500 --> 00:01:39.200
+o formulário vai enviar o username e o password.
+
+24
+00:01:42.160 --> 00:01:45.000
+Aqui eu vou definir já, pelo menos,
+
+25
+00:01:47.340 --> 00:01:48.300
+como tem que ser,
+
+26
+00:01:48.440 --> 00:01:50.340
+porque eu estava fazendo um teste com o admin,
+
+27
+00:01:50.460 --> 00:01:54.400
+que seria o que nós estamos utilizando ali com o nosso.
+
+28
+00:01:55.660 --> 00:01:57.460
+Então, maravilha.
+
+29
+00:01:58.900 --> 00:02:01.900
+Vamos entrar aqui no container.
+
+30
+00:02:03.540 --> 00:02:07.540
+exec app-bash.
+
+31
+00:02:09.740 --> 00:02:13.840
+Eu já posso fazer aqui o mesmo comandinho aqui no package.json.
+
+32
+00:02:14.260 --> 00:02:20.600
+A gente vai pegar o Node.mon lá do authorization code.
+
+33
+00:02:21.400 --> 00:02:23.700
+E aqui eu vou colocar...
+
+34
+00:02:24.660 --> 00:02:26.360
+Aqui está um nome, não é?
+
+35
+00:02:26.500 --> 00:02:27.700
+Vou colocar resource warner,
+
+36
+00:02:27.840 --> 00:02:29.200
+senão vai ficar muito grande.
+
+37
+00:02:29.800 --> 00:02:32.340
+E o nome da pasta que ficou grandinho,
+
+38
+00:02:32.460 --> 00:02:34.500
+eu não vou me arriscar a digitar,
+
+39
+00:02:35.760 --> 00:02:38.800
+com uma grande probabilidade de errar.
+
+40
+00:02:39.940 --> 00:02:41.300
+Então, eu tiro isso daqui.
+
+41
+00:02:41.700 --> 00:02:42.700
+Beleza.
+
+42
+00:02:43.300 --> 00:02:47.000
+Quando eu fui testar esse comando, inclusive até o authorization code,
+
+43
+00:02:47.140 --> 00:02:50.700
+aconteceu um erro aqui de lidar com o TypeScript.
+
+44
+00:02:50.760 --> 00:02:51.800
+Eu achei estranho,
+
+45
+00:02:51.940 --> 00:02:57.460
+por a gente não ter mudado as versões das bibliotecas,
+
+46
+00:02:57.600 --> 00:03:00.500
+mas acaba que quando a gente agregou o byte,
+
+47
+00:03:00.940 --> 00:03:02.760
+algumas coisas foram mudadas.
+
+48
+00:03:02.900 --> 00:03:07.700
+Na verdade, nem era um erro por conta que o byte trouxe outras libs,
+
+49
+00:03:08.240 --> 00:03:09.640
+mas é por conta da versão do Node.
+
+50
+00:03:09.760 --> 00:03:11.240
+A gente estava usando a versão 19,
+
+51
+00:03:11.360 --> 00:03:15.240
+que era uma versão que não era nem LTS.
+
+52
+00:03:15.800 --> 00:03:19.400
+Então, eu acabei mudando a versão aqui para 18,
+
+53
+00:03:19.500 --> 00:03:21.000
+que é LTS,
+
+54
+00:03:21.640 --> 00:03:22.640
+e deu tudo certo.
+
+55
+00:03:22.760 --> 00:03:26.040
+Então, você faça essa mudança aí na sua máquina também.
+
+56
+00:03:26.160 --> 00:03:27.700
+É importante ponderar isso aqui,
+
+57
+00:03:27.840 --> 00:03:29.860
+que eu vou executar daqui para frente para a versão 18.
+
+58
+00:03:30.000 --> 00:03:33.600
+Se a gente tiver outro problema, muda lá para uma 20 da vida,
+
+59
+00:03:33.740 --> 00:03:36.000
+mas acho que a 18 vai ser tudo bem,
+
+60
+00:03:36.140 --> 00:03:40.440
+porque é LTS e a gente mantém mais estabilidade.
+
+61
+00:03:41.260 --> 00:03:43.340
+Então, vamos fazer o seguinte aqui.
+
+62
+00:03:43.460 --> 00:03:47.800
+Eu vou rodar o npm run resource warner.
+
+63
+00:03:49.400 --> 00:03:51.660
+Ele está ali ouvindo a porta 3.000.
+
+64
+00:03:52.500 --> 00:03:56.160
+E agora, voltando para cá, na nossa página aqui de login,
+
+65
+00:03:56.700 --> 00:03:59.560
+nós vamos pegar o diretório corrente
+
+66
+00:03:59.700 --> 00:04:04.860
+e pegar a página de login.html.
+
+67
+00:04:05.260 --> 00:04:06.960
+Então, ao acessar aqui,
+
+68
+00:04:09.400 --> 00:04:10.960
+vou pegar o navegador,
+
+69
+00:04:11.560 --> 00:04:13.400
+ou melhor, nem precisa de navegador.
+
+70
+00:04:14.660 --> 00:04:16.100
+Vamos usar o próprio...
+
+71
+00:04:17.100 --> 00:04:19.660
+Já passa 3.000, o próprio browser interno.
+
+72
+00:04:20.500 --> 00:04:23.960
+Ao fazer aqui o login, está aqui o meu usuário e a minha senha.
+
+73
+00:04:24.100 --> 00:04:26.840
+Então, a gente já conseguiu mostrar o nosso formulário.
+
+74
+00:04:26.960 --> 00:04:28.960
+Isso aqui é mel na chupeta,
+
+75
+00:04:29.100 --> 00:04:32.040
+não pode ter erro em fazer isso aqui.
+
+76
+00:04:32.160 --> 00:04:35.760
+Agora, nós podemos implementar a ação do nosso formulário,
+
+77
+00:04:35.900 --> 00:04:39.560
+porque nós vamos enviar um post para a mesma rota.
+
+78
+00:04:39.700 --> 00:04:41.360
+Então, nós vamos criar a mesma rota,
+
+79
+00:04:41.500 --> 00:04:44.440
+porém com um verbo HTTP diferente.
+
+80
+00:04:44.440 --> 00:04:47.380
+Então, vai ser aqui o barra login com post.
+
+81
+00:04:48.000 --> 00:04:50.180
+Será que ele já vai fazer aqui para mim?
+
+82
+00:04:50.300 --> 00:04:53.840
+Vou deixar essa brincadeira rolar para ver se...
+
+83
+00:04:56.780 --> 00:04:58.440
+E aí, o compile.json parou?
+
+84
+00:05:01.100 --> 00:05:06.180
+Bom, acho que o compile.json está meio em dúvida aqui do que fazer.
+
+85
+00:05:06.300 --> 00:05:09.440
+Nós vamos receber aqui os nossos dados.
+
+86
+00:05:09.500 --> 00:05:12.200
+Como nós vamos receber aqui o nosso formulário,
+
+87
+00:05:12.340 --> 00:05:20.340
+em cima eu tenho que fazer um app.use express url encoded,
+
+88
+00:05:22.480 --> 00:05:25.440
+passando um extended igual a true.
+
+89
+00:05:26.440 --> 00:05:30.940
+Isso aqui é para a gente já receber os dados do nosso formulário aqui.
+
+90
+00:05:31.080 --> 00:05:32.580
+E o safadinho já está aqui.
+
+91
+00:05:32.700 --> 00:05:36.700
+Então, a gente já vai receber os dados do nosso formulário aqui.
+
+92
+00:05:36.940 --> 00:05:41.840
+Do nosso formulário aqui, e o safadinho não colocou para mim.
+
+93
+00:05:46.440 --> 00:05:50.360
+Então, do Bory, eu recebo as duas informações.
+
+94
+00:05:50.500 --> 00:05:53.760
+Agora, aqui no caso, ele está colocando...
+
+95
+00:05:55.700 --> 00:05:59.140
+Se bem que daria para poder fazer diretamente na requisição,
+
+96
+00:06:00.760 --> 00:06:02.800
+não preciso do form.url ali,
+
+97
+00:06:03.800 --> 00:06:07.540
+vamos colocar um await do FATAPI.
+
+98
+00:06:08.060 --> 00:06:11.260
+Aí nós vamos ter, a primeira coisa, o url,
+
+99
+00:06:14.260 --> 00:06:16.700
+que vai ser exatamente...
+
+100
+00:06:16.840 --> 00:06:20.900
+Ele colocou hostdocker interno 8080,
+
+101
+00:06:21.040 --> 00:06:23.840
+o nosso realm está certinho, essa aqui é o url.
+
+102
+00:06:26.460 --> 00:06:30.460
+Agora, vem aqui o nosso objeto, a gente vai enviar um post,
+
+103
+00:06:31.120 --> 00:06:34.860
+colocando o content-type form.url encoded,
+
+104
+00:06:35.900 --> 00:06:37.060
+e vem o Bory.
+
+105
+00:06:37.200 --> 00:06:39.600
+Aí a gente já coloca aqui o form.url encoded.
+
+106
+00:06:43.960 --> 00:06:44.960
+E pronto.
+
+107
+00:06:46.460 --> 00:06:51.760
+O que vai mudar para essa questão do direct grant,
+
+108
+00:06:51.900 --> 00:06:56.560
+ou resource warning, vai ser justamente o grant-type password.
+
+109
+00:06:56.700 --> 00:06:59.760
+Acho que a gente chegou a utilizar, a gente chegou a utilizar lá atrás.
+
+110
+00:06:59.900 --> 00:07:00.900
+É verdade.
+
+111
+00:07:01.620 --> 00:07:07.100
+Nós utilizamos esse recurso para poder gerar o token diretamente,
+
+112
+00:07:07.220 --> 00:07:10.860
+porque é o fluxo mais rápido, não tinha nem lembrado disso.
+
+113
+00:07:11.960 --> 00:07:13.700
+Aqui o primeiro exemplo.
+
+114
+00:07:13.820 --> 00:07:16.660
+Agora a gente pode colocar aqui direct grant,
+
+115
+00:07:18.100 --> 00:07:22.160
+ou resource warning.
+
+116
+00:07:24.320 --> 00:07:26.400
+Vou acrescentar esse nome grandão aí.
+
+117
+00:07:27.260 --> 00:07:28.260
+Tá.
+
+118
+00:07:29.400 --> 00:07:34.200
+Maravilha. Então, aqui nós recebemos a nossa resposta,
+
+119
+00:07:35.660 --> 00:07:37.700
+a resposta HTTP.
+
+120
+00:07:38.800 --> 00:07:40.300
+Depois disso,
+
+121
+00:07:42.700 --> 00:07:46.400
+a gente tem que pegar o result,
+
+122
+00:07:46.540 --> 00:07:48.600
+vou deixar ele pegar o result dessa forma.
+
+123
+00:07:49.500 --> 00:07:51.700
+Fazemos um react session,
+
+124
+00:07:52.100 --> 00:07:56.140
+user igual ao result, depois faz lá um save
+
+125
+00:07:57.760 --> 00:07:58.760
+na sessão.
+
+126
+00:07:58.900 --> 00:08:02.500
+E aqui a gente coloca aquele velho expect error.
+
+127
+00:08:05.100 --> 00:08:08.600
+E depois se redireciona ali para o admin.
+
+128
+00:08:10.200 --> 00:08:12.700
+Então, aqui redirect para o admin,
+
+129
+00:08:12.840 --> 00:08:15.300
+que seria o que a gente tem que fazer aqui.
+
+130
+00:08:15.440 --> 00:08:16.840
+Ele está achando porque...
+
+131
+00:08:17.080 --> 00:08:18.580
+Coloquei tipo...
+
+132
+00:08:19.200 --> 00:08:20.700
+A verdade é que é res, não é?
+
+133
+00:08:22.340 --> 00:08:24.240
+É o res, redireciona para o admin.
+
+134
+00:08:24.380 --> 00:08:25.380
+Beleza.
+
+135
+00:08:26.840 --> 00:08:30.140
+O logout eu não quero fazer aqui nessa aula,
+
+136
+00:08:30.280 --> 00:08:31.840
+depois a gente conversa sobre isso.
+
+137
+00:08:31.980 --> 00:08:35.240
+Tem o admin aqui que vai mostrar as mesmas informações.
+
+138
+00:08:35.380 --> 00:08:37.940
+Então, a lógica é justamente essa.
+
+139
+00:08:38.080 --> 00:08:43.140
+Faz lá a requisição, a gente armazena as informações localmente aqui.
+
+140
+00:08:43.140 --> 00:08:46.240
+Vou fazer um console.log.result
+
+141
+00:08:46.380 --> 00:08:48.880
+para sempre ficar ali no console
+
+142
+00:08:50.480 --> 00:08:51.880
+o que foi feito.
+
+143
+00:08:52.000 --> 00:08:55.000
+Tira esse cripto aqui que não precisa ser utilizado.
+
+144
+00:08:55.140 --> 00:08:56.140
+Show de bola.
+
+145
+00:08:57.280 --> 00:08:58.280
+Tudo ok.
+
+146
+00:08:58.400 --> 00:09:01.140
+Então, se pôr o browser...
+
+147
+00:09:05.480 --> 00:09:08.040
+Coloca na porta 3000, barra login.
+
+148
+00:09:09.940 --> 00:09:10.940
+Ao clicar,
+
+149
+00:09:11.940 --> 00:09:13.940
+eu acho que alguma coisa não deu certo
+
+150
+00:09:14.080 --> 00:09:16.940
+porque ele não fez o redirecionamento, ou fez.
+
+151
+00:09:18.580 --> 00:09:23.580
+Então, nós temos aqui os dois tokens.
+
+152
+00:09:23.700 --> 00:09:26.100
+Se a gente quiser trabalhar com a id token,
+
+153
+00:09:26.240 --> 00:09:30.440
+aí acrescenta-se aqui o scope.
+
+154
+00:09:32.840 --> 00:09:35.840
+OpenID, como, inclusive, nós fizemos...
+
+155
+00:09:36.840 --> 00:09:42.040
+OpenID, como, inclusive, nós fizemos lá atrás.
+
+156
+00:09:42.180 --> 00:09:46.300
+A gente falou do scope OpenID.
+
+157
+00:09:46.440 --> 00:09:50.140
+Mas por que ele não fez o redirect aqui?
+
+158
+00:09:56.880 --> 00:10:01.180
+Tem o barra admin, normalmente.
+
+159
+00:10:01.580 --> 00:10:05.080
+Inclusive, até o midor está presente.
+
+160
+00:10:07.640 --> 00:10:10.640
+O midor também funciona da mesma forma.
+
+161
+00:10:13.080 --> 00:10:16.280
+Aqui o isalf, a gente só verifica se tem acessão ou não.
+
+162
+00:10:16.420 --> 00:10:18.920
+Não muda essa parte.
+
+163
+00:10:21.380 --> 00:10:23.380
+Vamos rodar isso aqui num browser.
+
+164
+00:10:25.180 --> 00:10:27.680
+Vou pegar aqui o próprio Firefox.
+
+165
+00:10:32.180 --> 00:10:34.180
+Temos aqui rede.
+
+166
+00:10:37.180 --> 00:10:40.180
+Acredito que seja aquele simple browser ali,
+
+167
+00:10:40.320 --> 00:10:41.820
+que é muito simples e não foi.
+
+168
+00:10:41.940 --> 00:10:43.180
+Então, agora veio.
+
+169
+00:10:43.320 --> 00:10:46.320
+Então, nós temos acesso também ao id token.
+
+170
+00:10:46.440 --> 00:10:49.780
+Vamos ver se o scope ID...
+
+171
+00:10:49.920 --> 00:10:52.920
+Ou melhor, o scope está com o OpenID também.
+
+172
+00:10:53.040 --> 00:10:54.040
+Então, pronto.
+
+173
+00:10:54.180 --> 00:10:56.180
+A mesma coisa no React.
+
+174
+00:10:56.320 --> 00:10:59.320
+A diferença é que lá no React você vai fazer uma requisição ajax
+
+175
+00:10:59.660 --> 00:11:02.260
+utilizando feta API ou qualquer outra coisa.
+
+176
+00:11:02.380 --> 00:11:04.120
+Depois você armazena no cookie.
+
+177
+00:11:04.260 --> 00:11:05.920
+E isso a gente já mostrou aqui no curso.
+
+178
+00:11:06.060 --> 00:11:08.020
+Foi de bola. O processo é bem simples.
+
+179
+00:11:08.160 --> 00:11:12.360
+Na próxima aula, a gente conversa sobre o logout.
+
+180
+00:11:12.480 --> 00:11:14.760
+Então, é isso aí, pessoal. Até a próxima.
+

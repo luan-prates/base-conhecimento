@@ -1,0 +1,894 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.120
+Bom pessoal, agora que nós aprendemos a fazer um processo simples de
+
+2
+00:00:06.120 --> 00:00:12.000
+multistage building, ou seja, nós conseguimos pegar o resultado que
+
+3
+00:00:12.000 --> 00:00:18.440
+foi gerado nesse build, nessa etapa, nesse estágio e copiar o
+
+4
+00:00:18.440 --> 00:00:23.880
+resultado, os arquivos que foram gerados para esse processo aqui.
+
+5
+00:00:23.880 --> 00:00:30.320
+Então, nós vamos dar continuidade e fazer o seguinte, fazer com que o
+
+6
+00:00:30.320 --> 00:00:37.200
+Nginx consiga trabalhar como um proxy reverso, todo mundo que bater no Nginx
+
+7
+00:00:37.200 --> 00:00:43.880
+vai chamar o PHP, o PHP vai retornar para o Nginx e o Nginx vai retornar
+
+8
+00:00:43.880 --> 00:00:48.560
+o resultado final. Lembrando pessoal que esse processo aqui não acontece
+
+9
+00:00:48.560 --> 00:00:53.160
+apenas com PHP não, você pode fazer isso para Python, para Node, para qualquer
+
+10
+00:00:53.160 --> 00:00:57.320
+coisa, inclusive é super recomendável porque com o Nginx você consegue trabalhar
+
+11
+00:00:57.320 --> 00:01:03.160
+com o certificado SSL, fazer um monte de coisa desse tipo, coisas que eventualmente
+
+12
+00:01:03.160 --> 00:01:07.840
+outros servidores web não fazem, então sempre recomendável normalmente de forma
+
+13
+00:01:07.840 --> 00:01:12.840
+geral, botar o Nginx na frente. Então como é que a gente vai fazer?
+
+14
+00:01:12.840 --> 00:01:18.640
+Se nós temos agora aqui o nosso HTML do Nginx que a gente brincou e tudo mais,
+
+15
+00:01:18.640 --> 00:01:25.360
+eu vou fazer o seguinte agora, aqui é um Nginx que a gente estava
+
+16
+00:01:25.360 --> 00:01:31.640
+trabalhando, eu vou até colocar, ele está aqui o docker file dele, legal? Então legal, como
+
+17
+00:01:31.640 --> 00:01:36.880
+que eu vou trabalhar com o docker file do Nginx? A parada é o seguinte, o Nginx
+
+18
+00:01:36.880 --> 00:01:42.640
+ele possui um arquivo chamado de Nginx.conf onde você pode configurar os
+
+19
+00:01:42.640 --> 00:01:46.880
+seus domínios que você vai trabalhar, nesse nosso caso a gente vai trabalhar
+
+20
+00:01:47.080 --> 00:01:51.880
+apenas com o host, que vai ser o que a gente vai utilizar aqui com o
+
+21
+00:01:51.880 --> 00:01:57.880
+Laravel, então nesse nosso caso eu vou criar aqui um arquivo chamado de
+
+22
+00:01:57.880 --> 00:02:04.320
+Nginx.conf e aqui nós vamos colocar as configurações que nós precisamos para
+
+23
+00:02:04.320 --> 00:02:10.040
+botar o Laravel funcionar com o Nginx. Se você inclusive entrar aqui no site do
+
+24
+00:02:10.160 --> 00:02:19.280
+Laravel, eu acho que se eu colocar aqui Nginx, ele vai mostrar mais ou menos aqui
+
+25
+00:02:19.280 --> 00:02:26.640
+como que ele trabalha com o caso aqui do Nginx, ou seja, o arquivo de
+
+26
+00:02:26.640 --> 00:02:32.000
+configuração do Nginx. A única diferença aqui, o que a gente vai mudar é que ao
+
+27
+00:02:32.000 --> 00:02:38.040
+invés do Nginx acessar aqui a nossa aplicação através de um
+
+28
+00:02:38.040 --> 00:02:47.200
+arquivo .soc, a gente vai fazer isso remotamente utilizando o phpfpm, mas
+
+29
+00:02:47.200 --> 00:02:52.680
+num outro container, então a gente vai ter que passar uma url aqui, uma url que
+
+30
+00:02:52.680 --> 00:02:57.720
+eu digo o nome do servidor, na porta 9000, então isso é o que vai mudar
+
+31
+00:02:57.720 --> 00:03:01.560
+basicamente no que a gente está trabalhando. Então como que eu vou fazer
+
+32
+00:03:01.560 --> 00:03:04.600
+aqui? Eu tenho um arquivo já que eu deixei
+
+33
+00:03:04.600 --> 00:03:11.720
+meio que configurado para nos ajudar durante essa etapa aqui com o Nginx
+
+34
+00:03:11.720 --> 00:03:16.560
+deixa eu copiar, eu vou colar aqui, eu vou disponibilizar esse arquivo para
+
+35
+00:03:16.560 --> 00:03:23.080
+você, então fique tranquilo em relação a isso, tranquilo ou tranquila
+
+36
+00:03:23.080 --> 00:03:28.720
+então o que acontece agora aqui galera? Vou colocar aqui até a página, a pasta
+
+37
+00:03:28.720 --> 00:03:32.520
+public, que é a pasta do Laravel. Então o que acontece é o seguinte, a gente vai
+
+38
+00:03:32.520 --> 00:03:37.760
+rodar na porta 80, o arquivo index pode ser um index.php ou index.html
+
+39
+00:03:37.760 --> 00:03:43.240
+aqui ele está trabalhando com alguns processos de segurança, charset utf-8 e
+
+40
+00:03:43.240 --> 00:03:48.920
+aqui que nós vamos mudar a parada, fica ligado aqui, presta atenção agora
+
+41
+00:03:48.920 --> 00:03:55.840
+seguinte, o que eu estou falando é o seguinte, tudo que a gente acessar em
+
+42
+00:03:55.840 --> 00:04:00.800
+relação ao arquivo que tiver .php no final, você vai pegar o nome do arquivo
+
+43
+00:04:00.800 --> 00:04:08.360
+.php e vai pedir para esse cara ser executado aonde? No servidor cujo
+
+44
+00:04:08.360 --> 00:04:13.920
+nome seja laravel, aqui poderia ser inclusive um ip, mas a gente vai dar um
+
+45
+00:04:13.920 --> 00:04:19.680
+nome para o nosso container chamado laravel, na porta 9000
+
+46
+00:04:19.680 --> 00:04:24.600
+e olha só, aqui a gente deu um exposo na porta 9000, não sei se você está lembrado
+
+47
+00:04:24.600 --> 00:04:29.040
+então na porta 9000 e aqui a gente vai passar o caminho que esse cara vai
+
+48
+00:04:29.040 --> 00:04:34.560
+rodar e os parâmetros caso precisem, legal? Então isso aqui é um ponto
+
+49
+00:04:34.560 --> 00:04:40.800
+super importante para você se ligar, e aqui é o que acontece, quando a gente
+
+50
+00:04:40.800 --> 00:04:48.200
+acessar qualquer endereço dentro do nosso tipo assim, barra index ou barra
+
+51
+00:04:48.200 --> 00:04:51.840
+categoria, barra blog ou qualquer coisa no nosso sistema,
+
+52
+00:04:51.840 --> 00:05:00.080
+primeiramente ele vai tentar essa url chamando um arquivo a php, legal? Então
+
+53
+00:05:00.080 --> 00:05:07.320
+isso aí que vai ser o nosso ponto principal, então toda vez que eu acessar
+
+54
+00:05:07.320 --> 00:05:12.360
+barra blog, ele vai pegar essa url barra blog e ele vai passar index.php
+
+55
+00:05:12.360 --> 00:05:18.080
+blog aqui, e daí o laravel tem que se virar trabalhando com as urls
+
+56
+00:05:18.080 --> 00:05:24.320
+inteligentes aqui, mas isso não é um problema nosso, ele não está trabalhando com
+
+57
+00:05:24.320 --> 00:05:29.920
+logs, ele está ignorando o log no 5icon aqui no robots.txt
+
+58
+00:05:29.920 --> 00:05:35.120
+caso tenha alguma página 414, ele redireciona para o index e esse cara que
+
+59
+00:05:35.120 --> 00:05:40.360
+normalmente a gente usa para o Let's Encrypt, então de forma geral aqui
+
+60
+00:05:40.360 --> 00:05:44.720
+esse vai ser o arquivo do endnext, que a gente vai ter que injetar esse arquivo
+
+61
+00:05:44.720 --> 00:05:51.160
+dentro do nosso endnext, e por conta disso o que a gente vai fazer? Dentro do
+
+62
+00:05:51.160 --> 00:05:56.320
+nosso docker file do endnext, nós vamos trabalhar da seguinte forma agora, eu vou
+
+63
+00:05:56.320 --> 00:06:01.520
+colocar até um docker file do endnext.prod também, para ficar um pouco melhor de
+
+64
+00:06:01.520 --> 00:06:08.320
+como que a gente vai trabalhar, .prod aqui, e aqui eu vou trabalhar na
+
+65
+00:06:08.320 --> 00:06:18.640
+versão 1.15.0-arroba-alpine, legal? Então com isso agora a gente vai utilizar
+
+66
+00:06:18.640 --> 00:06:25.560
+essa parada aqui, agora o grande ponto que nós vamos fazer aqui com o endnext vai
+
+67
+00:06:25.560 --> 00:06:29.680
+ser o seguinte, eu vou rodar um comando de rm
+
+68
+00:06:29.680 --> 00:06:40.280
+rm-etc-endnext-conf.d-default.conf, que é a configuração default que o endnext faz,
+
+69
+00:06:40.280 --> 00:06:45.160
+quando ele vai subir, então essa é a nossa configuração default e eu estou
+
+70
+00:06:45.160 --> 00:06:49.800
+removendo esse arquivo, e na hora que eu estou removendo esse arquivo, o que eu vou
+
+71
+00:06:49.800 --> 00:06:56.560
+fazer agora? Eu vou copiar esse nosso arquivo, que é o nosso endnext.conf
+
+72
+00:06:56.560 --> 00:07:06.960
+que a gente criou, e jogar lá naquela pasta, .rm-etc-endnext-conf.d
+
+73
+00:07:06.960 --> 00:07:12.960
+Legal? Copiando esse arquivo para lá, a gente vai, quando o endnext subir, ele vai
+
+74
+00:07:12.960 --> 00:07:18.440
+buscar por todos os arquivos .conf e vai carregar esse nosso
+
+75
+00:07:18.440 --> 00:07:22.720
+endnext.conf aqui, basicamente vai ser assim de como que a banda vai
+
+76
+00:07:22.720 --> 00:07:31.120
+tocar, legal? E agora eu acho que, ah, tem uma coisa importantíssima agora, super
+
+77
+00:07:31.120 --> 00:07:36.640
+importante, o que acontece é o seguinte, para o endnext funcionar, a gente tem que
+
+78
+00:07:36.640 --> 00:07:41.400
+criar pelo menos um arquivinho php, nem que ele esteja em branco, para quando a
+
+79
+00:07:41.400 --> 00:07:48.680
+gente, quando alguém acessar qualquer coisa, ele bater no arquivo php e fazer a
+
+80
+00:07:48.720 --> 00:07:54.560
+chamada remota, senão ele vai dar erro 404, tá? Então nesse nosso caso aqui, o que
+
+81
+00:07:54.560 --> 00:08:01.000
+que a gente vai fazer? Eu vou dar um run makedir, nem preciso dar um makedir,
+
+82
+00:08:01.000 --> 00:08:10.440
+né? Eu vou dar um run, como que é a melhor forma? É, eu vou dar um makedir,
+
+83
+00:08:10.440 --> 00:08:19.480
+makedir barra var barra www barra public, menos p, tá? Menos p para ele criar o
+
+84
+00:08:19.480 --> 00:08:25.080
+diretório e subdiretórios, caso eles não existam, e agora eu vou dar um touch, apenas
+
+85
+00:08:25.080 --> 00:08:32.080
+para ele criar um arquivinho, barra var barra www barra public barra index.php
+
+86
+00:08:32.080 --> 00:08:37.160
+Então basicamente aqui, tá? Não sei se você se perdeu nessa parte ou não, mas
+
+87
+00:08:37.160 --> 00:08:43.840
+basicamente o que que eu tô dizendo? Quando o ndinx, tá? Percebam, uma coisa é o
+
+88
+00:08:43.840 --> 00:08:49.440
+laravel rodando num container, a outra coisa é o ndinx rodando num outro
+
+89
+00:08:49.440 --> 00:08:56.960
+container. Quando a pessoa acessar qualquer endereço do ndinx, tá? O arquivo
+
+90
+00:08:56.960 --> 00:09:04.360
+index.php tem que existir no ndinx, nem que esse arquivo não faça nada, nem que
+
+91
+00:09:04.360 --> 00:09:10.800
+ele seja um arquivo em branco, porque quando esse arquivo for chamado, o ndinx
+
+92
+00:09:10.800 --> 00:09:20.520
+vai chamar o nosso php no outro container. Se esse arquivo do ndinx não
+
+93
+00:09:20.520 --> 00:09:26.760
+existir, o ndinx vai retornar a 404, basicamente, tá? Então o que que vai
+
+94
+00:09:26.760 --> 00:09:33.560
+acontecer aqui nesse nosso caso? Eu criei um diretório barra var www barra
+
+95
+00:09:33.560 --> 00:09:44.240
+public, que vai ser o mesmo caminho aonde o laravel vai trabalhar, tá? Na
+
+96
+00:09:44.240 --> 00:09:48.360
+realidade não é barra public, é barra laravel barra public. Vamos acertar, foi até
+
+97
+00:09:48.360 --> 00:09:54.520
+bom ter olhado. Barra www barra laravel barra public.
+
+98
+00:09:54.520 --> 00:10:00.640
+Olha o Wesley se já estava dando uma esquecida, barra laravel barra public
+
+99
+00:10:00.640 --> 00:10:07.960
+barra laravel barra public, legal? E aqui, aqui tá certinho.
+
+100
+00:10:07.960 --> 00:10:13.200
+Então o que vai acontecer aqui, basicamente, quando eu acessar o ndinx, eu
+
+101
+00:10:13.200 --> 00:10:21.320
+vou cair nesse arquivo, esse arquivo vai chamar, basicamente, o php de forma
+
+102
+00:10:21.320 --> 00:10:27.960
+remota, lá no php fpm que a gente já gerou a nossa imagem, legal? Então essa
+
+103
+00:10:27.960 --> 00:10:32.960
+que é a nossa ideia, eu só estou gerando o comando etc, eu vou usar o padrão que o
+
+104
+00:10:32.960 --> 00:10:37.800
+ndinx já tem, então não preciso mais escrever nada por aqui. Então o que que
+
+105
+00:10:37.800 --> 00:10:44.560
+eu vou fazer aqui nesse momento? Eu vou gerar o build desse camarada, eu vou
+
+106
+00:10:44.560 --> 00:10:52.560
+até entrar na pasta ndinx para ficar mais fácil agora aqui, cd ndinx, tá escrito
+
+107
+00:10:52.560 --> 00:11:00.160
+errado ndinx, né? Cd ndinx, assim que escreve, eu inverti quando coloquei, vamos
+
+108
+00:11:00.160 --> 00:11:06.800
+entrar assim mesmo, depois eu arrumo essa pasta. Então aqui eu tenho o docker file
+
+109
+00:11:06.800 --> 00:11:11.440
+prod que a gente vai querer gerar e aqui o ndinx.conf que a gente está
+
+110
+00:11:11.440 --> 00:11:17.040
+trabalhando, legal? Então vamos ver essa parada rolar agora, então vou dar um
+
+111
+00:11:17.040 --> 00:11:24.640
+docker build-t weasel-williams barra ndinx, dois pontos prod, eu estou
+
+112
+00:11:24.640 --> 00:11:30.760
+tagueando como prod e aqui eu vou colocar "-f dockerfile.prod", legal?
+
+113
+00:11:30.760 --> 00:11:37.480
+E eu tenho que colocar um pontinho para dizer que o meu docker file está dentro
+
+114
+00:11:37.480 --> 00:11:46.640
+da pasta que eu estou no momento, legal? Vou dar um enter agora aqui, vamos botar
+
+115
+00:11:46.640 --> 00:11:53.720
+esse cara para baixar e prontinho a nossa imagem está tagueada aqui. Agora o
+
+116
+00:11:53.720 --> 00:11:57.000
+weasel, como que a gente vai botar esses caras para funcionar?
+
+117
+00:11:57.000 --> 00:12:02.360
+Então vai ser o seguinte, eu vou dar um docker run
+
+118
+00:12:02.360 --> 00:12:08.720
+"-d --"name", chamado laravel, e eu tenho que criar uma network
+
+119
+00:12:08.720 --> 00:12:15.880
+inclusive para botar os caras na mesma rede, vamos lá então, docker network list
+
+120
+00:12:15.880 --> 00:12:20.680
+eu tenho até a minha rede eu poderia colocar, mas eu vou chamar laranet
+
+121
+00:12:20.680 --> 00:12:29.120
+eu vou colocar docker network create laranet
+
+122
+00:12:29.120 --> 00:12:35.000
+aqui pra mim, essa network por padrão ela vai ser bridge, então se você
+
+123
+00:12:35.000 --> 00:12:39.320
+criar aqui network bridge, então os caras vão poder se comunicar
+
+124
+00:12:39.320 --> 00:12:45.840
+então agora sim, docker run "-d --"network", eu vou colocar laranet
+
+125
+00:12:45.840 --> 00:12:51.240
+"-name", chamado laravel, o nome da minha imagem que é
+
+126
+00:12:51.240 --> 00:12:56.880
+weasel-williams barra laravel, dois pontos prod, aqui pra mim e eu vou dar um
+
+127
+00:12:56.880 --> 00:13:02.320
+enter, vamos ver se a nossa imagem vai conseguir ficar de pé, vou dar um enter e
+
+128
+00:13:02.320 --> 00:13:08.240
+prontinho, vou dar um docker ps e a minha imagem do laravel está funcionando com a
+
+129
+00:13:08.240 --> 00:13:14.520
+porta 9000 exposta, não exposta para o meu computador, mas lá para a rede laranet
+
+130
+00:13:14.520 --> 00:13:18.600
+então quem estiver na rede laranet consegue acessar a porta 9000 do meu
+
+131
+00:13:18.600 --> 00:13:24.720
+container chamado laravel, e agora a gente vai fazer o enderex trabalhar
+
+132
+00:13:24.720 --> 00:13:32.680
+então a gente vai colocar docker run "-d --"network", chamado laranet
+
+133
+00:13:32.680 --> 00:13:38.440
+"-name", vou chamar de enderex, "-p", agora eu vou liberar a porta que eu quero
+
+134
+00:13:38.440 --> 00:13:43.800
+então vou colocar a porta 8080, dois pontos 80, ou seja, quando eu acessar a
+
+135
+00:13:43.800 --> 00:13:49.560
+porta 8080 do meu computador, eu vou acessar a porta 80 do enderex, legal?
+
+136
+00:13:49.560 --> 00:13:55.280
+e agora eu vou colocar a minha imagem Wesley Williams barra enderex, dois pontos
+
+137
+00:13:55.280 --> 00:14:02.280
+prod aqui, uma tag que eu criei, apenas vou dar um enter e vamos ver se o enderex
+
+138
+00:14:02.280 --> 00:14:10.040
+fica de pé, docker ps, o enderex está de pé aqui pra gente agora galera, na porta
+
+139
+00:14:10.040 --> 00:14:19.400
+8080, então agora em tese, se eu acessar a porta 8080, aqui eu tenho que
+
+140
+00:14:19.400 --> 00:14:26.600
+cair no enderex, que vai chamar o laravel, vamos ver, opa, deu file not found
+
+141
+00:14:26.600 --> 00:14:31.040
+então tem alguma coisa errada aqui em relação à parte da nossa imagem, por que?
+
+142
+00:14:31.040 --> 00:14:37.280
+porque quando eu estou acessando aqui a porta 8080, o enderex não está
+
+143
+00:14:37.280 --> 00:14:43.600
+conseguindo acessar o meu arquivo index.php, provavelmente, então isso aqui a
+
+144
+00:14:43.600 --> 00:14:48.440
+gente vai ter que arrumar, vamos lá então, é bom esses errinhos darem, eu
+
+145
+00:14:48.440 --> 00:14:52.680
+poderia estar editando nesse momento esse vídeo, porque deu um erro, mas eu
+
+146
+00:14:52.680 --> 00:14:55.840
+prefiro mostrar pra você, porque esse erro pode acontecer
+
+147
+00:14:55.840 --> 00:14:59.640
+primeira coisa que eu vou fazer, eu vou dar um docker logs e eu vou colocar aqui
+
+148
+00:14:59.640 --> 00:15:06.360
+enderex, pra ver o erro que ele está dando, então pode ver que ele conseguiu
+
+149
+00:15:06.360 --> 00:15:16.320
+fazer a chamada aqui para o arquivo 9000, para o php.fpm, mas o que deve
+
+150
+00:15:16.320 --> 00:15:21.720
+estar acontecendo, é que o meu php.fpm deve estar buscando na pasta var
+
+151
+00:15:21.720 --> 00:15:28.880
+barra ww barra html, então o próprio php.fpm não está encontrando o arquivo, então eu
+
+152
+00:15:28.880 --> 00:15:33.600
+vou fazer uma pequena mudança aqui pra mim, olha só que interessante, ele
+
+153
+00:15:33.600 --> 00:15:37.720
+não está encontrando aqui, então vou fazer uma mudança rápida aqui pra ficar
+
+154
+00:15:37.720 --> 00:15:42.880
+um pouco mais fácil, eu vou fazer o seguinte, eu vou tirar essa pasta chamada
+
+155
+00:15:42.880 --> 00:15:52.720
+de html, eu vou colocar uma pasta chamada public, a pasta html quer dizer, e aqui eu
+
+156
+00:15:52.720 --> 00:15:57.480
+vou colocar uma pasta html, provavelmente o php.fpm deve estar apontando para
+
+157
+00:15:57.480 --> 00:16:06.160
+esse endereço, aqui agora no meu enderex.conf, eu vou apontar esse cara
+
+158
+00:16:06.160 --> 00:16:16.200
+aqui para a pasta html também, legal, mas agora o que vai acontecer,
+
+159
+00:16:16.200 --> 00:16:22.920
+o que vai acontecer, vai ser o seguinte, aqui na minha imagem laravel, eu vou ter
+
+160
+00:16:22.920 --> 00:16:28.240
+que provavelmente criar um link simbólico, olha só o que eu vou fazer, eu
+
+161
+00:16:28.240 --> 00:16:35.960
+vou fazer o seguinte, na hora que chegar aqui, eu vou dar um run
+
+162
+00:16:35.960 --> 00:16:50.440
+ln-s public html, ln-s, o que que eu estou fazendo galera, eu não sei se
+
+163
+00:16:50.440 --> 00:16:55.600
+você sabe o que é um link simbólico, eu vou explicar rapidamente aqui, essa
+
+164
+00:16:55.600 --> 00:17:00.280
+parada inclusive só funciona no linux, ou no mac e etc, por isso que eu espero que
+
+165
+00:17:00.280 --> 00:17:06.720
+você esteja utilizando o wsl2, mas mesmo se você não tivesse utilizando, na
+
+166
+00:17:06.720 --> 00:17:11.480
+imagem docker essa parada iria funcionar, o que que acontece, vamos imaginar que eu
+
+167
+00:17:11.480 --> 00:17:15.960
+tenho essa pasta chamada html, então se eu listar a página html, eu tenho um arquivo
+
+168
+00:17:15.960 --> 00:17:21.900
+index.html, agora vamos imaginar que eu quero criar um arquivo de atalho, uma
+
+169
+00:17:21.900 --> 00:17:27.240
+pasta atalho chamada Wesley, eu quero que quando acesse a pasta Wesley, mostre o
+
+170
+00:17:27.240 --> 00:17:33.280
+conteúdo que está dentro da pasta html, então eu vou colocar ln-s a pasta
+
+171
+00:17:33.280 --> 00:17:41.960
+html para a pasta Wesley, então o que vai acontecer agora aqui, vai ser o seguinte,
+
+172
+00:17:41.960 --> 00:17:46.080
+está vendo que eu estou com uma pasta Wesley aqui, essa pasta Wesley ela é um
+
+173
+00:17:46.080 --> 00:17:50.640
+link simbólico, então olha só que interessante, quer dizer que toda vez que
+
+174
+00:17:50.640 --> 00:17:56.440
+eu acessar a pasta Wesley, eu vou estar apontando para a pasta html, como o nosso
+
+175
+00:17:56.440 --> 00:18:02.120
+laravel ele possui uma pasta public, e a gente está querendo mandar o cara para a
+
+176
+00:18:02.120 --> 00:18:06.440
+pasta html, o que que eu vou fazer, eu vou criar
+
+177
+00:18:06.440 --> 00:18:12.720
+simplesmente um link simbólico aqui pra gente, então quando o cara acessar a
+
+178
+00:18:12.720 --> 00:18:17.320
+pasta html, ele vai estar vendo o conteúdo da public,
+
+179
+00:18:17.320 --> 00:18:22.440
+essa que é a nossa sacada aqui, então cria um link simbólico para tentar
+
+180
+00:18:22.440 --> 00:18:29.880
+facilitar a nossa vida aqui, então acho que isso aqui deve nos ajudar nesse
+
+181
+00:18:29.880 --> 00:18:34.760
+processo, eu vou até colocar aqui em cima, em relação a parte das permissões,
+
+182
+00:18:34.800 --> 00:18:39.080
+então para isso galera, eu vou ter que fazer algumas coisas, a primeira coisa que
+
+183
+00:18:39.080 --> 00:18:45.080
+eu vou fazer, é dar um doc rm-f ao laravel, porque eu vou ter que refazer a
+
+184
+00:18:45.080 --> 00:18:50.640
+minha imagem, e também para o indinex, vou ter que derrubar esses caras, e agora eu
+
+185
+00:18:50.640 --> 00:18:54.480
+vou dar um build, novamente na minha imagem do indinex,
+
+186
+00:18:54.480 --> 00:19:08.640
+show de bola, e agora eu vou ter que dar um build no Wesley Williams
+
+187
+00:19:08.640 --> 00:19:19.000
+barra laravel, ele não pegou aqui o caminho, bom docker build-t Wesley
+
+188
+00:19:19.000 --> 00:19:26.240
+Williams barra laravel, eu vou dar um enter agora aqui,
+
+189
+00:19:26.240 --> 00:19:32.160
+eu vou buildar a minha nova imagem com laravel, e vamos torcer para essa
+
+190
+00:19:32.160 --> 00:19:35.920
+nossa manha de ter criado um link simbólico, nos ajude durante esse
+
+191
+00:19:35.920 --> 00:19:41.440
+processo, então galera, isso são malícias que a gente vai pegando
+
+192
+00:19:41.440 --> 00:19:47.760
+durante todo o processo, e eu espero que você tenha entendido essa ideia aqui,
+
+193
+00:19:48.160 --> 00:20:02.120
+então eu vou fazer agora o seguinte, docker run -d --network laranet --name laravel e
+
+194
+00:20:02.120 --> 00:20:08.520
+vou subir aqui, vou dar um docker ps, dar de pé nossa imagem laravel, e agora eu vou dar um
+
+195
+00:20:08.520 --> 00:20:19.200
+docker run -d --network chamada laranet --name indinex, vou dar um enter e
+
+196
+00:20:19.200 --> 00:20:24.200
+vamos ver se o indinex ficou no ar, tá no ar o nosso indinex, vamos ver se esse
+
+197
+00:20:24.200 --> 00:20:29.720
+cara vai funcionar agora, agora é a hora galera,
+
+198
+00:20:30.800 --> 00:20:38.280
+funcionou, então pessoal a gente conseguiu ter a nossa primeira experiência, como
+
+199
+00:20:38.280 --> 00:20:42.760
+se a gente estivesse em produção nesse momento, ou seja, eu estou acessando o
+
+200
+00:20:42.760 --> 00:20:49.600
+indinex, e quando eu acesso o indinex, o indinex acessa o php por trás dos panos
+
+201
+00:20:49.600 --> 00:20:54.840
+ali na porta 9000 no meu container chamado laravel, e daí nós conseguimos
+
+202
+00:20:54.840 --> 00:21:00.240
+chegar nesse resultado lindão aqui pra gente, então perceba, nós temos
+
+203
+00:21:00.240 --> 00:21:06.200
+imagens super pequenas, e nessa nossa imagem pequena nós conseguimos chegar
+
+204
+00:21:06.200 --> 00:21:13.840
+nesse resultado agora aqui, então basicamente nós temos um container se
+
+205
+00:21:13.840 --> 00:21:19.480
+comunicando com outro, então quando eu acesso o indinex, o indinex chama o meu
+
+206
+00:21:19.480 --> 00:21:25.680
+container que eu tô rodando o laravel, tudo bonitão, com uma imagem pequena, muito
+
+207
+00:21:25.680 --> 00:21:30.520
+mais otimizada, o indinex está pequenininho, está otimizado também, e fica tudo
+
+208
+00:21:30.520 --> 00:21:33.040
+bonito, agora um ponto bem importante que eu
+
+209
+00:21:33.040 --> 00:21:39.640
+quero dizer pra você, o negócio é o seguinte, o indinex ele também faz a
+
+210
+00:21:39.640 --> 00:21:47.560
+exposição de assets, ou seja, arquivos estáticos, como css, como imagens e etc,
+
+211
+00:21:47.560 --> 00:21:52.680
+se você olhar muito bem aqui, nós não fizemos e nós não copiamos imagens
+
+212
+00:21:52.680 --> 00:21:58.040
+nenhuma, inclusive isso aqui que está aparecendo aqui, eu acho que deve ser css,
+
+213
+00:21:58.040 --> 00:22:03.440
+canvas, sei lá o que eles estão usando aqui, então se você quisesse exibir as
+
+214
+00:22:03.440 --> 00:22:09.040
+imagens que estão no seu projeto laravel, se você tivesse imagens css etc,
+
+215
+00:22:09.040 --> 00:22:15.720
+você teria que copiar essas imagens que você fez no seu projeto laravel, por
+
+216
+00:22:15.720 --> 00:22:22.920
+exemplo, pra dentro do indinex, porque o php fpm não vai servir as imagens, ele
+
+217
+00:22:22.920 --> 00:22:28.720
+só serve arquivos php, então as imagens teriam que estar dentro do seu indinex
+
+218
+00:22:28.720 --> 00:22:32.120
+também, é somente um disclosure, nesse nosso caso a gente não está precisando
+
+219
+00:22:32.120 --> 00:22:37.160
+trabalhar com nada disso, então está tudo feliz e contente, tudo bonitão,
+
+220
+00:22:37.160 --> 00:22:42.200
+laravel funcionando e nós aqui muito felizes. Beleza? Espero que você tenha
+
+221
+00:22:42.200 --> 00:22:46.640
+gostado dessa aula, eu espero que você replique, eu sei que tem bastante coisa
+
+222
+00:22:46.640 --> 00:22:50.400
+que a gente trabalhou aqui, conceitos novos, mas eu acho que valeu a pena o
+
+223
+00:22:50.400 --> 00:22:53.400
+resultado final, né?
+

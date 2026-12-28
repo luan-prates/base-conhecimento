@@ -1,0 +1,398 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.640
+Olá pessoal, tudo bem? E agora a gente vai começar a falar de um ponto também que
+
+2
+00:00:07.640 --> 00:00:13.320
+é super importante e que faz parte de todo esse ponto quando a gente está
+
+3
+00:00:13.320 --> 00:00:20.040
+falando sobre observabilidade, que é em relação aos logs. Mas aqui é o
+
+4
+00:00:20.040 --> 00:00:24.720
+seguinte, eu quero fazer uma grande separação aqui pra você em relação a
+
+5
+00:00:24.720 --> 00:00:29.920
+essa parte de logs. Por que que eu estou dizendo isso? Porque eu posso fazer com
+
+6
+00:00:29.920 --> 00:00:40.360
+que a minha aplicação, ela gere logs específicos para que o APM possa fazer
+
+7
+00:00:40.360 --> 00:00:47.520
+a, vamos dizer, checkpoints ou marcar pontos específicos ali do que está
+
+8
+00:00:47.520 --> 00:00:52.160
+acontecendo. Então eu consigo capturar esse log de
+
+9
+00:00:52.160 --> 00:00:59.600
+forma mais precisa. Resumindo a história, basicamente eu escolho aonde no meu
+
+10
+00:00:59.600 --> 00:01:06.080
+software eu quero emitir um log e na hora que eu faço isso o APM é capaz de
+
+11
+00:01:06.080 --> 00:01:11.120
+fazer esse reconhecimento. Então esse vídeo aqui que a gente está
+
+12
+00:01:11.120 --> 00:01:18.480
+gravando é pra falar especificamente sobre esse tipo de log que vai nos
+
+13
+00:01:18.480 --> 00:01:23.760
+ajudar. E depois no próximo vídeo a gente vai falar sobre filebit e como
+
+14
+00:01:23.760 --> 00:01:28.680
+que a gente consegue fazer essa coleta de logs também. Maravilha?
+
+15
+00:01:28.680 --> 00:01:32.200
+Então vamos nessa aí pra gente conseguir entender melhor como que a
+
+16
+00:01:32.200 --> 00:01:36.360
+gente faz isso e no final das contas é até que é bem simples.
+
+17
+00:01:36.360 --> 00:01:39.920
+Então vamos lá aqui na tela do meu computador.
+
+18
+00:01:39.920 --> 00:01:47.040
+Bom, como você pode ver eu tô aqui no meu APM, tudo normal até aqui e agora eu
+
+19
+00:01:47.040 --> 00:01:51.960
+vou abrir meu Visual Studio Code. Aqui no Visual Studio Code eu vou abrir aqui a
+
+20
+00:01:51.960 --> 00:01:58.800
+nossa aplicação em Python pra te mostrar duas alterações que foram feitas aqui
+
+21
+00:01:58.800 --> 00:02:03.840
+somente pra você se ligar. Uma alteração é no arquivo settings aqui no
+
+22
+00:02:03.840 --> 00:02:12.000
+django, porque nesse arquivo settings a gente adicionou a camada de login e
+
+23
+00:02:12.000 --> 00:02:20.640
+nessa camada de login aqui você vai perceber que um dos handlers que a gente
+
+24
+00:02:20.640 --> 00:02:26.760
+está utilizando aqui pra log é o Elastic APM onde ele vai usar essa classe do
+
+25
+00:02:26.760 --> 00:02:32.240
+login handler que foi fornecida pela própria Elastic quando a gente instalou o
+
+26
+00:02:32.320 --> 00:02:38.560
+Elastic APM aqui no Python. Legal? Então eu tenho aqui os tipos de loggers que eu
+
+27
+00:02:38.560 --> 00:02:43.600
+posso trabalhar. Então aqui somente pra você entender, se eu colocar um logger
+
+28
+00:02:43.600 --> 00:02:50.080
+pra capturar django.db.backends e falar que esse logger é do tipo error
+
+29
+00:02:50.080 --> 00:02:55.680
+ele vai usar o Elastic APM como handler e vai gerar esse log. Tem um outro logger
+
+30
+00:02:55.680 --> 00:03:04.000
+aqui que é o MySite. Esse MySite é do tipo warning. Então se eu utilizar esse
+
+31
+00:03:04.000 --> 00:03:10.200
+log chamado MySite do tipo warning ele também vai mandar aqui pra mim pro APM.
+
+32
+00:03:10.200 --> 00:03:15.600
+Legal? Então essa que é a nossa ideia principal aqui que a gente fez a
+
+33
+00:03:15.600 --> 00:03:22.080
+alteração aqui no django. Agora aqui na nossa aplicação, se você der uma olhada
+
+34
+00:03:22.320 --> 00:03:26.040
+aqui na nossa aplicação exemplo e eu for aqui na parte da views,
+
+35
+00:03:26.040 --> 00:03:32.520
+olha só a alteração aqui que eu fiz no sistema. Eu importei aqui basicamente a
+
+36
+00:03:32.520 --> 00:03:38.840
+parte de login, criei aqui uma variável chamada o logger e o getlogger do
+
+37
+00:03:38.840 --> 00:03:45.320
+MySite. Quando eu pego do MySite ele sabe que se eu emitir um log warning ele vai
+
+38
+00:03:45.320 --> 00:03:52.000
+usar o Elastic APM aqui como handler. Legal? Então nesse nosso caso o que vai
+
+39
+00:03:52.000 --> 00:03:58.920
+acontecer? Eu utilizei aqui o logger.warning e eu
+
+40
+00:03:58.920 --> 00:04:05.280
+coloquei aqui dinizis a warning. Legal? E quando eu faço isso o que acontece?
+
+41
+00:04:05.280 --> 00:04:09.640
+Quando eu rodar meu programa e se ele cair ali ele vai ser marcado
+
+42
+00:04:09.640 --> 00:04:15.160
+automaticamente pra mim pelo APM. Então sabe aqueles debugs que a gente adora
+
+43
+00:04:15.160 --> 00:04:20.320
+fazer na nossa aplicação? A gente consegue fazer isso em produção de uma
+
+44
+00:04:20.320 --> 00:04:27.040
+forma muito mais decente agora utilizando o APM e utilizando o nosso
+
+45
+00:04:27.040 --> 00:04:32.200
+processo de log. Legal? Então isso vai nos ajudar bastante.
+
+46
+00:04:32.200 --> 00:04:37.560
+Então eu já salvei isso aqui e eu quero mostrar agora aqui pra você como que isso
+
+47
+00:04:37.560 --> 00:04:41.440
+aqui vai funcionar na prática. Então o que acontece? Eu estou aqui na
+
+48
+00:04:41.440 --> 00:04:48.840
+nossa nosso exemplo, vou dar um atualizar aqui pra gente. Legal? Até então tudo bem.
+
+49
+00:04:48.840 --> 00:04:53.600
+E agora quando a gente voltar aqui pro APM e dar um refresh
+
+50
+00:04:53.600 --> 00:05:02.840
+vamos aguardar a parada chegar aqui. A nossa transação, vamos ver aqui já
+
+51
+00:05:02.840 --> 00:05:11.160
+chegou aqui a nossa transação. Aí a nossa transação chegou, mas se você for
+
+52
+00:05:11.160 --> 00:05:15.080
+aqui em Errors, olha só que maneiro galera.
+
+53
+00:05:15.080 --> 00:05:23.120
+This is a warning. Então se você voltar aqui no Visual Studio Code é o código que
+
+54
+00:05:23.120 --> 00:05:30.760
+está aparecendo aqui. Então nesse nosso caso eu posso clicar aqui, eu vejo todas
+
+55
+00:05:30.760 --> 00:05:37.040
+as ocorrências que apareceu e eu consigo chegar aqui no código aonde isso foi
+
+56
+00:05:37.040 --> 00:05:43.280
+emitido pra mim. Então agora eu consigo colocar todos aqueles checkpoints na
+
+57
+00:05:43.280 --> 00:05:48.200
+hora que eu quero fazer um debug em produção, mas de uma forma agora muito
+
+58
+00:05:48.200 --> 00:05:55.640
+mais profissional e totalmente amarrada com o meu APM. Então isso muda
+
+59
+00:05:55.640 --> 00:06:01.640
+completamente e você é desenvolvedor você já deve saber disso, o nosso nível
+
+60
+00:06:01.640 --> 00:06:06.280
+de debugging, o nosso nível de entender o que está acontecendo na nossa
+
+61
+00:06:06.560 --> 00:06:10.320
+aplicação. Se eu for aqui na minha transação, ele vai mostrar as
+
+62
+00:06:10.320 --> 00:06:15.880
+transações e agora olha só que maneiro, na hora que eu caio aqui eu consigo ver
+
+63
+00:06:15.880 --> 00:06:20.840
+o que está vindo do CodeProgress, eu consigo ter todos os acessos do que está
+
+64
+00:06:20.840 --> 00:06:27.160
+acontecendo aqui, mas ao mesmo tempo que eu começar a cair na parte de
+
+65
+00:06:27.160 --> 00:06:34.040
+metadata, não é no metadata, é na parte de Errors, a gente consegue pegar
+
+66
+00:06:34.040 --> 00:06:39.760
+todas as informações que a gente acaba precisando. E aqui a gente vai
+
+67
+00:06:39.760 --> 00:06:44.880
+longe, a gente consegue pegar todos os traces que aconteceram aqui,
+
+68
+00:06:44.880 --> 00:06:50.080
+conseguem fazer toda a consulta do banco de dados e tudo mais, mas lembrando
+
+69
+00:06:50.080 --> 00:06:56.600
+sempre que eu tenho agora a opção de eu conseguir trabalhar aqui com tudo o que
+
+70
+00:06:56.600 --> 00:07:00.000
+está acontecendo. Deixa eu ver se eu consigo colocar aqui
+
+71
+00:07:00.000 --> 00:07:06.800
+trace logs, aqui ele vai cair na parte de logs, mas essa parte de logs é
+
+72
+00:07:06.800 --> 00:07:12.120
+diferente, porque ela é fora do APM, depois a gente vai cair nela inclusive
+
+73
+00:07:12.120 --> 00:07:17.840
+aqui, mas lembrando galera, quando a gente está no APM, a gente consegue cair
+
+74
+00:07:17.840 --> 00:07:23.240
+para cá, a gente consegue cair aqui, esse aqui é outro teste que eu estava
+
+75
+00:07:23.240 --> 00:07:29.760
+fazendo, onde ele está comparando com o dia anterior, os meus acessos e agora eu
+
+76
+00:07:29.760 --> 00:07:35.200
+consigo cair aqui, para conseguir fazer todas essas ocorrências de erro que ele
+
+77
+00:07:35.200 --> 00:07:40.760
+consegue trabalhar aqui para mim. Maravilha, agora uma coisa importante
+
+78
+00:07:40.760 --> 00:07:45.520
+aqui para você, esse é um recurso da biblioteca do
+
+79
+00:07:45.520 --> 00:07:53.600
+Elastic APM ProDjango, o que você tem que fazer é buscar as
+
+80
+00:07:53.600 --> 00:07:59.920
+bibliotecas oficiais do Elastic APM, para que? Para a sua linguagem principal que
+
+81
+00:07:59.920 --> 00:08:05.000
+você trabalha, então isso é um ponto importante, porque a gente consegue fazer
+
+82
+00:08:05.000 --> 00:08:12.200
+isso com diversas outras linguagens de programação, então se eu chegar aqui e
+
+83
+00:08:12.200 --> 00:08:24.840
+colocar elastic-apm-languages-supported-languages, aqui, acho que essa parte aqui que ele vai
+
+84
+00:08:24.840 --> 00:08:36.560
+mostrar, features, components in documentation, aqui, aqui são os agentes
+
+85
+00:08:36.560 --> 00:08:44.800
+oficiais que ele tem, então ele tem para Go, para Java, .NET, Node, PHP, Python, Ruby e o
+
+86
+00:08:44.800 --> 00:08:49.200
+JavaScript para a parte do front-end, então se por exemplo chegar aqui para
+
+87
+00:08:49.200 --> 00:08:54.600
+Node.js, ele vai mostrar como é que funciona essa parada aqui para o Node e
+
+88
+00:08:54.600 --> 00:08:58.680
+como que eu faço o setup, então ele tem exemplo aqui, por exemplo, para eu
+
+89
+00:08:58.680 --> 00:09:04.440
+trabalhar com o Express, então eu vou instalar aqui esse camarada, vou
+
+90
+00:09:04.440 --> 00:09:09.680
+passar o service name, token, API ou URL para fazer a configuração e a
+
+91
+00:09:09.680 --> 00:09:15.440
+partir de aí ele vai começar a pegar toda essa parte do APM, como que eu seto
+
+92
+00:09:15.440 --> 00:09:22.440
+o erro com o log? Coloco aqui, e daí eu coloco aqui, APM capture error e ele vai
+
+93
+00:09:22.440 --> 00:09:28.520
+capturar e vai aparecer o erro lá na APM, maravilha galera, então espero que você
+
+94
+00:09:28.600 --> 00:09:34.960
+tenha gostado aqui dessa parte, porque pra mim é realmente absurdo, ajuda pra
+
+95
+00:09:34.960 --> 00:09:39.800
+caramba a gente conseguir pegar essas informações que são importantes, jogar
+
+96
+00:09:39.800 --> 00:09:43.560
+para o APM e a gente conseguir saber tudo o que está acontecendo.
+
+97
+00:09:43.560 --> 00:09:48.360
+Maravilha? Então um grande abraço e no nosso próximo vídeo agora a gente vai
+
+98
+00:09:48.360 --> 00:09:53.680
+falar sobre o que? Sobre logs, mas num nível um pouco diferente, utilizando o
+
+99
+00:09:53.680 --> 00:09:58.240
+que? O Filebit, então vamos lá!
+

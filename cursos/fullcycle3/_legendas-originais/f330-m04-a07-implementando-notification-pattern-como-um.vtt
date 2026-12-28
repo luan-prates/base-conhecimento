@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.000
+Olá pessoal, sejam todos muito bem vindos a mais uma aula. E na aula passada, né, a gente fez toda a cobertura de testes, né, cobrimos o nosso Create Category Use Case com vários testes diferentes.
+
+2
+00:00:12.000 --> 00:00:21.000
+Só que na aula de hoje a gente vai fazer uma coisa diferente, né. Na aula de hoje, a gente vai cobrir um pouquinho sobre o Validation Render que a gente tá declarando aqui, né.
+
+3
+00:00:21.000 --> 00:00:28.000
+Se você for ver, deixa eu colapsar o menu aqui pra ficar mais fácil. Se você for ver, a gente tá usando o Trolls Validation Render, né.
+
+4
+00:00:28.000 --> 00:00:34.000
+Esse cara, ele basicamente pega o primeiro erro que foi feito, o append, e ele lança como uma exception.
+
+5
+00:00:34.000 --> 00:00:50.000
+Mas, é muito comum nesses cenários de cadastro de informação, a gente, né, o API, não lançar o primeiro erro e sim acumular todos os erros pertinentes à validação e devolver todos os erros de uma única vez, né.
+
+6
+00:00:50.000 --> 00:00:58.000
+Então, a gente pode fazer isso aqui também e eu vou mostrar pra vocês como fazer utilizando o Notification Pattern, né.
+
+7
+00:00:58.000 --> 00:01:10.000
+Não sei quem conhece, mas ele é um pattern que foi muito falado e muito vendido pelo Martin Fowler, né, um cara muito referência.
+
+8
+00:01:11.000 --> 00:01:21.000
+E esse pattern, né, basicamente a gente acumular os erros dentro de um objeto chamado Notification e devolver ele inteiro pro nosso cliente, né.
+
+9
+00:01:21.000 --> 00:01:33.000
+Então, bom, vamos começar a fazer, né, vamos por a mão na massa. A gente vai fechar aqui o Application, a gente vai trabalhar no Domain dessa vez pra criar o Notification Pattern lá nos Validation Renders, né.
+
+10
+00:01:33.000 --> 00:01:42.000
+Então, aqui a gente tem o Trolls e agora a gente vai ter mais um carinha aqui que é o Notification, tá.
+
+11
+00:01:42.000 --> 00:01:51.000
+O Notification, ele vai implementar o Validation Render, então vamos colocar todos os métodos aqui, ok.
+
+12
+00:01:51.000 --> 00:01:58.000
+E aí a gente vai trabalhar um a um, né. Então, o que a gente vai fazer? Primeiro, a gente vai declarar a lista, né.
+
+13
+00:01:58.000 --> 00:02:06.000
+A gente não falou que ele acumula, então ele de alguma maneira precisa ter uma lista de erros aqui, errors.
+
+14
+00:02:06.000 --> 00:02:19.000
+E aí a gente vai construir um construtor, né, um construtor privado, inclusive, para que a gente inicie esse cara, só que ele não vai receber os erros aqui direto.
+
+15
+00:02:20.000 --> 00:02:30.000
+Ou melhor, ele vai receber os erros aqui direto e a gente vai passar esses erros através de um Factory Method chamado Create,
+
+16
+00:02:32.000 --> 00:02:40.000
+cujo retorno é uma instância nova do new Notification passando um new ArrayList, né.
+
+17
+00:02:40.000 --> 00:02:48.000
+Então, instanciando a nossa Notification passando uma lista vazia de erros, né, ele começa zerado.
+
+18
+00:02:48.000 --> 00:02:56.000
+Um outro cara que a gente pode criar aqui também para facilitar, né, é já criar um que recebe, né, um erro.
+
+19
+00:02:56.000 --> 00:03:01.000
+Então, Final Error, Unerror.
+
+20
+00:03:01.000 --> 00:03:12.000
+Esse cara, ele já pode começar, ao invés de ser uma lista, ao invés de ser só uma lista vazia, ele já vai passar o Append para cá, né.
+
+21
+00:03:12.000 --> 00:03:20.000
+E aí aqui, ele está como Validation Render, mas ele na verdade retorna ele mesmo, né, então Notification, OK.
+
+22
+00:03:21.000 --> 00:03:28.000
+E aí ele já retorna o Notification com um erro criado, beleza? Então, é mais um facilitador, beleza?
+
+23
+00:03:28.000 --> 00:03:39.000
+Agora aqui, os outros métodos, né, então vamos começar a implementar. Então, basicamente diz errors.addUnerror
+
+24
+00:03:39.000 --> 00:03:45.000
+E aí ele retorna ele mesmo. Aqui embaixo, retorna ele mesmo.
+
+25
+00:03:45.000 --> 00:03:53.000
+E diz.errors.addAll, né, então aValidationRender.getErrors
+
+26
+00:03:53.000 --> 00:03:59.000
+É basicamente pegar os erros desse Validator que passou e a gente vai incluir todos no atual.
+
+27
+00:03:59.000 --> 00:04:08.000
+E o terceiro cara, que ele recebe um Validation, que é basicamente um TryCatch, né, então Try, Validate.
+
+28
+00:04:08.000 --> 00:04:18.000
+E aí a gente vai fazer um Catch aqui, né, então primeiro DomainException, e depois a gente vai fazer um Catch mais genérico, que é o de Trouble.
+
+29
+00:04:18.000 --> 00:04:33.000
+Então, ele retorna diz, como sempre. Então, se vier um DomainException, diz.errors.addNewError, ou melhor, addEx.getErrors, né.
+
+30
+00:04:33.000 --> 00:04:40.000
+Porque é addAll, porque o DomainException, ele já contém erros dentro dele.
+
+31
+00:04:40.000 --> 00:04:49.000
+E aqui, a gente vai adicionar um erro simples com a mensagem que veio da Exception.
+
+32
+00:04:49.000 --> 00:04:55.000
+Beleza, então esse cara, e aqui o getErrors, né, ele é diz.errors.
+
+33
+00:04:55.000 --> 00:05:00.000
+Então, beleza. Então, a gente já tem uma implementação básica aqui de um NotificationPattern.
+
+34
+00:05:00.000 --> 00:05:05.000
+Esse cara a gente vai começar a usar aqui, né, no nosso caso de uso de categoria.
+
+35
+00:05:05.000 --> 00:05:12.000
+Então, aqui a gente pode, ó, importá-lo. Vamos criar, né, ele vai criar um cara vazio.
+
+36
+00:05:12.000 --> 00:05:25.000
+FinalVarNotification, ó, criou um cara vazio. E a gente vai passar esse Notification aqui pro Validate, tá vendo?
+
+37
+00:05:25.000 --> 00:05:29.000
+A gente tá validando esse cara. E aí, o que a gente tem que fazer depois?
+
+38
+00:05:29.000 --> 00:05:40.000
+A gente precisa, if Notification.hasErrors, né, então se ele tiver algum erro, a gente vai fazer alguma coisa aqui, né.
+
+39
+00:05:40.000 --> 00:05:46.000
+Então, a gente vai ter que retornar esse erro. Se não, ele continua pra criação, beleza?
+
+40
+00:05:46.000 --> 00:05:54.000
+Só que pra gente fazer esse return, a gente precisa de um cara, um terceiro cara, que se chama Either, né,
+
+41
+00:05:54.000 --> 00:06:01.000
+que é um padrão, né, a gente chama de monada, ele vem da linguagem, principalmente de linguagens funcionais, tá.
+
+42
+00:06:01.000 --> 00:06:08.000
+Ele é um padrão que ele é como se fosse um Optional, né, mas o Optional ele representa algo com valor e algo sem valor.
+
+43
+00:06:08.000 --> 00:06:14.000
+O Either representa algo com sucesso ou algo com erro, né, ele representa um esquerdo e um direito.
+
+44
+00:06:14.000 --> 00:06:20.000
+Então, é uma maneira da gente devolver aqui no Java dois valores, tá.
+
+45
+00:06:20.000 --> 00:06:28.000
+Só que isso a gente vai ver na próxima aula, né, nessa aula a gente viu como implementar o Notification Pattern, né,
+
+46
+00:06:28.000 --> 00:06:30.000
+e a gente implementou e a gente passou pro Validation.
+
+47
+00:06:31.000 --> 00:06:36.000
+Para que vocês possam ver isso funcionando, a gente vai até os nossos testes,
+
+48
+00:06:36.000 --> 00:06:42.000
+CreateCategoryUseCaseTest, principalmente naquele teste que é um cenário de erro, né,
+
+49
+00:06:42.000 --> 00:06:47.000
+esse aqui que ele espera um DomainException, e vamos ver o que vai acontecer aqui, ó.
+
+50
+00:06:49.000 --> 00:06:55.000
+Beleza, ele chegou, né, ele vai criar uma categoria, ó, pum, criou uma categoria.
+
+51
+00:06:55.000 --> 00:07:03.000
+A categoria, ela tá inválida, né, ela tá com o nome nulo, mas ele não lançou um Exception, tá vendo?
+
+52
+00:07:03.000 --> 00:07:07.000
+Pra onde que foi então os erros de validação? Veio pra cá.
+
+53
+00:07:07.000 --> 00:07:11.000
+Ó, no nosso NotificationError ele tem um erro, né, NameShouldNotBeNull.
+
+54
+00:07:11.000 --> 00:07:15.000
+Só que como a gente ainda não está fazendo nada com ele, o nosso teste vai quebrar, né,
+
+55
+00:07:15.000 --> 00:07:20.000
+porque ele esperava algo, mas na verdade ele deu um NullPointer aqui.
+
+56
+00:07:20.000 --> 00:07:25.000
+Então, na próxima aula a gente vai implementar esse retorno, espero que vocês tenham gostado,
+
+57
+00:07:25.000 --> 00:07:27.000
+vejo vocês na próxima aula.
+

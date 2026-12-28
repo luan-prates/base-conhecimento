@@ -1,0 +1,238 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.640
+Olá pessoal, tudo bem? Agora a gente vai começar a colocar a mão na massa e
+
+2
+00:00:07.640 --> 00:00:11.680
+desenvolver um programinha aqui utilizando o Golang para que a gente
+
+3
+00:00:11.680 --> 00:00:17.400
+consiga mandar algumas métricas para o Prometheus. Vai ser bem bacana
+
+4
+00:00:17.400 --> 00:00:21.880
+isso. Eu peguei alguns exemplos de um repositório também aqui para nos ajudar.
+
+5
+00:00:21.880 --> 00:00:26.000
+Depois eu compartilho a fonte somente para vocês saberem de onde que eu peguei,
+
+6
+00:00:26.000 --> 00:00:30.800
+aonde que eu vou utilizar grande parte dos exemplos. É algo bem tranquilo que a
+
+7
+00:00:30.800 --> 00:00:35.160
+gente vai fazer agora, mas eu acho que vai dar para ter uma ideia do que a gente
+
+8
+00:00:35.160 --> 00:00:41.480
+está falando. Para nos ajudar durante todo esse processo e para que você não
+
+9
+00:00:41.480 --> 00:00:45.360
+tenha que instalar o Gol, inclusive localmente na sua máquina,
+
+10
+00:00:45.360 --> 00:00:52.440
+eu adicionei um Dockerfile que vai ficar responsável para buildar a nossa
+
+11
+00:00:52.440 --> 00:01:00.920
+imagem do Gol e adicionei aqui também um app aonde que a gente vai subir a
+
+12
+00:01:00.920 --> 00:01:06.480
+nossa imagem do Gol. Eu já vou dar uma passada sobre tudo isso.
+
+13
+00:01:06.480 --> 00:01:09.400
+Você deve estar reparando que a minha ideia está um pouco diferente.
+
+14
+00:01:09.400 --> 00:01:13.800
+Eu não estou com o Visual Studio Code aqui, mas é o seguinte, você pode usar
+
+15
+00:01:13.800 --> 00:01:20.600
+normalmente o Visual Studio Code. Eu só estou utilizando aqui o Golang porque eu
+
+16
+00:01:20.600 --> 00:01:24.440
+me sinto mais confortável em programar em Gol utilizando o Golang, porque eu já estou
+
+17
+00:01:24.440 --> 00:01:29.440
+acostumado no meu dia a dia. Mas você pode fazer tudo isso, basta instalar a
+
+18
+00:01:29.440 --> 00:01:33.920
+extensão do Gol para o Visual Studio Code e que está tudo ok. Ou você pode utilizar
+
+19
+00:01:33.920 --> 00:01:39.040
+até a versão Trial da Golang e da JetBrains.
+
+20
+00:01:39.040 --> 00:01:43.960
+Bom pessoal, deixa eu mostrar o que eu fiz aqui.
+
+21
+00:01:43.960 --> 00:01:49.240
+Eu tenho um Dockerfile onde eu estou utilizando uma imagem da Golang
+
+22
+00:01:49.240 --> 00:01:54.440
+da 1.16. Estou falando que o WorkDir é .go.src, estou setando a variável de
+
+23
+00:01:54.440 --> 00:02:01.000
+ambiente, estou desabilitando aqui para o Golang utilizar pacotes do GCC e eu só
+
+24
+00:02:01.000 --> 00:02:07.760
+estou dando um comand tail-f barra dev barra nu aqui, para que nós não
+
+25
+00:02:07.760 --> 00:02:13.640
+precisemos manter o processo rodando.
+
+26
+00:02:13.640 --> 00:02:17.320
+Então esse aqui é um ponto. E aí o que eu estou fazendo aqui?
+
+27
+00:02:17.400 --> 00:02:23.440
+Eu adicionei uma ATP aqui no nosso Docker Compose, onde o build ele dá
+
+28
+00:02:23.440 --> 00:02:28.280
+ponto porque o Dockerfile está nessa pasta. O container é em ATP, o volumes que eu estou
+
+29
+00:02:28.280 --> 00:02:36.480
+compartilhando é a pasta atual e para a pasta .go.src e o port aqui 81.81.
+
+30
+00:02:36.480 --> 00:02:43.680
+Wesley, por que 81.81? Eu ia usar 80.80, mas o CADvisor está usando 80.80,
+
+31
+00:02:43.680 --> 00:02:48.880
+então eu vou usar 81.81. Então essa que é a grande sacada. A gente vai
+
+32
+00:02:48.880 --> 00:02:53.200
+desenvolver a aplicação aqui basicamente rodando dentro desse container
+
+33
+00:02:53.200 --> 00:02:58.120
+para a gente fazer os nossos testes de ver o que a gente está trabalhando.
+
+34
+00:02:58.120 --> 00:03:02.960
+Então vamos fazer um teste apenas aqui para ver se está tudo ok.
+
+35
+00:03:02.960 --> 00:03:07.920
+Somente para você saber, eu já dei um Docker Compose app-d aqui pra gente.
+
+36
+00:03:08.920 --> 00:03:15.720
+E se você dá um Docker Compose ps, você vai ver aqui que está de pé o nosso container.
+
+37
+00:03:15.720 --> 00:03:17.920
+Então agora eu vou entrar no nosso container.
+
+38
+00:03:17.920 --> 00:03:24.720
+docker exec-it app-bash e prontinho, estou aqui.
+
+39
+00:03:24.720 --> 00:03:30.520
+E se eu der um ls, você vai ver que eu estou com os arquivos aqui que eu precisava.
+
+40
+00:03:30.520 --> 00:03:35.120
+Então a partir de agora a gente vai começar a brincar e
+
+41
+00:03:35.120 --> 00:03:41.120
+trabalhar ali com a nossa aplicação utilizando o Go aqui bonitinho.
+
+42
+00:03:41.120 --> 00:03:48.120
+Legal? Para que esse vídeo não fique muito longo, eu só vou fazer mais um detalhe
+
+43
+00:03:48.120 --> 00:03:52.120
+aqui pra gente, para que o Go consiga trabalhar com o gerenciamento de pacotes.
+
+44
+00:03:52.120 --> 00:03:56.120
+Faça o download dos pacotes automáticos que a gente vai utilizar.
+
+45
+00:03:56.120 --> 00:03:59.120
+Eu vou fazer o seguinte, eu vou ter que executar um comandinho aqui
+
+46
+00:03:59.120 --> 00:04:04.120
+chamado de go mod init, onde eu vou ativar esse gerenciamento do Go.
+
+47
+00:04:04.120 --> 00:04:11.120
+Então eu vou colocar github.com barra code edu barra fullcycle2 barra prometheus.
+
+48
+00:04:11.120 --> 00:04:19.120
+Basicamente é aqui que a gente vai deixar esse fonte, mas ao mesmo tempo
+
+49
+00:04:19.120 --> 00:04:24.120
+o que é o mais bacana em relação a tudo isso, é o nome do pacote nosso
+
+50
+00:04:24.120 --> 00:04:28.120
+que a gente está trabalhando e daí o Go vai instalar as dependências
+
+51
+00:04:28.120 --> 00:04:30.120
+nesse pacote pra gente.
+
+52
+00:04:30.120 --> 00:04:34.120
+Então eu vou dar um enter aqui, ele vai falar que criou o Go.mod
+
+53
+00:04:34.120 --> 00:04:40.120
+se você olhar aqui, apareceu o Go.mod e a minha IDE já está falando
+
+54
+00:04:40.120 --> 00:04:44.120
+que ele encontrou um Go.mod, eu vou dar um enable integration
+
+55
+00:04:44.120 --> 00:04:50.120
+assim a minha IDE já baixa automaticamente as importações quando eu for trabalhar.
+
+56
+00:04:50.120 --> 00:04:55.120
+Maravilha? Então a partir de agora a gente está pronto para começar a desenvolver
+
+57
+00:04:55.120 --> 00:05:00.120
+uma aplicação simples com Golang para que nós possamos fazer alguns testes
+
+58
+00:05:00.120 --> 00:05:04.120
+com algumas métricas aí com o produto. Maravilha?
+
+59
+00:05:04.120 --> 00:05:08.120
+Então um grande abraço pra você e a gente se vê no nosso próximo vídeo.
+

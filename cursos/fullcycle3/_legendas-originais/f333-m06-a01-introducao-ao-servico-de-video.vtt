@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.240
+Olá pessoal, tudo bem? Agora a gente vai iniciar uma nova etapa aqui no nosso projeto.
+
+2
+00:00:05.660 --> 00:00:10.080
+E essa etapa é uma das principais que a gente vai ter que trabalhar,
+
+3
+00:00:10.480 --> 00:00:15.120
+que é o processo em si de transformação de um vídeo, tá?
+
+4
+00:00:15.400 --> 00:00:17.740
+Somente pra você se ligar, o que acontece é o seguinte,
+
+5
+00:00:18.240 --> 00:00:22.360
+todas as vezes que a gente gera um vídeo, a gente tem um vídeo ali, sei lá, em MP4,
+
+6
+00:00:22.540 --> 00:00:26.540
+e a gente quer colocar esse vídeo na web para ser tocada,
+
+7
+00:00:26.860 --> 00:00:31.620
+raramente você vai ver ali, num player, você colocando um vídeo MP4.
+
+8
+00:00:31.740 --> 00:00:32.100
+Por quê?
+
+9
+00:00:32.840 --> 00:00:37.020
+Porque você vai ter que baixar o browser, vai ter que baixar o arquivo inteiro,
+
+10
+00:00:37.120 --> 00:00:39.940
+vai ser muito difícil desse processo funcionar.
+
+11
+00:00:40.240 --> 00:00:46.940
+Então existem diversos formatos para que você consiga se adequar melhor ao processo de tocar vídeos na web.
+
+12
+00:00:47.320 --> 00:00:54.720
+Alguns formatos são, por exemplo, o HLS, que foi feito pela Apple, e o MPEG-DASH, que é um dos mais utilizados aí também.
+
+13
+00:00:55.360 --> 00:01:05.980
+Hoje a gente vai aprender basicamente a fazer esse processo com o MPEg-dash, legal? Então é muito importante você entender o que a gente vai precisar
+
+14
+00:01:05.980 --> 00:01:11.280
+e qual é o fluxo que a gente vai conseguir trabalhar para fazer todos esses passos.
+
+15
+00:01:12.260 --> 00:01:16.140
+Somente para você entender, a ideia do nosso microserviço é que,
+
+16
+00:01:16.140 --> 00:01:21.600
+a partir de um bucket, a partir de um arquivo mp4 que está num bucket, legal?
+
+17
+00:01:22.120 --> 00:01:26.240
+O nosso sistema vai baixar esse arquivo, fazer o processo de conversão
+
+18
+00:01:26.240 --> 00:01:30.860
+e subir esse arquivo bem picadinho no processo de upload.
+
+19
+00:01:31.200 --> 00:01:34.240
+Então esse é o nosso principal desafio.
+
+20
+00:01:35.320 --> 00:01:42.900
+E por isso que na nossa imagem Docker, a gente já vai ter todas as nossas ferramentas básicas
+
+21
+00:01:42.900 --> 00:01:45.620
+necessárias para fazer esse tipo de conversão,
+
+22
+00:01:46.000 --> 00:01:51.180
+como, por exemplo, a ferramenta Bento 4, que ele faz esse processo.
+
+23
+00:01:51.580 --> 00:01:56.160
+Somente para você entender, pessoal, esse processo que a gente está encodando,
+
+24
+00:01:56.240 --> 00:02:00.160
+a gente está transpilando esse vídeo, normalmente ele é chamado de packaging.
+
+25
+00:02:00.620 --> 00:02:07.420
+Ou seja, você tem um vídeo, você transforma esse vídeo pronto, empacotado, para que ele possa ser reproduzido.
+
+26
+00:02:07.900 --> 00:02:14.360
+Muitas vezes, por exemplo, se você quiser adicionar alguma proteção, trabalhando com DRM nesses vídeos, por exemplo,
+
+27
+00:02:14.760 --> 00:02:23.060
+você também vai fazer um processo muito parecido com o que a gente está fazendo, mas apenas adicionando ali as chaves de DRM e etc.
+
+28
+00:02:23.380 --> 00:02:27.260
+Então, esse processo, ele é chamado de Packaging.
+
+29
+00:02:27.420 --> 00:02:33.040
+Então, o nosso primeiro desafio aqui vai ser baixar, vai ser converter e depois subir.
+
+30
+00:02:33.400 --> 00:02:33.600
+Legal?
+
+31
+00:02:33.960 --> 00:02:38.040
+Pra parte de subida, a gente tem alguns pontos um pouco mais complexos,
+
+32
+00:02:38.160 --> 00:02:42.100
+porque uma vez que a gente converte o vídeo, esse vídeo, ele é picadinho.
+
+33
+00:02:42.100 --> 00:02:44.340
+A gente tem um monte de pedacinho dele.
+
+34
+00:02:45.060 --> 00:02:48.240
+Então, a gente não vai querer subir um arquivo um por um.
+
+35
+00:02:48.540 --> 00:02:56.300
+A gente tem muitos desafios para a gente conseguir ajustar esses detalhes, mas relaxa, vamos aproveitar essa vibe e vamos trabalhar.
+
+36
+00:02:56.740 --> 00:03:04.320
+Um dos pontos principais que a gente vai precisar de cara para conseguir fazer esse processo e para fazer o download desse arquivo,
+
+37
+00:03:04.320 --> 00:03:04.700
+para conseguir fazer esse processo e para fazer o download desse arquivo,
+
+38
+00:03:09.940 --> 00:03:10.300
+obviamente esse arquivo vai estar num bucket lá privado do GCP, do Google Cloud Platform,
+
+39
+00:03:12.380 --> 00:03:17.580
+a gente vai precisar de credenciais. A gente vai precisar pegar e criar uma service account, uma conta de serviço no GCP
+
+40
+00:03:17.580 --> 00:03:23.560
+com permissão de acesso ao Cloud Storage para que a gente consiga fazer todo esse processo.
+
+41
+00:03:23.840 --> 00:03:24.220
+Beleza?
+
+42
+00:03:24.500 --> 00:03:25.780
+Então, no próximo
+
+43
+00:03:25.780 --> 00:03:27.640
+vídeo, eu vou criar essa
+
+44
+00:03:27.640 --> 00:03:29.720
+service account, eu vou salvar ali
+
+45
+00:03:29.720 --> 00:03:31.800
+no meu projeto pra que a gente
+
+46
+00:03:31.800 --> 00:03:33.800
+consiga trabalhar e pra
+
+47
+00:03:33.800 --> 00:03:35.620
+que a gente possa ter as credenciais
+
+48
+00:03:35.620 --> 00:03:37.780
+que definitivamente, sem elas
+
+49
+00:03:37.780 --> 00:03:39.180
+a gente não consegue acessar.
+
+50
+00:03:39.600 --> 00:03:41.460
+Maravilha? Então vamos lá
+
+51
+00:03:41.460 --> 00:03:43.760
+pro nosso vídeo pra gente
+
+52
+00:03:43.760 --> 00:03:45.780
+criar a nossa Service Account.
+

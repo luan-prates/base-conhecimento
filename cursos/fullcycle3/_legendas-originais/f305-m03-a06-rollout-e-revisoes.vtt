@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.440
+Olá pessoal, tudo bem? Agora que já deve ter ficado um pouquinho mais claro pra
+
+2
+00:00:04.440 --> 00:00:09.280
+você a diferença entre o deployment, entre o replica set e os pods e como
+
+3
+00:00:09.280 --> 00:00:15.560
+funciona essa dinâmica, uma coisa pode ter passado aí pela sua cabeça que é o
+
+4
+00:00:15.560 --> 00:00:18.840
+seguinte, Wesley, eu subi uma versão nova no
+
+5
+00:00:18.840 --> 00:00:25.360
+meu deployment, mas a parada é a seguinte, deu erro, tem um bug, eu preciso voltar
+
+6
+00:00:25.360 --> 00:00:31.400
+imediatamente a minha versão anterior. Como que eu consigo fazer isso? Eu vou
+
+7
+00:00:31.400 --> 00:00:36.400
+ter que ir lá no meu deployment, mudar o nome da minha imagem e aplicar de novo
+
+8
+00:00:36.400 --> 00:00:42.240
+o deployment? Como é que funciona isso aí? Então, na realidade, o Kubernetes,
+
+9
+00:00:42.240 --> 00:00:46.920
+obviamente, ele já pensou sobre isso. Então, o que eu quero mostrar aqui pra
+
+10
+00:00:46.920 --> 00:00:55.000
+você é o seguinte, como que você consegue pegar a lista do histórico de
+
+11
+00:00:55.000 --> 00:01:00.720
+tudo que está acontecendo das suas versões pra você conseguir trabalhar?
+
+12
+00:01:00.720 --> 00:01:08.920
+Olha só que interessante, você chega aqui, você vai dar um kubectl, rollout, history,
+
+13
+00:01:08.920 --> 00:01:13.480
+aqui você vai colocar o tipo do objeto, então aqui eu vou colocar deployment,
+
+14
+00:01:13.480 --> 00:01:18.040
+aqui pra mim, e o nome do meu deployment. Como que é o nome do meu deployment?
+
+15
+00:01:18.040 --> 00:01:29.080
+Esse é o goalserver, né? Então, vou dar um enter, e olha só que interessante, ele trouxe aqui pra mim que eu
+
+16
+00:01:29.080 --> 00:01:34.520
+tenho duas revisões, e sim, a primeira vez eu subi uma versão latest e depois eu
+
+17
+00:01:34.520 --> 00:01:40.800
+subi aqui a minha tag v2, legal? Então, eu sei que, no final das contas, eu estou
+
+18
+00:01:40.800 --> 00:01:46.440
+nessa minha última versão. Agora, como que eu consigo voltar pra
+
+19
+00:01:46.440 --> 00:01:50.240
+minha versão anterior? Então, primeiramente, eu quero que você
+
+20
+00:01:50.240 --> 00:01:57.040
+lembre aqui, deixa eu botar meus pods, kubectl get pods, pra você lembrar bem o
+
+21
+00:01:57.040 --> 00:02:03.320
+nome de algum pod, 4h5f8. Então, o que vai acontecer nesse caso?
+
+22
+00:02:03.320 --> 00:02:12.800
+Eu consigo rodar um comando chamado kubectl rollout, nesse caso, eu
+
+23
+00:02:12.800 --> 00:02:20.480
+posso fazer algumas coisas. Nesse meu rollout, eu posso dar um undo,
+
+24
+00:02:20.480 --> 00:02:26.240
+aí eu vou colocar deployment, o nome do meu deployment e
+
+25
+00:02:26.240 --> 00:02:30.400
+como que é o nome do meu deployment? goalserver. O que vai acontecer? Ele vai
+
+26
+00:02:30.400 --> 00:02:36.320
+voltar pra última versão que ele estava rodando.
+
+27
+00:02:36.320 --> 00:02:42.320
+Então, vamos lá, o undo, ele volta pra última versão. Mas, vamos imaginar que eu
+
+28
+00:02:42.320 --> 00:02:48.040
+queira voltar pra uma versão específica, eu posso colocar "-to.revision",
+
+29
+00:02:48.040 --> 00:02:53.800
+igual o número da revisão que eu quero voltar. Nesse caso, eu não quero nem
+
+30
+00:02:53.800 --> 00:02:57.240
+colocar o número da revisão, vou dar um undo, ele vai voltar pra minha versão.
+
+31
+00:02:57.240 --> 00:03:02.960
+Então, vou dar um enter agora aqui, ele está aqui, rollback, agora vou dar um get pods
+
+32
+00:03:02.960 --> 00:03:07.360
+e olha só o que está acontecendo. Ele mostrou aqui que ele está terminando
+
+33
+00:03:07.800 --> 00:03:12.040
+alguns pods e ele está criando outros aqui pra mim.
+
+34
+00:03:12.040 --> 00:03:17.960
+Então, se você olhar aqui, ele já matou esses caras e vamos ver a versão que
+
+35
+00:03:17.960 --> 00:03:25.720
+esse cara está rodando? Vamos lá, kubectl describe pod, vou passar aqui e
+
+36
+00:03:25.720 --> 00:03:32.920
+você vai ver aqui que a versão que nós estamos rodando, toda hora eu sofro
+
+37
+00:03:32.920 --> 00:03:39.000
+pra achar, é a versão latest, ou seja, a gente voltou uma versão rodando esse
+
+38
+00:03:39.000 --> 00:03:45.440
+comando. Então, um comandinho, você volta e você pode escolher qual a revisão que
+
+39
+00:03:45.440 --> 00:03:48.600
+você está trabalhando. Já que a gente voltou,
+
+40
+00:03:48.600 --> 00:04:00.760
+olha só que interessante, eu posso dar um kubectl get replica sets e olha só o
+
+41
+00:04:00.760 --> 00:04:08.080
+que aconteceu. Aquela réplica 7 que antes estava lotada, 10, 10, 10, o que
+
+42
+00:04:08.080 --> 00:04:13.440
+aconteceu com ela? Simplesmente ela zerou e a gente voltou aqui utilizar o
+
+43
+00:04:13.440 --> 00:04:20.000
+réplica 7 mais antigo que estava com a nossa versão 1, mas eu ainda mantenho a
+
+44
+00:04:20.000 --> 00:04:26.960
+versão 2. Sobre o histórico, olha só como é que ficou agora aqui.
+
+45
+00:04:26.960 --> 00:04:34.840
+Agora eu tenho aqui a revisão 2 e 3, sendo que a revisão 3 é essa versão
+
+46
+00:04:34.840 --> 00:04:42.520
+rodando agora, mas se eu quiser, eu posso dar um rollout undo, cadê? Undo e eu
+
+47
+00:04:42.520 --> 00:04:47.360
+vou colocar aqui o menos menos revision, menos menos true, traço revision e é igual
+
+48
+00:04:47.360 --> 00:04:52.640
+a revisão 2, eu quero voltar. Então, vou dar um enter aqui, ele vai dar aqui
+
+49
+00:04:52.640 --> 00:04:59.440
+rollback, vou pegar o réplica 7, olha que interessante, desired, aqui vamos ver
+
+50
+00:04:59.440 --> 00:05:07.080
+ele alterando, agora eu quero pegar aqui meus pods, não era o réplica 7, era aqui
+
+51
+00:05:07.080 --> 00:05:13.440
+os meus pods e 14 segundos atrás, então quer dizer que ele já matou os meus pods
+
+52
+00:05:13.440 --> 00:05:22.160
+e mudou novamente a versão kubectl, describe pod e eu vou colocar esse cara
+
+53
+00:05:22.160 --> 00:05:27.800
+aqui e a gente já vai ver a imagem novamente, que é a imagem v2. Então galera, eu acho que
+
+54
+00:05:27.800 --> 00:05:33.840
+ficou claro aqui pra vocês como que você consegue trabalhar e controlar a
+
+55
+00:05:33.840 --> 00:05:39.800
+versão do seu réplica 7. Uma coisa interessante que dá pra você
+
+56
+00:05:39.800 --> 00:05:46.520
+ver aqui, é que para cada elemento que você acaba trabalhando, você consegue ver
+
+57
+00:05:46.520 --> 00:05:52.120
+os eventos que estão acontecendo. Então, olha só que interessante, se eu
+
+58
+00:05:52.120 --> 00:06:03.440
+chegar aqui em kubectl, get deployment, describe deployment,
+
+59
+00:06:03.440 --> 00:06:14.520
+go server, ele vai trazer aqui pra mim o meu deployment, ele vai falar aqui pra mim
+
+60
+00:06:14.520 --> 00:06:21.120
+olha, ele vai poder ficar aqui o rolling update strategy, ou seja, ele vai ficar
+
+61
+00:06:21.120 --> 00:06:26.760
+25% disponível conforme os outros 25% vai subindo, mas o mais importante de
+
+62
+00:06:26.760 --> 00:06:33.440
+tudo, é aqui ó, réplicas, 10 réplicas, ele mostra
+
+63
+00:06:33.440 --> 00:06:39.880
+quanto não estão disponíveis aqui pra gente e o mais bacana aqui pra gente é o
+
+64
+00:06:39.880 --> 00:06:45.880
+seguinte, olha os eventos, então ele fala que esse camarada, 23 minutos
+
+65
+00:06:45.880 --> 00:06:52.560
+atrás, ele escalou pra 10 réplicas 7, depois aqui escalou pra 3, 2, 1,
+
+66
+00:06:52.560 --> 00:06:58.000
+tá vendo, ele vai mostrando tudo que vai acontecendo com o deployment em relação
+
+67
+00:06:58.000 --> 00:07:03.040
+de scale up, scale down, basicamente quando ele cria um novo, faz uma alteração
+
+68
+00:07:03.040 --> 00:07:08.040
+ele manda matar e quando ele sobe novamente, estão esses caras aqui pra
+
+69
+00:07:08.040 --> 00:07:11.880
+gente, então ele mostra essas alterações e a
+
+70
+00:07:11.880 --> 00:07:18.640
+gente consegue inclusive ver qual é o réplica 7 que ele está trabalhando, então
+
+71
+00:07:18.640 --> 00:07:22.800
+isso aí galera, eu acho que é uma super boa, pelo menos pra você entender um
+
+72
+00:07:22.800 --> 00:07:28.920
+pouquinho mais sobre as informações que a gente tem, uma coisa interessante é que
+
+73
+00:07:28.920 --> 00:07:34.840
+a gente está aqui na quarta revisão aqui do nosso deployment. Maravilha?
+
+74
+00:07:34.840 --> 00:07:41.000
+Galera, da onde que você tirou quatro revisões Wesley? Porque é o seguinte, olha só, se eu der um
+
+75
+00:07:41.000 --> 00:07:47.080
+rollout history aqui, você vai ver que eu tenho a revisão 3 e 4, porque a
+
+76
+00:07:47.080 --> 00:07:52.040
+gente foi dando o undo, 3 e 4 e eu quero saber qual revisão que eu estou rodando,
+
+77
+00:07:52.040 --> 00:07:56.040
+você vai ver que eu estou na minha revisão 4, que é a 4 que está nesse
+
+78
+00:07:56.040 --> 00:08:01.520
+momento aqui no meu kubernetes. Maravilha? Então isso aqui eu tentei dar uma
+
+79
+00:08:01.520 --> 00:08:05.480
+detalhada, passar um pouquinho os conceitos que estão por trás, pra você
+
+80
+00:08:05.480 --> 00:08:11.120
+não ficar com muita dúvida, entender que tem um monte de mágica por trás.
+
+81
+00:08:11.120 --> 00:08:16.240
+Maravilha? Um grande abraço e a gente se fala!
+

@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.760
+Olá pessoal, tudo bem? No nosso vídeo anterior a gente criou o que? A gente criou
+
+2
+00:00:05.760 --> 00:00:10.640
+duas subnets, a gente conseguiu listar as nossas zonas de disponibilidade da
+
+3
+00:00:10.640 --> 00:00:15.040
+Amazon e tudo mais. Agora eu quero dar uma refatorada e deixar o nosso código um
+
+4
+00:00:15.040 --> 00:00:19.400
+pouco mais flexível. Vamos fazer isso junto comigo? Então, bora lá!
+
+5
+00:00:19.400 --> 00:00:24.360
+Seguinte meu povo, o que eu quero fazer é deixar tudo isso um pouco mais flexível.
+
+6
+00:00:25.320 --> 00:00:30.360
+Esse full cycle aqui em todo local não está legal se eu quisesse mudar para
+
+7
+00:00:30.360 --> 00:00:34.680
+outro valor ou qualquer coisa desse tipo. Então é por conta disso que eu vou fazer
+
+8
+00:00:34.680 --> 00:00:41.080
+o seguinte, eu vou criar um arquivo aqui chamado de variables.tf, que é onde eu
+
+9
+00:00:41.080 --> 00:00:45.040
+vou definir algumas variáveis para eu conseguir trabalhar.
+
+10
+00:00:45.040 --> 00:00:48.840
+Então, qual é a primeira variável que eu vou colocar? Eu vou criar uma variável
+
+11
+00:00:48.840 --> 00:00:55.920
+chamada de prefix. Essa variável de prefix vai ser o
+
+12
+00:00:55.920 --> 00:01:01.360
+prefixo, basicamente, do que a gente vai utilizar.
+
+13
+00:01:01.360 --> 00:01:05.320
+E nessa variável prefix eu já vou até criar o nome dela aqui. Então eu vou
+
+14
+00:01:05.320 --> 00:01:10.200
+criar aquele arquivo terraform.tfvars. E aqui eu vou colocar
+
+15
+00:01:10.200 --> 00:01:15.360
+prefix, eu vou chamar de full cycle. Agora fica melhor.
+
+16
+00:01:15.360 --> 00:01:20.760
+Concorda comigo? Porque pelo menos eu tenho agora essa alteração. E agora aqui
+
+17
+00:01:20.760 --> 00:01:25.240
+no meu VPC, o que eu vou fazer no final das contas? Eu vou fazer uma
+
+18
+00:01:25.240 --> 00:01:29.840
+interpolação. Olha que nome bonito! Vamos interpolar, você deve, você já sabe essa
+
+19
+00:01:29.840 --> 00:01:33.960
+parada. Vamos lá, eu vou colocar o seguinte, olha só, eu vou fazer o
+
+20
+00:01:33.960 --> 00:01:43.000
+seguinte, var.prefix. E agora ele já sabe que ele vai substituir o que está
+
+21
+00:01:43.000 --> 00:01:48.640
+aqui no meu prefix, full cycle, por esse cara aqui. Agora a coisa começa a ficar
+
+22
+00:01:48.640 --> 00:01:55.880
+melhor, concorda comigo? E agora, aqui, eu também posso fazer a mesma coisa. E aqui
+
+23
+00:01:55.880 --> 00:02:01.200
+eu posso fazer a mesma coisa. Por outro lado, galera, o que acontece?
+
+24
+00:02:01.200 --> 00:02:07.400
+Tem uma coisa aqui que não está muito legal. Esses códigos repetidos aqui, dá
+
+25
+00:02:07.400 --> 00:02:12.640
+pra funcionar? Funciona bem dessa forma? Funciona, mas tem um truque, tem algumas
+
+26
+00:02:12.640 --> 00:02:17.040
+coisas que tem um truque que pode nos ajudar nesse trabalho.
+
+27
+00:02:17.040 --> 00:02:25.040
+Olha só que eu vou chamar, eu vou chamar esse cara aqui, tá, de subnets apenas.
+
+28
+00:02:25.040 --> 00:02:30.600
+Por que subnets? Olha só que maneira que eu vou fazer, eu vou fazer o seguinte, eu
+
+29
+00:02:30.600 --> 00:02:37.160
+vou falar que eu quero criar duas subnets, ele até, meu autopilot, até
+
+30
+00:02:37.160 --> 00:02:40.120
+funcionando bem. Olha só, eu vou falar que eu quero count
+
+31
+00:02:40.120 --> 00:02:45.760
+to, agora aqui, ou seja, eu quero que ele faça isso duas vezes, legal? Qual que é a
+
+32
+00:02:45.760 --> 00:02:50.920
+minha zona de disponibilidade que eu vou querer colocar esse cara aqui? Para não
+
+33
+00:02:50.920 --> 00:02:56.000
+colocar forçado na minha subnet, eu vou pegar da minha, da minha variável daqui,
+
+34
+00:02:56.000 --> 00:03:00.920
+ó, dessa minha listagem, que a gente pegou lá da Amazon. Então vou colocar o
+
+35
+00:03:00.920 --> 00:03:11.640
+seguinte, ó, data.availabilityzone.available.names, olha, até completou aqui pra mim,
+
+36
+00:03:11.640 --> 00:03:17.720
+count index, então o que ele vai fazer? Ele vai pegar o count to, ele vai fazer
+
+37
+00:03:17.720 --> 00:03:22.760
+aqui, ó, aqui é zero, depois no próximo loop aqui é um, e daí ele vai
+
+38
+00:03:22.760 --> 00:03:27.920
+pegar a zona de disponibilidade zero e um, né, que vai estar naquela lista daquele
+
+39
+00:03:27.920 --> 00:03:32.520
+nosso array, então ele vai pegar basicamente a zona de disponibilidade A e B
+
+40
+00:03:32.520 --> 00:03:37.920
+daquela nossa lista, legal? Então isso aqui, galera, já faz a gente facilitar
+
+41
+00:03:37.920 --> 00:03:43.800
+demais a nossa vida, tá? Porque facilita mesmo, porque agora para cada interação
+
+42
+00:03:43.800 --> 00:03:47.360
+que ele dá, né, na primeira vez ele vai pegar aqui zero, que vai pegar a zona de
+
+43
+00:03:47.360 --> 00:03:52.160
+disponibilidade A, da segunda vez, né, a contagem é um, ele vai pegar a zona de
+
+44
+00:03:52.160 --> 00:04:00.800
+disponibilidade B, aqui pra gente. VPCID, a gente vai manter exatamente o
+
+45
+00:04:00.800 --> 00:04:04.040
+mesmo, tá? Outra coisa que a gente vai pegar é o
+
+46
+00:04:04.040 --> 00:04:08.000
+CiderBlock, o CiderBlock a gente vai ter que mudar, não vai ter jeito, porque ele
+
+47
+00:04:08.000 --> 00:04:12.040
+vai ter que gerar isso dinamicamente, mas também não vai ser difícil, a gente
+
+48
+00:04:12.040 --> 00:04:17.120
+sabe que é nesse item que ele vai mudar o nosso CiderBlock, né, aqui é zero, um,
+
+49
+00:04:17.120 --> 00:04:21.600
+dois, três, então o que a gente vai fazer, eu vou fazer o seguinte, olha só,
+
+50
+00:04:21.600 --> 00:04:30.400
+count.index, também, então ele vai mudar, deixar zero, um, dois, três, quatro, de acordo com o
+
+51
+00:04:30.400 --> 00:04:38.200
+número que a gente tá aqui, e o tags, aqui, eu vou colocar o prefixo, subnet, e aqui eu
+
+52
+00:04:38.200 --> 00:04:44.200
+vou colocar o countindex aqui pra gente, no lugar de um, eu vou mudar o
+
+53
+00:04:44.200 --> 00:04:48.440
+countindex, a única coisa que ele vai ficar subnet zero, subnet um, mas não tem
+
+54
+00:04:48.440 --> 00:04:52.880
+problema, tá? E uma outra coisa que eu vou colocar aqui, que eu tinha esquecido, é
+
+55
+00:04:52.880 --> 00:04:57.880
+que toda máquina que entrar nessa subnet, já que essa subnet nossa vai ser
+
+56
+00:04:57.880 --> 00:05:03.280
+pública, eu quero que ele já gere um IP público pra essa subnet, então eu vou
+
+57
+00:05:03.280 --> 00:05:11.240
+colocar aqui, é map underline public IP on launch, eu vou colocar esse cara igual a
+
+58
+00:05:11.240 --> 00:05:17.400
+4, tá? Então isso significa, todo recurso que a gente colocar dentro da subnet, ele
+
+59
+00:05:17.400 --> 00:05:22.680
+já vai gerar um IP público aqui pra gente, legal? Então com isso aqui, galera, ele vai
+
+60
+00:05:22.680 --> 00:05:27.920
+gerar as nossas duas subnets, num único recurso, e vai ficar muito bom, se eu mudar
+
+61
+00:05:27.920 --> 00:05:32.600
+isso aqui pra 4, ele vai gerar 4 subnets, e assim vai, né? Então isso aqui facilita
+
+62
+00:05:32.600 --> 00:05:40.120
+muito a nossa vida, tá? Eu vou deixar isso aqui comentado somente por
+
+63
+00:05:40.120 --> 00:05:45.640
+referência aqui pra você, legal? Então tá aqui, galerinha do mal, vamos
+
+64
+00:05:45.640 --> 00:05:51.680
+rodar aqui, ver o que que acontece, vou dar um menos menos auto-aprove,
+
+65
+00:05:55.560 --> 00:06:00.760
+e ele deu conflito, por que que ele deu conflito? Ele deu conflito com aquela
+
+66
+00:06:00.760 --> 00:06:07.920
+subnet antiga, né? Que ele ia criar, então deixa eu ver o seguinte aqui, é, porque ele
+
+67
+00:06:07.920 --> 00:06:11.880
+já tinha aquela subnet, eu coloquei aquele recurso novo, né? Então o que que eu vou
+
+68
+00:06:11.880 --> 00:06:17.080
+fazer é o seguinte, galera, só vou fazer uma paradinha aqui, eu vou rodar sem isso
+
+69
+00:06:17.080 --> 00:06:22.480
+pra ele destruir aquela subnet antiga, só pra não dar ruim, tá?
+
+70
+00:06:24.800 --> 00:06:35.040
+Vamos ver se ele destruiu aquela nossa subnet antiga, destruiu, vamos botar esse
+
+71
+00:06:35.040 --> 00:06:42.360
+cara aqui, vamos ver se não vai dar ruim agora, tem que funcionar, tem que funcionar.
+
+72
+00:06:51.960 --> 00:07:04.720
+Subnet 0, subnet 1, vamos lá, vamos, aí criou as nossas duas subnets, e agora nós
+
+73
+00:07:04.720 --> 00:07:13.080
+temos que aparecer aqui, show? Subnet 0, zona de disponibilidade A, subnet 1, a zona
+
+74
+00:07:13.080 --> 00:07:21.040
+de disponibilidade tem que ser a B, show de bola, né? E toda vez que a gente trabalhar
+
+75
+00:07:21.040 --> 00:07:24.960
+com esse cara, ele vai ter que gerar um IP aqui pra gente, a gente tem essa quantidade
+
+76
+00:07:24.960 --> 00:07:30.440
+de IP disponível, então eu tô feliz, tô muito contente aqui com as minhas duas subnets
+
+77
+00:07:30.520 --> 00:07:35.040
+que a gente acabou criando, legal? Nosso próximo vídeo a gente vai continuar, mas eu só queria
+
+78
+00:07:35.040 --> 00:07:40.080
+dar essa refatoradinha pra ajudar a gente durante todo o processo. Maravilha? Um grande
+
+79
+00:07:40.080 --> 00:07:42.080
+abraço e até o nosso próximo vídeo!
+

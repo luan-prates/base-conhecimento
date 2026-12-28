@@ -77,3 +77,11 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Configuração, Inventário e Terceiros](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m02-fundamentos-de-api-security/f429-m02-a03-configuracao-inventario-e-terceiros.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 28:37, 2 menções
 - [Ciclo de Vida de Credenciais](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m04-gestao-de-credenciais-e-segredos/f429-m04-a01-ciclo-de-vida-de-credenciais.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 15:47, 1 menções
 - [Armazenamento Seguro de Credenciais](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m04-gestao-de-credenciais-e-segredos/f429-m04-a03-armazenamento-seguro-de-credenciais.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 20:21, 1 menções
+
+## Full Cycle 3.0 — 3 aulas
+
+**Comece por estas:**
+
+- [Governança descentralizada](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m03-caracteristicas/f324-m03-a05-governanca-descentralizada.md) — Arquitetura baseada em microsserviços, 05:32, 7 menções
+- [Pilares da arquitetura de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a09-pilares-da-arquitetura-de-software.md) — Fundamentos da arquitetura de software, 08:24, 26 menções
+- [Quando utilizar sistemas monolíticos](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m01-introducao/f324-m01-a05-quando-utilizar-sistemas-monoliticos.md) — Arquitetura baseada em microsserviços, 06:55, 5 menções

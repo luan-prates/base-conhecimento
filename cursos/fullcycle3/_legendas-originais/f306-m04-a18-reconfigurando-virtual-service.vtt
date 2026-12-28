@@ -1,0 +1,310 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.640
+Bom pessoal, no nosso vídeo anterior a gente finalmente conseguiu fazer a
+
+2
+00:00:05.640 --> 00:00:09.720
+configuração do nosso gateway. Então o que isso significa na
+
+3
+00:00:09.720 --> 00:00:15.000
+prática para a gente? Significa agora que todo mundo que quiser acessar o nosso
+
+4
+00:00:15.000 --> 00:00:21.120
+cluster Kubernetes vai conseguir através de determinada porta, mas o mais
+
+5
+00:00:21.120 --> 00:00:25.920
+importante que isso, na hora que eles conseguirem entrar ali no nosso cluster
+
+6
+00:00:25.920 --> 00:00:30.840
+a gente vai ter uma grande surpresa, porque a entrada pelo ingress gateway vai
+
+7
+00:00:30.840 --> 00:00:36.280
+fazer com que essa requisição bata no nosso proxy. Uma vez que ela bata no
+
+8
+00:00:36.280 --> 00:00:42.280
+nosso proxy, a gente vai conseguir rastrear tudo isso e as regras que a
+
+9
+00:00:42.280 --> 00:00:46.600
+gente trabalha com isso também vão ser aplicadas.
+
+10
+00:00:46.600 --> 00:00:52.240
+O grande ponto de tudo isso é que a gente conseguiu bater e entrar no nosso
+
+11
+00:00:52.440 --> 00:00:57.920
+proxy. Nosso proxy não, no nosso sistema através do ingress, mas a gente está
+
+12
+00:00:57.920 --> 00:01:04.760
+recebendo aqui um erro 404, que está tudo ok nesse momento. Por quê? Porque uma
+
+13
+00:01:04.760 --> 00:01:10.360
+vez que a gente entrou no nosso ingress, a gente não sabe para onde mandar o
+
+14
+00:01:10.360 --> 00:01:16.600
+tráfego. O ingress, nesse nosso caso, ele só permite a entrada da requisição.
+
+15
+00:01:16.600 --> 00:01:22.720
+Ele não faz tratamento de URL, ele não faz tratamento de absolutamente nada.
+
+16
+00:01:22.720 --> 00:01:27.520
+Ele só vai pegar essa requisição e, adivinha só, ele vai mandar essa
+
+17
+00:01:27.520 --> 00:01:34.320
+requisição para um determinado virtual service. Então, essa é a nossa tarefa que
+
+18
+00:01:34.320 --> 00:01:40.200
+nós precisamos fazer agora. A gente precisa vincular, vamos dizer assim, o
+
+19
+00:01:40.200 --> 00:01:45.280
+nosso ingress gateway com o nosso virtual service, assim toda a
+
+20
+00:01:45.280 --> 00:01:50.640
+requisição que bater no nosso ingress gateway, ela vai automaticamente ser
+
+21
+00:01:50.640 --> 00:01:56.160
+direcionada pelo nosso virtual service e o nosso virtual service vai
+
+22
+00:01:56.160 --> 00:02:01.480
+fazer todo o roteamento para a gente. Maravilha! Então, vamos colocar aqui a
+
+23
+00:02:01.480 --> 00:02:05.480
+mão na massa para a gente botar essa parada para funcionar.
+
+24
+00:02:05.480 --> 00:02:10.120
+Então, vamos lá. A primeira coisa que a gente tem que se ligar aqui é que nós
+
+25
+00:02:10.120 --> 00:02:15.040
+estamos trabalhando aqui com o nosso ingress gateway. Então, a gente tem aqui
+
+26
+00:02:15.040 --> 00:02:19.400
+ingress gateway, K3S, a gente poderia chamar com o nome que a
+
+27
+00:02:19.400 --> 00:02:24.840
+gente quisesse. Estava com FIIA, eu mudei aqui para K3S, mas isso aí para a
+
+28
+00:02:24.840 --> 00:02:30.760
+gente é tanto faz no final das contas, porque o mais importante de tudo é que
+
+29
+00:02:30.760 --> 00:02:37.280
+esse ingress gateway é o cara que permite a entrada. E aqui nós temos o
+
+30
+00:02:37.280 --> 00:02:42.680
+nosso virtual service. Mas, se você perceber aqui no nosso virtual service, é
+
+31
+00:02:42.680 --> 00:02:48.760
+o seguinte, qual é a relação desse virtual service com esse ingress gateway?
+
+32
+00:02:48.760 --> 00:02:55.160
+Até o momento nenhum. Mas, a primeira coisa que a gente vai fazer, no nosso
+
+33
+00:02:55.160 --> 00:03:00.360
+ingress gateway, eu estou falando que os hosts podem ser qualquer host.
+
+34
+00:03:00.360 --> 00:03:04.200
+Obviamente que eu poderia chegar em algum momento e colocar aqui o meu site
+
+35
+00:03:04.200 --> 00:03:09.560
+.com.br ou poderia colocar até assim, asterisco.meu site, mas nesse
+
+36
+00:03:09.560 --> 00:03:15.280
+momento está aqui pra gente, asterisco. Então, o que eu vou fazer? Aqui no
+
+37
+00:03:15.280 --> 00:03:21.440
+meu virtual service, onde eu tenho os meus queridos hosts também, adivinha o que eu
+
+38
+00:03:21.440 --> 00:03:28.360
+vou fazer? Eu também vou colocar um asterisco aqui na frente. Vamos lá.
+
+39
+00:03:28.360 --> 00:03:34.680
+Por quê? Porque eu entro aqui, bato nesse asterisco e ele fala, opa é asterisco,
+
+40
+00:03:34.680 --> 00:03:40.360
+então esse host asterisco serve. Então, em tese, esses dois nomes aqui têm que
+
+41
+00:03:40.360 --> 00:03:44.520
+ser iguais para o virtual service e o ingress gateway saber que eles estão
+
+42
+00:03:44.520 --> 00:03:50.960
+dando um match. Mas, não apenas isso, meu povo. Por que eu estou dizendo? Porque
+
+43
+00:03:50.960 --> 00:03:56.960
+também no nosso virtual service, a gente vai ter que vincular especificamente,
+
+44
+00:03:56.960 --> 00:04:02.080
+explicitamente, qual o ingress gateway que ele vai ficar observando.
+
+45
+00:04:02.080 --> 00:04:07.160
+Então, nesse nosso caso, eu vou colocar o seguinte, após aqui a parte do host, eu
+
+46
+00:04:07.160 --> 00:04:12.960
+vou colocar aqui algo chamado de gateway. Então, vamos lá, gateway e aqui
+
+47
+00:04:12.960 --> 00:04:18.840
+dentro de gateway, eu vou colocar o nome do meu ingress gateway. Nesse caso, é esse
+
+48
+00:04:18.840 --> 00:04:25.360
+nome aqui. Vamos lá, coloquei aqui. Então, nesse momento, agora a coisa está
+
+49
+00:04:25.360 --> 00:04:29.200
+diferente. Eu vou cair no ingress gateway e eu vou
+
+50
+00:04:29.200 --> 00:04:34.360
+cair nesse cara, porque está asterisco. Ele ia pegar aqui, de acordo com os
+
+51
+00:04:34.360 --> 00:04:38.640
+hosts que acessasse. Aí, quando ele acessar, o que vai acontecer?
+
+52
+00:04:38.640 --> 00:04:42.880
+Esse virtual service vai ficar verificando e vai falar o seguinte, opa alguém
+
+53
+00:04:42.880 --> 00:04:47.520
+entrou aqui por qualquer host? Entrou. Entrou por aquele ingress gateway?
+
+54
+00:04:47.520 --> 00:04:53.640
+Entrou. Então, cai aqui a requisição. Esse que é o nosso grande ponto. E uma vez que
+
+55
+00:04:53.640 --> 00:04:58.640
+a requisição cai aqui, ele vai seguir para frente essas nossas regras. Então, eu vou
+
+56
+00:04:58.640 --> 00:05:04.080
+dar um kubectl, apply-f, gateway aqui para a gente. A gente vai
+
+57
+00:05:04.080 --> 00:05:09.800
+aplicar. Deixa eu só lembrar se eu salvei. Acho que eu salvei. Aplicou agora aqui a
+
+58
+00:05:09.800 --> 00:05:15.560
+nossa configuração e agora que essa configuração aplicou, todas as vezes que
+
+59
+00:05:15.560 --> 00:05:22.320
+a gente acessar a entrada aqui pelo nosso ingress, ele vai ter que cair por
+
+60
+00:05:22.320 --> 00:05:29.120
+esse camarada aqui. Então, vamos cair aqui. Vou dar um enter. E olha só, full cycle A
+
+61
+00:05:29.120 --> 00:05:34.960
+aqui caiu para mim. E full cycle B, uma hora vai cair no full cycle A e vai ficar
+
+62
+00:05:34.960 --> 00:05:40.680
+alterando o porquê. Porque a gente está seguindo essa nossa regra do virtual
+
+63
+00:05:40.680 --> 00:05:45.920
+service. Se eu chegar agora, Wesley, para de conversinha. Será que é verdade isso?
+
+64
+00:05:45.920 --> 00:05:53.000
+Vou colocar um peso aqui 100% e aqui zero. Vou dar um atualizar e agora, em
+
+65
+00:05:53.000 --> 00:05:58.760
+teste, ele só tem que cair no full cycle A. Por que ele vai cair só no full cycle A?
+
+66
+00:05:58.760 --> 00:06:04.760
+Porque ele está passando sim pelo proxy agora. E as regras que a gente está
+
+67
+00:06:04.760 --> 00:06:09.440
+trabalhando, está caindo agora. Que bonitona! Então, olha só que maravilha.
+
+68
+00:06:09.440 --> 00:06:17.320
+Full cycle A. Wesley, está de conversinha? Vou colocar zero aqui, vou colocar 100 aqui, vou
+
+69
+00:06:17.320 --> 00:06:24.160
+atualizar e agora é full cycle B, né? Então, vamos atualizar. Full cycle B aparecendo
+
+70
+00:06:24.160 --> 00:06:28.720
+com a gente. Legal? Pessoal, então com isso, a gente conseguiu
+
+71
+00:06:28.720 --> 00:06:33.640
+vincular um virtual service com o nosso ingress gateway. A gente conseguiu fazer
+
+72
+00:06:33.640 --> 00:06:37.760
+agora, que quando a gente acessa esse cara, ele passa pelo proxy, as regras vão
+
+73
+00:06:37.760 --> 00:06:43.560
+ser aplicadas e, a partir de agora, a gente tem um caminho completo para seguir
+
+74
+00:06:43.560 --> 00:06:50.320
+aqui no Istio, desde o nosso ingresso até a exibição do nosso deployment, de
+
+75
+00:06:50.320 --> 00:06:57.760
+acordo com o virtual service e a destination loop. Maravilha? Então, até isso aí é uma
+
+76
+00:06:57.760 --> 00:07:02.000
+coisa muito bacana que a gente consegue trabalhar com isso. Um grande abraço e
+
+77
+00:07:02.000 --> 00:07:05.320
+até o nosso próximo vídeo.
+

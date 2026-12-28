@@ -1,0 +1,490 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.720
+Olá, sejam todos muito bem-vindos a mais um vídeo. E nessa aula a gente vai fazer a
+
+2
+00:00:07.720 --> 00:00:12.160
+parte final, que é a configuração dos properties que precisam para o
+
+3
+00:00:12.160 --> 00:00:18.560
+spinning-dual-off-server e também o teste manual, o teste com o Postman, para eu
+
+4
+00:00:18.560 --> 00:00:23.680
+mostrar pra vocês de fato funcionando, e também mostrar pra vocês como é que
+
+5
+00:00:23.680 --> 00:00:28.880
+funciona o converter. Vou até por um breakpoint aqui, um breakpoint aqui,
+
+6
+00:00:28.880 --> 00:00:35.520
+aqui e aqui. Então, vamos lá. Primeiro vamos fazer a configuração final do
+
+7
+00:00:35.520 --> 00:00:42.360
+properties. Vamos até lá no arquivo application.yml. Aqui a gente vai vir em
+
+8
+00:00:42.360 --> 00:00:51.200
+Spring, aí tem DataSource, JPA, Rabbit, Servlet. A gente vai colocar um novo cara
+
+9
+00:00:51.200 --> 00:01:05.080
+aqui embaixo, que é o security, dois pontos, o alf, dois, dois pontos,
+
+10
+00:01:05.080 --> 00:01:33.720
+jwt, dois pontos, e agora vai vir as urls. Então é jwk7uri, e a outra é a issururi.
+
+11
+00:01:33.720 --> 00:01:42.720
+Então é a url dos certificados. Só relembrando um pouquinho, como que
+
+12
+00:01:42.720 --> 00:01:48.160
+funciona e como a gente vai trabalhar, principalmente aqui com o jwt.
+
+13
+00:01:48.160 --> 00:01:55.440
+Para cada requisição que vier, a gente não vai jogar o access token contra o
+
+14
+00:01:55.440 --> 00:02:01.480
+nosso keycloak, e sim o processo inverso. Quando a nossa
+
+15
+00:02:01.480 --> 00:02:07.760
+aplicação sobe, ela busca os certificados públicos do keycloak e
+
+16
+00:02:07.760 --> 00:02:12.000
+cacheia localmente os certificados públicos para que ela possa usar para
+
+17
+00:02:12.000 --> 00:02:17.400
+verificar os tokens que estão vindo, se eles estão de fato assinados com uma
+
+18
+00:02:17.400 --> 00:02:24.040
+assinatura que de fato pertence ao emissor do token, que no caso é através
+
+19
+00:02:24.040 --> 00:02:30.040
+da url de barras. Vamos lá, vamos configurar aqui.
+
+20
+00:02:30.040 --> 00:02:49.440
+keycloak.host, barra realms, barra keycloak.realm, barra protocol, barra
+
+21
+00:02:49.440 --> 00:02:59.680
+openid, traço connect, barra certs. Então aqui é um padrão de url, e a gente vai deixar aqui
+
+22
+00:02:59.680 --> 00:03:04.240
+embaixo a mesma coisa, só que aqui a gente vai mudar e deixar sem nada, só esses dois
+
+23
+00:03:04.240 --> 00:03:09.440
+carinhas aí. Agora esses dois carinhas aqui, a gente
+
+24
+00:03:09.440 --> 00:03:17.000
+precisa configurar nos outros IMLs da vida. Então vamos lá, no development, a gente vai
+
+25
+00:03:17.000 --> 00:03:27.680
+colocar aqui, antes do mysql, keycloak, dois pontos, realm, dois pontos, a gente criou
+
+26
+00:03:27.680 --> 00:03:40.280
+realm, fc3, codeflix, e o host, http, dois pontos, barra a barra, localhost, dois pontos,
+
+27
+00:03:40.280 --> 00:03:58.080
+80, 8443. Beleza, no de production, a gente pode deixar assim mesmo, não tem problema,
+
+28
+00:03:58.080 --> 00:04:12.920
+até dá pra fazer algo como esse assim, então é, keycloak host, ou então isso aqui, ele
+
+29
+00:04:12.920 --> 00:04:27.320
+assume como aquele valor, keycloak realm, ou então aquele valor ali.
+
+30
+00:04:27.320 --> 00:04:35.640
+Ok, vamos copiar esse cara, vamos abrir aqui o test-end-to-end, e esse aqui a gente vai
+
+31
+00:04:35.640 --> 00:04:44.600
+colocar mais pro compliance mesmo, porque não vai fazer muita diferença. Então aqui, test,
+
+32
+00:04:44.600 --> 00:04:53.400
+e vou deixar test. E por último, a gente vai colocar no integration,
+
+33
+00:04:53.720 --> 00:05:04.760
+integration também é mais pro compliance mesmo, a gente não precisa, não precisamos
+
+34
+00:05:04.760 --> 00:05:11.880
+ler pra nada. Beleza, então tá configurado aqui agora o nosso IML, agora a gente pode subir
+
+35
+00:05:11.880 --> 00:05:25.200
+a aplicação, então eu vou rolar aqui a aplicação com debug, vamos subir a aplicação, e aí a gente
+
+36
+00:05:25.200 --> 00:05:33.280
+vai através do postman, gerar um access token integrado ao keycloak, e passar esse access token
+
+37
+00:05:33.280 --> 00:05:41.920
+aqui para a nossa aplicação. Beleza, então o servidor subiu, ele até comentou aqui,
+
+38
+00:05:41.920 --> 00:05:57.360
+will secure any request, com ele logo aqui, a cadeia de filtros. Legal, então tô com o postman
+
+39
+00:05:57.360 --> 00:06:04.800
+aqui aberto, vamos pegar aqui, categories, listar as categorias, vou fazer o request
+
+40
+00:06:04.800 --> 00:06:12.000
+aqui, e deu 401, unauthorized, deixa eu dar menos um, acho que eu dei uma exagerada aqui
+
+41
+00:06:12.000 --> 00:06:21.440
+no zoom, já dá pra ver, então deu 401. Então o que a gente vai fazer aqui, eu já tenho
+
+42
+00:06:21.440 --> 00:06:28.560
+aqui a URL pronta do login, ela só não tá configurada aqui com esses parâmetros,
+
+43
+00:06:28.560 --> 00:06:35.480
+então a gente vai configurar aqui agora, mas é essa URL que a gente vai usar pra fazer
+
+44
+00:06:35.480 --> 00:06:42.880
+um login lá no keycloak pra gerar um token, então vamos configurar esse cara aqui, environment,
+
+45
+00:06:42.880 --> 00:06:59.040
+deixa eu, new, environment, develop, add, a gente vai colocar aqui develop, e aí, cadê
+
+46
+00:06:59.040 --> 00:07:14.720
+aqui o environment, deixa eu ver se eu posso fazer isso, vamos aqui, gerenciar, variável,
+
+47
+00:07:14.720 --> 00:07:35.240
+keycloak, e aí ele vai ter basicamente essa rotinha aqui, e também aqui o realm, fc3,
+
+48
+00:07:35.240 --> 00:07:44.840
+codefix, update, beleza, então agora ele tá acertando aqui, então, como a gente não
+
+49
+00:07:44.840 --> 00:07:49.840
+tem uma interface pra fazer a autenticação da nossa aplicação, a gente tem só um microservices
+
+50
+00:07:49.840 --> 00:07:55.240
+standalone, a gente vai usar o próprio keycloak pra fazer isso, então é basicamente localhost
+
+51
+00:07:55.240 --> 00:08:05.440
+8443, a rota, barra realms, barra o realm, barra protocol, barra openidconnex, barra token,
+
+52
+00:08:05.440 --> 00:08:09.760
+tá vendo que esse protocol openidconnex é o mesmo padrão que a gente inclusive colocou lá,
+
+53
+00:08:09.760 --> 00:08:17.960
+inclusive tu viu que a gente colocou aqui, porque é o padrão, é um protocolo padrão,
+
+54
+00:08:18.360 --> 00:08:28.600
+e aí se atente, por favor, a esses caras aqui, body, is www.formula.rl encoded, passando esses
+
+55
+00:08:28.600 --> 00:08:33.920
+caras aqui, a gente vai passar o primeiro parâmetro, grant type, do tipo password,
+
+56
+00:08:33.920 --> 00:08:42.600
+client id, o client id, a gente vai pegar ele aqui agora, é o id do nosso client, então vamos
+
+57
+00:08:42.600 --> 00:08:50.840
+colocar aqui em client, opa, isso é inserção, admin, admin, client, este client aqui, o id é
+
+58
+00:08:50.840 --> 00:09:01.200
+isso aqui ó, vamos colocar lá, opa, não copiou, agora copiou, client secret, ó, vamos vir aqui em
+
+59
+00:09:01.200 --> 00:09:08.920
+credentials, e aí copy to clipboard, e aí substituir aqui, e aí o username que a gente quer fazer o
+
+60
+00:09:09.080 --> 00:09:18.760
+login do deploy de sexta, e a senha, 123456, e aí send, foi de boa, tá vendo, olha o que ele me
+
+61
+00:09:18.760 --> 00:09:27.280
+retornou aqui, access token, a expiração em segundos, ou seja, tá 5 minutos, refresh expires in,
+
+62
+00:09:27.280 --> 00:09:35.080
+refresh token, e ele fala que é do tipo bearer e o session state, bearer né, session state, e os
+
+63
+00:09:35.080 --> 00:09:47.400
+scopes aqui, ó, se a gente pegar esse token, e vier até o site, jwt.io, a gente consegue colocar o
+
+64
+00:09:47.400 --> 00:09:53.520
+token aqui, e aí vocês vão ver, o token inteiro, colocamos ele aqui, e aí vocês vão ver o que que
+
+65
+00:09:53.520 --> 00:10:00.440
+tem no token, lembra que eu falei do, o que ele tem no jwt, é o header, que contém informações do
+
+66
+00:10:00.440 --> 00:10:08.240
+algoritmo, do tipo, e um id, o payload, que são todos os claims, lembra que eu comentei com vocês, os
+
+67
+00:10:08.240 --> 00:10:15.240
+claims, ó, os claims aqui que são específicos, e alguns claims aqui que são customizados, e ó, lembra
+
+68
+00:10:15.240 --> 00:10:24.680
+do que a gente mexeu, ó, realm access, roles, e o array, é a mesma coisa aqui ó, resource access, é que vem
+
+69
+00:10:24.680 --> 00:10:30.080
+um outro objeto, que é o objeto account, e aí depois vem o roles e o array, lembra que a gente mapeou
+
+70
+00:10:30.080 --> 00:10:37.720
+aqui, lá no converter, o converter é pra isso aqui, né, é pra gente conseguir converter esse JSON no objeto
+
+71
+00:10:37.720 --> 00:10:47.440
+do, que o Spring precisa, e eu vou dar uma dica de ouro aqui, muito importante, tá, muito importante, lembrem-se
+
+72
+00:10:47.440 --> 00:10:57.240
+que ó, como eu mostrei pra vocês, o jwt aqui ó, essas duas primeiras partes, é apenas um base64, ó, base64
+
+73
+00:10:57.240 --> 00:11:08.280
+folder, se eu colocar ele aqui ó, eu tenho o meu JSON, tá vendo, ou seja, tome muito cuidado no que você
+
+74
+00:11:08.280 --> 00:11:14.640
+coloca aqui, porque isso aqui é público, né, então você precisa tomar cuidado, porque se você tiver colocando
+
+75
+00:11:14.640 --> 00:11:22.040
+informações de PII, por exemplo, endereço, né, não pode, tá, não pode, tem que tomar cuidado, ele é público mesmo,
+
+76
+00:11:22.040 --> 00:11:28.160
+ele foi pensado pra ser público, pra qualquer um que possa fazer o base, desfazer o base64 e ter as informações
+
+77
+00:11:28.160 --> 00:11:37.800
+básicas aqui, mas o que é muito importante é esse nó de baixo, esse é o nó da assinatura, através dele a gente
+
+78
+00:11:37.800 --> 00:11:50.360
+sabe se esse jwt é válido ou não é válido, né, então, beleza, agora que a gente tem aqui o nosso jwt, é, eu tenho um
+
+79
+00:11:50.360 --> 00:11:59.480
+teste aqui ó, esse teste, ele, na verdade, ele pega a resposta e seta refresh token ou access token aqui como
+
+80
+00:11:59.480 --> 00:12:09.800
+environment variable, então, eu já posso passar a usar esses caras, ó, vamos agora no listcategory, aqui no listcategory
+
+81
+00:12:09.800 --> 00:12:19.760
+tá vendo, se eu chamar direto, vai dar 401, a gente vê aqui em authorization, bitter token, e eu passar esse token
+
+82
+00:12:19.760 --> 00:12:32.680
+aqui, e chamar, ó, ele caiu lá no nosso breakpoint, tá vendo, ou seja, olha aqui ó, o jwt é a instância do jwt,
+
+83
+00:12:32.680 --> 00:12:42.800
+headers, lens, tá vendo, o valor do token, quando que ele foi gerado, quando que ele expira, a gente tem todas as
+
+84
+00:12:42.800 --> 00:12:56.240
+informações aqui, vamos dar F9, ó, caímos lá no converter, lembra, extract realm, extract realm roads, extract resource roads,
+
+85
+00:12:56.240 --> 00:13:09.200
+deixa o breakpoint aqui embaixo, ó, F9, ó, jwt.get realm access, ó, quem que é o jwt aqui, ó, tá vendo, claims, aqui ó, realm access,
+
+86
+00:13:09.200 --> 00:13:22.960
+ele é um JSON object, ele tem o roles, então, ele vai dar um get as map, depois ele vai dar um get no roles, e vai ter a coleção aqui,
+
+87
+00:13:22.960 --> 00:13:30.840
+beleza, eu dei F9 e ele veio pro próximo método, né, então, a mesma coisa, ó, a gente vai pegar o resource access, ó, vamos ver quem que é o resource access aqui,
+
+88
+00:13:30.840 --> 00:13:45.840
+claims, resource access, ele é um, o value é um objeto, e tem um outro objeto, account, que daí sim, ele tem um outro objeto, que é o roles, tá vendo,
+
+89
+00:13:45.840 --> 00:13:55.040
+por isso que ele é um pouquinho mais complexo, ó, se a gente colocar o breakpoint aqui, a gente consegue ver, ó, ó, ele caiu aqui, então, no resource, que é o account,
+
+90
+00:13:55.040 --> 00:14:07.040
+né, que aquele é o objeto de dentro, e aí esse resource, ele tem uma lista, que é o roles, que é justamente o que a gente vai pegar aqui, ó, vou pôr um F9 aqui, ó, ó, roles, quem são os roles,
+
+91
+00:14:07.040 --> 00:14:22.040
+tem três, ó, manage account, manage account links, view profile, e aí eu vou concatenar com a chave, que é a account aqui, tá vendo, então, ele vai ficar concatenadinho aqui, ó, vou dar F9,
+
+92
+00:14:22.040 --> 00:14:35.040
+ó, agora sim, a gente tem as duas strings aqui, ó, a gente consegue ver bonitinho, ó, realme roles, pipeline, né, não vai dar pra ver porque deu uma string, mas, se a gente fizer o seguinte, ó,
+
+93
+00:14:35.040 --> 00:14:55.040
+fizer isso aqui, colocar, ó, ok, evaluating, tá, ele não conseguiu evaluar, se a gente colocar aqui, ó, é, não conseguiu evaluar, então, faz o seguinte, ó, ele vai depois entrar aqui, eu vou colocar o breakpoint aqui, ó, F9, ó,
+
+94
+00:14:55.040 --> 00:15:18.040
+authority, tá vendo, ó, como é que ficaram, ó, account, manage account, é, uma, authorization, offline access, account, manage account, catálogo admin, ó, tá vendo, catálogo admin, é, e aí ele tem, ou seja, ele tem as roles admins,
+
+95
+00:15:18.040 --> 00:15:47.040
+ó, vou dar F9, se eu voltar lá no postman, ele acabou dando forbidden, vamos dar uma olhadinha aqui no que pode ter acontecido, é, aqui, ó, castmembers, vídeos, role admin, catálogo admin, vamos pôr um breakpoint aqui, ó, quando acontece esse tipo de coisa, a melhor, a melhor forma é pôr um breakpointzinho aqui, a gente tá chamando categories, né,
+
+96
+00:15:48.040 --> 00:16:15.040
+ó, has any roles, então a gente vai colocar aqui, ó, chamar de novo pra ver, ó, tá, meu token acho que expirou, vou pegar um token novo, como ele tá acertando aqui pro access token, ó, eu posso usar ele aqui direto, ó, access token, que ele vai tá ali, beleza, caiu aqui, F9,
+
+97
+00:16:15.040 --> 00:16:43.040
+aqui, ó, vamos ver, authentication, details, credentials, authorities, catálogo admin, e a gente espera que tenha role catálogo admin, role catálogo, ah, tá,
+
+98
+00:16:44.040 --> 00:17:02.040
+deixa eu ver só o negocinho aqui, ó, ele não veio com o role verdade, faltou concatenar aqui, ó, é, cadê, ó, strings, simple, simple grant authority, authority aqui, faltou concatenar aqui, ó,
+
+99
+00:17:02.040 --> 00:17:28.040
+role underline, isso aqui é necessário por conta de um padrão do Spring, tá, o padrão do Spring é sempre ter essa role prefix, então tudo que é role precisa começar com role underline, é um padrãozinho do Spring,
+
+100
+00:17:28.040 --> 00:17:50.040
+por isso que ele, é, inclusive ele até coloca já o role underline pra gente nas roles do usuário, é, nas roles do usuário não, lá na configuração, aqui, ó, em cima, quando a gente passa resume role, ó, vai passar uma string e ele vai concatenar com role prefix, tá vendo, por isso que ele não deu match,
+
+101
+00:17:50.040 --> 00:18:17.040
+agora se a gente executar de novo, vai cair aqui, ele vai cair aqui no, no que existe e vai passar, beleza, ele deu 500 porque a gente não, não configurou, não configurou o banco de dados aqui, ó, não tem uma tabela categories, né, por isso que ele deu 500, mas ele passou, vamos fazer um teste agora, vamos logar com outro usuário, vamos logar com um usuário, é, como é que a gente chama o nome, fulaninho,
+
+102
+00:18:20.040 --> 00:18:48.040
+beleza, ele já atualizou as, as tokens, vamos colocar aqui, ó, categories, conseguiu acessar, agora se a gente colocar genres, 403, por quê, porque o fulaninho, ele só tem as permissões de, é, categories e não de admin, então a gente conseguiu validar bonitinho, é, lembra que eu falei pra vocês do que cloak endpoints, ó,
+
+103
+00:18:48.040 --> 00:19:17.040
+aqui a gente tem o que cloak endpoints, .lnone, .ombedconfiguration, ó, esse cara, ele devolve todos os endpoints que a gente tem disponíveis aqui no que cloak, todas as configurações, tudo, é um, é um cara bem importante pra gente subir as URLs, ó, esse aqui a gente chama, por exemplo, search, search a gente chama, ele retorna aqui, ó, todas as chaves, o outro que a gente chama é o ishwer, cadê, ó, ishwer, esse aqui, ó, ishwer, chama, beleza, ele retorna,
+
+104
+00:19:19.040 --> 00:19:37.040
+sobre aqui, token service, retorna algumas informações, é, bom, acho que é isso, né, então já estamos configurados aqui bonitão, agora o que eu posso fazer pra mostrar pra vocês de fun fact, ó, é o seguinte,
+
+105
+00:19:37.040 --> 00:19:58.040
+lembra que lá no security config, a gente habilitou isso aqui, ó, método security, então, a gente pode, é, vir lá na camada de API, opa, na camada de API aqui, por exemplo, ó, category API, no listar, posso colocar aqui, ó, é, role,
+
+106
+00:19:58.040 --> 00:20:25.040
+e aí, role, melhor, deixa eu só ver aqui, ah, tá, beleza, não é isso aqui, vamos colocar o security, e aí, role, é, admin,
+
+107
+00:20:25.040 --> 00:20:49.040
+na verdade é role, catálogo admin que ele tem, agora eu só não me lembro, deixa eu só ver o negócio aqui, has, não, então, agora eu não lembro se o security ele precisa, ah, não, é isso mesmo, security vai direto ao role,
+
+108
+00:20:49.040 --> 00:21:03.040
+mas tem um outro também que dá pra colocar, é, expressões, então, tipo, has role, eu vou pegar aqui pra vocês já, ó, agora eu tô falando aqui, pra chamar o list precisa ter o admin, ó, vamos executar aqui com debug,
+
+109
+00:21:03.040 --> 00:21:31.040
+e a aplicaçãozinha, beleza, a aplicação subiu, ó, se a gente vier aqui no list categories agora com esse cara, deixa eu só atualizar o token pra garantir que ele não tá zoado, mas beleza, é, deu forbidden, por quê?
+
+110
+00:21:31.040 --> 00:21:57.040
+porque agora a gente tá falando aqui que eu preciso que ele tenha o security, o role, o admin, né, se eu vier aqui e mudar para deploy distexta, ele tem admin, então eu passo a conseguir chamar de novo, tá vendo, mas agora eu vou voltar de novo aqui para o fulaninho, opa, fulaninho,
+
+111
+00:21:57.040 --> 00:22:19.040
+e aí se eu chamar a barra 1, por exemplo, ele deu forbidden categories, é, beleza, deixa eu só verificar aqui,
+
+112
+00:22:19.040 --> 00:22:34.040
+vamos cair lá naquele cara de novo, e aí a gente chama esse cara, ó, ele, opa, cadê?
+
+113
+00:22:34.040 --> 00:22:52.040
+vamos lá, aqui ó, ele espera role, catálogo, admin, role, catálogo, admin, então ele vai dar, ué, tem algum type ou será que eu não tô vendo?
+
+114
+00:22:52.040 --> 00:23:21.040
+F8, role, catálogo, role, catálogo, categories, ok
+
+115
+00:23:22.040 --> 00:23:49.040
+e, ah, peraí, é porque ele tá pedindo a do admin primeiro, é, mas é isso, mas pra vocês verem que conforme eu coloco aqui o arroba security
+
+116
+00:23:49.040 --> 00:24:12.040
+eu consigo mudar a granularidade de cada um desses nossos, de cada um desses endpoints, né, basicamente, e não só aqui, como em todo lugar que tem AOP, né, então se eu quisesse colocar, por exemplo, em alguma outra camada de service eu também poderia colocar, é, mas é isso
+
+117
+00:24:12.040 --> 00:24:35.040
+e agora, e agora na verdade é isso mesmo, é, uma coisa que a gente vai fazer na próxima aula que vocês devem estar imaginando é, e os testes, né, então, os testes, obviamente, eles passaram a quebrar, né, porque agora a gente tem a camada de segurança
+
+118
+00:24:35.040 --> 00:25:04.040
+então a gente precisa também adequar os testes, é, para a camada de segurança, né, então setar um JWT padrão, um JOTA padrão, é, e quando não a gente desabilitar a parte de autenticação do JOTA, né, então, ele tá até pensando ali, tá executando
+
+119
+00:25:05.040 --> 00:25:32.040
+e, ah, e o que é legal, que eu acabei não comentando, mas, além dessa anotação do security, também temos outras annotations, como por exemplo, a annotation do, annotation do, é, pre-authorize
+
+120
+00:25:32.040 --> 00:25:51.040
+e aí esse cara, sim, ele recebe um has any roles, por exemplo, ele recebe um spell e a gente consegue executar outras coisas, executar Spring EL, uma expressão, executar expressões aqui dentro, bem bacana também
+
+121
+00:25:51.040 --> 00:26:08.040
+Bom, ó, testes end-to-end, por exemplo, já estão falhando, né, então, tá retornando o 401, o better, tá faltando o better, então, na próxima aula a gente vai vir aqui e adequar os testezinhos para que eles deixem de falhar
+
+122
+00:26:08.040 --> 00:26:12.040
+Espero que vocês tenham gostado, vejo vocês na próxima aula
+

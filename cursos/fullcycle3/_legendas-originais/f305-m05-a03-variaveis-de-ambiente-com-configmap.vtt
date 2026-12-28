@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.440
+Olá pessoal, tudo bem? Agora a gente vai chegar num momento bem interessante,
+
+2
+00:00:04.440 --> 00:00:09.520
+porque nós ainda vamos trabalhar com essas variáveis de ambiente, mas de uma
+
+3
+00:00:09.520 --> 00:00:13.400
+forma diferente. Se você pensar, não é muito legal
+
+4
+00:00:13.400 --> 00:00:17.200
+eventualmente eu ficar colocando o hardcoded das variáveis de ambiente
+
+5
+00:00:17.200 --> 00:00:22.040
+dentro do meu deployment. Por que não eu ter um arquivo onde eu guardo todas as
+
+6
+00:00:22.040 --> 00:00:28.400
+variáveis de ambiente e daí eu coloco todas essas informações aqui no
+
+7
+00:00:28.400 --> 00:00:33.840
+meu deployment? Então é isso que a gente vai fazer, e pra fazer isso nós temos um
+
+8
+00:00:33.840 --> 00:00:38.320
+objeto do kubernetes chamado de config map. O config map basicamente é um mapa de
+
+9
+00:00:38.320 --> 00:00:43.360
+configuração que você consegue colocar e utilizá-lo de diversas formas na
+
+10
+00:00:43.360 --> 00:00:48.400
+aplicação. Eu vou mostrar aqui como que a gente vai fazer a primeira forma e
+
+11
+00:00:48.400 --> 00:00:53.240
+depois eu vou dar um outro exemplo, fechou? Então vamos lá, a primeira coisa que eu
+
+12
+00:00:53.240 --> 00:00:58.800
+quero fazer aqui é criar um arquivo config map env.yml, eu tô chamando de env
+
+13
+00:00:58.800 --> 00:01:03.560
+porque a gente vai utilizar esse cara no formato de variáveis de ambiente, então
+
+14
+00:01:03.560 --> 00:01:13.200
+vou colocar assim, API version v1, aí eu vou colocar kind, eu vou colocar
+
+15
+00:01:13.200 --> 00:01:20.720
+config map, e agora eu vou colocar metadata, vou colocar name, vou colocar
+
+16
+00:01:20.720 --> 00:01:29.560
+go-server-env, vou colocar aqui data, e eu vou colocar agora aqui o name, Wesley
+
+17
+00:01:29.560 --> 00:01:34.960
+lembrando tá, esse name não precisa ser letra maiúscula, só pra você saber, e
+
+18
+00:01:34.960 --> 00:01:41.520
+aqui eu vou colocar 36. Maravilha! Então basicamente eu criei um mapa de
+
+19
+00:01:41.520 --> 00:01:46.840
+configuração, e agora que eu criei esse mapa eu vou fazer uma pequena mudança
+
+20
+00:01:46.840 --> 00:01:52.000
+agora aqui, ao invés de eu trabalhar com esse value dessa forma, eu vou colocar
+
+21
+00:01:52.000 --> 00:02:01.360
+assim, value from, e aqui eu vou colocar assim, config map key ref, e aqui eu vou
+
+22
+00:02:01.360 --> 00:02:08.000
+passar o nome do meu config map, que é go-server-env, e aqui que eu quero pegar
+
+23
+00:02:08.000 --> 00:02:15.480
+que no final das contas é name, fechou? Vou fazer exatamente a mesma coisa aqui
+
+24
+00:02:15.480 --> 00:02:21.720
+para o meu age, e agora eu só vou trocar a minha aqui pra age, então se você
+
+25
+00:02:21.720 --> 00:02:28.760
+perceber os dados eles estão sendo pegos aqui através do meu config map, e
+
+26
+00:02:28.760 --> 00:02:35.360
+aqui no final das contas, eu só tenho as referências, se eu precisar mudar algo eu
+
+27
+00:02:35.360 --> 00:02:40.560
+mudo no meu config map. Um disclaimer, se eu mudar o config map não
+
+28
+00:02:40.560 --> 00:02:44.640
+significa que o meu deployment vai mudar automaticamente, eu preciso recriar meu
+
+29
+00:02:44.640 --> 00:02:50.000
+deployment, atualizar o meu deployment, para o meu deployment ler o config map
+
+30
+00:02:50.000 --> 00:02:54.560
+novo, isso é muito importante você saber, acredite, eu aprendi isso de uma
+
+31
+00:02:54.560 --> 00:02:58.720
+forma muito ruim. Agora vamos lá, o que eu vou fazer aqui
+
+32
+00:02:58.720 --> 00:03:06.360
+vai ser o seguinte, eu vou dar um kubectl apply-f k8s, config map env,
+
+33
+00:03:06.360 --> 00:03:13.080
+acabei de criar o config map, e eu vou mudar o meu deployment também.
+
+34
+00:03:13.200 --> 00:03:18.640
+Maravilha, então agora o meu deployment está utilizando um config map, então
+
+35
+00:03:18.640 --> 00:03:23.920
+vamos fazer um carinhamento de porta para eu acessar esse camarada aqui, vamos
+
+36
+00:03:23.920 --> 00:03:31.760
+atualizar esse cara, vamos ver, 1, 2, 3, and go! Maravilha, se você olhar aqui,
+
+37
+00:03:31.760 --> 00:03:38.640
+funcionou, então essa é mais uma outra forma que você pode trabalhar com
+
+38
+00:03:38.640 --> 00:03:46.960
+variáveis de ambiente utilizando o config map, porém existe uma forma
+
+39
+00:03:46.960 --> 00:03:53.800
+mais fácil ainda de você fazer, nem sempre ela vai aplicar para o seu caso,
+
+40
+00:03:53.800 --> 00:04:02.400
+mas nesse nosso caso aqui vai ajudar. Vamos imaginar que eu gostaria de pegar
+
+41
+00:04:02.400 --> 00:04:08.000
+todas as variáveis que estão setadas, todas as keys que estão aqui no meu
+
+42
+00:04:08.040 --> 00:04:12.880
+config map, e transformá-las em variáveis de ambiente, porque imagina o
+
+43
+00:04:12.880 --> 00:04:19.360
+seguinte, às vezes eu tenho aqui 100 parâmetros que eu quero passar como
+
+44
+00:04:19.360 --> 00:04:23.880
+variáveis de ambiente, e acredite, eu tenho uma aplicação que tem quase uns 50,
+
+45
+00:04:23.880 --> 00:04:28.120
+e o que acontece, imagina fazer isso aqui, isso aqui vai ficar uma linguiça
+
+46
+00:04:28.120 --> 00:04:35.200
+infinita, então o que você pode fazer nesse caso aqui, eu vou comentar isso
+
+47
+00:04:35.200 --> 00:04:40.720
+aqui apenas para deixar essa parada aqui mais didática,
+
+48
+00:04:40.720 --> 00:04:46.960
+somente para não atrapalhar vocês, e agora o que eu vou fazer, ao invés de
+
+49
+00:04:46.960 --> 00:04:53.280
+colocar env aqui, eu vou colocar env from, e o env from aqui, eu vou colocar
+
+50
+00:04:53.280 --> 00:05:02.440
+config map ref, e aqui eu vou colocar o name do meu config map, name go server env,
+
+51
+00:05:02.440 --> 00:05:07.400
+então quando eu fizer isso, automaticamente o kubernetes ele vai
+
+52
+00:05:07.400 --> 00:05:13.660
+falar, opa, vamos carregar todas essas keys aqui no formato de
+
+53
+00:05:13.660 --> 00:05:19.320
+variável de ambiente, para ver se a parada funciona, então é basicamente isso que
+
+54
+00:05:19.320 --> 00:05:27.880
+ele faz, então se eu chegar aqui, deu um apply no meu deployment, port forward,
+
+55
+00:05:27.880 --> 00:05:33.680
+se eu atualizar aqui, tem que funcionar na boa ainda, maravilha, então essa é mais
+
+56
+00:05:33.680 --> 00:05:41.440
+uma forma de você trabalhar com config map, trazendo esse cara para as suas
+
+57
+00:05:41.440 --> 00:05:46.960
+variáveis de ambiente, isso aqui é extremamente importante você saber, porque
+
+58
+00:05:46.960 --> 00:05:52.400
+a gente acaba agora tendo três formas claras de você utilizar variáveis de
+
+59
+00:05:52.400 --> 00:05:59.760
+ambiente, uma é colocando a env, passando a key e o value, a outra é colocando, usando
+
+60
+00:05:59.760 --> 00:06:05.880
+o config map, e passando a key e o value, vendo o config map, e nós temos esse
+
+61
+00:06:05.880 --> 00:06:12.840
+formato que ele pega todas as keys do seu config map, e acaba colocando aí como
+
+62
+00:06:12.840 --> 00:06:17.760
+variável de ambiente, no seu deployment, maravilha, espero que você tenha gostado
+
+63
+00:06:18.360 --> 00:06:24.120
+até aqui, e vamos para o nosso próximo passo, eu acho que você vai curtir também,
+
+64
+00:06:24.120 --> 00:06:32.000
+vamos lá!
+

@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "API Gateway com Kong e Kubernetes"
+modulo: "APIOps"
+aula: 2
+titulo: "GitOps"
+duracao: "07:38"
+status: transcrita
+conteudo_id: 8682
+video_id: "31570473-b6f7-4fb7-a090-00798d5ab7cb"
+temas: []
+---
+
+# GitOps
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [API Gateway com Kong e Kubernetes](../f308-api-gateway-com-kong-e-kubernetes.md) › [APIOps](f308-m04-apiops.md)
+
+← [APIOps](../m04-apiops/f308-m04-a01-apiops.md) · [Ferramentas necessárias](../m04-apiops/f308-m04-a03-ferramentas-necessarias.md) →
+
+## Transcrição
+
+**[00:00]** Bom pessoal, a gente viu um pouco né sobre a PayOps, os conceitos de PayOps agora a gente vai falar um pouquinho sobre o GitOps. A PayOps usa como base a ideia de GitOps, então pra entender melhor o nosso fluxo ali é bom que a gente entenda um pouco sobre o GitOps. Então vamos aqui a definição de GitOps. É uma prática que usa a infraestrutura como código, então infraestrutura como código, só pra relembrar, lembra a gente tem alguns arquivos que de maneira declarativa descrevem a nossa infraestrutura, então o GitOps usa isso, que você tem esses arquivos e que de maneira, usando por exemplo o GitOps Operator, que é uma ferramenta que vai olhar pra esses arquivos, consiga recriar os ambientes de maneira repetitiva.
+
+**[00:56]** Esse é o grande objetivo do GitOps, que olhando para um conjunto de arquivos que descrevem uma infraestrutura, eu consiga recriar o meu runtime, a minha infraestrutura de maneira repetitiva, é isso que eu busco na real quando a gente está usando o GitOps. Então esses arquivos falam o estado que minha infraestrutura deveria ser, o GitOps Operator olha pra esse arquivo, aplica esses arquivos em algum runtime, como por exemplo um Kubernetes, e busca deixar o Kubernetes de acordo com esses arquivos, de acordo com o que a gente declarou nesses arquivos. A parte importante é que os manifestos, ou essa infraestrutura as a code, em geral estão armazenados dentro do repositório Git, porque aqui a gente tem controle de estado bem eficaz, a gente já testou muitas vezes o Git, a gente usa o Git pra armazenar o nosso repositório de código-fonte, então já é um lugar pra gente que consegue armazenar estado. E mais ainda, a gente pode usar fluxos, por exemplo, de Merge Requests ou de Pull Requests, pra validar a intenção, pra validar o conteúdo daquele repositório Git. Então, por exemplo, um desenvolvedor lá, isso é comum, que quer fazer uma modificação da app, em geral ele abre um Pull Request ou um Merge Request, pra falar, eu tenho intenção de mexer nessa aplicação. Os pares deles, do time, vai olhar aquele código e vai falar, ok, pode colocar e aplica no repositório Git ou não, dá uma modificada aí, se tem alguma coisinha errada, volta pra ele até entrar no repositório. Então a gente pode usar esse mecanismo de Merge
+
+**[02:38]** Requests pra garantir que o nosso, que o nosso, os nossos arquivos que declaram a nossa infraestrutura estão corretos também. Então o GitOps é isso, a gente pega, é uma prática que envolve a infraestrutura como código GitOps Operator pra criação de ambientes de maneira repetitiva. Então aqui, a imagem ilustra um pouco melhor como que isso funciona. Então, por exemplo, um desenvolvedor lá, por uma app, são fluxos de GitOps usando uma app, ele entende lá que ele quer modificar uma app, ele abre uma Merge Request aqui no Git, é feito, por exemplo, se tudo der certo, passa por um processo de build, que em geral produz um artefato, produz aqui uma imagem e é feito o upload dessa imagem em um repositório de imagens. O processo de build, ele faz uma configuração, um update de uma configuração em um repositório, esse é o importante pra gente, esse é o nosso objeto de estudo aqui, em um repositório que contém as definições de infraestrutura e as definições de infraestrutura da nossa app. Então aqui tem, por exemplo, o deployment da nossa app.
+
+**[03:49]** Uma vez que esse processo de build atualiza esse repositório aqui, que tem o estado desejado da nossa app, tem uma ferramenta que em alguns lugares é chamada do GitOps Operator, em alguns lugares você vai encontrar como o GitOps Tool, ela vai olhar pra esse repositório e vai aplicar o estado desejado desse repositório no cluster Kubernetes, por exemplo, uma troca de imagem da sua app, aí a ferramenta vai olhar, opa, o desenvolvedor ali tem interesse de trocar a imagem e ela vai ir pra versão 2 e ela vai aplicar a versão 2 aqui em todos os clusters. Então o processo é bastante simples, a gente tem um repositório que tem a infraestrutura da nossa aplicação, a gente tem uma ferramenta que aplica essa configuração, esses arquivos e transforma em infraestrutura. Se você olhar pra essa imagem, você tem basicamente dois processos aqui, se você dividir aqui no meio, mais ou menos, você vai ver que aqui em cima a gente tem um processo de CI, de Continuous Integration. Por que CI? Porque em geral CI envolve produzir artefatos, produzir manifestos. Então aqui em cima, se você for ver, a gente fez o manifesto, que é a imagem do repositório, e a gente produziu um manifesto pra trocar a versão da nossa app. Daqui pra baixo, do meio pra baixo, se você olhar, a gente tem um pipeline de CD, de Continuous Delivery, que ele olha pro nosso repositório de infraestrutura e de definições e aplica pra fazer entrega da aplicação. Então, se você olhar, dividindo aqui no
+
+**[05:30]** meio, temos aqui o processo de CI e CD e GitOps contempla esses dois processos, usando mecanismos e ferramentas automatizadas. Isso é importante. Pra gente, a gente está fazendo um processo de API. O que significa, o que implica esse projeto? Que a gente vai fazer o design, fazendo, em geral, uma boa prática. Você começar a fazer o design da sua API, via Open API, descrevendo o contrato. Vai passar por um processo de versionamento, aí a gente vai fazer um pull request e a gente vai usar ferramentas pra testar a conformidade do padrão no contrato. Testar o contrato, se tudo der certo. É feito um merge e o Argo CD, que é o nosso GitOps Operator, a nossa ferramenta, vai olhar praquele estado desejado, que foi mergeado, e vai aplicar no Cong API Gateway. É esse o nosso objetivo, no final das contas, que o processo seja, de fim a fim, automatizado. A gente não quer gargalar os times de API, lembra? Esse não é o nosso objetivo. A gente não quer que o time de API tente ficar olhando pra conformidade do padrão do contrato, pra olhar o teste de contrato, porque esse time poderia gastar as energias dele, talvez melhorando a ferramenta, melhorando o padrão de contratos, talvez criando melhorias no processo de CIA. Ele não gostaria de ficar olhando o contrato e garantindo a conformidade manualmente. Isso não é uma coisa que a gente quer. O PayOps, lembra? O conceito é buscar a automação de fim a fim.
+
+**[07:05]** E é isso que a gente vai fazer, usando as ferramentas propícias para cada fim. No próximo vídeo, a gente vai ver um pouquinho de cada ferramenta, pra gente entender o propósito da ferramenta e o que ela vai ajudar a gente no nosso fluxo, pra, por exemplo, como o Spectre ali, validar a conformidade do padrão de contrato, pra que o time de API não tenha que fazer isso manualmente. Então, no próximo vídeo, pessoal, a gente vai ver um pouco das ferramentas que a gente vai atuar, que a gente vai utilizar no nosso fluxo da PayOps. Até lá, pessoal.
+
+---
+
+← [APIOps](../m04-apiops/f308-m04-a01-apiops.md) · [Ferramentas necessárias](../m04-apiops/f308-m04-a03-ferramentas-necessarias.md) →

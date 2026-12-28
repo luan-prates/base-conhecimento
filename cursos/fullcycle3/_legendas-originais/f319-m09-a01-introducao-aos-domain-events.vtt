@@ -1,0 +1,546 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.920
+Olá pessoal, tudo bem? Agora a gente vai iniciar esse capítulo falando sobre um
+
+2
+00:00:06.920 --> 00:00:11.040
+dos assuntos mais interessantes, na minha opinião, quando a gente está
+
+3
+00:00:11.040 --> 00:00:15.880
+falando de Domain Driven Design, que é quando a gente fala sobre Domain
+
+4
+00:00:15.880 --> 00:00:22.200
+Event. Vamos entender para que serve e o que é um Domain Event e quando que a
+
+5
+00:00:22.200 --> 00:00:26.280
+gente deve utilizar. Além disso, nesse capítulo a gente vai
+
+6
+00:00:26.280 --> 00:00:30.960
+fazer uma implementação do zero, disso tudo funcionando, para ficar um pouco
+
+7
+00:00:30.960 --> 00:00:37.640
+mais claro aí na sua cabeça, beleza? Então vamos lá, Domain Events, ou eventos
+
+8
+00:00:37.640 --> 00:00:42.880
+de domínio, tá? Aqui está uma definição, um pedaço, uma definição do Vernon, tá? Ele
+
+9
+00:00:42.880 --> 00:00:49.080
+fala o seguinte, use um evento de domínio para capturar uma ocorrência de algo
+
+10
+00:00:49.080 --> 00:00:55.840
+que aconteceu no domínio. Então já deve estar muito claro que quando alguma
+
+11
+00:00:55.840 --> 00:01:02.140
+coisa acontece no nosso domínio, eu posso conseguir ter um evento de domínio.
+
+12
+00:01:02.140 --> 00:01:06.640
+Uma coisa importante, se você perceber, é que tudo que a gente modelou no nosso
+
+13
+00:01:06.640 --> 00:01:11.320
+domínio, inclusive aí no nosso sistema como um todo, você vai perceber que
+
+14
+00:01:11.320 --> 00:01:16.960
+existem muitas coisas ali que representam mudanças, né? Change Address, Place Order,
+
+15
+00:01:16.960 --> 00:01:22.520
+né? Então perceba, por isso que a gente não quer ficar focado em Getter e Setter,
+
+16
+00:01:22.520 --> 00:01:27.200
+porque Getter e Setter não representam o domínio, representa a mudança de atributo.
+
+17
+00:01:27.200 --> 00:01:32.240
+Já quando a gente está falando em representar o domínio pela linguagem que
+
+18
+00:01:32.240 --> 00:01:37.280
+ele trabalha, a gente consegue saber quando algo acontece, e quando algo
+
+19
+00:01:37.280 --> 00:01:42.120
+acontece, a gente pode ter um Domain Event, legal?
+
+20
+00:01:42.120 --> 00:01:47.520
+Aqui também tem algo bem bacana que o próprio Martin Fowler, ele fala aqui, tá?
+
+21
+00:01:47.840 --> 00:01:53.280
+A essência de um evento de domínio é que você usa para capturar coisas que
+
+22
+00:01:53.280 --> 00:01:58.800
+podem desencadear uma mudança no estado do aplicativo que você está
+
+23
+00:01:58.800 --> 00:02:04.880
+desenvolvendo. Esses objetos de eventos são processados para causar alterações no
+
+24
+00:02:04.880 --> 00:02:11.440
+sistema e armazenados para fornecer um Audit Log, tá? Então olha só que
+
+25
+00:02:11.440 --> 00:02:14.720
+interessante, quando eu tenho algo que acontece no
+
+26
+00:02:14.720 --> 00:02:23.440
+meu sistema, eu posso, baseado nesse evento, executar uma operação, tá? E
+
+27
+00:02:23.440 --> 00:02:30.560
+também, baseado nesse evento, eu posso armazenar o que aconteceu, ou seja, o
+
+28
+00:02:30.560 --> 00:02:38.360
+próprio evento, para eventualmente eu poder ir atrás dessas informações.
+
+29
+00:02:38.360 --> 00:02:42.600
+Eu posso guardar todo o histórico de tudo que está acontecendo com o meu
+
+30
+00:02:42.680 --> 00:02:48.640
+sistema, inclusive aí a gente começa a colocar um pezinho na porta ali do Event
+
+31
+00:02:48.640 --> 00:02:54.600
+Sourcing, tá? Então olha só que interessante, muitas vezes a gente tem
+
+32
+00:02:54.600 --> 00:03:03.680
+mudança, essas mudanças são expressivas o suficiente para que ela cause outras
+
+33
+00:03:03.680 --> 00:03:08.960
+mudanças, tá? E que elas também são importantes eventualmente para eu guardar
+
+34
+00:03:09.000 --> 00:03:14.960
+o histórico de tudo que está acontecendo, legal? Agora, o que acontece é o seguinte,
+
+35
+00:03:14.960 --> 00:03:19.400
+meu povo, a gente tem que entender algumas coisas quando a gente está
+
+36
+00:03:19.400 --> 00:03:23.600
+falando sobre Domain Events. Uma das coisas mais importantes é que aqui é
+
+37
+00:03:23.600 --> 00:03:29.160
+ponto pacífico, que você tem que se ligar, é que todo evento ele deve ser
+
+38
+00:03:29.160 --> 00:03:36.600
+representado em uma ação realizada no passado, então tudo, qualquer coisa que
+
+39
+00:03:36.600 --> 00:03:41.880
+você for ter para representar um evento vai ser algo no passado.
+
+40
+00:03:41.880 --> 00:03:48.400
+Então, por exemplo, User Created, ou seja, o usuário ele foi criado, por quê? Porque
+
+41
+00:03:48.400 --> 00:03:53.560
+provavelmente eu devo ter uma ação chamado de Create User, e daí o evento é
+
+42
+00:03:53.560 --> 00:03:59.520
+User Created, eu tenho uma ação chamada Place Order, e assim que eu fiz o Place
+
+43
+00:03:59.520 --> 00:04:05.360
+Order, isso pode ter disparado um evento chamado de Order Placed, a mesma
+
+44
+00:04:05.440 --> 00:04:11.080
+coisa, eu vou enviar um e-mail, depois que eu envio o e-mail, eu tenho o E-Mail Sent,
+
+45
+00:04:11.080 --> 00:04:15.520
+legal? Então, isso aí é um ponto importantíssimo para você entender,
+
+46
+00:04:15.520 --> 00:04:20.720
+sempre quando você for representar um evento, você tem que representar algo que
+
+47
+00:04:20.720 --> 00:04:26.720
+já aconteceu, legal? Agora, o seguinte, quando que nós devemos
+
+48
+00:04:26.720 --> 00:04:32.800
+utilizar? Quando que nós podemos utilizar? Quando faz sentido a gente
+
+49
+00:04:33.040 --> 00:04:38.120
+trabalhar com o Domain Event? Lembrando que isso não é obrigação, vai depender
+
+50
+00:04:38.120 --> 00:04:42.720
+de muito como você está arquitetando a sua aplicação, mas de uma forma ou de outra,
+
+51
+00:04:42.720 --> 00:04:47.240
+existe um ponto que faz muito sentido você se ligar quando você deve e quando
+
+52
+00:04:47.240 --> 00:04:52.640
+você não deve utilizar. O seguinte, normalmente um Domain Event deve ser
+
+53
+00:04:52.640 --> 00:04:59.720
+utilizado quando queremos notificar outros Bounded Contexts, de uma mudança
+
+54
+00:05:00.080 --> 00:05:06.160
+de estado. E o porquê que eu estou falando em outros Bounded Contexts? Porque é o
+
+55
+00:05:06.160 --> 00:05:11.200
+seguinte, galera, vai imaginar, eu estou dentro do meu contexto, tudo que está
+
+56
+00:05:11.200 --> 00:05:17.320
+acontecendo no meu próprio contexto, eu estou sabendo, então não faz sentido eu
+
+57
+00:05:17.320 --> 00:05:22.080
+me auto notificar, eu vou lá e bebo água, eu não preciso falar para mim mesmo
+
+58
+00:05:22.080 --> 00:05:26.440
+que eu acabei de beber água, mas se eu quero falar para o meu médico, porque
+
+59
+00:05:26.440 --> 00:05:30.760
+sei lá, eu estou de dieta, tenho que tomar dois litros de água por dia, eu bebo
+
+60
+00:05:30.760 --> 00:05:36.760
+água, disparo um evento e o Wesley bebeu água, o meu médico vai ver que eu bebi
+
+61
+00:05:36.760 --> 00:05:42.800
+água. Então olha só que interessante, não faz muito sentido você criar eventos
+
+62
+00:05:42.800 --> 00:05:48.000
+de notificação para o seu próprio Bounded Context, porque em tese o seu Bounded
+
+63
+00:05:48.000 --> 00:05:53.920
+Context já deve saber isso. Porém, para contextos externos, ali faz
+
+64
+00:05:53.920 --> 00:06:00.360
+mais sentido, por exemplo, vamos imaginar o seguinte, vamos imaginar que eu tenho
+
+65
+00:06:00.360 --> 00:06:05.920
+um Checkout onde eu compro um produto, um cliente comprou um produto, e existe um
+
+66
+00:06:05.920 --> 00:06:11.240
+local, um Bounded Context focado só em emissão de nota fiscal, lá na parte de
+
+67
+00:06:11.240 --> 00:06:15.880
+contabilidade, lá na parte do financeiro. Então o que acontece?
+
+68
+00:06:15.880 --> 00:06:21.400
+Obviamente, a área financeira, ela precisa saber quando um produto for
+
+69
+00:06:21.440 --> 00:06:27.400
+criado, para ela emitir uma nota fiscal. Então o que acontece? Quando um Order Placed
+
+70
+00:06:27.400 --> 00:06:33.640
+a gente receber, a gente pode disparar esse evento, aquele Bounded Context
+
+71
+00:06:33.640 --> 00:06:40.760
+que tem interesse naquele evento, pode ficar escutando e executar
+
+72
+00:06:40.760 --> 00:06:47.400
+uma determinada operação. Então olha só que interessante galera, faz muito, mas
+
+73
+00:06:47.400 --> 00:06:52.960
+muito sentido mesmo, quando a gente disparar determinado evento, outros
+
+74
+00:06:52.960 --> 00:06:56.880
+camaradas ficarem sabendo. Mas isso eu não estou falando só em questões de
+
+75
+00:06:56.880 --> 00:07:02.280
+microserviços, eu quero que vocês abstraiam isso. Muitas vezes no nosso
+
+76
+00:07:02.280 --> 00:07:10.680
+próprio sistema monolítico, por exemplo, nós temos diferentes Bounded Contexts e
+
+77
+00:07:10.680 --> 00:07:16.560
+para que um Bounded Context, ele não tenha a necessidade de entender a
+
+78
+00:07:16.560 --> 00:07:23.400
+implementação concreta, realmente, daquele outro Bounded Context, ele fica
+
+79
+00:07:23.400 --> 00:07:28.400
+interessado apenas nos eventos que acabam acontecendo e daí, naquele
+
+80
+00:07:28.400 --> 00:07:32.760
+momento, faz mais sentido para ele. Entende? Então essa aí que é a grande
+
+81
+00:07:32.760 --> 00:07:40.160
+sacada, quando a gente está falando ali. Agora, quais são os componentes, inclusive
+
+82
+00:07:40.160 --> 00:07:45.920
+que nós vamos utilizar na prática, para falar sobre Domain Events?
+
+83
+00:07:45.920 --> 00:07:51.280
+E eu quero, nesse momento, que fique muito claro aqui pra você. Por quê? Porque a
+
+84
+00:07:51.280 --> 00:07:57.200
+gente vai utilizar esses caras aqui, para fazer a implementação realmente em
+
+85
+00:07:57.200 --> 00:08:00.160
+código. Então vamos lá, vamos prestar atenção
+
+86
+00:08:00.160 --> 00:08:05.240
+nesses componentes. Primeiro componente que a gente tem, e aí pode ser uma classe,
+
+87
+00:08:05.240 --> 00:08:11.400
+por exemplo, que é o nosso próprio evento. O próprio evento, o que ele vai ter?
+
+88
+00:08:11.400 --> 00:08:16.120
+O que esse cara tem? Normalmente, esse evento vai ter uma data e hora, porque ele
+
+89
+00:08:16.120 --> 00:08:21.600
+aconteceu, ele representa algo que aconteceu e tudo que aconteceu
+
+90
+00:08:21.600 --> 00:08:28.160
+tem uma data e hora, e ele tem o que aconteceu, ou seja, o que aconteceu naquele
+
+91
+00:08:28.160 --> 00:08:34.280
+momento. Ele pode ter o cliente que estava com o nome tal, foi mudado para tal,
+
+92
+00:08:34.280 --> 00:08:39.200
+então aconteceu naquele horário essa mudança, por exemplo. Então eu
+
+93
+00:08:39.200 --> 00:08:44.400
+tenho o evento, ou seja, eu guardo os dados do evento e também guardo a data
+
+94
+00:08:44.400 --> 00:08:47.880
+do evento. Obviamente, se você quiser adicionar mais coisas ali para
+
+95
+00:08:47.880 --> 00:08:50.200
+representar seu evento, não tem problema nenhum.
+
+96
+00:08:50.200 --> 00:08:55.560
+Outra coisa interessante, a gente tem algo que a gente chama de
+
+97
+00:08:55.560 --> 00:09:00.160
+Handler. O que é o Handler, no final das contas?
+
+98
+00:09:00.160 --> 00:09:06.160
+Ele executa o processamento quando um evento é chamado.
+
+99
+00:09:06.160 --> 00:09:11.360
+Então vamos imaginar o seguinte, eu acabei de criar um usuário no sistema.
+
+100
+00:09:11.360 --> 00:09:18.280
+Quando eu crio um usuário no sistema, eu mando uma notificação, para que?
+
+101
+00:09:18.280 --> 00:09:28.400
+Para que eu possa disparar um e-mail, para que eu notifique via, sei lá, RabbitMQ
+
+102
+00:09:28.400 --> 00:09:36.320
+que aquele evento foi criado, que eu chame uma API externa, que eu imita essas
+
+103
+00:09:36.320 --> 00:09:41.880
+informações para um CRM. Então, olha só que interessante, o evento é o que
+
+104
+00:09:41.880 --> 00:09:49.040
+acontece. O Handler, basicamente, é a ação que é executada quando esse
+
+105
+00:09:49.040 --> 00:09:56.160
+evento acontece. E o mais interessante é que você pode ter diversos Handlers para
+
+106
+00:09:56.160 --> 00:10:00.520
+um evento. Então vamos imaginar, eu criei um usuário, envio um e-mail, isso é um
+
+107
+00:10:00.520 --> 00:10:08.240
+Handler. Criei um usuário, cadastro o cara no CRM, esse é um outro evento.
+
+108
+00:10:08.240 --> 00:10:14.040
+Criei um usuário, envio esse evento para o RabbitMQ, é um outro evento.
+
+109
+00:10:14.040 --> 00:10:21.800
+Então o Handler é uma implementação concreta do que é processado
+
+110
+00:10:21.840 --> 00:10:28.560
+quando um evento é disparado. Fora isso, a gente tem um outro cara aqui, que
+
+111
+00:10:28.560 --> 00:10:33.960
+ele é chamado de Event Dispatcher. Qual que é a função desse cara? Ele é
+
+112
+00:10:33.960 --> 00:10:40.840
+responsável por armazenar e executar os Handlers de um evento quando ele for
+
+113
+00:10:40.840 --> 00:10:46.360
+disparado. Então vamos imaginar o seguinte, eu tenho um Event Dispatcher, eu vou
+
+114
+00:10:46.400 --> 00:10:53.560
+registrar todos os eventos e quais são os Handlers desse evento, e eu posso
+
+115
+00:10:53.560 --> 00:10:59.240
+falar o seguinte, eu quero notificar um cara e aí quando ele notifica
+
+116
+00:10:59.240 --> 00:11:06.120
+que aquele evento aconteceu, aqueles Handlers são executados ali
+
+117
+00:11:06.120 --> 00:11:10.400
+para a gente. Então como que é a dinâmica do negócio, galera? É mais ou
+
+118
+00:11:10.400 --> 00:11:19.920
+menos dessa forma, a gente cria um Event Dispatcher, a gente cria um evento, a
+
+119
+00:11:19.920 --> 00:11:29.000
+gente cria um Handler para o evento, a gente registra o evento com o Handler no
+
+120
+00:11:29.000 --> 00:11:36.600
+Event Dispatcher. E daí quando alguma coisa acontece,
+
+121
+00:11:36.600 --> 00:11:43.440
+o que vai acontecer? O evento é disparado, ou seja, a gente pode
+
+122
+00:11:43.440 --> 00:11:48.760
+chamar um método, o nome a gente escolhe, pode ter um método chamado Notify no
+
+123
+00:11:48.760 --> 00:11:54.760
+Event Dispatcher, que vai fazer com que quando aquele evento acontecer, todos os
+
+124
+00:11:54.760 --> 00:11:58.560
+Handlers vão ser executados. Então essa que é a ideia.
+
+125
+00:11:58.560 --> 00:12:03.120
+Então no nosso projeto, o que a gente vai fazer? A gente vai criar
+
+126
+00:12:03.120 --> 00:12:08.120
+evento, a gente vai criar um Event Dispatcher e a gente vai criar um Handler.
+
+127
+00:12:08.120 --> 00:12:14.600
+A gente vai registrar os nossos eventos com os Handlers no Event Dispatcher, e
+
+128
+00:12:14.600 --> 00:12:19.560
+quando a gente der um Notify no Event Dispatcher com o nome do evento,
+
+129
+00:12:19.560 --> 00:12:25.320
+com o evento, automaticamente aqueles Handlers serão
+
+130
+00:12:25.320 --> 00:12:29.840
+executados. Maravilha! Eu sei que pra quem está começando nessa
+
+131
+00:12:29.840 --> 00:12:34.280
+parada de evento, pode parecer algo um pouquinho complexo, mas eu vou tentar
+
+132
+00:12:34.280 --> 00:12:38.600
+deixar isso o mais simples possível. A ideia é a gente entender esses três
+
+133
+00:12:38.600 --> 00:12:43.960
+caras, Event Dispatcher, o evento e o Handler. Toda vez que o Event Dispatcher
+
+134
+00:12:43.960 --> 00:12:48.880
+dá um Notify com o evento, os Handlers desse evento vão ser executados.
+
+135
+00:12:48.880 --> 00:12:52.920
+Maravilha! Então é isso aí galera, a gente se vê no nosso próximo vídeo pra
+
+136
+00:12:52.920 --> 00:12:56.080
+começar essa implementação.
+

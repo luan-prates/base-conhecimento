@@ -1,0 +1,370 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.480
+Olá, sejam todos muito bem-vindos a mais uma aula, e na aula de hoje a gente vai incluir
+
+2
+00:00:07.480 --> 00:00:14.000
+a biblioteca do Google Cloud aqui dentro do nosso projeto para que a gente possa utilizá-la
+
+3
+00:00:14.000 --> 00:00:22.680
+para gerenciar as informações, os blobs lá do nosso bucket.
+
+4
+00:00:22.680 --> 00:00:25.280
+Então bora lá, como é que a gente vai fazer isso?
+
+5
+00:00:25.280 --> 00:00:35.880
+Vamos abrir aqui o nosso browser e digitar aqui google.com, vamos até o Google, e vamos
+
+6
+00:00:35.880 --> 00:00:51.960
+buscar por um cara chamado Google Cloud Storage Maven, perfeito, vamos até esse cara aqui,
+
+7
+00:00:51.960 --> 00:01:01.160
+ó, recém lançou uma nova versão inclusive, vamos usar aqui a 2.15, vamos copiar e vamos
+
+8
+00:01:01.160 --> 00:01:11.960
+até o nosso IntelliJ, dentro do submódulo de infraestrutura build.gradle, e vamos inserir
+
+9
+00:01:11.960 --> 00:01:20.680
+esse cara aqui em cima, já que ele começa com C, legal, além desse cara, vamos trazer
+
+10
+00:01:20.680 --> 00:01:24.640
+também uma outra biblioteca do Google, que é muito importante, que a gente vai acabar
+
+11
+00:01:24.640 --> 00:01:32.720
+usando muito em breve, principalmente para fazer hashing e algumas outras classes úteis,
+
+12
+00:01:32.720 --> 00:01:41.320
+que é o Guava, vamos trazer o Guava, essa biblioteca é sensacional, a gente vai trazer
+
+13
+00:01:41.320 --> 00:01:48.080
+a versão JRE, ela é uma biblioteca que tem muita coisa dentro, uma biblioteca do Google,
+
+14
+00:01:48.080 --> 00:01:52.920
+e ela também, normalmente, já vem junto com essa biblioteca aqui, então para não
+
+15
+00:01:52.920 --> 00:01:57.320
+usar de maneira transiente ela, a gente já também importa ela, porque a gente vai acabar
+
+16
+00:01:57.320 --> 00:02:14.920
+utilizando mais pra frente, vou fazer um sync aqui do build.gradle, esperando o sync acontecer,
+
+17
+00:02:14.920 --> 00:02:44.520
+tem bastante informação, mas já deve estar quase acabando.
+
+18
+00:02:44.520 --> 00:03:00.640
+Legal, acabou, então pronto, trouxemos aqui a biblioteca a qual a gente vai utilizar para
+
+19
+00:03:00.640 --> 00:03:06.760
+gerenciar o storage do Google, vamos começar então abrindo a parte de infraestrutura e
+
+20
+00:03:06.760 --> 00:03:12.840
+dentro de configuration, tá vendo aqui dentro de configuration, a gente vai começar a brincar
+
+21
+00:03:12.840 --> 00:03:22.560
+um pouco agora com as configurações de bins do nosso projeto e vamos incluir a configuração
+
+22
+00:03:22.560 --> 00:03:31.000
+do storage, quem que a gente vai criar aqui primeiro, vamos criar um subpackage aqui chamado
+
+23
+00:03:31.000 --> 00:03:51.960
+GoogleProperties, e aí dentro desse properties a gente vai criar uma classe chamada GoogleCloudProperties.
+
+24
+00:03:51.960 --> 00:04:00.640
+Essa classe de properties a gente vai utilizar para fazer o bind do email, das configurações
+
+25
+00:04:00.640 --> 00:04:06.680
+de email da nossa aplicação para uma classe Java para que a gente possa injetá-la em
+
+26
+00:04:06.680 --> 00:04:10.200
+alguns outros lugares e acessar essas configurações.
+
+27
+00:04:10.200 --> 00:04:20.360
+Então vamos colocar aqui uma propriedade chamada StringCredentials, as credenciais de uso,
+
+28
+00:04:20.360 --> 00:04:27.480
+e também vamos colocar aqui a configuração de ProjectID, qual o projeto que a gente
+
+29
+00:04:27.480 --> 00:04:33.560
+quer gerenciar a partir das nossas credentials, que inclusive, quiçá nem precisa do ProjectID
+
+30
+00:04:33.560 --> 00:04:41.800
+porque na Credentials já tem, mas vamos colocar aqui, e aí a gente vai precisar gerar getter
+
+31
+00:04:41.800 --> 00:04:54.240
+e setter para estes caras, e ok, então esse é o nosso primeiro arquivo de properties.
+
+32
+00:04:54.240 --> 00:05:13.440
+O segundo arquivo de properties é o nosso querido StorageProperties, na verdade é GoogleStorageProperties
+
+33
+00:05:14.440 --> 00:05:36.440
+Nesse carinha a gente vai configurar os parâmetros de configuração para o storage que a gente
+
+34
+00:05:36.440 --> 00:05:42.560
+vai se conectar, então, que parâmetros são esses, vamos lá, tem bastante, aperte
+
+35
+00:05:42.560 --> 00:05:48.920
+os símbolos, primeiro é o bucket, qual o bucket que a gente vai utilizar para armazenar
+
+36
+00:05:48.920 --> 00:05:58.280
+as informações, o segundo do tipo int, ele é o connectTimeout, aqui a gente já está
+
+37
+00:05:58.280 --> 00:06:05.240
+mexendo nas configurações de transporte dos objetos, as configurações HTTP que a
+
+38
+00:06:05.240 --> 00:06:14.240
+gente vai utilizar, depois private int readTimeout, esse aqui é o tempo de abrir uma conexão
+
+39
+00:06:14.240 --> 00:06:20.480
+com o Google, esse aqui é o tempo que a gente vai esperar até que o Google envie um primeiro
+
+40
+00:06:20.480 --> 00:06:30.120
+byte depois de ter firmado uma conexão, int retry delay, então isso aqui a gente vai
+
+41
+00:06:30.120 --> 00:06:35.400
+implementar, a própria biblioteca já implementa retries por debaixo dos panos, então a gente
+
+42
+00:06:35.400 --> 00:06:43.960
+vai utilizar desse retry e vamos configurar um retry delay, além disso retryMaxDelay,
+
+43
+00:06:43.960 --> 00:06:53.960
+além disso também retryMaxAttempts, trazer isso aqui para cima, e depois um double de
+
+44
+00:06:53.960 --> 00:07:05.200
+retryMultiplier, qual é o fator de multiplicação para esse delay a cada retentativa, e aí
+
+45
+00:07:05.200 --> 00:07:16.520
+vamos criar aqui os nossos getters e setters, legal, então já temos as duas classezinhas
+
+46
+00:07:16.520 --> 00:07:24.200
+de properties aqui, então agora a gente pode avançar para um próximo passo que é o seguinte,
+
+47
+00:07:24.200 --> 00:07:37.520
+vamos criar aqui o nosso Google Cloud Config, a configuração das informações pertinentes ao
+
+48
+00:07:37.520 --> 00:07:44.200
+Google Cloud, e aí ela merece uma notation chamada arroba configuration para dizer para o Spring
+
+49
+00:07:44.200 --> 00:07:52.840
+que é uma classe de configuração, como o próprio nome já diz, e aí o que a gente vai colocar aqui?
+
+50
+00:07:52.840 --> 00:08:01.560
+Antes de mais nada a gente precisa configurar aqui em cima um cara chamado arroba profile, e a gente
+
+51
+00:08:01.560 --> 00:08:12.320
+vai colocar 2 aqui, production development, na ordem, então o que isso aqui faz? Eu estou dizendo
+
+52
+00:08:12.320 --> 00:08:20.400
+para o Spring que eu quero que ele só leia essa classe de configuração para os profiles, para quando
+
+53
+00:08:20.400 --> 00:08:28.480
+eu subir a minha aplicação com o profile do tipo development ou do tipo production, se eu não subir
+
+54
+00:08:28.480 --> 00:08:33.440
+com nenhum desses dois, ele não vai usar essa classe como configuração, ele vai simplesmente descartar,
+
+55
+00:08:33.440 --> 00:08:39.680
+como por exemplo em test. Beleza, agora vamos começar declarando o nosso primeiro bin que é o
+
+56
+00:08:39.680 --> 00:08:47.680
+Google Cloud Properties, vamos definindo aqui o Google Cloud Properties, ele vai ter um
+
+57
+00:08:47.680 --> 00:08:56.080
+arroba bin e vai ter um configuration properties nele especificando qual o caminho deste properties
+
+58
+00:08:56.080 --> 00:09:10.760
+para o nosso YAML, e o caminho vai justamente ser Google Cloud, é apenas isso, na verdade
+
+59
+00:09:10.760 --> 00:09:22.960
+Google Cloud aqui, perfeito. Vamos agora aqui dentro do nosso application, e aí aqui a gente
+
+60
+00:09:23.360 --> 00:09:43.880
+vai colocar a configuração do nosso Google Cloud, que serão credentials e project ID, e aí se eu
+
+61
+00:09:43.880 --> 00:09:51.840
+estiver correto, vamos verificar aqui, Google Cloud, credentials, project ID, corretamente, e aí a gente
+
+62
+00:09:51.840 --> 00:10:01.960
+vai pegar esses caras e fazer o bind a variáveis de ambiente. Quais variáveis de ambiente são essas?
+
+63
+00:10:01.960 --> 00:10:08.360
+Só para ficar um pouquinho mais simples de ler, talvez até melhor de ler, vamos deixar separado
+
+64
+00:10:08.360 --> 00:10:16.280
+Google Cloud, legal. Então quais variáveis de ambiente serão essas? Então aqui, assim a gente
+
+65
+00:10:16.280 --> 00:10:21.080
+fala para o Spring que ele precisa fazer a interpolação deste valor com algum cara que vai ser uma
+
+66
+00:10:21.080 --> 00:10:39.960
+cliente, então Google Cloud Credentials, e aqui a mesma coisa, Google Cloud Project ID, quem que são
+
+67
+00:10:39.960 --> 00:10:47.800
+esses caras? O Google Cloud Project ID é o ID do projeto que a gente vai ver lá em cima, e o
+
+68
+00:10:47.800 --> 00:10:54.200
+Google Cloud Configurations vai ser o base64 do arquivo que a gente acabou de fazer download quando criamos
+
+69
+00:10:54.200 --> 00:11:00.000
+nossa conta de serviço. Então vamos lá, primeiro aqui vamos já setar esses caras como variáveis de
+
+70
+00:11:00.000 --> 00:11:06.040
+ambiente, então eu vou setar a variável de ambiente direto no executor aqui, então Edit Configurations,
+
+71
+00:11:06.040 --> 00:11:15.000
+até já tem algumas coisas aqui, deixa eu expandir, então aqui na nossa configuração padrão, se você ainda não
+
+72
+00:11:15.000 --> 00:11:22.240
+está na configuração padrão, que você crie e salve ela, e aí aqui dentro de Environment Variables, vou clicar aqui, vou
+
+73
+00:11:22.240 --> 00:11:34.280
+expandir esse carinha, e vou adicionar aqui, então Google Cloud Project ID, esse cara a gente vai pegar lá do
+
+74
+00:11:34.280 --> 00:11:41.120
+nosso querido, aqui da nossa listagem, então para você pegar, você pode expandir esse cara, e aí vai ter aqui
+
+75
+00:11:41.120 --> 00:11:58.600
+ID FC3 CodeFlix, FC3 CodeFlix, beleza, agora o querido Credentials, deixa eu dar uma Apply aqui, ok, agora vamos pegar esse cara, esse Credentials
+
+76
+00:11:58.600 --> 00:12:28.480
+vai ser o Base64 do nosso arquivo JSON, para você pegar o Base64 do arquivo JSON, se você tiver um terminal, você pode usar aqui, um terminal por exemplo, para fazer dessa forma assim, deixa eu mostrar, deixa eu dar um zoom aqui para vocês poderem enxergar bem, mas existem também sites para fazer isso, eu vou lá, eu vou lá até o meu
+
+77
+00:12:28.920 --> 00:12:56.560
+a minha área de Downloads aqui, que é onde foi parar o meu arquivo recém-baixado, e eu vou usar o Base64, passando o, deixa eu ver qual é o nome do arquivo que baixou mesmo, que eu já, já me esqueci, cadê, Downloads, FC3 CodeFlix, beleza, então Base64
+
+78
+00:12:57.200 --> 00:13:20.640
+FC3 CodeFlix JSON, Enter, e aí ele vai encodar em Base64 esse JSON, e a gente vai copiar esse valor encodado, e vamos colocar ele aqui, e aí dá um OK e dá uma Apply, perfeito, então quando a gente rodar nossa aplicação de novo, a gente vai ver esse cara aqui
+
+79
+00:13:20.640 --> 00:13:47.520
+vou ensinar uma sete legal para vocês, que é para como logar as properties configuradas do nosso projeto, então ó, Implements, Initialization Bin, ele vai pedir para a gente implementar aqui um método chamado AfterPropertiesSet, e aí a gente vai fazer uma sobrecarga no ToString aqui, e fazendo o bind destes dois caras
+
+80
+00:13:47.840 --> 00:14:15.680
+O Credentials é legal tirar, tá, o Credentials é legal não fazer o bind, mas apenas para títulos de demonstração aqui eu vou deixar, e a gente vai declarar aqui então um log, PrivateStaticFinalLogger do slf4j, log igual a LoggerFactory.getLoggerGoogleCloudProperties.class
+
+81
+00:14:16.640 --> 00:14:42.720
+E aí aqui, log.debugToString, perfeito, então quando esse bin for criado aqui, e aqui virou ponto, quando ele for criado aqui, se você tá achando estranho que a gente tá dando um nil aqui, e aí o nil obviamente vai setar esses valores como nulos, o que acontece é que depois que a gente dá um nil e retorna esse cara,
+
+82
+00:14:42.800 --> 00:15:02.080
+o Spring através do ContextConfiguration vai setar os valores através do YAML pra cá, então a gente não precisa fazer isso, ele já vai fazer de maneira automática, e aí depois que ele popular esses valores ele vai chamar esse hook que vai logar aqui a informação pra gente
+
+83
+00:15:02.080 --> 00:15:31.600
+Além disso, a gente pode mudar aqui no Application.yaml para configurar a parte de log, então login, level, put, então aqui o default, o default normalmente a gente pode usar info, e aí vamos usar aqui por exemplo, tudo que estiver dentro da nossa aplicação, eu coloquei esse A pra que ele não code assim
+
+84
+00:15:33.040 --> 00:15:59.120
+Vai ser debug, e aí como a gente colocou como debug aqui, ele vai logar na próxima vez que inicializar, bacana, e só pra não parar por aqui, vamos configurar o outro property, que é o que a gente acabou de também coisar, então googleStorageProperties, googleStorageProperties, nil, googleStorageProperties
+
+85
+00:15:59.120 --> 00:15:59.280
+E esse cara vai ser google.cloud.catalogoVideo, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o
+
+86
+00:16:29.120 --> 00:16:59.120
+ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o
+
+87
+00:16:59.120 --> 00:17:29.120
+ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o
+
+88
+00:17:29.120 --> 00:17:59.120
+ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o
+
+89
+00:17:59.120 --> 00:18:29.120
+ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o
+
+90
+00:18:29.120 --> 00:18:59.120
+ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o
+
+91
+00:18:59.120 --> 00:19:29.120
+ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o
+
+92
+00:19:29.120 --> 00:19:47.300
+ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o ponto é antes, o
+

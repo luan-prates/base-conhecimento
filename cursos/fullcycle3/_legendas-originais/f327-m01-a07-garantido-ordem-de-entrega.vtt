@@ -1,0 +1,402 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Bom, pessoal, tudo bem? No vídeo anterior a gente entendeu um pouco melhor sobre a anatomia do tópico,
+
+2
+00:00:07.000 --> 00:00:12.000
+a gente entendeu melhor sobre o registro e a gente entendeu também um dos principais conceitos
+
+3
+00:00:12.000 --> 00:00:18.000
+que você tem que manjar sobre o Kafka, que é referente às partições.
+
+4
+00:00:18.000 --> 00:00:27.000
+Porém, o que acontece? Existe um efeito colateral quando a gente está trabalhando com partições.
+
+5
+00:00:27.000 --> 00:00:35.000
+E esse efeito colateral, principalmente, é como eu consigo garantir a ordem das mensagens.
+
+6
+00:00:35.000 --> 00:00:40.000
+E para isso, inclusive, as keys vão nos ajudar.
+
+7
+00:00:40.000 --> 00:00:47.000
+Então, a gente vai falar um pouco sobre as keys e, ao mesmo tempo, abordar esse ponto que eu estou falando para vocês
+
+8
+00:00:47.000 --> 00:00:50.000
+em relação às partições. Legal? Então, vamos lá.
+
+9
+00:00:50.000 --> 00:00:57.000
+Sobre as keys, vamos imaginar o seguinte. Eu tenho a partição 1 e eu tenho um consumidor 1,
+
+10
+00:00:57.000 --> 00:01:05.000
+que é um cara que está meio lento. Eu tenho a partição 2 e um consumidor 2, que ele é mais rapidão.
+
+11
+00:01:05.000 --> 00:01:16.000
+Eu tenho a partição 3 e um consumidor 3.
+
+12
+00:01:16.000 --> 00:01:25.000
+O que acontece é o seguinte. Cada consumidor vai começar a ler de uma determinada partição.
+
+13
+00:01:25.000 --> 00:01:34.000
+Lembrei porque eu coloquei. Estou querendo dizer que o consumidor 2 pode estar lendo de duas partições.
+
+14
+00:01:34.000 --> 00:01:40.000
+Porque, às vezes, eu tenho mais partições do que consumidor. Então, o que vai acontecer?
+
+15
+00:01:40.000 --> 00:01:44.000
+Um consumidor vai ter que ler mais do que uma partição. Legal?
+
+16
+00:01:44.000 --> 00:01:48.000
+Ok. Vamos imaginar que a gente tem essa situação aqui com a gente.
+
+17
+00:01:48.000 --> 00:01:53.000
+Aí, a gente tem a seguinte situação. Vamos lá. Eu tenho a mensagem A, tenho a mensagem B,
+
+18
+00:01:53.000 --> 00:01:56.000
+tenho a mensagem C, mensagem D, aqui para mim.
+
+19
+00:01:56.000 --> 00:02:02.000
+Aí, eu enviei a mensagem, ela caiu na partição 1. Legal?
+
+20
+00:02:02.000 --> 00:02:07.000
+E aí, quando ela cai na partição 1, ela vira o offset 0.
+
+21
+00:02:08.000 --> 00:02:14.000
+Mandei a mensagem B, ela caiu na partição 2 e virou o offset 0 aqui também.
+
+22
+00:02:14.000 --> 00:02:20.000
+Mandei a mensagem C, caiu na partição 3, offset 0 também.
+
+23
+00:02:20.000 --> 00:02:30.000
+Aí, mandei a mensagem D, caiu na partição 1, virou o offset 1 aqui para mim. Legal?
+
+24
+00:02:30.000 --> 00:02:35.000
+Até aí, tudo bem. Tudo muito lógico. Mas, olha só que interessante.
+
+25
+00:02:35.000 --> 00:02:42.000
+Vamos imaginar agora que eu tenha uma situação que é uma transferência bancária. Legal?
+
+26
+00:02:42.000 --> 00:02:47.000
+Então, vamos imaginar que a mensagem 0 que eu mandei para a partição 1
+
+27
+00:02:47.000 --> 00:02:52.000
+é a transferência bancária, de uma conta bancária para outra, por exemplo.
+
+28
+00:02:52.000 --> 00:02:56.000
+A mensagem de transferência bancária é a mensagem 0 da partição 1.
+
+29
+00:02:56.000 --> 00:03:00.000
+Aí, o que acontece? Deu algum erro no processamento
+
+30
+00:03:00.000 --> 00:03:05.000
+e a gente recebeu uma mensagem de processamento de estorno.
+
+31
+00:03:05.000 --> 00:03:14.000
+E essa mensagem do estorno caiu na partição 2, na mensagem 0 ali, no offset 0.
+
+32
+00:03:14.000 --> 00:03:23.000
+Qual que é o grande problema? O consumidor 1 está lento e o consumidor 2 está rápido.
+
+33
+00:03:23.000 --> 00:03:34.000
+O que isso significa? A gente tem a chance do consumidor 2 consumir o evento do estorno
+
+34
+00:03:34.000 --> 00:03:39.000
+antes da transferência ser consumida.
+
+35
+00:03:39.000 --> 00:03:44.000
+Isso não faz nenhum sentido, vai dar um super rolo. Por quê?
+
+36
+00:03:44.000 --> 00:03:53.000
+Porque, em determinadas situações, a ordem dos eventos e a ordem do processamento dos eventos
+
+37
+00:03:53.000 --> 00:04:00.000
+precisam ser seguidas. Ou seja, primeiro eu faço a transferência e depois o estorno.
+
+38
+00:04:00.000 --> 00:04:06.000
+Não há possibilidade de eu tentar estornar antes de fazer uma transferência.
+
+39
+00:04:06.000 --> 00:04:11.000
+E, dessa forma que está aqui, a gente realmente tem esse problema. Por quê?
+
+40
+00:04:11.000 --> 00:04:18.000
+Porque a gente tem o efeito colateral que as partições acabam nos dando.
+
+41
+00:04:18.000 --> 00:04:23.000
+Porque cada mensagem bate uma partição e a gente tem esse tipo de problema.
+
+42
+00:04:23.000 --> 00:04:27.000
+Então, isso aqui é um ponto importante de você entender.
+
+43
+00:04:27.000 --> 00:04:31.000
+Agora, o que acontece? Olha só que interessante.
+
+44
+00:04:31.000 --> 00:04:36.000
+Vamos imaginar agora, que a gente teve esse problema e isso não pode acontecer,
+
+45
+00:04:36.000 --> 00:04:40.000
+a seguinte situação aqui. Olha só que interessante.
+
+46
+00:04:40.000 --> 00:04:49.000
+Eu falo o seguinte, a transferência que eu faço tem que estar no offset 0
+
+47
+00:04:49.000 --> 00:04:52.000
+e o estorno tem que estar no offset 1.
+
+48
+00:04:52.000 --> 00:04:56.000
+É a única forma que tem de a gente conseguir garantir a ordem.
+
+49
+00:04:56.000 --> 00:05:02.000
+Ou seja, a forma que a gente tem de garantir a ordem, nesse caso, utilizando o Kafka F,
+
+50
+00:05:02.000 --> 00:05:09.000
+fazendo com que tanto a mensagem de transferência como a mensagem do estorno
+
+51
+00:05:09.000 --> 00:05:13.000
+vão para a mesma partição.
+
+52
+00:05:13.000 --> 00:05:17.000
+Se elas forem para a mesma partição, não tem problema,
+
+53
+00:05:17.000 --> 00:05:22.000
+porque o consumidor, mesmo ele estando lento, primeiro ele vai ler a transferência,
+
+54
+00:05:22.000 --> 00:05:24.000
+depois ele vai ler o estorno.
+
+55
+00:05:24.000 --> 00:05:28.000
+Não tem perigo de um outro cara ler o estorno antes da transferência. Por quê?
+
+56
+00:05:28.000 --> 00:05:34.000
+Porque as mensagens estão na mesma partição.
+
+57
+00:05:34.000 --> 00:05:37.000
+Então, é muito claro aqui para você,
+
+58
+00:05:37.000 --> 00:05:46.000
+só dá para você garantir a ordem das mensagens dentro da partição.
+
+59
+00:05:46.000 --> 00:05:54.000
+Não tem como você garantir a leitura, a ordem das mensagens das leituras, em diversas partições.
+
+60
+00:05:54.000 --> 00:06:01.000
+Wesley, mas como a gente resolveria, então, para garantir que tanto a transferência
+
+61
+00:06:01.000 --> 00:06:08.000
+quanto o estorno caíssem exatamente na mesma partição?
+
+62
+00:06:08.000 --> 00:06:12.000
+E aí, eu acho que você já deve começar a imaginar.
+
+63
+00:06:12.000 --> 00:06:17.000
+Que são as nossas queridas keys. Legal?
+
+64
+00:06:17.000 --> 00:06:19.000
+Como é que funciona?
+
+65
+00:06:19.000 --> 00:06:24.000
+Toda vez que eu mandar uma mensagem, eu falo que a mensagem da transferência,
+
+66
+00:06:24.000 --> 00:06:29.000
+que é a mensagem zero, eu falo que a key dela é igual à movimentação.
+
+67
+00:06:30.000 --> 00:06:34.000
+E quando eu mandar a mensagem estorno, que é a mensagem um,
+
+68
+00:06:34.000 --> 00:06:37.000
+eu falo que a key dela é a movimentação.
+
+69
+00:06:37.000 --> 00:06:45.000
+O Kafka vai falar, opa, todas as mensagens que estão com a mesma key,
+
+70
+00:06:45.000 --> 00:06:48.000
+eu vou mandar sempre para a mesma partição.
+
+71
+00:06:48.000 --> 00:06:50.000
+E daí a gente resolve esse problema.
+
+72
+00:06:50.000 --> 00:06:52.000
+Quando eu quero garantir a ordem,
+
+73
+00:06:52.000 --> 00:06:56.000
+eu uso a mesma key para as mensagens que têm que estar em ordem.
+
+74
+00:06:56.000 --> 00:07:00.000
+Quando eu não preciso ter ordem, eu não preciso nem formar nenhuma key.
+
+75
+00:07:00.000 --> 00:07:06.000
+Porque daí ele vai fazer isso de forma randômica e não tem problema nenhum.
+
+76
+00:07:06.000 --> 00:07:09.000
+Eu vou ter diversos consumidores lendo e está tudo ok.
+
+77
+00:07:09.000 --> 00:07:12.000
+Mas quando eu preciso, eu utilizo as keys.
+
+78
+00:07:12.000 --> 00:07:19.000
+E as keys vão garantir que as mesmas mensagens cheguem sempre na mesma ordem,
+
+79
+00:07:19.000 --> 00:07:21.000
+porque vão estar na mesma partição.
+
+80
+00:07:21.000 --> 00:07:25.000
+Então eu vou mandar a transferência, eu crio uma key chamada movimentação,
+
+81
+00:07:25.000 --> 00:07:28.000
+e naquele registro, na hora que a gente manda a mensagem,
+
+82
+00:07:28.000 --> 00:07:30.000
+eu falo qual é o header, vai ter header? Ok.
+
+83
+00:07:30.000 --> 00:07:33.000
+Qual é a key? Movimentação. Qual é a mensagem? Transferência.
+
+84
+00:07:33.000 --> 00:07:38.000
+E a outra? Qual é a key? Movimentação. Qual é a mensagem? É o estorno.
+
+85
+00:07:38.000 --> 00:07:39.000
+Beleza.
+
+86
+00:07:39.000 --> 00:07:42.000
+Duas keys iguais sempre vão cair na mesma partição,
+
+87
+00:07:42.000 --> 00:07:44.000
+e daí eu posso ter paz de espírito,
+
+88
+00:07:44.000 --> 00:07:49.000
+que eu não vou ter perigo de ler mensagem fora de ordem aqui para mim.
+
+89
+00:07:49.000 --> 00:07:51.000
+Legal? Realmente é bem bacana.
+
+90
+00:07:51.000 --> 00:07:57.000
+E essa parada de keys acaba complicando um pouco a cabeça de muita gente,
+
+91
+00:07:57.000 --> 00:08:02.000
+porque ainda há dúvidas, normalmente,
+
+92
+00:08:02.000 --> 00:08:07.000
+de para que realmente eu preciso de uma partição.
+
+93
+00:08:07.000 --> 00:08:11.000
+Não é frescura? Bota tudo em uma partição só e beleza.
+
+94
+00:08:11.000 --> 00:08:14.000
+Mas quando você entende a ideia que o Kafka tem por trás,
+
+95
+00:08:14.000 --> 00:08:17.000
+e o porquê que ele consegue escalar,
+
+96
+00:08:18.000 --> 00:08:21.000
+é exatamente nesse fato que eu acabei de te falar.
+
+97
+00:08:21.000 --> 00:08:24.000
+Simplesmente ele consegue agir muito rápido,
+
+98
+00:08:24.000 --> 00:08:28.000
+porque ele distribui ali as partições das suas mensagens,
+
+99
+00:08:28.000 --> 00:08:32.000
+para que vários consumidores consigam ler ao mesmo tempo.
+
+100
+00:08:32.000 --> 00:08:36.000
+Maravilha? Um grande abraço e até o nosso próximo vídeo.
+

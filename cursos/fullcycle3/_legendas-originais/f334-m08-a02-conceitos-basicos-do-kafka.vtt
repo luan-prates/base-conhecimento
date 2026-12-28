@@ -1,0 +1,798 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.040
+Olá, seja muito bem-vindo a mais uma aula e na aula de hoje a gente vai recapitular
+
+2
+00:00:08.040 --> 00:00:13.880
+os conceitos básicos do Kafka, que eu acho que vai ficar mais fácil para quando a gente
+
+3
+00:00:13.880 --> 00:00:19.520
+começar a mexer com ele, a integrar o Kafka Connect, quando a gente for falar de tópicos
+
+4
+00:00:19.520 --> 00:00:24.680
+consumidores, quando a gente for integrar a aplicação ao Kafka, é bom a gente ter
+
+5
+00:00:24.680 --> 00:00:30.240
+um pouco desses conceitos frescos, mas novamente eu friso que se você não tem os conceitos
+
+6
+00:00:30.240 --> 00:00:36.080
+básicos, se você não sabe do que eu estou falando aqui, pause o vídeo, vá até o
+
+7
+00:00:36.080 --> 00:00:42.600
+módulo de Kafka que a gente tem aqui no curso da FullCycle e reassista, é rapidinho, eu
+
+8
+00:00:42.600 --> 00:00:48.920
+tenho certeza que em 2, 3 horas você já viu tudo, fez os exercícios e vai estar crack
+
+9
+00:00:49.920 --> 00:00:58.400
+Bom, continuando então, Kafka Basics, os conceitos básicos do Kafka, vamos lá, primeiro
+
+10
+00:00:58.400 --> 00:01:09.160
+a gente tem que entender como o Kafka se organiza, quais são as peças dele, o que são os instrumentos
+
+11
+00:01:09.160 --> 00:01:21.680
+básicos, o funcionamento básico dele, então vamos lá, o Kafka, ele se diz hoje, se posiciona
+
+12
+00:01:21.680 --> 00:01:31.200
+hoje como uma plataforma de streaming de eventos, não é nenhum single broker ou coisa do gênero,
+
+13
+00:01:31.200 --> 00:01:39.720
+ele se posiciona como uma plataforma de streaming de eventos, ele basicamente se organiza dessa
+
+14
+00:01:39.720 --> 00:01:48.160
+maneira, ele é um cluster, um cluster Kafka é um cluster de brokers Kafka, então cada
+
+15
+00:01:48.160 --> 00:01:57.360
+nó que roda em uma máquina, ele é chamado de broker, ele é o nó broker Kafka, o cluster
+
+16
+00:01:57.360 --> 00:02:05.240
+Kafka, como o próprio nome já diz, é um punhado de máquinas, de brokers Kafka conectada
+
+17
+00:02:05.240 --> 00:02:10.240
+entre si, a gente forma um cluster, então neste exemplo a gente tem um cluster com 3
+
+18
+00:02:10.240 --> 00:02:18.880
+máquinas, o broker 1, o broker 2 e o broker 3, é extremamente importante a gente ter
+
+19
+00:02:18.880 --> 00:02:25.400
+mais de uma máquina justamente para chegar mais próximo da alta disponibilidade, então
+
+20
+00:02:25.600 --> 00:02:33.080
+se uma máquina falhar, a gente consegue rebalancear os tópicos e as partições para garantir
+
+21
+00:02:33.080 --> 00:02:42.320
+o mínimo de indisponibilidade possível, redundância, além disso tem uma peça central
+
+22
+00:02:42.320 --> 00:02:50.120
+aqui que eu não coloquei, porque ele já está de saída, que é o Zookeeper, que é uma ferramenta
+
+23
+00:02:50.120 --> 00:02:55.760
+que ajuda a segurar as configurações, ele é o repositório de configurações do Kafka
+
+24
+00:02:55.760 --> 00:03:05.960
+e ajuda na hora do algoritmo de consenso distribuído que precisa ter aqui no Kafka para definir
+
+25
+00:03:05.960 --> 00:03:13.160
+quem são os líderes, quem são os seguidores, além disso, então como vocês podem ver,
+
+26
+00:03:13.160 --> 00:03:18.200
+aqui neste exemplo a gente está brincando com dois tópicos, o tópico A e o tópico
+
+27
+00:03:18.200 --> 00:03:28.800
+B, então o tópico, como é que eu posso dizer, ele é o conceito de maior abstração
+
+28
+00:03:28.800 --> 00:03:37.160
+quando a gente vai agrupar mensagens, eventos de um mesmo tipo, então vou te dar um exemplo
+
+29
+00:03:37.160 --> 00:03:46.520
+de tópico de pagamentos, tópico de pedidos, são tópicos que fazem sentido ali entre
+
+30
+00:03:46.520 --> 00:03:57.280
+si e acumulam eventos daquela entidade, ou daquele agregado, neste exemplo a gente tem
+
+31
+00:03:57.280 --> 00:04:06.880
+dois, o tópico A e o tópico B, cada tópico, além do conceito tópico macro, cada tópico
+
+32
+00:04:06.880 --> 00:04:13.520
+a gente, no Kafka aqui, a gente tem o conceito da partição, que é um conceito extremamente
+
+33
+00:04:13.520 --> 00:04:20.800
+importante porque é através das partições que o Kafka consegue dar pra gente um altíssimo
+
+34
+00:04:20.800 --> 00:04:29.800
+throughput, uma baixa latência e um consumo de mensagens também super alto, além disso
+
+35
+00:04:29.800 --> 00:04:39.360
+durabilidade e alta disponibilidade, porque a partição, lembra como eu comentei que
+
+36
+00:04:39.360 --> 00:04:47.480
+o tópico é o conceito macro, o agrupador macro de um punhado de eventos, o tópico
+
+37
+00:04:47.480 --> 00:04:56.080
+ele é um agrupador micro, a partição ele é um agrupador micro, ele basicamente quebra
+
+38
+00:04:56.080 --> 00:05:03.560
+um tópico em várias partes, para que?
+
+39
+00:05:03.560 --> 00:05:12.000
+Para que cada parte possa ficar dentro de uma máquina, dentro de um broker Kafka, fazendo
+
+40
+00:05:12.000 --> 00:05:20.560
+assim então com que a gente escalhe horizontalmente e use melhor os recursos, porque estando cada
+
+41
+00:05:20.560 --> 00:05:26.400
+partição, claro pode ser mais de uma partição em uma mesma máquina, mas sempre você vai
+
+42
+00:05:26.400 --> 00:05:31.840
+ter algo mais distribuído, então cada máquina e cada partição, ou seja, aquele tópico
+
+43
+00:05:31.840 --> 00:05:36.800
+vai conseguir aguentar muito mais throughput, porque ele é subdividido em várias pequenas
+
+44
+00:05:36.800 --> 00:05:44.000
+partições que recebem por si só muito throughput, e estão divididas em várias máquinas, então
+
+45
+00:05:44.000 --> 00:05:49.120
+é um conceito meio, pode ser um pouco confuso no começo, mas é bastante simples, então
+
+46
+00:05:49.120 --> 00:05:53.920
+o tópico é dividido em múltiplas partições, essas partições normalmente ficam cada uma
+
+47
+00:05:53.920 --> 00:05:58.600
+em uma máquina, pode sim ter mais de uma partição de um mesmo tópico em uma mesma
+
+48
+00:05:58.600 --> 00:06:04.480
+máquina, e isso é feito dessa maneira para que a gente justamente possa ter um maior
+
+49
+00:06:04.480 --> 00:06:10.520
+throughput, além disso, repartindo esse punhado de dados, muito parecido com o que a gente
+
+50
+00:06:10.520 --> 00:06:16.040
+tem lá no Elasticsearch com shards, repartindo esses dados é mais fácil da gente ter uma
+
+51
+00:06:16.040 --> 00:06:25.160
+réplica e conseguir se recuperar dentro de um desastre, porque se um broker for por espaço,
+
+52
+00:06:25.160 --> 00:06:30.560
+por exemplo, então aqui o broker 1 foi para o espaço, a partição leader 1 e a partição
+
+53
+00:06:30.560 --> 00:06:38.440
+leader 3 foi para o espaço do tópico A e o tópico B, e a partição 1, replicação
+
+54
+00:06:38.440 --> 00:06:47.240
+1 do tópico B foi para o espaço, o que acontece é que são pequenos punhados de dados, certo?
+
+55
+00:06:47.240 --> 00:06:52.840
+Olha aqui, a gente conseguiria rapidamente eleger, por exemplo, como foi o tópico B
+
+56
+00:06:52.840 --> 00:07:00.200
+partição 3, a gente conseguiria aqui, no broker 3, eleger esse cara como o novo leader,
+
+57
+00:07:00.200 --> 00:07:07.320
+e tópico A partição 1, a gente vai eleger esse aqui, tópico A partição 1, réplica
+
+58
+00:07:07.320 --> 00:07:12.520
+1 como o novo leader, e esse aqui basicamente era só uma réplica mesmo, não tem problema,
+
+59
+00:07:12.520 --> 00:07:16.040
+depois a gente cria uma outra réplica em algum outro broker de uma outra instância
+
+60
+00:07:16.040 --> 00:07:22.200
+que vier se juntar ao grupo, então fica mais fácil a gente se recuperar mediante a falha,
+
+61
+00:07:22.200 --> 00:07:26.600
+porque a gente tem só um punhado de dado que vai precisar ser transferido, e não um
+
+62
+00:07:26.600 --> 00:07:31.880
+grande montante de dado que seria o tópico inteiro, então até nisso a gente tem esse
+
+63
+00:07:31.880 --> 00:07:38.680
+ganho, e como eu já acabei comentando, é super importante também a gente ter replicações
+
+64
+00:07:38.680 --> 00:07:43.960
+das partições, é o replication factor, porque é isso que garante durabilidade dos
+
+65
+00:07:43.960 --> 00:07:51.480
+dados, se um broker, por exemplo, for para o espaço aqui, se as partições que estiverem
+
+66
+00:07:51.480 --> 00:07:58.680
+nele tiverem sido replicadas em outros brokers, não vai ter problema algum, a gente só move
+
+67
+00:07:58.680 --> 00:08:06.280
+ou vamos elegir novos líderes e o jogo segue, esses dados perdidos aqui, tanto faz, porque
+
+68
+00:08:06.280 --> 00:08:12.200
+eles estão muito bem replicados, então esse é um conceito básico de brokers, tópicos
+
+69
+00:08:12.200 --> 00:08:20.440
+e partições, agora a gente vai explorar um pouquinho do ponto de vista do consumo
+
+70
+00:08:20.440 --> 00:08:27.560
+desses caras, então consumidores, aqui é o mesmo esquema de tópico, o mesmo esquema
+
+71
+00:08:27.560 --> 00:08:33.000
+de partição que a gente viu ali para definir os brokers, o que a gente adicionou aqui basicamente
+
+72
+00:08:33.000 --> 00:08:41.080
+foram duas aplicações, aplicação X e aplicação Y, para consumir esses eventos, esses tópicos,
+
+73
+00:08:41.080 --> 00:08:49.000
+mais precisamente dessas partições, aqui a gente não está falando de grupos de consumidores
+
+74
+00:08:49.000 --> 00:08:55.880
+que a gente vai falar logo em seguida, é uma aplicação mesmo que se conectou no broker
+
+75
+00:08:55.880 --> 00:09:03.320
+e começou a solicitar mensagens do tópico A e do tópico B, como ela é uma aplicação
+
+76
+00:09:03.320 --> 00:09:10.680
+individual, ela vai ser assinalada todas as partições do tópico A e será assinalada
+
+77
+00:09:10.680 --> 00:09:16.520
+todas as partições do tópico B, assim como a aplicação Y a mesma coisa, por ela ser
+
+78
+00:09:16.520 --> 00:09:21.240
+uma aplicação individual querendo consumir o tópico A e o tópico B, ela sozinha será
+
+79
+00:09:21.240 --> 00:09:29.640
+assinalada todas as partições de ambos os tópicos, e basicamente o que acontece é
+
+80
+00:09:29.640 --> 00:09:38.280
+que dependendo dos recursos disponíveis para aplicação X e para aplicação Y, ela vai
+
+81
+00:09:38.280 --> 00:09:46.040
+conseguir consumir dessas partições, esses tópicos, até uma velocidade limitada, até
+
+82
+00:09:46.040 --> 00:09:50.920
+um throughput limitado, porque você tem uma única máquina dividindo recursos para
+
+83
+00:09:50.920 --> 00:09:58.360
+consumir tudo isso aqui de eventos, então funciona, é interessante, você gasta menos,
+
+84
+00:09:58.360 --> 00:10:06.680
+mas saiba que você tem um throughput limitado e você também não, você também está suscetível
+
+85
+00:10:06.680 --> 00:10:13.640
+a falhas, se essa aplicação X morreu, por exemplo, você parou de processar X, seja
+
+86
+00:10:13.640 --> 00:10:17.720
+logo que essa aplicação faz, então vamos dar um exemplo, se você está consumindo
+
+87
+00:10:17.720 --> 00:10:22.600
+os tópicos de pagamentos aqui, para emitir uma nota fiscal e a aplicação X é responsável
+
+88
+00:10:22.600 --> 00:10:27.320
+por emitir uma nota fiscal, se a aplicação X for por espaço, você parou de emitir uma
+
+89
+00:10:27.320 --> 00:10:31.880
+nota fiscal, porque não tem nenhuma outra instância da aplicação X consumindo esses
+
+90
+00:10:31.880 --> 00:10:38.120
+caras, a mesma coisa da aplicação Y, então essa é uma maneira de consumir, mas majoritariamente
+
+91
+00:10:38.120 --> 00:10:45.800
+às vezes você vai ver essa outra maneira de consumir, através de grupos de consumidores,
+
+92
+00:10:45.800 --> 00:10:51.720
+que é o que a gente vai configurar depois aqui na nossa aula, então o que é isso?
+
+93
+00:10:51.720 --> 00:11:02.600
+Um grupo de consumidores é basicamente um agrupador de máquinas, de instâncias de
+
+94
+00:11:02.600 --> 00:11:08.840
+uma aplicação de uma mesma finalidade, então, por exemplo, aqui eu coloquei, que
+
+95
+00:11:08.840 --> 00:11:19.640
+vai ser o nosso exemplo prático, a gente vai ter N instâncias da aplicação catálogo
+
+96
+00:11:19.640 --> 00:11:28.040
+rodando, consumindo dos nossos tópicos A e dos nossos tópicos B, veja que aqui a gente
+
+97
+00:11:28.040 --> 00:11:33.960
+já começa a aumentar o nosso throughput de consumo, o nosso limite de consumo, porque
+
+98
+00:11:33.960 --> 00:11:40.200
+a gente tem duas máquinas consumindo esses tópicos, e reparem que a máquina 1 foi assinalada
+
+99
+00:11:40.200 --> 00:11:49.160
+a partição 1 do tópico A, e a partição 3 do tópico B, e a máquina 2 foi assinalada
+
+100
+00:11:49.160 --> 00:11:57.800
+o tópico B, partição 1, tópico A, partição 2, e o tópico B, partição 2 também, então
+
+101
+00:11:57.800 --> 00:12:02.840
+ela está lendo de duas partições o tópico B, uma partição o tópico A, e a sua instância
+
+102
+00:12:02.840 --> 00:12:07.560
+1 está lendo de uma partição de cada tópico.
+
+103
+00:12:07.560 --> 00:12:16.160
+O que é importante ressaltar aqui, aqui a gente tem duas instâncias, e o tópico A
+
+104
+00:12:16.160 --> 00:12:21.600
+tem duas partições, então cada instância recebe uma partição para consumir esses
+
+105
+00:12:21.600 --> 00:12:29.080
+dados, e a gente tem duas instâncias, o tópico B tem três partições, então acontece que
+
+106
+00:12:29.080 --> 00:12:34.560
+uma das instâncias foi assinalada duas partições para consumir, então aqui no caso a instância
+
+107
+00:12:34.560 --> 00:12:36.880
+2 está consumindo de 2.
+
+108
+00:12:36.880 --> 00:12:42.120
+O que acontece se a gente adicionar mais uma instância, então adicionei aqui por exemplo
+
+109
+00:12:42.120 --> 00:12:54.440
+a instância 3, o que acontece é que o casca basicamente vai fazer um rebalance dos tópicos
+
+110
+00:12:54.440 --> 00:13:03.240
+e das partições, e ele vai ver que o tópico A ele só tem duas partições e já tem duas
+
+111
+00:13:03.240 --> 00:13:09.840
+instâncias consumindo, então não vai fazer nada, mas o tópico B ele tem três partições
+
+112
+00:13:09.880 --> 00:13:14.760
+e só tinha duas instâncias consumindo, então o que ele vai pegar é uma partição, então
+
+113
+00:13:14.760 --> 00:13:21.200
+vou dar de exemplo a partição 2 aqui, e vai assinalar para essa nova instância, rebalanceando
+
+114
+00:13:21.200 --> 00:13:29.680
+aqui as partições entre os consumidores deste mesmo grupo, ou seja, se eu adicionasse
+
+115
+00:13:29.680 --> 00:13:36.960
+uma nova instância, aqui a instância 4, essa instância basicamente ficaria ociosa
+
+116
+00:13:36.960 --> 00:13:44.040
+porque não tem partição para ela consumir e nunca que vamos poder consumir duas instâncias
+
+117
+00:13:44.040 --> 00:13:51.520
+de um mesmo grupo para uma mesma partição, então nunca aconteceria isto aqui, duas instâncias
+
+118
+00:13:51.520 --> 00:13:57.480
+de um mesmo grupo consumindo de uma mesma partição, então ela ficaria ociosa por
+
+119
+00:13:57.480 --> 00:14:04.560
+isso que não faz sentido, o que normalmente você vê é menos instâncias para mais partições,
+
+120
+00:14:04.560 --> 00:14:13.920
+ou seja, muitas mais partições do que instâncias, e não muitas instâncias para poucas partições.
+
+121
+00:14:13.920 --> 00:14:18.240
+E é importante ressaltar que durante este tipo de rebalance que a gente viu, de adicionou
+
+122
+00:14:18.240 --> 00:14:26.780
+e removiu a instância, pode ser que venha mensagens duplicadas, então o que nos leva
+
+123
+00:14:26.780 --> 00:14:35.420
+ao nosso terceiro tópico aqui que são as garantias de entrega e de consumo que a gente
+
+124
+00:14:35.420 --> 00:14:44.140
+tem, e antes de entrar na garantia de entrega, é importante a gente lembrar da anatomia
+
+125
+00:14:44.140 --> 00:14:52.180
+de uma mensagem, então vamos lá, toda vez que um produtor envia uma mensagem para o
+
+126
+00:14:52.180 --> 00:14:59.140
+Kafka, ele envia com esse seguinte formato, essa mensagem chega para o Kafka nesse seguinte
+
+127
+00:14:59.140 --> 00:15:06.700
+formato, ela tem um punhado de headers, de cabeçalho, ela vai ter uma chave, que essa
+
+128
+00:15:06.700 --> 00:15:13.940
+chave é extremamente importante para definir qual partição essa mensagem vai cair, ela
+
+129
+00:15:13.940 --> 00:15:21.300
+tem um valor, que pode ser uma string, pode ser um JSON binário no fim das contas, e
+
+130
+00:15:21.300 --> 00:15:26.340
+ela vai ter um timestamp, então isso aqui normalmente é uma mensagem, e quando ela
+
+131
+00:15:26.340 --> 00:15:33.260
+entrar no Kafka, ela vai ser atribuída um offset para a partição que ela cair, então
+
+132
+00:15:33.260 --> 00:15:40.700
+ela pode cair na partição 2, e ela vai ser a próxima mensagem de offset 5, ela vai vir
+
+133
+00:15:40.700 --> 00:15:47.620
+uma nova mensagem e vai ser o offset 6, enfim, bom, sabendo disso, quais são as garantias
+
+134
+00:15:47.620 --> 00:15:50.900
+de entrega do ponto de vista do produtor?
+
+135
+00:15:50.900 --> 00:15:59.700
+Na hora de produzir uma mensagem para o Kafka, a gente pode configurar para esse produtor
+
+136
+00:15:59.700 --> 00:16:08.700
+uma propriedade chamada Ack, Acknowledgement, dentre ela os 3 principais tipos, não lembro
+
+137
+00:16:08.700 --> 00:16:17.460
+se são só isso ou se tem mais, mas esses são os 3 principais, que é o Ack0, que significa,
+
+138
+00:16:17.460 --> 00:16:25.060
+eu não preciso de garantia, ou seja, é o famoso fire and forget, então, eu enviei
+
+139
+00:16:25.060 --> 00:16:33.940
+para o Kafka, mas eu não quero o Ack do Kafka, ou seja, se ele conseguiu persistir essa mensagem
+
+140
+00:16:33.940 --> 00:16:43.140
+ali em alguma partição de maneira durável, ou não, para mim não importa, existem situações,
+
+141
+00:16:43.140 --> 00:16:47.380
+por exemplo, onde você enviou uma mensagem para o Kafka e não tinha memória em disco,
+
+142
+00:16:47.380 --> 00:16:53.260
+ele aceitou aquela mensagem, só que não, e você está com o Ack0, então, você não
+
+143
+00:16:53.260 --> 00:16:58.820
+esperou ele fazer o flush daquela mensagem para o disco, para garantir a durabilidade
+
+144
+00:16:58.820 --> 00:17:03.420
+daquela mensagem, então, como ele estava sem memória, ele no fim falou que recebeu,
+
+145
+00:17:03.420 --> 00:17:08.780
+mas não conseguiu repassar para o disco, e estava sem memória e perdeu essa mensagem,
+
+146
+00:17:08.780 --> 00:17:16.260
+então, nessa situação de Ack0, é a situação de maior throughput, você consegue escrever
+
+147
+00:17:16.260 --> 00:17:21.180
+muito no Kafka, porque você não está se preocupando se ele vai de fato conseguir armazenar
+
+148
+00:17:21.180 --> 00:17:26.540
+essa mensagem de maneira durável ou não, mas é perigoso por conta desse ponto que
+
+149
+00:17:26.540 --> 00:17:27.540
+eu comentei.
+
+150
+00:17:27.540 --> 00:17:35.180
+A configuração de Ack1, ela é uma configuração onde o líder, que é aquele cara que recebeu
+
+151
+00:17:35.180 --> 00:17:42.020
+a mensagem, ele garante que ele escreveu, que ele persistiu de maneira durável ali
+
+152
+00:17:42.020 --> 00:17:49.380
+na partição dele, então, esse cara, digamos que é o meio termo, você tem uma certa confiança
+
+153
+00:17:49.380 --> 00:17:57.940
+de que aquele evento foi persistido, só que não é o mais seguro possível, porque se
+
+154
+00:17:57.940 --> 00:18:03.900
+por algum eventual desastre e aquele broker for para o espaço sem ter replicado aquele
+
+155
+00:18:03.900 --> 00:18:10.900
+evento, significa que você perdeu aquela mensagem, porque só estava naquele broker,
+
+156
+00:18:10.900 --> 00:18:11.900
+certo?
+
+157
+00:18:11.900 --> 00:18:19.100
+Então, é um meio termo aí, e por último, o Ack-1, que é entendido como Ack-all, significa
+
+158
+00:18:19.100 --> 00:18:27.180
+que você vai mandar a mensagem, aquele broker do Kafka que recebeu, ele vai propagar essa
+
+159
+00:18:27.180 --> 00:18:34.220
+mensagem para todos os brokers que tem replicação daquela partição, e vai esperar a resposta
+
+160
+00:18:34.220 --> 00:18:35.220
+do mesmo.
+
+161
+00:18:35.220 --> 00:18:40.100
+Quando todos falarem ok, repliquei a informação, ele vai te devolver um ok, essa mensagem foi
+
+162
+00:18:40.100 --> 00:18:41.100
+produzida.
+
+163
+00:18:41.100 --> 00:18:48.140
+Então, como você pode imaginar, ela tem um menor throughput, porque tem um response time
+
+164
+00:18:48.140 --> 00:18:54.900
+maior de garantir que a informação foi replicada pelos brokers, ok?
+
+165
+00:18:54.900 --> 00:19:01.460
+E por último, do ponto de vista do consumidor aqui, a gente também tem alguns mecanismos,
+
+166
+00:19:01.460 --> 00:19:09.980
+então a gente tem o mecanismo At-most-once, ou seja, no máximo uma vez, o consumidor
+
+167
+00:19:09.980 --> 00:19:17.620
+vai tentar pegar aquela mensagem, o Kafka vai entender que na hora que ele solicitou,
+
+168
+00:19:17.620 --> 00:19:24.460
+ele já fez o pool das mensagens, ele já vai fazer o aumento do offset, só que se
+
+169
+00:19:24.460 --> 00:19:30.700
+por algum eventual problema de rede, na hora que você solicitou o pool, a sua máquina
+
+170
+00:19:30.700 --> 00:19:38.140
+não conseguiu ler aqueles packets HTTP, ou seja, você não leu a mensagem, você perdeu,
+
+171
+00:19:38.140 --> 00:19:42.860
+porque era no máximo uma vez, o Kafka já aumentou o offset, na hora que você fizer
+
+172
+00:19:42.860 --> 00:19:47.060
+o pool das mensagens de novo, você já vai ler a próxima.
+
+173
+00:19:47.060 --> 00:19:54.980
+Então, novamente, como você pode imaginar, esse é o mais fácil de maior throughput,
+
+174
+00:19:54.980 --> 00:20:02.780
+só que deveras inseguro, porque você pode perder uma mensagem mediante alguma oscilação
+
+175
+00:20:02.780 --> 00:20:05.060
+de rede, ou alguma outra oscilação.
+
+176
+00:20:05.060 --> 00:20:11.380
+Esse aqui, que é de longe o mais utilizado, que é o At-least-once, ou seja, é pelo menos
+
+177
+00:20:11.380 --> 00:20:12.380
+uma vez.
+
+178
+00:20:12.380 --> 00:20:18.300
+Ou seja, você vai pegar essa mensagem, se por algum motivo você não conseguiu dar
+
+179
+00:20:18.300 --> 00:20:21.780
+o ACK dela, você não conseguiu consumir de fato ela, na próxima vez que você for
+
+180
+00:20:21.780 --> 00:20:26.580
+pedir, ela de novo vai ser retornada, até que você consiga devolver o OK para essa
+
+181
+00:20:26.580 --> 00:20:32.260
+mensagem, dar o ACK dela, e o Kafka aumente um offset para o seu consumidor.
+
+182
+00:20:32.260 --> 00:20:35.340
+O que isso implica?
+
+183
+00:20:35.340 --> 00:20:44.740
+Isso implica que o consumidor precisa ter, basicamente, uma implementação de indepotência.
+
+184
+00:20:44.740 --> 00:20:49.820
+Para caso ele receba a mesma mensagem mais de uma vez, ele saiba que tá, beleza, essa
+
+185
+00:20:49.820 --> 00:20:53.700
+mensagem eu já processei, então deixa eu descartar, não vou processar um pagamento
+
+186
+00:20:53.700 --> 00:21:00.540
+duas vezes, vou gerar um invoice duas vezes, então tem que tomar esse cuidado.
+
+187
+00:21:00.540 --> 00:21:06.500
+E por último, o Exactly-once, então a semântica de exatamente uma única entrega.
+
+188
+00:21:06.500 --> 00:21:12.140
+Esse aqui é o pior throughput de todos, e mesmo assim também não é 100% garantido
+
+189
+00:21:12.140 --> 00:21:18.020
+de que ele vai te entregar a mensagem uma única vez, é uma parada meio considerada
+
+190
+00:21:18.020 --> 00:21:29.260
+utópica, porque tudo pode falhar em sistemas distribuídos, e basicamente ele tem um throughput
+
+191
+00:21:29.260 --> 00:21:35.140
+ruim porque o Kafka precisa dedicar muito esforço para tentar entender se de fato a
+
+192
+00:21:35.140 --> 00:21:41.180
+mensagem foi ou não foi entregue, se teve algum erro ou não teve, existe um algoritmo
+
+193
+00:21:41.180 --> 00:21:44.860
+para saber se de fato foi entregue ou não, para tentar chegar o mais próximo possível
+
+194
+00:21:44.860 --> 00:21:51.020
+de um Exactly-once, e por isso o throughput acaba sendo prejudicado aí.
+
+195
+00:21:51.020 --> 00:21:57.140
+Então, normalmente o pessoal vai, at least once, com um controle de indepotência para
+
+196
+00:21:57.140 --> 00:22:03.260
+garantir o processamento do Exactly-once, ok?
+
+197
+00:22:03.260 --> 00:22:08.220
+Acho que foi uma belíssima introdução, espero que vocês tenham gostado, novamente
+
+198
+00:22:08.220 --> 00:22:14.980
+se quiser ter um contexto muito mais profundo disso, vá até o nosso módulo de Kafka aqui
+
+199
+00:22:14.980 --> 00:22:20.460
+do FullCycle e volte aqui e vejo você na próxima aula.
+
