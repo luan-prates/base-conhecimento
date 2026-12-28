@@ -78,15 +78,7 @@ Se você baixou o **.deb** (Ubuntu/Debian), abra o terminal na pasta do download
 sudo apt install ./cursor.deb
 ```
 
-```
-sudo apt install ./cursor.deb
-```
-
 Se você baixou o **.rpm** (Fedora/RHEL):
-
-```
-sudo dnf install ./cursor.rpm
-```
 
 ```
 sudo dnf install ./cursor.rpm
@@ -97,10 +89,6 @@ Se você baixou o **AppImage** (funciona em qualquer distribuição), dê permis
 ```
 chmod +x Cursor-*.AppImage
 ./Cursor-*.AppImage
-```
-
-```
-chmod +x Cursor-*.AppImage./Cursor-*.AppImage
 ```
 
 **Passo 3 — Abra o Cursor e Crie sua Conta**

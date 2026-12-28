@@ -161,10 +161,6 @@ OPENROUTER_API_KEY=sk-or-v1-sua-chave-aqui
 FAL_KEY=fal_sk_sua-chave-aqui
 ```
 
-```
-OPENROUTER_API_KEY=sk-or-v1-sua-chave-aquiFAL_KEY=fal_sk_sua-chave-aqui
-```
-
 > **Cuidado:** o `.env` guarda as suas chaves em texto puro. O NeoStitch já o deixa fora do Git, mas nunca envie esse arquivo para outras pessoas nem publique prints com o conteúdo dele.
 
 Com as duas chaves cadastradas, o NeoStitch está pronto para gerar as primeiras imagens, os vídeos e os modelos 3D das suas interfaces.

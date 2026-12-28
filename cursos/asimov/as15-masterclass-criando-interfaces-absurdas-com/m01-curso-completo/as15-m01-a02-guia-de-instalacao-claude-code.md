@@ -52,11 +52,7 @@ Você sabe que está no PowerShell quando o início da linha mostra `PS C:\...>`
 Copie, cole no PowerShell e pressione Enter:
 
 ```
-irm <a href="https://claude.ai/install.ps1">https://claude.ai/install.ps1</a> | iex
-```
-
-```
-irm <a href="https://claude.ai/install.ps1">https://claude.ai/install.ps1</a> | iex
+irm https://claude.ai/install.ps1 | iex
 ```
 
 O instalador não mostra barra de progresso enquanto baixa o Claude Code. Aguarde até o prompt voltar.
@@ -75,10 +71,6 @@ Feche o PowerShell, abra um novo e digite:
 claude --version
 ```
 
-```
-claude --version
-```
-
 Se tudo deu certo, o terminal exibe um número de versão, como `2.1.211 (Claude Code)`.
 
 **Passo 5 — Abra o Claude Code e faça login**
@@ -88,10 +80,6 @@ No terminal, entre na pasta do seu projeto e execute `claude`:
 ```
 cd C:\caminho\da\sua\pasta
 claude
-```
-
-```
-cd C:\caminho\da\sua\pastaclaude
 ```
 
 Na primeira vez, o Claude Code abre o navegador para você entrar com a sua conta (Pro, Max, Team, Enterprise ou Console). Depois de autenticar, volte ao terminal: ele já estará pronto para uso.
@@ -104,15 +92,7 @@ Na primeira vez, o Claude Code abre o navegador para você entrar com a sua cont
 curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
 ```
 
-```
-curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
-```
-
 **WinGet:**
-
-```
-winget install Anthropic.ClaudeCode
-```
 
 ```
 winget install Anthropic.ClaudeCode
@@ -132,19 +112,11 @@ Entre no **Terminal**, copie e cole o comando abaixo e pressione Enter:
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-```
-curl -fsSL https://claude.ai/install.sh | bash
-```
-
 O comando funciona tanto em Macs com chip Apple Silicon (M1 ou superior) quanto em Macs com processador Intel. Assim como no Windows, não há barra de progresso durante o download.
 
 **Passo 2 — Confirme a Instalação**
 
 Feche o Terminal, abra um novo e digite:
-
-```
-claude --version
-```
 
 ```
 claude --version
@@ -159,10 +131,6 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
-```
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrcsource ~/.zshrc
-```
-
 Depois, rode `claude --version` de novo.
 
 **Passo 3 — Abra o Claude Code e Faça Login**
@@ -174,19 +142,11 @@ cd ~/caminho/da/sua/pasta
 claude
 ```
 
-```
-cd ~/caminho/da/sua/pastaclaude
-```
-
 Na primeira vez, o navegador será aberto para você entrar com a sua conta. Depois de autenticar, volte ao Terminal: o Claude Code já estará pronto.
 
 ##### Outra Forma de Instalar no macOS: Homebrew
 
 Se você já usa o Homebrew, pode instalar assim:
-
-```
-brew install --cask claude-code
-```
 
 ```
 brew install --cask claude-code
@@ -206,19 +166,11 @@ Copie, cole no terminal e pressione Enter:
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-```
-curl -fsSL https://claude.ai/install.sh | bash
-```
-
 Se o terminal responder que o `curl` não foi encontrado, instale-o primeiro com o gerenciador de pacotes da sua distribuição (no Ubuntu/Debian: `sudo apt install curl`).
 
 **Passo 3 — Confirme a Instalação**
 
 Feche o terminal, abra um novo e digite:
-
-```
-claude --version
-```
 
 ```
 claude --version
@@ -231,10 +183,6 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-```
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrcsource ~/.bashrc
-```
-
 Se você usa Zsh, troque `~/.bashrc` por `~/.zshrc`.
 
 **Passo 4 — Abra o Claude Code e Faça Login**
@@ -244,10 +192,6 @@ Entre na pasta do seu projeto e execute `claude`:
 ```
 cd ~/caminho/da/sua/pasta
 claude
-```
-
-```
-cd ~/caminho/da/sua/pastaclaude
 ```
 
 Na primeira vez, o navegador será aberto para você entrar com a sua conta. Se você estiver em um servidor sem navegador, no WSL2 ou via SSH, o terminal mostra uma URL: copie e abra no navegador do seu computador. Depois de entrar, copie o código exibido e cole no terminal quando ele pedir.
@@ -266,10 +210,6 @@ sudo curl -fsSL https://downloads.claude.ai/keys/claude-code.asc \
 gpg --show-keys /etc/apt/keyrings/claude-code.asc
 ```
 
-```
-sudo apt install curl gnupgsudo install -d -m 0755 /etc/apt/keyringssudo curl -fsSL https://downloads.claude.ai/keys/claude-code.asc \  -o /etc/apt/keyrings/claude-code.ascgpg --show-keys /etc/apt/keyrings/claude-code.asc
-```
-
 Confira se a impressão digital exibida é `31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE`. Se for, continue:
 
 ```
@@ -277,10 +217,6 @@ echo "deb [signed-by=/etc/apt/keyrings/claude-code.asc] https://downloads.claude
   | sudo tee /etc/apt/sources.list.d/claude-code.list
 sudo apt update
 sudo apt install claude-code
-```
-
-```
-echo "deb [signed-by=/etc/apt/keyrings/claude-code.asc] https://downloads.claude.ai/claude-code/apt/stable stable main" \  | sudo tee /etc/apt/sources.list.d/claude-code.listsudo apt updatesudo apt install claude-code
 ```
 
 **Fedora / RHEL (dnf):**
@@ -297,10 +233,6 @@ EOF
 sudo dnf install claude-code
 ```
 
-```
-sudo tee /etc/yum.repos.d/claude-code.repo <<'EOF'[claude-code]name=Claude Codebaseurl=https://downloads.claude.ai/claude-code/rpm/stableenabled=1gpgcheck=1gpgkey=https://downloads.claude.ai/keys/claude-code.ascEOFsudo dnf install claude-code
-```
-
 Na primeira instalação, o dnf pede para confirmar a impressão digital da chave. Ela deve ser `31DD DE24 DDFA B679 F42D 7BD2 BAA9 29FF 1A7E CACE`.
 
 **Alpine (apk):**
@@ -312,15 +244,7 @@ echo "https://downloads.claude.ai/claude-code/apk/stable" >> /etc/apk/repositori
 apk add claude-code
 ```
 
-```
-wget -O /etc/apk/keys/claude-code.rsa.pub \  https://downloads.claude.ai/keys/claude-code.rsa.pubecho "https://downloads.claude.ai/claude-code/apk/stable" >> /etc/apk/repositoriesapk add claude-code
-```
-
 **Instalador nativo no Alpine:** o Alpine não traz `bash` nem `curl`, e o Claude Code precisa de `libgcc`, `libstdc++` e `ripgrep`. Instale tudo com:
-
-```
-apk add bash curl libgcc libstdc++ ripgrep
-```
 
 ```
 apk add bash curl libgcc libstdc++ ripgrep
@@ -334,10 +258,6 @@ Depois, no arquivo `settings.json` do Claude Code, defina `USE_BUILTIN_RIPGREP` 
     "USE_BUILTIN_RIPGREP": "0"
   }
 }
-```
-
-```
-{  "env": {    "USE_BUILTIN_RIPGREP": "0"  }}
 ```
 
 #### Acompanhando as Atualizações
@@ -359,19 +279,11 @@ Para aplicar uma atualização na hora, sem esperar a verificação automática,
 claude update
 ```
 
-```
-claude update
-```
-
 Se quiser receber versões um pouco mais testadas, é possível mudar o canal de atualização para `stable` (versão com cerca de uma semana de idade) dentro do Claude Code, em `/config` → **Auto-update channel**. O padrão é `latest`, que recebe as novidades assim que são lançadas.
 
 #### Se Algo Não Funcionar
 
 O comando `claude doctor` mostra um diagnóstico da instalação e da configuração, sem abrir uma sessão:
-
-```
-claude doctor
-```
 
 ```
 claude doctor

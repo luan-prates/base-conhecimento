@@ -72,10 +72,6 @@ tar -xf Python-3.12.0.tar.xz
 cd Python-3.12.0
 ```
 
-```
-tar -xf Python-3.12.0.tar.xzcd Python-3.12.0
-```
-
 **Passo 2 — Instale as Dependências de Compilação**
 
 No Ubuntu/Debian, instale as dependências necessárias com:
@@ -91,10 +87,6 @@ lzma lzma-dev tk-dev uuid-dev zlib1g-dev
 ```
 
 ```
-sudo apt-get install build-essential gdb lcov pkg-config \libbz2-dev libffi-dev libgdbm-dev libgdbm-compat-dev liblzma-dev \libncurses5-dev libreadline6-dev libsqlite3-dev libssl-dev \lzma lzma-dev tk-dev uuid-dev zlib1g-dev
-```
-
-```
 ```
 
 **Passo 3 — Compile e Instale**
@@ -105,10 +97,6 @@ Configure e compile o Python:
 sudo ./configure
 
 sudo make -j "$(nproc)"
-```
-
-```
-sudo ./configuresudo make -j "$(nproc)"
 ```
 
 ```
@@ -140,10 +128,6 @@ pip --version
 python3 -m pip --version
 ```
 
-```
-# No Windows:pip --version# No macOS/Linux:python3 -m pip --version
-```
-
 **O uv**
 
 O uv é um gerenciador de pacotes e projetos Python escrito em Rust, conhecido por ser de 10 a 100 vezes mais rápido que o pip tradicional. Ele pode ser instalado de diferentes formas, mas como o pip já está instalado, você também pode instalar o uv diretamente com ele:
@@ -153,10 +137,6 @@ pip install uv
 
 # E verifique com:
 uv --version
-```
-
-```
-pip install uv# E verifique com:uv --version
 ```
 
 Se o número da versão for exibido, o uv foi instalado com sucesso e já está pronto para gerenciar seus pacotes e ambientes virtuais Python.

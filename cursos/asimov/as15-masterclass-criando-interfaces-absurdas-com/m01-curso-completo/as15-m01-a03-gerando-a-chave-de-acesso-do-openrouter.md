@@ -106,10 +106,6 @@ Há três formas de cadastrá-la, e qualquer uma funciona:
 OPENROUTER_API_KEY=sk-or-v1-sua-chave-aqui
 ```
 
-```
-OPENROUTER_API_KEY=sk-or-v1-sua-chave-aqui
-```
-
 > Cuidado: o `.env` guarda a sua chave em texto puro. O NeoStitch já o deixa fora do Git, mas nunca envie esse arquivo para outras pessoas nem publique prints com o conteúdo dele.
 
 Com a chave cadastrada, o NeoStitch está pronto para gerar as primeiras imagens e vídeos das suas interfaces.

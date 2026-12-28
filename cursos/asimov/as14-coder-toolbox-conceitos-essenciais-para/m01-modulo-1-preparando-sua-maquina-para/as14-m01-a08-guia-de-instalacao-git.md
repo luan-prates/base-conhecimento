@@ -48,10 +48,6 @@ Com o terminal aberto, digite:
 git --version
 ```
 
-```
-git --version
-```
-
 Se tudo estiver certo, o terminal vai mostrar o número da versão instalada.
 
 #### Instalando no macOS
@@ -65,10 +61,6 @@ Abra o Terminal e digite `git --version`. Caso o Git ainda não esteja instalado
 **Opção B — Via Homebrew**
 
 Se você já usa o gerenciador de pacotes **Homebrew**, abra o Terminal e execute:
-
-```
-brew install git
-```
 
 ```
 brew install git
@@ -89,15 +81,7 @@ sudo apt update
 sudo apt install git
 ```
 
-```
-sudo apt updatesudo apt install git
-```
-
 **Fedora/RHEL**
-
-```
-sudo dnf install git
-```
 
 ```
 sudo dnf install git
@@ -114,10 +98,6 @@ Depois de instalado, é essencial configurar seu nome e e-mail. Essas informaç�
 ```
 git config --global user.name "Seu Nome"
 git config --global user.email "seuemail@exemplo.com"
-```
-
-```
-git config --global user.name "Seu Nome"git config --global user.email "seuemail@exemplo.com"
 ```
 
 > 💡 Dica: use um mesmo e-mail que você acessará depois a sua conta no GitHub, assim seus commits ficam automaticamente associados ao seu perfil nessas plataformas.

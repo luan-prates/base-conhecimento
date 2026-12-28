@@ -42,10 +42,6 @@ uv venv
 source .venv/bin/activate
 ```
 
-```
-# Execute primeiro para criar o ambiente virtual:uv venv# Depois, ative o ambiente:# No Windows:.venv\Scripts\activate# Ou no Linux ou Mac:source .venv/bin/activate
-```
-
 Se você estiver utilizando os arquivos do curso já prontos, o projeto provavelmente já terá um arquivo `pyproject.toml`. Nesse caso, a forma mais simples de instalar tudo é sincronizando o ambiente com ele através do comando `uv sync`. Esse processo já instala automaticamente todas as bibliotecas necessárias definidas no projeto.
 
 Se você estiver acompanhando o curso desde o início e criando o projeto do zero, o fluxo muda um pouco. Em vez de sincronizar dependências prontas, você irá inicializar o projeto e instalar as bibliotecas manualmente.
@@ -56,17 +52,9 @@ Comece inicializando o projeto:
 uv init
 ```
 
-```
-uv init
-```
-
 Isso criará os arquivos essenciais do projeto, como `.gitignore`, `.python-version`, `pyproject.toml` e `readme.md`. Um arquivo `main.py` também pode ser criado, mas ele pode ser removido sem problemas.
 
 Depois disso, com o ambiente virtual já criado e ativado, instale as bibliotecas utilizadas no curso com o comando:
-
-```
-uv add fastapi uvicorn sqlalchemy openai pypdf chromadb streamlit watchdog
-```
 
 ```
 uv add fastapi uvicorn sqlalchemy openai pypdf chromadb streamlit watchdog
@@ -116,15 +104,7 @@ if __name__ == "__main__":
     uvicorn.run("exemplo1:app", host="0.0.0.0", port=8000, reload=True)
 ```
 
-```
-from fastapi import FastAPIimport uvicornapp = FastAPI(    title="FastAPI ASIMOV",    description="Este é o exemplo 1 da aula 3 da ASIMOV.",    version="0.1.0",    contact={        "name": "Asimov",        "email": "asimov@example.com",    },)@app.get("/")def read_root():    return {"message": "Hello World"}@app.get("/hello/{name}")def read_hello_name(name: str):    return {"message": f"Hello {name}!"}if __name__ == "__main__":    uvicorn.run("exemplo1:app", host="0.0.0.0", port=8000, reload=True)
-```
-
 A forma correta de executar os scripts ao longo do curso é utilizando o comando `uv run`, pois ele garante que o ambiente virtual correto está sendo utilizado. Para rodar o exemplo acima:
-
-```
-uv run exemplo1.py
-```
 
 ```
 uv run exemplo1.py
@@ -198,15 +178,7 @@ if __name__ == "__main__":
     uvicorn.run("exemplo1:app", host="0.0.0.0", port=8000, reload=True)
 ```
 
-```
-from agno.agent import Agentfrom agno.db.sqlite import SqliteDbfrom agno.models.openai import OpenAIChatfrom agno.knowledge.reader.pdf_reader import PDFReaderfrom agno.knowledge.knowledge import Knowledgefrom agno.vectordb.chroma import ChromaDbfrom fastapi import FastAPIimport uvicornimport asyncioimport osfrom dotenv import load_dotenv, find_dotenvload_dotenv(find_dotenv())vector_db = ChromaDb(collection="pdf_agent", path="tmp/chromadb", persistent_client=True)knowledge = Knowledge(vector_db=vector_db)db = SqliteDb(session_table="agent_session", db_file="tmp/agent.db")agent = Agent(    name= "Agente de PDF",    model= OpenAIChat(id="gpt-5-nano", api_key=os.getenv("OPENAI_API_KEY")),    db= db,    knowledge=knowledge,    add_history_to_context= True,    search_knowledge=True,    debug_mode=True,)app = FastAPI(title="Agente de PDF", description="API para responder perguntas sobre o PDF")@app.post("/agente_pdf")def agente_pdf(pergunta: str):    response = agent.run(pergunta)    messages = response.messages[-1]    return {"message": agent.run(pergunta)}  if __name__ == "__main__":    asyncio.run(knowledge.add_content_async(        url="https://s3.sa-east-1.amazonaws.com/static.grendene.aatb.com.br/releases/2417_2T25.pdf",        metadata={"source":"Grendene", "type":"pdf", "description":"Relatório Trimestral 2T25"},        skip_if_exists=True,        reader=PDFReader()    ))    uvicorn.run("exemplo1:app", host="0.0.0.0", port=8000, reload=True)
-```
-
 Com esse código, execute no terminal:
-
-```
-uv run deploy/exemplo1.py
-```
 
 ```
 uv run deploy/exemplo1.py
@@ -230,19 +202,11 @@ Com tudo configurado, o próximo passo é iniciar o backend (AgentOS) executando
 uv run deploy/exemplo2.py
 ```
 
-```
-uv run deploy/exemplo2.py
-```
-
 Em seguida, no CMD (Windows) ou no terminal (Linux/macOS), inicie o frontend (AgentUI):
 
 ```
 cd agent-ui
 npm run dev
-```
-
-```
-cd agent-uinpm run dev
 ```
 
 Após executar, acesse o endereço indicado no terminal (geralmente [http://localhost:3000](http://localhost:3000/)).
@@ -262,15 +226,7 @@ Antes de iniciar, certifique-se de que o AgentOS (backend) está rodando:
 uv run deploy/exemplo2.py
 ```
 
-```
-uv run deploy/exemplo2.py
-```
-
 Com a API ativa, execute o arquivo do Streamlit (conforme criado na aula):
-
-```
-streamlit run deploy/exemplo4.py
-```
 
 ```
 streamlit run deploy/exemplo4.py

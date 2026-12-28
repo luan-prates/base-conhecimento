@@ -74,10 +74,6 @@ Diferentemente do bloco **HTML Personalizado** do WordPress, em que o HTML, o CS
 </script>
 ```
 
-```
-<style>/* CSS */</style><div class="card">...</div><script>// JavaScript</script>
-```
-
 Primeiro, copie o conteúdo da aba **CSS** gerada pela IA e coloque-o entre as tags `<style>`. Em seguida, insira o código **HTML** logo abaixo. Por fim, copie o conteúdo da aba **JavaScript** e coloque-o entre as tags `<script>`.
 
 Depois de colar o código completo no campo do widget HTML, o Elementor interpretará corretamente cada parte do código, renderizando o HTML, aplicando os estilos definidos no CSS e executando os comportamentos implementados em JavaScript.![imagem](https://hub.asimov.academy/wp-content/uploads/2026/07/resultado_elementor_card_glass-1024x528.png)

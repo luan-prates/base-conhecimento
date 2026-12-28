@@ -81,10 +81,6 @@ Além disso, o Cowork roda as tarefas em uma máquina virtual hospedada pelo app
 sudo usermod -aG kvm $USER
 ```
 
-```
-sudo usermod -aG kvm $USER
-```
-
 Existem duas formas de instalar o Claude Desktop no Linux: pelo repositório apt (recomendada, pois as atualizações chegam junto com as do sistema) ou baixando o arquivo `.deb`.
 
 ##### Opção A — Instalação pelo Repositório apt
@@ -97,15 +93,7 @@ Nesta opção, basta copiar cada um dos comandos abaixo e colar no seu terminal.
 sudo apt install curl gnupg
 ```
 
-```
-sudo apt install curl gnupg
-```
-
 **Passo 2 — Baixe a chave de assinatura da Anthropic**
-
-```
-sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
-```
 
 ```
 sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
@@ -119,15 +107,7 @@ O fingerprint deve ser `31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE`:
 gpg --show-keys /usr/share/keyrings/claude-desktop-archive-keyring.asc
 ```
 
-```
-gpg --show-keys /usr/share/keyrings/claude-desktop-archive-keyring.asc
-```
-
 **Passo 4 — Registre o repositório**
-
-```
-echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list
-```
 
 ```
 echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list
@@ -139,17 +119,9 @@ echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive
 sudo apt update && sudo apt install claude-desktop
 ```
 
-```
-sudo apt update && sudo apt install claude-desktop
-```
-
 ##### Opção B — Instalação por Arquivo .deb
 
 Se não puder usar o repositório, baixe o arquivo `.deb` e instale com:
-
-```
-sudo apt install ./claude-desktop_*.deb
-```
 
 ```
 sudo apt install ./claude-desktop_*.deb
@@ -169,15 +141,7 @@ O app não se atualiza sozinho no Linux. As atualizações vêm junto com as do 
 sudo apt update && sudo apt upgrade
 ```
 
-```
-sudo apt update && sudo apt upgrade
-```
-
 Para desinstalar:
-
-```
-sudo apt remove claude-desktop
-```
 
 ```
 sudo apt remove claude-desktop

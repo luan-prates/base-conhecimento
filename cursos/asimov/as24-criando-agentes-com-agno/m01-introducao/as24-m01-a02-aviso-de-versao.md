@@ -35,10 +35,6 @@ Portanto, **utilizem a versão 2.0 do Agno** para acompanhar o curso! Para garan
 uv add agno==2.0
 ```
 
-```
-uv add agno==2.0
-```
-
 Se você estiver refazendo exemplos das primeiras aulas e notar pequenas diferenças nos nomes de funções ou comandos, não se preocupe, essas diferenças são apenas de sintaxe, e tudo será atualizado nas práticas do Módulo 2 nas aulas com o Professor Maike.
 
 Bons estudos e ótimo aprendizado com o novo Agno!

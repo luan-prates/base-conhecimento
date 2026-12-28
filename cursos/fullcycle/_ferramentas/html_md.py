@@ -48,3 +48,12 @@ def confere(x):
     """True se nenhuma palavra se perdeu na conversão."""
     t=re.sub(r'(?m)^```\w*$','',md(x)); t=re.sub(r'\]\([^)]*\)','',t); t=re.sub(r'(?m)^\s*\d+\. ','',t)
     return re.sub(r'\d','',plano(re.sub(r'<[^>]+>','',x)))==re.sub(r'\d','',plano(t))
+LINK=r'(?s)(?:&lt;|<)a href=(?:"|&quot;|&#0?34;)([^"&]*)[^>]*?(?:&gt;|>)(\1)(?:&lt;|<)/a(?:&gt;|>)' # link que a plataforma deixou dentro do comando; só quando o texto é o próprio endereço
+def sem_copia(x):
+    """Páginas da Asimov trazem cada código duas vezes: o original num <textarea> e uma cópia colorida. Fica só o original."""
+    k=lambda y: re.sub(r'\s+','',html.unescape(re.sub(r'<[^>]+>','',y)))
+    def troca(m):
+        cod=re.sub(r'<[^>]+>','',m[1]).strip('\r\n')
+        cod=re.sub(LINK,r'\2',cod); novo=f'<pre><code>{cod}</code></pre>'
+        return novo+(m[2] if k(m[1])==k(m[3]) else m[2]+m[3])
+    return re.sub(r'(?s)<pre[^>]*>\s*<textarea[^>]*>(.*?)</textarea>\s*</pre>((?:(?!<pre).){0,600}?)(<pre\b.*?</pre>)',troca,x)

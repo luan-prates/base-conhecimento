@@ -78,15 +78,7 @@ Para **.deb** (Ubuntu/Debian):
 sudo apt install ./antigravity.deb
 ```
 
-```
-sudo apt install ./antigravity.deb
-```
-
 Para **.rpm** (Fedora/RHEL):
-
-```
-sudo dnf install ./antigravity.rpm
-```
 
 ```
 sudo dnf install ./antigravity.rpm
@@ -97,10 +89,6 @@ Para **AppImage** (qualquer distribuição):
 ```
 chmod +x Antigravity-*.AppImage
 ./Antigravity-*.AppImage
-```
-
-```
-chmod +x Antigravity-*.AppImage./Antigravity-*.AppImage
 ```
 
 ###### Opção B — Instalação via Repositório (Terminal)
@@ -119,25 +107,13 @@ echo "deb [signed-by=/etc/apt/keyrings/antigravity-repo-key.gpg] https://us-cent
   sudo tee /etc/apt/sources.list.d/antigravity.list > /dev/null
 ```
 
-```
-sudo mkdir -p /etc/apt/keyringscurl -fsSL https://us-central1-apt.pkg.dev/doc/repo-signing-key.gpg | \  sudo gpg --dearmor --yes -o /etc/apt/keyrings/antigravity-repo-key.gpgecho "deb [signed-by=/etc/apt/keyrings/antigravity-repo-key.gpg] https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/ antigravity-debian main" | \  sudo tee /etc/apt/sources.list.d/antigravity.list > /dev/null
-```
-
 1. Atualize o cache de pacotes:
 
 ```
 sudo apt update
 ```
 
-```
-sudo apt update
-```
-
 1. Instale o pacote:
-
-```
-sudo apt install antigravity
-```
 
 ```
 sudo apt install antigravity
@@ -157,25 +133,13 @@ gpgcheck=0
 EOL
 ```
 
-```
-sudo tee /etc/yum.repos.d/antigravity.repo << EOL[antigravity-rpm]name=Antigravity RPM Repositorybaseurl=https://us-central1-yum.pkg.dev/projects/antigravity-auto-updater-dev/antigravity-rpmenabled=1gpgcheck=0EOL
-```
-
 1. Atualize o cache de pacotes:
 
 ```
 sudo dnf makecache
 ```
 
-```
-sudo dnf makecache
-```
-
 1. Instale o pacote:
-
-```
-sudo dnf install antigravity
-```
 
 ```
 sudo dnf install antigravity

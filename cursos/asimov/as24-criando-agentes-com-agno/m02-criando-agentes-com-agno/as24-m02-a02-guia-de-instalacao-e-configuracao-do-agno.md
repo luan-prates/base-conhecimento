@@ -36,10 +36,6 @@ Abra o terminal na pasta do projeto e execute:
 pip install uv
 ```
 
-```
-pip install uv
-```
-
 Se você estiver utilizando os arquivos do curso já prontos, o projeto provavelmente já terá um arquivo `pyproject.toml`. Nesse caso, a forma mais simples de instalar tudo é sincronizando o ambiente com ele.
 
 Primeiro, crie o ambiente virtual:
@@ -59,10 +55,6 @@ source .venv/bin/activate
 uv sync
 ```
 
-```
-# Execute primeiro para criar o ambiente virtual:uv venv# Depois, ative o ambiente:# No Windows:.venv\Scripts\activate# Ou no Linux ou Mac:source .venv/bin/activate# Com o ambiente ativo, basta sincronizar as dependências:uv sync
-```
-
 Esse processo já instala automaticamente todas as bibliotecas necessárias definidas no projeto.
 
 Se você estiver acompanhando o curso desde o início e criando o projeto do zero, o fluxo muda um pouco. Em vez de sincronizar dependências prontas, você irá inicializar o projeto e instalar as bibliotecas manualmente.
@@ -73,17 +65,9 @@ Comece inicializando o projeto:
 uv init
 ```
 
-```
-uv init
-```
-
 Isso criará os arquivos essenciais do projeto, como `.gitignore`, `.python-version`, `pyproject.toml` e `readme.md`. Um arquivo `main.py` também pode ser criado, mas ele pode ser removido sem problemas.
 
 Depois disso, com o ambiente virtual já criado e ativado, instale as bibliotecas utilizadas no curso com o comando:
-
-```
-uv add agno==2 python-dotenv groq openai fastapi uvicorn sqlalchemy chromadb pypdf chonkie ddgs tavily-python yfinance
-```
 
 ```
 uv add agno==2 python-dotenv groq openai fastapi uvicorn sqlalchemy chromadb pypdf chonkie ddgs tavily-python yfinance
@@ -117,19 +101,11 @@ OPENAI_API_KEY=sua_chave_openai
 TAVILY_API_KEY=sua_chave_tavily
 ```
 
-```
-GROQ_API_KEY=sua_chave_groqOPENAI_API_KEY=sua_chave_openaiTAVILY_API_KEY=sua_chave_tavily
-```
-
 Nos códigos, essas variáveis são carregadas com:
 
 ```
 from dotenv import load_dotenv
 load_dotenv()
-```
-
-```
-from dotenv import load_dotenvload_dotenv()
 ```
 
 Você pode obter essas chaves pesquisando por:
@@ -181,19 +157,11 @@ response = model.invoke(
 print(response.content)
 ```
 
-```
-from agno.models.groq import Groqfrom agno.models.message import Message# ===================# Carregando as APIs# ===================from dotenv import load_dotenvload_dotenv()# ===================================# Selecionando o Modelo de Linguagem# ===================================model = Groq(id="qwen/qwen3.8-27b") # ================================# Inserindo a mensagem do usuário# ================================user_message = Message(role="user", content="Olá, meu nome é Fulano da Silva.")# =======================# Mensagem do Assistente# =======================assistant_message = Message(role="assistant", content="")  # ==========# Invocar# ==========response = model.invoke(    messages=[user_message],    assistant_message=assistant_message)print(response.content)
-```
-
 Esse script faz uma chamada simples ao modelo da Groq e retorna uma resposta baseada na mensagem enviada.
 
 #### Como Executar os Arquivos do Curso
 
 A forma correta de executar os scripts ao longo do curso é utilizando o comando `uv run`, pois ele garante que o ambiente virtual correto está sendo utilizado. Para rodar o exemplo acima:
-
-```
-uv run 0.llm_call.py
-```
 
 ```
 uv run 0.llm_call.py
@@ -217,19 +185,11 @@ Após a instalação, abra o terminal (Windows PowerShell ou terminal do Linux/M
 node --version
 ```
 
-```
-node --version
-```
-
 Se aparecer a versão instalada, está tudo certo.
 
 O **Agent UI** é a interface visual que permite conversar com seus agentes de forma mais amigável, sem precisar usar o terminal. Ele se conecta ao **AgentOS** e oferece uma experiência semelhante a um chat, facilitando testes, debug e exploração do comportamento dos agentes.
 
 Primeiro, para clonar o Agent UI, ainda no terminal insira o comando:
-
-```
-npx create-agent-ui@latest
-```
 
 ```
 npx create-agent-ui@latest
@@ -241,19 +201,11 @@ Quando solicitado, digite `y` para criar um novo projeto e instalar as dependên
 cd agent-ui
 ```
 
-```
-cd agent-ui
-```
-
 Dentro dessa pasta, execute os comandos:
 
 ```
 npm install
 npm run dev
-```
-
-```
-npm installnpm run dev
 ```
 
 O primeiro comando instala as dependências do projeto. O segundo inicia a interface. Após isso, abra o navegador no endereço: `http://localhost:3000`. É importante manter o terminal aberto enquanto estiver utilizando a interface, pois é ele que mantém o serviço em execução.

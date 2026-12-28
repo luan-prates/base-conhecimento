@@ -68,10 +68,6 @@ minha-skill/
 └── resources/    # opcional: modelos, textos, dados
 ```
 
-```
-minha-skill/├── SKILL.md      # obrigatório: instruções + metadados├── scripts/      # opcional: scripts Python, Bash ou Node├── examples/     # opcional: exemplos de entrada e saída└── resources/    # opcional: modelos, textos, dados
-```
-
 No início de cada conversa, o agente vê apenas a lista de skills instaladas, com o nome e a descrição de cada uma. Quando o seu pedido combina com alguma descrição, ele abre o `SKILL.md` completo e segue as instruções.
 
 Essa ordem explica um detalhe do Passo 6. Uma conversa que já estava aberta montou a lista antes da instalação e, por isso, não sabe que a skill nova existe.![Fluxo de como o agente usa uma skill](https://hub.asimov.academy/wp-content/uploads/2026/10/como-agente-usa-skill.png)

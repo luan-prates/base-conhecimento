@@ -38,25 +38,13 @@ Depois, abra o terminal dentro da pasta do seu projeto e inicialize o Git na pas
 git init
 ```
 
-```
-git init
-```
-
 Em seguida, adicione os arquivos do projeto:
 
 ```
 git add .
 ```
 
-```
-git add .
-```
-
 Agora, crie um commit com uma descrição simples:
-
-```
-git commit -m "primeiro commit"
-```
 
 ```
 git commit -m "primeiro commit"
@@ -71,19 +59,11 @@ Depois, conecte sua pasta local ao repositório criado no GitHub:
 git remote add origin [LINK_DO_SEU_REPOSITORIO]
 ```
 
-```
-# Substitua `LINK_DO_SEU_REPOSITORIO` pelo link gerado pelo GitHub. Esse link geralmente termina com .git:git remote add origin [LINK_DO_SEU_REPOSITORIO]
-```
-
 Por fim, envie os arquivos para o GitHub:
 
 ```
 git branch -M main
 git push -u origin main
-```
-
-```
-git branch -M maingit push -u origin main
 ```
 
 Com os arquivos no GitHub, o projeto estará pronto para ser conectado ao Render e seguir para a etapa de deploy.
@@ -108,10 +88,6 @@ Preencha os campos principais:
 ```
 OPENAI_API_KEY sua_chave_aqui
 PORT 10000
-```
-
-```
-OPENAI_API_KEY sua_chave_aquiPORT 10000
 ```
 
 No código `exemplo2.py`, garanta que o servidor esteja configurado assim:
@@ -141,10 +117,6 @@ Agora, crie um novo Web Service para o frontend e preencha:
 PORT=8501
 ```
 
-```
-PORT=8501
-```
-
 No código `exemplo4.py`, garanta que a seguinte linha do código esteja configurada assim:
 
 ```
@@ -153,10 +125,6 @@ ENDPOINT = f"http://localhost:7777/agents/{AGENT_ID}/runs"
 
 # Agora deve ser o seu link do Render, assim:
 ENDPOINT = f"https://seu-projeto.onrender.com/agents/{AGENT_ID}/runs"
-```
-
-```
-# O que antes era:ENDPOINT = f"http://localhost:7777/agents/{AGENT_ID}/runs"# Agora deve ser o seu link do Render, assim:ENDPOINT = f"https://seu-projeto.onrender.com/agents/{AGENT_ID}/runs"
 ```
 
 Se fizer essa alteração, faça um novo commit para atualizar a branch no GitHub. Isso é necessário para que o Render consiga expor corretamente a aplicação.
