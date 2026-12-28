@@ -1,0 +1,598 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.400
+Bem-vindos, e o objetivo dessa aula vai ser explorar um pouco mais o FastAPI.
+
+2
+00:00:06.400 --> 00:00:13.000
+A gente vai utilizar o método POST agora, o método que a gente não utilizou na aula anterior,
+
+3
+00:00:13.000 --> 00:00:15.400
+e também vamos explorar um pouco mais o Pydentic.
+
+4
+00:00:15.400 --> 00:00:25.799
+Com essa aula, a gente vai ter todo o ferramental para conseguir implementar e criar uma API do nosso agente de AGI.
+
+5
+00:00:25.799 --> 00:00:33.599
+Então, lembrando aqui o que a gente fez na última aula, nós criamos duas rotas, perfeito?
+
+6
+00:00:33.599 --> 00:00:44.400
+A rota padrão, a rota root, e uma outra rota onde a gente dava hello e passava uma variável como uma variável name.
+
+7
+00:00:44.400 --> 00:00:48.799
+Nessa aula, vamos criar aqui um arquivo chamado exemplo2.
+
+8
+00:00:48.799 --> 00:01:01.799
+E aí, vamos já pensar, quando a gente vai criar o nosso projeto, vamos pensar no que a gente quer fazer
+
+9
+00:01:01.799 --> 00:01:11.400
+e ir desenhando a estrutura antes mesmo de sair fazendo o código, para a gente ter a lógica e saber cada etapa que a gente vai atuar no nosso código.
+
+10
+00:01:11.400 --> 00:01:19.400
+Então, para esse exemplo2, vamos definir um objetivo, porque uma API por uma API não serve para nada,
+
+11
+00:01:19.400 --> 00:01:25.000
+a não ser que exista uma finalidade para que aquela API seja consumida.
+
+12
+00:01:25.000 --> 00:01:34.599
+Então, para dar um pouco mais de significado aqui para essa nossa aula, vamos criar aqui um exemplo bem genérico
+
+13
+00:01:34.599 --> 00:01:39.000
+de como seria uma conta corrente de um banco.
+
+14
+00:01:39.000 --> 00:01:52.000
+Então, o nosso projeto aqui, ele vai ser uma conta corrente bancária.
+
+15
+00:01:58.000 --> 00:02:02.000
+Perfeito, ele já escreveu previamente.
+
+16
+00:02:02.000 --> 00:02:08.000
+E o que a gente vai precisar, o que a gente quer implementar nessa conta corrente?
+
+17
+00:02:08.000 --> 00:02:20.000
+Eu quero gerenciar saques e depósitos de clientes, perfeito.
+
+18
+00:02:20.000 --> 00:02:34.000
+Eu quero ter um saldo e acompanhar como o meu saldo evolui a partir de depósitos e retiradas da minha conta corrente.
+
+19
+00:02:34.000 --> 00:02:42.000
+Eu vou precisar, obviamente, adicionar clientes, ele já deu ali, adicionar clientes.
+
+20
+00:02:45.000 --> 00:02:53.000
+Eu vou precisar, para fazer a movimentação desses clientes, do saldo desses clientes,
+
+21
+00:02:53.000 --> 00:03:00.000
+eu vou precisar criar um endpoint, ele já entendeu.
+
+22
+00:03:00.000 --> 00:03:07.000
+Criar um endpoint para consultar saldos pode ser o primeiro.
+
+23
+00:03:07.000 --> 00:03:14.000
+Vamos criar um endpoint para realizar saques.
+
+24
+00:03:14.000 --> 00:03:31.000
+Vou criar um endpoint, aqui eu escrevi errado, endpoint para realizar depósitos.
+
+25
+00:03:31.000 --> 00:03:39.000
+Vamos até essa simplicidade de problema, nós só estamos dando um contexto aqui,
+
+26
+00:03:39.000 --> 00:03:43.000
+então a gente não precisa se aprofundar nesse problema que a gente está explorando.
+
+27
+00:03:43.000 --> 00:03:50.000
+É algo bem genérico para a gente utilizar as rotas do FastAPI e entender como elas funcionam,
+
+28
+00:03:50.000 --> 00:03:54.000
+inclusive a rota POST que agora a gente vai estar utilizando.
+
+29
+00:03:54.000 --> 00:04:06.000
+Essa daqui, então, é o nosso objetivo, é o porquê que a gente está fazendo.
+
+30
+00:04:06.000 --> 00:04:11.000
+Vou só fazer uma balaca aqui para delimitar.
+
+31
+00:04:11.000 --> 00:04:18.000
+E aqui, em adicionar clientes, a gente precisaria ter uma base de dados.
+
+32
+00:04:18.000 --> 00:04:25.000
+Afins de simplificação, vamos fazer que a nossa base de dados, ela vai ser um simples dicionário.
+
+33
+00:04:25.000 --> 00:04:32.000
+Então, base, bota aqui DB, que é de Database Clientes, e ele já entendeu.
+
+34
+00:04:32.000 --> 00:04:37.000
+Afins de simplificação também, já vamos adicionar aqui os nossos clientes.
+
+35
+00:04:37.000 --> 00:04:39.000
+João, Pedro e Maria, perfeito.
+
+36
+00:04:39.000 --> 00:04:44.000
+Temos três clientes no banco com a conta corrente com saldo zerado.
+
+37
+00:04:44.000 --> 00:04:47.000
+Então, eu criei nome e saldo, nome e saldo, nome e saldo.
+
+38
+00:04:47.000 --> 00:04:51.000
+E aí, como é que eu vou gerenciar os meus clientes aqui?
+
+39
+00:04:51.000 --> 00:05:06.000
+Eu vou criar uma classe para as movimentações, para que não aconteça erro.
+
+40
+00:05:06.000 --> 00:05:11.000
+Vou passar aqui Depósito, e aqui eu vou botar uma observação.
+
+41
+00:05:13.000 --> 00:05:15.000
+Usar para idêntico, perfeito.
+
+42
+00:05:15.000 --> 00:05:22.000
+Para não acontecer erro.
+
+43
+00:05:23.000 --> 00:05:27.000
+Aí vocês já vão entender o que eu quero falar com erros.
+
+44
+00:05:27.000 --> 00:05:31.000
+Vamos começar importando as bibliotecas que a gente vai utilizar.
+
+45
+00:05:31.000 --> 00:05:34.000
+Ele já deu uma base aqui do que a gente vai usar.
+
+46
+00:05:34.000 --> 00:05:40.000
+Então, como na outra aula utilizamos o FastAPI, vamos utilizar novamente o UVCore.
+
+47
+00:05:40.000 --> 00:05:51.000
+Também, agora, vamos importar o PIDENTIC, porque ela vai ser responsável por manter a estrutura e a validação dos nossos dados de entrada.
+
+48
+00:05:51.000 --> 00:05:55.000
+Logo mais, a gente vai ver aqui na prática como que ela atua.
+
+49
+00:05:55.000 --> 00:06:00.000
+Então, inicialmente, a gente já fez o que aqui?
+
+50
+00:06:00.000 --> 00:06:04.000
+Instanciou, instancia FastAPI.
+
+51
+00:06:04.000 --> 00:06:11.000
+Estamos adicionando aqui os clientes, já como se fosse a nossa base de dados.
+
+52
+00:06:11.000 --> 00:06:13.000
+Simula banco de dados.
+
+53
+00:06:13.000 --> 00:06:20.000
+E agora, ele já está dando aqui uma sugestão de como seria essa classe de movimentação.
+
+54
+00:06:20.000 --> 00:06:22.000
+Por que a classe de movimentação?
+
+55
+00:06:22.000 --> 00:06:27.000
+Porque a gente precisa que a estrutura seja, de certa forma, robusta.
+
+56
+00:06:27.000 --> 00:06:36.000
+Para que quando eu faça, por exemplo, um saque, o valor do saque seja um valor de um inteiro ou um float.
+
+57
+00:06:36.000 --> 00:06:41.000
+Eu não posso simplesmente colocar uma string e ficar fazendo essa conversão.
+
+58
+00:06:41.000 --> 00:06:50.000
+Então, justamente, o PIDENTIC faz esse controle para garantir que os dados que eu estou imputando nas minhas variáveis
+
+59
+00:06:50.000 --> 00:06:58.000
+eles correspondem ao formato, ao tipo que eu setei que deveria ser o tipo do dado.
+
+60
+00:06:58.000 --> 00:07:05.000
+Então, se eu seto que o dado deve ser do tipo float, ele só vai receber o dado do tipo float.
+
+61
+00:07:05.000 --> 00:07:09.000
+Então, aqui, vamos criar uma classe.
+
+62
+00:07:09.000 --> 00:07:13.000
+E aí, ele já deu a sugestão, movimentação pode ser.
+
+63
+00:07:13.000 --> 00:07:17.000
+E ele herda essa classe do PIDENTIC chamada BaseModel.
+
+64
+00:07:17.000 --> 00:07:25.000
+Então, ele está sugerindo que eu crie aqui, na base de movimentação, eu identifique quem é o cliente.
+
+65
+00:07:25.000 --> 00:07:26.000
+Opa!
+
+66
+00:07:27.000 --> 00:07:29.000
+O nome do cliente e o valor.
+
+67
+00:07:29.000 --> 00:07:32.000
+É exatamente isso que a gente precisa, eu vou aceitar a sugestão dele.
+
+68
+00:07:32.000 --> 00:07:36.000
+E aí, eu vou explicar para vocês o que está acontecendo aqui.
+
+69
+00:07:36.000 --> 00:07:46.000
+Para eu manipular a minha base de dados, eu vou precisar receber através dos endpoints e dos métodos da FastAPI
+
+70
+00:07:46.000 --> 00:07:48.000
+os valores.
+
+71
+00:07:48.000 --> 00:07:55.000
+E para que essa manipulação aconteça de forma organizada e seja válida, não gere erros,
+
+72
+00:07:55.000 --> 00:08:02.000
+eu já estou pré-determinando aqui que os dois campos que eu preciso para manipular a minha base de dados
+
+73
+00:08:02.000 --> 00:08:05.000
+é o cliente e um valor.
+
+74
+00:08:05.000 --> 00:08:10.000
+E isso vai ficar mais claro para vocês no futuro, quando a gente começar a criar as rotas.
+
+75
+00:08:10.000 --> 00:08:20.000
+Então, para que o cliente seja inputado, eu estou setando que ele deve ser no formato de string
+
+76
+00:08:20.000 --> 00:08:23.000
+e o valor deve ser no formato de float.
+
+77
+00:08:23.000 --> 00:08:24.000
+Perfeito.
+
+78
+00:08:24.000 --> 00:08:29.000
+Aí você vai questionar, mas o que é esse parâmetro gt?
+
+79
+00:08:29.000 --> 00:08:36.000
+E esse argumento gt igual a zero, ele está aqui porque ele está limitando os valores de entrada.
+
+80
+00:08:36.000 --> 00:08:42.000
+Eu quero que os valores que entrem na variável valor sejam maiores ou iguais a zero.
+
+81
+00:08:42.000 --> 00:08:45.000
+Eles não podem ser negativos.
+
+82
+00:08:45.000 --> 00:08:50.000
+Então, vocês vão ver isso na prática, porque isso vai ser importante.
+
+83
+00:08:50.000 --> 00:08:55.000
+Então, definida a minha classe movimentação, ela parece simples, mas vai ser super importante
+
+84
+00:08:55.000 --> 00:08:58.000
+para a gente manipular a nossa base de dados aqui.
+
+85
+00:08:58.000 --> 00:09:03.000
+Eu esqueci de colocar aqui que seria o nosso endpoint.
+
+86
+00:09:03.000 --> 00:09:09.000
+Não quero adicionar clientes, mas para ser o home.
+
+87
+00:09:09.000 --> 00:09:22.000
+E aí sim, aqui vamos adicionar a raiz, a mensagem conta bancária, conta bancária, conta corrente.
+
+88
+00:09:22.000 --> 00:09:26.000
+Vamos já fazer aqui um run.
+
+89
+00:09:26.000 --> 00:09:31.000
+Aqui ele esqueceu de colocar que precisamos passar como uma string.
+
+90
+00:09:31.000 --> 00:09:35.000
+Exemplo 2, porque é o nosso arquivo do exemplo 2.
+
+91
+00:09:35.000 --> 00:09:38.000
+O app está aqui dentro.
+
+92
+00:09:38.000 --> 00:09:39.000
+E reload true.
+
+93
+00:09:39.000 --> 00:09:43.000
+Vamos rodar aqui o nosso código.
+
+94
+00:09:43.000 --> 00:09:46.000
+Então, uv run.
+
+95
+00:09:46.000 --> 00:09:49.000
+Ele está na pasta aula 3.
+
+96
+00:09:49.000 --> 00:09:51.000
+Exemplo 2.
+
+97
+00:09:54.000 --> 00:10:00.000
+Ao consultar o endpoint, veja que a mensagem já está sendo exibida corretamente.
+
+98
+00:10:00.000 --> 00:10:07.520
+E se você olhar o nosso swagger, ele só tem a pagina inicial, que retorna a conta bancária e a conta corrente.
+
+99
+00:10:07.520 --> 00:10:16.000
+Está então funcionando ok. O que a gente vai precisar agora? Vamos criar um endpoint para consultar o saldo.
+
+100
+00:10:16.000 --> 00:10:24.959
+Se eu quero saber o saldo, eu vou criar uma rota para o saldo e eu não quero o método GET, por que?
+
+101
+00:10:24.959 --> 00:10:31.959
+Se eu tivesse que escolher o método GET, eu teria que expor o nome do cliente no próprio endpoint, e eu não quero isso.
+
+102
+00:10:31.959 --> 00:10:42.959
+Eu quero fazer com que a minha rota tenha o método HTTP POST, esse vai ser o endpoint, saldo.
+
+103
+00:10:42.959 --> 00:10:58.959
+E aqui, no saldo, eu vou solicitar uma variável chamada cliente, e aqui, veja que ele já sugeriu, a mensagem vai ser
+
+104
+00:10:58.959 --> 00:11:06.959
+saldo do cliente é, ele faz a consulta no nosso dicionário com a variável do cliente.
+
+105
+00:11:06.959 --> 00:11:24.959
+Vamos ver se está funcionando, veja que o método POST está criado, ele já solicita, falando que é obrigatório que eu tenha uma variável de entrada,
+
+106
+00:11:24.959 --> 00:11:35.959
+então eu preciso ditar quem é o cliente, eu posso ditar que o cliente é o João, executar a minha requisição e veja que o saldo do cliente João
+
+107
+00:11:35.959 --> 00:11:48.959
+é zero, se eu digitar o João Paulo dessa forma, veja que acabou de retornar um status, o código 500, dizendo que deu um erro interno no servidor,
+
+108
+00:11:48.959 --> 00:12:04.959
+e se a gente alterar a nossa base de dados, falar que o saldo do João agora é 500, e eu executar, veja que o saldo do cliente João é 500,
+
+109
+00:12:04.959 --> 00:12:13.960
+óbvio, porque eu mudei aqui na mão, eu já entendi como eu faço para criar consultas na minha base de dados, qual que era a outra pessoa?
+
+110
+00:12:13.960 --> 00:12:30.960
+Era a Maria, o saldo da cliente Maria também é zero, e como que eu faço se os meus clientes começassem a utilizar e os caixas, os terminais começassem a enviar
+
+111
+00:12:31.960 --> 00:12:44.960
+mensagens para a minha API, então é aí que entra as próximas etapas aqui que seria, vamos registrar um saque, usando o método post também,
+
+112
+00:12:44.960 --> 00:12:57.960
+vamos ver o que ele está dando como, o que ele está retornando como dica, ele está certo, eu vou explicar aqui o porquê, porque ele botou isso como parâmetro de entrada,
+
+113
+00:12:57.960 --> 00:13:12.960
+e aí agora indo para o nosso próximo endpoint, vamos criar um post também, porque a gente vai modificar a nossa base, vamos utilizar o endpoint chamado saque,
+
+114
+00:13:12.960 --> 00:13:23.960
+e aí aqui vamos definir uma função chamada saque, quem que a gente vai passar de argumento aqui para a nossa função?
+
+115
+00:13:23.960 --> 00:13:33.960
+Lembra que aqui, quando a gente quer consultar o saldo, definimos cliente como argumento, passando string, mas nós já definimos a nossa classe movimentação,
+
+116
+00:13:33.960 --> 00:13:47.960
+utilizando o pydentic, com os tipos aqui bem definidos, ou seja, ao invés de passar novamente aqui cliente valor, eu posso simplesmente passar movimentação,
+
+117
+00:13:47.960 --> 00:14:00.960
+e aí a classe já é herdada aqui, e eu consigo fazer modificações na minha base, então aqui db clientes, que é a minha base de dados,
+
+118
+00:14:00.960 --> 00:14:13.960
+aí eu vou pegar aqui da minha movimentação cliente, eu vou extrair um valor do meu movimentação valor, então eu preciso receber dois argumentos aqui,
+
+119
+00:14:13.960 --> 00:14:19.959
+que é cliente valor, e eu vou pegar o cliente da minha base de dados e vou extrair o valor da conta corrente dele,
+
+120
+00:14:19.959 --> 00:14:30.959
+então agora entenda que é importante ter essa variável aqui limitando os valores para eu não digitar um valor negativo,
+
+121
+00:14:30.959 --> 00:14:40.959
+porque se eu digito, eu passo um post aqui passando minha variável valor negativa, eu iria estar adicionando dinheiro ao invés de fazer um saque,
+
+122
+00:14:40.959 --> 00:14:53.959
+então, justificando o porquê daquele gt igual a zero, e aqui vamos retornar, ele está indicando aqui que o saque do cliente, vai em movimentação cliente,
+
+123
+00:14:53.959 --> 00:15:04.959
+é db movimentação cliente, então ele vai passar o nome do cliente e vai passar qual é o saldo do cliente, porque ele está consultando o nome do cliente no dicionário,
+
+124
+00:15:04.959 --> 00:15:19.959
+então vamos verificar se esse endpoint foi adicionado, vamos atualizar, veja que agora temos um endpoint saque, e se nós tentarmos aqui fazer um saque,
+
+125
+00:15:19.959 --> 00:15:39.959
+vamos passar o cliente João e o valor 10 reais, cliente João fez um saque de 10 reais e agora o saldo do João seria menos 10,
+
+126
+00:15:39.959 --> 00:15:49.959
+podemos consultar o saldo do João, fazendo uma pesquisa aqui, se ele foi modificado, veja que aqui ele já retornou que o saldo do João é menos 10,
+
+127
+00:15:49.959 --> 00:15:58.959
+agora vamos para a última que seria fazer um depósito, então para fazer um depósito, ele já está sugerindo aqui, vamos utilizar o método post,
+
+128
+00:15:58.959 --> 00:16:10.959
+com o endpoint sendo o depósito, aí a função depósito recebe a movimentação, porque eu preciso do nome do cliente e do valor que a movimentação está acontecendo,
+
+129
+00:16:10.959 --> 00:16:21.959
+ele faz a modificação na minha base de dados aqui, encontrando o saldo para o cliente que eu estou buscando, adicionando o valor, fazendo uma soma aqui,
+
+130
+00:16:21.959 --> 00:16:31.959
+e ele retorna o depósito no nome do cliente, qual é o valor remanescente aqui que ficou, e aí para deixar mais informativo, eu acho que está ruim dessa forma,
+
+131
+00:16:31.959 --> 00:16:45.959
+eu vou fazer o seguinte, na mensagem, eu vou retornar um dicionário, exatamente isso que eu estava pensando, mais ou menos isso,
+
+132
+00:16:45.959 --> 00:17:07.959
+então eu quero saber quem foi o cliente, vamos ver cliente, saldo, e aqui eu vou criar mais um que seria o valor, movimentação,
+
+133
+00:17:07.959 --> 00:17:24.959
+eu vou deixar um negativo para saber que foi um saque, e aqui eu vou fazer o mesmo,
+
+134
+00:17:24.959 --> 00:17:42.959
+o cliente, o valor da movimentação e o saldo, perfeito, vamos atualizar a nossa página, veja que agora temos página inicial, saldo, saque e depósito,
+
+135
+00:17:42.959 --> 00:17:57.959
+vamos consultar aqui o saldo do João, saldo é zero, óbvio, porque eu atualizei e aquela minha base de dados, ela é uma base que atualiza cada vez que eu dou um reset na minha página,
+
+136
+00:17:57.959 --> 00:18:06.959
+para a gente manter os valores lá, a gente teria que salvar ela, fazer uma persistência, a gente deveria salvar em uma base de dados,
+
+137
+00:18:06.959 --> 00:18:21.959
+eu estou fazendo isso a fim de exemplo, mas isso não é o correto a se usar, inicialmente o saldo de todo mundo está zerado, o João, o Pedro, vamos ver que também está zerado,
+
+138
+00:18:21.959 --> 00:18:35.960
+está todo mundo zerado, antes de deixar o pessoal no negativo, eu vou fazer um depósito, eu quero fazer um depósito na conta do João, no valor de 100,
+
+139
+00:18:36.960 --> 00:18:55.960
+veja que a resposta foi código 200, dizendo que o cliente João, uma movimentação no valor de 100 e o saldo atual é 100, agora eu quero fazer uma movimentação no Pedro,
+
+140
+00:18:56.960 --> 00:19:16.960
+que eu vou adicionar 5 mil, ele falou que o cliente Pedro recebeu uma movimentação de 5 mil, fiz dois depósitos e agora eu vou consultar o Pedro, veja que o saldo do Pedro já está atualizado 5 mil,
+
+141
+00:19:17.960 --> 00:19:44.960
+e se eu fizer um saque, o Pedro, eu quero fazer um saque de 450 reais, e aí o que ele falou que o Pedro acabou de movimentar menos 450 e o saldo dele agora não é mais 5 mil, é 4550,
+
+142
+00:19:44.960 --> 00:19:59.960
+então está funcionando perfeitamente, todos os nossos métodos aqui, post que nós criamos nessa aula, eles funcionam e estão fazendo modificações na nossa base.
+
+143
+00:20:00.000 --> 00:20:26.000
+A Asimov Academy é uma base de dados de bensirinha. Então veja que com 50 linhas de código aqui, nós temos um princípio de API que já tem uma documentação, você já consegue facilmente aqui entender, é muito fácil entender como que esses métodos funcionam, como que é retornado a mensagem.
+
+144
+00:20:26.000 --> 00:20:40.000
+Então essa junção de FastAPI e Pydent que já constrói algo que tem uma robustez por si só, pela natureza que essas bibliotecas foram criadas e o objetivo delas.
+
+145
+00:20:40.000 --> 00:20:56.000
+Então para vocês terem uma ideia, quando eu criei a classe e eu falei para vocês que ele tinha essa variável aqui, esse argumento chamado GT que seria maior que, e aí está igual a zero, esse maior que ele vai aparecer aqui.
+
+146
+00:20:56.000 --> 00:21:12.000
+Então veja que já está aqui a nossa descrição, porque colocamos a descrição, nome do cliente e temos aqui o valor da movimentação já entendendo que ele tem que ser maior que zero.
+
+147
+00:21:12.000 --> 00:21:28.000
+A facilidade, você tem que ter noção que para você fazer isso lá no Flask, você gastaria um tempo absurdo para ficar codando e documentando isso e aqui já é feito de forma simples e fácil.
+
+148
+00:21:28.000 --> 00:21:43.000
+Então na próxima aula nós vamos utilizar um exemplo do Agno para criar uma API para que esse agente responda através dos endpoints que a gente vai criar usando o FastAPI.
+
+149
+00:21:43.000 --> 00:21:45.000
+Eu espero vocês na próxima aula.
+

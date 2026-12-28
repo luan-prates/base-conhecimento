@@ -76,3 +76,7 @@ Mais 41 aulas: use a busca.
 ## Full Cycle 3.0 — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

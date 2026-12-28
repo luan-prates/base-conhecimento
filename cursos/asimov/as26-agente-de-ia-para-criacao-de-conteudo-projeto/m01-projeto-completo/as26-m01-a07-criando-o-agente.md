@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Engenheiro de Agentes de IA"
+disciplina: "Agente de IA para criação de conteúdo (projeto)"
+modulo: "Projeto Completo"
+aula: 7
+titulo: "Criando o Agente"
+duracao: "06:09"
+status: transcrita
+conteudo_id: 66446
+video_id: "7c60bb80-fd0a-4994-b3e6-a05abfe5eaa0"
+temas: []
+---
+
+# Criando o Agente
+
+[Engenheiro de Agentes de IA](../../00-engenheiro-de-agentes-de-ia.md) › [Agente de IA para criação de conteúdo (projeto)](../as26-agente-de-ia-para-criacao-de-conteudo-projeto.md) › [Projeto Completo](as26-m01-projeto-completo.md)
+
+← [Criando o Transcripter](../m01-projeto-completo/as26-m01-a06-criando-o-transcripter.md) · [O cérebro do modelo – desenvolvendo o prompt](../m01-projeto-completo/as26-m01-a08-o-cerebro-do-modelo-desenvolvendo-o-prompt.md) →
+
+Material: <https://drive.google.com/file/d/1sQr6iD25qTUHfh0blGHtFx6yI2lWivi-/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Beleza, agora a gente pode começar a construir o nosso agente e, infelizmente, eu percebi que essas IAs não são muito boas a usar Lankchain, CrewAI e o Agno, porque essas bibliotecas trocam alguns processos de tempos em tempos e elas começam a alucinar e gerar código que às vezes não fez muito sentido. Quando a gente está falando de projetos como esse, que usam o FFmpeg, que são coisas mais comuns, vamos dizer assim, que já estão aí há mais tempo, elas conseguem se virar super bem, mas para esses agentes, para esses frameworks de IAs mais novos, eles não foram treinados com base suficiente ou exemplos de projetos suficientes quanto a isso. Então, eu vou passar só um comecinho do projeto aqui na mão, que é bem o que a gente já fez ao longo do treinamento de Agno, que eu vou criar aqui o nosso agent.py.
+
+**[00:45]** E eu vou começar com esse snippet aqui, vocês podem até parar e copiar o código aqui, mas basicamente isso aqui é o que a gente estava fazendo várias vezes lá no curso de Agno ao longo do tempo, que é importar aqui agno.agentsimportagent, classe agent, aqui eu vou importar o modelo da OpenAI, então agno.models.openai, a gente poderia trocar aqui por Gemini, por Cloud, puxar outros modelos, caso vocês queiram. Se quiserem rodar modelos locais, a gente troca por Olhama, e aqui seria OlhamaChat, e aqui eu vou pegar uma ferramenta que também a gente já utilizou, que é o Tavli, então eu vou até relembrar vocês do Tavli, aqui a gente vem na documentação do Agno, vem em Tools, e eu vou em Toolkits, a gente vai pegar esta ferramenta aqui, que é uma ferramenta que permite que o agente pesquise na web, e pesquise bem na web, ele consiga fazer várias buscas e é uma espécie de SaaS, que permite que a gente dê informações para os nossos agentes, conecte-se o seu agente à web, a gente já falou sobre ele antes, vocês tem que ter uma chave de acesso, mas ela é gratuita, então até para poder utilizar esse projeto, a gente vai ter que atualizar a nossa chave de acesso ali, então para poder usar o Tavli, a gente tem que vir aqui no nosso .env e colocar também a chave de acesso do Tavli, e esse aqui seria um agente básico, que usa o modelo da OpenAI, se chama Copywriter, ele permite adicionar o histórico de conversas ao, de prompts aqui, a conversa, então ele tem uma memória dentro da própria sessão, eu vou aumentar isso aqui para 10, 13 é muito pouco nesse caso, vou passar por enquanto aqui, a gente tem para começar o Tavli, depois a gente vai passar outras, vou mostrar os Tools Calls, vou tirar a Description tá, e aqui nós vamos fazer uma coisa um pouco diferente, eu vou vir na nossa pasta aqui, eu vou criar uma pasta chamada Tools, e uma pasta chamada Prompts, no Tools, a gente vai colocar as ferramentas que permite que o modelo leia esse arquivo aqui, e outra ferramenta que vocês queiram
+
+**[02:38]** usar no futuro, e nos Prompts, a gente vai desenvolver toda a lógica de funcionamento dele, e bom, vou ter muito para falar sobre os Prompts, porque é onde de fato está a inteligência dele, é nos Prompts que determina se vocês vão conseguir construir um bom agente ou um agente ruim tá, praticamente o sucesso ou o insucesso do teu agente, depende de um bom Prompt aqui, então vou deixar uma aula a parte, para mostrar tudo que eu já testei, todas as lições que eu aprendi ao longo desses últimos, talvez até meses, desenvolvendo esse projeto aqui, eu vou começar chamando aqui de Copywriter, .md tá, então por enquanto não tem nada aqui dentro, mas eu vou carregar esse Copywriter.md, vou colocar aqui um Open tá, ele até já sugeriu para mim aqui no próprio Cursor, colocar Instructions.md, no caso não é isso, é Prompts barra Copywriter.md, opa, .read, vai carregar esse arquivo aqui e jogar para dentro das minhas instruções, tem mais uma coisinha que se a gente precisa, a gente precisa adicionar Storage, para poder lembrar as seções, então a gente vai vir aqui em cima, vai instanciar também, from agno.storage.sqlite, import sqlite storage, e eu venho aqui no meu agente, passo Storage, vai ser igual ao sqlite, vou passar um TableName igual a AgentSessions, e o meu db.file, vamos colocar aqui um temp.storage.md, deixa eu ver se falta mais alguma coisa, a princípio é isso, para a gente começar a testar esse agente, eu vou usar o agno.playground, então para isso eu venho aqui, também da aula do agno.playground, vou importar from agno.playground, import playground e serve playground app, e aqui embaixo até o curso eu já dei uma sugestão para a gente certinha, playground igual a playground agents, tá quase certo, falta um
+
+**[04:22]** detalhezinho só, talvez funcione, vamos ver se funciona, mas a princípio é isso, vamos rodar esse projeto aqui, eu vou usar um uvrun agents.py, não sei se é isso que ele não gostou, ah, faltou uma vírgula aqui, no finalzinho, aqui tá mandando revisar o próximo arquivo, eu vou ignorar esse readme dele aqui, vamos rodar, ele disse que não tem OpenAI instalado, então uvadd OpenAI, talvez falte outras coisas, faltou o TavliPython, SQLAlchemy, todo o novo projeto tem que colocar tudo separadinho, porque a gente tá mantendo ambientes virtuais separados, né, FastAPI, e aqui eu também já sei que vai faltar o uvcorn, e agora disse que a porta já tá em uso, talvez eu esteja hospedando algum agente no meu computador aqui, vamos testar, vamos de novo, eu tinha um agente rodando em paralelo ali, eu não consegui entender o que que é, depois eu dou uma olhadinha, mas a gente pode trocar a porta aqui, passando o parâmetro porta, vamos passar a porta 8000, agora tá rodando na 8000, vai funcionar certinho, para poder ler outra porta, a gente vai, bom, ele já até fez para mim um printinho, fail to fetch agents, vamos ver o erro que ele deu, beleza, tá aqui o nosso agente já, consigo checar a ferramentinha que ele tem, vou dar um oi para ele, mas claro, por enquanto ele não tem nada, é só o agente básico que a gente já fez ao longo das últimas aulas, na próxima aula eu vou começar a montar com vocês o prompt, e vou mostrar como que a gente pode fazer para ele usar bem essa ferramenta aqui de busca, o TavliSearch, de maneira adequada para montar conteúdo, e como que ele pode pegar toda essa transcrição de áudio aqui, e absorver essa
+
+**[06:06]** estrutura de como os criadores de conteúdo montam os seus vídeos.
+
+---
+
+← [Criando o Transcripter](../m01-projeto-completo/as26-m01-a06-criando-o-transcripter.md) · [O cérebro do modelo – desenvolvendo o prompt](../m01-projeto-completo/as26-m01-a08-o-cerebro-do-modelo-desenvolvendo-o-prompt.md) →

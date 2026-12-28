@@ -1,0 +1,874 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+Nessa aula, nós vamos sair daquele agente único
+
+2
+00:00:03.620 --> 00:00:07.900
+e começar a utilizar uma arquitetura de multiagents.
+
+3
+00:00:07.920 --> 00:00:11.420
+E nesse caso, nós vamos utilizar o Workflow.
+
+4
+00:00:11.440 --> 00:00:15.340
+E caso você tenha alguma dúvida sobre o que é o Workflow e como funciona,
+
+5
+00:00:15.360 --> 00:00:18.420
+eu peço que você revise a última aula do módulo 2,
+
+6
+00:00:18.440 --> 00:00:20.260
+onde eu falo sobre o Workflow.
+
+7
+00:00:20.280 --> 00:00:22.879
+E nessa aula, a arquitetura do Workflow
+
+8
+00:00:22.900 --> 00:00:27.040
+vai funcionar muito semelhante a esse fluxo
+
+9
+00:00:27.059 --> 00:00:29.280
+que a gente desenhou lá na segunda aula,
+
+10
+00:00:29.299 --> 00:00:32.580
+onde eu tenho quatro etapas com objetivos
+
+11
+00:00:32.599 --> 00:00:34.540
+e ferramentas a serem utilizadas.
+
+12
+00:00:34.560 --> 00:00:37.959
+E a gente vai fazer esse diagrama aqui, virar um Workflow,
+
+13
+00:00:37.980 --> 00:00:42.200
+substituindo cada etapa por um agente especializado
+
+14
+00:00:42.220 --> 00:00:45.880
+e que vai seguir exatamente esse fluxo aqui do diagrama,
+
+15
+00:00:45.900 --> 00:00:49.939
+em que o primeiro agente vai receber a headline da notícia,
+
+16
+00:00:49.959 --> 00:00:51.500
+vai fazer a pesquisa da notícia,
+
+17
+00:00:51.520 --> 00:00:54.939
+o segundo agente vai receber as informações do primeiro,
+
+18
+00:00:54.959 --> 00:00:58.700
+vai cumprir com o objetivo, vai utilizar as ferramentas necessárias
+
+19
+00:00:58.700 --> 00:01:01.939
+e assim por diante até chegar no arquivo final.
+
+20
+00:01:01.959 --> 00:01:04.300
+E aí nesse código, assim como nos outros,
+
+21
+00:01:04.320 --> 00:01:08.320
+eu deixei bastante comentários aqui para vocês se guiarem,
+
+22
+00:01:08.339 --> 00:01:12.279
+e os imports são basicamente os mesmos do N1,
+
+23
+00:01:12.300 --> 00:01:15.620
+com a diferença que para o N2 eu vou estar utilizando o Workflow.
+
+24
+00:01:15.639 --> 00:01:18.919
+Para o item 2, nas configurações das ferramentas,
+
+25
+00:01:18.940 --> 00:01:22.120
+eu vou manter exatamente como estavam nos outros códigos,
+
+26
+00:01:22.139 --> 00:01:24.680
+a diferença é que eu vou botar aqui agora na pasta N2,
+
+27
+00:01:24.699 --> 00:01:25.760
+vai ser meu output.
+
+28
+00:01:25.779 --> 00:01:27.019
+E aí para as skills,
+
+29
+00:01:27.019 --> 00:01:29.620
+eu estou só deslocando aonde eu passo a classe,
+
+30
+00:01:29.639 --> 00:01:31.459
+se você lembrar no código anterior,
+
+31
+00:01:31.480 --> 00:01:35.220
+essa classe eu passava diretamente aqui no agente.
+
+32
+00:01:35.239 --> 00:01:37.639
+Então como nós vamos construir quatro agentes,
+
+33
+00:01:37.660 --> 00:01:40.739
+eu quero simplificar e deixar uma única variável
+
+34
+00:01:40.760 --> 00:01:44.820
+para que eu não precise chamar essa classe em todos os meus agentes.
+
+35
+00:01:44.839 --> 00:01:48.680
+Então eu estou separando aqui em uma variável o SharedSkills,
+
+36
+00:01:48.699 --> 00:01:52.220
+onde seriam as habilidades compartilhadas com todos.
+
+37
+00:01:52.239 --> 00:01:55.339
+Todos os agentes vão compartilhar as mesmas skills,
+
+38
+00:01:55.379 --> 00:01:58.940
+com a diferença que cada agente vai utilizar a sua própria skill.
+
+39
+00:01:58.959 --> 00:02:02.400
+No item 3, nós vamos começar criando os nossos agentes,
+
+40
+00:02:02.419 --> 00:02:04.680
+e precisamos de quatro agentes diferentes,
+
+41
+00:02:04.699 --> 00:02:08.000
+porque eu quero que cada etapa seja realizada
+
+42
+00:02:08.020 --> 00:02:10.720
+por um agente específico, um agente especializado.
+
+43
+00:02:10.740 --> 00:02:14.320
+E para a etapa 1, eu vou utilizar um agente pesquisador,
+
+44
+00:02:14.339 --> 00:02:18.119
+vou passar o modelo, vou passar o diretório e as skills
+
+45
+00:02:18.139 --> 00:02:19.679
+que o meu agente pode utilizar.
+
+46
+00:02:19.699 --> 00:02:23.539
+Nas instruções, eu estou reforçando o que esse agente precisa fazer
+
+47
+00:02:23.539 --> 00:02:26.520
+e estou passando qual é a skill que eu quero que ele utilize.
+
+48
+00:02:26.539 --> 00:02:28.020
+Na parte de ferramentas,
+
+49
+00:02:28.039 --> 00:02:31.779
+ele vai precisar da WebSearchTools e do FileTools,
+
+50
+00:02:31.800 --> 00:02:34.600
+tanto para pesquisar na internet quanto para salvar,
+
+51
+00:02:34.619 --> 00:02:37.679
+porque eu estou pedindo para ele que o output seja salvo em um arquivo.
+
+52
+00:02:37.699 --> 00:02:41.679
+Estou adicionando data, estou adicionando o tempo no contexto
+
+53
+00:02:41.699 --> 00:02:43.919
+e estou pedindo com formatação Markdown.
+
+54
+00:02:43.940 --> 00:02:47.000
+O agente da etapa 2, a lógica é a mesma,
+
+55
+00:02:47.020 --> 00:02:50.199
+a única coisa que eu estou mudando aqui é a skill
+
+56
+00:02:50.220 --> 00:02:51.860
+que eu estou pedindo para que ele utilize.
+
+57
+00:02:51.880 --> 00:02:54.119
+As ferramentas são as mesmas.
+
+58
+00:02:54.139 --> 00:02:56.539
+Para a etapa 3, a mesma coisa,
+
+59
+00:02:56.559 --> 00:02:59.339
+mudo qual é a skill que eu quero que ele utilize.
+
+60
+00:02:59.360 --> 00:03:00.919
+E por fim, na etapa 4,
+
+61
+00:03:00.940 --> 00:03:03.839
+eu estou passando a skill que eu quero que ele utilize
+
+62
+00:03:03.860 --> 00:03:07.020
+e no argumento Tools, eu estou inserindo só o FileTools,
+
+63
+00:03:07.039 --> 00:03:10.179
+eu não preciso que o agente redator pesquise na internet,
+
+64
+00:03:10.199 --> 00:03:14.259
+porque eu quero que ele utilize apenas as informações da última etapa.
+
+65
+00:03:14.279 --> 00:03:17.240
+Então, se vocês forem revisar os nossos agentes,
+
+66
+00:03:17.259 --> 00:03:20.419
+vocês vão ver que eles vão cumprir com esse diagrama.
+
+67
+00:03:20.419 --> 00:03:24.139
+O objetivo e qual é a ferramenta que cada agente está utilizando.
+
+68
+00:03:24.160 --> 00:03:26.860
+E agora, utilizando a classe do Workflow,
+
+69
+00:03:26.880 --> 00:03:31.839
+eu vou organizar qual é a ordem que eu quero que os meus agentes sejam executados.
+
+70
+00:03:31.860 --> 00:03:35.539
+E recordando da aula de multiagents do módulo 2 do curso do Agno,
+
+71
+00:03:35.559 --> 00:03:38.380
+eu mostrei diversas possibilidades de arquitetura.
+
+72
+00:03:38.399 --> 00:03:39.940
+Você pode ter uma arquitetura linear,
+
+73
+00:03:39.960 --> 00:03:42.320
+você pode ter uma mista que começa linear,
+
+74
+00:03:42.339 --> 00:03:46.380
+ela pode abrir em agentes que executam tarefas paralelamente
+
+75
+00:03:46.399 --> 00:03:48.940
+e depois concentram em um único agente.
+
+76
+00:03:48.960 --> 00:03:53.580
+E agora, no item 4, é onde eu vou utilizar a classe do Workflow
+
+77
+00:03:53.619 --> 00:03:57.940
+para organizar o fluxo de execução dos meus agentes.
+
+78
+00:03:57.960 --> 00:04:00.020
+E o fluxo de execução é,
+
+79
+00:04:00.039 --> 00:04:03.520
+além da ordem que eu quero que os meus agentes sejam executados,
+
+80
+00:04:03.539 --> 00:04:05.160
+eu tenho diferentes arquiteturas.
+
+81
+00:04:05.179 --> 00:04:08.580
+Isso a gente viu na aula de multiagents do módulo 2,
+
+82
+00:04:08.600 --> 00:04:10.479
+mas se você ficar com dúvida,
+
+83
+00:04:10.500 --> 00:04:14.440
+na documentação do Agno, você pode procurar por padrões de Workflows,
+
+84
+00:04:14.460 --> 00:04:17.440
+e aqui vai estar descrito os principais padrões.
+
+85
+00:04:17.459 --> 00:04:21.220
+Nós vamos utilizar a execução sequencial ou linear,
+
+86
+00:04:21.239 --> 00:04:24.179
+mas também tem possibilidades, em outros casos,
+
+87
+00:04:24.200 --> 00:04:26.779
+de utilizar paralelização de agentes,
+
+88
+00:04:26.799 --> 00:04:30.980
+de você gerar condicionais para continuar o fluxo.
+
+89
+00:04:31.000 --> 00:04:33.579
+Tem diversos padrões que podem ser utilizados,
+
+90
+00:04:33.600 --> 00:04:36.339
+mas para o nosso cenário, para o nosso caso,
+
+91
+00:04:36.359 --> 00:04:38.899
+nós vamos utilizar essa forma linear,
+
+92
+00:04:38.920 --> 00:04:41.880
+esse padrão sequencial de execução.
+
+93
+00:04:41.899 --> 00:04:44.859
+E para criar o nosso Workflow é extremamente fácil,
+
+94
+00:04:44.859 --> 00:04:47.220
+uma vez que eu chamo a classe do Workflow,
+
+95
+00:04:47.239 --> 00:04:48.859
+eu dou um nome para esse Workflow,
+
+96
+00:04:48.880 --> 00:04:50.779
+passo uma pequena descrição,
+
+97
+00:04:50.799 --> 00:04:55.160
+essa descrição não precisa ser extremamente detalhada ou complexa,
+
+98
+00:04:55.179 --> 00:04:59.260
+uma vez que os prompts já estão embutidos nos agentes,
+
+99
+00:04:59.279 --> 00:05:02.459
+e eu só quero organizar a sequência de execução.
+
+100
+00:05:02.480 --> 00:05:04.640
+E o próximo argumento é o steps,
+
+101
+00:05:04.660 --> 00:05:07.200
+ele vai receber em formato de lista
+
+102
+00:05:07.220 --> 00:05:10.299
+exatamente a ordem que eu quero que cada agente seja executado.
+
+103
+00:05:10.320 --> 00:05:12.200
+O primeiro vai ser o agente pesquisador,
+
+104
+00:05:12.220 --> 00:05:14.359
+que está contido nessa variável pesquisador.
+
+105
+00:05:14.380 --> 00:05:16.380
+O segundo é o agente apurador,
+
+106
+00:05:16.399 --> 00:05:18.799
+que também está na minha variável apurador,
+
+107
+00:05:18.820 --> 00:05:20.040
+e assim por diante.
+
+108
+00:05:20.059 --> 00:05:21.579
+E para a execução desse código,
+
+109
+00:05:21.600 --> 00:05:23.839
+eu vou utilizar a mesma notícia
+
+110
+00:05:23.859 --> 00:05:26.559
+que nós estávamos utilizando nas últimas aulas.
+
+111
+00:05:33.579 --> 00:05:34.859
+Vou abrir o terminal,
+
+112
+00:05:35.260 --> 00:05:38.760
+ouvir run n2,
+
+113
+00:05:38.779 --> 00:05:41.559
+e o meu sistema multiagents começou a ser executado.
+
+114
+00:05:41.579 --> 00:05:43.700
+Inicialmente, ele mostra aquela descrição
+
+115
+00:05:43.700 --> 00:05:44.540
+que a gente passou,
+
+116
+00:05:44.559 --> 00:05:47.739
+mostra quantos passos, quantos steps tem,
+
+117
+00:05:47.760 --> 00:05:49.920
+e qual é a mensagem que nós passamos.
+
+118
+00:05:49.940 --> 00:05:52.079
+E como nós deixamos o stream igual a true,
+
+119
+00:05:52.100 --> 00:05:54.380
+ele já está aprintando aqui que o primeiro step,
+
+120
+00:05:54.399 --> 00:05:56.739
+que é o pesquisador, já foi concluído.
+
+121
+00:05:56.760 --> 00:05:59.720
+Então esse output representa exatamente
+
+122
+00:05:59.739 --> 00:06:02.959
+essa mensagem que a gente passa, a headline,
+
+123
+00:06:02.980 --> 00:06:04.380
+porém otimizada.
+
+124
+00:06:04.399 --> 00:06:07.720
+Ele deu muito mais corpo para a notícia,
+
+125
+00:06:07.739 --> 00:06:09.079
+trouxe palavras-chaves
+
+126
+00:06:09.100 --> 00:06:12.059
+que foram passadas aqui para o nosso apurador de fontes,
+
+127
+00:06:12.079 --> 00:06:14.480
+que também já completou a tarefa.
+
+128
+00:06:14.500 --> 00:06:17.179
+E quando a gente utiliza esse multiagent,
+
+129
+00:06:17.200 --> 00:06:20.820
+o nível e a qualidade dos outputs de cada etapa
+
+130
+00:06:20.839 --> 00:06:22.739
+sobe absurdamente.
+
+131
+00:06:22.760 --> 00:06:24.760
+Nós conseguimos ver exatamente
+
+132
+00:06:24.779 --> 00:06:28.859
+toda a lógica por trás da apuração das notícias.
+
+133
+00:06:28.880 --> 00:06:31.119
+Isso aqui é muito mais semelhante
+
+134
+00:06:31.140 --> 00:06:34.480
+a um trabalho que nós humanos estaríamos fazendo,
+
+135
+00:06:34.500 --> 00:06:37.880
+do que simplesmente aceitar todo aquele texto pronto
+
+136
+00:06:37.899 --> 00:06:40.480
+sem ver os passos intermediários.
+
+137
+00:06:40.480 --> 00:06:42.079
+E quando eu olho para a etapa dois,
+
+138
+00:06:42.100 --> 00:06:46.160
+eu vejo exatamente todas as fontes aqui que ele foi pesquisar.
+
+139
+00:06:46.179 --> 00:06:48.980
+Ele está me passando uma linha do tempo,
+
+140
+00:06:49.000 --> 00:06:51.160
+ou seja, ele não está simplesmente utilizando
+
+141
+00:06:51.179 --> 00:06:53.980
+as informações da notícia do dia de hoje.
+
+142
+00:06:54.000 --> 00:06:56.519
+Ele está pegando um contexto histórico
+
+143
+00:06:56.540 --> 00:06:59.820
+para embasar tudo o que está sendo dito nessa notícia.
+
+144
+00:06:59.839 --> 00:07:03.480
+Então essa segmentação permite que os agentes,
+
+145
+00:07:03.500 --> 00:07:06.480
+obviamente, utilizem muito mais tokens
+
+146
+00:07:06.500 --> 00:07:07.679
+do que um agente único,
+
+147
+00:07:07.720 --> 00:07:11.600
+mas a qualidade do output é muito superior
+
+148
+00:07:11.619 --> 00:07:13.239
+a utilizar um único agente.
+
+149
+00:07:13.260 --> 00:07:15.000
+E aí passando para a etapa três,
+
+150
+00:07:15.019 --> 00:07:17.920
+nós vemos a verificação factual aqui,
+
+151
+00:07:17.940 --> 00:07:19.420
+tudo o que ele está fazendo.
+
+152
+00:07:19.440 --> 00:07:21.000
+Veja que ele está isolando aqui,
+
+153
+00:07:21.019 --> 00:07:24.239
+ele está dizendo, olha, isso aqui é um fato confirmado,
+
+154
+00:07:24.260 --> 00:07:25.859
+aqui está a linha do tempo,
+
+155
+00:07:25.880 --> 00:07:28.540
+aqui está a divergência das fontes.
+
+156
+00:07:28.559 --> 00:07:30.459
+Esses são os fatos disputados,
+
+157
+00:07:30.480 --> 00:07:31.480
+barra divergentes,
+
+158
+00:07:31.500 --> 00:07:33.980
+que o próprio agente conseguiu resolver
+
+159
+00:07:34.000 --> 00:07:37.119
+e ele indica quais foram as informações,
+
+160
+00:07:37.119 --> 00:07:39.540
+os fatos que eram divergentes
+
+161
+00:07:39.559 --> 00:07:41.299
+e ele não conseguiu resolver,
+
+162
+00:07:41.320 --> 00:07:43.679
+e ainda fatos que ele identificou
+
+163
+00:07:43.700 --> 00:07:47.200
+que não foram apresentados em dados oficiais
+
+164
+00:07:47.220 --> 00:07:48.640
+ou estudos econômicos primários,
+
+165
+00:07:48.660 --> 00:07:52.339
+ou seja, olha, as fontes trouxeram essa informação,
+
+166
+00:07:52.359 --> 00:07:56.299
+mas eu não consegui verificar em nenhuma fonte oficial
+
+167
+00:07:56.320 --> 00:07:57.700
+que esse dado é válido.
+
+168
+00:07:57.720 --> 00:08:00.619
+Na sequência ele ainda destaca algumas lacunas,
+
+169
+00:08:00.640 --> 00:08:02.980
+ou falta de algumas informações
+
+170
+00:08:03.000 --> 00:08:04.679
+que ainda não estão muito claras.
+
+171
+00:08:04.799 --> 00:08:08.660
+Ele fala aqui a lista exata de itens e setores cobertos,
+
+172
+00:08:08.679 --> 00:08:10.160
+isso aqui é muito bom.
+
+173
+00:08:10.179 --> 00:08:12.220
+Passa um alerta ao redator,
+
+174
+00:08:12.239 --> 00:08:14.640
+que o redator vai ser o próximo modelo,
+
+175
+00:08:14.660 --> 00:08:17.519
+e como extra aqui algumas informações adicionais,
+
+176
+00:08:17.540 --> 00:08:19.260
+como nível de segurança,
+
+177
+00:08:19.279 --> 00:08:21.100
+como nível de confiança,
+
+178
+00:08:21.119 --> 00:08:22.700
+onde o arquivo foi gerado
+
+179
+00:08:22.720 --> 00:08:26.220
+e outras dicas aqui de como melhorar esse dossiê.
+
+180
+00:08:26.239 --> 00:08:28.380
+E na etapa final, que é a etapa 4,
+
+181
+00:08:28.399 --> 00:08:31.299
+o redator traz exatamente o que a gente pediu
+
+182
+00:08:31.320 --> 00:08:32.979
+e o que a gente gostaria de ver,
+
+183
+00:08:32.979 --> 00:08:34.940
+que não é uma notícia genérica,
+
+184
+00:08:34.960 --> 00:08:37.219
+mas sim uma redação com profundidade,
+
+185
+00:08:37.239 --> 00:08:40.520
+indicando uma linha lógica temporal
+
+186
+00:08:40.539 --> 00:08:44.460
+com que as decisões e as informações sobre aquele assunto
+
+187
+00:08:44.479 --> 00:08:46.960
+foram aparecendo nos veículos de imprensa,
+
+188
+00:08:46.979 --> 00:08:50.659
+quais são os fatos que tiveram divergência e foram resolvidos,
+
+189
+00:08:50.679 --> 00:08:52.179
+os não resolvidos,
+
+190
+00:08:52.200 --> 00:08:53.700
+fatos não verificados,
+
+191
+00:08:53.719 --> 00:08:56.140
+lacunas que conseguiram ser resolvidas,
+
+192
+00:08:56.159 --> 00:08:58.099
+lacunas que ainda estão pendentes
+
+193
+00:08:58.119 --> 00:09:00.520
+e todas as fontes que ele utilizou para gerar o texto.
+
+194
+00:09:00.520 --> 00:09:02.460
+E por fim, eu ainda posso revisar
+
+195
+00:09:02.479 --> 00:09:05.520
+todas as informações geradas pelos meus agentes,
+
+196
+00:09:05.539 --> 00:09:07.000
+como palavra-chave,
+
+197
+00:09:07.020 --> 00:09:08.159
+qual é o resumo,
+
+198
+00:09:08.179 --> 00:09:11.340
+toda a apuração que ele fez aqui dos fatos,
+
+199
+00:09:11.359 --> 00:09:13.200
+o que é confirmado, o que não é,
+
+200
+00:09:13.219 --> 00:09:14.400
+e a notícia final.
+
+201
+00:09:14.419 --> 00:09:19.440
+E a qualidade do nosso relatório é muito superior
+
+202
+00:09:19.460 --> 00:09:22.520
+quando utilizamos agentes especializados
+
+203
+00:09:22.539 --> 00:09:25.280
+e organizamos eles em um fluxo,
+
+204
+00:09:25.299 --> 00:09:27.739
+onde a gente consiga ver todas as etapas.
+
+205
+00:09:27.760 --> 00:09:31.320
+E aí vocês podem ver até pela qualidade das referências.
+
+206
+00:09:31.340 --> 00:09:35.239
+Ele está utilizando aqui o site oficial da Casa Branca,
+
+207
+00:09:35.260 --> 00:09:38.440
+sendo que lá no nosso agente N0, por exemplo,
+
+208
+00:09:38.460 --> 00:09:40.679
+ele utilizava somente veículos de imprensa.
+
+209
+00:09:40.700 --> 00:09:43.760
+A gente não conseguia determinar exatamente qual era a data,
+
+210
+00:09:43.780 --> 00:09:45.539
+a gente também não conseguia determinar
+
+211
+00:09:45.559 --> 00:09:48.299
+o que uma falou, o que a outra falou diferente,
+
+212
+00:09:48.320 --> 00:09:50.799
+e com o Workflow a gente consegue organizar isso
+
+213
+00:09:50.820 --> 00:09:53.960
+e visualizar com muito mais precisão e qualidade.
+
+214
+00:09:53.979 --> 00:09:57.419
+E na próxima aula a gente vai adicionar um loop
+
+215
+00:09:57.419 --> 00:09:59.760
+para fazer a verificação na etapa 2.
+
+216
+00:10:00.000 --> 00:10:05.000
+como a gente tinha desenhado inicialmente, contendo no mínimo 3 fontes,
+
+217
+00:10:05.000 --> 00:10:10.120
+mas podendo expandir para 10, 15 ou 50 fontes sem problema algum.
+
+218
+00:10:10.120 --> 00:10:11.120
+Até lá!
+

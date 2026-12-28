@@ -1,0 +1,1258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Olá, muito bem-vindos novamente a nossa aula.
+
+2
+00:00:02.000 --> 00:00:05.000
+Na última aula, a gente fez a parte de refatoração,
+
+3
+00:00:05.000 --> 00:00:08.000
+a organização do código da parte do agente.
+
+4
+00:00:08.000 --> 00:00:11.000
+Então, a gente tem aqui uma parte do agente,
+
+5
+00:00:11.000 --> 00:00:15.000
+e nós temos a parte de modelos, dos filmes, prompt,
+
+6
+00:00:15.000 --> 00:00:20.000
+e temos a parte de ferramentas, como o OMDB,
+
+7
+00:00:20.000 --> 00:00:22.000
+que faz a busca no site OMDB.
+
+8
+00:00:22.000 --> 00:00:26.000
+Configuração, a gente viu, e o core, que é o núcleo do agente,
+
+9
+00:00:26.000 --> 00:00:30.000
+que tem a função que dispara o agente, que é a função recommendations.
+
+10
+00:00:30.000 --> 00:00:35.000
+Bom, a gente organizou o agente, e agora a gente vai partir para a parte da API.
+
+11
+00:00:35.000 --> 00:00:38.000
+Então, na API, eu só vou ter um endpoint,
+
+12
+00:00:38.000 --> 00:00:41.000
+e esse endpoint vai dar a recomendação do filme.
+
+13
+00:00:41.000 --> 00:00:43.000
+A única coisa que precisa mudar aqui em recommendations,
+
+14
+00:00:43.000 --> 00:00:47.000
+é que o filme que a gente está pedindo, a dica de filme que está pedindo,
+
+15
+00:00:47.000 --> 00:00:50.000
+ela está fixa, então a gente tem que passar isso como parâmetro.
+
+16
+00:00:50.000 --> 00:00:55.000
+Então, aqui, em vez dessa string, nós vamos ter uma variável chamada preferences,
+
+17
+00:00:55.000 --> 00:01:01.000
+e essa variável vai ter que ser uma string passada para a função.
+
+18
+00:01:04.000 --> 00:01:07.000
+Por enquanto, eu vou deixar esse print aqui,
+
+19
+00:01:07.000 --> 00:01:13.000
+porque eu quero ver aparecendo no console também o resultado, o JSON que vem lá, da IA.
+
+20
+00:01:13.000 --> 00:01:16.000
+Então, vamos agora para a parte de API.
+
+21
+00:01:16.000 --> 00:01:19.000
+A primeira coisa que eu vou fazer é criar o arquivo de rota,
+
+22
+00:01:19.000 --> 00:01:26.000
+rotas.py, e aqui vai ter a minha rota, que vai ser o endpoint.
+
+23
+00:01:26.000 --> 00:01:28.000
+Para isso, eu vou fazer algumas importações,
+
+24
+00:01:28.000 --> 00:01:36.000
+from FastAPI import apiroter http exception,
+
+25
+00:01:36.000 --> 00:01:38.000
+eu vou precisar para gerar exceções.
+
+26
+00:01:38.000 --> 00:01:43.000
+Eu vou precisar do pydentic para gerar os modelos que eu preciso
+
+27
+00:01:43.000 --> 00:01:48.000
+para a parte de serialização e também de validação dos dados.
+
+28
+00:01:49.000 --> 00:01:56.000
+Então, eu vou fazer um import aqui de base model e field.
+
+29
+00:01:58.000 --> 00:02:05.000
+Além disso, eu vou precisar importar do agente que a gente organizou a função recommendations
+
+30
+00:02:07.000 --> 00:02:12.000
+e também vou precisar de agente models.
+
+31
+00:02:13.000 --> 00:02:15.000
+Eu vou colocar aqui o caminho completo,
+
+32
+00:02:15.000 --> 00:02:17.000
+que na verdade esse recommendation vem de core,
+
+33
+00:02:17.000 --> 00:02:19.000
+então eu vou colocar o caminho completo.
+
+34
+00:02:19.000 --> 00:02:28.000
+E models, eu vou precisar do movie recommendations,
+
+35
+00:02:29.000 --> 00:02:33.000
+recommendations com dois M's, agora o VSCode achou.
+
+36
+00:02:33.000 --> 00:02:39.000
+E aqui dentro de models, está dentro de movies esse modelo,
+
+37
+00:02:39.000 --> 00:02:42.000
+movie recommendation singular.
+
+38
+00:02:42.000 --> 00:02:47.000
+Então, eu vou colocar aqui também na rota models.movies.
+
+39
+00:02:47.000 --> 00:02:49.000
+Agora o VSCode achou, ótimo.
+
+40
+00:02:49.000 --> 00:02:53.000
+Vamos criar uma rota, então o router vai ser a única,
+
+41
+00:02:53.000 --> 00:02:59.000
+eu não vou separar modelos em uma parte de modelos da API,
+
+42
+00:02:59.000 --> 00:03:02.000
+mas já ficou alertado, se você fosse fazer mais de uma rota,
+
+43
+00:03:02.000 --> 00:03:07.000
+teria que ter uma pasta de modelos para os modelos usados pela API,
+
+44
+00:03:07.000 --> 00:03:11.000
+mas eu não vou fazer isso, porque senão vai ficar muita coisa no código
+
+45
+00:03:11.000 --> 00:03:16.000
+e eu não estou afim, vai ficar mais complicado se eu não vou aumentar o código.
+
+46
+00:03:16.000 --> 00:03:21.000
+Então, vou criar a rota e vou começar a criar as classes,
+
+47
+00:03:21.000 --> 00:03:26.000
+que são os modelos que eu vou precisar para me comunicar com a API,
+
+48
+00:03:26.000 --> 00:03:30.000
+ou seja, fazer a parte de validação, serialização e por aí vai.
+
+49
+00:03:30.000 --> 00:03:37.000
+Então vai ser recommendation, request, que é para receber uma requisição,
+
+50
+00:03:37.000 --> 00:03:41.000
+então vai ser um base, a partir do base model do PyDenticon
+
+51
+00:03:41.000 --> 00:03:45.000
+e o esquema vai ser simplesmente ele vai receber as preferências,
+
+52
+00:03:45.000 --> 00:03:50.000
+preferências, que é um string, ele é simplesmente um string.
+
+53
+00:03:50.000 --> 00:03:53.000
+Mas eu vou colocar mais alguns detalhes usando o field,
+
+54
+00:03:53.000 --> 00:03:57.000
+porque esse field, algumas coisas que eu vou colocar aqui,
+
+55
+00:03:57.000 --> 00:04:03.000
+vão sair dentro da documentação do FastAPI e também vai fazer parte da validação.
+
+56
+00:04:03.000 --> 00:04:10.000
+Então, por exemplo, a descrição, a descrição, o comprimento mínimo,
+
+57
+00:04:10.000 --> 00:04:18.000
+que vai ser 10 caracteres e o comprimento máximo, max length, vai ser 500.
+
+58
+00:04:18.000 --> 00:04:22.000
+A outra classe, o modelo PyDenticon que a gente vai precisar,
+
+59
+00:04:22.000 --> 00:04:29.000
+vai ser da resposta da API, então a class recommendation response,
+
+60
+00:04:30.000 --> 00:04:33.000
+a resposta também vem de base model.
+
+61
+00:04:38.000 --> 00:04:42.000
+E ele tem os seguintes campos, o sucesso, que é um bool,
+
+62
+00:04:44.000 --> 00:04:47.000
+e eu vou usar o field para colocar a descrição.
+
+63
+00:04:48.000 --> 00:04:52.000
+E eu tenho outros campos que são os dados, data,
+
+64
+00:04:52.000 --> 00:04:57.000
+que é aquele modelo move recommendation que vem lá do agente,
+
+65
+00:04:57.000 --> 00:04:59.000
+para a gente poder se comunicar com o agente,
+
+66
+00:04:59.000 --> 00:05:04.000
+a gente vai pegar a resposta do agente nesse data e retornar na API.
+
+67
+00:05:04.000 --> 00:05:09.000
+E a mensagem, a mensagem pode ser algo como recomendações geradas com sucesso,
+
+68
+00:05:09.000 --> 00:05:13.000
+ou então, se não tiver sucesso, o problema é que ocorreu.
+
+69
+00:05:13.000 --> 00:05:17.000
+Agora vamos gerar nossa rota, então pegando o router, que eu gerei bem aqui em cima,
+
+70
+00:05:17.000 --> 00:05:21.000
+vamos colocar router.post, só tem que colocar um arroba aqui,
+
+71
+00:05:21.000 --> 00:05:23.000
+que na verdade é um decorador.
+
+72
+00:05:23.000 --> 00:05:28.000
+E esse decorador, ele está dizendo que o nosso endpoint é barra recommendations,
+
+73
+00:05:28.000 --> 00:05:32.000
+o modelo de resposta vai ser recommendation response,
+
+74
+00:05:32.000 --> 00:05:36.000
+aí tem um sumário, uma descrição e as tags que vão ser coisas que vão aparecer
+
+75
+00:05:36.000 --> 00:05:38.000
+lá na documentação do FastAPI.
+
+76
+00:05:38.000 --> 00:05:44.000
+Aí ele vai decorar a função assíncrona, getRecommendations,
+
+77
+00:05:44.000 --> 00:05:55.000
+ela vai receber uma requisição que vai ser um modelo do tipo recommendation request
+
+78
+00:05:55.000 --> 00:06:00.000
+e vai retornar um recommendation response, que é a resposta.
+
+79
+00:06:00.000 --> 00:06:05.000
+Ou seja, ele vai receber as preferências, que é um string que tem um comprimento mínimo e máximo,
+
+80
+00:06:05.000 --> 00:06:10.000
+e vai retornar se teve sucesso, uma mensagem de sucesso e dados.
+
+81
+00:06:10.000 --> 00:06:14.000
+Os dados, no caso, vão ser os dados do filme.
+
+82
+00:06:14.000 --> 00:06:20.000
+Lembrando que esse MoveRecommendations, ele na verdade retorna uma lista de filmes
+
+83
+00:06:20.000 --> 00:06:22.000
+e o total de recomendações.
+
+84
+00:06:22.000 --> 00:06:26.000
+Então aqui tem todas, na verdade todas as recomendações de filmes estão aqui,
+
+85
+00:06:26.000 --> 00:06:28.000
+nesse MoveRecommendations.
+
+86
+00:06:28.000 --> 00:06:29.000
+Então vamos continuar aqui com a função.
+
+87
+00:06:29.000 --> 00:06:32.000
+Essa aqui eu vou colar, pessoal, eu vou comentar.
+
+88
+00:06:32.000 --> 00:06:35.000
+Então a primeira coisa, a gente tem que executar o agente.
+
+89
+00:06:35.000 --> 00:06:40.000
+Eu estou recebendo uma requisição de recomendação que tem aquelas preferências.
+
+90
+00:06:40.000 --> 00:06:44.000
+Então eu vou pegar aquela função Recommendations, eu não sei se importei ela.
+
+91
+00:06:44.000 --> 00:06:47.000
+A função Recommendations está aqui, está importada.
+
+92
+00:06:47.000 --> 00:06:51.000
+Só tem aqui, eu acho que o erro de digitação, está faltando um M.
+
+93
+00:06:51.000 --> 00:06:55.000
+Então a função Recommendations, ela precisa das preferências.
+
+94
+00:06:55.000 --> 00:06:59.000
+Então a requisição, ela vai ser um RecommendationRequest
+
+95
+00:06:59.000 --> 00:07:02.000
+e o RecommendationRequest, como a gente viu lá em cima,
+
+96
+00:07:02.000 --> 00:07:04.000
+ele tem essa preferência que é uma string.
+
+97
+00:07:04.000 --> 00:07:08.000
+Então essa é a preferência que eu vou usar na função Recommendations.
+
+98
+00:07:08.000 --> 00:07:12.000
+Como ela também é uma função assíncrona, se a gente olhar lá em Core,
+
+99
+00:07:12.000 --> 00:07:16.000
+ela é uma função assíncrona, então eu tenho que usar o await para esperar os resultados.
+
+100
+00:07:16.000 --> 00:07:18.000
+Aí aqui eu consigo o Recommendations.
+
+101
+00:07:18.000 --> 00:07:21.000
+Não ficou legal porque está o nome Recommendations em todo canto.
+
+102
+00:07:21.000 --> 00:07:27.000
+Então eu vou colocar esse daqui como RecommendationsResponse ou RESP,
+
+103
+00:07:27.000 --> 00:07:28.000
+alguma coisa assim.
+
+104
+00:07:28.000 --> 00:07:31.000
+E esse aqui é só o Recommendations, que é a chamada da função.
+
+105
+00:07:31.000 --> 00:07:35.000
+Então ele pegou a resposta das recomendações, se não existir,
+
+106
+00:07:35.000 --> 00:07:39.000
+se deu algum problema e voltou um nulo ou algo do tipo,
+
+107
+00:07:39.000 --> 00:07:41.000
+eu gero uma sessão HTTP.
+
+108
+00:07:41.000 --> 00:07:45.000
+Foi aquela import que tinha lá em cima, que eu fiz aqui do FastAPI
+
+109
+00:07:45.000 --> 00:07:50.000
+e eu retorno um erro 500, um erro 500, o status code 500
+
+110
+00:07:50.000 --> 00:07:53.000
+e um detalhe que é falha ao gerar recomendações.
+
+111
+00:07:53.000 --> 00:07:54.000
+Tente novamente.
+
+112
+00:07:54.000 --> 00:07:59.000
+E se não, eu só retorno uma recomendação como um RecommendationResponse,
+
+113
+00:07:59.000 --> 00:08:03.000
+lembra? Ele precisa de sucesso, se é true ou false,
+
+114
+00:08:03.000 --> 00:08:06.000
+uma mensagem, eu vou ter recomendações geradas com sucesso,
+
+115
+00:08:06.000 --> 00:08:08.000
+não precisava porque já tinha um valor default
+
+116
+00:08:08.000 --> 00:08:11.000
+e os dados que é a resposta da recomendação.
+
+117
+00:08:11.000 --> 00:08:14.000
+Se eu não conseguir completar isso aqui direito, deu uma exceção,
+
+118
+00:08:14.000 --> 00:08:19.000
+ele acaba pegando a exceção como uma HTTP exception e retorna 500.
+
+119
+00:08:19.000 --> 00:08:23.000
+Por quê? Porque pode ser que tenha uma outra exceção que ocorreu aqui
+
+120
+00:08:23.000 --> 00:08:25.000
+que não é essa que eu estou esperando.
+
+121
+00:08:25.000 --> 00:08:28.000
+Essa coisa de a recomendação vir como nulo, vazia.
+
+122
+00:08:28.000 --> 00:08:32.000
+Se vier qualquer outra exceção, estou pegando e gerando um erro 500 aqui
+
+123
+00:08:32.000 --> 00:08:35.000
+e colocando a descrição da exceção.
+
+124
+00:08:35.000 --> 00:08:37.000
+Então, quando ele gera essa exceção aqui,
+
+125
+00:08:37.000 --> 00:08:40.000
+essa outra aqui, como está pegando qualquer exceção,
+
+126
+00:08:40.000 --> 00:08:42.000
+acaba retornando, na verdade, essa aqui.
+
+127
+00:08:42.000 --> 00:08:45.000
+Eu processar recomendações e vai vir isso aqui.
+
+128
+00:08:45.000 --> 00:08:47.000
+Mas, de qualquer forma, está vindo um erro 500.
+
+129
+00:08:47.000 --> 00:08:48.000
+Vai dar na mesma.
+
+130
+00:08:48.000 --> 00:08:50.000
+Então, a gente já tem a parte de rotas,
+
+131
+00:08:50.000 --> 00:08:53.000
+só que agora a gente precisa definir o app.
+
+132
+00:08:53.000 --> 00:08:57.000
+Então, para isso, vamos criar um arquivo app.py.
+
+133
+00:08:57.000 --> 00:08:59.000
+Então, a primeira coisa são os importes.
+
+134
+00:08:59.000 --> 00:09:01.000
+Então, tem aqui a parte de rotas.
+
+135
+00:09:01.000 --> 00:09:04.000
+Eu acho que ele não está achando porque o nome não está batendo.
+
+136
+00:09:04.000 --> 00:09:06.000
+Routes, aqui é routers.
+
+137
+00:09:06.000 --> 00:09:09.000
+Vamos só ver se a palavra é routes ou routers.
+
+138
+00:09:09.000 --> 00:09:12.000
+Router, routers, é isso mesmo.
+
+139
+00:09:12.000 --> 00:09:14.000
+Então, está errado aqui.
+
+140
+00:09:15.000 --> 00:09:16.000
+Routers.
+
+141
+00:09:16.000 --> 00:09:19.000
+Ok, agora ele pegou a parte de rotas.
+
+142
+00:09:19.000 --> 00:09:22.000
+Eu importei da parte de respostas o JSON response,
+
+143
+00:09:22.000 --> 00:09:24.000
+que eu vou precisar em algum momento,
+
+144
+00:09:24.000 --> 00:09:27.000
+e uma parte de middleware para fazer algumas configurações
+
+145
+00:09:27.000 --> 00:09:31.000
+que talvez sejam necessárias, principalmente se você for botar isso em produção.
+
+146
+00:09:31.000 --> 00:09:35.000
+Aí nós criamos a nossa app com FastAPI.
+
+147
+00:09:35.000 --> 00:09:38.000
+Faltou só o importe aqui no começo do FastAPI.
+
+148
+00:09:38.000 --> 00:09:43.000
+E aí tem o título da aplicação, a descrição, a versão,
+
+149
+00:09:43.000 --> 00:09:46.000
+onde se encontram os documentos, que é o endpoint barra docs,
+
+150
+00:09:46.000 --> 00:09:49.000
+onde encontram os documentos no outro formato,
+
+151
+00:09:49.000 --> 00:09:53.000
+e no formato JSON também a documentação da API.
+
+152
+00:09:53.000 --> 00:09:54.000
+Então, esse aqui é o nosso app.
+
+153
+00:09:54.000 --> 00:09:57.000
+Essa parte aqui não é tão essencial para rodar.
+
+154
+00:09:57.000 --> 00:09:58.000
+É só a parte de documentação.
+
+155
+00:09:58.000 --> 00:10:00.000
+Aí vamos configurar o middleware.
+
+156
+00:10:00.000 --> 00:10:12.000
+Eu tenho no app do FastAPI criado. Eu tenho essa parte aqui de midware que basicamente está dizendo a parte de que métodos vão ser permitidos, que cabeçalhos vão ser permitidos, que origens vão ser permitidos.
+
+157
+00:10:12.000 --> 00:10:19.000
+Aqui você pode mudar para o domínio da sua aplicação, se permite credenciais ou não e por aí vai. São configurações muito específicas.
+
+158
+00:10:19.000 --> 00:10:27.000
+Aqui eu estou colocando a configuração mais genérica possível para não dar nenhum problema, mas em produção você vai ter que mudar algumas dessas configurações, provavelmente.
+
+159
+00:10:28.000 --> 00:10:38.000
+Uma das coisas que a gente pode fazer quando está gerando um API é ter um endpoint específico para checagem se a API está levantada, se ela está funcionando, que é o health check.
+
+160
+00:10:38.000 --> 00:10:50.000
+O health check vai ser o seguinte, vai ser um endpoint com barra health e ele basicamente retorna só um JSON que tem o status ok filme pro API e a versão, somente um ok.
+
+161
+00:10:50.000 --> 00:11:01.000
+Você poderia retornar só isso aqui, só o ok, que estava funcionando tranquilo. Ou seja, se isso aqui retornar o código 200 HTTP funcionar, quer dizer que a API está levantada.
+
+162
+00:11:01.000 --> 00:11:13.000
+Eu vou parar por aqui essa parte do app e vou criar o arquivo main, porque o main está, está aquele main antigo e aí vamos levantar a API e ver se o health check funciona.
+
+163
+00:11:13.000 --> 00:11:24.000
+Então aqui no arquivo main eu vou apagar tudo que tem no arquivo main e eu vou fazer o seguinte, vou importar o uvcorn que vai ser nosso servidor.
+
+164
+00:11:24.000 --> 00:11:41.000
+Aí se esse módulo for executado como o main, então se o nome dele for main eu vou chamar o uvcorn.run com os seguintes parâmetros.
+
+165
+00:11:41.000 --> 00:11:57.000
+Os parâmetros são o que? Primeiro que é um app, o app está dentro de api, dentro de api está no arquivo app, então tu bota api.app, dois pontos a variável app aqui dentro.
+
+166
+00:11:57.000 --> 00:12:03.000
+A variável aqui dentro chamada app que é o aplicativo FastAPI, então o uvcorn sabe onde achar.
+
+167
+00:12:03.000 --> 00:12:09.000
+O host 0.0.0 quer dizer que vai servir para qualquer lugar e vai poder pegar requisão de fora da sua rede.
+
+168
+00:12:09.000 --> 00:12:13.000
+Se a porta do roteador que você está, se você estiver em casa, estiver aberta.
+
+169
+00:12:13.000 --> 00:12:19.000
+Porta 8.000 ele suporta reload e isso aqui tem a ver com os logs, nível de logs, se vai ter logs e por aí vai.
+
+170
+00:12:19.000 --> 00:12:22.000
+Então vamos salvar e vamos rodar agora a aplicação.
+
+171
+00:12:22.000 --> 00:12:26.000
+Vamos fazer aqui então python main.py
+
+172
+00:12:28.000 --> 00:12:31.000
+Parece que está ok, vamos acessar então esse endereço de IP.
+
+173
+00:12:31.000 --> 00:12:37.000
+Bom, ele abriu na porta 8.000 né, mas se eu colocar aqui barra health.
+
+174
+00:12:39.000 --> 00:12:43.000
+Ele diz que está tudo ok, filme pro 1.0.
+
+175
+00:12:43.000 --> 00:12:49.000
+Mas vamos fazer um outro endpoint rapidinho que é o endpoint que dá informações sobre a nossa api.
+
+176
+00:12:49.000 --> 00:12:52.000
+Que quando o cara bater nessa porta, aqui não tem detalhe de nada.
+
+177
+00:12:52.000 --> 00:12:55.000
+Seria interessante que ele falasse dos outros endpoints que existem.
+
+178
+00:12:55.000 --> 00:13:01.000
+Quando o cara não coloca um endpoint nenhum, ou seja, só coloca o endpoint raiz, não tem mais nada.
+
+179
+00:13:01.000 --> 00:13:03.000
+Então vamos fazer isso, vamos aqui no app mesmo.
+
+180
+00:13:03.000 --> 00:13:08.000
+Vamos colocar um outro endpoint bem simples aqui, que é o endpoint root.
+
+181
+00:13:08.000 --> 00:13:14.000
+Ou seja, eu tenho o método get, que vai ser chamado quando você colocar o IP e a porta 8.000.
+
+182
+00:13:14.000 --> 00:13:21.000
+E ele vai retornar esse json aqui, que tem o nome do aplicativo, o sistema de recomendação inteligente de filmes.
+
+183
+00:13:21.000 --> 00:13:30.000
+A versão, os endpoints, health, recommendations, que a gente vai colocar, doc e uridoc, que são a parte da documentação.
+
+184
+00:13:30.000 --> 00:13:36.000
+Então você tem que ficar atualizando isso daqui para quando a pessoa bater na sua api saber quais são os endpoints que existem.
+
+185
+00:13:36.000 --> 00:13:40.000
+Aí vamos salvar e ver se agora vai funcionar.
+
+186
+00:13:40.000 --> 00:13:45.000
+Agora tem mais detalhes, eu atualizei, tem detalhes da minha aplicação.
+
+187
+00:13:45.000 --> 00:13:47.000
+Só colocar aqui formatação fica melhor.
+
+188
+00:13:47.000 --> 00:13:49.000
+Tem detalhes da minha aplicação.
+
+189
+00:13:49.000 --> 00:13:54.000
+Só que eu ainda não consigo acessar o recommendations.
+
+190
+00:13:54.000 --> 00:14:00.000
+Porque apesar da rota existir, ela não foi registrada com o app.
+
+191
+00:14:00.000 --> 00:14:05.000
+Então seria app.includeRouter e a rota.
+
+192
+00:14:05.000 --> 00:14:11.000
+Aí salva, aí ele observou que foi criada essa nova rota.
+
+193
+00:14:11.000 --> 00:14:16.000
+E vamos colocar ela aqui e vamos ver se ela existe pelo menos.
+
+194
+00:14:17.000 --> 00:14:19.000
+Aí diz que método não permitido.
+
+195
+00:14:19.000 --> 00:14:22.000
+Método não permitido significa que a rota existe.
+
+196
+00:14:22.000 --> 00:14:25.000
+Vamos olhar aqui na documentação, docs.
+
+197
+00:14:25.000 --> 00:14:28.000
+Aí está aqui as rotas.
+
+198
+00:14:28.000 --> 00:14:32.000
+Health eu posso dar um try para executar.
+
+199
+00:14:32.000 --> 00:14:36.000
+E vai aparecer o que a gente espera, a resposta.
+
+200
+00:14:36.000 --> 00:14:40.000
+O barra, que é o raiz, que é informações da api também.
+
+201
+00:14:40.000 --> 00:14:42.000
+E aí aparece aqui as informações da api.
+
+202
+00:14:42.000 --> 00:14:44.000
+E finalmente a parte de recomendações.
+
+203
+00:14:44.000 --> 00:14:50.000
+Parte de recomendações, eu preciso passar para ela um string de preferências.
+
+204
+00:14:50.000 --> 00:15:00.000
+Então eu vou colocar aqui, gostaria de um filme parecido com Sexta-feira 13.
+
+205
+00:15:00.000 --> 00:15:04.000
+Eu acho que vai ter um ifem aqui, não lembro se eles colocam ifem no filme.
+
+206
+00:15:04.000 --> 00:15:07.000
+Parecido com Sexta-feira 13, vamos lá.
+
+207
+00:15:07.000 --> 00:15:08.000
+Vamos executar.
+
+208
+00:15:08.000 --> 00:15:12.000
+Lembre-se que ele deve estar chamando se tudo correr bem.
+
+209
+00:15:12.000 --> 00:15:13.000
+Vamos olhar aqui no VS Code.
+
+210
+00:15:13.000 --> 00:15:15.000
+Se tudo correr bem, o que ele está fazendo?
+
+211
+00:15:15.000 --> 00:15:17.000
+Ele está chamando a IA.
+
+212
+00:15:17.000 --> 00:15:23.000
+E a IA está chamando através do framework, a Agno está chamando a nossa ferramenta.
+
+213
+00:15:23.000 --> 00:15:30.000
+Então está aqui, ele está chamando a ferramenta Search Movie, Web Search, que é a ferramenta padrão dele.
+
+214
+00:15:30.000 --> 00:15:35.000
+E aí tem uns resultados já acontecendo aqui em tempo real.
+
+215
+00:15:35.000 --> 00:15:39.000
+Parece que ele chegou no JSON final, mas apareceu um 500 aqui.
+
+216
+00:15:40.000 --> 00:15:42.000
+Vamos olhar o que aconteceu.
+
+217
+00:15:42.000 --> 00:15:43.000
+Vamos ver se a gente acha o erro.
+
+218
+00:15:43.000 --> 00:15:45.000
+Vamos aqui na documentação.
+
+219
+00:15:45.000 --> 00:15:48.000
+Aí na documentação apareceu o detalhe do erro.
+
+220
+00:15:48.000 --> 00:15:50.000
+Detalhe, erro processar recomendações.
+
+221
+00:15:50.000 --> 00:15:51.000
+Um erro de validação.
+
+222
+00:16:01.000 --> 00:16:02.000
+O que está acontecendo?
+
+223
+00:16:02.000 --> 00:16:07.000
+O data, que a gente esperava que fosse o MovieRecommendations, não está sendo o MovieRecommendations.
+
+224
+00:16:07.000 --> 00:16:11.000
+Então provavelmente a função do agente não está retornando o que a gente espera.
+
+225
+00:16:11.000 --> 00:16:13.000
+Então vamos olhar primeiro nas rotas.
+
+226
+00:16:13.000 --> 00:16:17.000
+A rota foi executada tranquilamente, mas só que quando chegou na resposta aqui,
+
+227
+00:16:17.000 --> 00:16:21.000
+essa resposta não está saindo como um Recommendations Response.
+
+228
+00:16:21.000 --> 00:16:22.000
+Por quê?
+
+229
+00:16:22.000 --> 00:16:25.000
+Porque em data ele espera que seja um MovieRecommendations.
+
+230
+00:16:25.000 --> 00:16:28.000
+E por acaso isso aqui não está sendo um MovieRecommendations.
+
+231
+00:16:28.000 --> 00:16:31.000
+Então vamos ver na chamada dessa função.
+
+232
+00:16:31.000 --> 00:16:33.000
+Vou apertar F12 para ir para a definição.
+
+233
+00:16:33.000 --> 00:16:37.000
+Vamos ver se tem alguma coisa que não está de acordo.
+
+234
+00:16:37.000 --> 00:16:39.000
+Já sei qual o problema.
+
+235
+00:16:39.000 --> 00:16:44.000
+Porque quando a gente cria o MovieRecommendations aqui, que é esse data,
+
+236
+00:16:44.000 --> 00:16:46.000
+ele vem do ResultContent.
+
+237
+00:16:46.000 --> 00:16:48.000
+E eu estou retornando o Result.
+
+238
+00:16:48.000 --> 00:16:51.000
+Então na verdade deveria ser o ResultContent aqui.
+
+239
+00:16:51.000 --> 00:16:54.000
+Na verdade a gente pode agitar isso da seguinte forma.
+
+240
+00:16:54.000 --> 00:16:56.000
+Eu já retorno aqui o data.
+
+241
+00:16:57.000 --> 00:17:01.000
+E se chegar no final, ele não tiver o resultado, ele vai retornar None.
+
+242
+00:17:01.000 --> 00:17:07.000
+E a gente lá na rota, a gente verifica se essa resposta é válida, se ela não é nula, é None.
+
+243
+00:17:07.000 --> 00:17:09.000
+Então beleza, vou salvar.
+
+244
+00:17:09.000 --> 00:17:11.000
+Deve funcionar agora, vamos ver.
+
+245
+00:17:11.000 --> 00:17:13.000
+Vou só copiar essa String aqui.
+
+246
+00:17:13.000 --> 00:17:16.000
+Vou cancelar isso e fazer o Tryout de novo.
+
+247
+00:17:16.000 --> 00:17:19.000
+Ele já deixou a mesma coisa, então vou executar novamente.
+
+248
+00:17:19.000 --> 00:17:21.000
+Vamos esperar ver se não gera um erro 500.
+
+249
+00:17:21.000 --> 00:17:23.000
+Deu Enter, não serveu erro.
+
+250
+00:17:23.000 --> 00:17:26.000
+Ele quebrou de novo em Recommendations Response.
+
+251
+00:17:26.000 --> 00:17:29.000
+E eu fui observar os parâmetros que eu estava passando.
+
+252
+00:17:29.000 --> 00:17:31.000
+E parece que está tudo correto.
+
+253
+00:17:31.000 --> 00:17:34.000
+Aqui a resposta vindo do agente.
+
+254
+00:17:34.000 --> 00:17:37.000
+E o sucesso verdadeiro, mensagem de sucesso.
+
+255
+00:17:37.000 --> 00:17:40.000
+Só que quando eu vou no modelo, o sucesso está escrito errado.
+
+256
+00:17:40.000 --> 00:17:42.000
+E tem uma vírgula aqui.
+
+257
+00:17:42.000 --> 00:17:44.000
+Então as coisas começaram a dar errado a partir daí.
+
+258
+00:17:44.000 --> 00:17:46.000
+Então vamos executar de novo.
+
+259
+00:17:46.000 --> 00:17:48.000
+Eruditação, infelizmente.
+
+260
+00:17:48.000 --> 00:17:50.000
+Vamos fazer aqui um F5.
+
+261
+00:17:50.000 --> 00:17:53.000
+E fazer o Tryout bem aqui.
+
+262
+00:17:54.000 --> 00:17:56.000
+E colocar aqui em Preferências.
+
+263
+00:17:56.000 --> 00:18:06.000
+Quero filmes parecidos com sexta-feira 13.
+
+264
+00:18:06.000 --> 00:18:08.000
+Vamos executar.
+
+265
+00:18:08.000 --> 00:18:10.000
+Vamos aqui para o VS Code.
+
+266
+00:18:10.000 --> 00:18:12.000
+Vamos ver o que acontece.
+
+267
+00:18:12.000 --> 00:18:14.000
+Ele está trabalhando aqui com a gente.
+
+268
+00:18:14.000 --> 00:18:16.000
+Está mandando prompt para a gente, tudo direitinho.
+
+269
+00:18:16.000 --> 00:18:18.000
+E ele retornou 200.
+
+270
+00:18:18.000 --> 00:18:20.000
+Então vamos lá no filme Pro.
+
+271
+00:18:20.000 --> 00:18:22.000
+E a resposta já está aqui, 200.
+
+272
+00:18:22.000 --> 00:18:24.000
+E a peita aqui, sucesso.
+
+273
+00:18:24.000 --> 00:18:26.000
+True, ótimo.
+
+274
+00:18:26.000 --> 00:18:28.000
+Aqui data.
+
+275
+00:18:28.000 --> 00:18:30.000
+Movies, a lista de filmes.
+
+276
+00:18:30.000 --> 00:18:32.000
+E deve ter a contagem de filmes.
+
+277
+00:18:32.000 --> 00:18:34.000
+Está aqui título.
+
+278
+00:18:34.000 --> 00:18:36.000
+Cast.
+
+279
+00:18:36.000 --> 00:18:38.000
+Outro filme.
+
+280
+00:18:38.000 --> 00:18:40.000
+Depois outro filme.
+
+281
+00:18:40.000 --> 00:18:43.000
+E outro filme, cada um com a sua razão de recomendação.
+
+282
+00:18:43.000 --> 00:18:45.000
+Direitinho.
+
+283
+00:18:45.000 --> 00:18:47.000
+E no final tem o total de recomendações.
+
+284
+00:18:47.000 --> 00:18:49.000
+E a mensagem de sucesso.
+
+285
+00:18:49.000 --> 00:18:54.000
+E as recomendações vêm do modelo Movie Recommendation.
+
+286
+00:18:54.000 --> 00:18:56.000
+E o message vem do Recommendation Response.
+
+287
+00:18:56.000 --> 00:18:58.000
+Que é a resposta da API.
+
+288
+00:18:58.000 --> 00:19:00.000
+Bom, então a gente chegou em um ponto que a gente tem uma API funcionando.
+
+289
+00:19:00.000 --> 00:19:04.000
+Essa API chama a gente assincronamente.
+
+290
+00:19:04.000 --> 00:19:06.000
+E pega a resposta dele.
+
+291
+00:19:06.000 --> 00:19:10.000
+E consegue retornar para quem consultar essa API.
+
+292
+00:19:10.000 --> 00:19:12.000
+Qual o próximo passo da aplicação agora?
+
+293
+00:19:12.000 --> 00:19:14.000
+Talvez corrigir algumas coisas na API.
+
+294
+00:19:14.000 --> 00:19:16.000
+Melhorar algumas coisas, mas pouquíssima coisa.
+
+295
+00:19:16.000 --> 00:19:18.000
+E partir para a parte de interface gráfica.
+
+296
+00:19:19.000 --> 00:19:21.000
+E para isso a gente vai usar um esquema.
+
+297
+00:19:21.000 --> 00:19:24.000
+De produzir a interface gráfica web.
+
+298
+00:19:24.000 --> 00:19:26.000
+Com o auxílio da IA.
+
+299
+00:19:26.000 --> 00:19:28.000
+Então vai ter um prompt já pronto.
+
+300
+00:19:28.000 --> 00:19:32.000
+Já vai ter um esquema de cores de design já pronto.
+
+301
+00:19:32.000 --> 00:19:34.000
+E a gente vai usar esse esquema de design já pronto.
+
+302
+00:19:34.000 --> 00:19:37.000
+Para que a IA use esse esquema de design.
+
+303
+00:19:37.000 --> 00:19:39.000
+E produza a página para a gente.
+
+304
+00:19:39.000 --> 00:19:41.000
+Eu já fiz isso.
+
+305
+00:19:41.000 --> 00:19:43.000
+Então eu tenho um que deu certo.
+
+306
+00:19:43.000 --> 00:19:45.000
+Porque você sabe, quando você chama a IA duas vezes.
+
+307
+00:19:45.000 --> 00:19:47.000
+Ela gera duas respostas diferentes.
+
+308
+00:19:47.000 --> 00:19:49.000
+Mesmo que a resposta tenha o mesmo significado.
+
+309
+00:19:49.000 --> 00:19:51.000
+A resposta acaba sendo um pouco diferente.
+
+310
+00:19:51.000 --> 00:19:53.000
+E isso em páginas.
+
+311
+00:19:53.000 --> 00:19:55.000
+Significa que a interface vai ser diferente.
+
+312
+00:19:55.000 --> 00:19:57.000
+Então eu tenho o meu de referência.
+
+313
+00:19:57.000 --> 00:19:59.000
+E a gente vai gerar em tempo real.
+
+314
+00:20:00.000 --> 00:20:27.600
+Até a próxima aula, tchau tchau.
+

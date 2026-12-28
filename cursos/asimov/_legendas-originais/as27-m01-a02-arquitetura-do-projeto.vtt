@@ -1,0 +1,226 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.400
+Olá, muito bem-vindos a nossa aula novamente.
+
+2
+00:00:02.400 --> 00:00:06.500
+E nessa aula eu vou te mostrar como é que é a arquitetura do filme PRO.
+
+3
+00:00:06.500 --> 00:00:10.900
+Então, você está vendo aí na tela um diagrama que tem a arquitetura básica do filme PRO.
+
+4
+00:00:10.900 --> 00:00:20.700
+Então, o filme PRO é dividido basicamente em interface gráfica, um back-end e dentro do back-end ele faz chamadas ao Agno,
+
+5
+00:00:20.700 --> 00:00:24.000
+que faz chamadas à inteligência artificial da OpenAI.
+
+6
+00:00:24.000 --> 00:00:29.200
+Então, o fluxo ocorre da seguinte forma, você vai ter um usuário aqui no número 1,
+
+7
+00:00:29.200 --> 00:00:35.599
+ele vai fazer uma requisição na página, que é a página de entrada do filme PRO.
+
+8
+00:00:35.599 --> 00:00:42.200
+Você vai ter uma caixinha de busca e ele vai entrar com algum termo de busca, tipo sci-fi anos 80,
+
+9
+00:00:42.200 --> 00:00:45.599
+então filme parecido com o filme do Diana Jones e por aí vai.
+
+10
+00:00:45.599 --> 00:00:52.099
+Essa interface gráfica é composta de HTML, CSS e tem um pouquinho de Javascript.
+
+11
+00:00:52.099 --> 00:00:57.099
+Então, ela vai fazer uma chamada, JSON, para o endpoint recommendations,
+
+12
+00:00:57.099 --> 00:01:00.500
+que é o endpoint que tem uma função associada no FastAPI.
+
+13
+00:01:00.500 --> 00:01:04.500
+Lembrando que quem é o servidor mesmo, não é o FastAPI, é o vCore.
+
+14
+00:01:04.500 --> 00:01:10.599
+Mas assim, como o vCore é bem transparente, a gente não lida com ele diretamente, na maioria dos casos,
+
+15
+00:01:10.599 --> 00:01:16.099
+então a gente está mais preocupado com o que acontece depois dele, dentro do back-end.
+
+16
+00:01:16.099 --> 00:01:19.099
+O que acontece depois dele é o FastAPI, que é a parte mais interessante.
+
+17
+00:01:19.099 --> 00:01:27.900
+Então o FastAPI vai ter lá uma função que vai ser executada e vai passar esse pedido de recomendação do filme
+
+18
+00:01:27.900 --> 00:01:29.699
+para o agente Agno, tá?
+
+19
+00:01:29.699 --> 00:01:34.699
+Então ele vai fazer uma instanciação do agente Agno e aí vai passar essa solicitação.
+
+20
+00:01:34.699 --> 00:01:38.300
+Aí o Agno vai utilizar a inteligência artificial do OpenAI.
+
+21
+00:01:38.300 --> 00:01:43.900
+A inteligência artificial é a que vai usar o poder cognitivo dela para orquestrar a busca.
+
+22
+00:01:43.900 --> 00:01:48.599
+Ela vai utilizar ferramentas internamente, ela tem uma ferramenta de busca web.
+
+23
+00:01:48.599 --> 00:01:53.599
+Eu estou utilizando aqui o motor de busca do DuckDuckGo, mas poderia ser o Google também.
+
+24
+00:01:53.599 --> 00:01:57.900
+Ou poderia ser mais de um, você pode adicionar mais de um para ter mais resultados.
+
+25
+00:01:57.900 --> 00:02:03.400
+E o prompt é enviado para a IA pelo Agno, o prompt mais um esquema de resposta.
+
+26
+00:02:03.400 --> 00:02:08.800
+Por quê? Porque eu quero aproveitar no FastAPI a resposta da IA.
+
+27
+00:02:08.800 --> 00:02:15.899
+Se for texto puro a resposta, não adianta para mim, porque o Python não tem poder cognitivo de entender o texto.
+
+28
+00:02:15.899 --> 00:02:21.899
+Mas se o OpenAI, que tem esse poder cognitivo, conseguir estruturar a resposta num JSON
+
+29
+00:02:21.899 --> 00:02:29.899
+e esse JSON dentro do Agno for validado e transformado em um objeto Pydentic, que é um objeto Python.
+
+30
+00:02:29.899 --> 00:02:37.600
+O back-end tem condições de retornar esse objeto na forma de JSON para o front-end.
+
+31
+00:02:37.600 --> 00:02:42.699
+E aí vai aparecer para o usuário aquela lista de filmes que são as recomendações.
+
+32
+00:02:42.699 --> 00:02:48.500
+É claro que o orquestrador da busca é o OpenAI, é a Inteligência Artificial.
+
+33
+00:02:48.500 --> 00:02:54.500
+A Inteligência Artificial, além de usar a ferramenta de busca, ela vai usar uma ferramenta que a gente vai desenvolver também.
+
+34
+00:02:54.500 --> 00:03:01.500
+Porque a ferramenta de busca como DuckDuckGo, Google, Bind, eles são ferramentas de busca geral.
+
+35
+00:03:01.500 --> 00:03:03.500
+Não são ferramentas de busca de filme.
+
+36
+00:03:03.500 --> 00:03:08.300
+Então eu estou utilizando um API para isso, para essa ferramenta que a gente vai criar.
+
+37
+00:03:08.300 --> 00:03:11.100
+Essa é uma API gratuita, o OMDB.
+
+38
+00:03:11.100 --> 00:03:15.300
+Tem a IMDB, mas ela é paga, se não me engano, e é a mais conhecida.
+
+39
+00:03:15.300 --> 00:03:23.699
+Mas o que eu queria dessa OMDB eram alguns fatos sobre o filme, como por exemplo a nota do IMDB que ele tem aqui.
+
+40
+00:03:23.699 --> 00:03:33.300
+Pôsteres, atores, ou seja, confirmar algumas coisas que numa busca geral pela internet pode ser que não esteja batendo esses dados.
+
+41
+00:03:33.300 --> 00:03:38.699
+E aqui a Inteligência Artificial vai poder utilizar uma ferramenta providenciada pelo Agno,
+
+42
+00:03:38.699 --> 00:03:43.100
+ferramenta que a gente escreve e providencia através do Agno, para fazer busca nessa API.
+
+43
+00:03:43.100 --> 00:03:48.899
+Aí isso vai fazer com que os resultados sejam muito mais assertivos, assim tenha muito menos erros.
+
+44
+00:03:48.899 --> 00:03:59.699
+Então ao longo do projeto a gente vai começar com uma parte mais simples, que é a conversa do agente com a ferramenta de busca, DuckDuckGo.
+
+45
+00:03:59.699 --> 00:04:06.500
+E depois a gente vai estruturando ele para que ele tenha suas próprias ferramentas, que é a ferramenta de busca no OMDB,
+
+46
+00:04:06.500 --> 00:04:11.100
+até passar pela API e finalmente ter a interface gráfica.
+
+47
+00:04:11.100 --> 00:04:13.899
+A gente vai fazendo a coisa por estádios.
+
+48
+00:04:13.899 --> 00:04:22.500
+E eu vou te mostrar esses estádios, não necessariamente um versionamento como Git, mas em diretórios com versões diferentes,
+
+49
+00:04:22.500 --> 00:04:26.500
+porque eu quero que você tenha a capacidade de comparar, mesmo sem saber usar o Git.
+
+50
+00:04:26.500 --> 00:04:30.899
+Então vai ficar filme pro V1, filme pro V2, até a gente chegar à versão final.
+
+51
+00:04:30.899 --> 00:04:37.500
+Então você tem uma ideia da arquitetura, não uma arquitetura complexa, só que é uma arquitetura assíncrona,
+
+52
+00:04:37.500 --> 00:04:46.700
+porque o FastAPI é assíncrono e o cliente Agno, que é um cliente de IA, ele também é assíncrono, ele tem a capacidade de ser assíncrono.
+
+53
+00:04:46.700 --> 00:04:50.100
+Na próxima aula a gente vai começar a fazer a implementação desse projeto.
+
+54
+00:04:50.100 --> 00:04:54.700
+Lembre-se que ele vai começar com uma coisa bem simples e depois a gente vai deixando ele mais aperfeiçoado.
+
+55
+00:04:54.700 --> 00:04:59.899
+A gente vai melhorando, melhorando, até chegar na parte da API e depois a interface gráfica.
+
+56
+00:04:59.899 --> 00:05:02.899
+Tá bom? Então a gente fica aí. Até a próxima aula. Tchau, tchau.
+

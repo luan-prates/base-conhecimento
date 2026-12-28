@@ -8,10 +8,10 @@ ds=json.load(open(MAPA,encoding='utf8'))
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from html_md import md
 CJ=os.path.join(os.path.dirname(MAPA),'curso.json')
-CF={'nome':'MBA em Engenharia de Software com IA','prefixo':'fc','indice':'00-mba-full-cycle.md','html':False,'revisada':[],'rodape':''}
+CF={'nome':'MBA em Engenharia de Software com IA','prefixo':'fc','indice':'00-mba-full-cycle.md','html':False,'revisada':[],'rodape':'','escola':'Full Cycle','referer':''}
 if os.path.exists(CJ): CF.update(json.load(open(CJ,encoding='utf8')))
 CURSO=CF['nome']; IND=CF['indice']
-UA={'User-Agent':'Mozilla/5.0','Referer':'https://player.mediadelivery.net/'}
+UA={'User-Agent':'Mozilla/5.0','Referer':CF['referer'] or 'https://player.mediadelivery.net/'}
 def slug(s,n=60):
     s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
     s=re.sub('[^a-z0-9]+','-',s).strip('-')
@@ -147,7 +147,7 @@ for d in ds:
         w(f"{OUT}/{d['dir']}/{m['dir']}/{m['arq']}",f"---\ntipo: modulo\ndisciplina: {q(d['nome'])}\nmodulo: {q(m['nome'])}\n---\n\n# {m['nome']} — {d['nome']}\n\n[{CURSO}](../../{IND}) › [{d['nome']}](../{d['arq']})\n\n## Aulas\n\n"+''.join(f"{a['n']}. {link(a,'')}{' — '+ts(a['s']) if a['s'] else ''}{MK[a['st']]}\n" for a in m['aulas']))
     w(f"{OUT}/{d['dir']}/{d['arq']}",f"---\ntipo: disciplina\ndisciplina: {q(d['nome'])}\n---\n\n# {d['nome']}\n\n[{CURSO}](../{IND})\n\n{len(A)} itens · {hm(soma(A))}\n\n## Módulos\n\n"+''.join(f"- [{m['nome']}]({m['dir']}/{m['arq']}) — {len(m['aulas'])} item(ns), {hm(soma(m['aulas']))}\n" for m in d['mods']))
 T=[j[2] for j in jobs]
-b=f"---\ntipo: curso\ncurso: {q(CURSO)}\n---\n\n# {CURSO}\n\nFull Cycle · {len(T)} itens · {hm(soma(T))}\n\n## Disciplinas\n\n"
+b=f"---\ntipo: curso\ncurso: {q(CURSO)}\n---\n\n# {CURSO}\n\n{CF['escola']} · {len(T)} itens · {hm(soma(T))}\n\n## Disciplinas\n\n"
 tri=None
 for i,d in enumerate(ds,1):
     if d.get('trilha')!=tri: tri=d['trilha']; b+=f"\n### {tri}\n\n"

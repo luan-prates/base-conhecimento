@@ -92,3 +92,14 @@ Mais 19 aulas: use a busca.
 ## Full Cycle 3.0 — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 6 aulas
+
+**Comece por estas:**
+
+- [Sistemas multi-agentes](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a10-sistemas-multi-agentes.md) — Criando Agentes com Agno, 27:45, 13 menções
+- [Pipeline multiagente sequencial](../cursos/asimov/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a05-pipeline-multiagente-sequencial.md) — Agente de Curadoria de Noticias (projeto), 10:11, 0 menções
+- [O que são agentes de IA?](../cursos/asimov/as24-criando-agentes-com-agno/m01-introducao/as24-m01-a03-o-que-sao-agentes-de-ia.md) — Criando Agentes com Agno, 02:37, 0 menções
+- [Workflow declarativo](../cursos/asimov/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a06-workflow-declarativo.md) — Agente de Curadoria de Noticias (projeto), 14:17, 7 menções
+- [O Agente em ação](../cursos/asimov/as26-agente-de-ia-para-criacao-de-conteudo-projeto/m01-projeto-completo/as26-m01-a04-o-agente-em-acao.md) — Agente de IA para criação de conteúdo (projeto), 08:27, 1 menções
+- [Lendo as transcrições](../cursos/asimov/as26-agente-de-ia-para-criacao-de-conteudo-projeto/m01-projeto-completo/as26-m01-a09-lendo-as-transcricoes.md) — Agente de IA para criação de conteúdo (projeto), 16:29, 1 menções

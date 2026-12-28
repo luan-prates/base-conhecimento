@@ -1,0 +1,2174 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.460
+Fala galera! Sejam bem-vindos para mais uma aula, porque é nessa aula aqui que a gente vai aprender a conectar o Hermes com o mundo.
+
+2
+00:00:08.460 --> 00:00:18.660
+Então, a nossa aula 6 vai ser sobre MCPs, que é um protocolo novo que conecta modelos de linguagem a serviços mais utilizados,
+
+3
+00:00:18.660 --> 00:00:25.500
+como a agenda do Google, o gerenciador de tarefas do Google, do Notion, enfim, vários serviços de terceiros.
+
+4
+00:00:25.500 --> 00:00:32.660
+Já possuem esse protocolo MCP, já servem os seus serviços em servidores através desse protocolo MCP,
+
+5
+00:00:32.660 --> 00:00:40.040
+que é um protocolo específico para se conectar com LLMs, então com essas inteligências artificiais generativas.
+
+6
+00:00:40.040 --> 00:00:43.540
+E é isso que a gente vai ver nessa aula, que é a nossa aula 6.
+
+7
+00:00:43.540 --> 00:00:49.200
+Então pessoal, vamos lá, sem muita enrolação, o que é um MCP? Vamos tentar entender isso.
+
+8
+00:00:49.200 --> 00:00:55.660
+Então antigamente, antes de existir MCPs, essa conexão de serviços, ela sempre foi necessária.
+
+9
+00:00:55.660 --> 00:01:05.320
+Então a gente sempre quis se conectar a serviços de terceiros, então por exemplo, um ERP ou um sistema interno da empresa se conectar com a agenda do Google,
+
+10
+00:01:05.320 --> 00:01:12.120
+ou então um outro sistema se conectar com o WhatsApp, e a gente fazia isso por um conceito chamado API,
+
+11
+00:01:12.120 --> 00:01:18.320
+que nada mais são do que rotas na internet que só transportam texto, então não tem nenhum visual.
+
+12
+00:01:18.320 --> 00:01:25.360
+A gente sabe que para sistemas não precisa ter nenhum front-end bonito ali, colorido e tudo mais, precisa só transportar texto.
+
+13
+00:01:25.360 --> 00:01:32.400
+Então para a inteligência artificial isso também não é diferente, então ela não precisa olhar que é uma página bonita,
+
+14
+00:01:32.400 --> 00:01:37.440
+ela só precisa receber o que ela quer de dados, e esses dados são textos.
+
+15
+00:01:37.440 --> 00:01:45.199
+E existe um protocolo específico que também é uma camada à frente da API, à frente desses endpoints de API,
+
+16
+00:01:45.199 --> 00:01:48.959
+que conversa diretamente com esses modelos de inteligência artificial.
+
+17
+00:01:48.959 --> 00:01:54.480
+A gente no caso passaria uma URL para dentro de uma arquitetura específica de um agente de IDA,
+
+18
+00:01:54.480 --> 00:02:03.320
+que é a conexão de MCPs, vários frameworks já utilizam isso, dá para fazer isso com N8n, dá para fazer isso com o Agno utilizando o Python,
+
+19
+00:02:03.320 --> 00:02:11.240
+com o LingChain também, então não é um conceito novo, é um conceito feito pela Antropic, está bastante disseminado e a galera está usando bastante.
+
+20
+00:02:11.240 --> 00:02:16.399
+Então a gente vai passar uma URL específica para o Hermes ou para a inteligência artificial,
+
+21
+00:02:16.399 --> 00:02:22.679
+ela vai se conectar através de credenciais e ela vai conseguir fazer qualquer coisa dentro desse serviço,
+
+22
+00:02:22.679 --> 00:02:26.199
+ou qualquer coisa que a gente liberar ela para fazer.
+
+23
+00:02:26.199 --> 00:02:31.279
+Então o MCP é um serviço pronto para se conectar com uma inteligência artificial,
+
+24
+00:02:31.279 --> 00:02:41.720
+então ele é um protocolo padronizado que todas as LLMs já esperam aquela mesma arquitetura para conseguir utilizar o serviço que está por de trás.
+
+25
+00:02:41.720 --> 00:02:46.520
+E o motivo pessoal de eu ter citado bastante o Google Calendar aqui, a agenda do Google nessa aula,
+
+26
+00:02:46.520 --> 00:02:51.000
+é que é o MCP que a gente vai conectar no nosso Hermes hoje,
+
+27
+00:02:51.000 --> 00:02:57.600
+porque aumentar o escopo do Hermes e conectar ele com a nossa agenda, isso dá para fazer muita coisa,
+
+28
+00:02:57.600 --> 00:03:03.520
+então a gente pode já começar a utilizar o Hermes como nosso assistente pessoal, pedindo para ele cuidar da nossa agenda,
+
+29
+00:03:03.520 --> 00:03:09.440
+então analisando os lembretes, nos lembrando ali no Telegram, mandando mensagens,
+
+30
+00:03:09.440 --> 00:03:13.880
+sendo chato para que a gente não perca um horário ou faça uma tarefa,
+
+31
+00:03:13.880 --> 00:03:18.479
+então acho bastante legal, abre bastante o escopo aqui para a criatividade de cada um,
+
+32
+00:03:18.479 --> 00:03:26.559
+a gente conectar esse serviço também e aí também a gente vai fazer uma skill ativa que dispara sozinha através do Chrome,
+
+33
+00:03:26.559 --> 00:03:32.119
+que é o que a gente viu na aula passada, utilizando esse MCP do Google Calendar, beleza?
+
+34
+00:03:32.119 --> 00:03:36.039
+Então a gente vai fazer isso pessoal em quatro passos simples,
+
+35
+00:03:36.039 --> 00:03:39.520
+então primeiro a gente vai achar o MCP que a gente quer conectar,
+
+36
+00:03:39.520 --> 00:03:47.240
+depois a gente vai habilitar essa API, depois a gente vai gerar as credenciais e aí conectar esse MCP no Hermes,
+
+37
+00:03:47.240 --> 00:03:50.759
+então a primeira coisa que a gente precisa fazer é achar esse MCP.
+
+38
+00:03:50.759 --> 00:03:53.320
+Tá, e Samuel, como que eu faço para achar isso?
+
+39
+00:03:53.320 --> 00:03:57.679
+Pessoal, é muito simples, então eu vou aqui abrir até um outro usuário,
+
+40
+00:03:57.679 --> 00:04:03.000
+aqui a gente pode colocar o nome do serviço ao lado de MCP Server,
+
+41
+00:04:03.000 --> 00:04:07.600
+então por exemplo aqui, até já achou lá porque eu estava pesquisando,
+
+42
+00:04:07.600 --> 00:04:10.679
+Google Calendar MCP Server, já vai achar aqui,
+
+43
+00:04:10.679 --> 00:04:15.119
+se eu colocar outra coisa, por exemplo, YouTube,
+
+44
+00:04:15.119 --> 00:04:17.959
+alguém já deve ter feito um MCP do YouTube,
+
+45
+00:04:17.959 --> 00:04:22.279
+YouTube MCP Server, olha, já achou no GitHub um MCP do YouTube,
+
+46
+00:04:22.279 --> 00:04:27.160
+então o que a gente vai fazer aqui agora é só para mostrar como é que a gente acha MCPs de outros serviços,
+
+47
+00:04:27.160 --> 00:04:30.839
+então aqui tem toda a documentação ensinando como conectar esse MCP,
+
+48
+00:04:30.839 --> 00:04:35.600
+o que tu pode fazer é dar um CTRL A aqui nessa página, colar lá no Hermes e pedir para ele te ajudar,
+
+49
+00:04:35.600 --> 00:04:41.600
+entregando o passo a passo de tudo que tu precisa fazer para que aí sim o Hermes consiga conectar nesse MCP,
+
+50
+00:04:41.600 --> 00:04:44.200
+só que a gente vai fazer isso com o do Google Calendar,
+
+51
+00:04:44.200 --> 00:04:49.279
+inclusive o Google já hospeda esse serviço que está por detrás de um protocolo MCP,
+
+52
+00:04:49.279 --> 00:04:53.600
+já está hospedado pelo Google e está liberado para a gente conectar, então a gente vai utilizar ele,
+
+53
+00:04:53.600 --> 00:04:59.640
+então nessa página aqui, nada mais é do que uma documentação para requisitos de coisas que a gente precisa fazer,
+
+54
+00:04:59.640 --> 00:05:03.559
+ou o Hermes fazer, então aqui a grande maioria das coisas o Hermes consegue fazer,
+
+55
+00:05:03.559 --> 00:05:06.279
+para que a gente consiga se conectar através desse protocolo,
+
+56
+00:05:06.279 --> 00:05:08.799
+então aqui ensina tudo, toda a configuração,
+
+57
+00:05:08.799 --> 00:05:12.160
+e tudo que a gente precisa fazer então é dar um CTRL A na página,
+
+58
+00:05:12.160 --> 00:05:16.600
+abrir lá o teu canal predileto para bater um papo com o Hermes,
+
+59
+00:05:16.600 --> 00:05:19.160
+e aí sim colar aqui e falar assim,
+
+60
+00:05:19.160 --> 00:05:25.320
+Hermes, me ajude a conectar nesse MCP,
+
+61
+00:05:25.320 --> 00:05:33.399
+quero que você tenha acesso à minha agenda,
+
+62
+00:05:33.399 --> 00:05:39.359
+o que eu preciso fazer aqui para te ajudar,
+
+63
+00:05:39.359 --> 00:05:44.559
+então tem coisas que o Hermes não consegue fazer, que é ativar a API do Google Calendar,
+
+64
+00:05:44.559 --> 00:05:46.839
+e outra gerar as credenciais disso,
+
+65
+00:05:46.839 --> 00:05:49.720
+então provavelmente é isso que ele vai me pedir, vamos aguardar aqui,
+
+66
+00:05:49.720 --> 00:05:51.679
+então ele está executando ali,
+
+67
+00:05:51.679 --> 00:05:54.480
+ele está visualizando na verdade algumas Skills,
+
+68
+00:05:54.480 --> 00:05:59.720
+para entender se ele já tem alguma Skill que ajude ele a se conectar com MCPs,
+
+69
+00:05:59.720 --> 00:06:05.239
+ou às vezes ele está executando uma Skill mais estruturada para ler e entender uma documentação,
+
+70
+00:06:05.959 --> 00:06:09.880
+o Hermes já vem com bastante Skills prontas,
+
+71
+00:06:09.880 --> 00:06:11.920
+então a gente consegue criar infinitas Skills,
+
+72
+00:06:11.920 --> 00:06:14.760
+mas quando você instala ele, ele já vem com um pacote de Skills,
+
+73
+00:06:14.760 --> 00:06:18.119
+e você pode até pedir para ele ir te mostrando todas as Skills que ele tem,
+
+74
+00:06:18.119 --> 00:06:20.799
+que ele vai te mostrando assim como a gente fez na última aula,
+
+75
+00:06:20.799 --> 00:06:23.040
+então beleza, ele me devolveu aqui uma resposta,
+
+76
+00:06:23.040 --> 00:06:24.279
+vamos ver o que ele falou,
+
+77
+00:06:24.279 --> 00:06:28.959
+entendido, o Google Calendar é um servidor HTTP remoto com o Auth 2.0,
+
+78
+00:06:28.959 --> 00:06:30.839
+o processo tem duas partes,
+
+79
+00:06:30.839 --> 00:06:34.000
+o setup no Google Cloud e a configuração no Hermes,
+
+80
+00:06:34.000 --> 00:06:35.200
+beleza, então visão geral,
+
+81
+00:06:35.200 --> 00:06:37.760
+criar um projeto, ativar APIs,
+
+82
+00:06:37.760 --> 00:06:41.279
+configurar tela de permissão OAuth e criar credenciais OAuth,
+
+83
+00:06:41.279 --> 00:06:42.720
+o que eu faço automaticamente,
+
+84
+00:06:42.720 --> 00:06:44.640
+script e autenticação do OAuth,
+
+85
+00:06:44.640 --> 00:06:47.880
+proxy local e configuração do Hermes para conectar,
+
+86
+00:06:47.880 --> 00:06:49.079
+então passo 1,
+
+87
+00:06:49.079 --> 00:06:51.519
+ele já está me dando o passo a passo estruturado aqui,
+
+88
+00:06:51.519 --> 00:06:53.920
+passo 1, você tem o G Cloud instalado?
+
+89
+00:06:53.920 --> 00:06:55.640
+a gente não tem o G Cloud instalado,
+
+90
+00:06:55.640 --> 00:06:58.959
+me diz o ID do seu projeto no Google Cloud,
+
+91
+00:06:58.959 --> 00:07:02.040
+ou se precisar criar um, vou rodar os comandos para você,
+
+92
+00:07:02.040 --> 00:07:04.920
+se tiver o G Cloud configurado, posso rodar direto?
+
+93
+00:07:04.920 --> 00:07:05.720
+a gente não tem,
+
+94
+00:07:05.720 --> 00:07:08.079
+então antes de mais nada, vamos falar aqui para ele,
+
+95
+00:07:08.079 --> 00:07:12.440
+eu não tenho o G Cloud instalado,
+
+96
+00:07:12.440 --> 00:07:16.519
+tem como eu fazer isso pela internet?
+
+97
+00:07:16.519 --> 00:07:18.200
+eu sei que tem como eu fazer isso pela internet,
+
+98
+00:07:18.200 --> 00:07:21.040
+vamos forçar ele a me trazer essa resposta,
+
+99
+00:07:21.040 --> 00:07:22.040
+então ele disse, sim,
+
+100
+00:07:22.040 --> 00:07:26.200
+tudo pode ser feito pelo navegador no Google Cloud Console,
+
+101
+00:07:26.200 --> 00:07:27.000
+que é isso que a gente quer,
+
+102
+00:07:27.000 --> 00:07:28.440
+vou te guiar passo a passo,
+
+103
+00:07:28.440 --> 00:07:29.279
+então passo 1,
+
+104
+00:07:29.279 --> 00:07:31.279
+vamos lá, cria ou selecione um projeto,
+
+105
+00:07:31.279 --> 00:07:33.000
+então vamos acessar aqui o que ele disse,
+
+106
+00:07:33.000 --> 00:07:34.679
+vamos só fazer assim,
+
+107
+00:07:34.679 --> 00:07:37.839
+vamos jogar aqui,
+
+108
+00:07:37.839 --> 00:07:40.399
+e esse cara aqui,
+
+109
+00:07:40.399 --> 00:07:42.320
+então a gente abre aqui o Google,
+
+110
+00:07:42.320 --> 00:07:46.320
+e cola console.cloud.google.com,
+
+111
+00:07:46.320 --> 00:07:49.359
+que é o que ele pediu aqui no nosso primeiro passo,
+
+112
+00:07:49.359 --> 00:07:50.720
+se não tiver projeto,
+
+113
+00:07:50.720 --> 00:07:52.440
+clique em select projeto,
+
+114
+00:07:52.440 --> 00:07:53.359
+new project,
+
+115
+00:07:53.359 --> 00:07:55.160
+e dê um nome, Hermes Calendar,
+
+116
+00:07:55.160 --> 00:07:56.119
+create,
+
+117
+00:07:56.119 --> 00:07:58.000
+e anota o project ID,
+
+118
+00:07:58.000 --> 00:07:59.519
+que aparece embaixo do nome,
+
+119
+00:07:59.519 --> 00:08:02.279
+aqui eu tenho algumas coisas que eu fiz no passado,
+
+120
+00:08:02.279 --> 00:08:03.880
+então tem um projeto já criado,
+
+121
+00:08:03.880 --> 00:08:05.040
+mas não é isso que a gente quer,
+
+122
+00:08:05.040 --> 00:08:08.040
+então a gente vem aqui em APIs e serviços,
+
+123
+00:08:08.040 --> 00:08:10.239
+vamos ver se a gente consegue achar aqui em biblioteca,
+
+124
+00:08:10.239 --> 00:08:12.040
+aqui eu estou só explorando,
+
+125
+00:08:12.040 --> 00:08:13.799
+eu também não sei onde é que fica pessoal,
+
+126
+00:08:13.799 --> 00:08:15.720
+então eu acho que é aqui pessoal,
+
+127
+00:08:15.720 --> 00:08:16.720
+qualquer coisa,
+
+128
+00:08:16.720 --> 00:08:18.720
+vocês podem pesquisar aqui em cima,
+
+129
+00:08:18.720 --> 00:08:20.079
+por Google Calendar,
+
+130
+00:08:20.079 --> 00:08:22.279
+mas era aquilo mesmo,
+
+131
+00:08:22.279 --> 00:08:24.600
+seguindo aquele caminho que eu fiz,
+
+132
+00:08:24.600 --> 00:08:28.160
+só vamos achar a API do Google Calendar aqui,
+
+133
+00:08:28.160 --> 00:08:29.399
+então ele achou,
+
+134
+00:08:29.399 --> 00:08:30.959
+Google Calendar API,
+
+135
+00:08:30.959 --> 00:08:34.719
+mas ele tem também o Google Calendar MCP API,
+
+136
+00:08:34.719 --> 00:08:37.039
+então a gente pode dar um CTRL A,
+
+137
+00:08:37.039 --> 00:08:38.000
+e mandar para ele,
+
+138
+00:08:38.000 --> 00:08:39.760
+olha o que eu achei,
+
+139
+00:08:39.760 --> 00:08:42.359
+quais dessas APIs,
+
+140
+00:08:42.359 --> 00:08:43.960
+preciso ativar,
+
+141
+00:08:43.960 --> 00:08:45.200
+então qualquer dúvida,
+
+142
+00:08:45.200 --> 00:08:46.960
+a gente pode ir perguntando para ele,
+
+143
+00:08:46.960 --> 00:08:49.039
+conforme a gente vai fazendo esse passo a passo,
+
+144
+00:08:49.039 --> 00:08:50.359
+ele vai saber nos instruir,
+
+145
+00:08:54.719 --> 00:08:56.840
+ative as duas primeiras,
+
+146
+00:08:56.840 --> 00:08:58.520
+Google Calendar API,
+
+147
+00:08:58.559 --> 00:09:00.640
+e Calendar MCP API,
+
+148
+00:09:00.640 --> 00:09:02.359
+então vamos entrar nessa primeira,
+
+149
+00:09:02.359 --> 00:09:04.239
+vamos ver se já não está ativado na minha,
+
+150
+00:09:04.239 --> 00:09:05.400
+não, não está ativado na minha,
+
+151
+00:09:05.400 --> 00:09:06.200
+então vou ativar,
+
+152
+00:09:06.200 --> 00:09:07.479
+beleza, ativou,
+
+153
+00:09:07.479 --> 00:09:08.960
+agora eu volto,
+
+154
+00:09:08.960 --> 00:09:12.840
+agora a gente vai ativar a Calendar MCP API,
+
+155
+00:09:16.960 --> 00:09:19.320
+agora a gente já pode até perguntar aqui para ele,
+
+156
+00:09:19.320 --> 00:09:21.640
+e agora, qual o próximo passo?
+
+157
+00:09:21.640 --> 00:09:23.200
+e a gente vai fazendo em tempo real,
+
+158
+00:09:23.200 --> 00:09:25.400
+você também pode tirar Print Screen da tela,
+
+159
+00:09:25.400 --> 00:09:26.159
+e enviar para ele,
+
+160
+00:09:26.159 --> 00:09:27.159
+ele vai entender,
+
+161
+00:09:27.159 --> 00:09:28.919
+mas aqui só dando um CTRL A,
+
+162
+00:09:28.919 --> 00:09:29.799
+pegando só texto,
+
+163
+00:09:29.799 --> 00:09:30.679
+enviando só texto,
+
+164
+00:09:30.679 --> 00:09:32.239
+ele também entende bem,
+
+165
+00:09:32.239 --> 00:09:35.400
+então agora é a tela de permissão ou Alt,
+
+166
+00:09:35.400 --> 00:09:36.359
+acesse,
+
+167
+00:09:36.359 --> 00:09:37.840
+então ele já deu até o link para a gente,
+
+168
+00:09:37.840 --> 00:09:39.320
+então deixa eu copiar o link,
+
+169
+00:09:41.159 --> 00:09:42.200
+e vamos jogar aqui,
+
+170
+00:09:43.479 --> 00:09:46.479
+então console.cloud.google.com,
+
+171
+00:09:46.479 --> 00:09:48.000
+Alt Overview,
+
+172
+00:09:48.000 --> 00:09:49.119
+então ele diz ali também,
+
+173
+00:09:49.119 --> 00:09:51.960
+você deve ver um botão Get Started,
+
+174
+00:09:51.960 --> 00:09:52.880
+ou Começar,
+
+175
+00:09:52.880 --> 00:09:55.440
+clica nele e me fala o que aparece na tela,
+
+176
+00:09:55.479 --> 00:09:57.679
+então ali deu visão geral do Alt,
+
+177
+00:09:57.679 --> 00:09:58.479
+vamos começar,
+
+178
+00:09:58.479 --> 00:09:59.880
+então acho que é esse botão aqui,
+
+179
+00:10:00.000 --> 00:10:00.860
+Vamos clicar nele.
+
+180
+00:10:00.860 --> 00:10:03.060
+Então agora ele está pedindo o nome do app.
+
+181
+00:10:03.060 --> 00:10:07.800
+O app a gente pode botar hermes-calendar.
+
+182
+00:10:07.800 --> 00:10:10.360
+O e-mail para suporte, eu vou botar o meu mesmo.
+
+183
+00:10:10.360 --> 00:10:12.960
+O público a gente só pode colocar interno
+
+184
+00:10:12.960 --> 00:10:15.160
+quando a gente está dentro de uma conta workspace, tá?
+
+185
+00:10:15.160 --> 00:10:17.160
+Como aqui eu não estou na conta workspace,
+
+186
+00:10:17.160 --> 00:10:21.059
+aí a gente só pode colocar o serviço público do tipo externo, tá?
+
+187
+00:10:21.059 --> 00:10:22.959
+Então é disponível para qualquer usuário.
+
+188
+00:10:22.959 --> 00:10:25.799
+Qualquer usuário de teste que tenha uma conta no Google, né? Claro.
+
+189
+00:10:25.799 --> 00:10:28.059
+Então vamos deixar o externo marcado.
+
+190
+00:10:28.059 --> 00:10:28.920
+Então avançar.
+
+191
+00:10:28.920 --> 00:10:31.459
+Então dados de contato, posso colocar o mesmo.
+
+192
+00:10:31.459 --> 00:10:34.919
+E aí eu concordo que li os termos, mesmo sem ter lido, ok.
+
+193
+00:10:34.919 --> 00:10:36.860
+E aí venho em criar.
+
+194
+00:10:36.860 --> 00:10:40.060
+Então aqui o que eu estou fazendo é criando um projeto e configurando ele, tá?
+
+195
+00:10:40.060 --> 00:10:43.619
+Porque eu vou atrelar essa conexão a esse projeto que eu criei no Google.
+
+196
+00:10:43.619 --> 00:10:48.060
+Porque daí o Google sabe que eu estou fazendo aquele acesso através desse projeto aqui,
+
+197
+00:10:48.060 --> 00:10:50.820
+que é o hermes-calendar ali que a gente criou juntos.
+
+198
+00:10:50.820 --> 00:10:53.860
+Ó, beleza. Então aqui agora ele já deu visão geral de OAuth,
+
+199
+00:10:53.860 --> 00:10:55.959
+métricas e checkup do projeto.
+
+200
+00:10:55.959 --> 00:11:00.520
+Então deixa eu dar um CTRL A aqui e vou colar para ele aqui, ó.
+
+201
+00:11:00.520 --> 00:11:02.259
+Pronto.
+
+202
+00:11:02.259 --> 00:11:05.419
+E agora? Pode ver que eu estou fazendo todo o passo a passo com ele.
+
+203
+00:11:05.419 --> 00:11:07.059
+E essa mesma estratégia, pessoal,
+
+204
+00:11:07.059 --> 00:11:10.360
+vocês podem fazer para tudo que vocês querem configurar no Open Cloud.
+
+205
+00:11:10.360 --> 00:11:14.419
+Eu nem saberia citar todas as coisas aqui que a gente pode fazer com isso,
+
+206
+00:11:14.419 --> 00:11:17.419
+porque, nossa, isso aí, a criatividade é infinita.
+
+207
+00:11:17.419 --> 00:11:18.760
+Podem fazer o que vocês quiserem.
+
+208
+00:11:18.760 --> 00:11:22.660
+Então aqui eu estou dando alguns parâmetros de como utilizar o hermes.
+
+209
+00:11:22.660 --> 00:11:25.959
+Então, beleza, pessoal. O hermes aqui nos trouxe a resposta.
+
+210
+00:11:25.959 --> 00:11:29.160
+Então ele pediu para a gente agora criar as credenciais.
+
+211
+00:11:29.160 --> 00:11:33.660
+Ele até deu um link ali, mas esse link é esse mesmo que está aparecendo aqui,
+
+212
+00:11:33.660 --> 00:11:36.660
+o criar um client OAuth.
+
+213
+00:11:36.660 --> 00:11:41.059
+Então clicando nele, ele já vai pedir aqui para a gente identificar o tipo de app.
+
+214
+00:11:41.059 --> 00:11:47.160
+E o hermes também nos avisou ali que o tipo da aplicação tem que ser uma aplicação para desktop.
+
+215
+00:11:47.160 --> 00:11:52.459
+Então o tipo da aplicação, aqui tem aplicativo web, Android, extensão do Chrome, iOS, TVs
+
+216
+00:11:52.459 --> 00:11:55.760
+e app para computador, que é esse desktop app.
+
+217
+00:11:55.760 --> 00:11:57.860
+Então a gente escolhe essa opção.
+
+218
+00:11:57.860 --> 00:12:03.959
+O nome a gente pode colocar como hermes e apertar em criar.
+
+219
+00:12:03.959 --> 00:12:07.559
+Beleza, então aqui ele disse client OAuth criado.
+
+220
+00:12:07.559 --> 00:12:10.460
+E, pessoal, muita atenção aqui nessa tela, tá?
+
+221
+00:12:10.460 --> 00:12:15.559
+Porque aqui não disponibilize esse ID aqui, nem a chave secreta para ninguém.
+
+222
+00:12:15.559 --> 00:12:18.559
+Então isso aqui é o acesso pessoal de vocês,
+
+223
+00:12:18.660 --> 00:12:22.660
+as chaves de acesso para a agenda, para o calendar de vocês do Google, tá?
+
+224
+00:12:22.660 --> 00:12:25.160
+Então eu estou mostrando aqui só para fins educativos, né?
+
+225
+00:12:25.160 --> 00:12:29.559
+Se bem que essa aqui é a minha conta pessoal, mas tudo bem, depois eu excluo esse projeto.
+
+226
+00:12:29.559 --> 00:12:33.160
+Então o que eu vou mandar para ele aqui é o ID do cliente.
+
+227
+00:12:33.160 --> 00:12:36.360
+Então ID client.
+
+228
+00:12:36.360 --> 00:12:39.860
+Eu copio, envio.
+
+229
+00:12:39.860 --> 00:12:45.059
+Aí dou nova linha aqui, chave secreta do cliente.
+
+230
+00:12:45.059 --> 00:12:47.860
+E aí eu copio e envio também.
+
+231
+00:12:47.860 --> 00:12:51.460
+E aqui tem como eu baixar um Json, eu clico também para baixar.
+
+232
+00:12:51.460 --> 00:12:55.960
+Pode ver que já baixou e eu vou jogar esse Json para cá.
+
+233
+00:12:55.960 --> 00:13:01.259
+Não sei se eu consegui fazer isso, mas deixa eu primeiro enviar esse aqui para ele.
+
+234
+00:13:01.259 --> 00:13:07.860
+E agora eu vou enviar o Json que vem no documento, vem em download, tá aqui.
+
+235
+00:13:07.860 --> 00:13:10.460
+Vou enviar para ele também, então beleza.
+
+236
+00:13:10.460 --> 00:13:15.160
+Então ele até falou ali que interrompeu ali porque eu enviei duas mensagens,
+
+237
+00:13:15.160 --> 00:13:17.759
+mas não tem problema, ele vai se achar no histórico, tá?
+
+238
+00:13:17.759 --> 00:13:19.160
+Só aguardar agora a resposta dele.
+
+239
+00:13:19.160 --> 00:13:23.360
+E o que a gente tinha para fazer aqui por enquanto no calendar era isso.
+
+240
+00:13:23.360 --> 00:13:26.360
+Vamos ver se ele pede mais alguma coisa, só aguardar agora.
+
+241
+00:13:26.360 --> 00:13:29.860
+Então ele falou ali ótimo, agora eu vou fazer o fluxo out completo
+
+242
+00:13:29.860 --> 00:13:32.759
+para pegar o refresh token e configurar o Hermes.
+
+243
+00:13:32.759 --> 00:13:38.660
+Vou rodar um servidor local para capturar o código de autorização automaticamente, beleza.
+
+244
+00:13:38.660 --> 00:13:42.259
+Então o que ele falou aqui agora é que ele vai rodar um servidor próprio
+
+245
+00:13:42.259 --> 00:13:46.759
+para que a gente consiga se autenticar com o Google aqui no nosso navegador, tá?
+
+246
+00:13:46.759 --> 00:13:50.559
+Então ele vai abrir o navegador e vai ter aquela conexãozinha que o Google pede
+
+247
+00:13:50.559 --> 00:13:54.860
+quando a gente autoriza a conexão de algum aplicativo do Google em outros aplicativos.
+
+248
+00:13:54.860 --> 00:13:57.360
+Então é exatamente isso que ele vai fazer aqui para nós.
+
+249
+00:13:59.860 --> 00:14:02.860
+Então volta e meia pessoal, isso aqui a gente não tinha visto ainda.
+
+250
+00:14:02.860 --> 00:14:05.960
+O Hermes ele pediu para a gente aprovar um comando, tá?
+
+251
+00:14:05.960 --> 00:14:08.660
+E quando chega o comando, então pode ver aqui é um código,
+
+252
+00:14:08.660 --> 00:14:13.460
+ele vai pedir e dar algumas opções, então aprovar agora ou sempre, né?
+
+253
+00:14:13.460 --> 00:14:16.459
+Então dá para botar sempre ou tu pode negar.
+
+254
+00:14:16.459 --> 00:14:20.559
+Então pessoal, o Hermes trouxe aqui para a gente uma resposta e ele falou ali, ó.
+
+255
+00:14:20.559 --> 00:14:22.660
+Espera, há um problema na arquitetura aqui.
+
+256
+00:14:22.660 --> 00:14:30.660
+O servidor de callback na porta 4444 está rodando no meu servidor WSL.
+
+257
+00:14:30.660 --> 00:14:32.459
+Ah, esse é um ponto importante.
+
+258
+00:14:32.459 --> 00:14:36.959
+Mas o Google vai direcionar para localhost no seu navegador Windows.
+
+259
+00:14:36.959 --> 00:14:39.459
+Então, ó, é importante o que ele está falando aqui é o seguinte.
+
+260
+00:14:39.459 --> 00:14:42.959
+Esse computador do qual eu estou aqui com o Telegram aberto,
+
+261
+00:14:42.959 --> 00:14:46.660
+ele não é o computador do qual eu instalei o Hermes com vocês.
+
+262
+00:14:46.660 --> 00:14:50.459
+Então lembrando que eu instalei o Hermes num sistema operacional Windows, tá?
+
+263
+00:14:50.459 --> 00:14:55.160
+Então como ele vai ter que subir um servidor próprio para fazer essa autenticação,
+
+264
+00:14:55.160 --> 00:14:59.160
+a gente precisa estar no mesmo computador que o Hermes está instalado.
+
+265
+00:14:59.160 --> 00:15:03.760
+Então dito isso, eu vou aqui começar a gravar a tela do meu outro computador.
+
+266
+00:15:03.760 --> 00:15:09.459
+Eu já instalei o Telegram aqui no outro computador para a gente começar a bater um papo com ele.
+
+267
+00:15:09.459 --> 00:15:13.459
+Então beleza, pessoal, eu já estou aqui na máquina Windows onde a gente instalou o Hermes.
+
+268
+00:15:13.459 --> 00:15:19.160
+Para continuar a conversa aqui, eu instalei o Telegram e vou continuar na mesma conversa que eu estava tendo no outro computador, né?
+
+269
+00:15:19.160 --> 00:15:22.059
+Então ele pediu lá, ó, o passo, autorize o acesso.
+
+270
+00:15:22.059 --> 00:15:24.459
+Abra essa URL no seu navegador.
+
+271
+00:15:25.359 --> 00:15:26.959
+Então eu colo aqui em cima.
+
+272
+00:15:26.959 --> 00:15:30.459
+Então ele pediu para fazer o login, eu vou fazer o login com a minha conta pessoal.
+
+273
+00:15:30.459 --> 00:15:31.859
+Ok, botei a minha senha.
+
+274
+00:15:31.859 --> 00:15:34.160
+Deu um probleminha, então ó, acesso bloqueado.
+
+275
+00:15:34.160 --> 00:15:38.859
+O app Hermes Calendar não concluiu o progresso de validação do Google.
+
+276
+00:15:38.859 --> 00:15:45.359
+O app está a ser testado e só pode ser acedida por testadores aprovados pelo programador.
+
+277
+00:15:45.359 --> 00:15:46.859
+Então o que deve ter acontecido?
+
+278
+00:15:46.859 --> 00:15:51.260
+Porque eu estou numa conta aqui do meu navegador que não é o e-mail que eu usei, né?
+
+279
+00:15:51.260 --> 00:15:54.559
+Então deixa eu abrir aqui uma outra conta que é o do e-mail.
+
+280
+00:15:54.559 --> 00:15:55.660
+Então vamos colar de novo.
+
+281
+00:15:56.660 --> 00:15:57.459
+Vamos ver se aqui dá.
+
+282
+00:15:58.359 --> 00:16:01.559
+E se não der também a gente pergunta para o Hermes e vamos ver o que ele sugere, ó.
+
+283
+00:16:01.559 --> 00:16:02.760
+Então não deu também.
+
+284
+00:16:02.760 --> 00:16:05.660
+Então vamos dar um CTRL A, abrir aqui o Telegram e falar.
+
+285
+00:16:05.660 --> 00:16:07.059
+Hermes, não deu bom.
+
+286
+00:16:07.059 --> 00:16:09.260
+Meu chapa, me ajude.
+
+287
+00:16:09.260 --> 00:16:11.059
+E aí vou colar o que a gente achou.
+
+288
+00:16:11.059 --> 00:16:12.359
+Vamos só guardar agora.
+
+289
+00:16:12.359 --> 00:16:13.260
+Ó, tranquilo.
+
+290
+00:16:13.260 --> 00:16:16.959
+O problema é que você escolheu external na tela de OAuth.
+
+291
+00:16:16.959 --> 00:16:20.459
+Então precisa adicionar seu e-mail como usuário de teste.
+
+292
+00:16:20.459 --> 00:16:23.459
+Solução rápida, adicionar o e-mail de teste.
+
+293
+00:16:23.459 --> 00:16:28.160
+Então ele deu aqui um link, a gente vai entrar nesse link para adicionar o e-mail como testador.
+
+294
+00:16:28.160 --> 00:16:34.260
+Se não me engano a gente tinha feito isso, mas por algum motivo acho que não funcionou.
+
+295
+00:16:34.359 --> 00:16:37.559
+Usuários de teste, ADD, agora sim.
+
+296
+00:16:37.559 --> 00:16:42.660
+Vamos só ir ali nos usuários de teste e adicionar o e-mail como usuário e salvar.
+
+297
+00:16:43.660 --> 00:16:46.160
+Beleza, é para estar funcionando.
+
+298
+00:16:46.160 --> 00:16:48.660
+Eu não sei se aqui já é para a gente publicar ou não.
+
+299
+00:16:48.660 --> 00:16:49.760
+Deixa eu perguntar para ele.
+
+300
+00:16:49.760 --> 00:16:53.959
+Então eu dei um CTRL A, CTRL C e vou colar aqui.
+
+301
+00:16:53.959 --> 00:16:57.359
+O app não está publicado, está testando.
+
+302
+00:16:57.359 --> 00:16:59.559
+Devo publicar?
+
+303
+00:16:59.559 --> 00:17:02.559
+Então vamos fazer essa pergunta para o Hermes, vamos ver o que ele traz.
+
+304
+00:17:02.559 --> 00:17:04.160
+Ó, não precisa publicar.
+
+305
+00:17:04.260 --> 00:17:07.559
+O modo testando está perfeito para uso pessoal.
+
+306
+00:17:07.559 --> 00:17:08.059
+Ok.
+
+307
+00:17:08.059 --> 00:17:12.859
+Agora que a gente já colocou, ele pediu para a gente tentar fazer a autorização de novo.
+
+308
+00:17:12.859 --> 00:17:17.059
+Então a gente copia o link e vamos lá tentar fazer a autorização de novo.
+
+309
+00:17:19.359 --> 00:17:21.359
+Então beleza, caiu no link lá de novo.
+
+310
+00:17:21.359 --> 00:17:23.160
+Vamos logar aqui com a nossa conta.
+
+311
+00:17:23.160 --> 00:17:25.359
+Ó, Google não verificou este app.
+
+312
+00:17:25.359 --> 00:17:29.059
+Você recebeu acesso a um app que está em teste no momento.
+
+313
+00:17:29.059 --> 00:17:32.459
+Continua apenas se conhecer o desenvolvedor que convidou você.
+
+314
+00:17:32.559 --> 00:17:33.859
+Então continuar.
+
+315
+00:17:33.859 --> 00:17:35.859
+No caso, eu mesmo me convidei.
+
+316
+00:17:35.859 --> 00:17:39.859
+Então ó, selecione o que o app Hermes Calendar pode acessar.
+
+317
+00:17:39.859 --> 00:17:41.859
+Então vamos selecionar tudo aqui ó.
+
+318
+00:17:41.859 --> 00:17:44.059
+Então vocês podem selecionar só o que vocês quiserem, tá?
+
+319
+00:17:44.059 --> 00:17:47.359
+Mas eu vou selecionar tudo para a gente ver isso funcionando.
+
+320
+00:17:47.359 --> 00:17:48.359
+E vamos em continuar.
+
+321
+00:17:48.359 --> 00:17:49.859
+Vamos esperar o Google carregar.
+
+322
+00:17:49.859 --> 00:17:55.059
+Ó pessoal, então o problema que eu estou tendo aqui é que o Google está só carregando, carregando.
+
+323
+00:17:55.059 --> 00:17:59.459
+Depois da ativação aqui que a gente continuou e ele não passa para a nova página.
+
+324
+00:17:59.459 --> 00:18:02.160
+Vamos levar essa informação lá para o Hermes.
+
+325
+00:18:02.160 --> 00:18:09.559
+Eu autorizei, mas o Google não conseguiu redirecionar.
+
+326
+00:18:09.559 --> 00:18:13.859
+Ele está carregando infinitamente.
+
+327
+00:18:13.859 --> 00:18:18.459
+Depois que eu aceito autorizar.
+
+328
+00:18:18.459 --> 00:18:26.459
+Esses são problemas que podem dar aí diversas configurações que vocês podem fazer ao longo do tempo, tá?
+
+329
+00:18:26.459 --> 00:18:28.459
+Então aqui é a realidade.
+
+330
+00:18:28.459 --> 00:18:31.559
+Então vamos resolvendo o problema junto com o Hermes.
+
+331
+00:18:31.559 --> 00:18:38.460
+Que é o processo que vocês podem tocar aí toda vez que você se deparar com algum problema e não souber como solucionar, tá?
+
+332
+00:18:38.460 --> 00:18:39.859
+Então o Hermes está ali para isso.
+
+333
+00:18:39.859 --> 00:18:44.260
+Então vamos seguindo e passando o feedback desse passo a passo para ele em todo momento, tá?
+
+334
+00:18:44.260 --> 00:18:45.059
+Então ele até trouxe ali.
+
+335
+00:18:45.059 --> 00:18:48.159
+Normal, o redirect vai para o seu local host.
+
+336
+00:18:48.159 --> 00:18:49.760
+Mas não tem nada ali rodando.
+
+337
+00:18:49.760 --> 00:18:51.659
+Mas o código já está na URL.
+
+338
+00:18:51.659 --> 00:18:53.059
+Então beleza, agora mesmo.
+
+339
+00:18:53.059 --> 00:18:54.760
+Olha a barra de endereço do navegador.
+
+340
+00:18:54.760 --> 00:18:55.659
+Deve estar assim.
+
+341
+00:18:55.659 --> 00:18:58.159
+Copia a URL inteira e manda aqui.
+
+342
+00:18:58.159 --> 00:19:00.559
+O código de lá mesmo com a página travada.
+
+343
+00:19:00.559 --> 00:19:02.559
+Então o que ele trouxe não é real.
+
+344
+00:19:02.559 --> 00:19:04.559
+Então não carregou a página.
+
+345
+00:19:04.559 --> 00:19:05.559
+Ó, agora carregou.
+
+346
+00:19:05.559 --> 00:19:07.059
+Na verdade, local host.
+
+347
+00:19:07.059 --> 00:19:09.859
+Isso demorou um pouquinho ali, mas agora carregou exatamente.
+
+348
+00:19:09.859 --> 00:19:12.460
+Pode ver que mudou a rota para local host.
+
+349
+00:19:12.460 --> 00:19:14.559
+Então é isso aqui que a gente precisa copiar.
+
+350
+00:19:14.559 --> 00:19:15.859
+Então acho que agora vai funcionar.
+
+351
+00:19:15.859 --> 00:19:17.659
+Antes ainda estava na tela errada.
+
+352
+00:19:17.659 --> 00:19:19.159
+Mas agora aconteceu exatamente o que ele falou.
+
+353
+00:19:19.159 --> 00:19:21.260
+Então copiei a URL e mandei para ele.
+
+354
+00:19:21.260 --> 00:19:22.359
+Então, perfeito.
+
+355
+00:19:22.359 --> 00:19:23.559
+Tem o código.
+
+356
+00:19:23.559 --> 00:19:25.659
+Vou trocar por tokens aqui agora.
+
+357
+00:19:25.659 --> 00:19:26.659
+Então é só aguardar.
+
+358
+00:19:29.159 --> 00:19:33.559
+Então ele disse ali tokens obtidos.
+
+359
+00:19:33.559 --> 00:19:37.859
+Agora vou configurar o Hermes para se conectar ao MCP do Google Calendar.
+
+360
+00:19:37.859 --> 00:19:41.659
+Então tudo isso que a gente está fazendo é só a parte da autorização.
+
+361
+00:19:41.659 --> 00:19:46.659
+Como se a gente estivesse conectando um outro aplicativo com qualquer serviço do Google.
+
+362
+00:19:46.659 --> 00:19:50.559
+Então a gente vê esse tipo de integração a todo momento.
+
+363
+00:19:50.559 --> 00:19:52.159
+No Notion, no Obsidian.
+
+364
+00:19:52.159 --> 00:19:55.359
+Então tem direto essas integrações.
+
+365
+00:19:55.359 --> 00:19:57.760
+E o Google está preparado já.
+
+366
+00:19:57.760 --> 00:19:59.960
+Já tem esses endpoints de autorização.
+
+367
+00:20:00.000 --> 00:20:07.000
+Asimov Academy é um grupo de professores que trabalha com a tecnologia do Proxy, e eles estão preparados para facilitar que com que outros serviços se conectem com as plataformas deles.
+
+368
+00:20:07.000 --> 00:20:13.000
+Então beleza, ele disse assim, agora inicia o Proxy, configura o Hermes, beleza, Proxy funcionando, servidor MCP respondeu, agora configura o Hermes.
+
+369
+00:20:13.000 --> 00:20:22.000
+Conectou e encontrou as oito tools, mas o modo interativo não funciona pelo Telegram. Vou adicionar direto no config.
+
+370
+00:20:22.000 --> 00:20:31.000
+Beleza, ele disse configurado, agora preciso garantir que o Proxy suba automaticamente junto com o Hermes. Vou criar um script de inicialização.
+
+371
+00:20:31.000 --> 00:20:43.000
+Então o que ele está fazendo é preparando os serviços e se certificando que quando eu desligar esse computador e ligar ele de novo, esse serviço vai iniciar também, para quando o Hermes querer usar ele, ele já esteja ativo.
+
+372
+00:20:43.000 --> 00:20:48.000
+Agora ele disse que vai testar para ver se tudo funciona, vou recarregar o MCP e listar os eventos.
+
+373
+00:20:48.000 --> 00:20:58.000
+Então ali ele deu um novo comando, precisamos também adicionar os novos escopos na tela out primeiro.
+
+374
+00:20:58.000 --> 00:21:07.000
+Então acesse e adicione, beleza, então eu vou copiar esses escopos e vou acessar aqui esse link que ele pediu.
+
+375
+00:21:07.000 --> 00:21:15.000
+Então adicionar ou remover escopos manualmente, deixa eu tirar essas setinhas, está vendo que ele deixou umas setinhas ali.
+
+376
+00:21:16.000 --> 00:21:21.000
+Adicionar a tabela, então aqui ele já adicionou, atualizar.
+
+377
+00:21:21.000 --> 00:21:25.000
+Então já está ali os escopos que ele pediu para a gente adicionar.
+
+378
+00:21:25.000 --> 00:21:29.000
+Depois abre esta URL e reautorize com os escopos completos.
+
+379
+00:21:29.000 --> 00:21:37.000
+Então beleza, vamos fazer a reautorização de novo, abrir aqui, colar e vamos autorizar de novo.
+
+380
+00:21:38.000 --> 00:21:46.000
+Então continuar, seleciona tudo e continuar.
+
+381
+00:21:46.000 --> 00:21:54.000
+Beleza, ele fez o redirecionamento para o localhost, a gente copia a URL igual anteriormente e envia para ele.
+
+382
+00:21:54.000 --> 00:21:58.000
+Como ele pediu ali embaixo, quando travar no localhost me manda a URL.
+
+383
+00:21:58.000 --> 00:22:02.000
+Aí ele respondeu ali perfeito, vou trocar o código pelos tokens agora.
+
+384
+00:22:02.000 --> 00:22:08.000
+Tokens obtidos, agora atualizo o proxy com refresh, com token novo e reinicio.
+
+385
+00:22:13.000 --> 00:22:18.000
+Aqui ele trouxe uma resposta negativa para a gente, ainda com permissão negada.
+
+386
+00:22:18.000 --> 00:22:23.000
+O problema pode ser que o Calendar MCP use uma sessão com token diferente.
+
+387
+00:22:23.000 --> 00:22:27.000
+Deixa eu instalar o pacote MCP e testar a conexão direta.
+
+388
+00:22:27.000 --> 00:22:32.000
+Ele teve um problema e ainda assim ele não desistiu e está indo atrás de mais solução.
+
+389
+00:22:32.000 --> 00:22:34.000
+Vamos deixar ele resolver o problema.
+
+390
+00:22:41.000 --> 00:22:46.000
+Ele disse que não conseguiu se conectar e quer criar um servidor MCP local.
+
+391
+00:22:46.000 --> 00:22:48.000
+Ele está perguntando se eu posso confirmar.
+
+392
+00:22:48.000 --> 00:22:50.000
+Vamos confirmar para ele, vamos ver até onde ele vai.
+
+393
+00:22:50.000 --> 00:22:53.000
+Confirmo, pode criar.
+
+394
+00:22:58.000 --> 00:23:03.000
+Ele conseguiu, o servidor MCP do Google está rodando.
+
+395
+00:23:03.000 --> 00:23:08.000
+Pode utilizar o barra reload MCP nessa sessão para recarregar as ferramentas.
+
+396
+00:23:08.000 --> 00:23:11.000
+Ou elas estão disponíveis automaticamente na próxima sessão.
+
+397
+00:23:11.000 --> 00:23:14.000
+Vamos testar essa conexão.
+
+398
+00:23:14.000 --> 00:23:19.000
+Vamos pedir para ele verificar os eventos na minha agenda.
+
+399
+00:23:19.000 --> 00:23:21.000
+Os eventos de amanhã.
+
+400
+00:23:21.000 --> 00:23:25.000
+Vamos só abrir a agenda para a gente conseguir ver isso.
+
+401
+00:23:25.000 --> 00:23:27.000
+Calendar.
+
+402
+00:23:27.000 --> 00:23:29.000
+Google Calendar.
+
+403
+00:23:29.000 --> 00:23:32.000
+Só para a gente certificar que ele vai buscar certo.
+
+404
+00:23:32.000 --> 00:23:36.000
+Amanhã, terça-feira, tem esses eventos aqui.
+
+405
+00:23:36.000 --> 00:23:40.000
+Ele trouxe amanhã, 5h45, rotina de despertar.
+
+406
+00:23:40.000 --> 00:23:42.000
+São alguns hábitos que eu tenho.
+
+407
+00:23:42.000 --> 00:23:44.000
+5h45, despertar.
+
+408
+00:23:44.000 --> 00:23:47.000
+Academia, 6h30.
+
+409
+00:23:47.000 --> 00:23:51.000
+Caminho para as imóveis, amanhã é dia de presencial.
+
+410
+00:23:51.000 --> 00:23:54.000
+As terças-feiras são dias de presenciais, terças e quartas.
+
+411
+00:23:54.000 --> 00:23:56.000
+Então, a gente vai para o escritório.
+
+412
+00:23:56.000 --> 00:23:58.000
+Ok, às 8h15.
+
+413
+00:23:58.000 --> 00:24:00.000
+À tarde, tem almoço.
+
+414
+00:24:00.000 --> 00:24:03.000
+E tem uma reunião de estratégia de conteúdo pelas imóveis.
+
+415
+00:24:03.000 --> 00:24:05.000
+E à noite, tem a rotina das imóveis.
+
+416
+00:24:05.000 --> 00:24:08.000
+Que são coisas que eu deixo preparado para o outro dia.
+
+417
+00:24:08.000 --> 00:24:10.000
+Porque o outro dia também é presencial.
+
+418
+00:24:10.000 --> 00:24:12.000
+Então, terça e quarta, a gente vai para a presencial.
+
+419
+00:24:12.000 --> 00:24:14.000
+E às 22h, dormir.
+
+420
+00:24:14.000 --> 00:24:19.000
+Então, ele trouxe também qual é o calendário que está atrelado a esse evento.
+
+421
+00:24:19.000 --> 00:24:22.000
+Que são esses calendários que eu tenho aqui na lateral.
+
+422
+00:24:22.000 --> 00:24:24.000
+Então, certinho, está funcionando.
+
+423
+00:24:24.000 --> 00:24:26.000
+Vamos pedir para ele criar, só para ver se está funcionando.
+
+424
+00:24:26.000 --> 00:24:27.000
+Então, vamos botar assim.
+
+425
+00:24:27.000 --> 00:24:36.000
+Marca um evento que é ir comprar roupa no shopping hoje às 20h.
+
+426
+00:24:36.000 --> 00:24:39.000
+Esse evento vai durar uma hora.
+
+427
+00:24:39.000 --> 00:24:41.000
+Então, vamos pedir para ele criar e vamos ver isso acontecer.
+
+428
+00:24:41.000 --> 00:24:44.000
+Então, se der erro, a gente já vê aqui no ao vivo.
+
+429
+00:24:44.000 --> 00:24:46.000
+Então, está lá, ele até já criou.
+
+430
+00:24:46.000 --> 00:24:47.000
+Comprar roupa.
+
+431
+00:24:47.000 --> 00:24:48.000
+Abri esse grande.
+
+432
+00:24:48.000 --> 00:24:50.000
+Então, comprar roupa no shopping.
+
+433
+00:24:50.000 --> 00:24:56.000
+Então, segunda-feira, oito de junho, das oito às nove da noite.
+
+434
+00:24:56.000 --> 00:24:58.000
+Beleza!
+
+435
+00:24:58.000 --> 00:25:03.000
+Então, está funcionando certinho aqui a nossa conexão com o MCP.
+
+436
+00:25:03.000 --> 00:25:08.000
+E pessoal, a gente pode conectar com inúmeros outros MCPs.
+
+437
+00:25:08.000 --> 00:25:10.000
+Eu tenho um GitHub.
+
+438
+00:25:10.000 --> 00:25:11.000
+Deixa eu mostrar para vocês.
+
+439
+00:25:11.000 --> 00:25:14.000
+Que eu tenho um MCP que eu mesmo criei.
+
+440
+00:25:14.000 --> 00:25:15.000
+Que é do TikTik.
+
+441
+00:25:15.000 --> 00:25:19.000
+Para quem não sabe, o TikTik é um gerenciador de tarefas.
+
+442
+00:25:19.000 --> 00:25:25.000
+E aí, para fazer esse processo de instalação, de conexão, desse MCP com o TikTik.
+
+443
+00:25:25.000 --> 00:25:28.000
+Vocês precisam criar uma conta no TikTik.
+
+444
+00:25:28.000 --> 00:25:30.000
+Então, acessar a primeira vez o TikTik.
+
+445
+00:25:30.000 --> 00:25:32.000
+E vir aqui nesse projeto.
+
+446
+00:25:32.000 --> 00:25:37.000
+Copiar a URL e enviar lá para o seu Hermes.
+
+447
+00:25:37.000 --> 00:25:38.000
+E aí, ir batendo papo com ele.
+
+448
+00:25:38.000 --> 00:25:42.000
+Até vocês conseguirem conectar e ter isso tudo certinho.
+
+449
+00:25:42.000 --> 00:25:45.000
+Também vai precisar fazer todo aquele processo de gerar credencial.
+
+450
+00:25:45.000 --> 00:25:50.000
+Mas é dessa forma, pessoal, que a gente vai conseguir expandir o escopo do Hermes.
+
+451
+00:25:50.000 --> 00:25:54.000
+Assim, a gente vai dando mais contexto e dando mais visão do mundo.
+
+452
+00:25:54.000 --> 00:25:58.000
+Então, para o Hermes, o mundo dele é a gente como usuário.
+
+453
+00:25:58.000 --> 00:26:00.000
+Então, tudo que a gente faz.
+
+454
+00:26:00.000 --> 00:26:03.000
+Se a gente conseguir entregar para ele ter esse contexto.
+
+455
+00:26:03.000 --> 00:26:06.000
+Então, o meu gerenciador de tarefas, o meu gerenciador de eventos.
+
+456
+00:26:06.000 --> 00:26:11.000
+Pegar e dar acesso para ele as minhas notas no Obsidian ou no Notion.
+
+457
+00:26:11.000 --> 00:26:14.000
+Assim, a gente consegue ir criando de verdade, pessoal.
+
+458
+00:26:14.000 --> 00:26:16.000
+Um segundo cérebro, tá?
+
+459
+00:26:16.000 --> 00:26:18.000
+Eu sei que esse termo é bastante famoso aí no YouTube.
+
+460
+00:26:18.000 --> 00:26:21.000
+Mas assim, eu vejo que dá para criar exatamente um segundo cérebro.
+
+461
+00:26:21.000 --> 00:26:24.000
+Onde o meu único ponto de contato é o Hermes.
+
+462
+00:26:24.000 --> 00:26:28.000
+Então, eu pergunto para ele, peço para ele fazer as coisas.
+
+463
+00:26:28.000 --> 00:26:31.000
+Ele vai e busca nos meus serviços, nos meus aplicativos.
+
+464
+00:26:31.000 --> 00:26:33.000
+Do qual eu uso diariamente para me organizar.
+
+465
+00:26:33.000 --> 00:26:35.000
+E assim, ele me ajuda no dia a dia.
+
+466
+00:26:35.000 --> 00:26:37.000
+Inclusive, como prometido.
+
+467
+00:26:37.000 --> 00:26:41.000
+Agora que a gente já tem a conexão com o MCP do Google Calendar.
+
+468
+00:26:41.000 --> 00:26:44.000
+Agora a gente pode criar uma Skill ativa.
+
+469
+00:26:44.000 --> 00:26:46.000
+Onde o Chrome vai ativar essa Skill.
+
+470
+00:26:46.000 --> 00:26:50.000
+E essa Skill vai disparar e vai pesquisar sobre os meus eventos.
+
+471
+00:26:50.000 --> 00:26:54.000
+Então, a gente pode pedir um relatório diário.
+
+472
+00:26:54.000 --> 00:26:55.000
+Então, vamos falar assim.
+
+473
+00:26:55.000 --> 00:27:04.000
+Hermes, quero que você faça uma Skill que rode todo dia às 07 horas da manhã.
+
+474
+00:27:04.000 --> 00:27:10.000
+Você precisa verificar todos os meus eventos do dia.
+
+475
+00:27:10.000 --> 00:27:19.000
+E me enviar um relatório detalhado do meu dia aqui pelo Telegram.
+
+476
+00:27:19.000 --> 00:27:22.000
+Você pode fazer isso?
+
+477
+00:27:22.000 --> 00:27:25.000
+Beleza, essa aqui é a nossa Skill ativa.
+
+478
+00:27:25.000 --> 00:27:28.000
+Então, eu disse para ele o que ele precisa fazer.
+
+479
+00:27:28.000 --> 00:27:31.000
+Que é verificar os meus eventos.
+
+480
+00:27:31.000 --> 00:27:36.000
+E disse também o horário que essa Skill precisa ser feita.
+
+481
+00:27:36.000 --> 00:27:38.000
+Essa Task precisa ser executada.
+
+482
+00:27:38.000 --> 00:27:40.000
+Então, ele falou que conseguiu acessar todas as Agendas.
+
+483
+00:27:40.000 --> 00:27:42.000
+Agora cria o Chrome Job.
+
+484
+00:27:42.000 --> 00:27:44.000
+Então, ele está criando o Chrome Job.
+
+485
+00:27:44.000 --> 00:27:48.000
+Que é exatamente para disparar essa Skill às 07 horas da manhã.
+
+486
+00:27:48.000 --> 00:27:49.000
+Então, beleza.
+
+487
+00:27:49.000 --> 00:27:50.000
+Chrome Job criado.
+
+488
+00:27:50.000 --> 00:27:54.000
+Amanhã às 07 horas você vai receber aqui no Telegram um relatório assim.
+
+489
+00:27:54.000 --> 00:27:57.000
+Bom dia Samuel, aqui está sua Agenda para começar hoje.
+
+490
+00:27:57.000 --> 00:27:59.000
+Terça-feira às 19 horas.
+
+491
+00:27:59.000 --> 00:28:01.000
+E aí tem um relatório ali.
+
+492
+00:28:01.000 --> 00:28:03.000
+Então, manhã, tarde e noite.
+
+493
+00:28:03.000 --> 00:28:05.000
+E um resumo ali sobre os eventos.
+
+494
+00:28:05.000 --> 00:28:07.000
+Então, o que a gente acabou de criar aqui.
+
+495
+00:28:07.000 --> 00:28:09.000
+É uma Skill ativa.
+
+496
+00:28:09.000 --> 00:28:11.000
+Que roda automaticamente.
+
+497
+00:28:11.000 --> 00:28:14.000
+E se conecta também, sem que eu peça para ela.
+
+498
+00:28:14.000 --> 00:28:16.000
+Se conecta com o Google Calendar.
+
+499
+00:28:16.000 --> 00:28:18.000
+E verifica quais são os meus eventos do dia.
+
+500
+00:28:18.000 --> 00:28:21.000
+E fica me lembrando isso todos os dias.
+
+501
+00:28:21.000 --> 00:28:23.000
+Nesse horário específico.
+
+502
+00:28:23.000 --> 00:28:28.000
+Então, com isso eu consigo gerar comportamentos automáticos para o Hermes.
+
+503
+00:28:28.000 --> 00:28:30.000
+Então, o Chrome vai disparar esses comportamentos.
+
+504
+00:28:30.000 --> 00:28:33.000
+E os MCPs vão dar esse contexto.
+
+505
+00:28:33.000 --> 00:28:36.000
+Vão dar essa visão do mundo ao meu redor.
+
+506
+00:28:36.000 --> 00:28:39.000
+Que eu quero que o Hermes tenha contato e controle para mim.
+
+507
+00:28:39.000 --> 00:28:40.000
+Então, pessoal.
+
+508
+00:28:40.000 --> 00:28:42.000
+Vamos voltar lá para aquele nosso slide.
+
+509
+00:28:42.000 --> 00:28:45.000
+Para a gente recapitular o que a gente viu nessa aula aqui.
+
+510
+00:28:45.000 --> 00:28:49.000
+Então, a gente entendeu ali o que são os MCPs.
+
+511
+00:28:49.000 --> 00:28:52.000
+Como que os MCPs podem servir ao Hermes.
+
+512
+00:28:52.000 --> 00:28:55.000
+O acesso para serviços periféricos.
+
+513
+00:28:55.000 --> 00:28:59.000
+Então, essa é uma ação real que o Hermes consegue fazer no mundo.
+
+514
+00:28:59.000 --> 00:29:01.000
+Então, conectar em plataformas do Google.
+
+515
+00:29:01.000 --> 00:29:02.000
+Conectar no WhatsApp.
+
+516
+00:29:02.000 --> 00:29:05.000
+Ou qualquer outra coisa que tenha API.
+
+517
+00:29:05.000 --> 00:29:07.000
+Ou então, um servidor MCP.
+
+518
+00:29:07.000 --> 00:29:10.000
+Nesse caso aqui, a gente utilizou o Google Calendar.
+
+519
+00:29:10.000 --> 00:29:15.000
+E aí, a gente viu basicamente ali como que funciona o processo de autorização.
+
+520
+00:29:15.000 --> 00:29:18.000
+E que isso pode ser simples feito como um bate-papo.
+
+521
+00:29:18.000 --> 00:29:20.000
+Então, a gente foi fazendo todo esse processo.
+
+522
+00:29:20.000 --> 00:29:23.000
+Então, eu fui passando os erros que eu estava recebendo para o Hermes.
+
+523
+00:29:23.000 --> 00:29:25.000
+O Hermes foi entendendo isso.
+
+524
+00:29:25.000 --> 00:29:26.000
+E foi me ajudando.
+
+525
+00:29:26.000 --> 00:29:28.000
+Me auxiliando no passo a passo.
+
+526
+00:29:28.000 --> 00:29:30.000
+Então, aqui eu fiz o papel do usuário.
+
+527
+00:29:30.000 --> 00:29:32.000
+Do qual não sabe fazer a conexão.
+
+528
+00:29:32.000 --> 00:29:34.000
+E o Hermes está ali para isso.
+
+529
+00:29:34.000 --> 00:29:36.000
+Então, a gente não precisa saber programar.
+
+530
+00:29:36.000 --> 00:29:38.000
+É isso que eu quero mostrar para vocês.
+
+531
+00:29:38.000 --> 00:29:40.000
+A gente só precisa questionar.
+
+532
+00:29:40.000 --> 00:29:42.000
+E estruturar ali com o Hermes.
+
+533
+00:29:42.000 --> 00:29:44.000
+Um passo a passo claro.
+
+534
+00:29:44.000 --> 00:29:46.000
+Que seja numa linguagem acessível.
+
+535
+00:29:46.000 --> 00:29:48.000
+Da qual a gente consiga entender.
+
+536
+00:29:48.000 --> 00:29:50.000
+E também, por fim.
+
+537
+00:29:50.000 --> 00:29:52.000
+A gente conectou uma skill ativa.
+
+538
+00:29:52.000 --> 00:29:54.000
+A um protocolo MCP.
+
+539
+00:29:54.000 --> 00:29:56.000
+A esse outro processo que o Hermes tem.
+
+540
+00:29:56.000 --> 00:29:58.000
+Para se conectar com o mundo.
+
+541
+00:29:58.000 --> 00:30:00.000
+E a gente começou a conectar as ações.
+
+542
+00:30:00.000 --> 00:30:29.840
+NÃO SE LIMITEM A ESSES EXEMPLOS AQUI!
+
+543
+00:30:29.840 --> 00:30:58.160
+NÃO SE LIMITEM A ESSES EXEMPLOS AQUI!
+

@@ -74,3 +74,25 @@ Nenhuma aula com foco neste tema.
 ## Full Cycle 3.0 — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 14 aulas
+
+**Comece por estas:**
+
+- [Por que Claude Code?](../cursos/asimov/as01-comece-por-aqui-criando-seu-time-de-agentes/m01-curso-completo/as01-m01-a03-por-que-claude-code.md) — Comece por aqui - Criando seu Time de Agentes no Claude, 02:11, 4 menções
+- [Primeiros passos no Claude Code](../cursos/asimov/as02-seus-3-primeiros-agentes-em-30-minutos/m01-curso-completo/as02-m01-a02-primeiros-passos-no-claude-code.md) — Seus 3 Primeiros Agentes em 30 Minutos, 05:47, 4 menções
+- [Nossa primeira automação – organizando o computador](../cursos/asimov/as02-seus-3-primeiros-agentes-em-30-minutos/m01-curso-completo/as02-m01-a03-nossa-primeira-automacao-organizando-o-computador.md) — Seus 3 Primeiros Agentes em 30 Minutos, 04:12, 11 menções
+- [Por onde ir](../cursos/asimov/as08-comece-por-aqui-agentes-de-atendimento/m01-curso-completo/as08-m01-a02-por-onde-ir.md) — Comece por Aqui - Agentes de Atendimento Humanizado, 03:46, 7 menções
+- [O esqueleto do projeto e o PydanticAI](../cursos/asimov/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a04-o-esqueleto-do-projeto-e-o-pydanticai.md) — Seu Agente no WhatsApp Hoje, 09:20, 9 menções
+- [Configurando o NeoStitch](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a03-configurando-o-neostitch.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 07:34, 8 menções
+- [Planejando o app com a skill Grill-me](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a07-planejando-o-app-com-a-skill-grill-me.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 15:17, 9 menções
+- [Dando vida ao nosso Jarvis](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a06-dando-vida-ao-nosso-jarvis.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 07:21, 6 menções
+
+**Também falam do tema:**
+
+- [Introdução](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a01-introducao.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 04:16, 3 menções
+- [Interface Web](../cursos/asimov/as27-filmpro-agente-para-recomendacao-de-filmes/m03-construindo-a-interface-web/as27-m03-a01-interface-web.md) — FilmPro - Agente para Recomendação de Filmes (projeto), 14:18, 5 menções
+- [Exemplos no prompt](../cursos/asimov/as11-seu-agente-conhece-tudo-sobre-seu-negocio/m01-curso-completo/as11-m01-a04-exemplos-no-prompt.md) — Seu Agente Conhece Tudo Sobre Seu Negócio, 11:38, 5 menções
+- [Como customizar o seu agente](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a08-como-customizar-o-seu-agente.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 03:33, 2 menções
+- [Como eu criei a interface](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a02-como-eu-criei-a-interface.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 12:58, 1 menções
+- [Criando uma interface de alto nível do zero](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a05-criando-uma-interface-de-alto-nivel-do-zero.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 18:01, 1 menções

@@ -1,0 +1,87 @@
+---
+tipo: aula
+curso: "Engenheiro de Agentes de IA"
+disciplina: "Criando Agentes com Agno"
+modulo: "Deploy com Agno"
+aula: 6
+titulo: "Criando endpoints para agentes com FastAPI"
+duracao: "26:29"
+status: transcrita
+conteudo_id: 68101
+video_id: "c04d2d80-f507-4c8d-81cf-05259c4c0946"
+temas: []
+---
+
+# Criando endpoints para agentes com FastAPI
+
+[Engenheiro de Agentes de IA](../../00-engenheiro-de-agentes-de-ia.md) › [Criando Agentes com Agno](../as24-criando-agentes-com-agno.md) › [Deploy com Agno](as24-m03-deploy-com-agno.md)
+
+← [Como funciona uma API com FastAPI?](../m03-deploy-com-agno/as24-m03-a05-como-funciona-uma-api-com-fastapi.md) · [Agno AgentOS – uma alternativa simplificada](../m03-deploy-com-agno/as24-m03-a07-agno-agentos-uma-alternativa-simplificada.md) →
+
+Material: <https://drive.google.com/file/d/18eX-ADCvaBhrZh_xRkYTK7jnFxTXP_6-/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Sejam bem-vindos. Agora estamos já na parte do deploy. Passamos pela parte de introdução, onde a gente viu o que é uma API, o que é o framework da FastAPI, como a gente implementa ele no Python. E agora, de fato, a gente vai atacar e vai utilizar a FastAPI nos nossos agentes Agno. Porque, lembrando dos nossos objetivos, que é tornar o nosso agente uma solução real e disponível para outras pessoas. E, para isso, a gente está fazendo essa trilha de passo a passo, entendendo os conceitos, até chegar no final desse módulo e fazer o deploy.
+
+**[00:49]** E aí, quando eu digo fazer o deploy, eu quero dizer tirar o nosso agente aqui do local host e disponibilizá-lo em uma plataforma e ir para qualquer lugar do mundo onde as pessoas consigam utilizá-lo. E o deploy, grosseiramente falando, é isso. É a gente mover a nossa solução do local host e deixar disponível em um local onde o ROD seja acessível para os usuários final. Então, a gente já viu uma parte fundamental que é da FastAPI na introdução. E agora, para implementar rotas da FastAPI no nosso agente Agno, eu vou utilizar códigos que, lá nos módulos anteriores, o professor Rodrigo já utilizou, porque o nosso objetivo aqui não é recriar agentes, criar agentes diferentes.
+
+**[01:48]** Então, nessa aula, nós vamos criar rotas personalizadas para que aqueles agentes que nós já criamos no módulo 1 e 2 respondam a essas rotas que nós vamos criar. E aí, veja que na aula de introdução, eu criei uma pasta aqui para os exemplos que a gente fez na introdução e agora, no deploy, eu vou criar arquivos novos aqui. Então, eu vou seguir aqui o exemplo. Vou ir para o exemplo 1, porque eu estou na pasta de deploy. E aí, esse exemplo, eu vou simplesmente copiar e colar o agente. Por que eu estou fazendo isso? Aqui, eu vou deixar... Eu vou deixar o nome exemplo 1. E aí, o fato de eu utilizar esse código aqui, ainda não corrigido, é porque vocês precisam entender que a forma com que a gente utilizou antes, o Agno, na versão anterior a 2.0, ele tinha um recurso chamado Playground, que, a partir da versão 2.0, não existe mais.
+
+**[02:50]** Então, eu quero recriar esse código aqui, só mudando, só modificando algumas partes que não existem mais na versão 2.0, que existiam nas versões anteriores. E aí, a gente vai corrigir aqui o código para que ele se adapte à versão 2.0 e depois vamos rodar normalmente no terminal para ver se ele está funcionando. Uma vez que ele estiver funcionando, aí, sim, a gente parte para a criação das rotas com FastAPI. Então, está aqui o código lá do módulo 2, que vocês utilizaram, construído pelo professor Rodrigo. E aqui, a gente vai ter que fazer algumas modificações, porque o módulo Playground já não existe mais na versão 2.0. Então, nada que envolva Playground a gente vai poder utilizar.
+
+**[03:37]** Já vou excluir da parte de cima. Outra coisa, eles mudaram aqui algumas pastas e nomenclaturas. Então, quando a gente quiser agora utilizar a base aqui do SQLite, a gente tem que fazer da seguinte forma. Vamos consultar aqui. Isso é um treinamento até para vocês, pessoal, vocês entenderem como a gente vai lendo na documentação. Veja que agora não é mais Storage, agora é agno.db.sqlite. Vamos copiar essa parte. A gente traz para cá, sqlite.db. Veja que esse sqlite.db vai ser substituído aqui.
+
+**[04:27]** E esses argumentos aqui fazem sentido, a gente pode olhar diretamente aqui para ver se a gente consegue fazer uma leitura dos argumentos. Ele ainda não apareceu aqui, mas a gente pode ver direto aqui. Veja que um dos argumentos é o dbfile. E aí a gente pode vir aqui, o dbfile já está aqui. Mas eu já falo de antemão aqui que não é tableName o nome do argumento passado aqui pelo sqlite.db. Eu não sei por que ele não está abrindo aqui. Mas o correto aqui seria sessionTable.
+
+**[05:14]** Aí sim, agora esse argumento mudou de nome. Então, vocês precisam fazer essas alterações aí. Outra coisa é, veja que a gente estava utilizando uma base de conhecimento e ele já não responde mais a esse caminho aqui. Então, vamos fazer a rota de novo. Então, é knowledge, duas vezes, agno.knowledge importa a classe knowledge. E veja que anteriormente, na própria classe aqui do pdf, a gente já colocava o caminho, o vectorDB, o reader.
+
+**[06:02]** Agora não, agora a gente vai fazer o seguinte, a gente vai instanciar o knowledge aqui e ele já preencheu aqui automaticamente. Mas vejam que agora no knowledge eu tenho que passar o vectorDB nele antes de passar o próprio arquivo. Então, eu instanciei aqui o knowledge e passei como argumento o vectorDB. O chromaDB continua o mesmo. Aqui, vamos olhar na documentação, aqui no overview, veja que ele fala, ele sugere aqui para a gente criar uma variável aqui no knowledge e aí ele dá uns exemplos aqui de assíncrono, mas a gente não vai usar o assincronismo.
+
+**[06:58]** Vamos ver se a gente consegue um exemplo sem assincronismo. Por algum motivo, ele passou só com o assincronismo. Mas a diferença do assincronismo é que a gente tem um A ali na frente. Então, agora, quando a gente tem um instanciado, uma base de conhecimento aqui, ao invés de a gente passar essa classe PDF, a gente simplesmente vai botar adicionar content. E agora, sim, a gente vai passar um path igual. Eu vou trocar, vou pegar um outro exemplo de PDF.
+
+**[07:48]** Ao invés de usar esse PDF, que ele é bem grande, é 173 páginas. Vamos fazer diferente, vamos usar outro PDF. Vamos ver aqui na internet e vamos pegar o demonstrativo financeiro da Grandene. Só para a gente ter relação... Vamos pegar aqui RI direto. E aqui, nas relações com os investidores, a gente consegue pegar os releases. E aqui tem PDFs. Vamos pegar esse PDF, que eu sei que é curtinho, 26 páginas. E vamos fazer consultas aqui nesse PDF.
+
+**[08:33]** Ao invés de baixar, veja que a Grandene aqui, por algum motivo, já disponibiliza o caminho completo aqui do S3, que é um serviço da Amazon, da AWS. Vamos utilizar aqui, ao invés de path, a gente vai usar o URL. E vamos colar o nosso caminho aqui. Perfeito. Aí a gente pode incluir aqui a metadata, a gente pode incluir o reader, mas ele já faz isso automaticamente. Eu vou aceitar essa sugestão aqui do cursor para incluir até o skip, porque se existir, não precisa recriar, não precisa fazer o embedding novamente.
+
+**[09:27]** E aí ele está dizendo que o metadado aqui desse conteúdo é a fonte, seria a Grandene, o tipo PDF e a descrição relatório trimestral. Perfeito. É isso. Eu só vou botar aqui que é segundo trimestre de 2025 para melhorar o metadado desse conhecimento. E aqui eu vou apagar o que estava antes. Então, veja que tivemos algumas mudanças significativas. Essa é a Asimov Academy.. E aí temos aqui, add history to message, se eu não me engano, essa não existe mais.
+
+**[11:57]** Essa aqui ainda existe. A gente pode tentar rodar aqui e ver se o que está aqui de variável foi mantido. E na dúvida, vocês podem vir aqui na documentação e olhar se as variáveis que vocês querem incrementar estão aqui. Outra forma seria dar um CTRL, se vocês estão usando Windows, ou um CMD se vocês estão usando Mac, e entrar na classe do Agno e ver se os argumentos que vocês querem usar estão aqui.
+
+**[12:48]** Aí é só dar um CTRL F e procurar, por exemplo, eu estava em dúvida antes em add memory to context, history, veja que ele encontra e é mais fácil para eu entender se eu uso o argumento ou não. Então, eu vou utilizar aqui o print response do agente para eu rodar localmente o meu agente, e agora que eu tenho um novo PDF, então agora vamos fazer um teste para ver se as nossas perguntas estão sendo correspondidas, se o embedding foi feito corretamente. Vamos perguntar aqui algo simples, vamos perguntar qual foi a receita líquida do segundo TRI de 2025. Ele deve responder 555 milhões.
+
+**[13:42]** Qual foi a receita líquida da grandene, isso aqui, exatamente isso daqui. Então, agora a gente vai dar um RUN e eu vou ver o RUN do arquivo que está na pasta 01, deploy, exemplo 1. Ele está falando, ah, por isso que não estava encontrando, porque não está correto, então como é que é db.sqlite import sqlite db.
+
+**[14:33]** sqlite db, o que estava errado? Ah, é que o b é minúsculo, não está certo, e o que estava errado? Ah, o sqlite eu botei o sql aqui em tudo maiúsculo, então é por isso que não estava aparecendo. Então, vamos limpar e vamos tentar rodar de novo. Veja que ele está fazendo a leitura, ele encontrou aqui o pdf e está fazendo o embedding aqui, está criando o nosso banco de dados aqui de conhecimento. Agora veja que add history to message, ah, olha só, não existe, veja que se eu procuro esse argumento aqui na classe agent da própria biblioteca agno, ela não encontra.
+
+**[15:37]** Então é isso aqui que eu tenho que tirar. E aí ele deu aqui um erro, mas está dizendo que foi duplicado, então ele não inseriu. Tudo bem, porque a gente pediu para ele fazer isso. Aí a pergunta foi qual a receita líquida da grandn, ele fez uma pesquisa na nossa base de conhecimento perguntando grandn receita líquida, não consegui na base atual.
+
+**[16:35]** Então tem algum problema aí, talvez seja o reader, então vamos colocar aqui o reader para que ele utilize o reader. E aí a gente pode agora instanciar o reader aqui. Veja que a gente poderia utilizar outros parâmetros, vamos deixar como básico aqui, sem mexer em nada, vamos tentar rodar novamente.
+
+**[17:37]** Veja que agora quando a gente setou um reader, ele conseguiu fazer a busca, então o nosso problema aqui estava no reader, talvez por pertencer, por nosso arquivo estar online aqui, talvez ele tentou abrir como html, pode ser que foi isso. Então quando a gente passou o nosso reader aqui, ele conseguiu fazer a busca, veja que o nosso debug aqui ele mostra quais foram as respostas quando ele faz a busca na nossa base vetorial. E o resultado disso é, ele está sempre me chamando de senhor, e a receita líquida da grandn foi de 555,3 milhões, aumento de 15% em relação ao segundo tríde de 2024, e ele está correto.
+
+**[18:31]** Então conseguimos fazer o nosso agente responder aqui de uma forma que nós já estávamos acostumados e que a gente já tinha rodado o agente desta forma. Qual que é o desafio agora? O desafio é transformar esse agente em uma API. Como que a gente vai fazer isso? Baseado nas outras aulas que nós tivemos. Vamos fazer aqui pessoal um puxadinho, e aí a gente exclui essa parte aqui, vamos fazer agora o import da FastAPI, veja que o cursor já está indicando aqui para nós fazer essa importação.
+
+**[19:22]** Então, FastAPI, UVCore, aqui vamos instanciar a nossa API, vamos botar aqui FastAPI, olha ele já está sugerindo que a gente faça o código desta forma, eu vou dar um aceitar aqui e vamos entender o que ele está sugerindo. Ele está sugerindo um título, vamos manter esse título e uma descrição perfeita. Agora ele está criando uma rota, que utiliza o método POST. Para chamar um agent run aqui, onde a gente passa uma pergunta, e aí essa pergunta vem em formato de string e ele vai passar para o nosso agente a pergunta como variável, tá?
+
+**[20:18]** Então pra mim isso aqui já é bastante satisfatório, tá? É uma forma simples, mas de tudo que a gente já viu até então é funcional. A gente tem apenas uma rota? Temos apenas uma rota, mas essa aqui já é uma prova de conceito que a gente consegue em 4 ou 5 linhas de código criar uma API para o nosso agente, tá? Vamos rodar o nosso agente então. Como o reload está true, ele vai dar erro se eu não fizer isso. Eu preciso dizer que o exemplo 1 app vai rodar no host na porta 8000. Perfeito. Vamos, novo terminal.
+
+**[21:07]** uv run 01 exemplo 1 Aqui Veja que ele deu um erro Ele está solicitando que a forma com que eu adiciono a base, ela tem que ser assíncrona. Como é que a gente vai resolver isso? Criando um assincronismo Quando a gente adiciona o conteúdo aqui para o nosso agente, a gente vai fazer da seguinte forma Assync aqui, e quando a gente fizer o run, a gente vai usar o assync run E aí, a nossa API deve estar funcionando na porta 8000. Ah, não é encontrado. Perfeito, porque nós não criamos nenhum retorno para o endpoint home, endpoint barra, certo?
+
+**[22:54]** Nós criamos o endpoint aqui, agentpdf, e agora veja que nós temos a possibilidade de injetar uma pergunta aqui, e deveríamos receber a resposta da mesma forma que recebemos antes. Vamos ver, se eu perguntar qual foi a receita líquida da grandene em segundo tri de 2025 Solicitar, recebemos um erro, e vamos ver aqui qual é o problema do erro Ele não identificou esse método, vamos ver se a gente mantém o run Se ele vai chiar Veja que não precisava do async no run, o único lugar que precisou do async foi quando ele faz a adição do conteúdo na base de dados E aqui ele já está rodando, como rodou anteriormente, e a gente vai esperar que a resposta esteja desta forma Veja que ele retornou bastante coisa, e essas coisas a gente pode utilizar ou não
+
+**[24:35]** Então vamos ver aqui que o conteúdo da resposta foi, senhor, a receita líquida da grandene foi de 555,3 milhões, 15% a mais que no segundo tri de 2024 Veja que ele está dando um runtime error aqui, e o porquê disso? Porque o knowledge deve rodar de forma assíncrona com a API Então para isso funcionar eu preciso importar aqui a classe do AsyncIO, não precisa instalar ela E aí aqui eu vou dar um async, e eu vou fazer um async run, e eu vou colar a parte onde o knowledge adiciona o conteúdo Só que qual é a diferença aqui?
+
+**[25:34]** Aqui sim eu vou adicionar o async, e esse async vai fazer essa adição de conhecimento assíncrona, e vai permitir que o meu código rode Então é importante que vocês façam isso, para que ele funcione da forma correta Então agora eu tenho meu agente rodando e respondendo a API que eu acabei de criar Então a gente pode fazer aquela pergunta novamente, só para garantir que está tudo nos conformes Qual foi a receita da grandene em segundo trimestre de 2025?
+
+**[26:33]** Quando eu deveria estar visualizando aqui o código 200 e a resposta Veja que todas as informações, etapa por etapa, as consultas que o meu agente fez, qual foi a tool que ele utilizou Todas estão registradas nesse arquivo que o meu agente está retornando Se você quiser, você pode simplesmente retornar a mensagem específica do agente Você não precisa retornar tudo isso aqui para o usuário Você pode simplesmente vir aqui, e ao invés de retornar tudo, você guarda essa resposta aqui em response A resposta, a mensagem, aqui ele já deu a dica, mas é Eu estou pegando o response e estou olhando para o último item aqui do meu response E aí ao olhar para o último item do meu response, eu quero o content desse último item E aí vocês podem ver, é só vocês olharem aqui depois, porque isso aqui é uma lista de dicionários Vocês vão ver que se vocês explorarem, fizerem essa busca aqui no dicionário, na lista de dicionários Vocês vão ver que ao perguntar aqui novamente para o meu endpoint do agente PDF Ao invés de ter toda aquela lista de dicionário, veja que ele retornou apenas a mensagem
+
+**[28:21]** Vamos ver se está funcionando com outras perguntas aqui Deixa eu olhar aqui, qual foi o crescimento das exportações de calçados brasileiras Vamos perguntar isso aqui Qual foi o Crescimento Tem que retornar 1,7 de calçados em Vamos executar Vamos ver aqui no nosso debug como ele está ligado Vamos ver o que ele está se passando aqui por trás dos panos Ele ainda está pensando Agora, veja que ele encontrou no texto Que de acordo com esse MDIC CSEC e a Abcalçados O volume de pares exportados foi 1,7 de crescimento Então, o nosso código está funcionando corretamente Olha a quantidade Se você quiser, você pode criar um endpoint para diferentes agentes e para diferentes times.
+
+**[30:12]** Na próxima aula, nós vamos falar sobre o AgentOS da Agno. A gente vai entender como eles utilizam, por trás dos panos da própria biblioteca da Agno, o FastAPI. E a gente vai entender como a Agno utiliza o FastAPI por trás dos panos e ver como os endpoints já estão criados de forma organizada e um trabalho já feito para que nos poupe trabalho. Então, vai ser uma escolha, você desenvolvedora, criar suas próprias rotas utilizando o FastAPI ou utilizar as rotas do AgentOS, que são as rotas próprias da Agno.
+
+**[31:05]** Então, na próxima aula, vamos explorar o que é o AgentOS e explorar as rotas da FastAPI que a Agno criou. Até a próxima aula.
+
+---
+
+← [Como funciona uma API com FastAPI?](../m03-deploy-com-agno/as24-m03-a05-como-funciona-uma-api-com-fastapi.md) · [Agno AgentOS – uma alternativa simplificada](../m03-deploy-com-agno/as24-m03-a07-agno-agentos-uma-alternativa-simplificada.md) →

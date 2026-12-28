@@ -91,3 +91,7 @@ Mais 42 aulas: use a busca.
 - [Teste Gênero Tabela](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m05-trabalhando-com-genre/f332-m05-a10-teste-genero-tabela.md) — Admin catalogo de vídeo - Codeflix - React.js (Front-end), 15:18, 6 menções
 - [Iniciando um agente consul](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m06-service-discovery-e-consul/f316-m06-a08-iniciando-um-agente-consul.md) — Comunicação entre sistemas, 14:30, 5 menções
 - [Garantias de entrega com Kafka](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a10-garantias-de-entrega-com-kafka.md) — Fundamentos da arquitetura de software, 10:15, 6 menções
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

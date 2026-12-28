@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.480
+Agora vamos desenvolver uma ferramenta para permitir que o modelo leia as transcrições que já carregamos anteriormente e injete no prompt no momento correto.
+
+2
+00:00:08.480 --> 00:00:10.480
+Como podemos fazer isso?
+
+3
+00:00:10.480 --> 00:00:20.360
+Vou escolher a pasta Tools e deixar solta, senão precisamos lidar com leituras em níveis diferentes no Python.
+
+4
+00:00:20.360 --> 00:00:35.560
+A parte mais importante é a gente entender a engenharia de prompt, que é o mais importante desse projeto como um todo, é essas lições, passar para vocês essas lições aqui.
+
+5
+00:00:35.560 --> 00:00:41.160
+Então vamos lá, o que eu vou fazer? Eu vou chamar aqui de RealsTools.py
+
+6
+00:00:41.160 --> 00:00:56.360
+E eu vou pedir para o nosso agente, que ele já está ciente do contexto dessa ferramenta, o seguinte, quero desenvolver uma ferramenta para ler as transcrições do arquivo .json que você criou.
+
+7
+00:00:56.360 --> 00:01:21.800
+Esta é uma ferramenta que será passada para um agente de IA e ele deve entrar com o nome do creator, a ferramenta deve devolver todas as transcrições em uma única string no seguinte formato markdown.
+
+8
+00:01:21.879 --> 00:01:38.120
+Vamos colocar um exemplo aqui de como seria esse roteiro ideal, então ele seria tipo assim, transcript 1, transcript 1, transcrição, transcript 2, transcrição e assim por diante.
+
+9
+00:01:38.120 --> 00:01:48.040
+Então vamos passar primeiro para ele desenvolver aqui dentro essa, ah, ele fez em outro lugar, transcription reader, ele vai criar um outro arquivo para a gente, eu esqueci de marcar aqui o RealsTools, tudo bem?
+
+10
+00:01:48.040 --> 00:02:11.720
+Até esse nome aqui está melhor que o meu, ele fez aqui, vou ter que dar um zoom out, tá galera? Agora eu vou atualizar o readme, ele sempre faz coisas em excesso, não pedi para fazer nada do readme, tá perdendo tempo aqui, tá, então ele fez aqui, como é um arquivo do zero eu vou aceitar, o next aqui, ah, eu vou aceitar também, dane-se, depois eu leio isso, e aqui eu vou fechar o meu, o meu RealsTools aqui eu posso apagar porque não precisamos.
+
+11
+00:02:11.720 --> 00:02:40.360
+E o que que ele fez para a gente aqui? Ele fez uma função chamada GetCreatorsTranscription, lista available creators, isso aqui é bom, ele pega todos os creators que já existem, ferramenta de transcrições, creator, digite o nome do creator, fez aqui um input para a gente poder conversar com ele, GetCreatorsTranscription, tá, eu vou testar essas duas funções aqui, mas não vou testar no terminal aqui embaixo, vou testar de um outro jeito, como vocês sabem eu gosto de programar aqui direto no terminal do Jupyter, então eu vou carregar as duas funções ali,
+
+12
+00:02:40.600 --> 00:03:07.960
+pera aí, desculpa, teve alguns problemas aqui, primeiro eu vou ter que vir aqui, pausar o meu projeto, eu vou dar um UVAddIPyKernel, para eu poder rodar os meus códigos ali no terminal do Jupyter, vou selecionar isso aqui, dar o meu Command Enter, ou poderia clicar com o botão direito, Run na janela interativa e Run SelectionLineInteractiveWindow, lembrando que isso aqui você tem que estar com o plugin do Jupyter instalado, ele vai executar para mim isso aqui.
+
+13
+00:03:07.960 --> 00:03:20.520
+Vamos ver se essa função aqui funciona, eu nem li o que tem aqui dentro, tá, ele está lendo pelo visto o transcription.json, mas assim, como é um projeto bem simples, é um script bem simples, eu sei que vai funcionar, tá, isso aqui de baixo eu vou até apagar, não me interessa isso.
+
+14
+00:03:20.520 --> 00:03:35.240
+Então, ListAvailableCreators, eu vou executar, criadores disponíveis, JeffNipper, Callaway, RookieRiff, tá bom, tá bom, GetCreatorsTranscription, vamos ver o que que isso aqui volta, isso aqui voltou uma String né, esse aqui eu vou passar o JeffNipper,
+
+15
+00:03:35.479 --> 00:03:50.679
+vamos ver se ele volta do formato que eu pedi para ele, que era uma grande, ó, funcionou, vou dar um print nessa resposta aqui ó, ficou bem bonitinho, certinho, beleza, o que que a gente precisa agora dessas funções para a gente colocar dentro do nosso agente?
+
+16
+00:03:50.679 --> 00:04:03.720
+A gente precisa desse docstring aqui, que seria o texto que vai ser passado para o modelo de linguagem para ele entender quando utilizar essa função, quando que ela é útil, e aqui o nosso agente, o cursor, já fez isso para a gente, ele colocou aqui ó,
+
+17
+00:04:03.720 --> 00:04:21.720
+lê as transcrições de um criador específico do arquivo JSON e retorna formatado em Markdown, os argumentos é o CreatorName, nome do criador, por exemplo, JeffNipper, Callaway, e ele retorna as transcrições formatadas em Markdown ou uma mensagem de erro, tá perfeito, isso aqui já vai ser o suficiente para que a gente consiga jogar dentro do nosso modelo.
+
+18
+00:04:21.720 --> 00:04:51.239
+Como que a gente faz aqui no agent? A gente vem aqui, em agent, bem facilmente, e isso aqui eu vou preferir fazer na mão porque o curso não tem feito muito bem trabalhar com o Agno especificamente, tanto o Agno, quanto o LangChain, quanto o Cray, aí eu vi que ele alucina bastante, começa a puxar umas bibliotecas que não existem, então só isso aqui eu tô fazendo na mão, tá, mas aqui reparem que ele tá me dando uma sugestão aqui do próprio cursor, ó, quando ele fica escurinho assim é uma sugestão dele que eu posso aceitar com Tab, então from transcription reader, import get creators transcription,
+
+19
+00:04:51.239 --> 00:05:17.239
+tá certo, faltou mais uma, que é o list available creators, porque essa aqui vai ser legal também para a gente poder conversar com ele, perguntar quando usar cada uma, e olha que legal, aqui ele tá me dando um Tab, Tab para pular aqui, porque provavelmente ele já percebeu que a gente vai querer utilizar essas tools aqui, então eu vou aceitar, e olha lá, já deu a sugestão de encaixar esses dois aqui perfeitamente, então com dois Tabs a gente já fez tudo o que precisaria para o modelo conseguir ver essas ferramentas.
+
+20
+00:05:17.239 --> 00:05:47.000
+Vamos tentar ver se o nosso modelo já consegue montar bons roteiros agora, então eu vou, até na dúvida aqui galera, eu vou, ah, tava desligado, beleza, eu vou dar um uvrunagent.py, tá, eu vou atualizar essa sessão, e agora eu vou vir aqui, eu vou fazer todo o processo de novo, vamos tentar agora com outro conteúdo, por exemplo, deixa eu ver o AI News, AI News é uma newsletter que fala sobre novidades de modelo,
+
+21
+00:05:47.000 --> 00:06:13.799
+sobre lançamentos do dia, esse aqui é interessante, que é o Quen Image, que é um novo modelo de geração de imagem disponibilizado pelo time do Alibaba, que montou o Quen, então, olha lá, quero montar um rios sobre o Quen Image, vou mandar só isso, vamos ver o que ele faz aqui, eu passei poucas instruções, em geral, quanto melhor for esse primeiro prompt aqui, mais refinado vai ser essa pesquisa, de repente se eu passar assim,
+
+22
+00:06:13.799 --> 00:06:42.839
+pô, eu ouvi dizer que o modelo pode rodar em placas locais, quero saber que tipo de imagens ele consegue gerar, esse relatório aqui, por mais que ele tenha aquele prompt que a gente indicou sobre como fazer essa pesquisa, ele já vai conseguir desenvolver uma coisa até um pouco mais precisa, mas nesse caso aqui, vamos ver, eu vou fazer a pesquisa, ele fez uma query só, né, é um modelo fundamentado em inteligência artificial para geração de edição de maios, com foco especial em renderização complexa de texto e edição precisa, tá certo, então ele é um modelo bem novo, tá até aqui, ó, treinando,
+
+23
+00:06:42.839 --> 00:07:12.279
+que ele é focado, deixa eu ver se tem exemplos para vocês aqui, ó, ele consegue renderizar texto, da mesma forma como o do chat EPT, como o Flux, e diferente do que um mid-journey faz, renderiza texto super bem, e ele é open source, então ele consegue montar essas imagens aqui, ó, esses anúncios, esses banners bem bonitos, mas diferente do chat EPT que é privado, né, consegue renderizar textos longos dentro de imagens, mantendo legibilidade, organizando suporte para texto, suporte a edição precisa, o modelo tem cerca de 20 bilhões de parâmetros,
+
+24
+00:07:12.279 --> 00:07:42.200
+e alguns problemas aqui, a parte da série de modelos do Alibaba, pode enfrentar desafios quando é necessário renderizar volumes grandes e texto visualmente, vou mostrar para vocês como esse agente é flexível, a gente pode conversar aqui no meio, em vez de já sair mandando um roteiro aqui direto, eu posso simplesmente conversar com ele e pedir para ele gerar um novo relatório com algum outro foco, então, por exemplo, posso vir aqui e perguntar, refine sua pesquisa, quero saber em que tipos de GPUs comuns ele pode ser executado,
+
+25
+00:07:42.200 --> 00:08:08.760
+e que tipos de imagens o pessoal já está gerando com ele, e lá vai ele de novo agora, vai montar duas novas queries, uma Requirement Hardwares e outro focado em exemplos de usos, olha que legal, já deu exemplos bem mais práticos, as versões completas rodam em GPUs de alta performance, com pelo menos 24 de VRAM, então tinha que ser uma 3090, aqui é uma 4090,
+
+26
+00:08:08.760 --> 00:08:32.039
+algumas especificações sobre outros tipos de configurações para conseguir rodar, tipo de quantização tem que ter o modelo, tipos de imagens geradas, é usado para a criação de imagens fotorrealistas, ilustrações artísticas, estilo anime, design minimalista e muito mais, um dos diferenciais é a renderização precisa de textos longos e complexos dentro da imagem, perfeito, bem que a gente viu aqui, mas ele já conseguiu dar essa refinada, e trazer alguns exemplos legais que poderiam ter bastante conteúdo técnico dentro desse vídeo.
+
+27
+00:08:32.039 --> 00:09:02.039
+Próximo, eu vou pedir para ele, ó, excelente, agora quero que você liste os creators que possui, e aí agora reparem que ele já está usando nossa ferramenta para poder acessar naquele banco JSON que ele mesmo montou, e essa ferramenta já voltou para ele, creators disponíveis, Jeff Nipper, Calloway e RookieRiff, os criadores para modelar o seu wheel são Jeff Nipper, Calloway e RookieRiff, eu vou pegar o Calloway, porque ele é um cara bem curioso, eu vou mostrar um vídeo para vocês dele, e em geral ele é um cara que tem um conteúdo, um estilo bem marcado, ele
+
+28
+00:09:02.039 --> 00:09:32.039
+faz os reels dele de um jeito bem padronizado, e a IA vai conseguir absorver isso super bem, e montar um roteiro bem parecido com ele, então, quero exemplos de reels do Calloway, antes de gerar o seu reels, mostre para mim aqui, estes roteiros dele, então ele vai usar agora a ferramenta de GetTranscription, e essa função aqui, a parte mais legal, é que ela poderia ter sido um banco de dados, ou algum outro local
+
+29
+00:09:32.039 --> 00:10:00.000
+que vocês vão alimentando de maneira contínua, e o agente consegue ter acesso a eles aqui, e o que acontece, quando ele chama e tem esse resultado aqui, esse content, isso aqui automaticamente já está dentro da janela de contexto, então, indiretamente, é como se a gente estivesse injetando esses exemplos de roteiros aqui dentro do prompt, automaticamente ele já consegue treinar por conta de ter visto tudo isso aqui, então aqui estão alguns transcriptos, e eu vou mostrar alguns exemplos do Calloway para vocês,
+
+30
+00:10:00.000 --> 00:10:08.700
+Antes da gente partir, para ver se o modelo vai se comportar bem, porque espero que de cara que ele já funcione, nem sempre funciona, tá, mas vamos ver se ele conseguiu capturar bem essa imagem.
+
+31
+00:10:08.700 --> 00:10:17.700
+Vocês vão ver que o Kelly tem um estilo meio narrador de fazer os seus vídeos, ele conta história, ele é muito focado em storytelling e tenta trazer alguns elementos engajantes para os vídeos dele. Então bora lá.
+
+32
+00:10:30.000 --> 00:10:40.000
+Então beleza, curiosamente ele tá falando sobre Agents, eu nem escrevi, nem escolhi sobre isso. Vamos ver se a gente acha esse roteiro aqui ó.
+
+33
+00:10:41.000 --> 00:10:45.000
+Ó, até colocaram três pontinhos aqui, bem como a gente parou.
+
+34
+00:10:48.000 --> 00:10:55.000
+Então o Kelly é um cara que ele tem um tipo de roteiro, um tipo de hook em geral, que ele mostra tudo que vai falar, tudo que ele vai falar ao longo do vídeo.
+
+35
+00:10:55.000 --> 00:11:09.000
+Ele tenta com as palavras dele fazer com que o conteúdo que vai ser apresentado depois aqui esteja totalmente incluso aqui, mas ele tenta colocar algumas palavras para tornar aquilo mais interessante, causar mais vontade de nós assistirmos o restante do vídeo.
+
+36
+00:11:09.000 --> 00:11:15.000
+Então reparem ó, OpenA acabou de anunciar o seu novo Breakthrough Innovation, a sua nova grande inovação.
+
+37
+00:11:15.000 --> 00:11:21.000
+Então isso aqui é um termo de, não sei qual o termo específico para isso, mas ele tá aumentando o interesse sobre esse vídeo aqui.
+
+38
+00:11:21.000 --> 00:11:28.000
+Explicou o que que é, eles estão chamando ele de GPTs, são versões específicas do GPT usados para alguns usos específicos.
+
+39
+00:11:29.000 --> 00:11:30.000
+Mas here's what's crazy.
+
+40
+00:11:30.000 --> 00:11:41.000
+Então o Kelly ele também tem esse estilo de de tempos em tempos ele faz um parágrafo e depois ele coloca um novo hook de novo para abrir um loop para que a gente ainda siga interessado em ouvir o que ele tem a dizer por aqui.
+
+41
+00:11:41.000 --> 00:11:45.000
+Aqui que ele diz ó, mas aqui que tá a parte mais curiosa, a parte mais louca.
+
+42
+00:11:45.000 --> 00:11:48.000
+Aí a gente fica, tá qual que é essa parte mais louca?
+
+43
+00:11:48.000 --> 00:11:50.000
+Ele tenta gerar um pouco de curiosidade dessa forma.
+
+44
+00:11:50.000 --> 00:11:55.000
+E esse estilo aqui, eu tô falando isso porque eu já analisei vários vídeos dele, esse estilo dele aqui aparece em muitos outros transcripts.
+
+45
+00:11:55.000 --> 00:12:02.000
+Então eu vou tentar agora, vamos ver se o nosso agente consegue montar esse, esse hooks no estilo do Kelly de cara.
+
+46
+00:12:02.000 --> 00:12:07.000
+Então ele até me pergunta, quer que eu sugira hooks para o seu hooks sobre o Curious Image baseado no estilo do Kelly?
+
+47
+00:12:07.000 --> 00:12:08.000
+Sim, por favor.
+
+48
+00:12:08.000 --> 00:12:12.000
+Então ele vai começar mostrando alguns hooks, vamos ver se ele conseguiu pegar essa ideia.
+
+49
+00:12:12.000 --> 00:12:13.000
+Vamos ver alguns exemplos.
+
+50
+00:12:13.000 --> 00:12:16.000
+Essa IA pode escrever texto complexo dentro de imagem.
+
+51
+00:12:16.000 --> 00:12:18.000
+And it's insane how precise it is.
+
+52
+00:12:18.000 --> 00:12:19.000
+Ó que legal ó.
+
+53
+00:12:19.000 --> 00:12:21.000
+Exatamente o que eu falei pra vocês ó.
+
+54
+00:12:21.000 --> 00:12:23.000
+Olha que curto ó, ele já falou tudo que tem.
+
+55
+00:12:23.000 --> 00:12:30.000
+Já tá explicado ali dentro porque existe um outro tipo de hook que alguns criadores fazem, que são bem ruins na minha opinião.
+
+56
+00:12:30.000 --> 00:12:34.000
+Que é assim ó, você tem que ouvir a coisa incrível que eu vou te falar agora.
+
+57
+00:12:34.000 --> 00:12:39.000
+Repara que eu tô só tentando gerar curiosidade em vocês, mas eu não disse nada sobre o que vai vir a seguir.
+
+58
+00:12:39.000 --> 00:12:43.000
+Esse é um tipo de hook que eu particularmente não gosto, de gancho, porque ele não diz nada.
+
+59
+00:12:43.000 --> 00:12:47.000
+Ele só tenta de maneira meio apelativa gerar interesse.
+
+60
+00:12:48.000 --> 00:12:53.000
+O Calloway ele mistura esse apelo, esse insane how precise it is.
+
+61
+00:12:53.000 --> 00:12:55.000
+Isso aqui é um certo apelo, vamos dizer assim.
+
+62
+00:12:55.000 --> 00:13:00.000
+Mas ao mesmo tempo ele já tá dando uma palhinha do que vai acontecer.
+
+63
+00:13:05.000 --> 00:13:10.000
+Então já viu IA's posters em inglês ou em chinês gerado perfeitamente?
+
+64
+00:13:10.000 --> 00:13:12.000
+Bom, esse é o Queen Image.
+
+65
+00:13:12.000 --> 00:13:16.000
+Esse aqui não tá tão, um pouquinho pior, mas mesmo assim tá capturando bem o estilo dele.
+
+66
+00:13:18.000 --> 00:13:21.000
+Então é exatamente isso, Blue My Mind.
+
+67
+00:13:21.000 --> 00:13:24.000
+São coisas que estouraram aqui, olha como interessante isso tá.
+
+68
+00:13:24.000 --> 00:13:26.000
+Então repara que pegou bem o estilo do cara.
+
+69
+00:13:26.000 --> 00:13:29.000
+E agora eu vou pegar, ok, gostei deste.
+
+70
+00:13:29.000 --> 00:13:31.000
+Vamos copiar esse aqui.
+
+71
+00:13:31.000 --> 00:13:34.000
+Quero o restante do roteiro.
+
+72
+00:13:37.000 --> 00:13:39.000
+E aí vamos ver o que ele vai fazer.
+
+73
+00:13:48.000 --> 00:13:51.000
+Tô falando mal dos outros modelos, tá, pra poder apresentar esse aqui.
+
+74
+00:13:51.000 --> 00:13:55.000
+Mas o Queen Image, modelo de 20 bilhões de parâmetros powered by Alibaba.
+
+75
+00:14:03.000 --> 00:14:10.000
+Lembra que eu comentei com vocês que é esse estilo de recriar hooks dentro do roteiro.
+
+76
+00:14:10.000 --> 00:14:12.000
+Então primeiro a gente tem um gancho aqui.
+
+77
+00:14:12.000 --> 00:14:16.000
+Começa a colocar uma parte técnica explicando um pouco do que ele causou a intenção.
+
+78
+00:14:16.000 --> 00:14:21.000
+E de tempos em tempos ele vem e coloca algum outro elemento de um novo gancho pra recriar essa fala.
+
+79
+00:14:24.000 --> 00:14:30.000
+Se você tem uma high-end gaming CPU, como a 4090 de 24 VRAM, você consegue o Our Goods Go.
+
+80
+00:14:30.000 --> 00:14:36.000
+Reparem que ele não utilizou emojis, ele não utilizou aquelas palavras proibidas lá do chat IPT, do tipo jornada.
+
+81
+00:14:36.000 --> 00:14:41.000
+Essa jornada, essa IA é uma nova jornada, é uma revolução na geração de imagens e você precisa ouvir isso.
+
+82
+00:14:41.000 --> 00:14:45.000
+É um conteúdo chato de se ouvir, um conteúdo muito sem graça.
+
+83
+00:14:45.000 --> 00:14:49.000
+E aqui de fato ele conseguiu capturar bem esse estilo desse criador aqui.
+
+84
+00:14:49.000 --> 00:14:55.000
+Sendo bem sincero com vocês, bem sincero, eu acho que esse roteiro aqui eu já poderia gravar ele.
+
+85
+00:14:55.000 --> 00:14:59.000
+Eu gravaria, poderia montar ele e pedir pro meu editor colocar algumas inserções, montar alguma coisa.
+
+86
+00:14:59.000 --> 00:15:03.000
+Mas o roteiro em si, o conteúdo que ele tem já fala bastante sobre o modelo.
+
+87
+00:15:03.000 --> 00:15:07.000
+Está escrito de uma forma que eu tenho certeza que ele performaria bem em redes sociais.
+
+88
+00:15:07.000 --> 00:15:10.000
+Então a princípio seria isso.
+
+89
+00:15:10.000 --> 00:15:15.000
+Essa parte, vamos dizer assim, o core do projeto, a parte mais relevante dele.
+
+90
+00:15:15.000 --> 00:15:22.000
+Porque eu acredito de verdade que a parte de maior valor desse projeto aqui está de fato na engenharia de prompts.
+
+91
+00:15:22.000 --> 00:15:26.000
+Nessa lógica de como injetar exemplos no meio do contexto.
+
+92
+00:15:26.000 --> 00:15:29.000
+Isso que eu fiz com vocês aqui, de pegar alguns exemplos.
+
+93
+00:15:29.000 --> 00:15:35.000
+E da aula de engenharia de prompts sobre tudo que vocês tem que fazer e lembrar na hora de escrever os seus próprios agentes.
+
+94
+00:15:35.000 --> 00:15:38.000
+Esse tipo de projeto aqui, agora com o Agno.
+
+95
+00:15:38.000 --> 00:15:42.000
+Vão ter projetos futuros da plataforma onde eu mostro para vocês outras saídas.
+
+96
+00:15:42.000 --> 00:15:44.000
+Então nesse caso aqui eu só rodei dentro do Playground.
+
+97
+00:15:44.000 --> 00:15:47.000
+O Cérebro está aqui, mas a gente não colocou ele em produção ainda.
+
+98
+00:15:47.000 --> 00:15:52.000
+A gente vai ter, até está planejando em aprimorar esse curso e colocar também um novo módulo
+
+99
+00:15:52.000 --> 00:15:56.000
+sobre como colocar os projetos em produção com FastAPI.
+
+100
+00:15:56.000 --> 00:15:59.000
+E eu mostraria como vocês poderiam criar uma interfacezinha para isso.
+
+101
+00:15:59.000 --> 00:16:01.000
+De repente comercializar esse projeto se tivesse interesse.
+
+102
+00:16:01.000 --> 00:16:06.000
+É uma tarefa bem fácil, principalmente hoje em dia com IaaS aqui como o próprio Cursor ou Lovable.
+
+103
+00:16:06.000 --> 00:16:08.000
+Outras para poder desenvolver essa interface.
+
+104
+00:16:08.000 --> 00:16:14.000
+Mas o valor que realmente vale, o que gera valor de fato, é o que eu apresentei para vocês aqui agora.
+
+105
+00:16:14.000 --> 00:16:16.000
+Espero que tenham gostado desse projeto.
+
+106
+00:16:16.000 --> 00:16:22.000
+Qualquer feedback que tenham relação a ele, sugestão, melhoria ou coisas que vocês gostariam ver desenvolvidas aqui.
+
+107
+00:16:22.000 --> 00:16:23.000
+Ou aprimoramentos nesse projeto.
+
+108
+00:16:23.000 --> 00:16:25.000
+Por favor deixem nos comentários.
+
+109
+00:16:25.000 --> 00:16:28.000
+Forte abraço a todos e até as próximas aulas.
+

@@ -134,3 +134,7 @@ Mais 4 aulas: use a busca.
 - [Montando servidor GraphQL](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m04-graphql/f331-m04-a01-montando-servidor-graphql.md) — Portal do usuário - Codeflix - React.js (Front-end), 14:43, 18 menções
 
 Mais 91 aulas: use a busca.
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

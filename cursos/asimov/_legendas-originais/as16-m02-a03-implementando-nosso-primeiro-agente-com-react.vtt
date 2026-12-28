@@ -1,0 +1,1082 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.380
+Então, pessoal, agora que a gente já fez o pariamento da última aula,
+
+2
+00:00:03.420 --> 00:00:06.180
+dos três principais blocos aqui do Harness,
+
+3
+00:00:06.220 --> 00:00:08.340
+memória, ferramentas e system prompts,
+
+4
+00:00:08.380 --> 00:00:10.420
+eu quero criar com vocês...
+
+5
+00:00:10.460 --> 00:00:12.480
+Na verdade, eu quero que a IA crie para a gente,
+
+6
+00:00:12.520 --> 00:00:15.440
+mas a gente vai promptar ela de uma forma específica
+
+7
+00:00:15.480 --> 00:00:17.360
+para que as coisas façam sentido
+
+8
+00:00:17.400 --> 00:00:20.600
+para o nível de conhecimento que a gente tem até esse momento.
+
+9
+00:00:20.639 --> 00:00:23.940
+Então, é importante que seja bem específico da forma como eu vou fazer.
+
+10
+00:00:23.980 --> 00:00:29.940
+Eu quero criar o primeiro loop formal de um agente na mão.
+
+11
+00:00:30.139 --> 00:00:31.139
+Entre aspas.
+
+12
+00:00:31.180 --> 00:00:33.720
+Na mão, eu digo, porque nós não vamos estar usando
+
+13
+00:00:33.759 --> 00:00:36.599
+um loop padrão que o LengChain tem.
+
+14
+00:00:36.639 --> 00:00:38.180
+Nós vamos criar o nosso
+
+15
+00:00:38.220 --> 00:00:41.639
+para que, uma vez que a gente compreenda bem esse loop
+
+16
+00:00:41.680 --> 00:00:45.020
+de um primeiro agente real, com tudo funcionando aqui,
+
+17
+00:00:45.060 --> 00:00:48.320
+a gente vai poder utilizar as funções um pouco mais complexas delas.
+
+18
+00:00:48.360 --> 00:00:49.779
+Então, o que a gente vai fazer?
+
+19
+00:00:49.820 --> 00:00:52.540
+Abra um agente aqui no canto.
+
+20
+00:00:52.580 --> 00:00:54.740
+A gente vai pedir para ele o seguinte.
+
+21
+00:00:54.779 --> 00:00:57.320
+Agora, eu quero que você crie um loop agêntico
+
+22
+00:00:57.340 --> 00:01:01.040
+usando apenas os elementos do LengChain que usei até agora,
+
+23
+00:01:01.080 --> 00:01:03.080
+modelo, messages, tools,
+
+24
+00:01:03.119 --> 00:01:07.040
+para criar um pequeno agente de chat no terminal
+
+25
+00:01:07.080 --> 00:01:13.720
+que me permita obter estatísticas sobre arquivos no meu computador.
+
+26
+00:01:13.760 --> 00:01:18.139
+Ou seja, eu quero criar uma espécie de CleanMyMac, DiskCleaner,
+
+27
+00:01:18.180 --> 00:01:20.220
+não sei que outros apps vocês utilizam hoje em dia,
+
+28
+00:01:20.260 --> 00:01:21.820
+mas aqueles que fazem uma varredura
+
+29
+00:01:21.860 --> 00:01:23.940
+sobre tamanhos de arquivos no computador
+
+30
+00:01:23.980 --> 00:01:26.559
+e me dêm sugestão de deleta esse, limpa esse.
+
+31
+00:01:26.559 --> 00:01:27.099
+Por que isso?
+
+32
+00:01:27.139 --> 00:01:29.279
+Porque é algo mais fácil que a gente consegue fazer
+
+33
+00:01:29.320 --> 00:01:31.279
+só com bibliotecas padrões aqui do Python,
+
+34
+00:01:31.320 --> 00:01:34.400
+sem ter necessidade de a gente instalar nada por hora.
+
+35
+00:01:34.440 --> 00:01:37.940
+Algo na linha do CleanMyMac, Cleaner, etc.
+
+36
+00:01:37.980 --> 00:01:43.160
+Você deve criar as ferramentas que serão de apenas leitura.
+
+37
+00:01:43.199 --> 00:01:47.080
+Por hora, o app não deve deletar nada,
+
+38
+00:01:47.120 --> 00:01:52.239
+apenas me orientar sobre arquivos grandes no meu computador
+
+39
+00:01:52.279 --> 00:01:54.940
+ou em pastas específicas.
+
+40
+00:01:54.959 --> 00:01:56.559
+Mais ou menos é assim a ideia.
+
+41
+00:01:56.599 --> 00:01:59.559
+Vamos pedir para ele colocar isso aqui, arquivo separado.
+
+42
+00:01:59.599 --> 00:02:01.720
+Então, beleza, vamos ver agora a implementação dele
+
+43
+00:02:01.760 --> 00:02:03.860
+montando esse loop agêntico na mão.
+
+44
+00:02:03.900 --> 00:02:07.279
+E é importante a gente compreender aqui, de fato, esse loop agêntico,
+
+45
+00:02:07.320 --> 00:02:10.479
+o que ele fica fazendo com memória, guardando as informações,
+
+46
+00:02:10.520 --> 00:02:14.020
+porque depois, de novo, a gente vai lá para a implementação do LinkedIn
+
+47
+00:02:14.059 --> 00:02:15.279
+que faz tudo isso para a gente
+
+48
+00:02:15.320 --> 00:02:17.899
+e muitas das vezes a gente pode até ficar cego no que aconteceu.
+
+49
+00:02:17.940 --> 00:02:19.580
+Então, vamos lá. O meu disse aqui,
+
+50
+00:02:19.619 --> 00:02:22.619
+criei o agente espaço em um chat de terminal
+
+51
+00:02:22.660 --> 00:02:24.279
+com loop agêntico manual.
+
+52
+00:02:24.300 --> 00:02:26.800
+Modelo, mais tool calls, mais resultado de novo.
+
+53
+00:02:26.839 --> 00:02:28.960
+Ferramentas, leitura, espaço em disco,
+
+54
+00:02:29.000 --> 00:02:31.119
+o tamanho da pasta, ele está no arquivo grandes,
+
+55
+00:02:31.160 --> 00:02:32.339
+deu algumas ferramentas ali.
+
+56
+00:02:32.380 --> 00:02:34.759
+O agente analisa e não orienta, não apaga nada,
+
+57
+00:02:34.800 --> 00:02:36.539
+bem como eu pedi. Vamos ler esse arquivo,
+
+58
+00:02:36.580 --> 00:02:38.759
+vamos ver o que ele fez para a gente entender um pouco melhor.
+
+59
+00:02:38.800 --> 00:02:41.720
+Então, reparem, a gente já tem aqui um projetinho maior.
+
+60
+00:02:41.759 --> 00:02:44.720
+Ele implementou quase 200 linhas de código.
+
+61
+00:02:44.759 --> 00:02:48.679
+Eu vou aceitar tudo e eu vou ocultar as coisas.
+
+62
+00:02:48.720 --> 00:02:52.979
+Não vou entrar em detalhes sobre as implementações,
+
+63
+00:02:53.020 --> 00:02:55.059
+porque é uma implementação bem simples,
+
+64
+00:02:55.100 --> 00:02:56.860
+mas para a aula não ficar muito longa aqui,
+
+65
+00:02:56.899 --> 00:03:00.199
+eu vou partir do princípio que as implementações estão certas.
+
+66
+00:03:00.240 --> 00:03:02.740
+Como ela é simples, vai estar certo.
+
+67
+00:03:02.779 --> 00:03:05.320
+Esses modelos aqui não erram implementações como essa,
+
+68
+00:03:05.360 --> 00:03:07.619
+mas não façam isso em casa.
+
+69
+00:03:07.660 --> 00:03:10.279
+Estou fazendo aqui apenas para facilitar um pouco a aula,
+
+70
+00:03:10.320 --> 00:03:11.500
+para ela não ficar longa demais,
+
+71
+00:03:11.539 --> 00:03:13.119
+porque o recomendado é sempre, pelo menos,
+
+72
+00:03:13.160 --> 00:03:15.919
+vocês darem uma lida em funções tão críticas como essa.
+
+73
+00:03:15.960 --> 00:03:17.119
+O que nós temos aqui?
+
+74
+00:03:17.160 --> 00:03:20.119
+Ele tem uma função de formatar tamanho.
+
+75
+00:03:20.399 --> 00:03:23.820
+Pelo visto, converte tamanhos para ficar a nomenclatura melhor.
+
+76
+00:03:23.860 --> 00:03:26.399
+Calcular o tamanho, entra uma pasta.
+
+77
+00:03:26.440 --> 00:03:27.820
+Então, calcula o tamanho de uma pasta,
+
+78
+00:03:27.860 --> 00:03:31.039
+deve ter algum fora, alguma coisa aqui dentro, de fato é isso.
+
+79
+00:03:31.080 --> 00:03:32.820
+Ele criou um espaço em disco,
+
+80
+00:03:32.860 --> 00:03:36.039
+que é uma função que usa a biblioteca do sistema operacional
+
+81
+00:03:36.080 --> 00:03:37.419
+para calcular o espaço em disco,
+
+82
+00:03:37.460 --> 00:03:39.419
+e isso aqui será passado para o agente.
+
+83
+00:03:39.460 --> 00:03:41.080
+O agente vai poder ver o espaço em disco.
+
+84
+00:03:41.119 --> 00:03:43.720
+Tamanho da pasta, listar arquivos grandes,
+
+85
+00:03:43.759 --> 00:03:47.179
+pelo visto, dentro de uma pasta e a quantidade de arquivos X.
+
+86
+00:03:47.220 --> 00:03:49.139
+Listar subpastas grandes,
+
+87
+00:03:49.160 --> 00:03:50.460
+é uma outra que ele consegue fazer.
+
+88
+00:03:50.500 --> 00:03:52.240
+Analisar pastas comuns,
+
+89
+00:03:52.279 --> 00:03:55.160
+analisa pastas comuns do Mac que costumam ocupar muito espaço.
+
+90
+00:03:55.199 --> 00:03:56.580
+Então, ele pegou, no meu caso aqui,
+
+91
+00:03:56.619 --> 00:03:58.460
+downloads desktop e assim por diante.
+
+92
+00:03:58.500 --> 00:04:00.000
+Fez várias ferramentas aqui.
+
+93
+00:04:00.039 --> 00:04:02.720
+Iniciou um modelo GPT 5.0 mini.
+
+94
+00:04:02.759 --> 00:04:05.559
+Isso aqui é um detalhe que eu não expliquei para vocês ainda,
+
+95
+00:04:05.600 --> 00:04:09.259
+mas ele vai precisar disso para depois executar as funções
+
+96
+00:04:09.300 --> 00:04:11.020
+quando o modelo quiser rodá-las.
+
+97
+00:04:11.059 --> 00:04:13.259
+Colocou as ferramentas no modelo.
+
+98
+00:04:13.300 --> 00:04:16.779
+Ainda desenvolveu um prompt para atingir o objetivo.
+
+99
+00:04:16.820 --> 00:04:18.820
+Você é um assistente de limpeza de disco,
+
+100
+00:04:18.880 --> 00:04:19.880
+estilo CleanMyMac.
+
+101
+00:04:19.920 --> 00:04:22.220
+Use as ferramentas que ele passou ali em cima
+
+102
+00:04:22.260 --> 00:04:24.640
+para analisar o espaço em disco de arquivos grandes.
+
+103
+00:04:24.679 --> 00:04:28.559
+Você só pode ler informações, nunca delete, mova ou altere arquivos.
+
+104
+00:04:28.600 --> 00:04:30.179
+Explique o que está ocupando,
+
+105
+00:04:30.220 --> 00:04:32.600
+sugira o que o usuário pode fazer e assim por diante.
+
+106
+00:04:32.640 --> 00:04:33.899
+Seja claro, blá, blá, blá.
+
+107
+00:04:33.940 --> 00:04:35.559
+Beleza. Está até aqui. Tudo bem.
+
+108
+00:04:35.600 --> 00:04:38.239
+São só as ferramentas de navegação que ele criou.
+
+109
+00:04:38.279 --> 00:04:39.480
+Agora começa o loop.
+
+110
+00:04:39.519 --> 00:04:42.239
+E nesse loop vai ter um elementinho a mais
+
+111
+00:04:42.279 --> 00:04:43.540
+que eu não mostrei para vocês.
+
+112
+00:04:43.579 --> 00:04:44.320
+Por quê?
+
+113
+00:04:44.359 --> 00:04:47.779
+Reparem que ele está utilizando aqui os nossos human message.
+
+114
+00:04:47.779 --> 00:04:51.000
+Ele está utilizando provavelmente o AI message, já vem.
+
+115
+00:04:51.040 --> 00:04:54.040
+Ele vai guardar as mensagens nesse message aqui,
+
+116
+00:04:54.079 --> 00:04:56.700
+que contém originalmente o system prompt.
+
+117
+00:04:56.739 --> 00:04:59.239
+A gente vai entrar naquele mesmo loop de antes
+
+118
+00:04:59.279 --> 00:05:01.000
+que a gente conversa com a gente aqui.
+
+119
+00:05:01.040 --> 00:05:02.959
+Se eu disser sair, ele me tira para fora,
+
+120
+00:05:03.000 --> 00:05:05.720
+adiciona as mensagens, chama o modelo,
+
+121
+00:05:05.760 --> 00:05:08.459
+o modelo guarda a mensagem dele e aí ele vê.
+
+122
+00:05:08.500 --> 00:05:10.760
+Cara, tem alguma chamada de ferramenta?
+
+123
+00:05:10.799 --> 00:05:11.420
+Não tem.
+
+124
+00:05:11.459 --> 00:05:13.760
+E ele dá um break nesse loop aqui.
+
+125
+00:05:13.799 --> 00:05:15.959
+Por que tem dois loops?
+
+126
+00:05:16.000 --> 00:05:17.100
+Tem dois loops aqui.
+
+127
+00:05:17.119 --> 00:05:21.140
+Porque aqui dentro o nosso modelo pode querer chamar
+
+128
+00:05:21.179 --> 00:05:23.799
+as mesmas ferramentas e buscar resultados
+
+129
+00:05:23.839 --> 00:05:25.260
+múltiplas e múltiplas vezes.
+
+130
+00:05:25.299 --> 00:05:28.019
+Essa é a lógica que muitas vezes acontece
+
+131
+00:05:28.059 --> 00:05:30.480
+quando a gente está conversando aqui com esse agente
+
+132
+00:05:30.519 --> 00:05:32.859
+e que a gente vai conversar com muitos outros depois.
+
+133
+00:05:32.899 --> 00:05:35.100
+E o LinkedIn tem um desenho muito bom para isso,
+
+134
+00:05:35.140 --> 00:05:37.700
+que é este aqui, que é o que nós estamos fazendo.
+
+135
+00:05:37.739 --> 00:05:40.200
+Porque nós vamos passar uma coisa para ele dizendo
+
+136
+00:05:40.239 --> 00:05:42.540
+cara, queria ajuda para limpar a pasta downloads.
+
+137
+00:05:42.579 --> 00:05:45.779
+E aí o modelo pode decidir te dar um resultado,
+
+138
+00:05:45.799 --> 00:05:47.920
+que é falar alguma coisa para ti,
+
+139
+00:05:47.959 --> 00:05:51.519
+ou ele pode decidir, putz, preciso chamar a pasta downloads.
+
+140
+00:05:51.559 --> 00:05:53.339
+Aí ele chama a pasta downloads.
+
+141
+00:05:53.380 --> 00:05:54.019
+Quanto pesa?
+
+142
+00:05:54.059 --> 00:05:56.720
+Aí a ferramenta executa, pesa 500GB.
+
+143
+00:05:56.760 --> 00:05:58.760
+Aí o modelo olha, 500GB?
+
+144
+00:05:58.799 --> 00:06:01.359
+Então me diz aí, quais os arquivos mais pesados?
+
+145
+00:06:01.399 --> 00:06:04.980
+Aí a ferramenta executa, os arquivos mais pesados são esses.
+
+146
+00:06:05.019 --> 00:06:06.480
+Ah, tem uma pasta que é pesada.
+
+147
+00:06:06.519 --> 00:06:09.940
+Explora para mim essa pasta aí, lê o peso dessa pasta.
+
+148
+00:06:09.980 --> 00:06:10.820
+Pesa tanto?
+
+149
+00:06:10.859 --> 00:06:12.980
+E aí ele volta, agora entendi.
+
+150
+00:06:13.019 --> 00:06:16.480
+E aí ele pega essas três chamadas de funções e devolve para o usuário.
+
+151
+00:06:16.519 --> 00:06:18.660
+Cara, está pesado o teu downloads,
+
+152
+00:06:18.700 --> 00:06:21.940
+essa pasta aqui tem vários sub-arquivos que são pesados também,
+
+153
+00:06:21.980 --> 00:06:24.739
+e na pasta downloads esses aqui pesam mais.
+
+154
+00:06:24.779 --> 00:06:27.320
+Então ele precisou ficar um tempo aqui.
+
+155
+00:06:27.359 --> 00:06:29.200
+É isso que está acontecendo aqui.
+
+156
+00:06:29.239 --> 00:06:33.239
+Esse segundo loop, primeiro nós mandamos a mensagem para o agente,
+
+157
+00:06:33.279 --> 00:06:37.660
+depois ele ficou nesse loop aqui, chamou o agente pela primeira vez,
+
+158
+00:06:37.700 --> 00:06:40.000
+que seria esta primeira chamada aqui,
+
+159
+00:06:40.019 --> 00:06:44.059
+e o modelo pode ou decidir não chamar função nenhuma
+
+160
+00:06:44.100 --> 00:06:47.519
+e já dar a resposta final quebrando este loop,
+
+161
+00:06:47.559 --> 00:06:53.160
+indo para fora, executando esse print, que seria esse resultado aqui,
+
+162
+00:06:53.200 --> 00:06:58.579
+ou ele pode chamar uma tool call, aqui, cara, tem ferramenta.
+
+163
+00:06:58.619 --> 00:07:01.160
+Aí ele chama todas as ferramentas,
+
+164
+00:07:01.200 --> 00:07:03.239
+que é esse bloco aqui que eu nem expliquei ainda
+
+165
+00:07:03.279 --> 00:07:04.660
+como ele chama as ferramentas.
+
+166
+00:07:04.700 --> 00:07:08.260
+Chama, pega os resultados, roda de novo,
+
+167
+00:07:08.260 --> 00:07:10.559
+decide que tem que chamar de novo,
+
+168
+00:07:10.600 --> 00:07:13.799
+roda tudo, agrega na mensagem, roda de novo,
+
+169
+00:07:13.839 --> 00:07:16.440
+ele pode ficar rodando isso aqui quantas vezes ele quiser
+
+170
+00:07:16.480 --> 00:07:19.440
+até ele se sentir apto a dar uma resposta final.
+
+171
+00:07:19.480 --> 00:07:23.739
+Então este aqui é o loop clássico de um agente.
+
+172
+00:07:23.779 --> 00:07:25.440
+É o que a gente chama de um...
+
+173
+00:07:25.480 --> 00:07:27.899
+Posso cometer uma imprecisão aqui com vocês, gente,
+
+174
+00:07:27.940 --> 00:07:30.859
+mas se eu não me engano o nome correto para isso é o React,
+
+175
+00:07:30.899 --> 00:07:35.200
+que é um padrão React loop, deixa eu até ver com vocês.
+
+176
+00:07:35.220 --> 00:07:38.279
+Se eu não me engano é o React, especificamente esse aqui é o React.
+
+177
+00:07:38.320 --> 00:07:43.820
+Uma mensagem, toma uma ação, observação, ação, observação, resposta,
+
+178
+00:07:43.859 --> 00:07:45.079
+é isso que ele implementou aqui.
+
+179
+00:07:45.119 --> 00:07:47.619
+Esse loopzinho aqui é chatinho de entender,
+
+180
+00:07:47.660 --> 00:07:50.739
+talvez vocês tenham ficado um pouco confuso com a minha explicação,
+
+181
+00:07:50.779 --> 00:07:52.420
+é importante entender isso,
+
+182
+00:07:52.459 --> 00:07:56.339
+eu recomendo que vocês assistam essa aula duas vezes,
+
+183
+00:07:56.380 --> 00:07:57.799
+talvez três vezes,
+
+184
+00:07:57.839 --> 00:08:00.640
+se acharem que a explicação não ficou boa nos avisem,
+
+185
+00:08:00.679 --> 00:08:02.679
+a gente pode colocar uma olhinha aqui,
+
+186
+00:08:02.739 --> 00:08:05.920
+um texto explicando o React sobre uma outra abordagem,
+
+187
+00:08:05.959 --> 00:08:08.119
+mas em resumo é isso, é isso que aconteceu,
+
+188
+00:08:08.160 --> 00:08:11.540
+ele chama, pede para o modelo, pede uma resposta para o ambiente,
+
+189
+00:08:11.579 --> 00:08:13.579
+execute isso aí, pega aquilo,
+
+190
+00:08:13.619 --> 00:08:15.839
+putz, não tem informação suficiente ainda,
+
+191
+00:08:15.880 --> 00:08:18.339
+que seria isso aqui, já explico isso aqui,
+
+192
+00:08:18.380 --> 00:08:20.799
+não tem informação suficiente, chama de novo
+
+193
+00:08:20.839 --> 00:08:22.980
+até ele julgar que tem informação suficiente.
+
+194
+00:08:23.019 --> 00:08:25.059
+Explicar o bloquinho que faltou, que é esse.
+
+195
+00:08:25.100 --> 00:08:29.019
+Então uma resposta pode ter múltiplas solicitações,
+
+196
+00:08:29.059 --> 00:08:31.779
+ele pode querer rodar três, quatro ferramentas ao mesmo tempo,
+
+197
+00:08:31.799 --> 00:08:33.919
+ele pode mandar uma lista contendo muitas.
+
+198
+00:08:33.960 --> 00:08:37.299
+Então ele vai iterar sobre todas elas, todas elas aqui,
+
+199
+00:08:37.340 --> 00:08:40.340
+e a chamada é feita assim, tem um chamada name,
+
+200
+00:08:40.380 --> 00:08:45.299
+que ele diz que a chamada é cada uma das chamadas que ele fez em paralelo,
+
+201
+00:08:45.340 --> 00:08:47.679
+ele pega a ferramenta que vai ser usada,
+
+202
+00:08:47.719 --> 00:08:51.820
+isso aqui é aquele dicionário que a gente pegou aqui,
+
+203
+00:08:51.859 --> 00:08:54.900
+esse dicionário aqui é a lista de ferramentas
+
+204
+00:08:54.940 --> 00:08:59.200
+e ele fez um depara entre o nome da ferramenta e a ferramenta,
+
+205
+00:08:59.200 --> 00:09:02.400
+eu vou até executar isso aqui para vocês verem isso melhor.
+
+206
+00:09:02.440 --> 00:09:04.619
+Olha a cara desse dicionário aqui, como ele fica,
+
+207
+00:09:04.659 --> 00:09:09.960
+ele fica assim, o nome da ferramenta e a ferramenta real do Python mesmo,
+
+208
+00:09:10.000 --> 00:09:12.460
+que é a função em si, isso aqui é a função,
+
+209
+00:09:12.500 --> 00:09:15.960
+então é o nome, dois pontos, a função, nome e a função.
+
+210
+00:09:16.000 --> 00:09:19.840
+E a vantagem é que ele acessa a ferramenta e usa o invoke,
+
+211
+00:09:19.880 --> 00:09:23.260
+porque o invoke também existe para as funções do Python
+
+212
+00:09:23.299 --> 00:09:24.520
+quando a gente quer chamar ela,
+
+213
+00:09:24.559 --> 00:09:28.479
+a gente pode chamar com parênteses ou a gente pode chamar com ponto invoke.
+
+214
+00:09:28.500 --> 00:09:30.960
+E aqui ele põe o parâmetro que ele vai utilizar,
+
+215
+00:09:31.000 --> 00:09:33.640
+pega o resultado e põe junto aqui dentro,
+
+216
+00:09:33.679 --> 00:09:35.299
+é isso mais ou menos o que acontece.
+
+217
+00:09:35.340 --> 00:09:38.479
+Vamos conversar com esse agente, vamos vê-lo na prática aqui?
+
+218
+00:09:38.520 --> 00:09:43.479
+Então a gente roda ele com uv, run agente espaço,
+
+219
+00:09:43.520 --> 00:09:45.140
+eu não vou rodar pelo meu Jupyter,
+
+220
+00:09:45.179 --> 00:09:47.400
+aqui eu quero ver a interação real acontecendo,
+
+221
+00:09:47.440 --> 00:09:48.700
+então vamos dar um olá para ele,
+
+222
+00:09:48.739 --> 00:09:51.739
+vamos conversar, vamos ver se ele entende uma interação normal.
+
+223
+00:09:51.780 --> 00:09:52.859
+Aqui ele já foi meio...
+
+224
+00:09:52.900 --> 00:09:54.080
+Eu não pedi para ele fazer nada,
+
+225
+00:09:54.119 --> 00:09:56.619
+mas ele já saiu analisando todo o meu computador aí,
+
+226
+00:09:56.679 --> 00:09:58.960
+não era o objetivo, eu queria que ele me dissesse olá.
+
+227
+00:09:59.000 --> 00:10:00.059
+Isso acontece às vezes...
+
+228
+00:10:00.000 --> 00:10:06.640
+A gente passa um modelo não tão bom, o GPT 5.4 mini é pequeno, então às vezes ele pode alucinar e sair dando respostas que a gente não pediu.
+
+229
+00:10:06.640 --> 00:10:09.960
+É por isso que demorou um pouco, porque ele ficou chamando internamente várias funções ali.
+
+230
+00:10:09.960 --> 00:10:15.280
+Então, resumo do espaço, já fiz uma análise do disco, eu tenho 900GB, usado 800GB.
+
+231
+00:10:15.280 --> 00:10:21.120
+Os principais ocupantes aqui é a pasta vídeos, que é os vídeos que eu tô gravando pra vocês aqui, inclusive, 200GB.
+
+232
+00:10:21.120 --> 00:10:23.559
+Application library support, 52GB.
+
+233
+00:10:23.559 --> 00:10:26.360
+O que vale a pena revisar? Movies, o maior ganho possível.
+
+234
+00:10:26.360 --> 00:10:30.240
+Essa pasta costuma guardar dados de apps, caches inteiros, projetos e anexos.
+
+235
+00:10:30.240 --> 00:10:32.799
+Não recomendo apagar no escuro, mas vale identificar o app.
+
+236
+00:10:32.799 --> 00:10:35.959
+Cara, essa pasta aqui eu nem sabia, até perguntar pra ele isso, legal.
+
+237
+00:10:35.959 --> 00:10:39.720
+Cara, o que posso deletar do application support?
+
+238
+00:10:39.720 --> 00:10:47.560
+O movies não posso tocar, pois estou gravando e o pessoal não conseguiria ver as aulas.
+
+239
+00:10:47.560 --> 00:10:49.160
+Vamos ver a análise que ele faz pra mim.
+
+240
+00:10:49.160 --> 00:10:54.400
+Então, ele vai chamar suas funções internas, aqui a gente não colocou nada pra ele avisar quando tá chamando, tá?
+
+241
+00:10:54.439 --> 00:10:57.000
+Deveria, seria uma coisa legal colocar uns prints aqui.
+
+242
+00:10:57.000 --> 00:10:59.000
+E ele me disse, é uma análise bem boa.
+
+243
+00:10:59.000 --> 00:11:01.360
+Dá pra ganhar bastante espaço por aí, mas com cuidado.
+
+244
+00:11:01.360 --> 00:11:05.440
+Dentro do application support, você pode revisar com mais segurança, é o cache de downloads e tal.
+
+245
+00:11:05.440 --> 00:11:08.879
+Onde está o peso? Cursor, Cloud, Google, Adobe.
+
+246
+00:11:08.879 --> 00:11:13.120
+O que é mais seguro de revisar? Cursor, Cloud, Discord, Spotify, só o que eu uso.
+
+247
+00:11:13.120 --> 00:11:18.800
+Vale a pena ser correspondente, os dados de IA do cursor, podem guardar cache, histórico, modelos.
+
+248
+00:11:18.800 --> 00:11:22.360
+Tem toda uma análise que ele fez com as ferramentinhas dele, vocês estão vendo?
+
+249
+00:11:22.360 --> 00:11:24.360
+E tudo isso através de conversa.
+
+250
+00:11:24.360 --> 00:11:31.040
+Ou seja, reparem que se eu quisesse montar um aplicativo como esse, é claro, ele tá feio, ele não tem interface.
+
+251
+00:11:31.040 --> 00:11:36.480
+Mas se eu quisesse fazer um aplicativo que analisasse isso, eu precisaria ir uma a uma, desenvolver cada uma das funções.
+
+252
+00:11:36.480 --> 00:11:37.680
+Pô, analisa essa pasta.
+
+253
+00:11:37.680 --> 00:11:41.599
+Aí eu teria que montar uma interface, clicar naquele botão, analisar aquela pasta.
+
+254
+00:11:41.599 --> 00:11:43.599
+Ele vai analisar aquela pasta e me dizer.
+
+255
+00:11:43.599 --> 00:11:50.800
+Eu não tenho essa conversa aqui, onde ele misturou análise com função, tipo lógica fuzz e com determinística.
+
+256
+00:11:51.040 --> 00:11:52.559
+Então, esses são os poderes aqui.
+
+257
+00:11:52.559 --> 00:11:56.160
+E claro, se no futuro eu quisesse que ele limpasse coisas para mim, como é que eu faria?
+
+258
+00:11:56.160 --> 00:11:59.760
+Eu simplesmente daria para ele uma função de deletar arquivos e ele poderia me pedir.
+
+259
+00:11:59.760 --> 00:12:01.199
+Quer deletar? E ele deleta.
+
+260
+00:12:01.199 --> 00:12:05.160
+Poderia estragar meu computador, não recomendo para vocês, mas é assim que as coisas funcionam.
+
+261
+00:12:05.160 --> 00:12:12.119
+E se eu tivesse, de repente, aqui uma função que, de novo, tivesse uma chamada de API para algum Raspberry Pi,
+
+262
+00:12:12.119 --> 00:12:14.600
+alguma automação aqui em casa, que apagasse minha luz.
+
+263
+00:12:14.600 --> 00:12:21.720
+Esse agente aqui, por texto aqui no meu terminal, eu já poderia sair apagando as luzes aqui de casa e coisas assim.
+
+264
+00:12:21.720 --> 00:12:24.880
+Esse é o primeiro agente que a gente construiu, de fato, que tem poder real.
+
+265
+00:12:24.880 --> 00:12:29.240
+Então, espero que vocês tenham compreendido aqui a lógica de como as coisas funcionaram.
+
+266
+00:12:29.240 --> 00:12:32.639
+Esta lógica do loop duplo, isso aqui é importante entender,
+
+267
+00:12:32.639 --> 00:12:36.479
+que é o principal elemento que é utilizado em todos os agentes no mundo,
+
+268
+00:12:36.479 --> 00:12:40.080
+usam o loop react ou loop duplo, é um dos mais eficientes, mais conhecidos.
+
+269
+00:12:40.080 --> 00:12:43.399
+E na próxima aula, a gente vai tentar implementar um outro agente, um novo agente,
+
+270
+00:12:43.399 --> 00:12:45.119
+utilizando já a parte do LinkedIn.
+

@@ -1,0 +1,798 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.760
+Então, o nosso próximo desafio agora é pegar esse supermodelo gigantesco
+
+2
+00:00:03.800 --> 00:00:05.680
+que a gente acabou de gastar milhões de dólares
+
+3
+00:00:05.720 --> 00:00:09.800
+e que tem conhecimento paramétrico sobre todo o conhecimento da raça humana,
+
+4
+00:00:09.840 --> 00:00:13.360
+só que a gente não está conseguindo transformá-lo em algo de fato útil,
+
+5
+00:00:13.400 --> 00:00:16.200
+porque ele simplesmente sai gerando texto aqui,
+
+6
+00:00:16.240 --> 00:00:19.520
+mas a gente percebeu que ele é muito bom em context learning.
+
+7
+00:00:19.559 --> 00:00:23.559
+Então, se eu conseguir passar um prompt adequado para ele de uma forma específica,
+
+8
+00:00:23.600 --> 00:00:27.600
+ele é capaz de entender a natureza daquele prompt e seguir naquele padrão.
+
+9
+00:00:27.600 --> 00:00:30.280
+Então, eu preciso que no prompt, de alguma forma,
+
+10
+00:00:30.320 --> 00:00:33.520
+eu dê a entender que ele é um assistente.
+
+11
+00:00:33.560 --> 00:00:36.200
+E como que a galera da OpenAI resolveu isso?
+
+12
+00:00:36.240 --> 00:00:39.840
+Bom, eles apresentaram um paper lá em março de 2022,
+
+13
+00:00:39.880 --> 00:00:43.840
+Training Language Models to Follow Instructions with Human Feedback.
+
+14
+00:00:43.880 --> 00:00:47.160
+Essa é a segunda etapa do nosso processo de treino.
+
+15
+00:00:47.200 --> 00:00:49.360
+A gente vai pegar nossa grande rede neural,
+
+16
+00:00:49.400 --> 00:00:51.840
+que antes tinha treinado com toda a internet,
+
+17
+00:00:51.880 --> 00:00:54.000
+e a gente vai construir um novo conjunto de dados
+
+18
+00:00:54.000 --> 00:00:58.279
+que vai orientar ela sobre como assumir esse papel de assistente.
+
+19
+00:00:58.320 --> 00:00:59.799
+E qual que é a lógica disso?
+
+20
+00:00:59.840 --> 00:01:01.919
+Eu vou voltar aqui para o TicTok Analyzer.
+
+21
+00:01:01.959 --> 00:01:04.239
+O que eles fizeram aqui, em primeiro lugar,
+
+22
+00:01:04.279 --> 00:01:09.440
+foi inventar o que a gente pode chamar aqui de uma padronização
+
+23
+00:01:09.480 --> 00:01:12.120
+na forma como uma conversa deveria se dar,
+
+24
+00:01:12.160 --> 00:01:16.199
+e para isso eles criaram tokens, novos tokens.
+
+25
+00:01:16.239 --> 00:01:18.959
+Então, aqui ficou um pouco confuso,
+
+26
+00:01:19.000 --> 00:01:21.839
+mas aqui em cima, reparem que eu estou criando
+
+27
+00:01:21.839 --> 00:01:25.559
+uma conversa sintética entre um usuário e um assistente.
+
+28
+00:01:25.599 --> 00:01:27.680
+E o que está representado aqui embaixo,
+
+29
+00:01:27.720 --> 00:01:30.120
+o que vai aparecer aqui, na verdade,
+
+30
+00:01:30.160 --> 00:01:33.279
+é como essa conversa, que faz bastante sentido aqui,
+
+31
+00:01:33.320 --> 00:01:36.599
+foi traduzida para o modelo, foi através de novos tokens,
+
+32
+00:01:36.639 --> 00:01:39.320
+o modelo consegue entender que aquilo se trata de uma conversa
+
+33
+00:01:39.360 --> 00:01:42.000
+entre um assistente robô e um usuário humano,
+
+34
+00:01:42.040 --> 00:01:44.120
+e essa nova anotação de padronização
+
+35
+00:01:44.160 --> 00:01:47.639
+que permite agora que a gente use esse modelo como um assistente.
+
+36
+00:01:47.680 --> 00:01:50.720
+Então, reparem, por exemplo, um usuário teria vindo e colocado.
+
+37
+00:01:50.760 --> 00:01:52.519
+E se for vezes, na verdade?
+
+38
+00:01:52.559 --> 00:01:55.360
+What if it was times, que é vezes?
+
+39
+00:01:55.400 --> 00:01:58.320
+2 vezes 2 é igual a 4, o mesmo que 2 mais 2.
+
+40
+00:01:58.360 --> 00:02:00.480
+Então, essa conversinha aqui,
+
+41
+00:02:00.519 --> 00:02:03.120
+se nós formos utilizar essa nova anotação,
+
+42
+00:02:03.160 --> 00:02:05.320
+ele segue essa padronização.
+
+43
+00:02:05.360 --> 00:02:08.160
+Então, toda vez que uma nova mensagem começa,
+
+44
+00:02:08.199 --> 00:02:10.759
+a gente criaria essa nova instrução aqui,
+
+45
+00:02:10.800 --> 00:02:14.160
+que é colchete barra imstart,
+
+46
+00:02:14.199 --> 00:02:17.679
+que, se eu não me engano, significa imaginary monologue, start.
+
+47
+00:02:17.720 --> 00:02:20.399
+Eu não sei por que é esse termo, mas é isso.
+
+48
+00:02:20.440 --> 00:02:22.639
+User, dizendo quem é a pessoa,
+
+49
+00:02:22.679 --> 00:02:24.600
+sempre começa com a pessoa que mandou,
+
+50
+00:02:24.639 --> 00:02:26.839
+um novo bloquinho aqui chamado imsep,
+
+51
+00:02:26.880 --> 00:02:29.320
+para poder separar o usuário da pergunta em si,
+
+52
+00:02:29.360 --> 00:02:31.199
+depois a pergunta que foi feita,
+
+53
+00:02:31.240 --> 00:02:34.080
+e imend, dizendo que esse bloco aqui
+
+54
+00:02:34.119 --> 00:02:36.880
+de interação do usuário finalizou.
+
+55
+00:02:36.919 --> 00:02:39.440
+Então, a primeira instrução a gente tem imstart,
+
+56
+00:02:39.479 --> 00:02:42.919
+quem mandou, separador, o que ele falou e fim.
+
+57
+00:02:42.960 --> 00:02:45.600
+E aqui a gente tem de novo, imstart, assista,
+
+58
+00:02:45.639 --> 00:02:47.720
+então o assistente que está respondendo,
+
+59
+00:02:47.759 --> 00:02:50.720
+separador, a resposta dele e end.
+
+60
+00:02:50.759 --> 00:02:52.960
+Nesta formatação nova,
+
+61
+00:02:53.000 --> 00:02:56.759
+esses imstart, imsep e imend,
+
+62
+00:02:56.800 --> 00:02:59.559
+eles foram novos tokens que foram criados
+
+63
+00:02:59.600 --> 00:03:01.279
+dentro dos modelos de linguagem,
+
+64
+00:03:01.320 --> 00:03:03.279
+nessa segunda etapa de treinamento.
+
+65
+00:03:03.320 --> 00:03:05.279
+Então, a gente teria que agora ele vai entender
+
+66
+00:03:05.320 --> 00:03:07.240
+que essa conversa existe, esse novo token,
+
+67
+00:03:07.279 --> 00:03:11.759
+imstart, user e a separador dele.
+
+68
+00:03:11.800 --> 00:03:14.240
+E reparem que isso aqui, imsep,
+
+69
+00:03:14.279 --> 00:03:15.759
+isso aqui é um token inteiro,
+
+70
+00:03:15.800 --> 00:03:19.000
+e são tokens bem grandes, 200.264.
+
+71
+00:03:19.039 --> 00:03:21.639
+Muito provavelmente significa que esses tokens aqui,
+
+72
+00:03:21.679 --> 00:03:24.080
+os primeiros tokens que o modelo viu,
+
+73
+00:03:24.119 --> 00:03:26.399
+vão até, tem 200.000 tokens,
+
+74
+00:03:26.440 --> 00:03:27.960
+eu tinha falado lá atrás que eram 100.000,
+
+75
+00:03:28.000 --> 00:03:31.240
+mas esse modelo específico do GPT-4U devem ter 200.000,
+
+76
+00:03:31.279 --> 00:03:33.559
+e esses aqui são os últimos tokens adicionados
+
+77
+00:03:33.600 --> 00:03:35.320
+nessa nova etapa de treinamento,
+
+78
+00:03:35.360 --> 00:03:37.240
+que é a de Supervisor Learning.
+
+79
+00:03:37.279 --> 00:03:39.639
+Então, eles inseriram esse token de início,
+
+80
+00:03:39.679 --> 00:03:42.240
+o token de separação, o token de fim
+
+81
+00:03:42.279 --> 00:03:43.199
+e assim por diante.
+
+82
+00:03:43.240 --> 00:03:44.679
+Reparem que ele nunca quebra no meio,
+
+83
+00:03:44.679 --> 00:03:46.240
+já aqui a gente tem uma quebra.
+
+84
+00:03:46.960 --> 00:03:48.360
+What if it was...
+
+85
+00:03:48.399 --> 00:03:50.880
+Deixa eu ver aqui, tem algumas quebras em algumas palavras.
+
+86
+00:03:51.679 --> 00:03:54.360
+Essa nova estrutura de organizar palavras
+
+87
+00:03:54.399 --> 00:03:58.399
+é o que foi implementada nesse paper aqui pela OpenAI.
+
+88
+00:03:58.440 --> 00:03:59.800
+O que os caras fizeram?
+
+89
+00:03:59.839 --> 00:04:03.720
+Aqui na página 8, nesse trecho aqui,
+
+90
+00:04:03.759 --> 00:04:07.440
+eles disseram que eles contrataram 40 pessoas,
+
+91
+00:04:07.479 --> 00:04:09.279
+um time de 40 pessoas,
+
+92
+00:04:09.320 --> 00:04:11.839
+lá no Upwork e no Scale.ai,
+
+93
+00:04:11.880 --> 00:04:13.360
+um time de freelancers.
+
+94
+00:04:13.440 --> 00:04:16.959
+Para esses freelancers criarem inúmeros dados
+
+95
+00:04:17.000 --> 00:04:19.920
+de conversas entre humanos e assistentes.
+
+96
+00:04:19.959 --> 00:04:22.119
+Então, foi um conjunto de dados novo,
+
+97
+00:04:22.160 --> 00:04:23.839
+totalmente forjado,
+
+98
+00:04:23.880 --> 00:04:25.959
+e muito menor do que aquele primeiro
+
+99
+00:04:26.000 --> 00:04:28.279
+que a gente viu treinando toda a internet,
+
+100
+00:04:28.320 --> 00:04:29.760
+mas esse conjuntinho aqui
+
+101
+00:04:29.799 --> 00:04:32.600
+iriam ter exemplos de perguntas feitas por um usuário
+
+102
+00:04:32.640 --> 00:04:34.600
+e como que um assistente deveria responder
+
+103
+00:04:34.640 --> 00:04:36.640
+de maneira ideal sobre diversos assuntos.
+
+104
+00:04:36.679 --> 00:04:38.000
+Então, aqui na página 28,
+
+105
+00:04:38.040 --> 00:04:39.640
+a gente pode ter alguns exemplos aqui
+
+106
+00:04:39.679 --> 00:04:41.839
+de perguntas feitas por um usuário,
+
+107
+00:04:41.880 --> 00:04:44.480
+como que um chat deveria responder de maneira ideal.
+
+108
+00:04:44.519 --> 00:04:47.399
+E na página 37, se vocês quiserem ler com calma
+
+109
+00:04:47.440 --> 00:04:49.839
+esse artigo depois, ele tem inclusive
+
+110
+00:04:49.880 --> 00:04:52.799
+as instruções que foram passadas para esses freelancers
+
+111
+00:04:52.839 --> 00:04:55.880
+sobre como deveriam ser esses conjuntos de dados.
+
+112
+00:04:55.920 --> 00:04:58.000
+Então, eles pegaram lá um conjunto que é bem grande,
+
+113
+00:04:58.040 --> 00:05:00.399
+feito por 40 pessoas por muito tempo,
+
+114
+00:05:00.440 --> 00:05:03.079
+e fizeram um novo treinamento em cima daquela rede.
+
+115
+00:05:03.119 --> 00:05:05.839
+E a rede agora, ao observar também
+
+116
+00:05:05.880 --> 00:05:10.119
+o que normalmente acontece entre IEM Start,
+
+117
+00:05:10.160 --> 00:05:11.679
+especificamente aqui,
+
+118
+00:05:11.679 --> 00:05:15.640
+IEM Start, Assistant, IEM SAP e a resposta,
+
+119
+00:05:15.679 --> 00:05:18.079
+então, todos esses trechos de código aqui,
+
+120
+00:05:18.119 --> 00:05:20.160
+sempre que eles forem dessa forma,
+
+121
+00:05:20.200 --> 00:05:24.640
+curiosamente, esses trechos aqui nos conjuntos de dados deles,
+
+122
+00:05:24.679 --> 00:05:26.679
+que eu vou mostrar daqui a pouquinho para vocês,
+
+123
+00:05:26.720 --> 00:05:29.279
+são muito maiores do que 2 mais 2 igual a 4,
+
+124
+00:05:29.320 --> 00:05:33.040
+mas curiosamente, ele começou a assumir a personalidade
+
+125
+00:05:33.079 --> 00:05:37.200
+e a forma como aqueles freelancers começaram a escrever os textos,
+
+126
+00:05:37.239 --> 00:05:38.920
+porque ele absorveu essas ideias.
+
+127
+00:05:38.959 --> 00:05:41.200
+Por que a gente precisou desses separadores aqui?
+
+128
+00:05:41.239 --> 00:05:43.640
+Vocês já perceberam que esses modelos de linguagem,
+
+129
+00:05:43.679 --> 00:05:45.000
+quando a gente roda aqui,
+
+130
+00:05:45.040 --> 00:05:47.440
+se eu botar para ele gerar 2 mil tokens,
+
+131
+00:05:47.480 --> 00:05:49.519
+ele vai sair gerando token sem parar,
+
+132
+00:05:49.559 --> 00:05:52.559
+para sempre aqui os modelos base, eles não param de gerar token.
+
+133
+00:05:52.600 --> 00:05:55.040
+E a gente precisa, no software aqui,
+
+134
+00:05:55.079 --> 00:05:58.519
+ter uma forma de entender quando o assistente parou de gerar.
+
+135
+00:05:58.559 --> 00:05:59.799
+Então, a lógica é,
+
+136
+00:05:59.839 --> 00:06:01.839
+toda vez que vocês digitam alguma coisa,
+
+137
+00:06:01.880 --> 00:06:03.640
+como olá, tudo bem,
+
+138
+00:06:03.679 --> 00:06:06.040
+na verdade, por debaixo dos panos,
+
+139
+00:06:06.079 --> 00:06:08.959
+o chat GPT está pegando a tua mensagem,
+
+140
+00:06:08.959 --> 00:06:13.200
+está colocando dentro de IMStartUser e o que você passou,
+
+141
+00:06:13.239 --> 00:06:17.399
+que no caso aqui seria olá, tudo bem,
+
+142
+00:06:17.440 --> 00:06:18.880
+colocaria assim,
+
+143
+00:06:18.920 --> 00:06:21.679
+devolveria aqui um assistant, desta forma,
+
+144
+00:06:21.720 --> 00:06:24.559
+isso aqui está sendo gerado para o modelo,
+
+145
+00:06:24.600 --> 00:06:26.959
+está sendo passado para ele isso aqui,
+
+146
+00:06:27.000 --> 00:06:29.480
+ele vai começar a gerar a sua resposta
+
+147
+00:06:29.519 --> 00:06:32.799
+e quando a aplicação que controla o chat GPT
+
+148
+00:06:32.839 --> 00:06:34.760
+encontrar um IMEnd,
+
+149
+00:06:34.799 --> 00:06:37.279
+ele para de gerar, ele corta ali,
+
+150
+00:06:37.320 --> 00:06:39.480
+porque esse modelo aqui teria a capacidade
+
+151
+00:06:39.519 --> 00:06:42.519
+de sair gerando outras perguntas do usuário,
+
+152
+00:06:42.559 --> 00:06:45.239
+ele não tem noção de que ele é um assistente ou não,
+
+153
+00:06:45.279 --> 00:06:47.079
+ele é simplesmente um gerador de token.
+
+154
+00:06:47.119 --> 00:06:50.239
+E é essa etapa, é essa a lógica que embasa
+
+155
+00:06:50.279 --> 00:06:51.880
+o Supervised Fine Tuning,
+
+156
+00:06:51.920 --> 00:06:53.920
+que seria essa segunda etapa de treinamento.
+
+157
+00:06:53.959 --> 00:06:57.679
+Infelizmente, a OpenAI não abriu para a gente exemplos aqui de dados,
+
+158
+00:06:57.720 --> 00:07:01.679
+de como é que foram essas conversas passadas para o chat GPT,
+
+159
+00:07:01.720 --> 00:07:03.559
+mas a gente até consegue ter uma ideia
+
+160
+00:07:03.600 --> 00:07:04.959
+com alguns conjuntos públicos
+
+161
+00:07:05.000 --> 00:07:07.559
+que a galera começou a fazer para replicar isso.
+
+162
+00:07:07.600 --> 00:07:09.640
+Então, a gente tem esse Open Assistant aqui,
+
+163
+00:07:09.679 --> 00:07:12.679
+que é uma LLM lá do Hugging Face, que é bem aberta,
+
+164
+00:07:12.720 --> 00:07:14.440
+e ele mostra aqui exemplos
+
+165
+00:07:14.480 --> 00:07:18.079
+de conversas feitas entre humanos e assistentes, por exemplo.
+
+166
+00:07:18.119 --> 00:07:20.279
+Então, isso aqui seria uma grande sequência de caracteres
+
+167
+00:07:20.320 --> 00:07:21.760
+que o humano poderia perguntar.
+
+168
+00:07:21.799 --> 00:07:23.720
+Você poderia fazer uma introdução curta
+
+169
+00:07:23.760 --> 00:07:27.559
+sobre a relevância do termo monófone na economia?
+
+170
+00:07:27.600 --> 00:07:31.079
+Use exemplos relacionados ao potencial de monófone,
+
+171
+00:07:31.119 --> 00:07:32.440
+não sei o que é isso,
+
+172
+00:07:32.440 --> 00:07:35.880
+no mercado de trabalho e faça pesquisas relevantes.
+
+173
+00:07:35.920 --> 00:07:37.839
+E aqui seria uma resposta ideal,
+
+174
+00:07:37.880 --> 00:07:39.640
+isso aqui foi feito por um ser humano,
+
+175
+00:07:39.679 --> 00:07:42.799
+de como essa resposta deveria ser idealmente,
+
+176
+00:07:42.839 --> 00:07:45.440
+o tamanho que ele deveria colocar de resposta,
+
+177
+00:07:45.480 --> 00:07:49.119
+como ele deveria ser organizado, citações e assim por diante.
+
+178
+00:07:49.160 --> 00:07:51.720
+Aí o humano colocaria aqui, agora explique para um cachorro.
+
+179
+00:07:51.760 --> 00:07:53.040
+E ele vai lá e coloca,
+
+180
+00:07:53.079 --> 00:07:56.279
+monófone, deve fazer uma explicação mais simples aqui.
+
+181
+00:07:56.320 --> 00:07:58.799
+Então, reparem que, cara,
+
+182
+00:07:58.839 --> 00:08:01.839
+a personalidade que o modelo de linguagem assume
+
+183
+00:08:01.839 --> 00:08:04.399
+a partir disso, está embutida aqui,
+
+184
+00:08:04.440 --> 00:08:07.119
+nesse novo conjunto de treino que acontece
+
+185
+00:08:07.160 --> 00:08:09.320
+no que a gente chama de Supervised Fine Tuning.
+
+186
+00:08:09.359 --> 00:08:11.359
+É a forma como esses textos aqui,
+
+187
+00:08:11.399 --> 00:08:14.799
+que estão atribuídos a assistentes, são colocados,
+
+188
+00:08:14.839 --> 00:08:17.959
+que o modelo consegue absorver e traduzir aqui.
+
+189
+00:08:18.000 --> 00:08:20.959
+Então, esse modelo aqui, na verdade, não tem personalidade.
+
+190
+00:08:21.000 --> 00:08:24.079
+Ele vai apresentar a personalidade que está embutida aqui,
+
+191
+00:08:24.119 --> 00:08:27.359
+nessas respostas que foram feitas por seres humanos.
+
+192
+00:08:27.399 --> 00:08:29.600
+É assim que esses modelos se parecem
+
+193
+00:08:29.640 --> 00:08:33.280
+e também é assim que a gente consegue alterar a personalidade deles.
+
+194
+00:08:33.320 --> 00:08:36.719
+Vocês, por exemplo, se quisessem, poderiam baixar modelos base.
+
+195
+00:08:36.760 --> 00:08:40.080
+Existem inúmeros na internet por aí de parâmetros abertos.
+
+196
+00:08:40.119 --> 00:08:44.200
+O próprio Llama 401B aqui eu poderia baixar no meu computador,
+
+197
+00:08:44.239 --> 00:08:45.640
+ou modelos menores bases,
+
+198
+00:08:45.679 --> 00:08:47.760
+fazer um processo de Fine Tuning em cima
+
+199
+00:08:47.799 --> 00:08:50.479
+e garantir que o modelo assuma personalidades diferentes.
+

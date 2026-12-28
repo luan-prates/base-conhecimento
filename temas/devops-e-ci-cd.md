@@ -189,3 +189,9 @@ Mais 34 aulas: use a busca.
 - [Jogando tfstate no S3](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a02-jogando-tfstate-no-s3.md) — Terraform, 05:07, 9 menções
 
 Mais 31 aulas: use a busca.
+
+## Asimov Academy — 1 aulas
+
+**Comece por estas:**
+
+- [Pipeline multiagente sequencial](../cursos/asimov/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a05-pipeline-multiagente-sequencial.md) — Agente de Curadoria de Noticias (projeto), 10:11, 0 menções

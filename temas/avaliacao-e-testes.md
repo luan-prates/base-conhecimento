@@ -133,3 +133,7 @@ Mais 22 aulas: use a busca.
 - [Testes unitários do caso de uso de atualização de genre](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m11-usecases-de-genre/f330-m11-a05-testes-unitarios-do-caso-de-uso-de-atualizacao-de.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 10:01, 1 menções
 
 Mais 43 aulas: use a busca.
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

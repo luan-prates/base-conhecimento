@@ -87,3 +87,15 @@ Nenhuma aula com foco neste tema.
 ## Full Cycle 3.0 — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 7 aulas
+
+**Comece por estas:**
+
+- [Agno ou Langchain?](../cursos/asimov/as24-criando-agentes-com-agno/m01-introducao/as24-m01-a05-agno-ou-langchain.md) — Criando Agentes com Agno, 01:58, 3 menções
+- [Usar ou não frameworks de AI? Porque Langchain?](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a07-usar-ou-nao-frameworks-de-ai-porque-langchain.md) — Criando Sistemas Agenticos com Langchain, 11:17, 5 menções
+- [Desenvolvendo o agente no backend](../cursos/asimov/as17-langclean-um-agente-de-limpeza-do-computador/m01-projeto-completo/as17-m01-a05-desenvolvendo-o-agente-no-backend.md) — Langclean - Um agente de limpeza do computador (projeto), 06:04, 6 menções
+- [Mensagens e Ferramentas](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m02-modulo-2/as16-m02-a02-mensagens-e-ferramentas.md) — Criando Sistemas Agenticos com Langchain, 09:25, 6 menções
+- [A Classe Agent](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m02-modulo-2/as16-m02-a04-a-classe-agent.md) — Criando Sistemas Agenticos com Langchain, 10:01, 6 menções
+- [Trabalhando com Modelos](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m02-modulo-2/as16-m02-a01-trabalhando-com-modelos.md) — Criando Sistemas Agenticos com Langchain, 11:57, 4 menções
+- [Implementando nosso primeiro agente com ReAct](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m02-modulo-2/as16-m02-a03-implementando-nosso-primeiro-agente-com-react.md) — Criando Sistemas Agenticos com Langchain, 12:45, 2 menções

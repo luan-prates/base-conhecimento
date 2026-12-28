@@ -178,3 +178,40 @@ Mais 4 aulas: use a busca.
 
 - [Teoria do Implicit Flow](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a01-teoria-do-implicit-flow.md) — Autenticação e Keycloak, 09:57, 5 menções
 - [Implementacao do nonce](../cursos/fullcycle3/f328-autenticacao-e-keycloak/m07-ataques-no-authorization-code/f328-m07-a04-implementacao-do-nonce.md) — Autenticação e Keycloak, 12:31, 5 menções
+
+## Asimov Academy — 29 aulas
+
+**Comece por estas:**
+
+- [Janela de contexto](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a08-janela-de-contexto.md) — Fundamentos da IA Generativa, 04:23, 14 menções
+- [Terceira etapa – Realizando o pretraining](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m02-como-treinar-uma-llm/as19-m02-a03-terceira-etapa-realizando-o-pretraining.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 11:00, 27 menções
+- [Conceitos Gerais de LLMs](../cursos/asimov/as23-engenharia-de-prompts/m01-introducao/as23-m01-a02-conceitos-gerais-de-llms.md) — Engenharia de Prompts, 19:04, 28 menções
+- [Custo dos modelos](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a08-custo-dos-modelos.md) — Criando Sistemas Agenticos com Langchain, 06:42, 32 menções
+- [Segunda etapa – Tokenização](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m02-como-treinar-uma-llm/as19-m02-a02-segunda-etapa-tokenizacao.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 06:46, 9 menções
+- [Quarta etapa – O Supervised Fine-Tuning](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m02-como-treinar-uma-llm/as19-m02-a05-quarta-etapa-o-supervised-fine-tuning.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 08:50, 11 menções
+- [Primeira etapa – Processar toda a internet](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m02-como-treinar-uma-llm/as19-m02-a01-primeira-etapa-processar-toda-a-internet.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 05:13, 5 menções
+- [Modelos precisam de tokens para pensar](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m03-aprimorando-uma-llm/as19-m03-a02-modelos-precisam-de-tokens-para-pensar.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 05:02, 4 menções
+
+**Também falam do tema:**
+
+- [Lidando com Alucinações e usando Ferramentas](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m03-aprimorando-uma-llm/as19-m03-a01-lidando-com-alucinacoes-e-usando-ferramentas.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 07:04, 5 menções
+- [As propriedades de um modelo BASE](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m02-como-treinar-uma-llm/as19-m02-a04-as-propriedades-de-um-modelo-base.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 09:45, 6 menções
+- [Transformers e LLMs](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m01-conhecendo-as-llms/as19-m01-a02-transformers-e-llms.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 02:49, 2 menções
+- [Entendendo a lógica das LLMs](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a03-entendendo-a-logica-das-llms.md) — Fundamentos da IA Generativa, 11:33, 9 menções
+- [O que você vai aprender neste curso?](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m01-conhecendo-as-llms/as19-m01-a01-o-que-voce-vai-aprender-neste-curso.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 03:11, 2 menções
+- [Primeiros passos trabalhando com LLMs](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a03-primeiros-passos-trabalhando-com-llms.md) — Criando Sistemas Agenticos com Langchain, 18:01, 6 menções
+- [Como fazer a LLM usar ferramentas](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a05-como-fazer-a-llm-usar-ferramentas.md) — Criando Sistemas Agenticos com Langchain, 11:43, 2 menções
+- [Adicionando memória na LLM](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a04-adicionando-memoria-na-llm.md) — Criando Sistemas Agenticos com Langchain, 04:27, 0 menções
+- [As três peças de um agente de atendimento](../cursos/asimov/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a03-as-tres-pecas-de-um-agente-de-atendimento.md) — Seu Agente no WhatsApp Hoje, 05:26, 9 menções
+- [Usando o ChatGPT via API](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a05-usando-o-chatgpt-via-api.md) — Criando Agentes com Agno, 06:21, 9 menções
+- [O esqueleto do projeto e o PydanticAI](../cursos/asimov/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a04-o-esqueleto-do-projeto-e-o-pydanticai.md) — Seu Agente no WhatsApp Hoje, 09:20, 13 menções
+- [Quinta etapa – Reinforcement Learning](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m04-aprendizado-por-reforco/as19-m04-a01-quinta-etapa-reinforcement-learning.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 06:21, 7 menções
+- [Os princípios de um bom prompt](../cursos/asimov/as23-engenharia-de-prompts/m01-introducao/as23-m01-a04-os-principios-de-um-bom-prompt.md) — Engenharia de Prompts, 10:04, 7 menções
+- [Agente Modelo + Harness](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a02-agente-modelo-harness.md) — Criando Sistemas Agenticos com Langchain, 09:06, 7 menções
+- [Áudio, imagem e documento](../cursos/asimov/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a09-audio-imagem-e-documento.md) — Seu Agente no WhatsApp Hoje, 07:25, 5 menções
+- [Sistemas multi-agentes](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a10-sistemas-multi-agentes.md) — Criando Agentes com Agno, 27:45, 13 menções
+- [Base de conhecimento: FAQ ou RAG](../cursos/asimov/as11-seu-agente-conhece-tudo-sobre-seu-negocio/m01-curso-completo/as11-m01-a02-base-de-conhecimento-faq-ou-rag.md) — Seu Agente Conhece Tudo Sobre Seu Negócio, 10:11, 6 menções
+- [Alucinação (e como evitá-las?)](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a10-alucinacao-e-como-evita-las.md) — Fundamentos da IA Generativa, 09:48, 7 menções
+- [Rodando o Moondreeam3](../cursos/asimov/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a06-rodando-o-moondreeam3.md) — Auto Retoucher - Criando uma AI para fotógrafos (projeto), 15:08, 8 menções
+- [Adicionando conhecimento externo ao agente com RAG](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a09-adicionando-conhecimento-externo-ao-agente-com-rag.md) — Criando Agentes com Agno, 26:30, 8 menções
+- [Um pouco de história](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a02-um-pouco-de-historia.md) — Fundamentos da IA Generativa, 20:32, 9 menções

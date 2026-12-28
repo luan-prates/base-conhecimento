@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.920
+Beleza, agora é na segunda etapa. Imaginem que a gente acabou de processar toda a internet
+
+2
+00:00:04.920 --> 00:00:07.460
+e a gente tem aqui um grande arquivo de texto.
+
+3
+00:00:07.460 --> 00:00:12.080
+No meu caso aqui, eu tenho alguns parágrafos, mas no caso de um treinamento de uma rede neural,
+
+4
+00:00:12.080 --> 00:00:16.219
+de um modelo de linguagem, a gente vai querer que esse arquivo seja gigantesco,
+
+5
+00:00:16.219 --> 00:00:21.600
+contendo milhares, dezenas de milhares de terabytes, contendo toda a informação da internet,
+
+6
+00:00:21.600 --> 00:00:24.000
+que é onde a gente vai treinar o nosso conjunto de dados.
+
+7
+00:00:24.000 --> 00:00:27.440
+O próximo problema que fica é, cara, legal, eu tenho texto aqui.
+
+8
+00:00:27.440 --> 00:00:32.599
+O que faz sentido, porque eu estou treinando um modelo de NLP, de Processamento de Linguagem Natural.
+
+9
+00:00:32.599 --> 00:00:36.480
+Só que o computador, vocês sabem que ele não enxerga as coisas dessa forma,
+
+10
+00:00:36.480 --> 00:00:40.439
+ele traduz em texto para a gente, assim, que é a forma como nós lemos.
+
+11
+00:00:40.439 --> 00:00:45.200
+Mas as operações dentro da máquina aqui, são feitas assim, em binário,
+
+12
+00:00:45.200 --> 00:00:50.160
+onde cada instrução aqui seria um simples liga e desliga dentro de um transistor do processador.
+
+13
+00:00:50.160 --> 00:00:55.360
+Então o próximo passo é a gente fazer algumas transformações nesse conjunto nosso de texto aqui,
+
+14
+00:00:55.360 --> 00:00:59.360
+para que o computador consiga compreender esse texto aqui à sua forma,
+
+15
+00:00:59.360 --> 00:01:04.120
+e que isso daqui encaixe na forma como essa rede neural aqui vai processar esses dados.
+
+16
+00:01:04.120 --> 00:01:07.599
+E é aqui que a gente entra no processo de tokenização,
+
+17
+00:01:07.599 --> 00:01:13.360
+que é de transformar textos no que a rede neural consome em si, que são os tokens.
+
+18
+00:01:13.360 --> 00:01:17.120
+E como que se dá esse processo? Ele é relativamente simples de se entender.
+
+19
+00:01:17.120 --> 00:01:22.800
+O primeiro passo é a gente pegar esse documento de texto aqui e aplicar o que a gente chama de UTF encoding,
+
+20
+00:01:22.800 --> 00:01:26.120
+onde nós vamos transformar tudo isso aqui em binário.
+
+21
+00:01:26.120 --> 00:01:30.919
+Toda essa informação aqui está sendo lida pelo computador, na verdade, dessa forma.
+
+22
+00:01:30.919 --> 00:01:36.239
+Só que se vocês repararem, eu tenho aqui uma quantidade de caracteres, que eu não sei qual é,
+
+23
+00:01:36.239 --> 00:01:43.400
+mas vamos supor que a gente tenha aqui, cara, mil palavras, cinco mil letras, cinco mil caracteres.
+
+24
+00:01:43.400 --> 00:01:45.680
+Vamos supor que seja isso, tá?
+
+25
+00:01:45.680 --> 00:01:49.279
+Quando a gente vem para binário, olha o tamanho desse arquivo binário.
+
+26
+00:01:49.279 --> 00:01:53.080
+Olha como a gente pegou e reduziu a quantidade de símbolos,
+
+27
+00:01:53.080 --> 00:01:58.040
+porque antes aqui eu tinha muitos símbolos diferentes, não sei quantos símbolos, mil símbolos,
+
+28
+00:01:58.040 --> 00:02:01.599
+mas ao mesmo tempo eu aumentei muito o comprimento da minha sequência.
+
+29
+00:02:01.599 --> 00:02:06.599
+Então, eu não quero ficar nesse extremo aqui, isso aqui seria complexo demais ser processado pelo computador.
+
+30
+00:02:06.599 --> 00:02:10.880
+Então, a próxima estratégia é a gente começar a fazer alguns agrupamentos.
+
+31
+00:02:10.880 --> 00:02:16.199
+Então, toda vez que eu faço um grupo de oito bits aqui, eu passo a ter um byte.
+
+32
+00:02:16.199 --> 00:02:22.119
+E a coisa mais interessante é que as possibilidades totais de grupos de oito bits,
+
+33
+00:02:22.119 --> 00:02:25.440
+que é dois elevado na oito, ou 256.
+
+34
+00:02:25.440 --> 00:02:31.360
+Então, se eu pegar grupos de oito em oito bits, eu reduzo minha sequência total por oito
+
+35
+00:02:31.360 --> 00:02:34.199
+e aumento a quantidade de símbolos de dois para oito.
+
+36
+00:02:34.199 --> 00:02:35.720
+Então, eu teria algo como isso.
+
+37
+00:02:35.720 --> 00:02:39.720
+Eu posso representar esses grupos aqui, toda vez que eu encontrar esse grupo aqui,
+
+38
+00:02:39.720 --> 00:02:46.279
+por exemplo, 0, 1, 0, 1, 0, 1, 1, 1, eu acho que faltou um aqui, esse grupinho aqui.
+
+39
+00:02:46.279 --> 00:02:49.839
+Eu vou dizer que esse grupinho de oito aqui vai se chamar zero.
+
+40
+00:02:49.839 --> 00:02:56.279
+O próximo grupinho seria esse grupo de oito aqui, toda vez que eu encontrar esse grupo vai ser um.
+
+41
+00:02:56.279 --> 00:02:58.919
+E agora eu posso ter várias ocorrências de um.
+
+42
+00:02:58.919 --> 00:03:05.679
+Reparem que a gente tem aqui, por exemplo, um espaço, eu tenho um aqui, um aqui e assim por diante.
+
+43
+00:03:05.679 --> 00:03:08.000
+Agora sim, esse aqui é o um quando ele está sozinho.
+
+44
+00:03:08.000 --> 00:03:10.160
+Todas as ocorrências de um, de dois.
+
+45
+00:03:10.160 --> 00:03:16.039
+E olha o tamanho dessa sequência, ela caiu bastante, ela caiu para um oitavo do tamanho dessa sequência aqui.
+
+46
+00:03:16.039 --> 00:03:18.399
+Então, essas são duas sequências de operações que a gente faz,
+
+47
+00:03:18.399 --> 00:03:23.399
+que permite que o nosso computador leia esse texto aqui de uma forma que ele consiga compreender.
+
+48
+00:03:23.399 --> 00:03:27.960
+Mas não imaginem isso aqui como números, não seria um número zero, nem um número um.
+
+49
+00:03:27.960 --> 00:03:33.000
+E sim, identificadores únicos, são IDs únicos para aquela sequência de caracteres.
+
+50
+00:03:33.000 --> 00:03:39.360
+E existe uma próxima e última etapa desse processo, que se chama Byte Pair Encoding Algorithm.
+
+51
+00:03:39.360 --> 00:03:44.600
+Que a gente vai tentar localizar pelos grupos mais comuns de sequências de bytes.
+
+52
+00:03:44.600 --> 00:03:47.399
+Então, vamos pensar, por exemplo, aqui o 947.
+
+53
+00:03:47.399 --> 00:03:54.160
+Reparem que a sequência 947, ela aparece algumas vezes aqui na nossa sequência.
+
+54
+00:03:54.160 --> 00:03:59.919
+Se eu pegar o 310 e 23, por exemplo, apareceu duas, três vezes.
+
+55
+00:03:59.919 --> 00:04:06.919
+Então, a lógica desse algoritmo é tentar substituir por sequências que são as mais comuns possíveis e criar novos indicadores.
+
+56
+00:04:06.919 --> 00:04:12.440
+Porque aqui a gente está com uma sequência relativamente longa ainda, muito maior do que essa sequência aqui.
+
+57
+00:04:12.440 --> 00:04:14.839
+Mas a gente tem 256 caracteres.
+
+58
+00:04:14.839 --> 00:04:21.119
+E ao substituir as sequências mais comuns por novos indicadores, que agora nós vamos chamar de tokens,
+
+59
+00:04:21.119 --> 00:04:27.480
+a gente aumenta de novo a quantidade total de símbolos únicos que o nosso sistema tem.
+
+60
+00:04:27.480 --> 00:04:30.399
+E a gente reduz mais um pouco o tamanho dessa sequência.
+
+61
+00:04:30.399 --> 00:04:41.279
+E é esse processo de bytes para binário, para bytes e para tokens, que seriam os grupos comuns de bytes, que leva o nome de tokenização.
+
+62
+00:04:41.279 --> 00:04:43.679
+E é isso que o nosso modelo de linguagem enxerga.
+
+63
+00:04:43.679 --> 00:04:47.679
+E a melhor forma de explicar isso é usando esse app aqui, o Tick Tokenizer,
+
+64
+00:04:47.679 --> 00:04:49.679
+onde eu posso colocar um texto, como por exemplo,
+
+65
+00:04:49.679 --> 00:04:52.200
+Olá, como vai você?
+
+66
+00:04:52.200 --> 00:04:58.239
+E ele mostra para mim como que um chat GPT da vida, por exemplo, está enxergando esse texto.
+
+67
+00:04:58.239 --> 00:05:02.959
+Ele criou aqui uma série de tokens, olá, vírgula, como vai você?
+
+68
+00:05:02.959 --> 00:05:11.519
+E essa sequência aqui, 89191, seria o identificador único que ele encontrou nesses grupos de pares aqui.
+
+69
+00:05:11.519 --> 00:05:14.320
+Ele substitui isso aqui por um outro indicador.
+
+70
+00:05:14.320 --> 00:05:20.480
+E esse aqui é o indicador que eu estou vendo, o número 89191.
+
+71
+00:05:20.480 --> 00:05:24.440
+Esse aqui é o 11, que é vírgula, reparem que ele é bem comum, aparece várias vezes.
+
+72
+00:05:24.440 --> 00:05:29.679
+Como já não é tanto, vai você? E o ponto de interrogação também é relativamente comum.
+
+73
+00:05:29.679 --> 00:05:33.959
+Então, o chat GPT, ele não enxerga isso, esse texto.
+
+74
+00:05:33.959 --> 00:05:35.959
+Ele está enxergando esses números aqui.
+
+75
+00:05:35.959 --> 00:05:38.320
+E ele quebra nem sempre por palavras.
+
+76
+00:05:38.320 --> 00:05:42.200
+Se eu pegasse uma palavra grande, por exemplo, procrastinação.
+
+77
+00:05:42.200 --> 00:05:46.720
+Às vezes ele pega a mesma palavra aqui e quebra em três tokens diferentes.
+
+78
+00:05:46.720 --> 00:05:49.519
+Então, a palavra procrastinação é quebrada em três tokens.
+
+79
+00:05:49.519 --> 00:05:53.239
+Isso aqui não faz muito sentido para a gente olhar por que ele quebra dessa forma.
+
+80
+00:05:53.239 --> 00:05:59.920
+Mas é só para vocês entenderem que é a forma como o algoritmo dele fez para poder transformar texto em algo que ele consiga utilizar.
+
+81
+00:05:59.920 --> 00:06:02.079
+E agora eu vou voltar um pouquinho no Transformer.
+
+82
+00:06:02.079 --> 00:06:07.239
+Porque, na verdade, o que ele está tentando fazer, o que esse Transformer consegue resolver,
+
+83
+00:06:07.239 --> 00:06:15.040
+que as RNNs antigas não conseguiam, é medir quais são as relações estatísticas entre essas sequências de token.
+
+84
+00:06:15.040 --> 00:06:21.640
+Ele consegue ver que, por exemplo, o token 1481, quando ele está precedido destes tokens aqui,
+
+85
+00:06:21.640 --> 00:06:25.640
+talvez a probabilidade dele aparecer aqui seja mais alta e vice-versa.
+
+86
+00:06:25.640 --> 00:06:27.959
+É assim que ele gera texto para a gente.
+
+87
+00:06:27.959 --> 00:06:33.320
+É medir as relações estatísticas de sequências de textos através desses indicadores únicos.
+
+88
+00:06:33.320 --> 00:06:35.320
+Esse é o processo de tokenização.
+
+89
+00:06:35.320 --> 00:06:37.000
+Espero que possa ter ficado claro.
+
+90
+00:06:37.000 --> 00:06:42.519
+Ele é um conceito um pouco técnico, mas eu tentei trazer aqui da forma mais acessível que eu consegui, gente.
+
+91
+00:06:42.519 --> 00:06:46.239
+Mas se não ficou alguma dúvida, deixem aqui nos comentários que a gente ajuda vocês.
+

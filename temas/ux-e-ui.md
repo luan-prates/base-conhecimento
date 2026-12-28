@@ -94,3 +94,10 @@ Nenhuma aula com foco neste tema.
 **Comece por estas:**
 
 - [Refatorando testes com dados randômicos e MemberData](../cursos/fullcycle3/f336-admin-catalogo-de-video-codeflix-net-back-end/m03-dominio-categoria/f336-m03-a13-refatorando-testes-com-dados-randomicos-e.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 12:14, 5 menções
+
+## Asimov Academy — 2 aulas
+
+**Comece por estas:**
+
+- [Criando o Frontend](../cursos/asimov/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a11-criando-o-frontend.md) — Auto Retoucher - Criando uma AI para fotógrafos (projeto), 20:05, 12 menções
+- [Masterclass Criando Interfaces Absurdas com IA](../cursos/asimov/as15-masterclass-criando-interfaces-absurdas-com/m01-curso-completo/as15-m01-a01-masterclass-criando-interfaces-absurdas-com-ia.md) — Masterclass Criando Interfaces Absurdas com IA, 54:57, 23 menções

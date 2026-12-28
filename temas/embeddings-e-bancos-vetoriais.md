@@ -64,3 +64,10 @@ Nenhuma aula com foco neste tema.
 ## Full Cycle 3.0 — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 2 aulas
+
+**Comece por estas:**
+
+- [Adicionando conhecimento externo ao agente com RAG](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a09-adicionando-conhecimento-externo-ao-agente-com-rag.md) — Criando Agentes com Agno, 26:30, 28 menções
+- [Base de conhecimento: FAQ ou RAG](../cursos/asimov/as11-seu-agente-conhece-tudo-sobre-seu-negocio/m01-curso-completo/as11-m01-a02-base-de-conhecimento-faq-ou-rag.md) — Seu Agente Conhece Tudo Sobre Seu Negócio, 10:11, 12 menções

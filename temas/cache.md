@@ -167,3 +167,7 @@ Mais 38 aulas: use a busca.
 - [TDD e usecase de atualizar o cast member](../cursos/fullcycle3/f338-admin-catalogo-de-video-codeflix-php/m16-use-cases-cast-members/f338-m16-a09-tdd-e-usecase-de-atualizar-o-cast-member.md) — Admin catalogo de vídeo - Codeflix - PHP, 15:18, 9 menções
 
 Mais 18 aulas: use a busca.
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

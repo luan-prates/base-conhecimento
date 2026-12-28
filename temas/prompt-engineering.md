@@ -104,3 +104,15 @@ Mais 22 aulas: use a busca.
 ## Full Cycle 3.0 — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 7 aulas
+
+**Comece por estas:**
+
+- [Prompt Zero, One e Few-Shot](../cursos/asimov/as23-engenharia-de-prompts/m02-clareza-e-especificidade/as23-m02-a05-prompt-zero-one-e-few-shot.md) — Engenharia de Prompts, 08:25, 21 menções
+- [O System Prompt](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a06-o-system-prompt.md) — Criando Sistemas Agenticos com Langchain, 04:02, 10 menções
+- [Finalizando o curso de Engenharia de Prompt](../cursos/asimov/as23-engenharia-de-prompts/m04-aplicacoes-comuns-de-prompts/as23-m04-a06-finalizando-o-curso-de-engenharia-de-prompt.md) — Engenharia de Prompts, 04:43, 5 menções
+- [Apresentação ao curso de Engenharia de Prompt](../cursos/asimov/as23-engenharia-de-prompts/m01-introducao/as23-m01-a01-apresentacao-ao-curso-de-engenharia-de-prompt.md) — Engenharia de Prompts, 04:55, 5 menções
+- [Dando tempo para o modelo pensar (COT)](../cursos/asimov/as23-engenharia-de-prompts/m03-dando-tempo-para-o-modelo-pensar/as23-m03-a01-dando-tempo-para-o-modelo-pensar-cot.md) — Engenharia de Prompts, 09:15, 6 menções
+- [Os princípios de um bom prompt](../cursos/asimov/as23-engenharia-de-prompts/m01-introducao/as23-m01-a04-os-principios-de-um-bom-prompt.md) — Engenharia de Prompts, 10:04, 6 menções
+- [Exemplos no prompt](../cursos/asimov/as11-seu-agente-conhece-tudo-sobre-seu-negocio/m01-curso-completo/as11-m01-a04-exemplos-no-prompt.md) — Seu Agente Conhece Tudo Sobre Seu Negócio, 11:38, 5 menções

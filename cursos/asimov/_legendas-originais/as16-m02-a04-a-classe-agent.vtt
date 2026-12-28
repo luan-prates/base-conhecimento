@@ -1,0 +1,130 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:25.799
+Beleza, na última aula a gente criou, na verdade a IA criou pra gente, o nosso agente com algumas funções aqui para analisar o disco do computador com o system prompt e o loop duplo do React utilizando todos os elementos básicos do lang chain na mão, seja o human message, o próprio modelo, o próprio binding tools de ligar as funções a ele, a lógica de implementação e execução, o React interno, tudo a gente teve que implementar aqui.
+
+2
+00:00:25.799 --> 00:00:55.240
+Eu sei, pode ter parecido um pouco confuso, mas galera, eu juro pra vocês que se isso aqui fosse implementado com a API da OpenAI, seria muito mais código aqui, talvez a gente tivesse chegado aí 250, 300 linhas de código, simplesmente por colocar as coisas no formato que a OpenAI pede e esse projeto nem conseguiria ser modelo agnóstico, que é, se eu tivesse que trocar pelo do Cloud, eu ia ter que refazer todo o projeto do zero, eu ia ter que ter uma implementação para cada modelo diferente, então o lang chain auxilia nisso.
+
+3
+00:00:55.240 --> 00:01:01.320
+Se eu quero o Cloud, eu venho simplesmente aqui na hora de iniciar o modelo, troco um pelo outro e assim por diante.
+
+4
+00:01:01.320 --> 00:01:24.760
+Agora, se vocês virem a documentação do lang chain e clicarem em agents, ele tem aquele fluxo que eu expliquei para vocês, que eu demonstrei como acontece, ele cita inclusive aqui, agent igual a model mais hardness, que a gente tinha comentado antes, e olha só cara, tudo isso que a gente fez aqui, toda essa implementação aqui, ele já faz para a gente desta forma aqui, lang chain ponto agents create agent.
+
+5
+00:01:24.760 --> 00:01:47.320
+O create agent mistura tudo o que a gente já fez, ele internamente tem uma lógica de guardar memória, ele internamente tem uma lógica de loop para ficar executando as funções até que ele chegue no resultado, ele escolhe os modelos aqui, ele faz o encaixe das tools, ele junta tudo em uma pequena interface, em uma pequena chamadinha aqui, create agent.
+
+6
+00:01:47.400 --> 00:02:14.360
+Eu sei, eu poderia ter explicado isso aqui para vocês antes direto, galera, venham aqui, só usem o create agent e já era, mas vocês não iam entender esse loop interno que acontece aqui dentro, que eu acho cara, extremamente fundamental, porque nem todos os agentes que vocês forem construir no futuro vão utilizar uma lógica React, existem outras milhares de lógicas que podem ser feitas aqui dentro, como por exemplo, vai que vocês decidam que uma ferramenta específica deve chamar um outro agente,
+
+7
+00:02:14.360 --> 00:02:41.559
+ou se vocês não querem três ou mais chamadas específicas, querem que ele pare na terceira chamada, ou que se chamar uma outra função, faz uma outra chamada de API que não está prevista aqui, então ter esse controle aqui permite que vocês montem qualquer tipo de aplicativo no futuro, qualquer tipo de agente, desse aqui não, a gente fica um pouco mais restrito a falar para o modelo, ele chama as suas funções e me dá uma resposta, facilita porque o código é menor, mas dificulta caso vocês queiram customização.
+
+8
+00:02:41.559 --> 00:03:10.839
+Vamos ver aqui o que ele está fazendo, então ele tem aqui o que seria uma ideia de uma função de pesquisa na web, caso eu queira dar acesso à web para ele, percebam que a gente sempre coloca essas funções aqui nas demonstrações, elas nunca funcionam, é só para demonstrar a ideia da coisa, porque fazer isso aqui funcionar é uma coisa simples, eu substituiria aqui por uma chamada de API para alguém que possa fazer pesquisa no Google para mim, devolveria o resultado aqui no formato de string, tudo funcionaria igual em tocável.
+
+9
+00:03:10.839 --> 00:03:39.800
+Então, aqui eu tenho uma tool de pesquisa que recebe um parâmetro query do tipo string e aqui embaixo eu tenho um create agent, agent é igual a create agent, passo um modelo, passo as ferramentas e aqui eu posso inclusive no create agent passar tools e o system prompt, vamos ver isso aqui na prática inclusive, então eu vou copiar esse cara daqui, criei um novo arquivo aqui que eu chamei de link chain agents e pode ser, vou dar esse agent.invoke que a IA me sugeriu aqui,
+
+10
+00:03:39.800 --> 00:04:09.800
+eu não sei se eu preciso desse input desse jeito, eu acho que não, ele me sugeriu errado inclusive, vamos testar aqui sem isso, eu acho que só uma string funciona, vamos lá, vou rodar até aqui, até aqui para cima, aqui ele está pegando um modelo do Google, eu vou substituir esse modelo aqui, eu não quero esse, eu vou pegar o nosso antigo GPT, porque eu já tenho a chave instalada, mas na documentação dele eles sugeriram testar com outro, vou executar isso aqui de novo, opa, deixou o detalhe, aqui ele me sugeriu um código sem querer, desculpa gente, vamos ver se ele funciona,
+
+11
+00:04:09.800 --> 00:04:39.200
+é, aqui não funcionou, desculpa, porque eu precisava passar de um outro jeito, que é um jeito um pouquinho mais sujo aqui, deixa eu ver, agent.invoke passa um dicionário, isso aqui eu copiei da própria documentação para demonstrar para vocês, vamos ver se este formato funciona, perfeito, então funcionou, vamos ver o result, aqui ele tem inclusive o messages, é um dicionário esse result, então eu vou acessar a primeira chave aqui, que é o messages, aí vem uma lista com uma mensagem do humano,
+
+12
+00:04:39.200 --> 00:05:07.959
+eu vou pegar a da AI, que é a última, e vou pegar o content, vocês vão ver o que ele me diz, ele me respondeu aqui algumas coisas, só para ter certeza se ele chamou essa função, deixa eu fazer o seguinte, eu vou botar um print, estou aqui, que caso esse nosso modelo execute isso, vai aparecer na tela o estou aqui, então estou executando, opa, aqui tem que ser embaixo do docstring dela, mandei list para mim, agora sim, ele printou aqui um estou aqui, funcionou,
+
+13
+00:05:07.959 --> 00:05:35.040
+e aí ele me deu uma resposta aqui meio alucinada, mas ele executou essa função automaticamente, então basicamente aqui ele fez o nosso loop para a gente internamente, sem a gente ter que colocar aquela lógica, claro que ficam algumas perguntas de vocês do tipo, cara, mas como é que eu controlo as coisas ali dentro, será que eu posso ter acesso a entender como o dado foi salvo, como é que eu posso modificar algumas coisas a mais, porque está tudo muito fechadão agora, claro, a gente vai ter acesso a isso, mas eu vou explicar isso um pouco mais no futuro,
+
+14
+00:05:35.040 --> 00:05:58.279
+aqui por ora é só para mostrar que essa classe que eles nos deram aqui, substitui bastante tudo que a gente fez lá no último modo, aqui tem mais um exemplo que eu queria pincelar com vocês, sobre uma chamada que ele fez, então aqui ele criou um agente do LinkedIn, pegou o modelo do Google, não tem ferramenta nenhuma, e aqui ele utilizou um outro conceito que eu não passei, chamado Check Pointer, o que é o Check Pointer?
+
+15
+00:05:58.279 --> 00:06:27.480
+Para entender o Check Pointer, eu vou ter que explicar antes isso aqui, que é uma espécie de configuração que a gente pode passar junto quando a gente está rodando o agente, porque a galera do LinkedIn já implementou para a gente uma lógica de criarmos threads paralelas de uso do agente, talvez confunda um pouquinho, vou tentar ser o mais didático possível, mas imagina que vocês estão criando algum tipo de aplicativo que, cara, um agente que pode conversar com uma pessoa aqui, com uma outra pessoa aqui,
+
+16
+00:06:27.480 --> 00:06:29.880
+com uma outra pessoa aqui, três pessoas, por exemplo.
+
+17
+00:06:29.880 --> 00:06:50.480
+É muito importante que esse cara guarde a conversa desse cara daqui, e essa conversa não conflite com esse daqui e não conflite com essa daqui, as conversas precisam ser separadas entre si, mas ao mesmo tempo ele tem que ter uma forma de atribuir essa conversa ao usuário A, essa conversa ao usuário B e essa conversa ao usuário C.
+
+18
+00:06:50.480 --> 00:07:15.480
+Para isso, a gente tem aqui um padrão que ele costuma utilizar de montar um dicionário, chamar de configurable aqui, e tem vários outros elementos, a gente costuma usar mais esse Thread ID que é o básico, mas tem vários outros quando a gente começar a ir mais fundo no LinkedIn, mas o Thread ID é o mais importante, que é o identificador único daquela conversa, e esse configurável, quando a gente chama, ele já vai acessar e lembrar assim, pô, é dessa conversa aqui.
+
+19
+00:07:15.480 --> 00:07:19.480
+E reparem que aqui eu estou mandando só mensagem final, por quê?
+
+20
+00:07:19.480 --> 00:07:44.480
+Porque ele já tem um local onde ele está salvando essa conversa que a gente teve com o usuário A, o usuário B e o usuário C, e esse local onde ele está salvando essa conversa é definido por esse Check Pointer aqui, que no nosso caso, a gente definiu o In-Memory Saver, ou seja, salva na memória RAM mesmo, enquanto o aplicativo está rodando ele vai guardando essas informações em RAM,
+
+21
+00:07:44.480 --> 00:07:54.480
+associando a conversa A com o usuário A, a conversa B com o usuário B e assim por diante, quando o sistema cair, essa memória perde, tá? Então, é muito só para a gente poder fazer Debug local.
+
+22
+00:07:54.480 --> 00:08:03.480
+Quando a gente quer rodar, por exemplo, um projeto em produção, colocar na nuvem, isso aqui terá que ser substituído por um banco de dados real para poder persistir esses dados.
+
+23
+00:08:03.480 --> 00:08:18.480
+Isso aqui é o que a gente chama de memória de curto prazo do agente, que é o histórico de conversas que ele teve, que a gente chama de curto prazo porque ele pode ser deletado, a gente pode desenvolver técnicas para ir limpando e melhorando isso, porque a gente não quer carregar sempre mensagens gigantescas, tá?
+
+24
+00:08:18.480 --> 00:08:39.479
+Então, é isso que está acontecendo nesse código todo aqui, ele tem esse Check Pointer, que salva essas informações, nesse caso na memória, eu poderia vir aqui e importar outros Savers de banco de dados, inclusive eu acho que ele até me diz aqui, para persistir uma conversa com o Thread ID, requer que o agente esteja configurado com o Check Pointer, tá?
+
+25
+00:08:39.479 --> 00:08:51.479
+Então, o Thread ID, que associa essa memória, precisa de um Check Pointer, quando você fizer um Deploy no LangSmith, o Check Pointer vai ser provisionado automaticamente para localmente, passe 1 e assim por diante, é o que eu já expliquei.
+
+26
+00:08:51.479 --> 00:09:05.479
+Então, é isso que está acontecendo naquele trecho de código ali. E aí vão existir dentro do LangChain, porque ele é uma biblioteca muito grande, ele tem muitas coisas, inúmeros outros conceitos, técnicas para a gente poder ir lidando e gerenciando o tamanho da memória,
+
+27
+00:09:05.479 --> 00:09:21.479
+técnica para alterar chamadas, delegar funções para agentes em específico, que eu vou preferir colocar dentro de projetos, porque eu acho que senão esse curso acaba ficando teórico demais, a gente fica muito tempo aqui lendo documentação, discutindo conceito, o que acontece sem fixar conhecimentos.
+
+28
+00:09:21.479 --> 00:09:31.479
+Então, nos próximos módulos, inclusive, vão ter outros projetos dentro da trilha, que mais desses conceitos aqui vão ser explicados para fixar de fato o que está acontecendo.
+
+29
+00:09:31.479 --> 00:09:45.479
+Por hora, é isso que eu preciso que vocês entendam do LangChain. Parte de modelos, mensagens, tools, o fluxo agêntico, como a coisa funciona, porque com isso a gente consegue evoluir para casos mais avançados e específicos daqui para frente.
+
+30
+00:09:45.479 --> 00:09:58.479
+Espero que possam ter compreendido, por enquanto. Se ficaram com alguma dúvida, por favor, deixem nos comentários e se quiserem ter um pouquinho mais de paciência, de repente esperem para ver se essa dúvida não vai cessar nada dentro de algum projeto daqui a pouco.
+
+31
+00:09:58.479 --> 00:10:00.479
+Um forte abraço a todos.
+
+32
+00:10:00.000 --> 00:10:02.000
+Até o próximo módulo.
+

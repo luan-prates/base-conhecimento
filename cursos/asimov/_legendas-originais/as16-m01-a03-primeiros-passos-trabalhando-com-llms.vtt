@@ -1,0 +1,1578 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.960
+Então, pessoal, a gente vai finalmente começar a trabalhar com modelos de linguagem aqui.
+
+2
+00:00:04.000 --> 00:00:06.120
+Quero fazer só um pequeno disclaimer,
+
+3
+00:00:06.160 --> 00:00:10.340
+porque existe um curso eletivo que foi adicionado aqui nessa trilha,
+
+4
+00:00:10.380 --> 00:00:14.920
+chamado Por Dentro das LLMs, Como Funcionam Modelos como Chat GPT,
+
+5
+00:00:14.960 --> 00:00:18.920
+que eu recomendo que vocês façam, pelo menos não precisa ser agora,
+
+6
+00:00:18.959 --> 00:00:20.719
+mas quando sobrar um tempinho por aí,
+
+7
+00:00:20.760 --> 00:00:23.139
+porque vai ajudar vocês bastante a compreender
+
+8
+00:00:23.180 --> 00:00:25.840
+tudo o que vai acontecer a partir de agora.
+
+9
+00:00:25.840 --> 00:00:28.440
+Tem vários conceitos sobre tokens,
+
+10
+00:00:28.480 --> 00:00:30.860
+como esses modelos foram construídos e treinados,
+
+11
+00:00:30.900 --> 00:00:33.599
+por que eles fazem o que fazem, por que eles alucinam.
+
+12
+00:00:33.639 --> 00:00:35.560
+Lá eu entro em bem detalhes da coisa,
+
+13
+00:00:35.599 --> 00:00:37.240
+é um curso que tem mais ou menos uma hora,
+
+14
+00:00:37.279 --> 00:00:40.279
+totalmente teórico, vocês podem assistir em qualquer outro momento,
+
+15
+00:00:40.320 --> 00:00:43.000
+mas que talvez auxilie vocês a compreender um pouco mais
+
+16
+00:00:43.040 --> 00:00:46.240
+de todo esse fluxo de trabalho, esse loop, esse harness
+
+17
+00:00:46.279 --> 00:00:49.919
+que a gente vai começar a construir em todos os nossos projetos daqui para frente.
+
+18
+00:00:49.959 --> 00:00:54.040
+Esse curso aqui eu escolhi executar totalmente dentro do cursor,
+
+19
+00:00:54.040 --> 00:00:57.160
+que é a ideia que eu acabo mais utilizando no meu dia a dia,
+
+20
+00:00:57.200 --> 00:00:59.660
+porque ela tem duas características que eu gosto,
+
+21
+00:00:59.700 --> 00:01:03.720
+que é a facilidade de ver o que o agente está fazendo em código e observando,
+
+22
+00:01:03.759 --> 00:01:05.919
+fica mais explícito para mim, pelo menos,
+
+23
+00:01:05.959 --> 00:01:08.959
+as execuções que ele fez, eu vejo o crescimento do projeto.
+
+24
+00:01:09.000 --> 00:01:11.559
+Coisa que quando a gente vai para um Cloud Code, para um lovable,
+
+25
+00:01:11.599 --> 00:01:13.260
+às vezes a gente fica um pouco desconectado
+
+26
+00:01:13.300 --> 00:01:15.059
+do que está acontecendo dentro do app,
+
+27
+00:01:15.099 --> 00:01:16.940
+e simplesmente tem uma conversa com ele ali,
+
+28
+00:01:16.980 --> 00:01:18.980
+não consegue nem revisar direito o que ele foi feito.
+
+29
+00:01:19.019 --> 00:01:22.139
+Eu acho que no cursor as coisas acontecem para o meu gosto um pouco melhor.
+
+30
+00:01:22.160 --> 00:01:24.040
+E segundo que eu acho que o harness dele,
+
+31
+00:01:24.080 --> 00:01:26.580
+porque, como eu disse, o cursor também é um agente de A.
+
+32
+00:01:26.620 --> 00:01:28.419
+Inclusive, terminando o curso aqui,
+
+33
+00:01:28.459 --> 00:01:31.220
+vocês também seriam capazes de construir o próprio cursor,
+
+34
+00:01:31.260 --> 00:01:32.760
+o próprio Cloud Code, por exemplo.
+
+35
+00:01:32.800 --> 00:01:35.980
+E eu, particularmente, acho o harness dele bem mais rápido,
+
+36
+00:01:36.019 --> 00:01:37.940
+então a gente costuma ter respostas mais rápidas,
+
+37
+00:01:37.980 --> 00:01:40.860
+eu julgo que o Cloud Code muitas das vezes acaba sendo muito verboso,
+
+38
+00:01:40.900 --> 00:01:43.940
+ele é muito preciso, ele acerta muito mais em poucas instruções
+
+39
+00:01:43.980 --> 00:01:47.239
+do que o cursor, mas em algumas das vezes ele gera texto demais.
+
+40
+00:01:47.279 --> 00:01:49.980
+Mas fiquem à vontade para usar o Cloud Code, o Codex,
+
+41
+00:01:50.000 --> 00:01:52.160
+tudo o que eu for fazer aqui nesse terminalzinho da direita,
+
+42
+00:01:52.199 --> 00:01:54.120
+vocês conseguem replicar em outros terminais.
+
+43
+00:01:54.160 --> 00:01:57.220
+Ah, e tem só uma coisinha também importante que eu comentei antes,
+
+44
+00:01:57.260 --> 00:01:59.300
+que eu estou utilizando um plano pago aqui,
+
+45
+00:01:59.339 --> 00:02:00.959
+então eu tenho acesso aos modelos dele,
+
+46
+00:02:01.000 --> 00:02:02.419
+e pode usar aqui no alto,
+
+47
+00:02:02.459 --> 00:02:05.059
+eu acho que para o que a gente vai fazer aqui facilita bastante
+
+48
+00:02:05.099 --> 00:02:07.180
+do que a gente ter que ficar escolhendo modelo a modelo aqui.
+
+49
+00:02:07.220 --> 00:02:08.759
+Eu acho que um plano de 20 dólares por mês
+
+50
+00:02:08.800 --> 00:02:11.139
+vocês já conseguem fazer tranquilamente o que eu estou fazendo aqui também,
+
+51
+00:02:11.179 --> 00:02:13.779
+porque não tem grandes execuções, grandes desenvolvimentos.
+
+52
+00:02:13.820 --> 00:02:16.279
+Se vocês forem me acompanhar dentro do cursor,
+
+53
+00:02:16.320 --> 00:02:18.279
+eu vou fazer uma pequena configuração
+
+54
+00:02:18.279 --> 00:02:21.539
+que eu acho muito importante para conseguir entendendo
+
+55
+00:02:21.580 --> 00:02:24.080
+o que está acontecendo aqui por debaixo dos panos,
+
+56
+00:02:24.119 --> 00:02:26.080
+principalmente trabalhando com código em Python,
+
+57
+00:02:26.119 --> 00:02:29.039
+porque eu quero explicar para vocês toda essa lógica do loop
+
+58
+00:02:29.080 --> 00:02:30.139
+usando Python ainda,
+
+59
+00:02:30.179 --> 00:02:32.759
+que foi a linguagem que a gente veio desde os últimos cursos.
+
+60
+00:02:32.800 --> 00:02:35.220
+De novo, o importante aqui não é que vocês aprendam Python,
+
+61
+00:02:35.259 --> 00:02:39.520
+e sim aprendam os fundamentos, a técnica, a intuição da coisa
+
+62
+00:02:39.559 --> 00:02:41.860
+para poder levar isso aqui para outras linguagens
+
+63
+00:02:41.899 --> 00:02:43.899
+ou para outros frameworks ou para outros lugares,
+
+64
+00:02:43.940 --> 00:02:47.020
+porque o que vocês aprendem aqui vai ser útil em qualquer lugar.
+
+65
+00:02:47.020 --> 00:02:49.520
+Se vocês quiserem me acompanhar dentro do cursor,
+
+66
+00:02:49.559 --> 00:02:51.360
+precisam fazer uma coisinha apenas.
+
+67
+00:02:51.399 --> 00:02:53.979
+É a gente instalar a extensão do Jupyter.
+
+68
+00:02:54.020 --> 00:02:56.740
+Essa extensão aqui é a extensão mais popular,
+
+69
+00:02:56.779 --> 00:03:00.199
+ela já tem no dia de hoje aqui quase 10 milhões de downloads,
+
+70
+00:03:00.240 --> 00:03:02.539
+talvez quando vocês vejam aí tenha mais.
+
+71
+00:03:02.580 --> 00:03:04.580
+No meu caso, ela já está instalada,
+
+72
+00:03:04.619 --> 00:03:06.419
+e a gente vai precisar aqui no cursor,
+
+73
+00:03:06.460 --> 00:03:08.039
+pelo menos eu gosto de fazer isso,
+
+74
+00:03:08.080 --> 00:03:11.720
+a gente vê em Preferências, VS Code Settings.
+
+75
+00:03:11.759 --> 00:03:14.759
+Na verdade, essa aqui é melhor até, Atalhos de Teclado.
+
+76
+00:03:14.800 --> 00:03:16.419
+A gente vai procurar todos os atalhos,
+
+77
+00:03:16.460 --> 00:03:18.160
+e eu gosto de configurar alguns.
+
+78
+00:03:18.199 --> 00:03:20.160
+A gente vem aqui, eu vou colocar Jupyter,
+
+79
+00:03:20.199 --> 00:03:22.919
+vamos descer aqui embaixo e procurar por essas.
+
+80
+00:03:22.960 --> 00:03:24.300
+Essas aqui são as que eu uso,
+
+81
+00:03:24.339 --> 00:03:28.000
+que é Run Selection Line Interactive Window,
+
+82
+00:03:28.039 --> 00:03:32.720
+eu coloquei aqui o que seria equivalente no Windows a um Alt Enter,
+
+83
+00:03:32.759 --> 00:03:35.639
+no meu caso, eu botei Command Enter para Mac,
+
+84
+00:03:35.679 --> 00:03:38.899
+uma outra que é Run Selection Line Interactive Window,
+
+85
+00:03:38.940 --> 00:03:40.779
+vocês vão colocar um Shift Enter,
+
+86
+00:03:40.820 --> 00:03:44.600
+e um Run To Line, vocês vão colocar aí um Control Enter.
+
+87
+00:03:44.619 --> 00:03:46.339
+Essas três estão de bom tamanho.
+
+88
+00:03:46.380 --> 00:03:47.580
+Mas, Rodrigo, o que é isso?
+
+89
+00:03:47.619 --> 00:03:49.679
+Já mostro, tá? Já mostro.
+
+90
+00:03:49.720 --> 00:03:51.839
+Mas antes, vocês venham aqui,
+
+91
+00:03:51.880 --> 00:03:54.600
+peguem uma pasta qualquer do computador de vocês,
+
+92
+00:03:54.639 --> 00:03:56.979
+e para o que a gente vai precisar aqui, galera,
+
+93
+00:03:57.020 --> 00:04:00.399
+eu preciso que vocês, se quiserem me acompanhar,
+
+94
+00:04:00.440 --> 00:04:04.179
+essa aula aqui pode ser toda feita de maneira teórica também,
+
+95
+00:04:04.220 --> 00:04:06.779
+só assistindo sem ter que colocar mão no código,
+
+96
+00:04:06.820 --> 00:04:08.699
+claro que é sempre melhor se vocês executarem também,
+
+97
+00:04:08.740 --> 00:04:10.199
+vocês vão ter muito mais domínio da coisa,
+
+98
+00:04:10.240 --> 00:04:12.539
+mas como vocês vão ver que a maior parte do código
+
+99
+00:04:12.580 --> 00:04:14.240
+é implementado pela IA,
+
+100
+00:04:14.259 --> 00:04:15.979
+hoje em dia, curiosamente,
+
+101
+00:04:16.019 --> 00:04:17.760
+a gente consegue fazer curso de programação
+
+102
+00:04:17.799 --> 00:04:19.440
+até um pouco mais de maneira teórica,
+
+103
+00:04:19.480 --> 00:04:22.399
+coisa que era impensável há dois anos atrás,
+
+104
+00:04:22.440 --> 00:04:25.779
+porque dominar a lógica ali era super importante para vocês.
+
+105
+00:04:25.820 --> 00:04:26.940
+E o que vocês vão fazer?
+
+106
+00:04:26.980 --> 00:04:30.739
+Vocês vão criar aqui um arquivo chamado .env,
+
+107
+00:04:30.779 --> 00:04:33.859
+e nele eu coloquei uma chave da OpenAI.
+
+108
+00:04:33.899 --> 00:04:36.399
+Então, a gente vai colocar OpenAI,
+
+109
+00:04:36.440 --> 00:04:39.700
+underline API, underline key, igual,
+
+110
+00:04:39.739 --> 00:04:42.239
+e esse negócio aqui, todo esse trecho,
+
+111
+00:04:42.239 --> 00:04:43.660
+a gente vai ter que vir aqui,
+
+112
+00:04:43.700 --> 00:04:46.700
+digitar platform.openai.com,
+
+113
+00:04:46.739 --> 00:04:48.700
+a gente vai cair nesse site deles
+
+114
+00:04:48.739 --> 00:04:51.540
+onde a gente vai ter que fazer login da OpenAI,
+
+115
+00:04:51.579 --> 00:04:53.540
+vocês vão ter que criar uma conta, ter uma conta,
+
+116
+00:04:53.579 --> 00:04:58.459
+e eu recomendo que vocês criem aqui uma chave,
+
+117
+00:04:58.500 --> 00:04:59.700
+que eu estou utilizando a minha,
+
+118
+00:04:59.739 --> 00:05:01.420
+vocês vão criar aqui, create new secret,
+
+119
+00:05:01.459 --> 00:05:03.200
+como a gente já fez outras vezes aqui,
+
+120
+00:05:03.239 --> 00:05:07.079
+coloquem aí, na mesma forma como a gente fez lá no OpenRouter,
+
+121
+00:05:07.119 --> 00:05:09.160
+R$10,00, R$5,00,
+
+122
+00:05:09.160 --> 00:05:12.459
+só para a gente poder chamar aqui algum modelo da OpenAI.
+
+123
+00:05:12.500 --> 00:05:16.700
+Vocês também podem fazer pequenas alterações aqui no meu prompt,
+
+124
+00:05:16.739 --> 00:05:19.239
+caso queiram trabalhar com o OpenRouter,
+
+125
+00:05:19.279 --> 00:05:22.459
+que foi o outro modelo que a gente configurou no último curso,
+
+126
+00:05:22.500 --> 00:05:23.959
+ambos funcionam muito bem.
+
+127
+00:05:24.000 --> 00:05:25.880
+Eu vou utilizar aqui o da OpenAI,
+
+128
+00:05:25.920 --> 00:05:28.540
+porque o que eu quero explicar para vocês aqui
+
+129
+00:05:28.579 --> 00:05:30.279
+é como se fosse um Hello World,
+
+130
+00:05:30.320 --> 00:05:32.239
+é um início que todo mundo faz
+
+131
+00:05:32.279 --> 00:05:34.000
+quando está trabalhando com um agente,
+
+132
+00:05:34.040 --> 00:05:36.160
+a gente vai implementar um agente na mão,
+
+133
+00:05:36.200 --> 00:05:38.000
+vocês vão encontrar muitos tutoriais por aí,
+
+134
+00:05:38.000 --> 00:05:39.920
+e guias que fazem com o da OpenAI,
+
+135
+00:05:39.959 --> 00:05:41.959
+porque foram eles que começaram com isso.
+
+136
+00:05:42.000 --> 00:05:44.339
+Beleza, então a gente baixou e instalou o Jupyter,
+
+137
+00:05:44.380 --> 00:05:47.500
+a gente colocou aqui uma chave de acesso da OpenAI.
+
+138
+00:05:47.540 --> 00:05:48.959
+O que eu vou fazer aqui agora?
+
+139
+00:05:49.000 --> 00:05:50.959
+Antes de a gente começar o agente,
+
+140
+00:05:51.000 --> 00:05:53.540
+tem uma última configuraçãozinha que tem que ser feita,
+
+141
+00:05:53.579 --> 00:05:56.579
+que é o agents.md.
+
+142
+00:05:56.619 --> 00:05:59.299
+Se vocês estiverem usando o Cloud Code,
+
+143
+00:05:59.339 --> 00:06:02.760
+o nome do arquivo vai ser cloud.md.
+
+144
+00:06:02.799 --> 00:06:05.000
+Esse arquivo aqui é um pequeno prompt
+
+145
+00:06:05.000 --> 00:06:08.500
+que é passado sempre em todas as chamadas aqui do nosso agente,
+
+146
+00:06:08.540 --> 00:06:11.459
+qualquer coisa que a gente conversar, ele vai carregar isso aqui,
+
+147
+00:06:11.500 --> 00:06:12.920
+e a gente escreve aqui algumas...
+
+148
+00:06:12.959 --> 00:06:15.839
+Cara, tem mil formas de escrever um agents.md,
+
+149
+00:06:15.880 --> 00:06:17.500
+a gente pode descrever o projeto,
+
+150
+00:06:17.540 --> 00:06:19.959
+tem muita gente que gosta, que é o que eu vou fazer aqui,
+
+151
+00:06:20.000 --> 00:06:22.880
+de documentar como eu gostaria que o agente se comportasse,
+
+152
+00:06:22.920 --> 00:06:24.619
+e eu vou pedir para ele coisas do tipo assim,
+
+153
+00:06:24.660 --> 00:06:27.760
+seja extremamente conciso ao escrever código,
+
+154
+00:06:27.799 --> 00:06:29.880
+não adicione comentários,
+
+155
+00:06:29.920 --> 00:06:34.380
+tentando o código o mais limpo possível.
+
+156
+00:06:34.380 --> 00:06:36.540
+Eu quero que ele escreva pouco código,
+
+157
+00:06:36.579 --> 00:06:38.799
+e aqui eu vou dizer para ele uma coisa que vai ajudar vocês,
+
+158
+00:06:38.839 --> 00:06:42.540
+sou iniciante em programação e, portanto,
+
+159
+00:06:42.579 --> 00:06:49.179
+prefira implementações mais fáceis de serem compreendidas
+
+160
+00:06:49.220 --> 00:06:51.380
+do que as mais precisas.
+
+161
+00:06:51.420 --> 00:06:52.380
+Então, o que eu disse para ele?
+
+162
+00:06:52.420 --> 00:06:54.959
+Primeiro, quero que ele escreva pouco código aqui,
+
+163
+00:06:55.000 --> 00:06:57.079
+talvez até eu poderia refarzear isso aqui,
+
+164
+00:06:57.119 --> 00:06:59.420
+escreva pouco código, não adicione comentários,
+
+165
+00:06:59.459 --> 00:07:02.299
+tentando manter o código o mais limpo possível,
+
+166
+00:07:02.339 --> 00:07:03.380
+sou iniciante,
+
+167
+00:07:03.420 --> 00:07:06.339
+vá por algumas implementações que eu consiga compreender.
+
+168
+00:07:06.380 --> 00:07:07.839
+Então, ao ter isso aqui,
+
+169
+00:07:07.880 --> 00:07:09.600
+qualquer instrução que eu passe aqui,
+
+170
+00:07:09.640 --> 00:07:11.339
+ele vai produzir para a gente coisas
+
+171
+00:07:11.380 --> 00:07:13.500
+que nos ajudam a compreender o que ele está fazendo.
+
+172
+00:07:13.540 --> 00:07:17.459
+Não é uma coisa muito boa de se fazer em um projeto mais avançado,
+
+173
+00:07:17.500 --> 00:07:20.220
+mas nesse caso aqui, como a gente quer entender
+
+174
+00:07:20.260 --> 00:07:21.760
+e aprender junto com a gente
+
+175
+00:07:21.799 --> 00:07:23.679
+as coisas que eu vou passar para vocês melhor.
+
+176
+00:07:23.720 --> 00:07:25.040
+O que a gente vai começar fazendo?
+
+177
+00:07:25.079 --> 00:07:26.540
+Vocês vão passar esse prompt aqui.
+
+178
+00:07:26.579 --> 00:07:28.299
+Quero que você implemente para mim
+
+179
+00:07:28.339 --> 00:07:32.339
+em um arquivo chamado app.py, de maneira simples,
+
+180
+00:07:32.380 --> 00:07:36.079
+uma chamada ao modelo GPT 5.4 mini,
+
+181
+00:07:36.119 --> 00:07:38.040
+é um modelo que eu escolhi da OpenAI,
+
+182
+00:07:38.079 --> 00:07:40.540
+eles têm vários aqui, vocês podem encontrar, inclusive,
+
+183
+00:07:40.579 --> 00:07:44.079
+os modelos da OpenAI no site developers.openai.com
+
+184
+00:07:44.119 --> 00:07:46.959
+barra APIs, barra Docs, barra Models,
+
+185
+00:07:47.000 --> 00:07:49.220
+ou mesmo no Google Models OpenAI.
+
+186
+00:07:49.260 --> 00:07:51.179
+Eu escolhi esse aqui, que é um modelo bem baratinho,
+
+187
+00:07:51.220 --> 00:07:54.000
+e isso aqui também funcionaria se vocês pedissem aqui
+
+188
+00:07:54.040 --> 00:07:55.959
+para fazer uma implementação com OpenRouter,
+
+189
+00:07:56.000 --> 00:07:56.880
+mandando um olá.
+
+190
+00:07:56.880 --> 00:07:58.420
+Pode ser a libre da OpenAI,
+
+191
+00:07:58.459 --> 00:08:01.119
+carregar as chaves que eu tenho com .env.
+
+192
+00:08:01.160 --> 00:08:03.660
+Esse .env aqui é uma biblioteca do Python
+
+193
+00:08:03.700 --> 00:08:05.959
+que vai ler essas chaves aqui de maneira segura.
+
+194
+00:08:06.000 --> 00:08:08.000
+E essa aqui é a forma que normalmente se trabalha
+
+195
+00:08:08.040 --> 00:08:10.299
+para salvar as chaves, como eu já expliquei anteriormente.
+
+196
+00:08:10.339 --> 00:08:11.420
+Beleza, a gente vai rodar aqui,
+
+197
+00:08:11.459 --> 00:08:13.839
+eu tenho esse meu teste aqui, que eu vou deletar por hora,
+
+198
+00:08:13.880 --> 00:08:17.000
+e eu já tenho, vocês podem até criar aqui embaixo,
+
+199
+00:08:17.040 --> 00:08:20.619
+eu tenho o uv instalado, que a gente já utilizou outras vezes,
+
+200
+00:08:20.660 --> 00:08:22.299
+a gente pode dar um uv init,
+
+201
+00:08:22.339 --> 00:08:23.799
+até deveria ter feito isso antes,
+
+202
+00:08:23.839 --> 00:08:26.380
+uv init traço-traço bear,
+
+203
+00:08:26.380 --> 00:08:29.260
+ele vai começar aqui com uma instalação bem padrão,
+
+204
+00:08:29.299 --> 00:08:31.380
+bem simples aqui do próprio uv,
+
+205
+00:08:31.420 --> 00:08:32.679
+e ele já criou o app para mim.
+
+206
+00:08:32.719 --> 00:08:34.260
+Isso que eu gosto do Cursor,
+
+207
+00:08:34.299 --> 00:08:36.179
+o fato de conseguir ver claramente o que ele fez,
+
+208
+00:08:36.219 --> 00:08:37.460
+ele me diz aqui, pô, eu fiz isso,
+
+209
+00:08:37.500 --> 00:08:39.880
+eu consigo ler o arquivo, aceitar linha por linha.
+
+210
+00:08:39.919 --> 00:08:41.340
+Claro que tem isso no Cloud Code também,
+
+211
+00:08:41.380 --> 00:08:43.539
+mas para mim eu acho mais intuitivo dentro do Cursor,
+
+212
+00:08:43.580 --> 00:08:45.179
+pelo menos eu já estou acostumado, talvez.
+
+213
+00:08:45.219 --> 00:08:47.219
+E aí, cara, o que ele fez aqui?
+
+214
+00:08:47.260 --> 00:08:48.840
+Ele rodou algumas linhas de código,
+
+215
+00:08:48.880 --> 00:08:51.880
+basicamente ele utilizou uma biblioteca aqui da OpenAI,
+
+216
+00:08:51.919 --> 00:08:53.179
+que ele até me diz,
+
+217
+00:08:53.179 --> 00:08:56.979
+cara, o app que carrega a OpenAI está feito, está aqui,
+
+218
+00:08:57.020 --> 00:08:58.219
+ele chama esse modelo
+
+219
+00:08:58.260 --> 00:09:01.520
+e eu preciso instalar a biblioteca OpenAI e Python.env.
+
+220
+00:09:01.559 --> 00:09:03.520
+Então, eu vou fazer isso aqui com o nosso uv,
+
+221
+00:09:03.559 --> 00:09:08.299
+uv add OpenAI e Python.env,
+
+222
+00:09:08.340 --> 00:09:10.099
+ele adicionou e instalou as duas,
+
+223
+00:09:10.140 --> 00:09:11.760
+e ele carregou aqui nossas chaves,
+
+224
+00:09:11.799 --> 00:09:13.559
+leu todas as chaves do sistema,
+
+225
+00:09:13.599 --> 00:09:15.179
+essa funçãozinha aqui, ler,
+
+226
+00:09:15.219 --> 00:09:18.640
+tudo que é .env guarda uma variável interna aqui,
+
+227
+00:09:18.679 --> 00:09:21.020
+ele carregou o cliente da OpenAI,
+
+228
+00:09:21.059 --> 00:09:22.940
+isso aqui é a biblioteca padrão dela,
+
+229
+00:09:22.940 --> 00:09:25.280
+que permite que a gente converse diretamente com o GPT
+
+230
+00:09:25.320 --> 00:09:26.520
+através dessas chamadas,
+
+231
+00:09:26.559 --> 00:09:27.979
+e ele criou aqui, galera,
+
+232
+00:09:28.020 --> 00:09:30.520
+o que a gente chama de uma chamada,
+
+233
+00:09:30.559 --> 00:09:34.599
+é uma chamada que ele faz para esse modelo GPT 5.4 mini.
+
+234
+00:09:34.640 --> 00:09:35.940
+Tem bastante coisa aqui,
+
+235
+00:09:35.979 --> 00:09:38.940
+isso aqui é o jeito que a OpenAI pede para fazer as coisas,
+
+236
+00:09:38.979 --> 00:09:40.359
+mas de maneira geral,
+
+237
+00:09:40.400 --> 00:09:42.059
+ao executar esse código aqui,
+
+238
+00:09:42.099 --> 00:09:44.520
+ele vai mandar esse olá,
+
+239
+00:09:44.559 --> 00:09:48.099
+ele tem um campinho dizendo que esse olá veio do usuário, que sou eu,
+
+240
+00:09:48.140 --> 00:09:51.359
+porque ele, o chat GPT lá, é o AI,
+
+241
+00:09:51.400 --> 00:09:53.979
+então ele entende que é o AI Assistant, se não me engano,
+
+242
+00:09:54.020 --> 00:09:55.099
+e eu sou o usuário,
+
+243
+00:09:55.140 --> 00:09:57.599
+então o usuário, através do dicionário aqui,
+
+244
+00:09:57.640 --> 00:09:58.440
+mandou esse olá,
+
+245
+00:09:58.479 --> 00:10:00.099
+é um jeito como essa mensagem é passada.
+
+246
+00:10:00.000 --> 00:10:05.000
+Beleza, por que que eu pedi que vocês fizessem isso? E também por que que eu pedi que vocês instalassem antes lá o Jupyter?
+
+247
+00:10:05.000 --> 00:10:13.000
+Porque eu quero dar essa aula mais, de novo, de conceitos aqui da coisa, explorando um pedacinho de código, elemento por elemento,
+
+248
+00:10:13.000 --> 00:10:18.000
+pra vocês entendendo e desenvolvendo a lógica que compõe todo aquele ciclo que a gente vai construir depois.
+
+249
+00:10:18.000 --> 00:10:25.000
+Então essa aqui é a base da base da base do ciclo, que é, pô, se eu quero utilizar um modelo de linguagem como núcleo do meu aplicativo,
+
+250
+00:10:25.000 --> 00:10:29.000
+eu preciso, pelo menos, conseguir conversar com o modelo de linguagem de qualquer jeito.
+
+251
+00:10:29.000 --> 00:10:34.000
+Preciso conseguir mandar um oi pra ele. É o ponto de partida disso aqui que nós estamos construindo.
+
+252
+00:10:34.000 --> 00:10:37.000
+Se eu não consigo nem falar com ele, eu não tenho modelo de linguagem.
+
+253
+00:10:37.000 --> 00:10:43.000
+E o Jupyter, ele vai ser útil porque ele permite, na minha opinião, uma das melhores formas de debugar código,
+
+254
+00:10:43.000 --> 00:10:47.000
+de conseguir explorando e entendendo o código que você compôs.
+
+255
+00:10:47.000 --> 00:10:54.000
+E como? Aqueles comandinhos que a gente fez, ao invés de eu ter que vir aqui embaixo e dar um uv run app.py
+
+256
+00:10:54.000 --> 00:11:00.000
+executar tudo de uma vez e rodar, se eu rodar isso aqui eu espero que funcione, vamos até testar aqui,
+
+257
+00:11:00.000 --> 00:11:04.000
+mas ele vai rodar, fechar a aplicação e não permite fazer mais nada.
+
+258
+00:11:04.000 --> 00:11:07.000
+Olha, ele devolveu aqui um olá como posso ajudar, então funcionou.
+
+259
+00:11:07.000 --> 00:11:12.000
+O Jupyter, ele tem uma lógica diferente que eu posso selecionar linha a linha
+
+260
+00:11:12.000 --> 00:11:17.000
+e ele cria pra mim aqui na direita, com aqueles atalhos que a gente colocou,
+
+261
+00:11:17.000 --> 00:11:22.000
+um interpretador de Python que fica esperando pra gente pra fazer traduções em tempo real do Python.
+
+262
+00:11:22.000 --> 00:11:25.000
+Aqui ele pediu que eu fizesse uma instalação pra isso aqui funcionar.
+
+263
+00:11:25.000 --> 00:11:28.000
+Eu vou dar um install, vocês podem clicar no install.
+
+264
+00:11:28.000 --> 00:11:37.000
+Se não resolver o install e não der certo, vocês vem aqui e digitam uv add ipy kernel, ao rodar isso aqui funciona também.
+
+265
+00:11:37.000 --> 00:11:40.000
+E tem alguns detalhezinhos importantes que vocês têm que notar,
+
+266
+00:11:40.000 --> 00:11:47.000
+porque aqui em cima a gente vai ter o ambiente virtual que o nosso Jupyter está utilizando pra poder rodar o Python.
+
+267
+00:11:47.000 --> 00:11:52.000
+Esse aqui tem que ser o mesmo que vocês têm aqui, a mesma pasta.
+
+268
+00:11:52.000 --> 00:11:56.000
+Caso não dê, a gente pode clicar aqui e selecionar outro kernel
+
+269
+00:11:56.000 --> 00:11:59.000
+e navegar até o kernel do Python que vocês estão utilizando,
+
+270
+00:11:59.000 --> 00:12:03.000
+porque esse aqui contém as bibliotecas nas versões que a gente precisa
+
+271
+00:12:03.000 --> 00:12:06.000
+e garantem que ele tem um ambiente todo fechadinho pra funcionar.
+
+272
+00:12:06.000 --> 00:12:07.000
+Essa é a ideia.
+
+273
+00:12:07.000 --> 00:12:11.000
+E por que esse kernel aqui é importante, ele é melhor do que rodar dessa forma?
+
+274
+00:12:11.000 --> 00:12:14.000
+Porque aqui galera, aqui eu rodei e fechei.
+
+275
+00:12:14.000 --> 00:12:15.000
+Rodei e fechei.
+
+276
+00:12:15.000 --> 00:12:17.000
+Então imaginem como se vocês tivessem...
+
+277
+00:12:17.000 --> 00:12:20.000
+Pô, a gente pode pensar como um tradutor até, né?
+
+278
+00:12:20.000 --> 00:12:25.000
+Que eu escrevi código em Python, mandei aqui pro Python interpretar pra linguagem de computador,
+
+279
+00:12:25.000 --> 00:12:32.000
+é como se eu mandasse uma carta pra ele, ele fosse lá, traduzisse a minha carta inteira e devolvesse a carta traduzida.
+
+280
+00:12:32.000 --> 00:12:34.000
+Inteira, tudo de uma vez só.
+
+281
+00:12:34.000 --> 00:12:39.000
+Ele fez toda a interpretação de código, a tradução, executou e fechou o aplicativo.
+
+282
+00:12:39.000 --> 00:12:42.000
+Ele só traduz cartas enviadas inteiras, tá?
+
+283
+00:12:42.000 --> 00:12:45.000
+Isso que essa aplicação aqui fez, ele rodou tudo e fechou o aplicativo.
+
+284
+00:12:45.000 --> 00:12:51.000
+Um kernel, que ele tem esse nome aqui, IPython, ele fica vivo pra gente aqui no canto.
+
+285
+00:12:51.000 --> 00:12:56.000
+E eu posso ir mandando pedacinhos e pedacinhos, ele vai traduzindo em tempo real.
+
+286
+00:12:56.000 --> 00:12:58.000
+Então pra entender essa lógica aqui é muito fácil.
+
+287
+00:12:58.000 --> 00:13:00.000
+Como que eu faço isso?
+
+288
+00:13:00.000 --> 00:13:06.000
+A gente configurou aqui, quando a gente veio na parte das preferências, atalho de teclado,
+
+289
+00:13:06.000 --> 00:13:09.000
+e eu digitei o Jupyter, eu tinha aqueles três comandos,
+
+290
+00:13:09.000 --> 00:13:12.000
+o ALT ENTER, no meu caso aqui é o COMMAND ENTER,
+
+291
+00:13:12.000 --> 00:13:16.000
+eu tinha o CTRL ENTER e eu tinha o SHIFT ENTER.
+
+292
+00:13:16.000 --> 00:13:17.000
+O que cada um deles faz?
+
+293
+00:13:17.000 --> 00:13:21.000
+O ALT ENTER, pra quem é usuário de Windows, ou o COMMAND ENTER,
+
+294
+00:13:21.000 --> 00:13:23.000
+ele vai executar apenas uma linha.
+
+295
+00:13:23.000 --> 00:13:25.000
+Eu tenho duas formas de fazer isso.
+
+296
+00:13:25.000 --> 00:13:30.000
+Ou eu ponho o cursor na linha que eu quero, só soltar o cursor em qualquer lugar,
+
+297
+00:13:30.000 --> 00:13:34.000
+dá um COMMAND ENTER, ele manda isso aqui pro Python,
+
+298
+00:13:34.000 --> 00:13:38.000
+executa, printa qualquer resposta que tem aqui embaixo,
+
+299
+00:13:38.000 --> 00:13:43.000
+o certo tem esse verdinho, se tiver que printar alguma coisa ele vai printar aqui embaixo e acabou.
+
+300
+00:13:43.000 --> 00:13:47.000
+E essa instância aqui agora que tá rodando o Python aqui já carregou essa biblioteca,
+
+301
+00:13:47.000 --> 00:13:48.000
+ela leu pra gente.
+
+302
+00:13:48.000 --> 00:13:51.000
+Ou eu poderia, de repente, fazer uma seleção qualquer,
+
+303
+00:13:51.000 --> 00:13:55.000
+e quando eu selecionei algo aqui, ele entende que ele tem que mandar
+
+304
+00:13:55.000 --> 00:13:57.000
+só o trecho selecionado pra ser executado.
+
+305
+00:13:57.000 --> 00:14:01.000
+Por exemplo, se eu mandar isso aqui, ele vai mandar OT ENV IMPORT,
+
+306
+00:14:01.000 --> 00:14:04.000
+vai dar um erro, porque é um código que não faz sentido,
+
+307
+00:14:04.000 --> 00:14:07.000
+ele nem entendeu o que significa OT ENV IMPORT, sintaxe inválida.
+
+308
+00:14:07.000 --> 00:14:10.000
+Outra coisa que a gente tem, mais um atalho que eu esqueci de passar pra vocês,
+
+309
+00:14:10.000 --> 00:14:14.000
+aqui eu tenho o COMMAND SHIFT ENTER, ele está aqui embaixo,
+
+310
+00:14:14.000 --> 00:14:18.000
+que ele executa todo o meu arquivo, RUN CURRENT FILE,
+
+311
+00:14:18.000 --> 00:14:22.000
+rode todo o arquivo nessa janela interativa do Jupyter de uma só vez.
+
+312
+00:14:22.000 --> 00:14:26.000
+Então a gente tem esse COMMAND SHIFT ENTER caso eu queira rodar tudo também.
+
+313
+00:14:26.000 --> 00:14:31.000
+Mas a vantagem de mandar um pra um é que eu posso ir testando e entendendo cada uma dessas linhas.
+
+314
+00:14:31.000 --> 00:14:34.000
+Isso vai ser importante ao longo das próximas aulas aqui.
+
+315
+00:14:34.000 --> 00:14:38.000
+Então eu vou fazer uma seleção aqui, vou criar essa chamada,
+
+316
+00:14:38.000 --> 00:14:42.000
+ele fez a chamada pra mim, se eu clicar aqui nessa linha de baixo e rodar,
+
+317
+00:14:42.000 --> 00:14:48.000
+ele devolveu, mostrou a resposta, mas o legal é que eu posso selecionar aqui o resposta,
+
+318
+00:14:48.000 --> 00:14:52.000
+dar um ENTER no resposta e ele vai abrir pra mim tudo que tem nesse resposta,
+
+319
+00:14:52.000 --> 00:14:55.000
+o formato desse resposta, os dados que tem aqui dentro.
+
+320
+00:14:55.000 --> 00:14:58.000
+Eu posso ir navegando e entendendo o que outras coisas vieram pra mim aqui.
+
+321
+00:14:58.000 --> 00:15:01.000
+Reparem que pra mim eu tenho aqui o CONTENT como a resposta,
+
+322
+00:15:01.000 --> 00:15:04.000
+mas eu tenho quantos tokens foram enviados em algum lugar,
+
+323
+00:15:04.000 --> 00:15:07.000
+o tempo que foi criado, o modelo que foi usado, moderação,
+
+324
+00:15:07.000 --> 00:15:09.000
+várias informações que eu nem sei do que se trata.
+
+325
+00:15:09.000 --> 00:15:13.000
+COMPLETION TOKENS, quantos tokens gastaram, posso fazer uma estimativa de custo,
+
+326
+00:15:13.000 --> 00:15:15.000
+tem muita coisa legal aqui dentro.
+
+327
+00:15:15.000 --> 00:15:19.000
+É a vantagem de usar o Jupyter aqui no canto que a gente pode ir, como eu gosto de dizer,
+
+328
+00:15:19.000 --> 00:15:20.000
+pegando o dado na mão.
+
+329
+00:15:20.000 --> 00:15:24.000
+Vocês estão pegando o dado na mão e processando, brincando, fazendo o que a gente quiser.
+
+330
+00:15:24.000 --> 00:15:29.000
+Beleza, então ele guardou a resposta que ele fez pra OpenAI nessa variável aqui.
+
+331
+00:15:29.000 --> 00:15:31.000
+Desculpa, a pergunta que ele fez na OpenAI aqui.
+
+332
+00:15:31.000 --> 00:15:33.000
+Como é que eu faço pra mandar outra pergunta?
+
+333
+00:15:33.000 --> 00:15:36.000
+Bom, a gente poderia copiar isso aqui, seria uma forma, tá?
+
+334
+00:15:36.000 --> 00:15:39.000
+Vou deixar salvo esse CLIENT CHAT COMPLETE CREATE.
+
+335
+00:15:39.000 --> 00:15:43.000
+Vamos dar aqui de repente um TUDO BEM e vamos mandar pra ver o que ele responde
+
+336
+00:15:43.000 --> 00:15:44.000
+quando eu mando um TUDO BEM.
+
+337
+00:15:44.000 --> 00:15:47.000
+Aqui eu poderia pegar e printar de novo isso aqui.
+
+338
+00:15:47.000 --> 00:15:49.000
+Ele me diz TUDO BEM, você?
+
+339
+00:15:49.000 --> 00:15:51.000
+E a conversa parece que está fluindo, ou seja,
+
+340
+00:15:51.000 --> 00:15:53.000
+será que eu estou de fato conversando com o modelo?
+
+341
+00:15:53.000 --> 00:15:54.000
+A princípio sim.
+
+342
+00:15:54.000 --> 00:15:56.000
+Então vamos começar agora a se apresentar pra ele.
+
+343
+00:15:56.000 --> 00:15:57.000
+Meu nome é Rodrigo.
+
+344
+00:15:57.000 --> 00:15:58.000
+Quem é você?
+
+345
+00:15:58.000 --> 00:16:01.000
+Aí eu vou selecionar tudo isso aqui, rodar de novo e ele me diz
+
+346
+00:16:01.000 --> 00:16:02.000
+Prazer, Rodrigo.
+
+347
+00:16:02.000 --> 00:16:05.000
+Eu sou o chat EPT, um assistente de IA da OpenAI.
+
+348
+00:16:05.000 --> 00:16:08.000
+Como posso ajudar com dúvidas, ideias, blá, blá, blá.
+
+349
+00:16:08.000 --> 00:16:10.000
+Legal, ele conseguiu, respondeu.
+
+350
+00:16:10.000 --> 00:16:11.000
+Oi, tudo bem?
+
+351
+00:16:11.000 --> 00:16:12.000
+Mas olhem que interessante.
+
+352
+00:16:12.000 --> 00:16:15.000
+Se eu vim aqui agora e perguntar pra ele o seguinte.
+
+353
+00:16:15.000 --> 00:16:16.000
+Quem sou eu?
+
+354
+00:16:16.000 --> 00:16:19.000
+A gente já mandou pra ele dizendo que meu nome é Rodrigo,
+
+355
+00:16:19.000 --> 00:16:24.000
+como a gente espera que esteja acontecendo dentro do aplicativo do chat EPT
+
+356
+00:16:24.000 --> 00:16:25.000
+quando a gente conversa.
+
+357
+00:16:25.000 --> 00:16:27.000
+Se eu explico pra ele, ele sabe.
+
+358
+00:16:27.000 --> 00:16:28.000
+Olha isso aqui.
+
+359
+00:16:28.000 --> 00:16:31.000
+Se eu mando pra ele quem sou eu e pergunto, ele me diz
+
+360
+00:16:31.000 --> 00:16:35.000
+Não tenho como saber quem é você de verdade só por essa pergunta.
+
+361
+00:16:35.000 --> 00:16:39.000
+Você pode me dizer o seu nome ou me contar um pouco sobre você, blá, blá, blá.
+
+362
+00:16:39.000 --> 00:16:41.000
+Ou seja, ele não lembra de quem sou eu.
+
+363
+00:16:41.000 --> 00:16:44.000
+Ele não consegue se lembrar, mesmo eu tendo enviado antes.
+
+364
+00:16:44.000 --> 00:16:47.000
+E aqui vem um dos principais conceitos e mais importantes
+
+365
+00:16:47.000 --> 00:16:49.000
+de trabalhar com o modelo de linguagem,
+
+366
+00:16:49.000 --> 00:16:52.000
+que talvez se tiverem feito o curso por dentro das LLMs,
+
+367
+00:16:52.000 --> 00:16:53.000
+talvez tivessem conseguido entender.
+
+368
+00:16:53.000 --> 00:16:56.000
+Os modelos de linguagem não guardam memória.
+
+369
+00:16:56.000 --> 00:16:58.000
+Eles não têm memória intrínseca.
+
+370
+00:16:58.000 --> 00:17:01.000
+Eles não conseguem se lembrar de fato de coisas que eu disse antes.
+
+371
+00:17:01.000 --> 00:17:04.000
+Eles são simplesmente geradores de texto.
+
+372
+00:17:04.000 --> 00:17:08.000
+São modelos que geram texto, que preenchem ali token a token
+
+373
+00:17:08.000 --> 00:17:09.000
+e não conseguem se lembrar.
+
+374
+00:17:09.000 --> 00:17:10.000
+E aí vocês podem me perguntar.
+
+375
+00:17:10.000 --> 00:17:14.000
+Eu interajo com o chat EPT, com o cloud, com os aplicativos o tempo inteiro
+
+376
+00:17:14.000 --> 00:17:16.000
+e eles conseguem se lembrar perfeitamente de mim.
+
+377
+00:17:16.000 --> 00:17:18.000
+E isso é o papel do desenvolvedor.
+
+378
+00:17:18.000 --> 00:17:21.000
+É o papel do desenvolvedor começar a trabalhar em lógicas e formas
+
+379
+00:17:21.000 --> 00:17:24.000
+para fazer esses modelos se lembrarem quem vocês são,
+
+380
+00:17:24.000 --> 00:17:26.000
+lembrarem de coisas importantes,
+
+381
+00:17:26.000 --> 00:17:28.000
+irem esquecendo do que não é importante,
+
+382
+00:17:28.000 --> 00:17:30.000
+lembrando das ferramentas que tem,
+
+383
+00:17:30.000 --> 00:17:32.000
+executando as ferramentas por ele.
+
+384
+00:17:32.000 --> 00:17:35.000
+Ou seja, cabem a nós controlar tudo isso,
+
+385
+00:17:35.000 --> 00:17:39.000
+todo esse processo aqui, todo esse ciclo do Harness aqui
+
+386
+00:17:39.000 --> 00:17:41.000
+para potencializar o modelo de linguagem.
+
+387
+00:17:41.000 --> 00:17:44.000
+Porque esse modelinho aqui no meio, ele só completa texto.
+
+388
+00:17:44.000 --> 00:17:47.000
+Então a lição dessa aula que eu queria passar aqui é, primeiro,
+
+389
+00:17:47.000 --> 00:17:49.000
+como executar tudo isso, configurar aqui o Jupyter,
+
+390
+00:17:49.000 --> 00:17:51.000
+ter contato com o modelo.
+
+391
+00:17:51.000 --> 00:17:54.000
+E que vocês lembrem, modelos de linguagem são stateless,
+
+392
+00:17:54.000 --> 00:17:56.000
+eles não guardam estado, eles não guardam memória,
+
+393
+00:17:56.000 --> 00:17:58.000
+eles não guardam informação.
+
+394
+00:17:58.000 --> 00:18:01.000
+Nós que precisamos cuidar disso tudo para eles.
+

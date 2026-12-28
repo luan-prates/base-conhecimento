@@ -1,0 +1,1050 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.360
+Sejam bem-vindos.
+
+2
+00:00:01.380 --> 00:00:04.660
+Agora estamos já na parte do deploy.
+
+3
+00:00:05.260 --> 00:00:08.540
+Passamos pela parte de introdução,
+
+4
+00:00:08.560 --> 00:00:12.500
+onde a gente viu o que é uma API,
+
+5
+00:00:12.540 --> 00:00:15.140
+o que é o framework da FastAPI,
+
+6
+00:00:15.160 --> 00:00:17.459
+como a gente implementa ele no Python.
+
+7
+00:00:17.500 --> 00:00:20.100
+E agora, de fato, a gente vai atacar
+
+8
+00:00:20.139 --> 00:00:24.900
+e vai utilizar a FastAPI nos nossos agentes Agno.
+
+9
+00:00:25.200 --> 00:00:29.240
+Porque, lembrando dos nossos objetivos,
+
+10
+00:00:29.299 --> 00:00:33.840
+que é tornar o nosso agente uma solução real
+
+11
+00:00:33.880 --> 00:00:37.180
+e disponível para outras pessoas.
+
+12
+00:00:37.200 --> 00:00:41.299
+E, para isso, a gente está fazendo essa trilha de passo a passo,
+
+13
+00:00:41.340 --> 00:00:43.240
+entendendo os conceitos,
+
+14
+00:00:43.279 --> 00:00:46.900
+até chegar no final desse módulo
+
+15
+00:00:46.939 --> 00:00:49.040
+e fazer o deploy.
+
+16
+00:00:49.080 --> 00:00:50.840
+E aí, quando eu digo fazer o deploy,
+
+17
+00:00:50.880 --> 00:00:57.180
+eu quero dizer tirar o nosso agente aqui do local host
+
+18
+00:00:57.180 --> 00:01:00.380
+e disponibilizá-lo em uma plataforma
+
+19
+00:01:00.419 --> 00:01:02.119
+e ir para qualquer lugar do mundo
+
+20
+00:01:02.139 --> 00:01:05.080
+onde as pessoas consigam utilizá-lo.
+
+21
+00:01:05.120 --> 00:01:07.879
+E o deploy, grosseiramente falando, é isso.
+
+22
+00:01:07.919 --> 00:01:13.320
+É a gente mover a nossa solução do local host
+
+23
+00:01:13.339 --> 00:01:16.320
+e deixar disponível em um local
+
+24
+00:01:16.339 --> 00:01:20.839
+onde o ROD seja acessível para os usuários final.
+
+25
+00:01:20.879 --> 00:01:25.019
+Então, a gente já viu uma parte fundamental
+
+26
+00:01:25.080 --> 00:01:28.260
+que é da FastAPI na introdução.
+
+27
+00:01:28.279 --> 00:01:33.919
+E agora, para implementar rotas da FastAPI no nosso agente Agno,
+
+28
+00:01:33.959 --> 00:01:38.059
+eu vou utilizar códigos que,
+
+29
+00:01:38.080 --> 00:01:41.980
+lá nos módulos anteriores, o professor Rodrigo já utilizou,
+
+30
+00:01:42.019 --> 00:01:45.419
+porque o nosso objetivo aqui não é recriar agentes,
+
+31
+00:01:45.459 --> 00:01:48.260
+criar agentes diferentes.
+
+32
+00:01:48.279 --> 00:01:52.820
+Então, nessa aula, nós vamos criar rotas personalizadas
+
+33
+00:01:52.820 --> 00:01:58.059
+para que aqueles agentes que nós já criamos no módulo 1 e 2
+
+34
+00:01:58.080 --> 00:02:01.459
+respondam a essas rotas que nós vamos criar.
+
+35
+00:02:01.480 --> 00:02:03.760
+E aí, veja que na aula de introdução,
+
+36
+00:02:03.779 --> 00:02:07.019
+eu criei uma pasta aqui para os exemplos que a gente fez na introdução
+
+37
+00:02:07.059 --> 00:02:11.419
+e agora, no deploy, eu vou criar arquivos novos aqui.
+
+38
+00:02:11.460 --> 00:02:15.160
+Então, eu vou seguir aqui o exemplo.
+
+39
+00:02:15.179 --> 00:02:19.820
+Vou ir para o exemplo 1, porque eu estou na pasta de deploy.
+
+40
+00:02:19.820 --> 00:02:24.779
+E aí, esse exemplo, eu vou simplesmente copiar e colar o agente.
+
+41
+00:02:24.820 --> 00:02:27.360
+Por que eu estou fazendo isso? Aqui, eu vou deixar...
+
+42
+00:02:29.619 --> 00:02:31.520
+Eu vou deixar o nome exemplo 1.
+
+43
+00:02:31.559 --> 00:02:34.259
+E aí, o fato de eu utilizar esse código aqui,
+
+44
+00:02:34.279 --> 00:02:35.759
+ainda não corrigido,
+
+45
+00:02:35.779 --> 00:02:40.960
+é porque vocês precisam entender que a forma com que a gente utilizou antes,
+
+46
+00:02:40.979 --> 00:02:43.720
+o Agno, na versão anterior a 2.0,
+
+47
+00:02:43.759 --> 00:02:46.720
+ele tinha um recurso chamado Playground,
+
+48
+00:02:46.779 --> 00:02:50.660
+que, a partir da versão 2.0, não existe mais.
+
+49
+00:02:50.679 --> 00:02:54.279
+Então, eu quero recriar esse código aqui,
+
+50
+00:02:54.320 --> 00:02:58.580
+só mudando, só modificando algumas partes
+
+51
+00:02:58.619 --> 00:03:01.460
+que não existem mais na versão 2.0,
+
+52
+00:03:01.479 --> 00:03:03.279
+que existiam nas versões anteriores.
+
+53
+00:03:03.320 --> 00:03:05.320
+E aí, a gente vai corrigir aqui o código
+
+54
+00:03:05.360 --> 00:03:07.820
+para que ele se adapte à versão 2.0
+
+55
+00:03:07.860 --> 00:03:10.860
+e depois vamos rodar normalmente no terminal
+
+56
+00:03:10.880 --> 00:03:12.619
+para ver se ele está funcionando.
+
+57
+00:03:12.660 --> 00:03:14.779
+Uma vez que ele estiver funcionando,
+
+58
+00:03:14.779 --> 00:03:18.720
+aí, sim, a gente parte para a criação das rotas com FastAPI.
+
+59
+00:03:18.740 --> 00:03:21.820
+Então, está aqui o código lá do módulo 2,
+
+60
+00:03:21.839 --> 00:03:25.220
+que vocês utilizaram, construído pelo professor Rodrigo.
+
+61
+00:03:25.240 --> 00:03:28.520
+E aqui, a gente vai ter que fazer algumas modificações,
+
+62
+00:03:28.539 --> 00:03:33.339
+porque o módulo Playground já não existe mais na versão 2.0.
+
+63
+00:03:33.380 --> 00:03:37.679
+Então, nada que envolva Playground a gente vai poder utilizar.
+
+64
+00:03:37.720 --> 00:03:40.179
+Já vou excluir da parte de cima.
+
+65
+00:03:40.179 --> 00:03:46.619
+Outra coisa, eles mudaram aqui algumas pastas e nomenclaturas.
+
+66
+00:03:46.639 --> 00:03:50.440
+Então, quando a gente quiser agora utilizar
+
+67
+00:03:50.479 --> 00:03:52.419
+a base aqui do SQLite,
+
+68
+00:03:52.440 --> 00:03:55.320
+a gente tem que fazer da seguinte forma.
+
+69
+00:03:55.339 --> 00:03:57.919
+Vamos consultar aqui.
+
+70
+00:03:57.940 --> 00:04:01.039
+Isso é um treinamento até para vocês, pessoal,
+
+71
+00:04:01.080 --> 00:04:04.279
+vocês entenderem como a gente vai lendo na documentação.
+
+72
+00:04:04.320 --> 00:04:08.020
+Veja que agora não é mais Storage,
+
+73
+00:04:08.020 --> 00:04:11.679
+agora é agno.db.sqlite.
+
+74
+00:04:11.720 --> 00:04:15.160
+Vamos copiar essa parte.
+
+75
+00:04:15.179 --> 00:04:19.260
+A gente traz para cá, sqlite.db.
+
+76
+00:04:19.279 --> 00:04:27.519
+Veja que esse sqlite.db vai ser substituído aqui.
+
+77
+00:04:27.559 --> 00:04:30.859
+E esses argumentos aqui fazem sentido,
+
+78
+00:04:30.880 --> 00:04:33.579
+a gente pode olhar diretamente aqui
+
+79
+00:04:33.619 --> 00:04:37.279
+para ver se a gente consegue fazer uma leitura dos argumentos.
+
+80
+00:04:37.279 --> 00:04:41.339
+Ele ainda não apareceu aqui, mas a gente pode ver direto aqui.
+
+81
+00:04:41.380 --> 00:04:45.079
+Veja que um dos argumentos é o dbfile.
+
+82
+00:04:45.119 --> 00:04:49.940
+E aí a gente pode vir aqui, o dbfile já está aqui.
+
+83
+00:04:49.980 --> 00:04:55.239
+Mas eu já falo de antemão aqui que não é tableName
+
+84
+00:04:55.279 --> 00:05:04.220
+o nome do argumento passado aqui pelo sqlite.db.
+
+85
+00:05:04.220 --> 00:05:08.559
+Eu não sei por que ele não está abrindo aqui.
+
+86
+00:05:08.579 --> 00:05:14.859
+Mas o correto aqui seria sessionTable.
+
+87
+00:05:14.880 --> 00:05:19.079
+Aí sim, agora esse argumento mudou de nome.
+
+88
+00:05:19.119 --> 00:05:24.320
+Então, vocês precisam fazer essas alterações aí.
+
+89
+00:05:24.359 --> 00:05:26.760
+Outra coisa é,
+
+90
+00:05:26.779 --> 00:05:29.880
+veja que a gente estava utilizando uma base de conhecimento
+
+91
+00:05:29.920 --> 00:05:33.679
+e ele já não responde mais a esse caminho aqui.
+
+92
+00:05:33.679 --> 00:05:37.079
+Então, vamos fazer a rota de novo.
+
+93
+00:05:37.119 --> 00:05:42.220
+Então, é knowledge,
+
+94
+00:05:42.239 --> 00:05:50.279
+duas vezes, agno.knowledge importa a classe knowledge.
+
+95
+00:05:50.320 --> 00:05:54.220
+E veja que anteriormente,
+
+96
+00:05:54.239 --> 00:05:56.920
+na própria classe aqui do pdf,
+
+97
+00:05:56.940 --> 00:06:02.320
+a gente já colocava o caminho, o vectorDB, o reader.
+
+98
+00:06:02.380 --> 00:06:04.459
+Agora não, agora a gente vai fazer o seguinte,
+
+99
+00:06:04.480 --> 00:06:07.920
+a gente vai instanciar o knowledge aqui
+
+100
+00:06:07.959 --> 00:06:11.579
+e ele já preencheu aqui automaticamente.
+
+101
+00:06:11.619 --> 00:06:15.559
+Mas vejam que agora no knowledge
+
+102
+00:06:15.579 --> 00:06:19.059
+eu tenho que passar o vectorDB nele
+
+103
+00:06:19.079 --> 00:06:23.420
+antes de passar o próprio arquivo.
+
+104
+00:06:23.459 --> 00:06:29.820
+Então, eu instanciei aqui o knowledge
+
+105
+00:06:29.820 --> 00:06:33.619
+e passei como argumento o vectorDB.
+
+106
+00:06:33.660 --> 00:06:36.760
+O chromaDB continua o mesmo.
+
+107
+00:06:36.779 --> 00:06:44.679
+Aqui, vamos olhar na documentação,
+
+108
+00:06:44.720 --> 00:06:48.380
+aqui no overview, veja que ele fala,
+
+109
+00:06:48.420 --> 00:06:52.019
+ele sugere aqui para a gente criar
+
+110
+00:06:52.059 --> 00:06:53.720
+uma variável aqui no knowledge
+
+111
+00:06:53.760 --> 00:06:56.260
+e aí ele dá uns exemplos aqui de assíncrono,
+
+112
+00:06:56.279 --> 00:06:58.859
+mas a gente não vai usar o assincronismo.
+
+113
+00:06:58.920 --> 00:07:02.519
+Vamos ver se a gente consegue um exemplo sem assincronismo.
+
+114
+00:07:06.559 --> 00:07:12.119
+Por algum motivo, ele passou só com o assincronismo.
+
+115
+00:07:17.820 --> 00:07:20.820
+Mas a diferença do assincronismo
+
+116
+00:07:20.859 --> 00:07:22.720
+é que a gente tem um A ali na frente.
+
+117
+00:07:22.760 --> 00:07:27.600
+Então, agora, quando a gente tem um instanciado,
+
+118
+00:07:28.100 --> 00:07:30.540
+uma base de conhecimento aqui,
+
+119
+00:07:30.559 --> 00:07:34.040
+ao invés de a gente passar essa classe PDF,
+
+120
+00:07:34.059 --> 00:07:39.260
+a gente simplesmente vai botar adicionar content.
+
+121
+00:07:39.299 --> 00:07:43.700
+E agora, sim, a gente vai passar um path igual.
+
+122
+00:07:43.739 --> 00:07:48.540
+Eu vou trocar, vou pegar um outro exemplo de PDF.
+
+123
+00:07:48.559 --> 00:07:51.640
+Ao invés de usar esse PDF, que ele é bem grande,
+
+124
+00:07:51.660 --> 00:07:54.739
+é 173 páginas.
+
+125
+00:07:54.760 --> 00:07:57.160
+Vamos fazer diferente,
+
+126
+00:07:57.160 --> 00:07:58.720
+vamos usar outro PDF.
+
+127
+00:07:58.760 --> 00:08:01.059
+Vamos ver aqui na internet
+
+128
+00:08:01.100 --> 00:08:06.559
+e vamos pegar o demonstrativo financeiro da Grandene.
+
+129
+00:08:06.600 --> 00:08:12.399
+Só para a gente ter relação...
+
+130
+00:08:12.420 --> 00:08:15.519
+Vamos pegar aqui RI direto.
+
+131
+00:08:15.559 --> 00:08:18.399
+E aqui, nas relações com os investidores,
+
+132
+00:08:18.420 --> 00:08:23.420
+a gente consegue pegar os releases.
+
+133
+00:08:23.459 --> 00:08:25.160
+E aqui tem PDFs.
+
+134
+00:08:25.160 --> 00:08:28.899
+Vamos pegar esse PDF, que eu sei que é curtinho, 26 páginas.
+
+135
+00:08:28.920 --> 00:08:33.799
+E vamos fazer consultas aqui nesse PDF.
+
+136
+00:08:33.820 --> 00:08:36.500
+Ao invés de baixar, veja que a Grandene aqui,
+
+137
+00:08:36.520 --> 00:08:37.700
+por algum motivo,
+
+138
+00:08:37.719 --> 00:08:43.419
+já disponibiliza o caminho completo aqui do S3,
+
+139
+00:08:43.460 --> 00:08:47.299
+que é um serviço da Amazon, da AWS.
+
+140
+00:08:47.320 --> 00:08:51.599
+Vamos utilizar aqui, ao invés de path,
+
+141
+00:08:51.619 --> 00:08:53.960
+a gente vai usar o URL.
+
+142
+00:08:54.020 --> 00:08:59.020
+E vamos colar o nosso caminho aqui.
+
+143
+00:09:00.859 --> 00:09:02.700
+Perfeito.
+
+144
+00:09:02.719 --> 00:09:08.900
+Aí a gente pode incluir aqui a metadata,
+
+145
+00:09:08.919 --> 00:09:11.820
+a gente pode incluir o reader,
+
+146
+00:09:11.859 --> 00:09:14.559
+mas ele já faz isso automaticamente.
+
+147
+00:09:14.599 --> 00:09:19.059
+Eu vou aceitar essa sugestão aqui do cursor
+
+148
+00:09:19.099 --> 00:09:21.799
+para incluir até o skip,
+
+149
+00:09:22.559 --> 00:09:25.460
+porque se existir, não precisa recriar,
+
+150
+00:09:25.500 --> 00:09:27.799
+não precisa fazer o embedding novamente.
+
+151
+00:09:27.840 --> 00:09:31.200
+E aí ele está dizendo que o metadado aqui
+
+152
+00:09:31.239 --> 00:09:35.400
+desse conteúdo é a fonte, seria a Grandene,
+
+153
+00:09:35.440 --> 00:09:39.340
+o tipo PDF e a descrição relatório trimestral.
+
+154
+00:09:39.359 --> 00:09:41.140
+Perfeito. É isso.
+
+155
+00:09:41.159 --> 00:09:45.039
+Eu só vou botar aqui que é segundo trimestre de 2025
+
+156
+00:09:45.059 --> 00:09:49.640
+para melhorar o metadado desse conhecimento.
+
+157
+00:09:49.640 --> 00:09:54.000
+E aqui eu vou apagar o que estava antes.
+
+158
+00:09:54.039 --> 00:10:00.039
+Então, veja que tivemos algumas mudanças significativas.
+
+159
+00:10:00.000 --> 00:10:02.000
+Essa é a Asimov Academy..
+
+160
+00:11:00.000 --> 00:11:02.000
+Essa é a Asimov Academy..
+
+161
+00:11:30.000 --> 00:11:57.000
+E aí temos aqui, add history to message, se eu não me engano, essa não existe mais.
+
+162
+00:11:57.000 --> 00:12:07.000
+Essa aqui ainda existe.
+
+163
+00:12:07.000 --> 00:12:16.000
+A gente pode tentar rodar aqui e ver se o que está aqui de variável foi mantido.
+
+164
+00:12:16.000 --> 00:12:31.000
+E na dúvida, vocês podem vir aqui na documentação e olhar se as variáveis que vocês querem incrementar estão aqui.
+
+165
+00:12:31.000 --> 00:12:48.000
+Outra forma seria dar um CTRL, se vocês estão usando Windows, ou um CMD se vocês estão usando Mac, e entrar na classe do Agno e ver se os argumentos que vocês querem usar estão aqui.
+
+166
+00:12:48.000 --> 00:13:09.000
+Aí é só dar um CTRL F e procurar, por exemplo, eu estava em dúvida antes em add memory to context, history, veja que ele encontra e é mais fácil para eu entender se eu uso o argumento ou não.
+
+167
+00:13:09.000 --> 00:13:30.000
+Então, eu vou utilizar aqui o print response do agente para eu rodar localmente o meu agente, e agora que eu tenho um novo PDF, então agora vamos fazer um teste para ver se as nossas perguntas estão sendo correspondidas, se o embedding foi feito corretamente.
+
+168
+00:13:31.000 --> 00:13:42.000
+Vamos perguntar aqui algo simples, vamos perguntar qual foi a receita líquida do segundo TRI de 2025. Ele deve responder 555 milhões.
+
+169
+00:13:42.000 --> 00:13:56.000
+Qual foi a receita líquida da grandene, isso aqui, exatamente isso daqui.
+
+170
+00:13:56.000 --> 00:14:09.000
+Então, agora a gente vai dar um RUN e eu vou ver o RUN do arquivo que está na pasta 01, deploy, exemplo 1.
+
+171
+00:14:09.000 --> 00:14:33.000
+Ele está falando, ah, por isso que não estava encontrando, porque não está correto, então como é que é db.sqlite import sqlite db.
+
+172
+00:14:33.000 --> 00:14:56.000
+sqlite db, o que estava errado? Ah, é que o b é minúsculo, não está certo, e o que estava errado? Ah, o sqlite eu botei o sql aqui em tudo maiúsculo, então é por isso que não estava aparecendo.
+
+173
+00:14:56.000 --> 00:15:16.000
+Então, vamos limpar e vamos tentar rodar de novo. Veja que ele está fazendo a leitura, ele encontrou aqui o pdf e está fazendo o embedding aqui, está criando o nosso banco de dados aqui de conhecimento.
+
+174
+00:15:16.000 --> 00:15:37.000
+Agora veja que add history to message, ah, olha só, não existe, veja que se eu procuro esse argumento aqui na classe agent da própria biblioteca agno, ela não encontra.
+
+175
+00:15:37.000 --> 00:15:52.000
+Então é isso aqui que eu tenho que tirar.
+
+176
+00:15:52.000 --> 00:16:17.000
+E aí ele deu aqui um erro, mas está dizendo que foi duplicado, então ele não inseriu. Tudo bem, porque a gente pediu para ele fazer isso.
+
+177
+00:16:17.000 --> 00:16:35.000
+Aí a pergunta foi qual a receita líquida da grandn, ele fez uma pesquisa na nossa base de conhecimento perguntando grandn receita líquida, não consegui na base atual.
+
+178
+00:16:35.000 --> 00:16:47.000
+Então tem algum problema aí, talvez seja o reader, então vamos colocar aqui o reader para que ele utilize o reader.
+
+179
+00:16:47.000 --> 00:17:13.000
+E aí a gente pode agora instanciar o reader aqui.
+
+180
+00:17:13.000 --> 00:17:37.000
+Veja que a gente poderia utilizar outros parâmetros, vamos deixar como básico aqui, sem mexer em nada, vamos tentar rodar novamente.
+
+181
+00:17:37.000 --> 00:17:59.000
+Veja que agora quando a gente setou um reader, ele conseguiu fazer a busca, então o nosso problema aqui estava no reader, talvez por pertencer, por nosso arquivo estar online aqui, talvez ele tentou abrir como html, pode ser que foi isso.
+
+182
+00:17:59.000 --> 00:18:13.000
+Então quando a gente passou o nosso reader aqui, ele conseguiu fazer a busca, veja que o nosso debug aqui ele mostra quais foram as respostas quando ele faz a busca na nossa base vetorial.
+
+183
+00:18:13.000 --> 00:18:31.000
+E o resultado disso é, ele está sempre me chamando de senhor, e a receita líquida da grandn foi de 555,3 milhões, aumento de 15% em relação ao segundo tríde de 2024, e ele está correto.
+
+184
+00:18:31.000 --> 00:18:45.000
+Então conseguimos fazer o nosso agente responder aqui de uma forma que nós já estávamos acostumados e que a gente já tinha rodado o agente desta forma.
+
+185
+00:18:45.000 --> 00:18:58.000
+Qual que é o desafio agora? O desafio é transformar esse agente em uma API. Como que a gente vai fazer isso? Baseado nas outras aulas que nós tivemos.
+
+186
+00:18:58.000 --> 00:19:22.000
+Vamos fazer aqui pessoal um puxadinho, e aí a gente exclui essa parte aqui, vamos fazer agora o import da FastAPI, veja que o cursor já está indicando aqui para nós fazer essa importação.
+
+187
+00:19:22.000 --> 00:19:45.000
+Então, FastAPI, UVCore, aqui vamos instanciar a nossa API, vamos botar aqui FastAPI, olha ele já está sugerindo que a gente faça o código desta forma, eu vou dar um aceitar aqui e vamos entender o que ele está sugerindo.
+
+188
+00:19:46.000 --> 00:19:52.000
+Ele está sugerindo um título, vamos manter esse título e uma descrição perfeita.
+
+189
+00:19:52.000 --> 00:20:00.000
+Agora ele está criando uma rota, que utiliza o método POST.
+
+190
+00:20:00.000 --> 00:20:18.000
+Para chamar um agent run aqui, onde a gente passa uma pergunta, e aí essa pergunta vem em formato de string e ele vai passar para o nosso agente a pergunta como variável, tá?
+
+191
+00:20:18.000 --> 00:20:29.000
+Então pra mim isso aqui já é bastante satisfatório, tá? É uma forma simples, mas de tudo que a gente já viu até então é funcional.
+
+192
+00:20:29.000 --> 00:20:46.000
+A gente tem apenas uma rota? Temos apenas uma rota, mas essa aqui já é uma prova de conceito que a gente consegue em 4 ou 5 linhas de código criar uma API para o nosso agente, tá?
+
+193
+00:20:46.000 --> 00:21:01.000
+Vamos rodar o nosso agente então. Como o reload está true, ele vai dar erro se eu não fizer isso. Eu preciso dizer que o exemplo 1 app vai rodar no host na porta 8000.
+
+194
+00:21:02.000 --> 00:21:05.000
+Perfeito. Vamos, novo terminal.
+
+195
+00:21:07.000 --> 00:21:09.000
+uv run
+
+196
+00:21:11.000 --> 00:21:13.000
+01
+
+197
+00:21:14.000 --> 00:21:16.000
+exemplo 1
+
+198
+00:21:18.000 --> 00:21:20.000
+Aqui
+
+199
+00:21:25.000 --> 00:21:27.000
+Veja que ele deu um erro
+
+200
+00:21:32.000 --> 00:21:43.000
+Ele está solicitando que a forma com que eu adiciono a base, ela tem que ser assíncrona.
+
+201
+00:21:43.000 --> 00:21:46.000
+Como é que a gente vai resolver isso?
+
+202
+00:21:48.000 --> 00:21:51.000
+Criando um assincronismo
+
+203
+00:21:51.000 --> 00:22:04.000
+Quando a gente adiciona o conteúdo aqui para o nosso agente, a gente vai fazer da seguinte forma
+
+204
+00:22:04.000 --> 00:22:22.000
+Assync aqui, e quando a gente fizer o run, a gente vai usar o assync run
+
+205
+00:22:35.000 --> 00:22:53.000
+E aí, a nossa API deve estar funcionando na porta 8000. Ah, não é encontrado. Perfeito, porque nós não criamos nenhum retorno para o endpoint home, endpoint barra, certo?
+
+206
+00:22:54.000 --> 00:23:13.000
+Nós criamos o endpoint aqui, agentpdf, e agora veja que nós temos a possibilidade de injetar uma pergunta aqui, e deveríamos receber a resposta da mesma forma que recebemos antes.
+
+207
+00:23:13.000 --> 00:23:28.000
+Vamos ver, se eu perguntar qual foi a receita líquida da grandene em segundo tri de 2025
+
+208
+00:23:28.000 --> 00:23:43.000
+Solicitar, recebemos um erro, e vamos ver aqui qual é o problema do erro
+
+209
+00:23:45.000 --> 00:23:50.000
+Ele não identificou esse método, vamos ver se a gente mantém o run
+
+210
+00:23:51.000 --> 00:23:55.000
+Se ele vai chiar
+
+211
+00:24:02.000 --> 00:24:16.000
+Veja que não precisava do async no run, o único lugar que precisou do async foi quando ele faz a adição do conteúdo na base de dados
+
+212
+00:24:16.000 --> 00:24:28.000
+E aqui ele já está rodando, como rodou anteriormente, e a gente vai esperar que a resposta esteja desta forma
+
+213
+00:24:29.000 --> 00:24:34.000
+Veja que ele retornou bastante coisa, e essas coisas a gente pode utilizar ou não
+
+214
+00:24:35.000 --> 00:24:52.000
+Então vamos ver aqui que o conteúdo da resposta foi, senhor, a receita líquida da grandene foi de 555,3 milhões, 15% a mais que no segundo tri de 2024
+
+215
+00:24:53.000 --> 00:25:01.000
+Veja que ele está dando um runtime error aqui, e o porquê disso?
+
+216
+00:25:02.000 --> 00:25:11.000
+Porque o knowledge deve rodar de forma assíncrona com a API
+
+217
+00:25:12.000 --> 00:25:19.000
+Então para isso funcionar eu preciso importar aqui a classe do AsyncIO, não precisa instalar ela
+
+218
+00:25:19.000 --> 00:25:31.000
+E aí aqui eu vou dar um async, e eu vou fazer um async run, e eu vou colar a parte onde o knowledge adiciona o conteúdo
+
+219
+00:25:32.000 --> 00:25:34.000
+Só que qual é a diferença aqui?
+
+220
+00:25:34.000 --> 00:25:54.000
+Aqui sim eu vou adicionar o async, e esse async vai fazer essa adição de conhecimento assíncrona, e vai permitir que o meu código rode
+
+221
+00:25:55.000 --> 00:26:04.000
+Então é importante que vocês façam isso, para que ele funcione da forma correta
+
+222
+00:26:05.000 --> 00:26:13.000
+Então agora eu tenho meu agente rodando e respondendo a API que eu acabei de criar
+
+223
+00:26:14.000 --> 00:26:21.000
+Então a gente pode fazer aquela pergunta novamente, só para garantir que está tudo nos conformes
+
+224
+00:26:22.000 --> 00:26:32.000
+Qual foi a receita da grandene em segundo trimestre de 2025?
+
+225
+00:26:33.000 --> 00:26:42.000
+Quando eu deveria estar visualizando aqui o código 200 e a resposta
+
+226
+00:26:43.000 --> 00:26:55.000
+Veja que todas as informações, etapa por etapa, as consultas que o meu agente fez, qual foi a tool que ele utilizou
+
+227
+00:26:56.000 --> 00:27:00.000
+Todas estão registradas nesse arquivo que o meu agente está retornando
+
+228
+00:27:00.000 --> 00:27:07.000
+Se você quiser, você pode simplesmente retornar a mensagem específica do agente
+
+229
+00:27:08.000 --> 00:27:10.000
+Você não precisa retornar tudo isso aqui para o usuário
+
+230
+00:27:11.000 --> 00:27:22.000
+Você pode simplesmente vir aqui, e ao invés de retornar tudo, você guarda essa resposta aqui em response
+
+231
+00:27:23.000 --> 00:27:30.000
+A resposta, a mensagem, aqui ele já deu a dica, mas é
+
+232
+00:27:31.000 --> 00:27:41.000
+Eu estou pegando o response e estou olhando para o último item aqui do meu response
+
+233
+00:27:42.000 --> 00:27:48.000
+E aí ao olhar para o último item do meu response, eu quero o content desse último item
+
+234
+00:27:49.000 --> 00:27:54.000
+E aí vocês podem ver, é só vocês olharem aqui depois, porque isso aqui é uma lista de dicionários
+
+235
+00:27:55.000 --> 00:28:01.000
+Vocês vão ver que se vocês explorarem, fizerem essa busca aqui no dicionário, na lista de dicionários
+
+236
+00:28:02.000 --> 00:28:11.000
+Vocês vão ver que ao perguntar aqui novamente para o meu endpoint do agente PDF
+
+237
+00:28:12.000 --> 00:28:20.000
+Ao invés de ter toda aquela lista de dicionário, veja que ele retornou apenas a mensagem
+
+238
+00:28:21.000 --> 00:28:24.000
+Vamos ver se está funcionando com outras perguntas aqui
+
+239
+00:28:25.000 --> 00:28:31.000
+Deixa eu olhar aqui, qual foi o crescimento das exportações de calçados brasileiras
+
+240
+00:28:32.000 --> 00:28:33.000
+Vamos perguntar isso aqui
+
+241
+00:28:42.000 --> 00:28:44.000
+Qual foi o
+
+242
+00:28:50.000 --> 00:28:53.000
+Crescimento
+
+243
+00:29:00.000 --> 00:29:05.000
+Tem que retornar 1,7 de calçados em
+
+244
+00:29:06.000 --> 00:29:11.000
+Vamos executar
+
+245
+00:29:13.000 --> 00:29:17.000
+Vamos ver aqui no nosso debug como ele está ligado
+
+246
+00:29:18.000 --> 00:29:21.000
+Vamos ver o que ele está se passando aqui por trás dos panos
+
+247
+00:29:23.000 --> 00:29:27.000
+Ele ainda está pensando
+
+248
+00:29:28.000 --> 00:29:33.000
+Agora, veja que ele encontrou no texto
+
+249
+00:29:33.000 --> 00:29:38.000
+Que de acordo com esse MDIC
+
+250
+00:29:39.000 --> 00:29:43.000
+CSEC e a Abcalçados
+
+251
+00:29:46.000 --> 00:29:51.000
+O volume de pares exportados foi 1,7 de crescimento
+
+252
+00:29:52.000 --> 00:29:56.000
+Então, o nosso código está funcionando corretamente
+
+253
+00:29:57.000 --> 00:30:00.000
+Olha a quantidade
+
+254
+00:30:00.000 --> 00:30:12.000
+Se você quiser, você pode criar um endpoint para diferentes agentes e para diferentes times.
+
+255
+00:30:12.000 --> 00:30:20.000
+Na próxima aula, nós vamos falar sobre o AgentOS da Agno.
+
+256
+00:30:20.000 --> 00:30:28.000
+A gente vai entender como eles utilizam, por trás dos panos da própria biblioteca da Agno, o FastAPI.
+
+257
+00:30:28.000 --> 00:30:42.000
+E a gente vai entender como a Agno utiliza o FastAPI por trás dos panos e ver como os endpoints já estão criados de forma organizada
+
+258
+00:30:42.000 --> 00:30:47.000
+e um trabalho já feito para que nos poupe trabalho.
+
+259
+00:30:47.000 --> 00:30:56.000
+Então, vai ser uma escolha, você desenvolvedora, criar suas próprias rotas utilizando o FastAPI
+
+260
+00:30:56.000 --> 00:31:05.000
+ou utilizar as rotas do AgentOS, que são as rotas próprias da Agno.
+
+261
+00:31:05.000 --> 00:31:14.000
+Então, na próxima aula, vamos explorar o que é o AgentOS e explorar as rotas da FastAPI que a Agno criou.
+
+262
+00:31:14.000 --> 00:31:15.000
+Até a próxima aula.
+

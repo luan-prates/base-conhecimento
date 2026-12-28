@@ -85,3 +85,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Governança descentralizada](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m03-caracteristicas/f324-m03-a05-governanca-descentralizada.md) — Arquitetura baseada em microsserviços, 05:32, 7 menções
 - [Pilares da arquitetura de software](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a09-pilares-da-arquitetura-de-software.md) — Fundamentos da arquitetura de software, 08:24, 26 menções
 - [Quando utilizar sistemas monolíticos](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m01-introducao/f324-m01-a05-quando-utilizar-sistemas-monoliticos.md) — Arquitetura baseada em microsserviços, 06:55, 5 menções
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

@@ -1,0 +1,590 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:30.000
+Olá, muito bem-vindos novamente a nossa aula. Nessa aula a gente vai fornecer uma ferramenta para o nosso agente para que ele possa fazer uma busca melhor, porque por enquanto ele está usando a ferramenta web search tools que usa o back-end do DuckDuckGo, DuckDuckGo é um buscador como o Google, mas é muito genérico, ele vai buscar artigos, blogs e por aí vai sobre o filme que a gente está querendo ou sobre a recomendação de filmes, então era melhor que tivesse uma API específica sobre filmes,
+
+2
+00:00:30.000 --> 00:00:44.279
+para melhorar essa busca, então a gente vai fazer isso, a gente vai usar o OMDB API, então para pegar uma chave da API, a gente vai aqui, vamos precisar de um e-mail, se você for Patreon, você vai ter mais requisições, aqui o limite é 1000 por dia,
+
+3
+00:00:44.279 --> 00:00:56.060
+então vou colocar um e-mail, vou gerar aqui um e-mail temporário, para não expor minha chave que eu estou usando no curso, colocar aqui algumas coisas, como a proposta e tal, vamos ver se ele me manda um link de confirmação,
+
+4
+00:00:56.060 --> 00:01:11.339
+ele mandou, está aqui nesse e-mail temporário o link de confirmação e a chave está aqui dentro do link, então esse é o link de confirmação, a chave é isso aqui, a API dele, ele tem esse link de confirmação, para ativar,
+
+5
+00:01:11.339 --> 00:01:33.400
+então CTRL C, agora estou ativado e aí eu posso usar essa chave aqui, esse número de chave para acessar essa API, aqui na página principal do OMDB, você vai ver como usar a chave de API que você recebeu por e-mail, você vai colocar o endereço do OMDB e interrogação, o parâmetro API key igual, seguido da API que você recebeu por e-mail,
+
+6
+00:01:33.400 --> 00:02:01.879
+além do parâmetro API key, você tem alguns parâmetros de busca, por exemplo, a gente vai precisar do título do filme, para fazer a busca, o tipo que seria filme, não necessariamente sério o episódio, porque é uma recomendação de filmes, então provavelmente vai ter que colocar filme, outra coisa interessante de retornar é a trama, o plot, se você quer uma trama curta ou completa e também a versão da API que a gente está utilizando, esses aqui com certeza a gente vai precisar,
+
+7
+00:02:01.879 --> 00:02:23.580
+então vamos para a implementação lá no VS Code, só um alerta aqui, uma coisa que aconteceu comigo por descuido, como eu estou com um diretório para a versão 1 e um diretório para a versão 2, não é a maneira correta de fazer, eu estou fazendo isso só para a gente poder fazer a comparação, você ter como se fosse episódios, o certo seria usar o Git, só que eu não sei se todo mundo que está acompanhando o curso é proficiente no Git já,
+
+8
+00:02:23.580 --> 00:02:49.020
+uma coisa que você tem que notar é se o ambiente VM que você está carregando é exatamente o dessa versão, se você não está certo, deleta o VM e cria de novo nesse diretório, e uma coisa que você pode fazer se você está usando o Linux ou o Windows, lá no Windows o WSL, cola o comando Git e Python com o VM carregado, que ele vai dar o caminho onde o Python está sendo carregado, no caso o meu está correto agora, que é a versão 2,
+
+9
+00:02:49.020 --> 00:03:08.559
+outra coisa é que no VM do VS Code tem que estar o diretório atual, o diretório atual, VM, Beam, Python, e aqui tem que estar filme pro V2, VM, Beam, Python, se não você vai ter que escolher o correto aqui, só essa dica porque pode ser que comece a dar problema de dependência por causa disso, aí você instala tudo com o Requirements,
+
+10
+00:03:08.559 --> 00:03:30.800
+ok, então vamos criar aqui uma parte chamada Tools, o arquivo init e a ferramenta que a gente vai criar vai ser omdb.py, então nós vamos criar uma função assíncrona chamada search movie e ela vai receber o título do filme como uma string, depois a gente pensa nos parâmetros de retorno,
+
+11
+00:03:30.800 --> 00:03:50.240
+a primeira coisa que ela vai fazer é pegar aquela chave de API, então api.key vai ser os.getenv, eu tenho que carregar esse os aqui, import os e você pode dar o nome que você quiser a chave, eu coloquei o nome omdb.api.key,
+
+12
+00:03:50.240 --> 00:04:20.220
+aí naquele arquivo env você vai colocar algo assim, você vai colocar a chave no começo da linha do arquivo, igual e a chave que foi retornada lá no e-mail, isso no arquivo .env, bom aí se tiver lá no arquivo .env vai ser carregado, se não tiver a api.key eu tenho que ter algum tipo de erro, então vai ser raise, gerar uma exceção que é valueError.omdb.api.key não configurada.
+
+13
+00:04:20.220 --> 00:04:49.220
+Ou seja, o aplicativo para aqui porque não tem essa chave de API, aí eu vou fazer o seguinte, eu vou usar um pacote assíncrono para ter um client HTTP assíncrono, em vez de usar o requesters que é o costume, já que eu vou usar uma API depois assíncrona que é o FastAPI, eu vou deixar as chamadas de ferramentas também assíncronas, então eu vou importar aqui o io, não, io.http, parece que não está instalado, então eu vou fazer o seguinte,
+
+14
+00:04:49.220 --> 00:05:14.220
+eu vou fazer o v pip install io.http, ok, e eu vou aproveitar, fazer um pip freeze e atualizar o requirements, pronto, instalei, agora eu posso usar esse pacote, então eu vou abrir uma sessão assíncrona dele, assíncrono if, um contexto assíncrono io.http.clientSession,
+
+15
+00:05:14.220 --> 00:05:42.220
+então eu abri aqui o client, o client como uma sessão, session, aí eu vou tentar, né, porque pode ser que dê algum erro, algum erro HTTP ou alguma coisa assim, vou fazer um async, async if session.get e aqui eu vou passar o endereço do OMDB e os parâmetros, então coloquei aqui os parâmetros todos, né, e o endereço do OMDB, aí a chave da API que está salva na variável API key,
+
+16
+00:05:42.220 --> 00:06:00.220
+aqui é o parâmetro de busca por título, né, parâmetro de título, o tipo vai ser filme, é o filtro, o plot full, né, vai ser o enredo completo e a versão 1 da API, e ele vai ter um timeout de 10 segundos, ou seja, se não der retornar nada em 10 segundos, ele vai retornar um erro.
+
+17
+00:06:00.220 --> 00:06:27.220
+Aqui como é um contexto, né, um if, então eu vou colocar a variável response, como response, se o status da resposta HTTP for diferente de 200, que é o status ok, quer dizer que retornou algum tipo de erro, então eu vou fazer retornar para ia, porque o resultado dessa ferramenta vai ser jogado lá para a inteligência artificial, eu vou retornar erro ao buscar filme.
+
+18
+00:06:27.220 --> 00:06:52.220
+Aí eu vou colocar aqui status, e aí o status, né, response.status, aí o erro que apareceu, aí se não a gente pode continuar, aí eu vou pegar os dados, data igual await, lembra, tudo aqui é assíncrono, então tudo tem await, a resposta lá do session get, que está na variável response, ela vai ser transformada agora num JSON, que na verdade vai virar um dicionário aqui no Python, tá.
+
+19
+00:06:52.220 --> 00:07:10.220
+Então agora a gente tem que verificar como é que é a resposta lá no AMDB, como é que é a cara desse JSON, então vamos lá no AMDB e vamos fazer uma busca simples, título, sei lá, tropa de elite, a one eu não vou colocar, plot full, resposta JSON, search, vamos lá.
+
+20
+00:07:10.220 --> 00:07:37.220
+Então a resposta é essa daqui, ó, como se fosse essa daqui, eu vou formatar isso daqui, eu usei esse site, é, JSONformatter para formatar a resposta e a gente vê como é que é a cara dela, ó, ela tem um título, ano, rate, release, runtime, gênero, é, diretor, escritor, atores, certo, aí tem um plot que é o enredo, a língua, país, awards, né, prêmios, uma nomeação, o poster que é interessante para a gente,
+
+21
+00:07:37.220 --> 00:07:55.220
+tem um imdb rating que é a nota do imdb, que é um site pago, tá, e tem essa história aqui, ó, isso aqui é interessante que é o response true, esse response aqui quando ele é falso é porque a resposta tem algum problema, talvez não tenha todos os dados que a gente precisa, tá certo, então o response aqui ele tem que ser true.
+
+22
+00:07:55.220 --> 00:08:24.220
+Então a primeira coisa que eu vou verificar, já que eu tenho um JSON, eu vou verificar se esse response ele é falso, porque se ele for falso eu vou retornar algum tipo de erro, então eu vou voltar lá no código, então eu vou perguntar se os dados retornados, se a chave do dicionário, né, response, né, response com R maiúsculo, se ela é false, false mais entre aspas, que é um string, se for falso eu vou retornar um erro para IA, então eu vou dizer que é filme não encontrado,
+
+23
+00:08:25.220 --> 00:08:31.220
+aí qual filme? Passado pelo título, que foi passado pelo título lá no começo da função.
+
+24
+00:08:31.220 --> 00:08:42.219
+Aí finalmente, eu chegando nesse ponto, como não deu um erro 200, que é um erro HTTP, né, um erro de rede, digamos assim, e o JSON tem a resposta que a gente quer, vamos retornar os dados, né.
+
+25
+00:08:42.219 --> 00:09:09.219
+Aí lembra que se tudo tá dentro de um try, então tem que ter um tipo de exceção, tratamento de exceção, então except, quando tiver qualquer tipo de exceção aqui dentro, que pode ser até uma exceção retornada por esse get, ou um timeout, ou alguma coisa desse tipo, qualquer exceção aqui, eu vou retornar um erro para IA, aí o erro vai ser a string, né, erro na busca do filme, só isso, erro na busca do filme, e aí coloca aqui o título do filme.
+
+26
+00:09:09.219 --> 00:09:31.219
+Deu um erro, não importa, né, pode ter sido um erro de rede ou erro qualquer, ok, parece que tá tudo tranquilo, só que eu espero que esse data, ele esteja um dicionário, e isso aqui é uma string, então às vezes ele retorna um dicionário, essa função às vezes retorna uma string, então vamos colocar essa anotação aqui só por uma questão de completar, então ele retorna um dicionário ou ele retorna uma string.
+
+27
+00:09:31.219 --> 00:09:44.219
+Aí esse dicionário, ele tem campos de string, a chave string, e os dados são qualquer, porque pode ter dados variados, só vou importar isso daqui de typing, e eu acredito que tá tudo satisfeito, ok.
+
+28
+00:09:44.219 --> 00:10:00.219
+Agora eu preciso registrar essa ferramenta que tá fazendo a busca no OMDB lá no Agno, então vamos aqui no IMEI, e vamos aqui em tools, e eu tenho a ferramenta web search, eu vou colocar agora o movie, como é que era o nome dele?
+
+29
+00:10:00.000 --> 00:10:02.000
+Como é o nome do vídeo?
+
+30
+00:10:02.000 --> 00:10:04.000
+Selecione o nome do vídeo e clique em Copiar.
+
+31
+00:10:04.000 --> 00:10:06.000
+Vamos colar.
+
+32
+00:10:06.000 --> 00:10:08.000
+Vamos importar.
+
+33
+00:10:08.000 --> 00:10:10.000
+Vamos ver se o VS Code ajuda.
+
+34
+00:10:10.000 --> 00:10:12.000
+As ferramentas e o OMDB.
+
+35
+00:10:12.000 --> 00:10:14.000
+Importar.
+
+36
+00:10:14.000 --> 00:10:16.000
+E vamos executar.
+
+37
+00:10:16.000 --> 00:10:18.000
+Vou limpar a tela.
+
+38
+00:10:18.000 --> 00:10:20.000
+.env run python
+
+39
+00:10:20.000 --> 00:10:22.000
+e o main.
+
+40
+00:10:22.000 --> 00:10:24.000
+Vamos ver o que acontece.
+
+41
+00:10:24.000 --> 00:10:26.000
+Ah, sim, temos que ver o filme.
+
+42
+00:10:26.000 --> 00:10:28.000
+Está toda hora essa tropa de elite.
+
+43
+00:10:28.000 --> 00:10:30.000
+.
+
+44
+00:10:30.000 --> 00:10:32.000
+.
+
+45
+00:10:32.000 --> 00:10:34.000
+.
+
+46
+00:10:34.000 --> 00:10:36.000
+.
+
+47
+00:10:36.000 --> 00:10:38.000
+.
+
+48
+00:10:38.000 --> 00:10:40.000
+.
+
+49
+00:10:40.000 --> 00:10:42.000
+.
+
+50
+00:10:42.000 --> 00:10:44.000
+.
+
+51
+00:10:44.000 --> 00:10:46.000
+.
+
+52
+00:10:46.000 --> 00:10:48.000
+.
+
+53
+00:10:48.000 --> 00:10:50.000
+.
+
+54
+00:10:50.000 --> 00:10:52.000
+.
+
+55
+00:10:52.000 --> 00:10:54.000
+.
+
+56
+00:10:54.000 --> 00:10:56.000
+.
+
+57
+00:10:56.000 --> 00:10:58.000
+.
+
+58
+00:11:00.000 --> 00:11:02.000
+.
+
+59
+00:11:02.000 --> 00:11:04.000
+.
+
+60
+00:11:04.000 --> 00:11:06.000
+.
+
+61
+00:11:06.000 --> 00:11:08.000
+.
+
+62
+00:11:08.000 --> 00:11:10.000
+.
+
+63
+00:11:10.000 --> 00:11:12.000
+.
+
+64
+00:11:12.000 --> 00:11:14.000
+.
+
+65
+00:11:14.000 --> 00:11:16.000
+.
+
+66
+00:11:16.000 --> 00:11:18.000
+.
+
+67
+00:11:18.000 --> 00:11:20.000
+.
+
+68
+00:11:20.000 --> 00:11:22.000
+.
+
+69
+00:11:22.000 --> 00:11:24.000
+.
+
+70
+00:11:24.000 --> 00:11:26.000
+.
+
+71
+00:11:28.000 --> 00:11:30.000
+.
+
+72
+00:11:30.000 --> 00:11:32.000
+.
+
+73
+00:11:32.000 --> 00:11:34.000
+.
+
+74
+00:11:34.000 --> 00:11:36.000
+.
+
+75
+00:11:36.000 --> 00:11:38.000
+.
+
+76
+00:11:38.000 --> 00:11:40.000
+.
+
+77
+00:11:40.000 --> 00:11:42.000
+.
+
+78
+00:11:42.000 --> 00:11:44.000
+.
+
+79
+00:11:44.000 --> 00:11:46.000
+.
+
+80
+00:11:46.000 --> 00:11:48.000
+.
+
+81
+00:11:48.000 --> 00:11:50.000
+.
+
+82
+00:11:50.000 --> 00:11:52.000
+.
+
+83
+00:11:52.000 --> 00:11:54.000
+.
+
+84
+00:11:56.000 --> 00:11:58.000
+.
+
+85
+00:11:58.000 --> 00:12:00.000
+.
+
+86
+00:12:00.000 --> 00:12:02.000
+.
+
+87
+00:12:02.000 --> 00:12:04.000
+.
+
+88
+00:12:04.000 --> 00:12:06.000
+.
+
+89
+00:12:06.000 --> 00:12:08.000
+.
+
+90
+00:12:08.000 --> 00:12:10.000
+.
+
+91
+00:12:10.000 --> 00:12:12.000
+.
+
+92
+00:12:12.000 --> 00:12:14.000
+.
+
+93
+00:12:14.000 --> 00:12:16.000
+.
+
+94
+00:12:16.000 --> 00:12:18.000
+.
+
+95
+00:12:18.000 --> 00:12:20.000
+.
+
+96
+00:12:20.000 --> 00:12:22.000
+.
+
+97
+00:12:24.000 --> 00:12:26.000
+.
+
+98
+00:12:26.000 --> 00:12:28.000
+.
+
+99
+00:12:28.000 --> 00:12:30.000
+.
+
+100
+00:12:30.000 --> 00:12:32.000
+.
+
+101
+00:12:32.000 --> 00:12:34.000
+.
+
+102
+00:12:34.000 --> 00:12:36.000
+.
+
+103
+00:12:36.000 --> 00:12:38.000
+.
+
+104
+00:12:38.000 --> 00:12:40.000
+.
+
+105
+00:12:40.000 --> 00:12:42.000
+.
+
+106
+00:12:42.000 --> 00:12:44.000
+.
+
+107
+00:12:44.000 --> 00:12:46.000
+.
+
+108
+00:12:46.000 --> 00:12:48.000
+.
+
+109
+00:12:48.000 --> 00:12:50.000
+.
+
+110
+00:12:52.000 --> 00:12:54.000
+.
+
+111
+00:12:54.000 --> 00:12:56.000
+.
+
+112
+00:12:56.000 --> 00:12:58.000
+.
+
+113
+00:12:58.000 --> 00:13:00.000
+.
+
+114
+00:13:00.000 --> 00:13:02.000
+.
+
+115
+00:13:02.000 --> 00:13:04.000
+.
+
+116
+00:13:04.000 --> 00:13:06.000
+.
+
+117
+00:13:06.000 --> 00:13:08.000
+.
+
+118
+00:13:08.000 --> 00:13:10.000
+.
+
+119
+00:13:10.000 --> 00:13:12.000
+.
+
+120
+00:13:12.000 --> 00:13:14.000
+.
+
+121
+00:13:14.000 --> 00:13:16.000
+.
+
+122
+00:13:16.000 --> 00:13:18.000
+.
+
+123
+00:13:20.000 --> 00:13:22.000
+.
+
+124
+00:13:22.000 --> 00:13:24.000
+.
+
+125
+00:13:24.000 --> 00:13:26.000
+.
+
+126
+00:13:26.000 --> 00:13:28.000
+.
+
+127
+00:13:28.000 --> 00:13:30.000
+.
+
+128
+00:13:30.000 --> 00:13:32.000
+.
+
+129
+00:13:32.000 --> 00:13:34.000
+.
+
+130
+00:13:34.000 --> 00:13:36.000
+.
+
+131
+00:13:36.000 --> 00:13:38.000
+.
+
+132
+00:13:38.000 --> 00:13:40.000
+.
+
+133
+00:13:40.000 --> 00:13:42.000
+.
+
+134
+00:13:42.000 --> 00:13:44.000
+.
+
+135
+00:13:44.000 --> 00:13:46.000
+.
+
+136
+00:13:48.000 --> 00:13:50.000
+.
+
+137
+00:13:50.000 --> 00:13:52.000
+.
+
+138
+00:13:52.000 --> 00:13:54.000
+.
+
+139
+00:13:54.000 --> 00:13:56.000
+.
+
+140
+00:13:56.000 --> 00:13:58.000
+.
+
+141
+00:13:58.000 --> 00:14:00.000
+.
+
+142
+00:14:00.000 --> 00:14:02.000
+.
+
+143
+00:14:02.000 --> 00:14:04.000
+.
+
+144
+00:14:04.000 --> 00:14:06.000
+.
+
+145
+00:14:06.000 --> 00:14:08.000
+.
+
+146
+00:14:08.000 --> 00:14:10.000
+.
+
+147
+00:14:10.000 --> 00:14:12.000
+.
+

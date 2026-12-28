@@ -1,0 +1,902 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.140
+Na nossa última aula, nós vamos falar sobre o multiagents e eu vou dividir a aula em dois momentos.
+
+2
+00:00:07.140 --> 00:00:14.140
+Na primeira etapa, nós vamos transformar o nosso analista de relatórios em mais de um analista.
+
+3
+00:00:14.140 --> 00:00:25.100
+Vamos construir um time utilizando o Agno e entender como o Agno gerencia e como as etapas do multiagent funcionam no Agno.
+
+4
+00:00:25.100 --> 00:00:36.259
+E na segunda etapa, nós vamos falar algo mais conceitual sobre multiagents e ver o que a indústria tem feito e como tem utilizado multiagents.
+
+5
+00:00:36.259 --> 00:00:47.060
+Entender um pouco mais quando nós vamos escolher um agente único e quando nós vamos escolher trabalhar com multiagents.
+
+6
+00:00:47.060 --> 00:00:56.419
+Antes de ir para o código, eu quero mostrar para vocês o conceito do multiagent apresentando as arquiteturas.
+
+7
+00:00:56.419 --> 00:01:04.459
+Então vejam que temos aqui os tipos de arquiteturas.
+
+8
+00:01:04.459 --> 00:01:15.260
+E é o que eu quero dizer com arquitetura, são diferentes formas de combinar os agentes e delegar tarefas para os agentes.
+
+9
+00:01:15.260 --> 00:01:28.379
+A primeira arquitetura que nós trabalhamos até agora é a arquitetura do single agent, onde nós temos um agente que utiliza um modelo de LLM
+
+10
+00:01:28.379 --> 00:01:32.500
+e esse modelo pode utilizar algumas ferramentas.
+
+11
+00:01:32.500 --> 00:01:35.260
+Isso nós já estávamos fazendo até então.
+
+12
+00:01:35.260 --> 00:01:39.940
+Vejam que temos diferentes tipos de arquitetura, aqui estamos apresentando seis.
+
+13
+00:01:39.980 --> 00:01:48.660
+Essas arquiteturas têm aplicações muito específicas, nós não vamos entrar nas especificidades de cada uma.
+
+14
+00:01:48.660 --> 00:02:04.419
+Mas uma delas eu quero chamar a atenção de vocês que é a Supervisor as Tools, onde nós temos um modelo e o modelo utiliza esses agentes como ferramentas.
+
+15
+00:02:04.459 --> 00:02:07.019
+Por isso o nome é as Tools.
+
+16
+00:02:07.019 --> 00:02:20.699
+E eu estou chamando a atenção especial desse modelo, porque lá no Agno, esse tipo de estrutura nós vamos conhecer como Team.
+
+17
+00:02:22.699 --> 00:02:27.979
+Essa estrutura lá no Agno, nós vamos identificá-la como Team.
+
+18
+00:02:28.020 --> 00:02:40.380
+Qualquer uma das outras também é possível criar no Agno, porém nós precisaríamos criar o que o Agno chama de Workflow.
+
+19
+00:02:42.380 --> 00:02:47.139
+E aí agora eu vou mostrar para vocês como o Team funciona no Agno.
+
+20
+00:02:47.139 --> 00:02:55.740
+Vocês podem entrar aqui na documentação, vocês vão ver que existe um campo Teams e existe um campo Workflows.
+
+21
+00:02:55.740 --> 00:03:03.059
+Entrando nos Teams, você vai ver que é possível construir um sistema multiagente autônomo aqui.
+
+22
+00:03:03.059 --> 00:03:10.380
+E aí ele não especifica, mas isso aqui nada mais é do que aquela arquitetura Supervisor as Tools.
+
+23
+00:03:10.380 --> 00:03:12.300
+E como é que o Team vai funcionar?
+
+24
+00:03:12.300 --> 00:03:20.339
+Então vejam esse exemplo simples na documentação, mostrando que temos dois agentes especializados.
+
+25
+00:03:20.339 --> 00:03:29.259
+Um agente é de notícia, então ele vai pegar as últimas notícias e disponibilizá-las sumarizadas.
+
+26
+00:03:29.259 --> 00:03:31.779
+Essa é a tarefa desse primeiro agente.
+
+27
+00:03:31.779 --> 00:03:41.300
+E também temos um segundo agente especializado, que está responsável por capturar as informações e projeções do tempo.
+
+28
+00:03:41.300 --> 00:03:49.220
+Esses dois agentes em si não fazem muita coisa sozinhos, e esses dois agentes serão integrados no Team.
+
+29
+00:03:49.220 --> 00:03:54.660
+Para o Team, nós precisamos passar quem são os membros que fazem parte desse Team.
+
+30
+00:03:54.660 --> 00:03:58.419
+Então aqui nós passamos para ele as variáveis dos agentes.
+
+31
+00:03:58.419 --> 00:04:09.419
+Precisamos informar qual é o modelo que o Team está utilizando e quais são as instruções que esse orquestrador do Team vai utilizar para cada agente.
+
+32
+00:04:09.419 --> 00:04:16.859
+E as instruções são coordenar com os membros do Team para fornecer uma informação clara.
+
+33
+00:04:16.859 --> 00:04:22.940
+E ele vai delegar as tarefas baseadas nas requisições do usuário.
+
+34
+00:04:22.940 --> 00:04:30.980
+Então veja que agora nesse exemplo o usuário está perguntando quais são as notícias e o tempo para Tóquio.
+
+35
+00:04:30.980 --> 00:04:38.059
+Então por baixo dos panos, o Team nada mais é do que aquele LLM que a gente viu,
+
+36
+00:04:38.859 --> 00:04:51.579
+utilizando esses outros dois agentes como ferramentas para que as informações sejam fornecidas de acordo com as instruções que esse coordenador está solicitando.
+
+37
+00:04:51.579 --> 00:05:00.540
+Então voltando aqui para a tela, o modelo onde nós estamos vendo aqui o LLM, ele é o modelo da classe Team.
+
+38
+00:05:01.540 --> 00:05:10.540
+E ele é um único modelo que vai pensar nas tarefas e vai entender qual ferramenta ele vai utilizar.
+
+39
+00:05:10.540 --> 00:05:28.540
+E aí os agentes seriam aqui nesse exemplo ali do código, é o NewsAgent e aqui seria o WeatherAgent.
+
+40
+00:05:31.540 --> 00:05:38.540
+O terceiro agente aqui nós não temos no código, mas vamos olhar para esses dois aqui.
+
+41
+00:05:38.540 --> 00:05:50.540
+Para garantir que ficou bem entendido, e eu estou martelando nesse tipo de arquitetura, porque eu acredito que foi a que eu mais utilizei e a que mais funcionou.
+
+42
+00:05:50.540 --> 00:06:03.540
+Eu vou trazer aqui a parte do código para vocês entenderem aquela parte do código na prática, de como é que está funcionando e como que ele imita essa arquitetura Supervisor as Tools.
+
+43
+00:06:03.540 --> 00:06:12.540
+Então nós temos aqui o input como entrada, que seria o nosso prompt de entrada.
+
+44
+00:06:12.540 --> 00:06:19.540
+E aí esse prompt vai ser passado aqui na etapa 2 para a nossa LLM.
+
+45
+00:06:19.540 --> 00:06:22.540
+Estou seguindo essa mesma lógica aqui.
+
+46
+00:06:22.540 --> 00:06:33.540
+E aí o que eu acho que confunde um pouco, porque ele chama de Team, mas ele nada mais é do que um orquestrador.
+
+47
+00:06:33.540 --> 00:06:44.540
+Eu vou passar aqui do lado e eu vou dizer que o Team é equivalente a um orquestrador.
+
+48
+00:06:46.540 --> 00:06:55.540
+Então agora toda vez que vocês visualizarem aqui Team, pensem que ele é um orquestrador, porque é isso que ele é.
+
+49
+00:06:55.540 --> 00:07:00.540
+E às vezes esse nome pode confundir quando a gente pensa nos conceitos.
+
+50
+00:07:01.540 --> 00:07:08.540
+E aí como orquestrador ele vai definir qual é o agente que ele vai utilizar.
+
+51
+00:07:08.540 --> 00:07:15.540
+Nesse caso nós temos aqui uma pergunta sobre últimas notícias e temperatura em Tóquio.
+
+52
+00:07:15.540 --> 00:07:20.540
+O orquestrador deve chamar os dois agentes para responder essa pergunta.
+
+53
+00:07:20.540 --> 00:07:29.540
+E aí o agente orquestrador do Team vai gerar um output baseado nas saídas de cada um dos agentes.
+
+54
+00:07:29.540 --> 00:07:36.540
+E aí assim nós fechamos o que consideramos times.
+
+55
+00:07:38.540 --> 00:07:43.540
+Isso aqui é o que nós consideramos como times.
+
+56
+00:07:43.540 --> 00:07:51.540
+E aí para reforçar esse conceito, eu quero mostrar para vocês uma adaptação que eu fiz nos códigos onde eu estava utilizando aquele analista.
+
+57
+00:07:51.540 --> 00:07:55.540
+Faz buscas em relatórios das empresas em PDF.
+
+58
+00:07:55.540 --> 00:08:03.540
+E as alterações que eu fiz para trazer como exemplo foi dividir as especialidades do analista.
+
+59
+00:08:03.540 --> 00:08:11.540
+E aí eu criei um agente específico para consultar cotações, um agente específico para consultar notícias.
+
+60
+00:08:11.540 --> 00:08:17.540
+E um agente específico que vai até os relatórios e faz aquele processo de RAG.
+
+61
+00:08:18.540 --> 00:08:22.540
+E aí como orquestrador eu estou utilizando aqui um analista time.
+
+62
+00:08:22.540 --> 00:08:26.540
+E aí eu fiz a importação da classe time.
+
+63
+00:08:26.540 --> 00:08:29.540
+Aqui tiveram duas classes diferentes que eu importei.
+
+64
+00:08:29.540 --> 00:08:34.539
+Então foi a classe time e foi a classe DuckDuckGoTools.
+
+65
+00:08:34.539 --> 00:08:39.539
+E essa classe DuckDuckGoTools é para fazer buscas na internet.
+
+66
+00:08:39.539 --> 00:08:44.539
+E eu passei ela para o meu agente pesquisador de notícias.
+
+67
+00:08:45.539 --> 00:08:49.539
+Como orquestrador ele precisa saber quem são os membros do time.
+
+68
+00:08:49.539 --> 00:08:54.539
+Eu passei em formato de lista o analista de notícias, cotações e relatórios.
+
+69
+00:08:54.539 --> 00:09:01.539
+Passei as instruções aqui especificando quando ele deveria utilizar cada agente.
+
+70
+00:09:01.539 --> 00:09:08.539
+E uma coisa importante para melhorar o contexto é indicar que ele precisa incorporar as informações das ferramentas.
+
+71
+00:09:08.539 --> 00:09:13.539
+E com isso nós já podemos aqui fazer um teste do nosso time.
+
+72
+00:09:13.539 --> 00:09:18.539
+Primeira coisa que eu vou fazer vai ser perguntar sobre o lucro líquido da empresa.
+
+73
+00:09:18.539 --> 00:09:22.539
+Eu vou criar aqui uma sessão nova, sessão 9, para que não tenha histórico.
+
+74
+00:09:22.539 --> 00:09:30.539
+E eu espero que ele utilize o agente analista de relatórios para devolver aqui essa resposta.
+
+75
+00:09:30.539 --> 00:09:32.539
+Vamos rodar.
+
+76
+00:09:32.539 --> 00:09:39.539
+E eu deixei o debug mode aqui como true para nós enxergarmos por baixo dos panos como ele está se comportando.
+
+77
+00:09:40.539 --> 00:09:45.539
+Passei aqui, you will run, 17, time analista.
+
+78
+00:09:45.539 --> 00:09:48.539
+Estou passando uma única pergunta.
+
+79
+00:09:48.539 --> 00:09:50.539
+Já passou aqui a sessão.
+
+80
+00:09:50.539 --> 00:09:54.539
+Ele fez uma varredura conhecendo quem são os membros.
+
+81
+00:09:54.539 --> 00:09:59.539
+Tudo isso aqui está entrando no contexto do agente orquestrador.
+
+82
+00:10:00.000 --> 00:10:07.680
+E aí vejam a pergunta que foi passada aqui pelo usuário e o assistente chamando a ferramenta, tá?
+
+83
+00:10:07.680 --> 00:10:14.880
+Vejam que ele não está chamando o agente, ele está chamando a ferramenta que está delegando a tarefa.
+
+84
+00:10:14.880 --> 00:10:23.760
+Um pouco mais para baixo, nós vemos que a tarefa foi delegada para o agente analista relatórios,
+
+85
+00:10:23.840 --> 00:10:30.559
+que é exatamente o que nós esperávamos que acontecesse, o analista relatórios.
+
+86
+00:10:30.559 --> 00:10:35.279
+Ele é esse analista que vai consultar os relatórios e devolver a informação.
+
+87
+00:10:35.279 --> 00:10:44.400
+Ele cria a sessão, ele está passando a task, já tem um retorno, uma expectativa de como é o formato da resposta.
+
+88
+00:10:44.400 --> 00:10:50.480
+Ele roda, faz a busca no banco de dados vetorial, ele está mostrando o tamanho da resposta,
+
+89
+00:10:50.480 --> 00:10:56.799
+qual é o chunk size, qual que é o ranking dele, tudo isso nós já tínhamos visto anteriormente.
+
+90
+00:10:56.799 --> 00:11:04.639
+Veja que ele continua aqui, chamou novamente a ferramenta de knowledge, está fazendo a busca nos documentos.
+
+91
+00:11:04.639 --> 00:11:11.519
+E aí veja que as ferramentas do time, onde ele delega a tarefa para o membro de analista relatório,
+
+92
+00:11:11.519 --> 00:11:20.000
+onde tem a chamada das funções, a resposta final é que o lucro líquido foi R$ 26,774.
+
+93
+00:11:20.000 --> 00:11:26.879
+Então isso está certo, ele fez o mesmo trabalho do agente único, só que agora utilizando um orquestrador.
+
+94
+00:11:26.879 --> 00:11:33.599
+Por fim, eu quero fazer uma pergunta um pouco mais complexa, onde eu solicito a cotação da Petrobras
+
+95
+00:11:33.599 --> 00:11:38.080
+e quais as notícias podem ter movimentado a cotação nos últimos dias.
+
+96
+00:11:38.080 --> 00:11:47.120
+Veja que é um pouco mais complexo, porque agora ele precisa utilizar o agente de notícias junto com o agente de cotações.
+
+97
+00:11:47.120 --> 00:11:58.080
+Eu vou desabilitar o debug, porque nós já vimos ali o passo a passo, agora eu só quero ver a resposta final como prova de conceito.
+
+98
+00:12:00.559 --> 00:12:05.279
+Então ele iniciou e vamos aguardar ele finalizar o processo.
+
+99
+00:12:05.279 --> 00:12:14.080
+Ele terminou de responder, vejam que as ferramentas utilizadas foram delegar para o nosso agente analista de cotações
+
+100
+00:12:14.080 --> 00:12:20.479
+e a segunda tarefa foi delegar ao nosso agente de notícias, ao nosso analista de notícias.
+
+101
+00:12:20.479 --> 00:12:27.759
+Ele utilizou corretamente as instruções que nós passamos e o relatório vejam que está bem completo,
+
+102
+00:12:27.759 --> 00:12:37.119
+ele está mostrando aqui um range de dias, do dia 8 ao dia 14, o que aconteceu, qual o resumo das notícias mais importantes.
+
+103
+00:12:37.119 --> 00:12:47.919
+Então esse resumo aqui só foi possível porque o agente orquestrador se municiou dessas informações para gerar esse relatório mais completo.
+
+104
+00:12:47.919 --> 00:12:57.919
+Entendido esse conceito de time pessoal, eu quero tratar com vocês só o básico do que é o workflow no Agno.
+
+105
+00:12:57.919 --> 00:13:05.199
+Eu quero destacar para vocês que o workflow no Agno nada mais é do que essas arquiteturas, diferentes tipos de arquitetura,
+
+106
+00:13:05.199 --> 00:13:09.600
+vocês podem orquestrar mais de um agente ao mesmo tempo.
+
+107
+00:13:09.600 --> 00:13:19.279
+Vejam que quando nós vamos construir o nosso workflow, ao invés de time quando nós estávamos lá falando da classe time,
+
+108
+00:13:19.279 --> 00:13:28.240
+agora nós temos uma classe exclusiva aqui para workflow e os blocos nós vamos montando aonde ele chama aqui de steps.
+
+109
+00:13:28.320 --> 00:13:36.320
+Então cada agente que nós tínhamos no time, nós passamos para ele na parte de steps.
+
+110
+00:13:36.320 --> 00:13:44.960
+E aí vejam que aqui no exemplo que ele passa de workflow, ele inclusive utiliza um time,
+
+111
+00:13:44.960 --> 00:13:54.399
+ele seleciona aqui dois agentes e coloca esses agentes num time e tem um terceiro agente que não está em um time algum,
+
+112
+00:13:54.399 --> 00:13:56.720
+que ele passa separadamente por workflow.
+
+113
+00:13:56.720 --> 00:14:03.119
+Mas por que eu não quero me aprofundar tanto em workflow e dei um pouco mais de atenção só para a parte de times?
+
+114
+00:14:03.119 --> 00:14:15.600
+Porque em 90% dos casos de uso prático que nós tivemos aqui na Asimov, todos eles foram bem executados por um único agente.
+
+115
+00:14:15.600 --> 00:14:22.320
+Então a ideia de criar diferentes agentes para cada um atacar uma tarefa específica,
+
+116
+00:14:22.320 --> 00:14:29.440
+ela tem que ser olhada com muito cuidado e é por isso que na nossa parte 2 desta aula,
+
+117
+00:14:29.440 --> 00:14:37.600
+eu trouxe para vocês aqui alguns estudos de caso onde nós precisamos entender, nós como construtores,
+
+118
+00:14:37.600 --> 00:14:45.679
+como desenvolvedores, nós precisamos ter um cheiro, ter uma noção de quando é que eu vou utilizar um único agente
+
+119
+00:14:45.679 --> 00:14:49.440
+e quando eu preciso ter mais de um agente para executar minha tarefa.
+
+120
+00:14:49.440 --> 00:14:55.920
+E para responder esta dúvida eu trouxe alguns estudos de caso, o primeiro deles é da Cognition.
+
+121
+00:14:55.920 --> 00:15:03.920
+A Cognition é uma das pioneiras em desenvolvimento de ferramentas que utilizam agentes de A para a parte de programação.
+
+122
+00:15:03.920 --> 00:15:10.880
+Então eles têm um produto chamado Devin, ele compete em partes com o Cursor, com o IntSurf,
+
+123
+00:15:10.880 --> 00:15:18.959
+mas é voltado para a parte de desenvolvimento de software e eles trazem esse artigo super recente aqui do dia 12 do 6 de 25,
+
+124
+00:15:19.200 --> 00:15:25.519
+onde o título do artigo é Não Construa Multiagentes.
+
+125
+00:15:25.519 --> 00:15:34.000
+É um clickbait, é algo que chama a atenção e aí nós precisamos ler e entender o que eles querem dizer com isso,
+
+126
+00:15:34.000 --> 00:15:38.239
+como assim não construam multiagentes, eles utilizam multiagentes.
+
+127
+00:15:38.239 --> 00:15:43.200
+Uma boa parte do mercado tem falado sobre multiagents e como utilizar,
+
+128
+00:15:43.200 --> 00:15:48.880
+e por que eles largariam esse artigo com um título bastante chamativo.
+
+129
+00:15:48.880 --> 00:15:54.799
+Ao consultar esse artigo, nós podemos ver que esse artigo de fato se trata de um clickbait,
+
+130
+00:15:54.799 --> 00:16:01.600
+mas ele é interessante porque traz diversas reflexões acerca do multiagents,
+
+131
+00:16:01.600 --> 00:16:08.160
+e como nós devemos criar a estrutura e como gerenciar o contexto desses multiagents.
+
+132
+00:16:08.160 --> 00:16:12.959
+Eu achei muito bacana o formato que eles trouxeram e a forma com que eles apresentaram,
+
+133
+00:16:12.959 --> 00:16:18.399
+é um dos motivos por nós termos colocado nessa aula, eu vou traduzir aqui para vocês.
+
+134
+00:16:18.399 --> 00:16:25.839
+E vejam que a primeira estrutura que eles estão apresentando, eles comentam aqui que ela não é confiável.
+
+135
+00:16:25.839 --> 00:16:31.839
+E aí a estrutura seria um agente que divide a tarefa em subagentes e aí combina os resultados.
+
+136
+00:16:31.839 --> 00:16:38.640
+E aí ele traz o exemplo do Flapbird e eu desenhei aqui para vocês, para elucidar o que ele está falando.
+
+137
+00:16:38.640 --> 00:16:42.720
+O prompt inicial é Construa um clone do Flapbird.
+
+138
+00:16:42.720 --> 00:16:47.359
+Nessa estrutura onde nós não temos um contexto distribuído,
+
+139
+00:16:47.359 --> 00:16:53.040
+o prompt que chegaria para o primeiro agente, dado que o nosso objetivo é construir um clone do Flapbird,
+
+140
+00:16:53.040 --> 00:16:58.079
+seria Construa um fundo de jogo em movimento com tubos verdes e caixas.
+
+141
+00:16:58.079 --> 00:17:06.399
+Como ele não tem muita noção do contexto, provavelmente o que ele construiria seria algo como o fundo do Mario,
+
+142
+00:17:06.399 --> 00:17:11.839
+porque é a imagem de fundo com nuvens e tubos mais conhecida.
+
+143
+00:17:11.839 --> 00:17:20.160
+Já o segundo agente, ele passaria para construir um pássaro que fosse possível movimentar para cima e para baixo.
+
+144
+00:17:20.160 --> 00:17:30.239
+E aí ao agregar o output desses nossos dois subagentes, nós nos perguntamos qual seria o resultado final,
+
+145
+00:17:30.239 --> 00:17:39.839
+dado o nosso output inicial, sendo que cada agente executou a sua tarefa super específica, executou bem,
+
+146
+00:17:39.839 --> 00:17:46.720
+mas perdeu-se no caminho o contexto.
+
+147
+00:17:46.720 --> 00:17:54.720
+Então essa é a primeira crítica que o artigo traz, onde você não tem um bom domínio do contexto entre os agentes.
+
+148
+00:17:54.720 --> 00:18:00.160
+A divisão pode ser eficiente, mas o resultado final é ruim.
+
+149
+00:18:00.160 --> 00:18:08.640
+E aí na segunda parte ele traz, onde o contexto da conversa é propagado para cada subagente,
+
+150
+00:18:08.640 --> 00:18:18.399
+mas ainda eles entendem que não é algo satisfatório, porque ele pode ter algumas decisões conflitantes e levar resultados imprecisos.
+
+151
+00:18:18.399 --> 00:18:24.799
+E o que é cognition? Lembrem pessoal, isso aqui é um relatório da cognition, é a opinião da cognition,
+
+152
+00:18:24.799 --> 00:18:31.839
+não quer dizer que é a mais pura verdade. E aí depois nós vamos avaliar onde existiram cases de sucesso.
+
+153
+00:18:31.920 --> 00:18:36.799
+Mas o que eles estão recomendando, que eles chamam aqui de simples e confiável,
+
+154
+00:18:36.799 --> 00:18:42.719
+é fazer algo linear, onde cada subagente carregue o contexto dos agentes anteriores.
+
+155
+00:18:42.719 --> 00:18:46.239
+Isso aqui ele chama de algo simples e confiável.
+
+156
+00:18:46.239 --> 00:18:53.280
+E aí o próximo exemplo é, mas em uma tarefa onde eu tenho dois subagentes, é fácil pensar assim?
+
+157
+00:18:53.280 --> 00:19:00.000
+E se eu tiver N agentes, como é que eu vou carregar esse contexto, vou gerar um contexto gigantesco,
+
+158
+00:19:00.000 --> 00:19:03.359
+que não vai conseguir ser convertido em informação relevante?
+
+159
+00:19:03.359 --> 00:19:08.719
+Para esse caso, ele propõe uma solução onde cada etapa entre os agentes,
+
+160
+00:19:08.719 --> 00:19:19.840
+exista um LLM, em momentos chaves, que ele chama, para tomar decisões e fazer avaliações de como as tarefas estão indo para a tarefa final.
+
+161
+00:19:19.840 --> 00:19:25.119
+E aí no final do artigo, ele traz um ponto muito importante, que é, para nós humanos,
+
+162
+00:19:25.119 --> 00:19:33.760
+isso parece a melhor escolha, deixar que os agentes, os tomadores de decisão, interajam e cheguem a uma conclusão.
+
+163
+00:19:33.760 --> 00:19:38.239
+Só que isso funciona muito bem na vida real, onde humanos interagem.
+
+164
+00:19:38.239 --> 00:19:44.400
+Então eu, engenheiro A, converso com o engenheiro B, e a gente tem um conflito de opiniões,
+
+165
+00:19:44.400 --> 00:19:50.159
+e nós conversamos até encontrar uma solução ótima.
+
+166
+00:19:50.159 --> 00:19:59.919
+Só que os agentes, eles não conseguem entrar nesse nível de discussão, de abstração e chegar num consenso, como nós humanos fazemos.
+
+167
+00:20:00.000 --> 00:20:10.500
+Então, isso pode gerar expectativas de nós acharmos que os agentes vão conversar entre eles e vão pensar num plano para solucionar algum problema,
+
+168
+00:20:10.500 --> 00:20:18.400
+só que isso não acontece. Eles ainda não conseguem ter esse nível de consciência e solucionar problemas como nós solucionamos em equipe.
+
+169
+00:20:18.400 --> 00:20:25.500
+Então, eu acho muito interessante esse artigo, vocês que estão pensando em construir sistemas multiagentes,
+
+170
+00:20:25.500 --> 00:20:31.500
+leiam e releiam para que não fiquem dúvidas e vocês consigam pensar por vocês mesmos.
+
+171
+00:20:31.500 --> 00:20:37.500
+O segundo artigo que eu trouxe aqui é um artigo da Antropic, os criadores do Cloud.
+
+172
+00:20:37.500 --> 00:20:42.000
+Eles mostram como foi criado um sistema de Research Multiagents.
+
+173
+00:20:42.000 --> 00:20:47.500
+O artigo é bastante extenso e aí eu trouxe aqui para vocês um resumo.
+
+174
+00:20:47.500 --> 00:20:56.500
+A Antropic utilizou a mesma arquitetura que nós utilizamos aqui nos projetos que chamamos de Team, que é o Supervisor as Tools.
+
+175
+00:20:56.500 --> 00:21:09.500
+Então, esse projeto deles aqui, embora eles não falem, mas a arquitetura utilizada aqui é um Supervisor as Tools.
+
+176
+00:21:09.500 --> 00:21:23.500
+Lembrando que é um Supervisor as Tools, eu tenho aqui a LLM orquestradora e abaixo eu tenho os meus agentes.
+
+177
+00:21:23.500 --> 00:21:30.500
+Exatamente essa arquitetura foi a que a Antropic achou para desenvolver esse sistema multiagents.
+
+178
+00:21:30.500 --> 00:21:43.500
+Então veja que existe aqui um líder onde ele vai criar um plano, esse plano é salvo e ele é passado para os diferentes agentes.
+
+179
+00:21:43.500 --> 00:21:53.500
+Qual é a diferença aqui? Tem um trick nesse sistema da Antropic que ele cria quantos agentes o modelo achar necessário.
+
+180
+00:21:53.500 --> 00:21:58.500
+No nosso caso nós temos um número determinado de agentes, para o nosso time nós tínhamos dois.
+
+181
+00:21:58.500 --> 00:22:03.500
+No caso da Antropic ele pode criar um, dois, três, dez agentes se o modelo achar necessário.
+
+182
+00:22:03.500 --> 00:22:19.500
+E aí os agentes vão completando as tarefas e vão retornando aqui o contexto para o agente líder, que no final salva na memória, que veja que o agente 1 pode rodar em paralelo ao agente 2.
+
+183
+00:22:19.500 --> 00:22:34.500
+Então a resposta é salva, existe um agente aqui que faz as citações das buscas do Research e o sistema retorna aqui os resultados com as citações das buscas que foram feitas.
+
+184
+00:22:34.500 --> 00:22:40.500
+Então vejam que aqui é uma aplicação onde o multiagent funcionou, mas também eles fazem ressalvas.
+
+185
+00:22:40.500 --> 00:22:49.500
+E aí uma das principais ressalvas é que os agentes normalmente usam quatro vezes mais tokens que as interações com bate-papo.
+
+186
+00:22:49.500 --> 00:23:01.500
+Esse aqui é um ponto de muita atenção e aí eles também trazem que os sistemas multiagents usam cerca de 15 vezes mais tokens de bate-papo.
+
+187
+00:23:01.500 --> 00:23:22.500
+E aí esse ponto também já vi em outros artigos, batendo nessa tecla em que se você vai utilizar um sistema multiagent, saiba que a efetividade dele, a qualidade da resposta, ela precisa justificar todo esse valor adicional que um sistema multiagent exige.
+
+188
+00:23:22.500 --> 00:23:32.500
+Então da Antropic eles registraram quatro vezes mais tokens do que um chat normal e num sistema multiagent 15 vezes mais tokens que um bate-papo.
+
+189
+00:23:32.500 --> 00:23:46.500
+Então tenham isso em mente e façam contagens dos tokens, utilizem o Metrix para validar o sistema de agente que vocês vão criar para entender como ele está se saindo.
+
+190
+00:23:46.500 --> 00:23:56.500
+Pode acontecer que por caso de vocês esse aumento de tokens justifique e não seja um gasto 15 vezes, mas seja duas vezes.
+
+191
+00:23:56.500 --> 00:24:01.500
+E aí exista uma justificativa para esse aumento de gasto de tokens.
+
+192
+00:24:01.500 --> 00:24:13.500
+E o último ponto aqui da aula que é um case que foi feito pelo banco JP Morgan em que eles utilizam o multiagents é o que eles chamam de Ask David.
+
+193
+00:24:13.500 --> 00:24:19.500
+Esse é o nome do produto que eles criaram e esse produto faz diversos tipos de consulta.
+
+194
+00:24:19.500 --> 00:24:30.500
+Então tem agentes para fazer pesquisas em banco de dado estruturado, agente para fazer pesquisa em banco de dado não estruturado e agentes que eles chamaram aqui de Analytics.
+
+195
+00:24:30.500 --> 00:24:35.500
+Para esses agentes eles não especificaram muito mais porque é um projeto interno deles.
+
+196
+00:24:35.500 --> 00:24:45.500
+E aí o que eu achei interessante nesse projeto é que veja que mesmo um banco grande como o JP Morgan Internacional utiliza o Streamlit.
+
+197
+00:24:45.500 --> 00:24:50.500
+Eles utilizam as stacks que normalmente nós ensinamos aqui na Zmove.
+
+198
+00:24:50.500 --> 00:24:56.500
+A dica é se você vai construir um sistema robusto, grande, com muitos agentes, muitas tarefas.
+
+199
+00:24:56.500 --> 00:25:03.500
+Comece com o mínimo.
+
+200
+00:25:03.500 --> 00:25:12.500
+Desenvolva blocos de funcionalidades.
+
+201
+00:25:12.500 --> 00:25:32.500
+Teste e metrifique cada bloco de maneira independente.
+
+202
+00:25:33.500 --> 00:25:45.500
+Esses dois pontos eu achei muito relevantes para trazer porque pensar em todas as horas gastas em equipe, dinheiro, recursos.
+
+203
+00:25:45.500 --> 00:25:51.500
+Ter esses insights por mais que agora que nós sabemos pareça um pouco mais óbvio.
+
+204
+00:25:51.500 --> 00:25:55.500
+Não é tão trivial esse pensamento na hora de desenvolver.
+
+205
+00:25:55.500 --> 00:26:00.500
+Então imaginem aqui que para cada funcionalidade dessas aqui.
+
+206
+00:26:00.500 --> 00:26:10.500
+Então provavelmente eles isolaram esse agente, isolaram deste agente aqui de dados estruturados.
+
+207
+00:26:10.500 --> 00:26:18.500
+Para depois passar tudo e consolidar nesse agente supervisor aqui.
+
+208
+00:26:18.500 --> 00:26:23.500
+Então temos um agente supervisor em que recebe os dados e consolida.
+
+209
+00:26:23.500 --> 00:26:28.500
+Mas cada agente de forma independente foi testado, validado, feito medições.
+
+210
+00:26:28.500 --> 00:26:32.500
+Para que no final as peças se encaixassem perfeitamente.
+
+211
+00:26:32.500 --> 00:26:36.500
+Então com esse último exemplo nós finalizamos o nosso módulo 2.
+
+212
+00:26:36.500 --> 00:26:40.500
+Todos os conceitos que nós vimos durante o módulo.
+
+213
+00:26:40.500 --> 00:26:44.500
+Eles vão ser trazidos novamente para os projetos.
+
+214
+00:26:44.500 --> 00:26:52.500
+Então os projetos eles vão abordar uma aplicação prática e um pouco mais detalhada de todas as ferramentas que nós utilizamos.
+
+215
+00:26:52.500 --> 00:26:56.500
+Vamos utilizar times, vamos trabalhar engenharia de contexto.
+
+216
+00:26:56.500 --> 00:27:02.500
+Então tudo isso nós vamos ver no detalhe nos projetos que forem sendo lançados.
+
+217
+00:27:02.500 --> 00:27:06.500
+E aí no módulo 3 nós vamos aprender como fazer o deploy dos nossos agentes.
+
+218
+00:27:06.500 --> 00:27:10.500
+Então nós vamos entender como utilizar os nossos agentes por API.
+
+219
+00:27:10.500 --> 00:27:14.500
+Nós vamos aprender como integrar essas APIs em interfaces visuais.
+
+220
+00:27:14.500 --> 00:27:20.500
+Até então eu espero que o que nós vimos consiga ajudar vocês a pensar em soluções.
+
+221
+00:27:20.500 --> 00:27:23.500
+Sejam para o trabalho, para projetos pessoais.
+
+222
+00:27:23.500 --> 00:27:29.500
+Despertado aquela ideia de como utilizar o Agno nessas soluções.
+
+223
+00:27:29.500 --> 00:27:36.500
+E aguardem que os módulos e os projetos eles vão ser lançados ao longo do tempo.
+
+224
+00:27:36.500 --> 00:27:39.500
+Já que o nosso curso aqui ele é bem recente.
+
+225
+00:27:39.500 --> 00:27:44.500
+Então um forte abraço e eu vejo vocês nos próximos módulos e nos projetos.
+

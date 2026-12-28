@@ -101,3 +101,9 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 ## Full Cycle 3.0 — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 1 aulas
+
+**Comece por estas:**
+
+- [Desafio – entrevista](../cursos/asimov/as21-aprendendo-python-conceitos-basicos/m01-fundamentos-de-python/as21-m01-a07-desafio-entrevista.md) — Aprendendo Python: Conceitos Básicos, 10:12, 0 menções

@@ -1,0 +1,85 @@
+---
+tipo: aula
+curso: "Engenheiro de Agentes de IA"
+disciplina: "Criando Agentes com Agno"
+modulo: "Deploy com Agno"
+aula: 7
+titulo: "Agno AgentOS – uma alternativa simplificada"
+duracao: "22:53"
+status: transcrita
+conteudo_id: 68102
+video_id: "55c23dab-4e50-4204-806f-d4d331968657"
+temas: []
+---
+
+# Agno AgentOS – uma alternativa simplificada
+
+[Engenheiro de Agentes de IA](../../00-engenheiro-de-agentes-de-ia.md) › [Criando Agentes com Agno](../as24-criando-agentes-com-agno.md) › [Deploy com Agno](as24-m03-deploy-com-agno.md)
+
+← [Criando endpoints para agentes com FastAPI](../m03-deploy-com-agno/as24-m03-a06-criando-endpoints-para-agentes-com-fastapi.md) · [Frontend para sua API com AgentUI](../m03-deploy-com-agno/as24-m03-a08-frontend-para-sua-api-com-agentui.md) →
+
+Material: <https://drive.google.com/file/d/18eX-ADCvaBhrZh_xRkYTK7jnFxTXP_6-/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Bem-vindos, e nessa aula a gente vai explorar o que é o AgentOS, o que é essa nova ferramenta que o Agno trouxe nas versões a partir da 2.0, que está diferente das anteriores e que, de certa forma, facilita o trabalho para quem está desenvolvendo uma API com o Agno. Então, a gente já viu como construir uma API utilizando o FastAPI, mas agora vamos explorar como o Agno utiliza o FastAPI no AgentOS. Então, na tela inicial a gente já consegue ver que a primeira coisa que eles nos informam aqui é da existência do AgentOS, e eles tentam direcionar aqui para uma parte onde existe um serviço pago, mas a gente não quer esse serviço pago, porque conseguimos utilizar o AgentOS de forma gratuita.
+
+**[01:05]** Esses recursos pagos são algumas diferenciações de construção, de site, de plataforma, algo que leva algumas facilidades em um nível um pouco mais low-code ou quase no-code, mas na versão open source a gente não perde nenhuma funcionalidade. Então, fiquem tranquilos, o Agno ainda fornece todos os recursos de forma gratuita. E vejam que a documentação do Agno é bastante completa, e aí quando a gente rola a página a gente consegue entender qual foi a ideia que eles criaram aqui por trás. Veja que eles botaram como base o AgentOS API, e é isso que a gente está desenvolvendo até agora.
+
+**[01:56]** Veja que eles botaram uma perspectiva aqui em algo visual, essa parte do fundo como sendo o back-end, que é o que a gente estava falando anteriormente, e aqui eles subiram um bloco para ser o front-end. Nós estamos desenvolvendo até então a parte desse bloco de baixo. Nós estamos construindo a nossa API, a parte que eles já indicam, Your Cloud, quer dizer, nós ainda vamos... esse bloco aqui é o nosso local host, mas nós vamos passar isso para a nossa cloud, e o painel de controle seriam algumas configurações, mas isso não é fundamental para que o agente funcione, é um diferencial. Mas de qualquer forma, vejam que eles mesmos, a própria Agno já desenha aqui a estrutura de como o Agno deveria ser pensado e desenvolvido.
+
+**[02:50]** Então vamos ver, vamos seguir aqui na documentação. Vejam que aqui eles falam que o AgentOS nada mais é do que um FastAPI app que pode colocar localmente ou no cloud, ou seja, exatamente o que a gente já viu agora. Já sabemos o que é uma API e já sabemos construir uma API utilizando o FastAPI. Vamos seguir para entender como eles utilizam a FastAPI por trás dos panos. E por que eu digo por trás dos panos? Veja aqui no código de exemplo que eles deram, que não existe menção alguma ao FastAPI. A gente simplesmente chama a classe AgentOS, estancia a classe AgentOS, e chama um server muito parecido como a gente estava fazendo com o uvcorn, bem parecido, e é isso.
+
+**[03:48]** Então não temos o FastAPI aqui mencionado. Por que? Porque está por trás dos panos. Mas vamos tentar utilizar essa lógica aqui naquele agente que utilizamos na última aula para ver se funciona. Vamos ver como utilizando essa lógica do AgentOS o nosso agente da aula anterior vai se comportar. Então, perfeito, a gente precisa dessa linha aqui. Vamos para o nosso código e aqui, antes disso, vamos copiar aqui e vamos tomar esse exemplo como exemplo 2, porque vamos modificá-lo, tá? Vamos tirar essa parte do FastAPI, e isso aqui nós não precisamos.
+
+**[04:38]** Essa parte do FastAPI também não. Agora vamos substituir aqui por AgentOS. Beleza. Vamos importar agora aqui. Veja que ele já completou, então agora precisamos estanciar essa classe. Veja que o cursor, na maioria das vezes, ele acerta as suas sugestões. Vamos aceitar por enquanto. E aí instanciamos os Agents. Vamos ver o que mais a gente precisa. Não temos time.
+
+**[05:27]** Por enquanto é isso. Vamos dar um nome aqui para o nosso agente, que vai ser o name AgentePDF. Pode ser essa sugestão. E aí agora vamos criar um app, AgentOS GetApp, que é exatamente o que está sendo feito aqui. E aí para chamar ele, a gente vai fazer isso. Utilizar o AgentOS que a gente instanciou ali em cima, utilizar o método serve, que é o serve que está do AgentOS.
+
+**[06:12]** Se a gente for olhar aqui no código do Agno, vamos ver o método serve. Provavelmente ele está como serve. Vamos ver o que está acontecendo por trás dos panos. Então veja que ele recebe a união desses dois, que é uma String e um FetchAPI. E aí veja um detalhe que por trás dos panos aqui, o Agno está utilizando o uvcorn.run que, por incrível que pareça, é exatamente o que a gente estava utilizando no nosso último código.
+
+**[07:04]** Ou seja, ele abstrai essa parte do código para nós. Então aqui serve, o app está fazendo a união, então utilizamos aqui o nome do nosso exemplo, o exemplo 2, e o app está sendo passado aqui. Reload gothru, vamos rodar o nosso código agora e ver o que acontece. Vamos abrir o terminal. Exemplo 2, e o exemplo 2 está rodando.
+
+**[07:52]** Agora por padrão ele utiliza a porta 7777, antes estávamos utilizando a porta 8000, mas isso é uma escolha, não é de extrema relevância nós pensarmos nisso. Agora nós vamos manter na porta 7777. E quando acessamos aqui o localhost, veja que ele já definiu para nós uma página home. Antes se nós não definíssemos essa página aqui, que é o próprio barra, ele gerava um not found, porque a gente não criou uma rota para essa página. Então ele automaticamente aqui já criou um retorno aqui dizendo que o nome do nosso agente é agentOS API, a descrição é essa, o id é esse e a versão é a 1.0.
+
+**[08:50]** E aí como fazemos aqui para identificar o nosso Swagger? Barra docs é esse endpoint. E agora veja como está populada o nosso Swagger. Está cheio de endpoints já pré-configurados pelo agentOS. Então olha a quantidade de endpoints aqui que nós podemos utilizar. Aqui estão os esquemas. Tudo já configurado e criado pelo Agno. Então aquele trabalho que a gente teve antes, quando estávamos utilizando a FastAPI de criar a rota, escolher qual era a variável que entraria naquela rota, retornar a resposta em JSON.
+
+**[09:48]** Veja que tudo agora já está pré-configurado. Vamos tentar utilizar o nosso agente. Acabamos deletando a base de dados, que era do exemplo do pdf, vamos trazê-la de volta aqui. Vamos adicionar novamente a nossa base de dados, vamos colocar aqui, próximo a base de conhecimentos. Vamos tirar do modo assíncrono, porque a princípio não precisamos dele. Vamos ver se dá algum erro. Olha, não conseguimos tirar, porque ele ainda está dando um erro de assincronismo.
+
+**[10:47]** Vamos manter. Uma vez mantido, vamos rodar novamente e vamos fazer a pergunta que fizemos da última vez. A gente manteve ele assíncrono, mas ele ainda está dando um warning. Para evitar esse warning, vamos manter da mesma forma que estava no anterior. Para que esse assincronismo seja mantido e não gere esse warning. Vamos importar a biblioteca do async. Então, só para explicar para vocês, talvez eu não tenha deixado claro isso na última aula.
+
+**[11:41]** Funções assíncronas, elas servem para que quando você tem tarefas demoradas, elas rodem aguardando a execução de outras tarefas. Então, enquanto essa tarefa super demorada está rodando, eu vou rodando outras coisas que não dependem dessa tarefa. Porém, o Python não consegue interpretar isso se você não disser para ele quem vai esperar e quem não vai esperar. Então, o fato de eu não colocar e não setar o async.io aqui na função do knowledge. É como se a função que eu setei aqui do async não estivesse funcionando corretamente.
+
+**[12:31]** Porque eu não setei que ela deve rodar como uma função async nessa parte do código. Então, ele exige que ou eu utilize um await ou eu utilize o async.io run para que ele interprete e saiba que o knowledge, a adição de conteúdo aqui, ela deve se comportar de forma assíncrona. E aí que no exemplo 1 vamos utilizá-lo e não de forma assíncrona, porque aqui ele não vai solicitar que seja de forma assíncrona. E vamos subir o nosso agente. Vamos ver a princípio tudo certo. Ele está rodando no localhost 777.
+
+**[13:22]** Exemplo 2. E agora para a nossa base de conhecimento, vamos utilizar a mesma base, o relatório da grandene de 2025, do segundo trimestre. Não vamos utilizar a forma assíncrona e agora vamos rodar o nosso agente para ver como ele está. A princípio aqui no nosso debug está tudo ok. Novamente caímos aqui na página inicial. Vamos para a documentação. Antes de rodar, vamos pedir aqui esses endpoints que não precisam passar nenhuma informação para ver como ele se comporta.
+
+**[14:18]** Aqui esse endpoint está dizendo que se eu acessar esse endpoint ele vai me retornar a lista de todos os agentes. Temos um agente só, então esperamos que retorne apenas um agente. Então veja que temos um agente retornado. Ele atribuiu um ID ao nosso agente, embora não tenhamos atribuído nenhum ID. Mas vamos fazer isso agora para que isso entre na rotina e a gente saiba que é necessário atribuir um ID para os agentes, para que a gente consiga diferenciar depois.
+
+**[15:09]** Então o nome do nosso agente vai ser agente-pdf. Vamos rodar aqui novamente. Executando. O ID agora foi modificado, agente-pdf. O modelo está correto, estamos utilizando OpenAI. Está comentando aqui que estamos utilizando uma tool de busca na base de dados, isso está correto. E aí veja que aqui também ele fala sobre a descrição e a única instrução que a gente deu é Você deve chamar o usuário do senhor, isso está correto. Perfeito, então vamos chamar esse endpoint que é o agents.
+
+**[15:55]** Eu tenho uma variável aqui porque eu preciso mencionar qual é o ID do meu agent. E aí tem um runs que seria executar um agente com uma mensagem e opcional de adicionar mídia. Perfeito, vejam que ele já dá alguns exemplos aqui de mídia porque essa documentação já foi feita, já foi escrita pela própria Agno. E vamos para os testes. Aqui ele solicita um ID do agente dizendo que deve ser uma string. O nosso ID do agente é o agente-pdf. A mensagem, vamos utilizar a mesma mensagem de ontem que era Qual foi o faturamento da Grandeni no segundo tri de 2025?
+
+**[16:52]** Só para a gente manter a mesma mensagem, para a gente ter o mesmo padrão, a mesma ideia de output. Não preciso streamar. Não preciso passar nenhuma session ID. Isso aqui é opcional. Não quero adicionar nenhum arquivo. A questão aqui é, se eu rodar, ele vai dar erro. E aí eu já vou mostrar para vocês como a gente faz para não acontecer esse erro. Veja que de cara já deu erro 422. Conteúdo que não consegue, não processável, não sei a tradução direta para unprocessable.
+
+**[17:46]** Mas a gente precisa que se vocês forem fazer o teste, vocês devem fazer o seguinte. Vocês devem clicar no menos e desmarcar essa parte de mandar o valor vazio. Uma vez vocês fizerem isso, vocês vão ver que o código vai rodar normalmente. Então está aqui. Ele é parecido com o output que a gente teve da última vez. Mas veja que ele não é igual, porque aqui ele já começa guspindo qual é o run ID e o agent ID.
+
+**[18:37]** Que ontem para nós já começava lá no messages, lembra? Começava diferente o nosso arquivo. Ele aqui me parece que está incrementando chave valor novos. O que não é um problema. É só para a gente saber que isso aqui é novo perante o uso da FastAPI que a gente fez uma rota direta. Ele fornece as métricas e a duração, quantidade de tokens de input. Isso já parece um resumo de todo o conteúdo retornado no JSON direto do FastAPI. Aqui já está a resposta. Senhor, no segundo trimestre de 2025 a Grandene registrou uma receita líquida 555,3 está correto.
+
+**[19:29]** Beleza, e aí o que acontece? Veja que ele já deu aqui uma URL de request. O que vocês acham que aconteceria se eu simplesmente colocasse esse link no navegador? Lembra que o navegador faz requisições para nós e ele gera aqui um link. Pausa o vídeo e pensa. Vocês acham que teríamos como retorno a mensagem ou teríamos algum erro? O que é um método não permitido? Porque o navegador só faz requisições do tipo GET, e a requisição que acabamos de fazer é do tipo POST. Então, é necessário modificar o tipo de requisição.
+
+**[20:16]** Só para relembrarmos das aulas de API que tivemos, veja que ele dá como método não permitido. Por que? Para esse endpoint aqui, nós definimos, nós não, mas a Agno definiu, que a forma de solicitar esse serviço seria através do método POST, e não do GET. Por isso que não deu, não funcionou quando a gente simplesmente coloca aqui no navegador. E aí vejam, pessoal, que temos aqui uma gama enorme de possibilidades de capturar as informações que o nosso agente fornece através de endpoints do AgentOS da Agno.
+
+**[21:08]** Se a gente quiser listar os nossos workflows, se a gente quiser listar os nossos teams, se a gente quiser fazer uma chamada para os teams, se a gente quiser consultar os arquivos da nossa base de dados. Então, todas essas informações que anteriormente a gente via no terminal somente, e se a gente quisesse visualizar, por exemplo, um arquivo que a gente não conseguia visualizar, nós temos a possibilidade agora, através de uma API, de tornar essa informação visível. A gente consegue jogar numa tela, numa interface visual, as informações que só eram possíveis no terminal. Então, a gente consegue explorar outras funcionalidades que o Agno disponibiliza. Por exemplo, vamos olhar aqui uma lista de sessões.
+
+**[21:56]** A gente já está conversando com ele desde ontem, então, a princípio, a nossa session deve ter mais de uma. Se a gente fizer a pesquisa aqui, veja que ele está listando todas as sessions que a gente fez. Ou seja, cada chat que a gente abriu com ele, ele guardou. A session ID, claro, porque essa session ID aqui é porque nós fizemos a chamada e estava escrito string na session ID, a gente não chegou a apagar. Mas vejam que eles geram aqui uma session ID e as perguntas que a gente fez para o agente estão aqui, como a session name. Então, todas as sessions desde ontem estão gravadas aqui e salvas.
+
+**[22:48]** E aí, podemos consultar cada item desses, inclusive individualmente, fazendo essas solicitações. Na prática aqui, vamos pegar um exemplo. Se eu quiser recuperar essa session ID aqui, eu vou simplesmente em session ID get session ID, vou colocar o ID aqui da session, vou executar e veja que ele recuperou a conversa. Da mesma forma, eu posso deletar essa session. Eu quero que essa session não exista mais. Lembra que a gente fez aquele exercício da conta bancária, onde eu faço incrementos, eu faço depósitos e faço saque? Veja que essa session retornou porque ela existe e está salva na memória. Ela persistiu desde ontem.
+
+**[23:48]** Agora, se eu vier aqui e executar deletando a minha session, se eu chegar aqui e solicitar pela mesma session ID, essa session ID não foi encontrada porque eu deletei ela da minha base de dados. Aqueles exemplos que a gente fez nas aulas de FastAPI, de introdução, eles estão servindo aqui de uma forma um pouco mais robusta, óbvio, a gente deletou da base utilizando o método post, mas a gente pode utilizar esse método delete e foi esse método que a Agna utilizou para criar itens na nossa base de dados e deletar. Conseguimos fazer tudo isso apenas acessando endpoints e enviando requests para a nossa API. Então, nessa aula vimos o AgentOS, entendemos que a estrutura da FastAPI está enraizada no código, eles utilizam a FastAPI para a construção do AgentOS e toda essa abstração possibilita que a gente não tenha necessidade de perder tempo aqui construindo diversos endpoints e criando variáveis, sendo que já está disponível no AgentOS, mas fica a carga, a escolha de vocês, identificar qual atende melhor a situação que vocês vão fazer a aplicação do agente que vocês estão criando.
+
+**[25:28]** Não existe um certo nem um errado, vocês podem criar as rotas como nós estávamos fazendo pela FastAPI mas vocês também podem utilizar o AgentOS. Então, na próxima aula nós vamos dar uma identidade visual para o nosso agente, vamos fazer com que a nossa API seja consumida por uma interface visual. Então, aguardo vocês na próxima aula.
+
+---
+
+← [Criando endpoints para agentes com FastAPI](../m03-deploy-com-agno/as24-m03-a06-criando-endpoints-para-agentes-com-fastapi.md) · [Frontend para sua API com AgentUI](../m03-deploy-com-agno/as24-m03-a08-frontend-para-sua-api-com-agentui.md) →

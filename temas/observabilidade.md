@@ -151,3 +151,7 @@ Mais 25 aulas: use a busca.
 - [Trabalhando com dados](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a08-trabalhando-com-dados.md) — Observabilidade, 06:37, 5 menções
 
 Mais 49 aulas: use a busca.
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

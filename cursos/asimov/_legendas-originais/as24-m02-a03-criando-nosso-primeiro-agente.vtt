@@ -1,0 +1,886 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.760
+Ok, na última aula vocês aprenderam a chamar um modelo de linguagem dentro do Agno,
+
+2
+00:00:04.760 --> 00:00:07.260
+mas não é assim que a gente vai trabalhar normalmente.
+
+3
+00:00:07.260 --> 00:00:15.600
+A gente vai fazer uso desta classe aqui, que está em algum lugar, aqui, Agents.
+
+4
+00:00:15.600 --> 00:00:22.240
+Essa é a classe base do Agno, que eu acho que vai aparecer em 99% dos projetos de vocês,
+
+5
+00:00:22.240 --> 00:00:26.240
+que o Agno já deixa toda aquela lógica que eu comentei anteriormente sobre
+
+6
+00:00:26.240 --> 00:00:28.680
+como é que eu faço para executar as funções aqui dentro,
+
+7
+00:00:28.680 --> 00:00:31.320
+como é que eu faço para passar prontos para dentro de um modelo de linguagem,
+
+8
+00:00:31.320 --> 00:00:34.720
+as coisas acontecerem sem que eu tenha que estar programando tudo isso na mão,
+
+9
+00:00:34.720 --> 00:00:36.279
+que daria muito trabalho.
+
+10
+00:00:36.279 --> 00:00:39.360
+Essa classe abstrai muita coisa para a gente.
+
+11
+00:00:39.360 --> 00:00:43.880
+Então, nessa aula aqui, a gente já vai construir um agente aqui.
+
+12
+00:00:43.880 --> 00:00:48.919
+O primeiro deles vai ser um dos mais fáceis aqui, que eu vou chamar de Researcher.
+
+13
+00:00:48.919 --> 00:00:54.119
+Caso vocês já tenham ouvido falar, a OpenAI vende o acesso ao Deep Researcher dela
+
+14
+00:00:54.119 --> 00:00:57.160
+através do Plano Plus, se não me engano, de 200 dólares por mês,
+
+15
+00:00:57.160 --> 00:01:00.240
+que seria um agente capaz de fazer pesquisas profundas na internet
+
+16
+00:01:00.240 --> 00:01:03.560
+para você sintetizar um grande relatório.
+
+17
+00:01:03.560 --> 00:01:06.720
+E o mais curioso é que a gente consegue fazer isso aqui dentro do Agno
+
+18
+00:01:06.720 --> 00:01:08.519
+com pouquíssimas linhas de código.
+
+19
+00:01:08.519 --> 00:01:13.360
+Então, eu vou mostrar como e um projetinho que vocês nem precisariam mais estar pagando caro
+
+20
+00:01:13.360 --> 00:01:17.360
+caso vocês paguem para a OpenAI para ter acesso a isso.
+
+21
+00:01:17.360 --> 00:01:18.480
+Como que a gente faz isso?
+
+22
+00:01:18.480 --> 00:01:24.680
+Então, eu vou iniciar aqui importando do fromagno.agent, import agent,
+
+23
+00:01:24.680 --> 00:01:29.160
+que é essa aqui a classe que eu comentei que a gente vai fazer uso.
+
+24
+00:01:29.160 --> 00:01:35.720
+E eu preciso passar para o nosso agente uma ferramenta para que ele consiga consultar a internet.
+
+25
+00:01:35.720 --> 00:01:39.879
+Então, o Agno, além da classe Agents, tem um outro módulo aqui super interessante,
+
+26
+00:01:39.879 --> 00:01:44.959
+que é o Tools, que ele nos dá, se vocês virem aqui embaixo em Toolkits,
+
+27
+00:01:44.959 --> 00:01:48.720
+ele nos dá uma série de ferramentas já pré-desenvolvidas
+
+28
+00:01:48.720 --> 00:01:52.839
+que eu poderia simplesmente encaixar no meu modelo e ele já entende automaticamente
+
+29
+00:01:52.839 --> 00:01:56.000
+como utilizar aquilo e quando utilizar aquilo.
+
+30
+00:01:56.000 --> 00:01:58.120
+Então, eu vou começar com o Tavli.
+
+31
+00:01:58.120 --> 00:01:59.599
+O que é o Tavli?
+
+32
+00:01:59.599 --> 00:02:02.839
+Tavli é uma empresa, se eu não me engano, um software,
+
+33
+00:02:02.839 --> 00:02:07.480
+que é especializado em desenvolver uma tool, uma API,
+
+34
+00:02:07.480 --> 00:02:10.520
+para conectar nosso modelo de linguagem na web.
+
+35
+00:02:10.520 --> 00:02:11.679
+É isso que a gente quer fazer,
+
+36
+00:02:11.679 --> 00:02:15.679
+que é dar uma ferramenta para que o nosso modelo possa pesquisar por informações em tempo real,
+
+37
+00:02:15.679 --> 00:02:18.880
+porque, como você sabe, os modelos de linguagem são travados no tempo,
+
+38
+00:02:18.880 --> 00:02:21.880
+o conhecimento deles vai até uma data específica.
+
+39
+00:02:21.880 --> 00:02:25.800
+E, através disso aqui, a gente consegue ampliar isso e permitir que ele navegue na web
+
+40
+00:02:25.800 --> 00:02:27.119
+e busque informações em tempo real.
+
+41
+00:02:27.119 --> 00:02:29.600
+Mas, é claro, essa ferramenta aqui é paga.
+
+42
+00:02:29.600 --> 00:02:32.360
+E tem uma coisa que eu preciso comentar com vocês,
+
+43
+00:02:32.360 --> 00:02:37.479
+a imensa maioria das aplicações, os modelos de linguagem que vocês venham utilizar
+
+44
+00:02:37.479 --> 00:02:39.880
+para construir agentes aqui, eles são pagos.
+
+45
+00:02:39.880 --> 00:02:43.800
+Os ruins, em geral, são baratos, em geral, são gratuitos até.
+
+46
+00:02:43.800 --> 00:02:46.160
+Os melhores, eles vão ser pagos.
+
+47
+00:02:46.160 --> 00:02:51.000
+A vantagem é que dá para fazer muita coisa ou pagando pouco,
+
+48
+00:02:51.000 --> 00:02:53.399
+ou usando o plano gratuito dele aqui,
+
+49
+00:02:53.399 --> 00:02:56.759
+e só começar a pagar à medida que o teu projeto começar a crescer,
+
+50
+00:02:56.759 --> 00:02:58.240
+que é o caso do Tavli.
+
+51
+00:02:58.240 --> 00:03:02.320
+Então, ele dá aqui para a gente a possibilidade de não pagar nada no plano gratuito,
+
+52
+00:03:02.320 --> 00:03:04.559
+fazendo até mil pesquisas.
+
+53
+00:03:04.559 --> 00:03:07.839
+Então, cadastrem-se aqui no Tavli, façam, criem uma conta aqui.
+
+54
+00:03:07.839 --> 00:03:10.639
+Eu já tenho uma conta criada, vou logar nela.
+
+55
+00:03:10.639 --> 00:03:15.639
+Da mesma forma como lá no Grok, eu também estou no plano gratuito aqui no Researcher,
+
+56
+00:03:15.639 --> 00:03:19.399
+vocês vão criar uma API Key aqui, copiar essa API Key,
+
+57
+00:03:19.399 --> 00:03:21.600
+vir no .inv de vocês,
+
+58
+00:03:21.600 --> 00:03:25.240
+vocês vão colocar Tavli underline API underline Key
+
+59
+00:03:25.240 --> 00:03:28.440
+e colar aqui a chave de acesso de vocês.
+
+60
+00:03:28.440 --> 00:03:32.119
+Então, por enquanto, já temos duas, já temos o da Grok e já temos o do Tavli.
+
+61
+00:03:32.119 --> 00:03:34.880
+Agora, a gente vai importar o Tavli do Agno.
+
+62
+00:03:34.880 --> 00:03:38.520
+Para isso, a gente vai digitar from agno.tools,
+
+63
+00:03:38.520 --> 00:03:41.119
+que é o módulo de ferramentas.
+
+64
+00:03:41.119 --> 00:03:45.600
+Então, esse ponto que vem depois aqui, ele vai sempre bater
+
+65
+00:03:45.600 --> 00:03:48.440
+com esse nível aqui da documentação.
+
+66
+00:03:48.440 --> 00:03:53.320
+Então, ele tem o Agents, ele tem o Teams, ele tem o Models, ele tem o Tools.
+
+67
+00:03:53.320 --> 00:03:56.360
+.tavli import TavliTools,
+
+68
+00:03:56.360 --> 00:03:58.639
+que é o mesmo que está escrito aqui,
+
+69
+00:03:58.639 --> 00:04:03.160
+se vocês entrarem em Tools e procurarem por Tavli, que está aqui.
+
+70
+00:04:03.160 --> 00:04:05.160
+Então, eu vou colocar o TavliTools aqui.
+
+71
+00:04:07.720 --> 00:04:09.479
+E agora, eu vou criar um agente.
+
+72
+00:04:09.479 --> 00:04:11.479
+Como é que a gente cria um agente?
+
+73
+00:04:12.559 --> 00:04:15.880
+Agent vai ser igual, eu vou instanciar a classe Agent.
+
+74
+00:04:17.760 --> 00:04:20.359
+O Agent tem muitas coisas.
+
+75
+00:04:22.000 --> 00:04:25.519
+Eu vou explorando elas ao longo do curso com vocês.
+
+76
+00:04:25.519 --> 00:04:27.920
+E eu vou passar para ele uma lista das ferramentas
+
+77
+00:04:27.920 --> 00:04:29.600
+que esse modelo vai ter à disposição.
+
+78
+00:04:29.600 --> 00:04:32.359
+Então, por hora, ele vai só utilizar o TavliTools.
+
+79
+00:04:32.359 --> 00:04:35.200
+E aqui, vocês precisam instanciar ela.
+
+80
+00:04:35.880 --> 00:04:38.760
+Então, abrir e fechar parênteses e o modelo automaticamente vai entender.
+
+81
+00:04:38.760 --> 00:04:41.839
+E é isso, galera. A gente acabou de criar um agente que não tem muita instrução,
+
+82
+00:04:41.839 --> 00:04:44.920
+não sabe muito bem como se comportar, porém, ele tem acesso ao web.
+
+83
+00:04:44.920 --> 00:04:46.480
+Como é que a gente roda ele?
+
+84
+00:04:46.480 --> 00:04:51.200
+A forma mais básica de rodar coisas no Agno é através do Print Response.
+
+85
+00:04:51.200 --> 00:04:53.880
+Então, a gente chama o modelo de linguagem que está aqui
+
+86
+00:04:53.880 --> 00:04:55.519
+através desse Print Response.
+
+87
+00:04:55.519 --> 00:04:57.359
+Então, vamos colocar uma pesquisa qualquer.
+
+88
+00:04:57.359 --> 00:05:01.880
+Então, eu poderia colocar aqui, use suas ferramentas para pesquisar
+
+89
+00:05:01.920 --> 00:05:05.079
+temperatura de hoje em Porto Alegre.
+
+90
+00:05:05.079 --> 00:05:07.119
+Essa vai ser a chamada de função que eu vou dar para ele.
+
+91
+00:05:07.119 --> 00:05:10.119
+Tem mais um detalhe, a gente precisa passar para esse agente aqui
+
+92
+00:05:10.119 --> 00:05:13.920
+qual o modelo de linguagem que ele vai utilizar para dentro do agente.
+
+93
+00:05:13.920 --> 00:05:19.480
+Por padrão, se eu não me engano, ele utiliza os da OpenAI, ele utiliza o GPT.
+
+94
+00:05:19.480 --> 00:05:22.000
+Só que nós não criamos chaves de acesso para o GPT ainda.
+
+95
+00:05:22.000 --> 00:05:25.600
+Então, eu preciso dizer para ele que eu quero utilizar o da Grok.
+
+96
+00:05:25.600 --> 00:05:28.559
+E no futuro, a gente troca para um da OpenAI
+
+97
+00:05:28.559 --> 00:05:31.279
+quando vocês já criarem a chave de acesso lá.
+
+98
+00:05:31.279 --> 00:05:34.040
+Então, vamos colocar aqui Grok e eu vou colocar aqui o modelo.
+
+99
+00:05:34.040 --> 00:05:39.760
+Também vai ser o Grok Llama 3.3 de 70 bilhões.
+
+100
+00:05:39.760 --> 00:05:42.079
+Vamos colocar uma vírgula agora e pronto.
+
+101
+00:05:42.079 --> 00:05:44.119
+Já fiz o meu modelo, já está criado.
+
+102
+00:05:44.119 --> 00:05:45.440
+Vamos executar isso.
+
+103
+00:05:45.440 --> 00:05:46.720
+Como é que a gente roda?
+
+104
+00:05:46.720 --> 00:05:51.160
+Abram aqui o terminal, a gente vai digitar uv run.
+
+105
+00:05:51.160 --> 00:05:53.880
+E esse run aqui é importante, porque daí ele vai garantir
+
+106
+00:05:53.880 --> 00:05:56.640
+que ele está utilizando esse ambiente virtual daqui
+
+107
+00:05:56.640 --> 00:05:59.559
+com as bibliotecas, as instalações que a gente fez.
+
+108
+00:05:59.559 --> 00:06:03.079
+Isso aqui seria equivalente a um Python e o nome do arquivo.
+
+109
+00:06:03.079 --> 00:06:05.760
+E eu vou passar run 1.1 researcher.
+
+110
+00:06:05.760 --> 00:06:06.679
+O que ele vai fazer?
+
+111
+00:06:06.679 --> 00:06:08.519
+Ele vai criar esse agente aqui,
+
+112
+00:06:08.519 --> 00:06:11.720
+dar uma ferramenta para ele e executar essa linha de código.
+
+113
+00:06:11.720 --> 00:06:14.920
+Eu vou dar um zoom out aqui para vocês poderem ver a resposta
+
+114
+00:06:14.920 --> 00:06:16.799
+e vou executar.
+
+115
+00:06:16.799 --> 00:06:18.279
+Então, aqui ele deu um errinho já.
+
+116
+00:06:18.279 --> 00:06:20.200
+Faltou instalar o Tavli Python.
+
+117
+00:06:20.200 --> 00:06:26.200
+Então, de novo, uv add Tavli Python.
+
+118
+00:06:26.200 --> 00:06:30.720
+Isso aqui vai acontecer várias vezes ao longo do curso.
+
+119
+00:06:30.720 --> 00:06:41.799
+Então, de novo, uv run researcher.
+
+120
+00:06:41.799 --> 00:06:42.679
+Então, ele começou.
+
+121
+00:06:42.679 --> 00:06:45.880
+Reparem que bonitinho o Agno nos dá aqui um terminal bem básico
+
+122
+00:06:45.880 --> 00:06:47.720
+dizendo a mensagem que eu passei para ele.
+
+123
+00:06:47.720 --> 00:06:51.359
+Use suas ferramentas para pesquisar a temperatura de hoje em Porto Alegre.
+
+124
+00:06:51.359 --> 00:06:52.640
+Ele está pensando.
+
+125
+00:06:52.640 --> 00:06:55.559
+Ele chamou a função de web search com max results
+
+126
+00:06:55.559 --> 00:06:58.079
+perguntando temperatura em Porto Alegre hoje.
+
+127
+00:06:58.079 --> 00:07:01.959
+E a temperatura em Porto Alegre hoje é de 61 Fahrenheit com chuvas passageiras.
+
+128
+00:07:01.959 --> 00:07:03.760
+Realmente está chovendo aqui.
+
+129
+00:07:03.760 --> 00:07:06.200
+A previsão de tempo permanece amendo com variações leves.
+
+130
+00:07:06.200 --> 00:07:07.119
+Então, acertou.
+
+131
+00:07:07.119 --> 00:07:09.239
+O problema é só esse Fahrenheit aqui que poderia ser Celsius.
+
+132
+00:07:09.239 --> 00:07:12.119
+Mas ele fez a chamada de função deles.
+
+133
+00:07:12.119 --> 00:07:14.440
+Se vocês quisessem ver um pouco mais o detalhe,
+
+134
+00:07:14.440 --> 00:07:17.720
+a gente poderia colocar um debug mode aqui igual a true.
+
+135
+00:07:17.720 --> 00:07:19.320
+Ele vai abrir um pouco mais de informações
+
+136
+00:07:19.320 --> 00:07:22.320
+e mostrar o que está acontecendo por debaixo dos panos.
+
+137
+00:07:22.320 --> 00:07:26.440
+Isso aqui é bem bom para entendendo de fato como é que está o andamento.
+
+138
+00:07:26.440 --> 00:07:28.399
+Então, reparem. Ele criou uma nova sessão aqui
+
+139
+00:07:28.399 --> 00:07:30.359
+processando as ferramentas do modelo.
+
+140
+00:07:30.359 --> 00:07:33.799
+Adicionou a ferramenta ao modelo e agora ele começou a rodar.
+
+141
+00:07:33.799 --> 00:07:37.239
+Então, grok response start, modelo tal.
+
+142
+00:07:37.239 --> 00:07:39.559
+O que eu passei para ele? User passou isso.
+
+143
+00:07:39.559 --> 00:07:42.239
+Ele chamou essa função. Ele fez uma chamada de função.
+
+144
+00:07:42.239 --> 00:07:44.839
+Isso aqui é o que o Tevely devolveu para ele.
+
+145
+00:07:44.839 --> 00:07:46.920
+Então, o Tevely fez a busca na internet,
+
+146
+00:07:46.920 --> 00:07:50.160
+fez um pré-processamento, devolveu isso aqui para ele.
+
+147
+00:07:50.160 --> 00:07:53.959
+18 graus. Não sei se está 18 graus hoje. Estou com frio.
+
+148
+00:07:53.959 --> 00:07:56.160
+Não, está 18 graus mesmo. Quem diria?
+
+149
+00:07:56.160 --> 00:07:58.760
+A previsão de hoje no dia 20 do 6.
+
+150
+00:07:58.760 --> 00:07:59.799
+E ele devolveu.
+
+151
+00:07:59.799 --> 00:08:02.279
+E agora, isso aqui voltou para o modelo
+
+152
+00:08:02.279 --> 00:08:05.079
+e ele conseguiu nos devolver uma resposta agora de 18 graus.
+
+153
+00:08:05.079 --> 00:08:09.000
+Acho que antes ele fez uma query que dava de 61 Fahrenheit.
+
+154
+00:08:09.000 --> 00:08:11.239
+Então, é isso. Assim que a gente constrói um modelo,
+
+155
+00:08:11.239 --> 00:08:14.000
+um agente, na verdade, instanciando ele aqui.
+
+156
+00:08:14.000 --> 00:08:17.440
+Reparem que a gente tem, na verdade, muitas e muitas possibilidades.
+
+157
+00:08:17.440 --> 00:08:19.239
+Eu vou até mostrar um exemplo aqui.
+
+158
+00:08:19.279 --> 00:08:21.839
+Mas a gente vai passar com isso aqui com calma,
+
+159
+00:08:21.839 --> 00:08:24.040
+porque eu poderia passar um modelo,
+
+160
+00:08:24.040 --> 00:08:26.640
+uma lista de ferramentas, uma descrição,
+
+161
+00:08:26.640 --> 00:08:29.279
+instruções de como ele deveria se comportar,
+
+162
+00:08:29.279 --> 00:08:30.760
+um resultado esperado.
+
+163
+00:08:30.760 --> 00:08:32.599
+Tudo isso aqui eu estou montando o prompt.
+
+164
+00:08:32.599 --> 00:08:35.679
+Mostrar as chamadas de função, adicionar dateTime.
+
+165
+00:08:35.679 --> 00:08:40.359
+Tem, assim, muita, muita possibilidade dentro do nosso agent.
+
+166
+00:08:40.359 --> 00:08:41.960
+Mas aqui a gente já começou com três.
+
+167
+00:08:41.960 --> 00:08:43.880
+Model, Tools e DebugMode.
+
+168
+00:08:43.880 --> 00:08:48.000
+E aqui o printResponse é para executar isso aqui uma única vez e finalizar.
+
+169
+00:08:48.039 --> 00:08:49.679
+Depois eu ainda vou mostrar como é que a gente faz
+
+170
+00:08:49.679 --> 00:08:51.359
+para poder ir conversando com esse modelo,
+
+171
+00:08:51.359 --> 00:08:53.159
+desenvolvendo e aprimorando ele.
+
+172
+00:08:53.159 --> 00:08:54.919
+Mas esse já é um uso básico.
+
+173
+00:08:54.919 --> 00:08:55.840
+Próximo projeto.
+
+174
+00:08:55.840 --> 00:09:00.520
+Vou criar com vocês agora um pesquisador do mercado financeiro,
+
+175
+00:09:00.520 --> 00:09:02.039
+um analista do mercado financeiro.
+
+176
+00:09:02.039 --> 00:09:04.239
+Então, vou botar aqui analista.py.
+
+177
+00:09:04.760 --> 00:09:06.440
+O que esse cara vai ter acesso?
+
+178
+00:09:06.440 --> 00:09:09.039
+Vou vir aqui na documentação do Agno.
+
+179
+00:09:09.039 --> 00:09:12.280
+Vamos entrar em Overview, aliás, em Toolkits.
+
+180
+00:09:13.559 --> 00:09:16.320
+E eu vou pegar o Yahoo Search.
+
+181
+00:09:16.320 --> 00:09:17.440
+Onde é que está o Yahoo Search?
+
+182
+00:09:17.440 --> 00:09:18.280
+Yahoo Finance.
+
+183
+00:09:18.280 --> 00:09:21.880
+Então, ele permite buscar informações do próprio Yahoo.
+
+184
+00:09:21.880 --> 00:09:25.239
+O Yahoo tem uma área de pesquisa sobre o mercado financeiro.
+
+185
+00:09:25.239 --> 00:09:27.159
+E eu vou dar essa ferramenta para o meu modelo.
+
+186
+00:09:27.159 --> 00:09:28.280
+Como que eu faço isso?
+
+187
+00:09:28.280 --> 00:09:32.000
+Eu vou copiar este mesmo modelo que a gente acabou de desenvolver aqui.
+
+188
+00:09:33.640 --> 00:09:37.400
+Só que em vez de utilizar o Tavli, eu vou utilizar o Yahoo Search.
+
+189
+00:09:37.400 --> 00:09:41.400
+Então, eu venho aqui em fromagno.tools.yahoofinance.
+
+190
+00:09:41.400 --> 00:09:44.359
+Eu vou instanciar o Yahoo Finance Tools.
+
+191
+00:09:44.479 --> 00:09:46.640
+Então, essa é a ferramentinha que ele vai ter acesso.
+
+192
+00:09:46.640 --> 00:09:50.799
+E eu vou vir aqui embaixo e vou trocar esta pergunta aqui por outra coisa.
+
+193
+00:09:50.799 --> 00:09:53.479
+Então, vamos dizer assim, cara, qual a cotação da Apple atual?
+
+194
+00:09:53.479 --> 00:09:55.960
+Ver se ele consegue saber a cotação da Apple.
+
+195
+00:09:55.960 --> 00:09:59.479
+E eu venho aqui, uvrun 1.2, analista.
+
+196
+00:10:00.000 --> 00:10:05.640
+Ele deu um errinho aqui. O que faltou? Tinha faltado salvar.
+
+197
+00:10:05.640 --> 00:10:11.680
+Agora ele deu um erro, faltando o Yahoo Finance. Então, Yahoo Finance.
+
+198
+00:10:11.680 --> 00:10:19.760
+Instalou, clica, executa de novo. Vamos ver o que ele consegue fazer.
+
+199
+00:10:19.760 --> 00:10:25.600
+Então, eu espero que ele use a ferramenta dele. Vamos ver se isso aqui vai acontecer.
+
+200
+00:10:25.600 --> 00:10:29.799
+Vamos lá. Qual que é a cotação?
+
+201
+00:10:29.920 --> 00:10:34.959
+Cotação da Apple e ele me voltou 198 dólares, chamando essa função do Yahoo Finance.
+
+202
+00:10:34.959 --> 00:10:40.560
+Então, vocês reparem que, olha que interessante, o modelo aqui, só dessa primeira vez aqui,
+
+203
+00:10:40.560 --> 00:10:46.919
+ele já conseguiu executando isso, executar essa resposta aqui, executar essa pergunta para o modelo
+
+204
+00:10:46.919 --> 00:10:50.400
+e entender quando usar cada função e juntar isso aqui em uma resposta final.
+
+205
+00:10:50.400 --> 00:10:53.160
+Mas a gente poderia melhorar um pouquinho esse modelo agora.
+
+206
+00:10:53.160 --> 00:10:58.040
+Então, eu poderia junto no modelo passar algumas instruções que isso aqui vai ser adicionado
+
+207
+00:10:58.040 --> 00:11:01.720
+ao primeiro prompt dele, ao System Prompts, como por exemplo,
+
+208
+00:11:01.720 --> 00:11:05.559
+use tabelas para mostrar a informação final, não inclua nenhum outro texto.
+
+209
+00:11:05.559 --> 00:11:08.559
+Então, isso aqui seria uma informação que sempre iria dentro do nosso modelo
+
+210
+00:11:08.559 --> 00:11:11.919
+e ele automaticamente levaria isso aqui em consideração.
+
+211
+00:11:11.919 --> 00:11:16.839
+E outra, eu poderia vir aqui e também passar para essa função aqui, o Print Response,
+
+212
+00:11:16.839 --> 00:11:20.400
+um String igual a True. O que é o String igual a True?
+
+213
+00:11:20.400 --> 00:11:25.160
+Ele vai, em vez de esperar o modelo gerar toda a resposta e nos dar aquela resposta gigante,
+
+214
+00:11:25.160 --> 00:11:28.800
+ele vai se comportar parecido com o Chat de APT, mandando trechinhos por trechinhos.
+
+215
+00:11:28.800 --> 00:11:32.760
+Então, eu poderia chamar essa função aqui, ele chamou.
+
+216
+00:11:32.760 --> 00:11:39.519
+No caso, como o Grok é muito rápido, ele fez o String aqui, mas não pareceu que fez o String,
+
+217
+00:11:39.519 --> 00:11:41.519
+porque ele fez uma resposta muito, muito rápida.
+
+218
+00:11:41.519 --> 00:11:44.559
+Mas reparem que ele conseguiu entender a informação aqui de usar tabelas
+
+219
+00:11:44.559 --> 00:11:47.760
+e me devolveu o preço da Apple com essa informação.
+
+220
+00:11:47.760 --> 00:11:51.959
+Então, é isso. Esse aqui é um uso básico de como construir agentes.
+
+221
+00:11:51.959 --> 00:11:57.120
+Nas próximas aulas, a gente vai começar a dar funcionalidades e poderes cada vez maiores para esse agente.
+

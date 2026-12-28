@@ -85,3 +85,30 @@ Nenhuma aula com foco neste tema.
 ## Full Cycle 3.0 — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 19 aulas
+
+**Comece por estas:**
+
+- [Skills externas e separação prompt × código](../cursos/asimov/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a04-skills-externas-e-separacao-prompt-codigo.md) — Agente de Curadoria de Noticias (projeto), 13:50, 78 menções
+- [Skills e Cron: ensinando o Hermes a agir](../cursos/asimov/as07-hermes-agent/m01-modulo-1/as07-m01-a05-skills-e-cron-ensinando-o-hermes-a-agir.md) — Hermes Agent, 14:20, 81 menções
+- [Criando nossa primeira skill](../cursos/asimov/as02-seus-3-primeiros-agentes-em-30-minutos/m01-curso-completo/as02-m01-a06-criando-nossa-primeira-skill.md) — Seus 3 Primeiros Agentes em 30 Minutos, 10:36, 47 menções
+- [Skills, MCPs e nosso primeiro agente](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a11-skills-mcps-e-nosso-primeiro-agente.md) — Fundamentos da IA Generativa, 14:20, 30 menções
+- [Planejando o app com a skill Grill-me](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a07-planejando-o-app-com-a-skill-grill-me.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 15:17, 19 menções
+- [Finalização: boas práticas](../cursos/asimov/as07-hermes-agent/m01-modulo-1/as07-m01-a07-finalizacao-boas-praticas.md) — Hermes Agent, 07:31, 19 menções
+- [Entendendo a estrutura do Hermes Agent](../cursos/asimov/as07-hermes-agent/m01-modulo-1/as07-m01-a02-entendendo-a-estrutura-do-hermes-agent.md) — Hermes Agent, 11:06, 21 menções
+- [Como customizar o seu agente](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a08-como-customizar-o-seu-agente.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 03:33, 8 menções
+
+**Também falam do tema:**
+
+- [O processo de construção que eu utilizei](../cursos/asimov/as17-langclean-um-agente-de-limpeza-do-computador/m01-projeto-completo/as17-m01-a02-o-processo-de-construcao-que-eu-utilizei.md) — Langclean - Um agente de limpeza do computador (projeto), 09:43, 14 menções
+- [Introdução](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a01-introducao.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 04:16, 5 menções
+- [Configurando o NeoStitch](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a03-configurando-o-neostitch.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 07:34, 8 menções
+- [Abrindo meu Setup Pessoal de Agentes no Claude](../cursos/asimov/as03-abrindo-meu-setup-pessoal-de-agentes-no/m01-curso-completo/as03-m01-a02-abrindo-meu-setup-pessoal-de-agentes-no-claude.md) — Abrindo meu Setup Pessoal de Agentes no Claude, 34:15, 33 menções
+- [Pipeline multiagente sequencial](../cursos/asimov/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a05-pipeline-multiagente-sequencial.md) — Agente de Curadoria de Noticias (projeto), 10:11, 8 menções
+- [Visão do projeto](../cursos/asimov/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a02-visao-do-projeto.md) — Agente de Curadoria de Noticias (projeto), 07:37, 6 menções
+- [Criando uma interface de alto nível do zero](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a05-criando-uma-interface-de-alto-nivel-do-zero.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 18:01, 16 menções
+- [MCPs: conectando o Hermes ao mundo](../cursos/asimov/as07-hermes-agent/m01-modulo-1/as07-m01-a06-mcps-conectando-o-hermes-ao-mundo.md) — Hermes Agent, 30:58, 17 menções
+- [Dando vida ao nosso Jarvis](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a06-dando-vida-ao-nosso-jarvis.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 07:21, 5 menções
+- [Criando mocks da tela](../cursos/asimov/as17-langclean-um-agente-de-limpeza-do-computador/m01-projeto-completo/as17-m01-a03-criando-mocks-da-tela.md) — Langclean - Um agente de limpeza do computador (projeto), 15:51, 10 menções
+- [Monolito com prompt embutido](../cursos/asimov/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a03-monolito-com-prompt-embutido.md) — Agente de Curadoria de Noticias (projeto), 09:42, 5 menções

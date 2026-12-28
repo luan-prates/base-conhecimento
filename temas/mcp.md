@@ -115,3 +115,11 @@ Mais 60 aulas: use a busca.
 ## Full Cycle 3.0 — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 3 aulas
+
+**Comece por estas:**
+
+- [Finalização: boas práticas](../cursos/asimov/as07-hermes-agent/m01-modulo-1/as07-m01-a07-finalizacao-boas-praticas.md) — Hermes Agent, 07:31, 11 menções
+- [MCPs: conectando o Hermes ao mundo](../cursos/asimov/as07-hermes-agent/m01-modulo-1/as07-m01-a06-mcps-conectando-o-hermes-ao-mundo.md) — Hermes Agent, 30:58, 35 menções
+- [Skills, MCPs e nosso primeiro agente](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a11-skills-mcps-e-nosso-primeiro-agente.md) — Fundamentos da IA Generativa, 14:20, 8 menções
