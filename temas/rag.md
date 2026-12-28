@@ -24,7 +24,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [PADRÕES DE DESIGN AI-ESPECÍFICOS (PT-5)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m04/d08-m04-a05-padroes-de-design-ai-especificos-pt-5.md) — Arquitetura de Sistemas com IA, 25:31, 10 menções
 - [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-2)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a02-fundamentos-de-arquitetura-ai-first-pt-2.md) — Arquitetura de Sistemas com IA, 25:07, 7 menções
 
-## Full Cycle — 61 aulas
+## Full Cycle — 70 aulas
 
 **Comece por estas:**
 
@@ -52,13 +52,16 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Reranking sem chamar o modelo novamente](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a28-reranking-sem-chamar-o-modelo-novamente.md) — Arquitetura na Era da IA, 05:16, 5 menções
 - [Gerando chunks com metadados](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a13-gerando-chunks-com-metadados.md) — Arquitetura na Era da IA, 11:50, 12 menções
 - [Montagem do contexto e prompt final](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a17-montagem-do-contexto-e-prompt-final.md) — Arquitetura na Era da IA, 06:30, 6 menções
+- [Chunking](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a02-chunking.md) — Nivelamento: Introdução ao LangChain, 06:50, 5 menções
 - [Perguntando ao modelo sem RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a08-perguntando-ao-modelo-sem-rag.md) — Arquitetura na Era da IA, 02:16, 2 menções
 - [Intenção da pergunta antes do retrieval](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a22-intencao-da-pergunta-antes-do-retrieval.md) — Arquitetura na Era da IA, 05:04, 4 menções
 - [Expondo o Knowledge Chat como API](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a32-expondo-o-knowledge-chat-como-api.md) — Arquitetura na Era da IA, 06:11, 5 menções
 - [Primeira resposta com RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a18-primeira-resposta-com-rag.md) — Arquitetura na Era da IA, 06:45, 5 menções
+- [Carregamento de PDF](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a04-carregamento-de-pdf.md) — Nivelamento: Introdução ao LangChain, 03:34, 2 menções
 - [Colocando documento inteiro no prompt e entendendo o limite](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a09-colocando-documento-inteiro-no-prompt-e.md) — Arquitetura na Era da IA, 05:13, 3 menções
 - [Arquitetura RAG](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a11-arquitetura-rag.md) — Fundamentos de IA Generativa, 12:25, 11 menções
 - [Indexando chunks no Postgres com pgvector](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a14-indexando-chunks-no-postgres-com-pgvector.md) — Arquitetura na Era da IA, 12:01, 7 menções
+- [Data loading com o WebBaseLoader](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a03-data-loading-com-o-webbaseloader.md) — Nivelamento: Introdução ao LangChain, 06:06, 3 menções
 - [Entendendo código de indexação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a31-entendendo-codigo-de-indexacao.md) — Arquitetura na Era da IA, 06:23, 3 menções
 - [Como saber se um ataque ao RAG funcionou](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a10-como-saber-se-um-ataque-ao-rag-funcionou.md) — Arquitetura na Era da IA, 08:18, 3 menções
 - [Demostrando Query Planner](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a23-demostrando-query-planner.md) — Arquitetura na Era da IA, 10:12, 4 menções
@@ -66,10 +69,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Entendendo o Código do Query Planner](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a24-entendendo-o-codigo-do-query-planner.md) — Arquitetura na Era da IA, 12:09, 4 menções
 - [Agentes de IA na Prática: LangChain + LangGraph e Google ADK + RAG](../cursos/fullcycle/fc02-bonus-mba/m13-fc-techweek-ia-6/fc02-m13-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 2:32:31, 41 menções
 - [Melhorando uma busca ruim](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a21-melhorando-uma-busca-ruim.md) — Arquitetura na Era da IA, 08:02, 2 menções
+- [Fazendo a ingestão dos documentos](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a08-fazendo-a-ingestao-dos-documentos.md) — Nivelamento: Introdução ao LangChain, 04:54, 1 menções
 - [Agentes de IA na Prática LangChain + LangGraph e Google ADK + RAG](../cursos/fullcycle/fc02-bonus-mba/m20-imersao-ia-for-devs-1/fc02-m20-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 3:59:08, 57 menções
-- [Agentes de IA na Prática: LangChain + LangGraph e Google ADK + RAG (Aula 3)](../cursos/fullcycle/fc02-bonus-mba/m22-fc-techweek-ia-13/fc02-m22-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 3:12:44, 33 menções
-- [Agentes de IA na Prática Langchain + Langgraph e Google Adk + Rag](../cursos/fullcycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 2:59:39, 34 menções
-- [Desenvolvimento de Agentes, RAG e Gerenciamento de Prompt](../cursos/fullcycle/fc02-bonus-mba/m15-fc-techweek-ia-8/fc02-m15-a02-desenvolvimento-de-agentes-rag-e-gerenciamento-de.md) — Bônus MBA, 2:13:46, 24 menções
-- [Testando retrieval isolado](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a16-testando-retrieval-isolado.md) — Arquitetura na Era da IA, 12:20, 2 menções
 
-Mais 21 aulas: use a busca.
+Mais 30 aulas: use a busca.

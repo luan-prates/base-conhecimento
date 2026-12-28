@@ -39,7 +39,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [ARQUITETURA ENTERPRISE (PT-1)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m05/d08-m05-a01-arquitetura-enterprise-pt-1.md) — Arquitetura de Sistemas com IA, 22:16, 6 menções
 - [EXTRAINDO PREFERÊNCIAS DE USUÁRIOS A PARTIR DE INTERAÇÕES DE USUÁRIOS](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m04/d02-m04-a02-extraindo-preferencias-de-usuarios-a-partir-de.md) — APIs de IA Generativa e Prompt Engineering, 17:47, 6 menções
 
-## Full Cycle — 48 aulas
+## Full Cycle — 50 aulas
 
 **Comece por estas:**
 
@@ -63,6 +63,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Deploy do Fault Injection MCP](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a08-deploy-do-fault-injection-mcp.md) — DevOps e SRE com IA, 16:47, 15 menções
 - [Aula Ao Vivo - 07/08/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m03-live-com-especialista-luiz-carlos-07-08/fc03-m03-a01-aula-ao-vivo-07-08-2025.md) — Encontros Ao Vivo, 2:22:42, 140 menções
 - [Instrumentação e Consultas pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a04-instrumentacao-e-consultas-pt1.md) — DevOps e SRE com IA, 13:35, 15 menções
+- [Iniciando com PgVector](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a05-iniciando-com-pgvector.md) — Nivelamento: Introdução ao LangChain, 06:55, 8 menções
 - [Tentantiva de subir ambiente](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m02-quick-start/fc08-m02-a03-tentantiva-de-subir-ambiente.md) — Desenvolvimento de Software e Aplicações com IA, 04:32, 10 menções
 - [Ferramentas & Prática (Postmortem Generator)](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a06-ferramentas-pratica-postmortem-generator.md) — DevOps e SRE com IA, 08:57, 8 menções
 - [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 09:51, 10 menções
@@ -82,9 +83,8 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Documento como um todo e pre-commit](../cursos/fullcycle/fc07-design-docs-com-ia/m07-engineering-guidelines/fc07-m07-a05-documento-como-um-todo-e-pre-commit.md) — Design Docs com IA, 07:11, 11 menções
 - [Instrumentação e Consultas pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a06-instrumentacao-e-consultas-pt2.md) — DevOps e SRE com IA, 13:54, 7 menções
 - [Hands-on_ Definindo SLIs e SLOs com os Four Golden Signals](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a08-hands-on-definindo-slis-e-slos-com-os-four-golden.md) — DevOps e SRE com IA, 15:06, 8 menções
+- [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 11:46, 6 menções
 - [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a01-introducao.md) — DevOps e SRE com IA, 10:05, 5 menções
 - [Gates do projeto e scripts de inicialização](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a06-gates-do-projeto-e-scripts-de-inicializacao.md) — Desenvolvimento em modo agente, 07:03, 6 menções
-- [Entendendo nos detalhes](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m02-quick-start/fc08-m02-a09-entendendo-nos-detalhes.md) — Desenvolvimento de Software e Aplicações com IA, 10:43, 6 menções
-- [Implementando fase 01 do projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a08-implementando-fase-01-do-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 10:08, 5 menções
 
-Mais 8 aulas: use a busca.
+Mais 10 aulas: use a busca.

@@ -10,4 +10,4 @@ modulo: "Do incidente à arquitetura confiável"
 
 ## Aulas
 
-1. [Iniciar](fc04-m12-a01-iniciar.md) — material
+1. [Do incidente à arquitetura confiável](fc04-m12-a01-iniciar.md) — material

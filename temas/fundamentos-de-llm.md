@@ -61,7 +61,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 
 Mais 8 aulas: use a busca.
 
-## Full Cycle — 202 aulas
+## Full Cycle — 211 aulas
 
 **Comece por estas:**
 
@@ -90,6 +90,7 @@ Mais 8 aulas: use a busca.
 - [Context Window para Prompt Engineering](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a02-context-window-para-prompt-engineering.md) — Prompt Engineering, 04:30, 26 menções
 - [Position Wise Layers](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a09-position-wise-layers.md) — Fundamentos de IA Generativa, 10:37, 11 menções
 - [GANs](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a07-gans.md) — Fundamentos de IA Generativa, 06:29, 8 menções
+- [Iniciando com sumarização](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a05-iniciando-com-sumarizacao.md) — Nivelamento: Introdução ao LangChain, 10:09, 31 menções
 - [Conhecimento em tempo real](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a21-conhecimento-em-tempo-real.md) — Fundamentos de IA Generativa, 10:01, 10 menções
 - [Skill de auditoria dos tokens do Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a15-skill-de-auditoria-dos-tokens-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 19:40, 11 menções
 - [MLM](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a13-mlm.md) — Fundamentos de IA Generativa, 05:18, 5 menções
@@ -106,7 +107,6 @@ Mais 8 aulas: use a busca.
 - [RNNs](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a03-rnns.md) — Fundamentos de IA Generativa, 16:24, 2 menções
 - [Pairwise com justificativa do LLM-as-Judge](../cursos/fullcycle/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a12-pairwise-com-justificativa-do-llm-as-judge.md) — Prompt Engineering, 12:02, 1 menções
 - [Revisitando conceitos](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a01-revisitando-conceitos.md) — Prompt Engineering, 01:36, 10 menções
-- [Rodando Agentes com Adk Web](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m03-tools/fc10-m03-a04-rodando-agentes-com-adk-web.md) — Desenvolvimento de Agentes com IA, 09:49, 16 menções
-- [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 10:35, 25 menções
+- [Chamando LLM pela primeira vez](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m03-primeiros-passos/fc18-m03-a03-chamando-llm-pela-primeira-vez.md) — Nivelamento: Introdução ao LangChain, 06:11, 0 menções
 
-Mais 162 aulas: use a busca.
+Mais 171 aulas: use a busca.

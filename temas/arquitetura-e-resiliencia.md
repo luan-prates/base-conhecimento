@@ -57,7 +57,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [ARQUITETURAS SINGLE-AGENT (PT-3)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m02/d08-m02-a03-arquiteturas-single-agent-pt-3.md) — Arquitetura de Sistemas com IA, 19:17, 2 menções
 - [PADRÕES DE DESIGN AI-ESPECÍFICOS (PT-4)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m04/d08-m04-a04-padroes-de-design-ai-especificos-pt-4.md) — Arquitetura de Sistemas com IA, 19:45, 1 menções
 
-## Full Cycle — 198 aulas
+## Full Cycle — 199 aulas
 
 **Comece por estas:**
 
@@ -105,4 +105,4 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Conceitos, Arquitetura & Hands-on](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a02-conceitos-arquitetura-hands-on.md) — DevOps e SRE com IA, 12:12, 2 menções
 - [C3-Component](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a05-c3-component.md) — Design Docs com IA, 07:34, 2 menções
 
-Mais 158 aulas: use a busca.
+Mais 159 aulas: use a busca.

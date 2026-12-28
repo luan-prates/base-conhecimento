@@ -5,7 +5,7 @@ curso: "MBA em Engenharia de Software com IA"
 
 # MBA em Engenharia de Software com IA
 
-Full Cycle · 1202 itens · 381h46
+Full Cycle · 1264 itens · 390h47
 
 ## Disciplinas
 
@@ -26,6 +26,9 @@ Full Cycle · 1202 itens · 381h46
 15. [DevOps e SRE com IA](fc15-devops-e-sre-com-ia/fc15-devops-e-sre-com-ia.md) — 6 módulos, 53 itens, 9h09
 16. [Protocolos de Comunicação](fc16-protocolos-de-comunicacao/fc16-protocolos-de-comunicacao.md) — 7 módulos, 53 itens, 11h57
 17. [IA Labs](fc17-ia-labs/fc17-ia-labs.md) — 1 módulos, 19 itens, 4h46
+18. [Nivelamento: Introdução ao LangChain](fc18-nivelamento-introducao-ao-langchain/fc18-nivelamento-introducao-ao-langchain.md) — 7 módulos, 34 itens, 4h50
+19. [Nivelamento: Claude Code](fc19-nivelamento-claude-code/fc19-nivelamento-claude-code.md) — 3 módulos, 19 itens, 2h43
+20. [Nivelamento: Github Copilot](fc20-nivelamento-github-copilot/fc20-nivelamento-github-copilot.md) — 2 módulos, 9 itens, 1h27
 
 ## Transcrições pendentes ou parciais
 

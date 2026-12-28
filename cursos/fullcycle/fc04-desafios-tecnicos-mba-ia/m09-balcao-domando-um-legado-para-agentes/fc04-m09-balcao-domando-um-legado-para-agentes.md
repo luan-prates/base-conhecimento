@@ -10,4 +10,4 @@ modulo: "Balcão: domando um legado para agentes"
 
 ## Aulas
 
-1. [Iniciar](fc04-m09-a01-iniciar.md) — material
+1. [Balcão: domando um legado para agentes](fc04-m09-a01-iniciar.md) — material

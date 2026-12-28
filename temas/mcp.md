@@ -56,21 +56,22 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [IMPLEMENTANDO AUTENTICAÇÃO COM RBAC E AUTENTICAÇÃO COM JWT EM WEB API](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a02-implementando-autenticacao-com-rbac-e.md) — Model Context Protocol (MCP), 20:10, 1 menções
 - [PODCAST 01 -IA VS. CRIATIVIDADE, SEGURANÇA E PRIVACIDADE](../cursos/unipds/d03-model-context-protocol-mcp/podcast/d03-podcast-a01-podcast-01-ia-vs-criatividade-seguranca-e.md) — Model Context Protocol (MCP), 1:09:18, 3 menções
 
-## Full Cycle — 99 aulas
+## Full Cycle — 100 aulas
 
 **Comece por estas:**
 
 - [Configuração remota do Figma MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a12-configuracao-remota-do-figma-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 02:20, 22 menções
+- [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 11:46, 41 menções
 - [Skill com MCP](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a17-skill-com-mcp.md) — IA Labs, 17:40, 52 menções
 - [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 10:35, 31 menções
 - [Plano do figma e limites do MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a04-plano-do-figma-e-limites-do-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 07:26, 26 menções
 - [Configuração do MCP do Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a05-configuracao-do-mcp-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 12:19, 32 menções
 - [LAB: Setup do Ecossistema 1](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m03-arquitetura-mcp/fc16-m03-a04-lab-setup-do-ecossistema-1.md) — Protocolos de Comunicação, 23:08, 53 menções
 - [Tool Calling vs MCP vs A2A](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m02-evolucao-e-fundamentos/fc16-m02-a03-tool-calling-vs-mcp-vs-a2a.md) — Protocolos de Comunicação, 21:27, 47 menções
-- [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 08:27, 18 menções
 
 **Também falam do tema:**
 
+- [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 08:27, 18 menções
 - [Python SDK (FastMCP) parte 1](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m04-desenvolvimento-mcp/fc16-m04-a03-python-sdk-fastmcp-parte-1.md) — Protocolos de Comunicação, 19:06, 38 menções
 - [TypeScript SDK (McpServer) - part I](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m04-desenvolvimento-mcp/fc16-m04-a01-typescript-sdk-mcpserver-part-i.md) — Protocolos de Comunicação, 11:09, 26 menções
 - [MCP & Langfuse pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a07-mcp-langfuse-pt1.md) — DevOps e SRE com IA, 10:19, 15 menções
@@ -102,6 +103,5 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [MCP + A2A: Design Patterns](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a01-mcp-a2a-design-patterns.md) — Protocolos de Comunicação, 26:20, 6 menções
 - [MCP & Langfuse pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a09-mcp-langfuse-pt3.md) — DevOps e SRE com IA, 11:09, 0 menções
 - [LAB: Deploy e Gateway parte 1](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m05-producao-e-seguranca/fc16-m05-a04-lab-deploy-e-gateway-parte-1.md) — Protocolos de Comunicação, 11:34, 35 menções
-- [Deploy do Serviço](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a03-deploy-do-servico.md) — DevOps e SRE com IA, 11:56, 20 menções
 
-Mais 59 aulas: use a busca.
+Mais 60 aulas: use a busca.

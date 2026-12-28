@@ -16,7 +16,7 @@ temas: []
 
 [MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [Desafios Técnicos - MBA IA](../fc04-desafios-tecnicos-mba-ia.md) › [Introdução](fc04-m01-introducao.md)
 
-← [Como funciona este módulo](../m01-introducao/fc04-m01-a01-como-funciona-este-modulo.md) · [Iniciar](../m02-ingestao-e-busca-semantica-com/fc04-m02-a01-iniciar.md) →
+← [Como funciona este módulo](../m01-introducao/fc04-m01-a01-como-funciona-este-modulo.md) · [Ingestão e busca semântica com LangChain e PostgreSQL](../m02-ingestao-e-busca-semantica-com/fc04-m02-a01-iniciar.md) →
 
 ## Conteúdo
 
@@ -68,4 +68,4 @@ temas: []
 
 ---
 
-← [Como funciona este módulo](../m01-introducao/fc04-m01-a01-como-funciona-este-modulo.md) · [Iniciar](../m02-ingestao-e-busca-semantica-com/fc04-m02-a01-iniciar.md) →
+← [Como funciona este módulo](../m01-introducao/fc04-m01-a01-como-funciona-este-modulo.md) · [Ingestão e busca semântica com LangChain e PostgreSQL](../m02-ingestao-e-busca-semantica-com/fc04-m02-a01-iniciar.md) →

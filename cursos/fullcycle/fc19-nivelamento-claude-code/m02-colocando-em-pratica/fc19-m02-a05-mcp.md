@@ -1,0 +1,53 @@
+---
+tipo: aula
+curso: "MBA em Engenharia de Software com IA"
+disciplina: "Nivelamento: Claude Code"
+modulo: "Colocando em prática"
+aula: 5
+titulo: "MCP"
+duracao: "11:46"
+status: transcrita
+conteudo_id: 18397
+video_id: "27b6866d-6229-493f-8c8b-1400b6e7805e"
+temas: []
+---
+
+# MCP
+
+[MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [Nivelamento: Claude Code](../fc19-nivelamento-claude-code.md) › [Colocando em prática](fc19-m02-colocando-em-pratica.md)
+
+← [Fork de contexto](../m02-colocando-em-pratica/fc19-m02-a04-fork-de-contexto.md) · [Goal](../m02-colocando-em-pratica/fc19-m02-a06-goal.md) →
+
+## Transcrição
+
+**[00:00]** E agora, galera, o que a gente vai fazer aqui? Nós vamos entender como que o Cloud Code consegue Se comunicar com ambientes externos através do MCP, Beleza? Então, só para contextualizar aí vocês o que é essa questão do MCP, MCP é um acrônimo de Model Context Protocol, E a ideia por trás disso é muito simples. É um protocolo que visa padronizar a forma que Os modelos de AI se conectam com os dados externos, Dados de sistemas de arquivos, bancos de dados, APIs ou qualquer coisa acerca do mundo externo, Tá bom? Ele é um padrão aberto e que, inclusive, A gente pode criar os nossos próprios servidores MCPs para que a Gente consiga fazer com que a nossa ferramenta que nós estamos trabalhando, Desenvolvendo, se conecte e a LLM consiga conversar com os nossos dados, Beleza? Bom, entendido essa contextualização aí do que é um MCP, A primeira coisa que a gente tem que entender é como Eu começo a trabalhar com isso dentro do Cloud Code.
+
+**[01:04]** Primeira coisa, eu vou ter um comando aqui que se chama barra MCP. E quando eu faço isso, Eu já tenho aqui uma lista de MCPs que já Estão disponíveis para eu utilizar dentro do Cloud. O que a gente chama de built-in. MCPs já prontos e já instalados dentro do Cloud Code. Porém... Como é um padrão aberto e eu posso criar o meu, Existe também formas onde eu crio o meu MCP e conecto junto ao Cloud Code. E para isso, A gente vai utilizar alguns outros comandos. Então, dentro aqui do barra MCP, A ideia é fazer um overview geral, Uma listagem dos MCPs que nós temos disponíveis. Fechado? Bom, Vou pressionar ESC aqui e vou sair do Cloud Code.
+
+**[01:52]** E agora? De volta no meu terminal, Vou utilizar alguns comandos também que fazem parte do Cloud, Porém específicos para trabalhar com essa parte de MCP. Então, vamos lá, galera. Aqui no nosso terminal, Eu vou ter alguns comandos, como eu disse para vocês, E a ideia aqui é utilizar o comando Cloud mais O MCP e ter ali a possibilidade de adicionar, De listar, de capturar um MCP específico ou removê-lo, Tá? Então... O comando vai ser basicamente cloudmcp. E aqui eu posso ter o add, Posso ter o list, o get e o remove. O próprio nome já diz a ação específica, Então não precisa se preocupar muito em relação a isso. Vamos lá.
+
+**[02:37]** A primeira coisa que eu vou mostrar aqui para vocês É o processo de adicionar um novo MCP. E para isso, pessoal, A primeira coisa que a gente tem que entender É a ferramenta que nós queremos trabalhar, Que a gente quer trazer esse dado externo para dentro do Cloud Code. Tem um servidor MCP para isso, uma simples busca e no Google consegue Já resolver o seu problema, tá? Vou exemplificar para vocês com o MCP do GitHub, que é algo bem comum no nosso dia a dia, mas além disso, Além da pesquisa no Google que vocês podem fazer, existem também alguns sites onde Tem uma listagem ali das principais ferramentas e tudo mais. E quais são os MCPs de cada uma dessas ferramentas de forma oficial, tá? Já deixo logo abaixo aí para vocês, beleza? Então, vamos lá. Bom, eu vou adicionar aqui, então, o comando de add e vou ter um GitHub, ok?
+
+**[03:28]** E aí depois você vai reparar que eu tenho ali dois parâmetros específicos, né? Uma parte do escopo e eu também vou ter um outro que é o parâmetro de transporte, tá? Nesse nosso caso aqui, vou utilizar somente a parte de escopo, de fato. Esse escopo, estou dizendo que vai ser a nível de projeto. Eu poderia também instalar esse MCP de forma global, e aí ficaria já instalado em todas as seções, clouds, ok? E vou utilizar também o Docker para gerenciar esse nosso MCP. Pressionei o Enter e eu tenho aqui o resultado. Bom, se a gente verificar nesse arquivo novo que acabou de aparecer... .mcp, abrindo aqui, a gente tem exatamente as especificações que nós passamos aqui no terminal, porém salvo agora dentro do MCP Server, ok? E note, escopo a nível de projeto, então estou ainda dentro do meu projeto, beleza?
+
+**[04:28]** Comentei com vocês que estou utilizando o Docker como o meu orquestrador, como o meu gerenciador. Então, se eu estou utilizando o Docker como o meu orquestrador, o que eu tenho que fazer? Eu tenho que ter um Docker, Compose, certo? Então, eu já tenho ele aqui pronto para a gente utilizar. Note que eu estou utilizando exatamente o mesmo nome que está dentro do nosso MCP Server, tá? Aqui. E aí, eu tenho que ter essa minha variável de ambiente. Essa variável de ambiente pode ser via .env ou pode ser exportada direto no terminal. E onde que eu pego esse cara aqui? Esse cara vai ser lá na sua conta do GitHub. Vou mostrar aqui rapidamente como é que você faz para pegar ele. Então, você vai acessar o seu perfil, vai na parte de Settings e aqui abaixo, Developer Settings, você vai ter a chance de criar um token.
+
+**[05:23]** Ambos os tokens aqui vão funcionar, tá bom, pessoal? Então, basta você escolher aí quais níveis de permissão gerar este token e colocar dentro do teu terminal, né? Exportar ali como uma variável de ambiente, beleza? Vamos voltar lá no nosso... Visual Studio Code. E só para deixar claro como isso é feito, basicamente, para exportar, vou ter um export e o meu token aqui. Fechou? Bom, não vou mostrar isso na prática para vocês, porque por questões de segurança, eu não posso deixar vocês verem o meu token, assim como não recomendo que vocês deixem ninguém ver o token de vocês. Certo? Então, eu já fiz aqui o processo de setar a minha variável de ambiente.
+
+**[06:09]** E agora a gente vai rodar o Docker Compose App. Após isso, podemos acessar nosso Cloud Code, dar um barra MCP. E olha só, ele já está aqui conectado, beleza? Agora, com este cara conectado, o que a gente pode fazer? A gente tem acesso aos dados externos do meu perfil do GitHub. E aí, com esse acesso, o que eu posso fazer? Eu posso vir aqui e pedir... Por exemplo, para ele buscar informações referentes àquele meu repositório. Então, eu vou fazer o seguinte, Utilize o MCP do GitHub e busque as Issues deste repositório e me traga uma listagem no Chat. Vamos ver aí o que vai acontecer.
+
+**[06:55]** Note que quando eu faço isso, o que vai acontecer? Ele vai chamar o meu GitHub e vai Utilizar uma das tools que tem disponível para buscar. As minhas issues, tá bom? E através dessas tools, Eu tenho aqui a possibilidade de enxergar os meus dados externos, beleza? Mostrei isso aqui com o GitHub, mas como eu disse, Nós temos hoje MCP para muitas e muitas ferramentas, Então você tem também essa possibilidade de agregar outros tipos de ferramentas, ok? Agora que a gente entendeu aqui o passo a passo de adição dessa nossa... Desse nosso MCP. O que eu vou fazer? Eu vou também. Fazer um GET. Git. Aqui. Eu vou ter. Basicamente. As informações.
+
+**[07:42]** Acerca. Do MCP. Em questão. Ok. Então eu tenho aqui. MCP. GET. GitHub. Ou. Caso. Eu queira fazer uma listagem. Completa. De todos os MCPs. Que estão configurados. Seria um Cloud. MCP. List. E aí. O que vai acontecer? Ele vai fazer uma listagem para mim, juntamente com a checagem, Se eu estou conectado ou não. Um ponto importante, Que é sempre bom relembrar, se porventura, vamos voltar aqui no Cloud, Você instalou o seu MCP, veio aqui e... Por algum acaso, não está como conectado ou needs authentication ou failed, Provavelmente, é algo acerca de configuração. Quando eu digo configuração, Pode ser desde a configuração de fato do MCP, Como também o processo de autenticação, ok?
+
+**[08:30]** Às vezes, o token não foi gerado da forma correta, O token faltou um pedaço do token, Então, é sempre bom revisar isso aí, beleza? E agora, Para finalizar, eu posso ter também o meu Cloud MCP remove e o nome do meu MCP. Se eu fizer isso aqui, o que vai acontecer? Vai remover o nosso MCP Server, beleza? Pra gente finalizar, existe também uma outra forma da gente trabalhar com o MCP, Com esse processo que eu acabei de demonstrar aqui passo a passo, Que é dentro do próprio Cloud, A gente pode vir aqui em Plugins, ok? E aqui dentro eu tenho um Marketplace. E dentro do Marketplace, eu tenho possibilidades de instalar plugins. Então, eu posso vir aqui em Discovery, tá? E em Search, Eu fazer aqui uma busca por MCP.
+
+**[09:17]** Note que eu tenho diversos MCPs aqui que eu posso utilizar. Então, vamos supor que eu quero utilizar o MCP do Playwright, Que é o MCP ali de testes end-to-end, UI e tudo mais. Eu posso selecionar com o espaço, Enter, instalar para todos os usuários, Para todos os colaboradores ou somente para mim, Com o projeto. Enter novamente e agora eu tenho o meu MCP instalado. Então, demonstrei duas formas aqui diferentes, né? Uma, Através do Docker e fazendo passo a passo de configuração via MCP Server e gerando nosso arquivo .mcp ou através do plugins. Por quê?
+
+**[10:04]** Porque pode ser que alguns itens ainda não estejam disponíveis como plugin. Dentro do Marketplace do Cloud. Então, eventualmente, você vai ter essas duas formas de se trabalhar. Note que quando eu fiz a instalação, ele pediu para eu fazer um reload de plugins. Prontinho, tudo certo. Agora, se eu venho aqui e faço um Playwright, ou melhor, vamos fazer um MCP, né? A gente tem esse cara aqui, conectado e já pronto para utilizar. Fechou? Somente para testar aí, utilize o MCP do... Playwright, acesse o localhost 4000 e tire um print do resultado após o load.
+
+**[10:55]** Salve no projeto. Vamos ver aí o que vai acontecer, se ele vai carregar direitinho ou não, beleza? Vimos aqui, ele já carregou, vou apenas abrir novamente o meu Cloud e vou executar a mesma coisa, tá, pessoal? Vamos ver aqui o que vai acontecer agora. Agora sim, aparentemente tudo certo. Vamos ver se ele vai conseguir tirar o nosso print screen. E certinho. Se a gente vem aqui, muito provavelmente, exatamente. Já temos aqui o nosso print, bem como os logs que ele produziu a partir do Playwright. Beleza? Então, temos aqui agora também uma outra forma de instalação e utilização, de certa forma, do MCP. Ok?
+
+---
+
+← [Fork de contexto](../m02-colocando-em-pratica/fc19-m02-a04-fork-de-contexto.md) · [Goal](../m02-colocando-em-pratica/fc19-m02-a06-goal.md) →

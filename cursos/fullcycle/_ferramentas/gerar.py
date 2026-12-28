@@ -76,6 +76,7 @@ for di,d in enumerate(ds,1):
         m['nome']=esc(m['nome']); m['cod']=f'm{mi:02d}'; m['dir']=f"{m['cod']}-{slug(m['nome'],40)}"; m['arq']=f"{d['cod']}-{m['dir']}.md"
         for ai,a in enumerate(m['aulas'],1):
             a['t']=esc(a['titulo']) or f'Aula {ai}'; a['n']=ai; a['arq']=f"{d['cod']}-{m['cod']}-a{ai:02d}-{slug(a['t'],50)}.md"; a['s']=sec(a['dur']) if a.get('vid') and re.fullmatch(r'[\d:]+',a.get('dur') or '') else 0
+            if a['t']=='Iniciar': a['t']=m['nome']  # desafios: o nome do arquivo fica, o título passa a dizer qual é
             jobs.append((d,m,a))
 hosts={}
 for lib in {a['lib'] for _,_,a in jobs if a['vid']}:

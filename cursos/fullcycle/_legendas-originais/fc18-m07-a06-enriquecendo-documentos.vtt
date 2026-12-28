@@ -1,0 +1,114 @@
+WEBVTT
+
+1
+00:00:01.580 --> 00:00:27.990
+Bom, pessoal, agora que a gente já tem o nosso banco de dados aqui criado, tudo bonitão, o que a gente vai fazer no final das contas? Nós vamos criar dois scripts. O primeiro script que a gente vai criar é da ingestão dos dados, ou seja, eu vou pegar os dados daquele PDF e vou inserir no meu Postgres no formato de vetor. Então, eu vou chamar esse documento aqui de 3-ingestion,
+
+2
+00:00:29.260 --> 00:00:50.270
+pgVector, aqui para mim, .py. E como é que vai funcionar esse processo de ingestão? Vai ser um script, não é um script muito grande não, tá? No final das contas ele é simples, tá? Então, a primeira coisa aqui que eu vou precisar vai ser o seguinte, eu vou precisar
+
+3
+00:00:50.930 --> 00:01:08.410
+que ele importe sistema operacional, para ele conseguir fazer o carregamento dos paths, para não ter aquele problema lá do GPT, que eu tenho que estar dentro da pasta. Vou colocar aqui from path lib import path, vou colocar o .env aqui para ele carregar,
+
+4
+00:01:08.410 --> 00:01:30.890
+E aqui eu vou colocar o lang chain do que eu preciso, tá? O lang chain eu vou copiar e colar aqui para não ter que ficar digitando aqui o tempo todo, tá? Então, basicamente, se você ver aqui, ele tem o PyPDF, o Recursive Character Text Splitter, ele tem o OpenAI Embedding, que é o embedding da OpenAI,
+
+5
+00:01:30.890 --> 00:01:55.150
+ele tem o lang.chain.core.documents, que é o tipo document, que é gerado, e a gente tem o lang.chain.postgres.com.pg.vector, provavelmente a gente vai ter que instalar esse pacote aqui também. Então, a primeira coisa que eu vou fazer, eu vou dar um load.env e eu vou fazer um if aqui, bem simples, na realidade, para garantir que essas três variáveis de ambiente estejam
+
+6
+00:01:55.150 --> 00:02:24.160
+que elas existam, tá? Porque se elas não existirem, o meu sistema tem que parar para não ter erro, tá? Então, eu posso fazer algo como um 4K em OpenAI API Key, pgVector URL, pgVector Collection, que a gente escolheu aqui para mim,
+
+7
+00:02:24.620 --> 00:02:46.100
+E eu vou colocar if not os.getEnvK, ou seja, se essas variáveis de ambiente não existirem, eu vou subir um runtimeError aqui. runtimeError, tá? E eu vou falar que environment variable tal is not set aqui pra mim.
+
+8
+00:02:46.840 --> 00:03:13.710
+Beleza? Outra coisa que eu vou fazer, eu vou pegar o diretório atual, então eu vou colocar current year aqui para mim, é igual a petfile.parent, e agora eu vou colocar pdf path current year gpt5. Então agora eu não tenho mais aquele problema de não conseguir carregar o gpt. E agora eu vou fazer o que a gente fez no vídeo anterior para carregar o nosso documento. Então eu vou colocar docs, é igual a pypdfloader,
+
+9
+00:03:15.560 --> 00:03:43.590
+E eu vou colocar aqui no final das contas... Vou transformar esse cara em string, inclusive, que vai ser importante, só pra garantir. pypdf path.load aqui pra mim. E agora eu vou fazer o meu splitter, né? Eu vou dar um splits. Vou colocar aqui, ó, splits é igual a recursive character text splitter. Deixa eu dar um enter aqui pra ficar melhor pra gente ler.
+
+10
+00:03:46.980 --> 00:03:49.410
+Então, vamos lá?
+
+11
+00:03:50.700 --> 00:04:20.330
+Então vai ser o Chunk Size, eu vou colocar o Chunk Size de 1.000 aqui pra mim. Eu vou colocar o Overlap de 150. E aqui eu fiz besteira, coloquei um caractere que eu não precisava. E também eu não vou pedir pra ele iniciar necessariamente com um índice, tá? Eu acho que fica melhor. Então eu vou colocar assim ó, Add, Start, Index. Vou colocar como False, porque eu vou indexar isso no meu banco de dados de outra forma.
+
+12
+00:04:22.440 --> 00:04:43.890
+E aí eu vou dar um split documents ali pra mim, tá? Se eu não tive nenhum split, né? If not splits aqui pra mim, eu posso dar um raise, pode ser um system exit aqui pra mim. System exit, zero aqui pra mim.
+
+13
+00:04:44.120 --> 00:05:00.070
+Beleza? Então, carreguei o meu PDF agora. Estou fazendo alguns tratamentos de erro aqui pra mim. Agora, eu vou fazer o que, galera? Eu vou pegar esse documento, tá? E eu vou enriquecer. Como assim?
+
+14
+00:05:00.810 --> 00:05:26.830
+Eu vou trabalhar, na hora que eu vou fazer com que eu faça a ingestão desses documentos, esses chunks aqui que eu separei dos splits, eles têm que ser num formato de documento, tá? Por outro lado, na hora de eu formatar esse documento, eu quero fazer algumas coisas. Primeira coisa, ele vai trazer um monte de metadados pra mim. Mas, às vezes, esses metadados estão vazios. Por exemplo,
+
+15
+00:05:27.150 --> 00:05:55.080
+o autor do PDF, o título do PDF, não sei o que do PDF. Às vezes, esses metadados existem num PDF, mas não estão preenchidos. Então, eu quero garantir que eu vou limar fora esses PDFs, esses metadados que não existem. Uma outra coisa que eu vou fazer, na realidade, é gerar um novo documento, no formato document, com o conteúdo
+
+16
+00:05:56.030 --> 00:06:24.410
+da página aqui que ele separou para mim, ou seja, o conteúdo, o content mesmo, e vou colocar o metadado. Então, na hora que eu for gravar no banco de dados, eu tenho o conteúdo e eu tenho os metadados. Então, eu vou fazer o seguinte, eu vou criar uma variável de enriquecimento, vamos dizer, eu vou enriquecer um documento. Eu vou colocar enriched, eu vou fazer de um jeito no Python,
+
+17
+00:06:24.730 --> 00:06:41.520
+Bom, eu vou fazer, se eu achar que ficar confuso caso você esteja dando seu primeiro passo com Python, eu reescrevo de outra forma. Mas basicamente eu vou pegar um tipo document, vou falar que ele vai ter um page content,
+
+18
+00:06:41.710 --> 00:07:10.230
+E esse pageContent é o nosso dado que a gente vai ter, o D, você vai entender o porquê. PageContent, você vai ver de onde que vai vir esse D aqui pra gente. Depois, a gente vai ter metadata, tá? E esse metadata, ele vai ter um key, que vai ser o quê? O velho para o K e o velho dentro
+
+19
+00:07:10.510 --> 00:07:29.330
+do meu documento com metadata, eu vou pegar os itens desse cara, tá? E se no valor desse item estiver em branco, né, ou non, ele não vai entrar aqui dentro.
+
+20
+00:07:32.500 --> 00:08:00.180
+E aí, uma vez que eu tenho esse documento enriquecido, eu vou dar um for d em splits. Galera, só para vocês entenderem o que eu fiz aqui no final das contas, tá? Foi o seguinte, somente para ficar mais claro aí para todo mundo, talvez você não esteja acostumado com Python, tá? Opa, e aqui é d, né? Então, basicamente, o que ele vai fazer é o seguinte, ele vai rodar um loop,
+
+21
+00:08:00.900 --> 00:08:22.740
+em todos os splits. Na hora que ele rodar um loop, ele vai criar um documento do tipo document. Esse documento que ele vai criar, ele vai pegar o page content que está nos documentos que ele está iterando dentro dos meus splits e também vai adicionar um outro campo no meu documento chamado de metadata.
+
+22
+00:08:23.620 --> 00:08:51.900
+onde ele vai pegar a chave e o valor desses metadados. Por quê? Porque dentro do meu metadata, ou seja, dentro dos meus splits, eu tenho o de.metadata e eu tenho os itens desse metadata, ou seja, o title, o source do document, a página do documento, coisas desse tipo. Então, o que eu estou fazendo é o seguinte, eu estou falando para o metadata pegar a chave e o valor,
+
+23
+00:08:51.900 --> 00:09:20.600
+da chave e o valor desses documentos. Aqui eu estou decompondo esses documentos onde eu tenho chave e valor, certo? Mas, eu estou falando para ele fazer isso somente se o documento que eu estou fazendo isso não estiver vazio, porque se ele estiver vazio, ele não vai adicionar esses documentos no meu metadado. É basicamente isso que essa linha faz. Se você achou um pouco complexo e não está acostumado com Python, essa é uma forma muito...
+
+24
+00:09:20.740 --> 00:09:50.420
+simples de forma geral com Python, mas eu assumo que a legibilidade, às vezes, pode ser um pouco pior. Isso aqui substitui mais ou menos isso aqui, somente para a gente não pirar. É mais ou menos isso aqui que isso faz. For d em splits, aí eu tenho o meta dado, eu posso ter o meu meta dado, então eu posso colocar meta, é igual a,
+
+25
+00:09:51.330 --> 00:10:19.800
+Aqui eu não consigo escapar disso, ou seja, ele vai iterar por todos os meus d's, pegar a minha chave e o valor, se não tiver em branco, ele grava. Então, ele está pegando a chave e o valor dessa chave que está dentro dessa lista aqui de metadados dos itens que ele tem aqui. Aí, uma vez que ele tem isso, o que eu vou fazer no final das contas? Eu vou criar um novo documento, então vai ser tipo assim, new doc,
+
+26
+00:10:20.680 --> 00:10:29.740
+é igual a document. E daí, dentro desse document, eu vou colocar o pageContent, que é dPageContent, aqui pra mim.
+
+27
+00:10:29.890 --> 00:10:59.020
+e o metadata é igual a esse meta aqui pra mim. E daí, esse enriched, eu dou um append nesse cara aqui pra adicionar mais uma linha nele, né? Vai adicionando registro por registro aqui. Então, esses dois caras, na realidade, eles fazem a mesma coisa, tá? O Python tem umas facilidades, vou deixar isso aqui comentado somente pra você queira entender um pouco melhor ou tenha uma opção de entender como é que isso funciona. Fechou?
+
+28
+00:10:59.190 --> 00:11:13.120
+E, pra esse vídeo não ficar grande, eu vou cortar ele agora, tá? Porque, a partir de agora, a gente vai fazer a geração dos embeddings desses documentos e fazer a ingestão desses dados no banco de dados. Então, vamos nessa!
+

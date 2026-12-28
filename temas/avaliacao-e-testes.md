@@ -23,7 +23,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [CRIANDO PIPELINE COMPLETO COM FLUXOS CONDICIONAIS E TESTES AUTOMATIZADOS](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m02/d02-m02-a04-criando-pipeline-completo-com-fluxos-condicionais.md) — APIs de IA Generativa e Prompt Engineering, 05:40, 0 menções
 - [OS NÓS RETRIEVE E GRADE](../cursos/unipds/d11-projeto-integrador-capstone-project/m02/d11-m02-a02-os-nos-retrieve-e-grade.md) — Projeto Integrador – Capstone Project, 16:43, 8 menções
 
-## Full Cycle — 61 aulas
+## Full Cycle — 62 aulas
 
 **Comece por estas:**
 
@@ -71,4 +71,4 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Ferramentas de mercado e categorias de observabilidade](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a12-ferramentas-de-mercado-e-categorias-de.md) — Arquitetura na Era da IA, 07:13, 8 menções
 - [Criando gates de qualidade no CI](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a26-criando-gates-de-qualidade-no-ci.md) — Arquitetura na Era da IA, 09:30, 10 menções
 
-Mais 21 aulas: use a busca.
+Mais 22 aulas: use a busca.

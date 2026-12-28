@@ -10,4 +10,4 @@ modulo: "Continuando o StreamTube com IA"
 
 ## Aulas
 
-1. [Iniciar](fc04-m04-a01-iniciar.md) — material
+1. [Continuando o StreamTube com IA](fc04-m04-a01-iniciar.md) — material

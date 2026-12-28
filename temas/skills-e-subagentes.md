@@ -28,7 +28,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 
 - [O QUE É O LINKEDIN RECRUITER?](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m01/d12-m01-a01-o-que-e-o-linkedin-recruiter.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 21:13, 7 menções
 
-## Full Cycle — 201 aulas
+## Full Cycle — 203 aulas
 
 **Comece por estas:**
 
@@ -76,4 +76,4 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Aula ao Vivo - 28/10/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m12-claude-code-skills-workflow-de/fc03-m12-a01-aula-ao-vivo-28-10-2025.md) — Encontros Ao Vivo, 1:45:41, 228 menções
 - [Conditional details](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a15-conditional-details.md) — Desenvolvimento de Software e Aplicações com IA, 07:26, 24 menções
 
-Mais 161 aulas: use a busca.
+Mais 163 aulas: use a busca.

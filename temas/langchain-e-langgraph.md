@@ -30,31 +30,52 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [ORQUESTRAÇÃO AUTÔNOMA COM LANGCHAIN.JS E MCP NO MONGODB](../cursos/unipds/d03-model-context-protocol-mcp/m02/d03-m02-a03-orquestracao-autonoma-com-langchain-js-e-mcp-no.md) — Model Context Protocol (MCP), 18:17, 0 menções
 - [DEFININDO O PADRÃO REACT PARA O AGENTE](../cursos/unipds/d04-criacao-de-agentes-autonomos/m02/d04-m02-a04-definindo-o-padrao-react-para-o-agente.md) — Criação de Agentes Autônomos, 12:34, 5 menções
 
-## Full Cycle — 21 aulas
+## Full Cycle — 49 aulas
 
 **Comece por estas:**
 
+- [Introdução ao LangChain](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a01-introducao-ao-langchain.md) — Nivelamento: Introdução ao LangChain, 03:19, 8 menções
+- [Histórico e ecossistema](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a02-historico-e-ecossistema.md) — Nivelamento: Introdução ao LangChain, 06:33, 25 menções
 - [Introdução ao Desenvolvimento de Agentes com IA](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a02-introducao-ao-desenvolvimento-de-agentes-com-ia.md) — Desenvolvimento de Agentes com IA, 04:41, 43 menções
 - [Refazendo exemplo utilizando LangChain](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a20-refazendo-exemplo-utilizando-langchain.md) — Arquitetura na Era da IA, 12:16, 6 menções
 - [LangGraph part 1](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a02-langgraph-part-1.md) — Protocolos de Comunicação, material, 3 menções
+- [Entendendo arquitetura básica](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a04-entendendo-arquitetura-basica.md) — Nivelamento: Introdução ao LangChain, 06:55, 17 menções
 - [Prompt Channing na prática com LangChain](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a17-prompt-channing-na-pratica-com-langchain.md) — Prompt Engineering, 11:55, 5 menções
 - [Agentes de IA na Prática: LangChain + LangGraph e Google ADK + RAG](../cursos/fullcycle/fc02-bonus-mba/m13-fc-techweek-ia-6/fc02-m13-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 2:32:31, 34 menções
-- [Agentes Autônomos com Langgraph, Google ADK e OpenAI AgentKit](../cursos/fullcycle/fc02-bonus-mba/m12-fc-techweek-ia-5/fc02-m12-a03-agentes-autonomos-com-langgraph-google-adk-e.md) — Bônus MBA, 2:55:50, 37 menções
-- [LangGraph part 2](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a03-langgraph-part-2.md) — Protocolos de Comunicação, 16:29, 4 menções
-- [Agentes de IA na Prática: LangChain + LangGraph e Google ADK + RAG (Aula 3)](../cursos/fullcycle/fc02-bonus-mba/m22-fc-techweek-ia-13/fc02-m22-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 3:12:44, 29 menções
 
 **Também falam do tema:**
 
+- [Agentes Autônomos com Langgraph, Google ADK e OpenAI AgentKit](../cursos/fullcycle/fc02-bonus-mba/m12-fc-techweek-ia-5/fc02-m12-a03-agentes-autonomos-com-langgraph-google-adk-e.md) — Bônus MBA, 2:55:50, 37 menções
+- [LangGraph part 2](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a03-langgraph-part-2.md) — Protocolos de Comunicação, 16:29, 4 menções
+- [Agentes de IA na Prática: LangChain + LangGraph e Google ADK + RAG (Aula 3)](../cursos/fullcycle/fc02-bonus-mba/m22-fc-techweek-ia-13/fc02-m22-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 3:12:44, 29 menções
 - [Agentes de IA na Prática LangChain + LangGraph e Google ADK + RAG](../cursos/fullcycle/fc02-bonus-mba/m20-imersao-ia-for-devs-1/fc02-m20-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 3:59:08, 30 menções
 - [Agentes de IA na Prática Langchain + Langgraph e Google Adk + Rag](../cursos/fullcycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 2:59:39, 18 menções
+- [Principais recursos](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a03-principais-recursos.md) — Nivelamento: Introdução ao LangChain, 15:06, 36 menções
 - [Entendendo Langsmith](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a13-entendendo-langsmith.md) — Prompt Engineering, 02:55, 15 menções
+- [Data loading com o WebBaseLoader](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a03-data-loading-com-o-webbaseloader.md) — Nivelamento: Introdução ao LangChain, 06:06, 10 menções
+- [Fazendo a ingestão dos documentos](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a08-fazendo-a-ingestao-dos-documentos.md) — Nivelamento: Introdução ao LangChain, 04:54, 6 menções
 - [Resposta simples sem expansao na prtica](../cursos/fullcycle/fc06-prompt-engineering/m07-query-reformulation-e-prompt-enrichment/fc06-m07-a07-resposta-simples-sem-expansao-na-prtica.md) — Prompt Engineering, 03:54, 10 menções
+- [Criando Pipeline com mais etapas](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a04-criando-pipeline-com-mais-etapas.md) — Nivelamento: Introdução ao LangChain, 10:21, 9 menções
+- [PromptTemplate](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m03-primeiros-passos/fc18-m03-a04-prompttemplate.md) — Nivelamento: Introdução ao LangChain, 08:59, 8 menções
 - [Ferramentas de mercado e categorias de observabilidade](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a12-ferramentas-de-mercado-e-categorias-de.md) — Arquitetura na Era da IA, 07:13, 6 menções
+- [Chamando LLM pela primeira vez](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m03-primeiros-passos/fc18-m03-a03-chamando-llm-pela-primeira-vez.md) — Nivelamento: Introdução ao LangChain, 06:11, 6 menções
+- [Iniciando com Chains](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a01-iniciando-com-chains.md) — Nivelamento: Introdução ao LangChain, 04:56, 4 menções
+- [Armazenamento do histórico de conversas](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m06-gerenciamento-de-memoria/fc18-m06-a02-armazenamento-do-historico-de-conversas.md) — Nivelamento: Introdução ao LangChain, 16:49, 11 menções
+- [Chains como decorators](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a02-chains-como-decorators.md) — Nivelamento: Introdução ao LangChain, 08:55, 6 menções
+- [Carregamento de PDF](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a04-carregamento-de-pdf.md) — Nivelamento: Introdução ao LangChain, 03:34, 2 menções
+- [Agentes e ReAct](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m05-desenvolvimento-de-agentes-e-react/fc18-m05-a01-agentes-e-react.md) — Nivelamento: Introdução ao LangChain, 09:49, 6 menções
 - [Ecossistema Final part 1](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a05-ecossistema-final-part-1.md) — Protocolos de Comunicação, 05:47, 8 menções
+- [Configurando ambiente de desenvolvimento](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m03-primeiros-passos/fc18-m03-a01-configurando-ambiente-de-desenvolvimento.md) — Nivelamento: Introdução ao LangChain, 07:34, 5 menções
 - [Aula ao Vivo - 28/10/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m12-claude-code-skills-workflow-de/fc03-m12-a01-aula-ao-vivo-28-10-2025.md) — Encontros Ao Vivo, 1:45:41, 60 menções
 - [ITER-RETGEN na prática - parte 1](../cursos/fullcycle/fc06-prompt-engineering/m07-query-reformulation-e-prompt-enrichment/fc06-m07-a08-iter-retgen-na-pratica-parte-1.md) — Prompt Engineering, 06:56, 6 menções
+- [Criando Tools](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m05-desenvolvimento-de-agentes-e-react/fc18-m05-a02-criando-tools.md) — Nivelamento: Introdução ao LangChain, 11:59, 6 menções
 - [ITER-RETGEN na prática - parte 2](../cursos/fullcycle/fc06-prompt-engineering/m07-query-reformulation-e-prompt-enrichment/fc06-m07-a09-iter-retgen-na-pratica-parte-2.md) — Prompt Engineering, 11:28, 12 menções
+- [Runnable Lambdas](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a03-runnable-lambdas.md) — Nivelamento: Introdução ao LangChain, 04:05, 2 menções
+- [Desenvolvendo Agente](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m05-desenvolvimento-de-agentes-e-react/fc18-m05-a03-desenvolvendo-agente.md) — Nivelamento: Introdução ao LangChain, 10:58, 5 menções
+- [Enriquecendo documentos](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a06-enriquecendo-documentos.md) — Nivelamento: Introdução ao LangChain, 11:13, 4 menções
+- [Fazendo busca vetorial](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a09-fazendo-busca-vetorial.md) — Nivelamento: Introdução ao LangChain, 09:26, 3 menções
 - [Aula ao Vivo - 30/09/25](../cursos/fullcycle/fc03-encontros-ao-vivo/m09-mentoria-wesley-willians-30-09-2025/fc03-m09-a01-aula-ao-vivo-30-09-25.md) — Encontros Ao Vivo, 1:34:27, 35 menções
+- [Usando Hub para Prompts prontos](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m05-desenvolvimento-de-agentes-e-react/fc18-m05-a04-usando-hub-para-prompts-prontos.md) — Nivelamento: Introdução ao LangChain, 14:50, 5 menções
 - [Aula ao Vivo - 14/10/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m11-gerenciamento-e-evaluation-de-prompts/fc03-m11-a01-aula-ao-vivo-14-10-2025.md) — Encontros Ao Vivo, 1:34:11, 29 menções
-- [Agentes Autônomos com ADK, RAG e Design Patterns](../cursos/fullcycle/fc02-bonus-mba/m11-fc-techweek-ia-4/fc02-m11-a03-agentes-autonomos-com-adk-rag-e-design-patterns.md) — Bônus MBA, 2:55:38, 45 menções
-- [Aula 02](../cursos/fullcycle/fc02-bonus-mba/m17-fc-techweek-ia-10/fc02-m17-a02-aula-02.md) — Bônus MBA, 3:41:23, 22 menções
+
+Mais 9 aulas: use a busca.

@@ -10,4 +10,4 @@ modulo: "Acesso na medida: a esteira de acessos da Nimbus"
 
 ## Aulas
 
-1. [Iniciar](fc04-m10-a01-iniciar.md) — material
+1. [Acesso na medida: a esteira de acessos da Nimbus](fc04-m10-a01-iniciar.md) — material

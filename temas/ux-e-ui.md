@@ -37,7 +37,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [SETUP ANGULAR E MCP](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a01-setup-angular-e-mcp.md) — Ferramentas de IA para UX e UI, 13:46, 1 menções
 - [ORQUESTRAÇÃO PARALELA (ISOLAMENTO FÍSICO E OPENSPEC APPLY)](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m03/d05-m03-a03-orquestracao-paralela-isolamento-fisico-e.md) — Ferramentas de IA para UX e UI, 19:06, 1 menções
 
-## Full Cycle — 39 aulas
+## Full Cycle — 40 aulas
 
 **Comece por estas:**
 
@@ -79,6 +79,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Arquitetura de Software e solução](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m01-introducao/fc08-m01-a05-arquitetura-de-software-e-solucao.md) — Desenvolvimento de Software e Aplicações com IA, 06:13, 5 menções
 - [Avaliando implementação da fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a24-avaliando-implementacao-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 15:53, 7 menções
 - [Implementação da fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a23-implementacao-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 27:34, 10 menções
+- [Loop](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a08-loop.md) — Nivelamento: Claude Code, 19:56, 6 menções
 - [Desenvolvimento com IA na Prática SDD, Skills, Workflows, Loops](../cursos/fullcycle/fc02-bonus-mba/m20-imersao-ia-for-devs-1/fc02-m20-a02-desenvolvimento-com-ia-na-pratica-sdd-skills.md) — Bônus MBA, 4:12:08, 65 menções
 - [Aula 2 - De Dev Tradicional a Dev 10X - Do Prompt ao Workflow Profissional](../cursos/fullcycle/fc02-bonus-mba/m23-imersao-ia-for-devs-4/fc02-m23-a02-aula-2-de-dev-tradicional-a-dev-10x-do-prompt-ao.md) — Bônus MBA, 2:00:49, 22 menções
 - [Desenvolvimento com IA na Prática SDD, Skills, Workflows e Loops](../cursos/fullcycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a02-desenvolvimento-com-ia-na-pratica-sdd-skills.md) — Bônus MBA, 3:41:07, 33 menções

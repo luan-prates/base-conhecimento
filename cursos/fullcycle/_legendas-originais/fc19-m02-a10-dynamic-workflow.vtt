@@ -1,0 +1,818 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.040
+Bom pessoal, então agora a gente vai falar sobre um outro recurso aí presente no Cloud Code,
+
+2
+00:00:05.200 --> 00:00:10.360
+que é os Workflows, ou também conhecido como Dynamic Workflows.
+
+3
+00:00:10.600 --> 00:00:13.420
+E a primeira coisa é saber se vocês se identificam
+
+4
+00:00:13.420 --> 00:00:15.300
+com algo que eu vou falar neste momento,
+
+5
+00:00:15.460 --> 00:00:19.960
+tá? Então, imagine que você pediu ali para fazer uma tarefa grande,
+
+6
+00:00:20.120 --> 00:00:24.380
+por exemplo, auditar uma base inteira, migrar dezenas de arquivos,
+
+7
+00:00:24.380 --> 00:00:28.780
+coisas nesse modelo bem grande. E aí... Simplesmente,
+
+8
+00:00:28.780 --> 00:00:32.900
+ele foi resolvendo um por um e simplesmente estourou
+
+9
+00:00:32.900 --> 00:00:35.220
+o contexto que a gente está usando ali.
+
+10
+00:00:35.480 --> 00:00:37.640
+Provavelmente, já deve ter passado por isso.
+
+11
+00:00:37.740 --> 00:00:40.220
+Ou se não passou, vai passar. Fica tranquilo.
+
+12
+00:00:40.300 --> 00:00:45.100
+Só que existe uma feature que te ajuda a não passar por isso,
+
+13
+00:00:45.180 --> 00:00:48.880
+que é o que eu vou mostrar agora para vocês. E como eu disse,
+
+14
+00:00:49.020 --> 00:00:53.700
+ela se chama Dynamic Workflow. Então, vamos lá, galera. Para essa nossa aula,
+
+15
+00:00:53.860 --> 00:00:58.270
+já pedi para o Claudio gerar um novo projeto pra gente, tá?
+
+16
+00:00:58.430 --> 00:01:04.110
+E aqui o que eu pedi foi basicamente gerar uma estrutura, uma API aqui no Node.js,
+
+17
+00:01:04.490 --> 00:01:08.950
+aonde eu tenho routers, eu tenho middleware,
+
+18
+00:01:09.170 --> 00:01:12.450
+eu tenho um app que vai registrar todas as nossas rotas,
+
+19
+00:01:12.450 --> 00:01:15.370
+e eu tenho aqui um apanhado de rotas.
+
+20
+00:01:15.450 --> 00:01:19.610
+Algumas rotas estão desprotegidas e outras rotas estão protegidas,
+
+21
+00:01:19.690 --> 00:01:24.790
+tá? Então eu tenho users, orders, payments, products, profile,
+
+22
+00:01:25.530 --> 00:01:30.250
+webhooks e coisas nesse sentido. O que eu fiz aqui?
+
+23
+00:01:30.390 --> 00:01:37.090
+Pedi para ele aplicar nosso middleware require-off em alguns itens e outros não.
+
+24
+00:01:37.270 --> 00:01:39.490
+E aí ele fez exatamente isso.
+
+25
+00:01:39.670 --> 00:01:43.070
+E nós temos aqui aquilo que tem
+
+26
+00:01:43.070 --> 00:01:47.950
+o nosso middleware e o que não existe.
+
+27
+00:01:48.310 --> 00:01:54.250
+Então, a gente pode perceber que existem 15 itens protegidos, 4,
+
+28
+00:01:55.190 --> 00:01:57.710
+públicas, que são legitimamente públicas,
+
+29
+00:01:57.710 --> 00:02:02.370
+e deixado exposto aqui para a nossa auditoria,
+
+30
+00:02:02.390 --> 00:02:08.810
+temos seis itens, beleza? Bom, imagine que esse pequeno cenário que eu criei,
+
+31
+00:02:08.810 --> 00:02:15.170
+ele é um cenário real de dezenas de arquivos aí que você poderia alterar e tudo mais,
+
+32
+00:02:15.330 --> 00:02:20.950
+fechado? Como que a gente consegue resolver esse nosso problema?
+
+33
+00:02:21.270 --> 00:02:22.790
+Antes da gente falar...
+
+34
+00:02:23.070 --> 00:02:25.250
+Como a gente consegue resolver o nosso problema?
+
+35
+00:02:25.450 --> 00:02:29.930
+Deixa eu falar um pouco com vocês sobre o que é um Dynamic Workflow,
+
+36
+00:02:30.030 --> 00:02:33.750
+que é uma funcionalidade extremamente interessante para a gente conhecer.
+
+37
+00:02:34.230 --> 00:02:37.810
+Então, um Dynamic Workflow nada mais é que
+
+38
+00:02:37.810 --> 00:02:43.690
+um script JavaScript que orquestra vários subagentes em escala.
+
+39
+00:02:43.770 --> 00:02:48.850
+Mas tem um ponto muito legal, é que você não escreve o script JavaScript.
+
+40
+00:02:49.690 --> 00:02:53.150
+Na verdade, quem vai fazer essa escrita é o próprio Cloud,
+
+41
+00:02:53.310 --> 00:02:58.350
+a partir da tarefa que você descreve, a partir do seu prompt.
+
+42
+00:02:58.570 --> 00:03:01.650
+E aí, em runtime, isso vai acontecer,
+
+43
+00:03:01.830 --> 00:03:07.550
+o código vai ser gerado e ele vai ser executado. Ao ser executado,
+
+44
+00:03:07.570 --> 00:03:10.030
+tudo isso ocorre em ciclo do plano,
+
+45
+00:03:10.190 --> 00:03:14.490
+ele vai conseguir gerenciar múltiplos agentes, subagentes e tudo mais,
+
+46
+00:03:14.630 --> 00:03:18.250
+a fim de resolver aquele problema que você descreveu.
+
+47
+00:03:18.560 --> 00:03:20.480
+enquanto a sua sessão principal,
+
+48
+00:03:20.720 --> 00:03:23.800
+que é essa aqui que nós estamos trabalhando no momento,
+
+49
+00:03:24.040 --> 00:03:28.500
+se encontra livre para você utilizar. Se vocês repararem bem,
+
+50
+00:03:28.640 --> 00:03:34.300
+lá na nossa aula de Deep Research foi exatamente isso que aconteceu. Inclusive,
+
+51
+00:03:34.300 --> 00:03:38.120
+No momento em que eu executo o Deep Research, você vai perceber,
+
+52
+00:03:38.240 --> 00:03:39.940
+Depois dá uma olhadinha lá na aula de novo,
+
+53
+00:03:40.100 --> 00:03:43.380
+Que ele fala que ele vai iniciar um workflow.
+
+54
+00:03:43.740 --> 00:03:49.420
+E ali ele já está utilizando um Dynamic Workflow. Então, existem algumas features,
+
+55
+00:03:49.640 --> 00:03:51.920
+Alguns comandos do próprio Cloud que já
+
+56
+00:03:51.920 --> 00:03:55.680
+Estão utilizando workflows para se autorresolverem.
+
+57
+00:03:55.760 --> 00:04:00.440
+Mas existe um ponto que é importante da gente enfatizar,
+
+58
+00:04:00.520 --> 00:04:03.640
+Que está na diferença de um subagente
+
+59
+00:04:03.640 --> 00:04:07.600
+Comum para os subagentes do Dynamic Workflow.
+
+60
+00:04:08.080 --> 00:04:13.870
+A diferença para subagentes comuns é quem segura o plano.
+
+61
+00:04:14.030 --> 00:04:16.230
+Ou seja, um subagente comum,
+
+62
+00:04:16.650 --> 00:04:22.910
+O Cloud decide turno a turno tudo que passa pelo contexto dele. Já com o workflow,
+
+63
+00:04:23.210 --> 00:04:27.730
+O plano vai virar o quê? O código que eu havia falado para vocês,
+
+64
+00:04:27.810 --> 00:04:33.330
+Aquele código JavaScript que vai ser escrito a partir do seu prompt,
+
+65
+00:04:33.490 --> 00:04:35.630
+Daquilo que você quer resolver. Então,
+
+66
+00:04:35.670 --> 00:04:39.530
+O plano vira código, o loop, os ramos formados.
+
+67
+00:04:39.960 --> 00:04:41.160
+Que são ali os subagentes,
+
+68
+00:04:41.200 --> 00:04:45.780
+E os resultados intermediários ficam nas variáveis desse script
+
+69
+00:04:45.780 --> 00:04:49.460
+Que o próprio Cloud produziu para resolver o seu problema.
+
+70
+00:04:49.920 --> 00:04:56.320
+E aí, o que acontece? O contexto do Cloud só vai receber a resposta final,
+
+71
+00:04:56.500 --> 00:05:00.340
+Permitindo assim que a gente consiga rodar dezenas
+
+72
+00:05:00.340 --> 00:05:03.440
+E centenas de agentes numa única execução.
+
+73
+00:05:03.560 --> 00:05:05.220
+E é exatamente por isso...
+
+74
+00:05:05.420 --> 00:05:10.700
+Que Dynamic Workflows funcionam tão bem para essas tarefas que exigem,
+
+75
+00:05:10.700 --> 00:05:15.060
+De fato, uma grande alteração e um grande contexto,
+
+76
+00:05:15.220 --> 00:05:18.740
+Querendo ou não, para que você consiga realizá-la, beleza?
+
+77
+00:05:19.340 --> 00:05:23.680
+Bom, pessoal, então, para a gente entender na prática o que a gente vai fazer,
+
+78
+00:05:23.760 --> 00:05:26.380
+Temos ali a nossa API,
+
+79
+00:05:26.680 --> 00:05:32.880
+Inclusive, já vou dar um clear aqui, e o nosso foco vai ser utilizar um workflow.
+
+80
+00:05:33.510 --> 00:05:38.390
+Que seja capaz de realizar uma checagem aí a nível de cada
+
+81
+00:05:38.390 --> 00:05:43.630
+Rota para garantir que todas estejam com o nosso gate de autenticação.
+
+82
+00:05:43.830 --> 00:05:49.730
+Ou seja, aquele middleware lá de require off, tá bom? E se vocês lembrarem bem,
+
+83
+00:05:49.790 --> 00:05:56.870
+A gente plantou ali algumas rotas de propósito sem esse gate de autenticação. Então,
+
+84
+00:05:56.910 --> 00:06:01.730
+O que eu vou fazer aqui, pessoal? Para eu disparar... um novo workflow,
+
+85
+00:06:01.950 --> 00:06:06.650
+Eu só preciso colocar a palavrinha workflow no meu prompt e
+
+86
+00:06:06.650 --> 00:06:11.550
+Aí automaticamente ele já entende que ele deve criar um workflow. Então,
+
+87
+00:06:12.250 --> 00:06:16.310
+Na prática, vamos fazer o seguinte. Use um
+
+88
+00:06:17.370 --> 00:06:18.450
+Workflow para
+
+89
+00:06:18.990 --> 00:06:25.430
+Auditar todas as rotas presentes no
+
+90
+00:06:25.620 --> 00:06:31.060
+Projeto que estão dentro de src/routes
+
+91
+00:06:33.800 --> 00:06:38.210
+Encontrar rotas com falta de autenticação.
+
+92
+00:06:38.490 --> 00:06:41.670
+E verifique de forma
+
+93
+00:06:41.800 --> 00:06:47.450
+Adversária cada ocorrência antes de
+
+94
+00:06:48.470 --> 00:06:51.370
+Relatá-la.
+
+95
+00:06:52.990 --> 00:06:55.050
+Vamos ver aí o que acontece.
+
+96
+00:06:56.710 --> 00:07:02.230
+Ele já identificou meu projeto e já começou a orquestrar o meu workflow.
+
+97
+00:07:02.630 --> 00:07:07.840
+E aí, este workflow está sendo orquestrado com uma base de auditoria,
+
+98
+00:07:07.840 --> 00:07:12.300
+Depois uma fase de verificação,
+
+99
+00:07:12.300 --> 00:07:17.880
+Cada achado é atacado por um cético que tenta refutar,
+
+100
+00:07:17.940 --> 00:07:21.960
+E depois ele vai consolidar o relatório. Então,
+
+101
+00:07:22.020 --> 00:07:26.420
+o workflow aqui já foi lançado, posso dar um barra workflows,
+
+102
+00:07:26.840 --> 00:07:31.840
+vocês percebem que já existe o meu agente aqui, e eu consigo vê -lo trabalhando.
+
+103
+00:07:31.980 --> 00:07:36.670
+Então, ele já conseguiu achar. As minhas rotas. E agora ele está.
+
+104
+00:07:36.730 --> 00:07:42.150
+No processo de verify. Beleza? Claro que agora a gente tem que.
+
+105
+00:07:43.510 --> 00:07:46.490
+Aguardar um tempo. Até que tudo seja cumprido.
+
+106
+00:07:46.630 --> 00:07:52.530
+Atualmente temos 5 itens. Vamos aguardar até o décimo. Fechou.
+
+107
+00:07:52.570 --> 00:07:57.410
+Vamos apertar um ESC. E o nosso Dynamic Workflow. Já finalizou.
+
+108
+00:07:57.790 --> 00:08:02.520
+Temos aqui o resultado. Vamos ver como ele vai consolidar.
+
+109
+00:08:03.790 --> 00:08:06.290
+E olha só o que aconteceu, se vocês lembrarem bem,
+
+110
+00:08:06.390 --> 00:08:13.190
+tínhamos seis rotas ali plantadas e agora ele me mostrou exatamente as seis rotas.
+
+111
+00:08:13.310 --> 00:08:15.210
+E aí eu tenho aqui o quê?
+
+112
+00:08:15.730 --> 00:08:22.530
+O endpoint, o arquivo junto com a linha, a severidade e o porquê é tão sério,
+
+113
+00:08:22.570 --> 00:08:27.630
+o porquê deveria ter o processo de autenticação, de checagem de autenticação.
+
+114
+00:08:27.890 --> 00:08:34.540
+Então, eu tenho aqui os meus refutados, temos o padrão, disso tudo,
+
+115
+00:08:34.640 --> 00:08:40.950
+e agora ele me pergunta se eu quero aplicar as minhas correções ou não.
+
+116
+00:08:41.610 --> 00:08:43.450
+Note um ponto interessante,
+
+117
+00:08:43.770 --> 00:08:49.890
+que aqui na parte de confirmação que ele fez a minha verificação adversária,
+
+118
+00:08:49.990 --> 00:08:52.670
+ele também conseguiu entender,
+
+119
+00:08:52.790 --> 00:08:53.910
+mediante o meu projeto,
+
+120
+00:08:53.950 --> 00:08:56.310
+que existem rotas que não faz
+
+121
+00:08:56.310 --> 00:09:01.350
+sentido ter o nosso middleware de autenticação.
+
+122
+00:09:01.730 --> 00:09:04.060
+Por quê? porque é um catálogo público,
+
+123
+00:09:04.140 --> 00:09:06.560
+por exemplo, de produto. Eu tenho que mostrar isso,
+
+124
+00:09:06.680 --> 00:09:10.260
+porque é um health check, porque é um webhook. Então,
+
+125
+00:09:10.280 --> 00:09:15.840
+entenda que ele foi inteligente o suficiente para entender o contexto do projeto,
+
+126
+00:09:16.060 --> 00:09:21.500
+lançar este workflow e me dar uma resposta coesa junto à realidade.
+
+127
+00:09:21.900 --> 00:09:25.140
+E agora, pessoal, eu quero que vocês imaginem o seguinte, tá?
+
+128
+00:09:25.620 --> 00:09:30.740
+Estou aqui em uma branch específica, fiz esse teste, rodou tranquilamente,
+
+129
+00:09:30.940 --> 00:09:35.430
+agora eu quero... aplicar isso em grande escala. Então,
+
+130
+00:09:35.510 --> 00:09:39.030
+eu já sei que funciona, gastou ali uma quantidade de tokens legal,
+
+131
+00:09:39.090 --> 00:09:41.430
+não demorou tanto, três minutinhos ali,
+
+132
+00:09:41.550 --> 00:09:46.710
+e agora eu estou pronto para atacar em grande escala. O que eu posso fazer?
+
+133
+00:09:46.830 --> 00:09:50.010
+Eu posso vir aqui no meu barra workflows,
+
+134
+00:09:50.370 --> 00:09:53.870
+ponto importante, não pode limpar a sua sessão, tá?
+
+135
+00:09:54.590 --> 00:10:01.330
+E olha só, ele já tem aqui o nosso workflow que acabou de ser rodado.
+
+136
+00:10:01.630 --> 00:10:05.710
+e você conseguiu auditar pelo resultado que o negócio funcionou de verdade.
+
+137
+00:10:05.950 --> 00:10:09.290
+Se eu pressiono S, como vocês veem aqui abaixo,
+
+138
+00:10:09.330 --> 00:10:13.990
+eu consigo salvar este workflow e
+
+139
+00:10:13.990 --> 00:10:16.350
+eu consigo reutilizá -lo sempre que necessário.
+
+140
+00:10:16.630 --> 00:10:20.790
+Então, eu posso colocar aqui, audit of
+
+141
+00:10:22.620 --> 00:10:24.100
+route.
+
+142
+00:10:26.230 --> 00:10:28.130
+E olha só o que ele vai fazer.
+
+143
+00:10:28.170 --> 00:10:31.570
+Ele vai fazer o armazenamento do nosso script JavaScript.
+
+144
+00:10:32.230 --> 00:10:35.190
+E aí eu venho aqui e agora eu tenho...
+
+145
+00:10:35.530 --> 00:10:40.290
+o meu workflow salvo dentro do meu projeto. Na pastinha Clouds, Workflows,
+
+146
+00:10:40.470 --> 00:10:45.310
+e vocês podem reparar aqui o que? O nosso código JavaScript.
+
+147
+00:10:45.770 --> 00:10:50.650
+Olha só que bacana. Então, eu consigo entender aquele meu pedido que foi feito,
+
+148
+00:10:50.750 --> 00:10:53.650
+o que gerou, de fato, a nível de JavaScript.
+
+149
+00:10:54.030 --> 00:10:57.390
+E eu posso agora reutilizar sempre que necessário. E aí,
+
+150
+00:10:57.390 --> 00:11:00.450
+a próxima pergunta que provavelmente você está se fazendo é,
+
+151
+00:11:00.550 --> 00:11:04.770
+Beleza, como que eu faço para reutilizar quando necessário?
+
+152
+00:11:05.380 --> 00:11:11.780
+Voltamos aqui no Cloud, Barrinha, o nome do nosso script.
+
+153
+00:11:12.040 --> 00:11:16.460
+Então, é audit of routes.
+
+154
+00:11:19.540 --> 00:11:23.360
+Para caso não aparecer de primeira, dá um reload skills ou plugins,
+
+155
+00:11:23.580 --> 00:11:27.100
+que é bem provável que já vai aparecer. Então, vamos ver aqui de novo.
+
+156
+00:11:27.940 --> 00:11:31.220
+Audit route of. E aí, o que eu vou fazer?
+
+157
+00:11:31.300 --> 00:11:36.380
+Eu posso passar de novo e executar da forma que for necessário.
+
+158
+00:11:36.620 --> 00:11:38.620
+Rodando aqui de novo. Só a título de exemplo.
+
+159
+00:11:38.800 --> 00:11:41.540
+Já começou a rodar. Vamos acompanhar ele aqui.
+
+160
+00:11:42.490 --> 00:11:43.990
+Já está auditando.
+
+161
+00:11:44.860 --> 00:11:46.580
+Fazendo ali a nossa verificação.
+
+162
+00:11:47.330 --> 00:11:52.090
+Vamos aguardar aí até o final. E a gente vai ter o nosso resultado.
+
+163
+00:11:52.370 --> 00:11:56.130
+Beleza? E aí agora, independente do resultado que ele produzir aqui,
+
+164
+00:11:56.250 --> 00:11:58.210
+nosso foco já não é mais o resultado.
+
+165
+00:11:58.210 --> 00:12:01.510
+Vamos falar um pouquinho sobre a parte ali de custos,
+
+166
+00:12:01.510 --> 00:12:06.350
+runtime, aprovação, permissão e coisas nesse sentido. Então,
+
+167
+00:12:06.990 --> 00:12:09.790
+três coisas que a gente deve levar em consideração e que você
+
+168
+00:12:09.790 --> 00:12:12.250
+precisa saber antes de utilizar isso no dia a dia.
+
+169
+00:12:12.310 --> 00:12:14.430
+O primeiro é a questão do custo. Então,
+
+170
+00:12:14.510 --> 00:12:20.330
+pelo fato do workflow criar múltiplos agentes ou poder criar múltiplos agentes,
+
+171
+00:12:20.350 --> 00:12:23.650
+a gente acaba gastando mais tokens que tarefas comuns.
+
+172
+00:12:23.650 --> 00:12:28.870
+Você vir aqui no Cloud, pedir algo específico e basicamente ele te entregar.
+
+173
+00:12:29.490 --> 00:12:33.960
+Sempre... Teste uma fatia bem pequena e controlada
+
+174
+00:12:33.960 --> 00:12:36.520
+para depois você aplicar isso em uma fatia grande,
+
+175
+00:12:36.700 --> 00:12:41.020
+numa branch que de fato você vai ter uma alteração ali em larga escala,
+
+176
+00:12:41.060 --> 00:12:45.780
+beleza? Outra coisa que é importante vocês entenderem é essa questão do runtime,
+
+177
+00:12:46.160 --> 00:12:48.440
+na verdade do limite do runtime.
+
+178
+00:12:49.140 --> 00:12:54.060
+Atualmente, nós temos um teto máximo ali que a gente pode atingir de agentes.
+
+179
+00:12:54.550 --> 00:12:56.930
+Para proteger exatamente contra loops,
+
+180
+00:12:57.450 --> 00:13:00.210
+descontrolados e coisas nesse sentido, ok?
+
+181
+00:13:00.350 --> 00:13:03.190
+E sobre o processo de aprovação e permissão,
+
+182
+00:13:03.190 --> 00:13:06.810
+tendo em vista que a gente está rodando com o Bypass Permission, o nosso Cloud,
+
+183
+00:13:06.910 --> 00:13:11.610
+a gente pode aprovar o plano antes de rodar. Ou seja,
+
+184
+00:13:11.690 --> 00:13:15.050
+os subagentes vão rodar com a sua Allow List
+
+185
+00:13:15.050 --> 00:13:19.770
+das ferramentas que ficam lá dentro do nosso Settings.json, beleza?
+
+186
+00:13:24.640 --> 00:13:28.360
+Confirmação normalmente como o Cloud já trabalha, tá bom?
+
+187
+00:13:28.740 --> 00:13:31.700
+E se por acaso você for fazer alguma coisa,
+
+188
+00:13:31.780 --> 00:13:37.320
+clicar ali no Ctrl+C e sair do Cloud no meio de todo esse processo,
+
+189
+00:13:37.640 --> 00:13:42.660
+a sua próxima sessão vai começar do zero. Então, a ideia é que isso aconteça,
+
+190
+00:13:42.660 --> 00:13:47.000
+você consiga fazer um Resume e voltar
+
+191
+00:13:47.000 --> 00:13:51.260
+para aquela última sessão e continuar o processo, tá bom?
+
+192
+00:13:51.580 --> 00:13:54.120
+Outra coisa que é importante também sobre essa parte de aprovação
+
+193
+00:13:54.120 --> 00:13:59.140
+e permissão é que a gente pode definir o IFORTS como ULTRACODE,
+
+194
+00:13:59.260 --> 00:14:00.720
+e quando eu faço isso,
+
+195
+00:14:00.840 --> 00:14:05.960
+eu permito com que o Cloud Code decida sozinho quando utilizar workflows ou não,
+
+196
+00:14:06.020 --> 00:14:10.360
+somente na configuração de ULTRACODE. Mas como eu disse, para começar,
+
+197
+00:14:10.500 --> 00:14:14.140
+eu acho que é muito interessante vocês começarem em uma base pequena,
+
+198
+00:14:14.200 --> 00:14:17.520
+em um cenário controlado, testar efetivamente,
+
+199
+00:14:17.720 --> 00:14:20.460
+dando certo, aí sim vocês conseguem trabalhar.
+
+200
+00:14:20.790 --> 00:14:24.330
+De N maneiras diferentes. Beleza, pessoal? Então,
+
+201
+00:14:24.470 --> 00:14:29.730
+Workflow é para quando as tarefas não cabem exatamente num único
+
+202
+00:14:29.730 --> 00:14:33.690
+Agente, e você vai fazer com que a gente descreva o problema,
+
+203
+00:14:33.870 --> 00:14:36.630
+O cloud, escreva o script, o rod,
+
+204
+00:14:36.710 --> 00:14:41.830
+Tudo isso em segundo plano e obtenha o nosso resultado. Fechado?
+

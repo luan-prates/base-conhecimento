@@ -10,4 +10,4 @@ modulo: "Da Reunião ao Documento: Design Docs Gerados por IA"
 
 ## Aulas
 
-1. [Iniciar](fc04-m05-a01-iniciar.md) — material
+1. [Da Reunião ao Documento: Design Docs Gerados por IA](fc04-m05-a01-iniciar.md) — material

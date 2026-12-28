@@ -10,4 +10,4 @@ modulo: "Arqueologia de Decisões: Reconstruindo o Porquê de um Legado"
 
 ## Aulas
 
-1. [Iniciar](fc04-m11-a01-iniciar.md) — material
+1. [Arqueologia de Decisões: Reconstruindo o Porquê de um Legado](fc04-m11-a01-iniciar.md) — material

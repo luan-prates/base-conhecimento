@@ -10,4 +10,4 @@ modulo: "Catraca: do brief ao produto em modo agente"
 
 ## Aulas
 
-1. [Iniciar](fc04-m08-a01-iniciar.md) — material
+1. [Catraca: do brief ao produto em modo agente](fc04-m08-a01-iniciar.md) — material

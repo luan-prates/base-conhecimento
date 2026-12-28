@@ -10,4 +10,4 @@ modulo: "Skill de Auditoria e Refatoração Arquitetural"
 
 ## Aulas
 
-1. [Iniciar](fc04-m03-a01-iniciar.md) — material
+1. [Skill de Auditoria e Refatoração Arquitetural](fc04-m03-a01-iniciar.md) — material

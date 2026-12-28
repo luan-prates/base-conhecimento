@@ -10,4 +10,4 @@ modulo: "Regra é regra: o assistente virtual do Residencial Aurora"
 
 ## Aulas
 
-1. [Iniciar](fc04-m07-a01-iniciar.md) — material
+1. [Regra é regra: o assistente virtual do Residencial Aurora](fc04-m07-a01-iniciar.md) — material

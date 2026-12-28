@@ -10,4 +10,4 @@ modulo: "Ingestão e busca semântica com LangChain e PostgreSQL"
 
 ## Aulas
 
-1. [Iniciar](fc04-m02-a01-iniciar.md) — material
+1. [Ingestão e busca semântica com LangChain e PostgreSQL](fc04-m02-a01-iniciar.md) — material

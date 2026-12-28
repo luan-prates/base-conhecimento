@@ -1,0 +1,126 @@
+WEBVTT
+
+1
+00:00:01.750 --> 00:00:30.070
+E, pessoal, o seguinte, tá? Somente para deixar mais um ponto específico sobre sumarização. Tem pessoas, dependendo das suas regras de negócio ou a forma como você está trabalhando, você não quer necessariamente fazer esse MapReduce usando aquele recurso de fazer o carregamento da sumarização, né? Utilizando aquele chain pronto. Então, o que você pode fazer? Você pode criar o seu próprio chain personalizado.
+
+2
+00:00:30.070 --> 00:00:46.670
+E eu vou mostrar, eu já trouxe o pronto aqui para a gente não ficar muito tempo também nesse assunto de sumarização. E eu vou mostrar como é que a gente pode fazer esse cara aqui. Alguns pontos importantes para a gente saber que a gente vai utilizar, que a gente já viu inclusive. Um é prompt template.
+
+3
+00:00:46.670 --> 00:01:16.340
+Segundo ponto, string output parser, que você pega um resultado transformando string que vai poder entrar num runnable, e também o runnable lambda, que a gente pode permitir que a gente coloque qualquer função dentro de um runnable para ser executada. Então, com isso, eu tenho também mecanismos que eu posso trabalhar com a minha própria sumarização, criar meu próprio prompt e coisas desse tipo. Então, deixa eu mostrar aqui para vocês como é que vai funcionar.
+
+4
+00:01:16.530 --> 00:01:41.210
+Nada mudou, ou seja, eu tenho o meu Splitter, eu tenho o meu texto e tudo mais, consigo dar um print em todas as partes do meu texto, tenho a chamada para a minha LLM e tudo mais. Agora, olha só uma coisa interessante. Aqui, usando o Language Chain Expression Language, aqui no nosso caso, o que a gente vai fazer? A gente vai fazer um map por a gente mesmo.
+
+5
+00:01:41.210 --> 00:02:04.030
+Então, o que eu vou fazer? Eu criei um prompt chamado front template e eu escrevi aqui, ó, escreva um sumário conciso do seguinte texto. Dei um barra N e coloquei uma variável context, legal? E criei um chain de mapeamento. Então, eu falei, map prompt, que é esse cara aqui, joga pra LLM,
+
+6
+00:02:04.030 --> 00:02:32.890
+e depois gera um OutputParser pra mim, pra que eu consiga receber isso aqui pra mim como a minha String, e isso aqui vai ter a possibilidade de entrar num outro Chain. Então, quando eu fiz isso aqui, eu criei um Chain pra mapeamento, ou seja, eu pego um documento, coloco ali, e ele vai fazer a minha sumarização. Basicamente é isso que ele vai fazer aqui. Legal? Ou seja, ele vai fazer um Map daquela sumarização.
+
+7
+00:02:32.890 --> 00:02:59.010
+Aí, o que eu vou fazer agora aqui? Eu vou pegar os meus inputs, ou seja, eu quero pegar todos os meus documentos que foram gerados aqui nessas minhas parts, no final das contas, e gerar e trabalhar com esses documentos aqui para mim. Então, o que eu posso fazer? Eu criei um prepareMapInputs, onde ele aqui, no meu caso, é o meu runnable lambda.
+
+8
+00:02:59.010 --> 00:03:18.300
+Quando ele é um runnable lambda, eu consigo fazer execuções nesse cara. E é isso que é importante aqui pra mim. Ou seja, o runnable lambda eu consigo pegar qualquer função e colocar ele como um runnable pra ele entrar no meu pipeline. Então, o que eu fiz? Eu fiz uma função
+
+9
+00:03:18.630 --> 00:03:43.810
+uma lambda interna mesmo. O lambda, no final das contas, é o recebimento de uma função. Então, basicamente, o que eu fiz é o seguinte. Eu vou receber alguns documentos, certo? Dentro desses documentos, eu vou receber um contexto, certo? Com o conteúdo do documento, que é basicamente o que aconteceu aqui. Eu vou pegar o conteúdo do documento que foi gerado aqui e vou colocar dentro da minha variável
+
+10
+00:03:43.810 --> 00:04:10.170
+Context aqui para mim. Está percebendo? Então, eu vou carregar todos os meus documentos e vou substituir esses meus documentos no meu Context. Então, eu vou pegar aqui o meu documento e vou fazer a iteração item a item desses meus Docs. Então, essa que é a ideia desse outro estágio que eu estou fazendo, que é o meu Map. Então, primeiro estágio que eu tenho aqui,
+
+11
+00:04:10.170 --> 00:04:36.650
+é pegar o prompt e gerar aqui pra esse cara. Agora, o que eu vou fazer? Eu vou conseguir pegar vários caras desse pra fazer esse meu mapeamento. Legal? Agora que eu já tenho isso mapeado e eu tenho todos os documentos com o contexto de todos esses documentos, eu vou fazer o processo do quê? De reduce. Então, o que eu vou fazer? Eu vou criar meu prompt pra reduce, que vai ser combine
+
+12
+00:04:36.650 --> 00:04:53.000
+os sumários num único documento sumarizado. E aqui eu coloco o contexto. Ou seja, esse prompt aqui é o prompt para eu fazer o reduce. Esse prompt é para eu fazer o map. O map faz apenas de um texto.
+
+13
+00:04:53.450 --> 00:05:12.790
+Aqui, o Reduce está falando para combinar esses resumos e fazer de um único texto. E aí, o que eu vou fazer? Vou pegar o ReducePrompt, jogar para LLM e depois pegar o resultado. Então, perceba agora que eu fiz preparações. Eu fiz a preparação de criar um chain.
+
+14
+00:05:12.790 --> 00:05:41.020
+de map e fiz a preparação de criar um chain para reduce. Legal? E agora, como é que vai funcionar no final das contas aqui para mim? Eu vou fazer o seguinte, eu vou ter uma preparação para reduzir o meu input. Então, eu vou pegar uma runnable lambda, porque ele tem que ser runnable para ele rodar no meu pipeline. E esse runnable, o que ele vai fazer? Ele vai pegar diversos sumários.
+
+15
+00:05:41.020 --> 00:06:10.320
+E de onde vem esses diversos sumários? Ele vem do resultado da sumarização desses caras aqui, do nosso mapeamento que a gente acabou fazendo. Então, é basicamente isso. Da mesma forma que a gente preparou os nossos inputs e fizemos o resumo desse cara, aqui eu estou fazendo a mesma preparação, mas para refazer o resumo,
+
+16
+00:06:10.320 --> 00:06:35.190
+do resumo aqui para mim. Perceba que nessa preparação eu tenho um loop onde eu faço isso para cada documento meu. Perceba que no Reduce eu não tenho loop. Eu peguei o resumo desse cara aqui que é o meu context, separei ele em barra n, ou seja, para pular a linha,
+
+17
+00:06:36.390 --> 00:06:49.990
+e grudei todos os resumos de uma vez só. Então, aqui eu gerei o resumo por resumo de cada um, e aqui eu peguei os resumos
+
+18
+00:06:50.130 --> 00:07:12.320
+separados com crebra de linha e formei um único resumo. Vamos dizer assim, eu peguei todos os pedaços resumidos agora aqui para mim. Então, aqui eu tenho todos os pedaços resumidos. E agora que eu tenho todos esses pedaços resumidos, o que eu vou fazer? Eu vou criar meu pipeline. Então, a primeira parte do meu pipeline é o map, que ele vai pegar as minhas inputs,
+
+19
+00:07:12.500 --> 00:07:31.370
+e vai sumarizar essas minhas inputs nesse chain aqui, que pega o input, roda na LLM e retorna ali pra gente. Então, ele vai dar um chain.map aqui pra mim. Então, ele vai rodar esse cara aqui pra todos os caras que entraram nessa minha lambda.
+
+20
+00:07:31.370 --> 00:07:55.860
+A segunda parte, depois do MapStage, que é esse cara aqui, a gente tem o PrepareReduceInput, que ele vai pegar os sumários de todos os caras que ele recebeu anteriormente do MapStage. Então, todos os caras que ele recebeu
+
+21
+00:07:55.860 --> 00:08:11.870
+aqui vai ser jogado para esse cara. E esse cara vai compor todos esses sumários e vai dar um reduce que, no final das contas, vai pegar esse prompt e vai fazer ele reduzir, ou seja, sumarizar esses caras aqui e pegar o resultado.
+
+22
+00:08:11.870 --> 00:08:37.280
+E aí, no final das contas, eu vou dar um invoque no parts, que são todos os meus documentos. Então, ele vai pegar os documentos, vai rodar o loop, vai executar esse cara na minha LLM, esse cara aqui vai pegar os pedaços desse cara e vai rodar na minha LLM. Então, o poder do lang chain é exatamente conseguir fazer esses tipos de coisa. Você conseguir pegar
+
+23
+00:08:37.280 --> 00:08:57.920
+encadeamentos de coisas e jogar um no outro. Então, se você perceber, eu tenho um chain que faz o mapeamento e chama LLM. Eu tenho um chain aqui que pega esse resultado, no final das contas, dessa preparação e faz mais uma chamada.
+
+24
+00:08:57.920 --> 00:09:21.730
+Eu tenho um chain que, no final das contas, pega esse resumo desse prompt, faz as chamadas, e eu tenho mais um chain aqui, que eu chamei de pipeline, que pega todos esses caras combinando e executa aqui no final. Agora, um ponto importante para você sempre saber é, e é isso que é importante você se ligar, todos esses caras
+
+25
+00:09:22.020 --> 00:09:50.720
+eles são, no final das contas, implementam um runnable, tá? Porque, implementando um runnable, ele pode ser executado aí. Por isso que a gente tem um runnable lambda aqui, para ele poder pegar essa função, porque, no final das contas, isso aqui é uma função, tá? Se eu quisesse criar uma função e separasse algo do tipo, eu poderia criar alguma coisa assim... def...
+
+26
+00:09:52.410 --> 00:10:16.340
+def combine summaries. Eu poderia fazer alguma coisa desse tipo e dou um join summaries aqui pra mim, e aí ele vai receber os summaries, eu posso enfiar esse cara aqui pra mim, dentro de um runnable lambda aqui pra mim. Então, eu posso pegar esse cara aqui em cima, tá?
+
+27
+00:10:16.340 --> 00:10:33.520
+e eu poderia, eventualmente, substituir esse cara por combineSummaries. Iria dar basicamente na mesma. Só para você entender, runnable recebe uma função, a única coisa que eu fiz de diferente aqui é que ao invés de eu criar a função na mão,
+
+28
+00:10:33.520 --> 00:11:03.390
+Basicamente, eu fiz a mesma coisa. Eu passei um parâmetro e ele recebe esse parâmetro que está entrando e executa essa minha função dando um join. Por que eu estou falando isso? Porque às vezes você não está familiarizado com Python e acaba pode ter ficado com um pouco de dificuldade de entender como é que funciona uma lambda aqui no Python. Mesma coisa poderia acontecer aqui de generateDocs, entendeu? Combine.
+
+29
+00:11:05.510 --> 00:11:34.440
+docs aqui para mim, for map. E daí aqui eu poderia pegar essa combinação, que é o que ele faz aqui do return, e daí coloco esse cara aqui. E se eu quisesse deixar ainda mais expressivo, eu poderia colocar o for aqui em docs e trabalhar. Então, somente para você entender e não ficar meio que às vezes assustado ou porque não entendeu direito,
+
+30
+00:11:34.440 --> 00:11:51.730
+mas isso aqui é um recurso do Python e você pode simplesmente trabalhar aqui dessa forma, tá? Mas, de forma geral, basicamente, eu acabo tendo esse resultado. Então, vamos lá, eu vou dar um Python... 2-7...
+
+31
+00:11:53.080 --> 00:12:19.600
+e vamos deixar esse cara rodar agora aqui pra gente. Então, essa que é a ideia principal, pessoal. Perceba que eu posso criar meus próprios pipes. E está aqui o resultado, tá? Então, ele gerou agora o resumo de todos os resumos ali pra mim, porque eu criei esse meu pipeline que acaba fazendo exatamente o que a gente fez nos vídeos anteriores, tá? Usando o Map and Reduce.
+

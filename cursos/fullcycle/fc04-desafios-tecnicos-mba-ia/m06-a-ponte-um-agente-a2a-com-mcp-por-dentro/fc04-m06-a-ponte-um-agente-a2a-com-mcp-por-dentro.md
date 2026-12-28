@@ -10,4 +10,4 @@ modulo: "A Ponte: um agente A2A com MCP por dentro"
 
 ## Aulas
 
-1. [Iniciar](fc04-m06-a01-iniciar.md) — material
+1. [A Ponte: um agente A2A com MCP por dentro](fc04-m06-a01-iniciar.md) — material
